@@ -466,6 +466,13 @@ int sci_set(char *fname, void *pvApiCtx)
             }
         }
 
+        if (setStatus == SET_PROPERTY_UNKNOWN)
+        {
+            // unknown properties are handled by %h_set
+            OverLoad(1);
+            return 0;
+        }
+
         freeAllocatedSingleString(pstProperty);
     }
 

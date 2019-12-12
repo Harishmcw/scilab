@@ -311,13 +311,12 @@ int callSetProperty(void* _pvCtx, int iObjUID, void* _pvData, int valueType, int
     {
         if (searchGetHashtable(getHashTable, (char*)propertyName) == NULL)
         {
-            Scierror(999, _("Unknown property: %s.\n"), propertyName);            
+             return SET_PROPERTY_UNKNOWN;
         }
         else
         {
             Scierror(999, _("Read-only property: %s.\n"), propertyName);                        
         }
-        return NULL;
     }
     return accessor(_pvCtx, iObjUID, _pvData, valueType, nbRow, nbCol);
 }

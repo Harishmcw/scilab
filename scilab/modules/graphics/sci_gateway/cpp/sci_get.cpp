@@ -20,6 +20,7 @@
 #include "graphichandle.hxx"
 #include "overload.hxx"
 #include "string.hxx"
+#include "context.hxx"
 
 extern "C"
 {
@@ -36,6 +37,7 @@ extern "C"
 #include "getConsoleIdentifier.h"
 #include "GetScreenProperty.h"
 #include "FigureList.h"
+#include "getHandleProperty.h"
 }
 /*--------------------------------------------------------------------------*/
 
@@ -247,14 +249,16 @@ types::Function::ReturnValue sci_get(types::typed_list &in, int _iRetCount, type
         pOut = (types::InternalType*)callGetProperty(NULL, 0, pstProperty);
     }
 
+    FREE(pstProperty);
+
     if (pOut == NULL)
     {
-        /* An error has occurred */
-        FREE(pstProperty);
-        return types::Function::Error;
+        /* An error has occurred (property does not exist for the given handle, likely).
+        We further delegate user overloaded properties */
+        return Overload::call(L"%h_get", in, _iRetCount, out);
     }
 
     out.push_back(pOut);
-    FREE(pstProperty);
     return types::Function::OK;
 }
+

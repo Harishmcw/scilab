@@ -1,6 +1,7 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 // Copyright (C) INRIA
 // Copyright (C) 2012 - 2016 - Scilab Enterprises
+// Copyright (C) 2019 - Stéphane MOTTELET
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -14,13 +15,25 @@ function out_vect = %h_get(varargin)
     out_vect = [];
     if (size(varargin) == 2)
         hdl = varargin(1)
-        str = varargin(2)
-        for i=1:size(hdl,"*")
-            out_vect = [out_vect ; get(hdl(i),str)]
+        prop = varargin(2)
+        nh = size(hdl, "*");
+        if nh == 1
+            // scalar handle and unknown property -> looking
+            // for overloaded handle/property user overload
+            hdlType = get(hdl, "type");
+            getCmd = msprintf("%%%get_%s_%s_property(hdl, prop)", convstr(hdlType), convstr(prop))
+            [out_vect, iErr] = evstr(getCmd)
+            if iErr
+                msg = _("%s: Unknown property: %s for ''%s'' handles.\n");
+                error(msprintf(msg, "get", prop, hdlType))
+            end
+        else
+            for i=1:nh
+                out_vect = [out_vect ; get(hdl(i), prop)]
+            end
         end
-
     elseif (size(varargin) == 1)
-        str = varargin(1)
-        out_vect = get(str)
+        prop = varargin(1)
+        out_vect = get(prop)
     end
 endfunction

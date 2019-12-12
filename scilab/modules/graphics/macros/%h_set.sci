@@ -2,6 +2,7 @@
 // Copyright (C) INRIA
 // Copyright (C) 2012 - 2016 - Scilab Enterprises
 // Copyright (C) 2018 - Samuel GOUGEON
+// Copyright (C) 2019 - Stéphane MOTTELET
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -26,8 +27,14 @@ function hdl = %h_set(varargin)
             prop = varargin(i);
             rhs = varargin(i+1);
             if nh==1
-                // scalar handle => direct assignment
-                hdl(prop) = rhs;
+                // scalar handle and unknown property -> looking
+                // for overloaded handle/property user overload
+                hdlType = get(hdl,"type");
+                setCmd = msprintf("%%%set_%s_%s_property(hdl, prop, rhs)", convstr(hdlType), convstr(prop))
+                if execstr(setCmd)
+                    msg = _("%s: Unknown property: %s for ''%s'' handles.\n");
+                    error(msprintf(msg, "set", prop, hdlType))
+                end
             else
                 // array of handles
                 RHSsize = size(rhs);

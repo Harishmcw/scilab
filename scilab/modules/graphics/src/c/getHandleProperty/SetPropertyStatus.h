@@ -24,6 +24,7 @@
 
 /**
  * define the diffrent type of return for a set function :
+ * - SET_PROPERTY_UNKNOWN when the property does not exist for the given handle
  * - SET_PROPERTY_ERROR when an error occurred during the set
  * - SET_PROPERTY_UNCHANGED when the property was already set to the value,
  *   then nothing should be done
@@ -31,6 +32,7 @@
  */
 typedef enum
 {
+    SET_PROPERTY_UNKNOWN   = -2,
     SET_PROPERTY_ERROR     = -1,
     SET_PROPERTY_SUCCEED   =  0 ,
     SET_PROPERTY_UNCHANGED =  1
