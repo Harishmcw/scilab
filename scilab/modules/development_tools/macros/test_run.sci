@@ -38,6 +38,7 @@ function test_run_result = test_run(varargin)
     status.totalTime              = 0;
     status.list                   = [];
 
+    params.parallel               = %f;
     params.longtime               = %f;
     params.wanted_mode            = "";
     params.error_output           = "check";
@@ -165,7 +166,7 @@ function test_run_result = test_run(varargin)
             params.tests_mat    = [];
             params.moduleName   =  module_list(i);
 
-            result              = test_module(params);
+            result              = my_test_module(params);
 
             if params.reference <> "list" then
                 status.detailled_failures   = [status.detailled_failures; result.detailled_failures];
@@ -206,7 +207,7 @@ function test_run_result = test_run(varargin)
             params.tests_mat    = [];
             params.moduleName   =  module_mat(i);
 
-            result              = test_module(params);
+            result              = my_test_module(params);
 
             status.test_count   = status.test_count + result.test_count;
             if params.reference <> "list" then
@@ -244,7 +245,7 @@ function test_run_result = test_run(varargin)
             return;
         end
 
-        result = test_module(params);
+        result = my_test_module(params);
 
         if params.reference <> "list" then
             status.totalTime            = result.totalTime;
@@ -325,7 +326,10 @@ endfunction
 
 
 
-function status = test_module(_params)
+function status = my_test_module(_params)
+
+    t0=getdate()
+
     name = splitModule(_params.moduleName);
 
     if with_module(name(1)) then
@@ -440,7 +444,51 @@ function status = test_module(_params)
     if isdef("Autoloaded", "l") & ~Autoloaded
         atomsAutoloadAdd(name(1))
     end
+
     tic();
+    // generate test files and generic command
+
+    cmd = [];
+    for i = 1:test_count
+        [a_cmd, result(i), sciarg(i), error_output(i), reference(i), path_dia_ref(i)] = test_single_pass_1(_params, tests(i,1), tests(i,2));
+        if ~isempty(a_cmd) && isempty(cmd)
+            cmd = a_cmd
+        end
+    end
+
+    tests_to_run = find(list2vec(result.id) == 0);
+
+    if ~isempty(tests_to_run)
+
+        //build parallel call
+
+        testnamespath = fullfile(TMPDIR,"testnames");
+        modeargpath = fullfile(TMPDIR,"modearg");
+        logpath = fullfile(TMPDIR,"testlog");
+        deletefile(logpath)
+
+        mputl(tests(tests_to_run,2), testnamespath)
+        mputl(sciarg(tests_to_run), modeargpath)
+
+        parallel_cmd = msprintf("parallel --link -a %s -a %s  --joblog %s eval %s", testnamespath, modeargpath, logpath, cmd);
+
+        result_cmd = host(parallel_cmd)
+
+
+        logmat = csvRead(logpath,ascii(9))
+        logmat = logmat(2:$, :)
+        [dummy, idx] = gsort(logmat(:,1),"g","i")
+        logmat = logmat(idx,:)
+
+        k = 1;
+        for i = tests_to_run
+            result(i).exitCode = logmat(k,7);
+            result(i) = test_single_pass2(result(i), _params, tests(i,1),tests(i,2), error_output(i), reference(i), path_dia_ref(i));
+            k = k+1;
+        end
+
+    end
+
     for i = 1:test_count
         printf("   %03d/%03d - ",i, test_count);
 
@@ -462,53 +510,48 @@ function status = test_module(_params)
             printf(".");
         end
 
-        elapsedTimeBefore=toc();
-        result = test_single(_params, tests(i,1), tests(i,2));
-        elapsedTimeAfter=toc();
-
-
         testsuite.tests = testsuite.tests + 1
 
         testsuite.testcase(i).name=tests(i,2);
-        testsuite.testcase(i).time=elapsedTimeAfter-elapsedTimeBefore;
-        testsuite.testcase(i).skipped=(result.id >= 10) & (result.id < 20);
+        testsuite.testcase(i).time=0;
+        testsuite.testcase(i).skipped=(result(i).id >= 10) & (result(i).id < 20);
 
-        if result.id == 0 then
+        if result(i).id == 0 then
             printf("passed\n");
             test_passed_count = test_passed_count + 1;
         else
-            msg = sprintf(result.message);
+            msg = sprintf(result(i).message);
             printf("%s \n", msg(1));
             for kline = 2:size(msg, "*")
                 printf(part(" ", 1:62) + "%s \n", msg(2));
             end
 
-            if result.id < 10 then
+            if result(i).id < 10 then
                 //failed
                 test_failed_count = test_failed_count + 1;
                 detailled_failures = [ detailled_failures ; sprintf("   TEST : [%s] %s", _params.moduleName, tests(i,2))];
-                detailled_failures = [ detailled_failures ; sprintf("   %s", result.message) ];
-                detailled_failures = [ detailled_failures ; result.details ];
+                detailled_failures = [ detailled_failures ; sprintf("   %s", result(i).message) ];
+                detailled_failures = [ detailled_failures ; result(i).details ];
                 detailled_failures = [ detailled_failures ; "" ];
 
                 testsuite.errors = testsuite.errors + 1
-                testsuite.testcase(i).failure.type=result.message
-                testsuite.testcase(i).failure.content=result.details
+                testsuite.testcase(i).failure.type=result(i).message
+                testsuite.testcase(i).failure.content=result(i).details
 
-            elseif (result.id >= 10) & (result.id < 20) then
+            elseif (result(i).id >= 10) & (result(i).id < 20) then
                 // skipped
                 test_skipped_count = test_skipped_count + 1;
             end
         end
 
-        if ~isempty(result.warning) then
-            warning(result.warning);
+        if ~isempty(result(i).warning) then
+            warning(result(i).warning);
         end
+
     end
 
-    status.totalTime = toc();
-
-    testsuite.time=status.totalTime;
+    testsuite.time=etime(getdate(),t0);
+    status.totalTime=testsuite.time;
 
     if isdef("Autoloaded", "l") & ~Autoloaded
         atomsAutoloadDel(name(1))
@@ -525,9 +568,10 @@ function status = test_module(_params)
     status.testsuite   = testsuite;
 endfunction
 
-function status = test_single(_module, _testPath, _testName)
+function [test_cmd, status, sci_arg, error_output, reference, path_dia_ref] = test_single_pass_1(_module, _testPath, _testName)
     //option flag
-
+test_cmd=""
+sci_arg=""
     skip          = %F;
     interactive   = %F;
     notyetfixed   = %F;
@@ -552,6 +596,10 @@ function status = test_single(_module, _testPath, _testName)
     tmp_err     = pathconvert( TMPDIR + "/" + _testName + ".err", %F);
     path_dia    = pathconvert( TMPDIR + "/" + _testName + ".dia", %F);
     tmp_prof    = pathconvert( TMPDIR + "/" + _testName + ".prof", %F);
+
+    tmp_tst_arg     = pathconvert( TMPDIR + "/{1}.tst", %F);
+    tmp_res_arg     = pathconvert( TMPDIR + "/{1}.res", %F);
+    tmp_err_arg     = pathconvert( TMPDIR + "/{1}.err", %F);
 
     path_dia_ref  = _testPath + _testName + ".dia.ref";
     // Reference file management OS by OS
@@ -583,6 +631,7 @@ function status = test_single(_module, _testPath, _testName)
 
     //output structure
     status.id = 0;
+    status.exiCode = 0;
     status.message = "";
     status.details = "";
     status.warning = "";
@@ -863,11 +912,13 @@ function status = test_single(_module, _testPath, _testName)
         end
     else
         if (isdir(_module.moduleName) & isfile(loader_path))
-            test_cmd = "( " + valgrind_opt + " " + SCI_BIN + "/bin/scilab " + mode_arg + " " + language_arg + SCI_ARGS + "-e ""exec(''" + loader_path + "'');exec(''" + tmp_tst +"'');""" + " > " + tmp_res + " ) 2> " + tmp_err;
+            test_cmd = """" + valgrind_opt + " " + SCI_BIN + "/bin/scilab {2} -e ""exec(''" + loader_path + "'');exec(''" + tmp_tst_arg +"'');" + " > " + tmp_res_arg + " 2> " + tmp_err_arg + """";
         else
-            test_cmd = "( " + valgrind_opt + " " + prefix_bin + " " + SCI_BIN + "/bin/scilab " + mode_arg + " " + language_arg + SCI_ARGS + " -f " + tmp_tst + " > " + tmp_res + " ) 2> " + tmp_err;
+            test_cmd = """" + valgrind_opt + " " + prefix_bin + " " + SCI_BIN + "/bin/scilab {2}  -f " + tmp_tst_arg + " > " + tmp_res_arg + "  2> " + tmp_err_arg + """";
         end
     end
+
+    sci_arg = msprintf("%s %s %s", mode_arg, language_arg, SCI_ARGS) ;
 
     //clean previous tmp files
     if isfile(tmp_tst) then
@@ -889,13 +940,25 @@ function status = test_single(_module, _testPath, _testName)
     //create tmp test file
     mputl(sciFile, tmp_tst);
 
-    //execute test
-    returnStatus = host(test_cmd);
+end
+
+function status = test_single_pass2(status, _module, _testPath, _testName, error_output, reference, path_dia_ref)
+
+    //some paths
+    tmp_tst       = pathconvert( TMPDIR + "/" + _testName + ".tst", %F);
+    tmp_dia       = pathconvert( TMPDIR + "/" + _testName + ".dia.tmp", %F);
+    tmp_res       = pathconvert( TMPDIR + "/" + _testName + ".res", %F);
+    tmp_err       = pathconvert( TMPDIR + "/" + _testName + ".err", %F);
+    path_dia      = pathconvert( TMPDIR + "/" + _testName + ".dia", %F);
+    tmp_prof      = pathconvert( TMPDIR + "/" + _testName + ".prof", %F);
+    try_catch     = %f; // see comment about "dia(find(dia == '')) = [];" (~line 890)
+    testFile      = _testPath + _testName + ".tst";
+
     //Check return status
-    if (returnStatus <> 0)
+    if (status.exitCode <> 0)
         status.id = 5;
-        status.message = "failed: Slave Scilab exited with error code " + string(returnStatus);
-        if params.show_error then
+        status.message = "failed: Slave Scilab exited with error code " + string(status.exitCode);
+        if _params.show_error then
             tmp = mgetl(tmp_res)
             tmp(tmp=="") = []
             status.details = "   " + strsubst(..
