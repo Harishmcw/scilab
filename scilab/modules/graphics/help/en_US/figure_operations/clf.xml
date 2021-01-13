@@ -83,9 +83,9 @@
                         <listitem>
                             All menus whose figure.children handles are not hidden are deleted.
                             It is possible to protect them with
-                            <literal>set(get(0), "ShowHiddenHandles", "off")</literal>.
+                            <literal>set(0, "ShowHiddenHandles", "off")</literal>.
                             This then applies to all opened figures and forthcoming ones.
-                            See <link linkend="console_properties">ShowHiddenHandles</link>.
+                            See <link linkend="root_properties">ShowHiddenHandles</link>.
                         </listitem>
                         <listitem>
                             The message in the status bar of each figure is cleared.

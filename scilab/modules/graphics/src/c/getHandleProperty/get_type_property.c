@@ -79,6 +79,8 @@ static char *getTypeNameFromInt(int _iType)
             return "uicontextmenu";
         case __GO_CONSOLE__ :
             return "Console";
+        case __GO_ROOT__ :
+            return "Root";
         case __GO_SHOWHIDDENHANDLES__ :
             return "ShowHiddenHandles";
         case __GO_WAITBAR__ :

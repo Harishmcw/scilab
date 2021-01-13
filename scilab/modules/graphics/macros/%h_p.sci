@@ -1035,15 +1035,34 @@ function %h_p(h)
             end
             t($ + 1) = "Visible = " + sci2exp(h.visible);
 
+            // Root
+            // =====================================================================
+
+        case "Root"
+            t=[t;
+            "Children: "+fmtchildren(h.children)
+            "ShowHiddenHandles = "+sci2exp(h.showhiddenhandles)
+            "ShowHiddenProperties = "+sci2exp(h.showhiddenproperties)
+            "UseDeprecatedSkin = "+sci2exp(h.usedeprecatedskin)
+            "pointer_location = "+sci2exp(h.pointer_location)
+            "screensize_px = "+sci2exp(h.screensize_px)
+            "screensize_in = "+sci2exp(h.screensize_in)
+            "screensize_cm = "+sci2exp(h.screensize_cm)
+            "screensize_mm = "+sci2exp(h.screensize_mm)
+            "screensize_mm = "+sci2exp(h.screensize_mm)
+            "screensize_pt = "+sci2exp(h.screensize_pt)
+            "screensize_norm = "+sci2exp(h.screensize_norm)
+            "screendepth = "+sci2exp(h.screendepth)
+            "user_data = "+fmtuser_data(h.userdata)
+            "tag = "+sci2exp(h.tag)
+            ]
             // Console
             // =====================================================================
 
         case "Console"
             t=[t;
             "Children: "+fmtchildren(h.children)
-            "ShowHiddenHandles = "+sci2exp(h.showhiddenhandles)
-            "ShowHiddenProperties = "+sci2exp(h.showhiddenproperties)
-            "UseDeprecatedSkin = "+sci2exp(h.usedeprecatedskin)
+            "toolbar_visible = "+sci2exp(h.toolbar_visible)
             "user_data = "+fmtuser_data(h.userdata)
             "tag = "+sci2exp(h.tag)
             ]

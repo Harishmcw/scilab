@@ -38,6 +38,7 @@ import org.scilab.modules.commons.xml.XConfiguration;
 import org.scilab.modules.graphic_objects.graphicController.GraphicController;
 import org.scilab.modules.graphic_objects.graphicObject.GraphicObject.Type;
 import org.scilab.modules.graphic_objects.utils.MenuBarBuilder;
+import org.scilab.modules.graphic_objects.root.Root;
 import org.scilab.modules.gui.SwingView;
 import org.scilab.modules.gui.bridge.console.SwingScilabConsole;
 import org.scilab.modules.gui.bridge.tab.SwingScilabDockablePanel;
@@ -133,8 +134,8 @@ public class Scilab {
          * they must be set before creating GUI
          */
         setJOGLFlags();
-        /* Mode GUI */
-        if (mode == 2) {
+        /* Mode STD/GUI or NW */
+        if (mode == 2 || mode == 3) {
             SwingView.registerSwingView();
         }
 
@@ -199,7 +200,11 @@ public class Scilab {
             // Create a user config file if not already exists
             ConfigManager.createUserCopy();
 
-            Integer consoleId = GraphicController.getController().askObject(Type.JAVACONSOLE);
+            Integer rootId = GraphicController.getController().askObject(Type.ROOT);
+            Integer consoleId = GraphicController.getController().askObject(Type.CONSOLE);
+            GraphicController.getController().setGraphicObjectRelationship(rootId, consoleId);
+            Root.getRoot().setScilabMode(Root.ScilabMode.STD);
+
             MenuBarBuilder.buildConsoleMenuBar(consoleId);
 
             SwingScilabConsole sciConsole = ((SwingScilabConsole) ScilabConsole.getConsole().getAsSimpleConsole());
@@ -212,7 +217,8 @@ public class Scilab {
             if (mode == 3) { //NW
                 ConfigManager.createUserCopy();
             }
-            GraphicController.getController().askObject(Type.CONSOLE);
+            GraphicController.getController().askObject(Type.ROOT);
+            Root.getRoot().setScilabMode(Root.ScilabMode.NW);
         }
     }
 
