@@ -255,6 +255,11 @@ static void print_rules(const std::string& _parent, const double _value)
 
 %token ARGUMENTS        "arguments"
 
+%token CLASSDEF         "classdef"
+%token ENUMERATION      "enumeration"
+%token METHODS          "methods"
+%token PROPERTIES       "properties"
+
 %token IF               "if"
 %token THEN             "then"
 %token ELSE             "else"
@@ -361,6 +366,15 @@ static void print_rules(const std::string& _parent, const double _value)
 %type <t_list_var>          functionDeclarationReturns
 %type <t_list_var>          functionDeclarationArguments
 %type <t_list_var>          idList
+
+// Class Declaration
+%type <t_exp>               classDeclaration
+%type <t_list_exp>          enumerationDeclaration
+%type <t_list_exp>          enumerationBody
+%type <t_list_exp>          propertiesDeclaration
+%type <t_list_exp>          propertiesBody
+%type <t_list_exp>          methodsDeclaration
+%type <t_list_exp>          methodsBody
 
  // Variable Declaration
 %type <t_assign_exp>        variableDeclaration
@@ -545,6 +559,7 @@ SEMI                            { $$ = new LineBreakStr(); $$->bVerbose = false;
 /* Expression or Instruction : quite similar. */
 expression :
 functionDeclaration                         { $$ = $1; print_rules("expression", "functionDeclaration");}
+| classDeclaration                          { $$ = $1; print_rules("expression", "classDeclaration");}
 | functionCall            %prec TOPLEVEL    { $$ = $1; print_rules("expression", "functionCall");}
 | variableDeclaration                       { $$ = $1; print_rules("expression", "variableDeclaration");}
 | argumentsControl                          { $$ = $1; print_rules("expression", "argumentsControl");}
@@ -645,7 +660,6 @@ simpleFunctionCall              { $$ = $1; print_rules("functionCall", "simpleFu
 ** or extract cell values foo{arg1, arg2, arg3}
 */
 simpleFunctionCall :
-
 ID LPAREN functionArgs RPAREN       { $$ = new ast::CallExp(@$, *new ast::SimpleVar(@1, symbol::Symbol(*$1)), *$3); delete $1;print_rules("simpleFunctionCall", "ID LPAREN functionArgs RPAREN");}
 | ID LBRACE functionArgs RBRACE     { $$ = new ast::CellCallExp(@$, *new ast::SimpleVar(@1, symbol::Symbol(*$1)), *$3); delete $1;print_rules("simpleFunctionCall", "ID LBRACE functionArgs RBRACE");}
 | ID LPAREN RPAREN                  { $$ = new ast::CallExp(@$, *new ast::SimpleVar(@1, symbol::Symbol(*$1)), *new ast::exps_t); delete $1;print_rules("simpleFunctionCall", "ID LPAREN RPAREN");}
@@ -697,12 +711,85 @@ variable                                    {$$ = new ast::exps_t;$$->push_back(
 ;
 
 /*
+** -*- CLASS DECLARATION -*-
+*/
+/* How to declare a class */
+classDeclaration :
+CLASSDEF ID declarationBreak enumerationDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *new ast::exps_t, *new ast::exps_t); }
+| CLASSDEF ID declarationBreak enumerationDeclaration declarationBreak propertiesDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *new ast::exps_t); }
+| CLASSDEF ID declarationBreak enumerationDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *new ast::exps_t, *$6); }
+| CLASSDEF ID declarationBreak enumerationDeclaration declarationBreak propertiesDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *$8); }
+| CLASSDEF ID declarationBreak enumerationDeclaration declarationBreak methodsDeclaration declarationBreak propertiesDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$8, *$6); }
+| CLASSDEF ID declarationBreak propertiesDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *new ast::exps_t, *$4, *new ast::exps_t); }
+| CLASSDEF ID declarationBreak propertiesDeclaration declarationBreak enumerationDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$6, *$4, *new ast::exps_t); }
+| CLASSDEF ID declarationBreak propertiesDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *new ast::exps_t, *$4, *$6); }
+| CLASSDEF ID declarationBreak propertiesDeclaration declarationBreak enumerationDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$6, *$4, *$8); }
+| CLASSDEF ID declarationBreak propertiesDeclaration declarationBreak methodsDeclaration declarationBreak enumerationDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$8, *$4, *$6); }
+| CLASSDEF ID declarationBreak /* epsilon */ END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *new ast::exps_t, *new ast::exps_t, *new ast::exps_t); }
+;
+
+/*
+** -*- ENUMERATION DECLARATION -*-
+*/
+/* How to declare an enumeration */
+enumerationDeclaration :
+ENUMERATION declarationBreak enumerationBody END { $$ = $3; }
+;
+
+/*
+** -*- ENUMERATION BODY -*-
+*/
+/* How to declare a enumeration content */
+enumerationBody :
+enumerationBody ID declarationBreak { $$ = $1; $$->push_back(new ast::SimpleVar(@2, symbol::Symbol(*$2))); }
+| enumerationBody simpleFunctionCall declarationBreak { $$ = $1; $$->push_back($2); }
+| ID declarationBreak { $$ = new ast::exps_t; $$->push_back(new ast::SimpleVar(@1, symbol::Symbol(*$1))); }
+| simpleFunctionCall declarationBreak { $$ = new ast::exps_t; $$->push_back($1); }
+;
+
+/*
+** -*- PROPERTIES DECLARATION -*-
+*/
+/* How to declare properties */
+propertiesDeclaration :
+PROPERTIES declarationBreak propertiesBody END { $$ = $3; }
+;
+
+/*
+** -*- PROPERTIES BODY -*-
+*/
+/* How to declare properties content */
+propertiesBody :
+propertiesBody ID declarationBreak { $$ = $1; $$->push_back(new ast::SimpleVar(@2, symbol::Symbol(*$2))); }
+//| propertiesBody simpleFunctionCall declarationBreak { $$ = $1; $$->push_back($2); }
+| ID declarationBreak { $$ = new ast::exps_t; $$->push_back(new ast::SimpleVar(@1, symbol::Symbol(*$1))); }
+//| simpleFunctionCall declarationBreak { $$ = new ast::exps_t; $$->push_back($1); }
+;
+
+/*
+** -*- METHODS DECLARATION -*-
+*/
+/* How to declare methods */
+methodsDeclaration :
+METHODS declarationBreak methodsBody END { $$ = $3; }
+;
+
+/*
+** -*- METHODS BODY -*-
+*/
+/* How to declare methods content */
+methodsBody :
+methodsBody functionDeclaration declarationBreak { $$ = $1; $$->push_back($2); print_rules("methodsBody", "methodsBody functionDeclaration declarationBreak"); }
+| functionDeclaration declarationBreak { $$ = new ast::exps_t; $$->push_back($1); print_rules("methodsBody", "functionDeclaration declarationBreak"); }
+;
+
+/*
 ** -*- FUNCTION DECLARATION -*-
 */
 /* How to declare a function */
 functionDeclaration :
-FUNCTION ID ASSIGN ID functionDeclarationArguments functionDeclarationBreak functionBody endfunction {
-                  print_rules("functionDeclaration", "FUNCTION ID ASSIGN ID functionDeclarationArguments functionDeclarationBreak functionBody endfunction");
+FUNCTION ID ASSIGN ID functionDeclarationArguments declarationBreak functionBody endfunction {
+                  print_rules("functionDeclaration", "FUNCTION ID ASSIGN ID functionDeclarationArguments declarationBreak functionBody endfunction");
                   ast::exps_t* tmp = new ast::exps_t;
                   tmp->push_back(new ast::SimpleVar(@2, symbol::Symbol(*$2)));
                   $$ = new ast::FunctionDec(@$,
@@ -713,8 +800,8 @@ FUNCTION ID ASSIGN ID functionDeclarationArguments functionDeclarationBreak func
                   delete $2;
                   delete $4;
                 }
-| FUNCTION LBRACK functionDeclarationReturns RBRACK ASSIGN ID functionDeclarationArguments functionDeclarationBreak functionBody endfunction {
-                  print_rules("functionDeclaration", "FUNCTION LBRACK functionDeclarationReturns RBRACK ASSIGN ID functionDeclarationArguments functionDeclarationBreak functionBody endfunction");
+| FUNCTION LBRACK functionDeclarationReturns RBRACK ASSIGN ID functionDeclarationArguments declarationBreak functionBody endfunction {
+                  print_rules("functionDeclaration", "FUNCTION LBRACK functionDeclarationReturns RBRACK ASSIGN ID functionDeclarationArguments declarationBreak functionBody endfunction");
                   $$ = new ast::FunctionDec(@$,
                                 symbol::Symbol(*$6),
                                 *new ast::ArrayListVar(@7, *$7),
@@ -722,8 +809,8 @@ FUNCTION ID ASSIGN ID functionDeclarationArguments functionDeclarationBreak func
                                 *$9);
                   delete $6;
                 }
-| FUNCTION LBRACK RBRACK ASSIGN ID functionDeclarationArguments functionDeclarationBreak functionBody endfunction {
-                  print_rules("functionDeclaration", "FUNCTION LBRACK RBRACK ASSIGN ID functionDeclarationArguments functionDeclarationBreak functionBody endfunction");
+| FUNCTION LBRACK RBRACK ASSIGN ID functionDeclarationArguments declarationBreak functionBody endfunction {
+                  print_rules("functionDeclaration", "FUNCTION LBRACK RBRACK ASSIGN ID functionDeclarationArguments declarationBreak functionBody endfunction");
                   ast::exps_t* tmp = new ast::exps_t;
                   $$ = new ast::FunctionDec(@$,
                                 symbol::Symbol(*$5),
@@ -732,8 +819,8 @@ FUNCTION ID ASSIGN ID functionDeclarationArguments functionDeclarationBreak func
                                 *$8);
                   delete $5;
                 }
-| FUNCTION ID functionDeclarationArguments functionDeclarationBreak functionBody endfunction {
-                  print_rules("functionDeclaration", "FUNCTION ID functionDeclarationArguments functionDeclarationBreak functionBody endfunction");
+| FUNCTION ID functionDeclarationArguments declarationBreak functionBody endfunction {
+                  print_rules("functionDeclaration", "FUNCTION ID functionDeclarationArguments declarationBreak functionBody endfunction");
                   ast::exps_t* tmp = new ast::exps_t;
                   $$ = new ast::FunctionDec(@$,
                                 symbol::Symbol(*$2),
@@ -802,15 +889,15 @@ idList COMMA ID {
 ;
 
 /*
-** -*- FUNCTION DECLARATION BREAK -*-
+** -*- DECLARATION BREAK -*-
 */
-/* Fake Rule : How can we be sure this is the 'function' prototype ending */
-functionDeclarationBreak :
-lineEnd         { /* !! Do Nothing !! */ print_rules("functionDeclarationBreak", "lineEnd");}
-| SEMI          { /* !! Do Nothing !! */ print_rules("functionDeclarationBreak", "SEMI");}
-| SEMI EOL      { /* !! Do Nothing !! */ print_rules("functionDeclarationBreak", "SEMI EOL");}
-| COMMA         { /* !! Do Nothing !! */ print_rules("functionDeclarationBreak", "COMMA");}
-| COMMA EOL     { /* !! Do Nothing !! */ print_rules("functionDeclarationBreak", "COMMA EOL");}
+/* Fake Rule : How can we be sure this is the 'function'/'class'/'enumeration' prototype ending */
+declarationBreak :
+lineEnd         { /* !! Do Nothing !! */ print_rules("declarationBreak", "lineEnd");}
+| SEMI          { /* !! Do Nothing !! */ print_rules("declarationBreak", "SEMI");}
+| SEMI EOL      { /* !! Do Nothing !! */ print_rules("declarationBreak", "SEMI EOL");}
+| COMMA         { /* !! Do Nothing !! */ print_rules("declarationBreak", "COMMA");}
+| COMMA EOL     { /* !! Do Nothing !! */ print_rules("declarationBreak", "COMMA EOL");}
 ;
 
 /*

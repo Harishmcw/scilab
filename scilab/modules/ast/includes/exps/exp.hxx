@@ -260,6 +260,7 @@ public:
         VARDEC,
         FUNCTIONDEC,
         ARGUMENTDEC,
+        CLASSDEC,
         LISTEXP
     };
 
@@ -341,6 +342,8 @@ public:
                 return L"FunctionDec";
             case ARGUMENTDEC:
                 return L"ArgumentDec";
+            case CLASSDEC:
+                return L"ClassDec";
             case LISTEXP:
                 return L"ListExp";
             default:

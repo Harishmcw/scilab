@@ -795,6 +795,11 @@ void CodePrinterVisitor::visit(const ast::ArgumentDec & e)
     /* FIXME : Implement CodePrinterVisitor for ArgumentDec */
 }
 
+void CodePrinterVisitor::visit(const ast::ClassDec & e)
+{
+    /* FIXME : Implement CodePrinterVisitor for ClassDec */
+}
+
 void CodePrinterVisitor::visit(const ast::ListExp & e)
 {
     printer.handleExpStart(&e);

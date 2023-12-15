@@ -1335,6 +1335,12 @@ void RunVisitorT<T>::visitprivate(const ArgumentDec & e)
 }
 
 template <class T>
+void RunVisitorT<T>::visitprivate(const ClassDec & e)
+{
+    /* FIXME: Implement Run Visitor for ClassDec */
+}
+
+template <class T>
 void RunVisitorT<T>::visitprivate(const ListExp &e)
 {
     CoverageInstance::invokeAndStartChrono((void*)&e);

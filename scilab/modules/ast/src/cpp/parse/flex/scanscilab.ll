@@ -192,6 +192,46 @@ assign			"="
     return scan_throw(BOOLFALSE);
 }
 
+<INITIAL,BEGINID>"classdef"    {
+  if (last_token != DOT)
+    {
+        ParserSingleInstance::pushControlStatus(Parser::WithinClassdef);
+    }
+    DEBUG("BEGIN(INITIAL)");
+    BEGIN(INITIAL);
+    return scan_throw(CLASSDEF);
+}
+
+<INITIAL,BEGINID>"enumeration"    {
+  if (last_token != DOT)
+    {
+        ParserSingleInstance::pushControlStatus(Parser::WithinEnumeration);
+    }
+    DEBUG("BEGIN(INITIAL)");
+    BEGIN(INITIAL);
+    return scan_throw(ENUMERATION);
+}
+
+<INITIAL,BEGINID>"properties"    {
+  if (last_token != DOT)
+    {
+        ParserSingleInstance::pushControlStatus(Parser::WithinProperties);
+    }
+    DEBUG("BEGIN(INITIAL)");
+    BEGIN(INITIAL);
+    return scan_throw(PROPERTIES);
+}
+
+<INITIAL,BEGINID>"methods"    {
+  if (last_token != DOT)
+    {
+        ParserSingleInstance::pushControlStatus(Parser::WithinMethods);
+    }
+    DEBUG("BEGIN(INITIAL)");
+    BEGIN(INITIAL);
+    return scan_throw(METHODS);
+}
+
 <INITIAL,BEGINID>"arguments"    {
   if (last_token != DOT)
     {
@@ -1490,6 +1530,8 @@ std::string token_to_string(int token)
         case CASE :                  str = "CASE";
                                      break;
         case CATCH :                 str = "CATCH";
+                                     break;
+        case CLASSDEF :              str = "CLASSDEF";
                                      break;
         case COLON :                 str = "COLON";
                                      break;

@@ -101,42 +101,46 @@ extern int yydebug;
     OROR = 302,                    /* "||"  */
     ASSIGN = 303,                  /* "="  */
     ARGUMENTS = 304,               /* "arguments"  */
-    IF = 305,                      /* "if"  */
-    THEN = 306,                    /* "then"  */
-    ELSE = 307,                    /* "else"  */
-    ELSEIF = 308,                  /* "elseif"  */
-    END = 309,                     /* "end"  */
-    SELECT = 310,                  /* "select"  */
-    SWITCH = 311,                  /* "switch"  */
-    CASE = 312,                    /* "case"  */
-    OTHERWISE = 313,               /* "otherwise"  */
-    FUNCTION = 314,                /* "function"  */
-    ENDFUNCTION = 315,             /* "endfunction"  */
-    FOR = 316,                     /* "for"  */
-    WHILE = 317,                   /* "while"  */
-    DO = 318,                      /* "do"  */
-    BREAK = 319,                   /* "break"  */
-    CONTINUE = 320,                /* "continue"  */
-    TRY = 321,                     /* "try"  */
-    CATCH = 322,                   /* "catch"  */
-    RETURN = 323,                  /* "return"  */
-    FLEX_ERROR = 324,              /* FLEX_ERROR  */
-    STR = 325,                     /* "string"  */
-    ID = 326,                      /* "identifier"  */
-    VARINT = 327,                  /* "integer"  */
-    VARFLOAT = 328,                /* "float"  */
-    NUM = 329,                     /* "number"  */
-    PATH = 330,                    /* "path"  */
-    COMMENT = 331,                 /* "line comment"  */
-    BLOCKCOMMENT = 332,            /* "block comment"  */
-    TOPLEVEL = 333,                /* TOPLEVEL  */
-    HIGHLEVEL = 334,               /* HIGHLEVEL  */
-    UPLEVEL = 335,                 /* UPLEVEL  */
-    LISTABLE = 336,                /* LISTABLE  */
-    CONTROLBREAK = 337,            /* CONTROLBREAK  */
-    UMINUS = 338,                  /* UMINUS  */
-    UPLUS = 339,                   /* UPLUS  */
-    FUNCTIONCALL = 340             /* FUNCTIONCALL  */
+    CLASSDEF = 305,                /* "classdef"  */
+    ENUMERATION = 306,             /* "enumeration"  */
+    METHODS = 307,                 /* "methods"  */
+    PROPERTIES = 308,              /* "properties"  */
+    IF = 309,                      /* "if"  */
+    THEN = 310,                    /* "then"  */
+    ELSE = 311,                    /* "else"  */
+    ELSEIF = 312,                  /* "elseif"  */
+    END = 313,                     /* "end"  */
+    SELECT = 314,                  /* "select"  */
+    SWITCH = 315,                  /* "switch"  */
+    CASE = 316,                    /* "case"  */
+    OTHERWISE = 317,               /* "otherwise"  */
+    FUNCTION = 318,                /* "function"  */
+    ENDFUNCTION = 319,             /* "endfunction"  */
+    FOR = 320,                     /* "for"  */
+    WHILE = 321,                   /* "while"  */
+    DO = 322,                      /* "do"  */
+    BREAK = 323,                   /* "break"  */
+    CONTINUE = 324,                /* "continue"  */
+    TRY = 325,                     /* "try"  */
+    CATCH = 326,                   /* "catch"  */
+    RETURN = 327,                  /* "return"  */
+    FLEX_ERROR = 328,              /* FLEX_ERROR  */
+    STR = 329,                     /* "string"  */
+    ID = 330,                      /* "identifier"  */
+    VARINT = 331,                  /* "integer"  */
+    VARFLOAT = 332,                /* "float"  */
+    NUM = 333,                     /* "number"  */
+    PATH = 334,                    /* "path"  */
+    COMMENT = 335,                 /* "line comment"  */
+    BLOCKCOMMENT = 336,            /* "block comment"  */
+    TOPLEVEL = 337,                /* TOPLEVEL  */
+    HIGHLEVEL = 338,               /* HIGHLEVEL  */
+    UPLEVEL = 339,                 /* UPLEVEL  */
+    LISTABLE = 340,                /* LISTABLE  */
+    CONTROLBREAK = 341,            /* CONTROLBREAK  */
+    UMINUS = 342,                  /* UMINUS  */
+    UPLUS = 343,                   /* UPLUS  */
+    FUNCTIONCALL = 344             /* FUNCTIONCALL  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -192,42 +196,46 @@ extern int yydebug;
 #define OROR 302
 #define ASSIGN 303
 #define ARGUMENTS 304
-#define IF 305
-#define THEN 306
-#define ELSE 307
-#define ELSEIF 308
-#define END 309
-#define SELECT 310
-#define SWITCH 311
-#define CASE 312
-#define OTHERWISE 313
-#define FUNCTION 314
-#define ENDFUNCTION 315
-#define FOR 316
-#define WHILE 317
-#define DO 318
-#define BREAK 319
-#define CONTINUE 320
-#define TRY 321
-#define CATCH 322
-#define RETURN 323
-#define FLEX_ERROR 324
-#define STR 325
-#define ID 326
-#define VARINT 327
-#define VARFLOAT 328
-#define NUM 329
-#define PATH 330
-#define COMMENT 331
-#define BLOCKCOMMENT 332
-#define TOPLEVEL 333
-#define HIGHLEVEL 334
-#define UPLEVEL 335
-#define LISTABLE 336
-#define CONTROLBREAK 337
-#define UMINUS 338
-#define UPLUS 339
-#define FUNCTIONCALL 340
+#define CLASSDEF 305
+#define ENUMERATION 306
+#define METHODS 307
+#define PROPERTIES 308
+#define IF 309
+#define THEN 310
+#define ELSE 311
+#define ELSEIF 312
+#define END 313
+#define SELECT 314
+#define SWITCH 315
+#define CASE 316
+#define OTHERWISE 317
+#define FUNCTION 318
+#define ENDFUNCTION 319
+#define FOR 320
+#define WHILE 321
+#define DO 322
+#define BREAK 323
+#define CONTINUE 324
+#define TRY 325
+#define CATCH 326
+#define RETURN 327
+#define FLEX_ERROR 328
+#define STR 329
+#define ID 330
+#define VARINT 331
+#define VARFLOAT 332
+#define NUM 333
+#define PATH 334
+#define COMMENT 335
+#define BLOCKCOMMENT 336
+#define TOPLEVEL 337
+#define HIGHLEVEL 338
+#define UPLEVEL 339
+#define LISTABLE 340
+#define CONTROLBREAK 341
+#define UMINUS 342
+#define UPLUS 343
+#define FUNCTIONCALL 344
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED

@@ -110,6 +110,7 @@ private:
     void visit(const ast::AssignListExp & e);
     void visit(const ast::VarDec & e);
     void visit(const ast::ArgumentDec & e);
+    void visit(const ast::ClassDec & e);
 };
 
 } // namespace slint
