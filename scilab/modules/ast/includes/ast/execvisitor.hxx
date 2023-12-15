@@ -209,6 +209,11 @@ protected:
         visitprivate(e);
     }
 
+    void visit (const ClassDec &e)
+    {
+        visitprivate(e);
+    }
+
     void visit(const ListExp &e)
     {
         visitprivate(e);

@@ -85,6 +85,7 @@ public :
     virtual void visit (const VarDec  &e);
     virtual void visit (const FunctionDec  &e);
     virtual void visit (const ArgumentDec  &e);
+    virtual void visit (const ClassDec  &e);
     virtual void visit(const ListExp &e);
 
     /*-------------.

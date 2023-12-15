@@ -82,6 +82,7 @@ class CellExp;
 class VarDec;
 class FunctionDec;
 class ArgumentDec;
+class ClassDec;
 
 // Type dedicated Exp
 class ListExp;

@@ -1142,6 +1142,74 @@ void PrintVisitor::visit (const ArgumentDec  &e)
     *ostr << std::endl;
 }
 
+void PrintVisitor::visit (const ClassDec  &e)
+{
+    this->apply_indent();
+    *ostr << SCI_CLASSDEF;
+    *ostr << L" " << e.getSymbol().getName() << std::endl;
+    
+    ast::exps_t exps = e.getEnumeration();
+    if (exps.size() > 0)
+    {
+        ++indent;
+        this->apply_indent();
+        *ostr << SCI_ENUMERATION << std::endl;
+        ++indent;
+        for (exps_t::const_iterator it = exps.begin(); it != exps.end(); ++it)
+        {
+            this->apply_indent();
+            (*it)->accept(*this);
+            *ostr << std::endl;
+
+        }
+        --indent;
+        this->apply_indent();
+        *ostr << SCI_ENUMERATION_END << std::endl;
+        --indent;
+    }
+
+    exps = e.getProperties();
+    if (exps.size() > 0)
+    {
+        ++indent;
+        this->apply_indent();
+        *ostr << SCI_PROPERTIES << std::endl;
+        ++indent;
+        for (exps_t::const_iterator it = exps.begin(); it != exps.end(); ++it)
+        {
+            this->apply_indent();
+            (*it)->accept(*this);
+            *ostr << std::endl;
+        }
+        --indent;
+        this->apply_indent();
+        *ostr << SCI_PROPERTIES_END << std::endl;
+        --indent;
+    }
+
+    exps = e.getMethods();
+    if (exps.size() > 0)
+    {
+        ++indent;
+        this->apply_indent();
+        *ostr << SCI_METHODS << std::endl;
+        ++indent;
+        for (exps_t::const_iterator it = exps.begin(); it != exps.end(); ++it)
+        {
+            this->apply_indent();
+            (*it)->accept(*this);
+            *ostr << std::endl;
+        }
+        --indent;
+        this->apply_indent();
+        *ostr << SCI_METHODS_END << std::endl;
+        --indent;
+    }
+
+    this->apply_indent();
+    *ostr << SCI_CLASSDEF_END << std::endl; 
+}
+
 /** \} */
 
 /** \name Visit Type dedicated Expressions related node.

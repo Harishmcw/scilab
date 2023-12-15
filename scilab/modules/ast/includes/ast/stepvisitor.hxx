@@ -216,6 +216,11 @@ class EXTERN_AST StepVisitor : public RunVisitorT<StepVisitor>
         visitprivate(e);
     }
 
+    void visit (const ClassDec &e)
+    {
+        visitprivate(e);
+    }
+
     void visit(const ListExp &e)
     {
         visitprivate(e);
