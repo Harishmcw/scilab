@@ -1508,11 +1508,11 @@ function exportToXUnitFormat(exportToFile, testsuites)
 
     root = xmlElement(doc, "testsuites");
 
-    properties = xmlElement(doc,"properties");
+    xmlProperties = xmlElement(doc,"properties");
     branchProperty = xmlElement(doc, "property");
     branchProperty.attributes.name = "branch";
     branchProperty.attributes.value = branch;
-    properties.children(1) = branchProperty;
+    xmlProperties.children(1) = branchProperty;
 
     for i=1:size(testsuites, "*") // Export module by module
         module = testsuites(i);
@@ -1560,7 +1560,7 @@ function exportToXUnitFormat(exportToFile, testsuites)
             end
         end
         
-        testsuite.children(length(testsuite.children)+1) = properties;
+        testsuite.children(length(testsuite.children)+1) = xmlProperties;
 
         if appendIntoFile then
             // We will add the new elements into 'testsuites'
