@@ -42,14 +42,16 @@ public:
     */
     ClassDec (const Location& location,
                  symbol::Symbol name,
+                 exps_t& superclasses,
                  exps_t& enumeration,
                  exps_t& properties,
                  exps_t& methods)
         : Dec (location),
           _name (name),
-          _enumeration(enumeration),
-          _properties(properties),
-          _methods(methods)
+          _superclasses (superclasses),
+          _enumeration (enumeration),
+          _properties (properties),
+          _methods (methods)
     {
     }
 
@@ -59,6 +61,11 @@ public:
 
     virtual ClassDec* clone()
     {
+        exps_t newSuperClasses;
+        for (exps_t::const_iterator it = _superclasses.begin(); it != _superclasses.end(); ++it)
+        {
+            newSuperClasses.push_back(*it);
+        }
         exps_t newEnumeration;
         for (exps_t::const_iterator it = _enumeration.begin(); it != _enumeration.end(); ++it)
         {
@@ -74,7 +81,7 @@ public:
         {
             newProperties.push_back(*it);
         }
-        ClassDec* cloned = new ClassDec(getLocation(), getSymbol(), newEnumeration, newProperties, newMethods);
+        ClassDec* cloned = new ClassDec(getLocation(), getSymbol(), newSuperClasses, newEnumeration, newProperties, newMethods);
         return cloned;
     }
 
@@ -97,6 +104,16 @@ public:
     const symbol::Symbol & getSymbol(void) const
     {
         return _name;
+    }
+
+    const exps_t& getSuperClasses(void) const
+    {
+        return _superclasses;
+    }
+
+    exps_t& getSuperClasses(void)
+    {
+        return _superclasses;
     }
 
     const exps_t& getEnumeration(void) const
@@ -136,6 +153,7 @@ public:
 
 protected:
     symbol::Symbol _name;
+    exps_t _superclasses;
     exps_t _enumeration;
     exps_t _methods;
     exps_t _properties;

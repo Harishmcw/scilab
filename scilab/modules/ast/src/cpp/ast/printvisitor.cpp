@@ -1146,9 +1146,25 @@ void PrintVisitor::visit (const ClassDec  &e)
 {
     this->apply_indent();
     *ostr << SCI_CLASSDEF;
-    *ostr << L" " << e.getSymbol().getName() << std::endl;
+    *ostr << L" " << e.getSymbol().getName();
     
-    ast::exps_t exps = e.getEnumeration();
+    ast::exps_t exps = e.getSuperClasses();
+    if (exps.size() > 0)
+    {
+        *ostr << L" " << SCI_LT << L" ";
+        for (exps_t::const_iterator it = exps.begin(); it != exps.end(); )
+        {
+            (*it)->accept(*this);
+            ++it;
+            if(it != exps.end())
+            {
+                *ostr << L" " << SCI_AND << L" ";
+            }
+        }
+    }
+    *ostr << std::endl;
+
+    exps = e.getEnumeration();
     if (exps.size() > 0)
     {
         ++indent;
@@ -1177,9 +1193,7 @@ void PrintVisitor::visit (const ClassDec  &e)
         ++indent;
         for (exps_t::const_iterator it = exps.begin(); it != exps.end(); ++it)
         {
-            this->apply_indent();
             (*it)->accept(*this);
-            *ostr << std::endl;
         }
         --indent;
         this->apply_indent();
