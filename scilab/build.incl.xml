@@ -88,6 +88,9 @@
         <pathelement location="${jakarta.activation-api.jar}"/>
         <pathelement location="${javax.annotation-api.jar}"/>
         <pathelement location="${jaxb-api.jar}"/>
+
+        <pathelement location="${jcef.jar}"/>
+        <pathelement location="${gson.jar}"/>
     </path>
     <target name="init">
         <!-- Check the version of Java. If it changes after the configure

@@ -34,7 +34,6 @@ import java.util.StringTokenizer;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JCheckBox;
-import javax.swing.JEditorPane;
 import javax.swing.JPanel;
 import javax.swing.JTextPane;
 import javax.swing.SwingUtilities;
@@ -203,7 +202,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
         menu.add(evalWithEchoMenu);
         menu.add(evalWithNoEchoMenu);
 
-        ((JEditorPane) getConfiguration().getOutputView()).setComponentPopupMenu(menu);
+        ((JPanel) getConfiguration().getOutputView()).setComponentPopupMenu(menu);
         ((JTextPane) getConfiguration().getInputCommandView()).setComponentPopupMenu(menu);
         ((JPanel) getConfiguration().getPromptView()).setComponentPopupMenu(menu);
 
@@ -288,7 +287,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
         // Add a keylistener which will set the returned char
         OneCharKeyEventListener keyListener = new OneCharKeyEventListener(this);
         ((JTextPane) this.getConfiguration().getInputCommandView()).addKeyListener(keyListener);
-        ((JEditorPane) this.getConfiguration().getOutputView()).addKeyListener(keyListener);
+        ((JPanel) this.getConfiguration().getOutputView()).addKeyListener(keyListener);
 
         // Reads the buffer
         retChar = this.getUserInputValue();
@@ -300,7 +299,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
 
         // Remove the key listener
         ((JTextPane) this.getConfiguration().getInputCommandView()).removeKeyListener(keyListener);
-        ((JEditorPane) this.getConfiguration().getOutputView()).removeKeyListener(keyListener);
+        ((JPanel) this.getConfiguration().getOutputView()).removeKeyListener(keyListener);
 
         this.getConfiguration().getPromptView().setVisible(true);
         this.getConfiguration().getInputCommandView().setEditable(true);
@@ -485,9 +484,10 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * Select all the console contents
      */
     public void selectAll() {
-        JEditorPane output = (JEditorPane) this.getConfiguration().getOutputView();
-        output.setSelectionStart(0);
-        output.setSelectionEnd(output.getText().length());
+        SciOutputView output = (SciOutputView) this.getConfiguration().getOutputView();
+        //output.setSelectionStart(0);
+        //output.setSelectionEnd(output.getText().length());
+        output.setSelection(0, output.getText().length());
         // TODO should also select the prompt and the input
     }
 
@@ -496,7 +496,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * @return The selected text in the console
      */
     private String getSelectedText() {
-        JEditorPane output = (JEditorPane) this.getConfiguration().getOutputView();
+        SciOutputView output = (SciOutputView) this.getConfiguration().getOutputView();
         JTextPane input = (JTextPane) this.getConfiguration().getInputCommandView();
 
         String selection = "";

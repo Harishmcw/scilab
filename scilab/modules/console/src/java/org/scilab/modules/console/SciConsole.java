@@ -336,7 +336,7 @@ public abstract class SciConsole extends JPanel {
 
             // Size of a char
             OutputView outputView = this.getConfiguration().getOutputView();
-            int[] charsWidth = ((JEditorPane) outputView).getFontMetrics(((JEditorPane) outputView).getFont()).getWidths();
+            int[] charsWidth = ((JPanel) outputView).getFontMetrics(((JPanel) outputView).getFont()).getWidths();
 
             // This loop is not needed for monospaced fonts !
             int maxCharWidth = charsWidth[33];
@@ -353,6 +353,7 @@ public abstract class SciConsole extends JPanel {
             int numberOfColumns = (outputViewWidth - promptWidth) / maxCharWidth - 1;
             /* -1 because of the margin between text prompt and command line text */
 
+            System.out.println("scilabLinesUpdate: " + numberOfLines + " " + numberOfColumns);
             if (numberOfLines > 0 && numberOfColumns > 0) {
                 GuiManagement.setScilabLines(Math.max(1, numberOfLines), numberOfColumns);
             }
@@ -371,8 +372,8 @@ public abstract class SciConsole extends JPanel {
 
         // Size of a char
         OutputView outputView = this.getConfiguration().getOutputView();
-        int charHeight = ((JEditorPane) outputView).getFontMetrics(((JEditorPane) outputView).getFont()).getHeight();
-        int[] charsWidth = ((JEditorPane) outputView).getFontMetrics(((JEditorPane) outputView).getFont()).getWidths();
+        int charHeight = ((JPanel) outputView).getFontMetrics(((JPanel) outputView).getFont()).getHeight();
+        int[] charsWidth = ((JPanel) outputView).getFontMetrics(((JPanel) outputView).getFont()).getWidths();
 
         // This loop is not needed for monospaced fonts !
         int maxCharWidth = charsWidth[0];
@@ -432,7 +433,8 @@ public abstract class SciConsole extends JPanel {
         }
 
         // Clear lines in output command view
-        try {
+        //try {
+            /*
             // We have to remove the command entered by the user
             int totalNumberOfLines = nbLines + LINE_NUMBER_IN_PROMPT;
 
@@ -459,13 +461,14 @@ public abstract class SciConsole extends JPanel {
                     }
                 }
             }
-
+            */
             // Bring the prompt back to the left
             config.getOutputView().append("\r");
-
+/*
         } catch (BadLocationException e) {
             e.printStackTrace();
         }
+*/
     }
 
     /**

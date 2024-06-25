@@ -55,6 +55,10 @@ asm3.jar=${thirdparty.dir}/asm3.jar
 ; To build the export through the Java
 avalon-framework.jar=${thirdparty.dir}/avalon-framework.jar
 
+; webview jcef
+jcef.jar=${thirdparty.dir}/jcef/jcef.jar
+gson.jar=${thirdparty.dir}/jcef/gson-2.10.1.jar
+
 library.scirenderer.dir=${modules.dir}/scirenderer/${build.jar.dir}/
 library.scirenderer.src.dir=${modules.dir}/scirenderer/${library.src.path}
 library.scirenderer.name=scirenderer.jar

@@ -21,6 +21,7 @@
 
     <path value="$SCILAB/lib/thirdparty"/>
     <path value="$SCILAB/bin"/>
+    <path value="$SCILAB/bin/jcef"/>
     <path value="$SCILAB/lib/scilab"/>
 
     <!-- DEPENDENCIES -->

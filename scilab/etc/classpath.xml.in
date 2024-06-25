@@ -39,7 +39,10 @@ The option is "disableUnderMode" and can be:
 <path value="@JAVAFX_BASE@"/>
 <path value="@JAVAFX_SWING@"/>
 <path value="@JAVAFX_GRAPHICS@"/>
-<!-- Load when needed -->
+<path value="@JCEF@"/>
+<path value="@GSON@"/>
+
+    <!-- Load when needed -->
 
 <path value="@FREEHEP_UTIL@" load="onUse">
   <load on="emf_graphic_export"/>

@@ -55,6 +55,7 @@ import javax.swing.text.Document;
 
 import org.scilab.modules.commons.ScilabCommons;
 import org.scilab.modules.console.SciConsole;
+import org.scilab.modules.console.SciOutputView;
 import org.scilab.modules.graphic_export.FileExporter;
 import org.scilab.modules.graphic_objects.ScilabNativeView;
 import org.scilab.modules.graphic_objects.figure.Figure;
@@ -822,19 +823,16 @@ public class CallScilabBridge {
     public static void printConsoleContents() {
 
         SciConsole scilabConsole = ((SciConsole) ScilabConsole.getConsole().getAsSimpleConsole());
-        Document doc = ((JEditorPane) scilabConsole.getConfiguration().getOutputView()).getDocument();
+        SciOutputView output = ((SciOutputView) scilabConsole.getConfiguration().getOutputView());
         String textToPrint = null;
 
         /* Text selected in the input */
         String strInputSelected = ((JTextPane) scilabConsole.getConfiguration().getInputCommandView()).getSelectedText();
         /* Text selected in the output */
-        String strOutputSelected = ((JEditorPane) scilabConsole.getConfiguration().getOutputView()).getSelectedText();
+        String strOutputSelected = output.getSelectedText();
 
-        try {
-            textToPrint = doc.getText(0, doc.getLength());
-        } catch (BadLocationException e) {
-            e.printStackTrace();
-        }
+        textToPrint = output.getText();
+
         if (strInputSelected != null) {
             printString(strInputSelected, new String(CONSOLE));
         } else if (strOutputSelected != null) {
@@ -1363,7 +1361,7 @@ public class CallScilabBridge {
             ClosingOperationsManager.removeFromDunnoList((SwingScilabDockablePanel) view);
         }
     }
-    
+
     public static void registerSwingView() {
         SwingView.registerSwingView();
     }
