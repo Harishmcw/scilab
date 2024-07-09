@@ -18,25 +18,19 @@ package org.scilab.modules.console;
 
 import java.awt.Dimension;
 import java.awt.Container;
-import java.awt.Toolkit;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.DataFlavor;
-import java.awt.datatransfer.Transferable;
-import java.awt.datatransfer.UnsupportedFlavorException;
 import java.awt.dnd.DnDConstants;
 import java.awt.dnd.DropTarget;
 import java.awt.event.FocusAdapter;
+import java.awt.event.MouseWheelListener;
 import java.awt.event.FocusEvent;
-import java.awt.event.MouseEvent;
-import java.io.IOException;
-import java.io.StringWriter;
+import java.awt.event.MouseWheelEvent;
 import java.io.Writer;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.LinkedList;
-import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 
 import javax.swing.BorderFactory;
-import javax.swing.JEditorPane;
 import javax.swing.JPanel;
 import javax.swing.JFrame;
 import javax.swing.text.StyledDocument;
@@ -45,9 +39,9 @@ import javax.swing.text.View;
 import javax.swing.text.StyleContext;
 import javax.swing.text.PlainView;
 import javax.swing.WindowConstants;
+import javax.swing.JTextPane;
 
 /*
-import javax.swing.JTextPane;
 import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.ElementIterator;
@@ -61,27 +55,20 @@ import javax.swing.text.html.HTMLEditorKit;
 
 import javax.swing.text.ViewFactory;
 
-import org.scilab.modules.commons.gui.ScilabCaret;
 import org.scilab.modules.commons.ScilabConstants;
 
 import com.artenum.rosetta.interfaces.ui.OutputView;
 import com.artenum.rosetta.util.BufferedWriter;
-import com.artenum.rosetta.util.StringConstants;
 
 import java.awt.BorderLayout;
 
 import org.cef.CefApp;
-import org.cef.CefApp.CefAppState;
 import org.cef.CefClient;
 import org.cef.CefSettings;
-import org.cef.OS;
 import org.cef.browser.CefBrowser;
 import org.cef.browser.CefFrame;
 import org.cef.browser.CefMessageRouter;
 import org.cef.browser.CefMessageRouter.CefMessageRouterConfig;
-import org.cef.handler.CefAppHandlerAdapter;
-import org.cef.handler.CefDisplayHandlerAdapter;
-import org.cef.handler.CefFocusHandlerAdapter;
 import org.cef.handler.CefMessageRouterHandlerAdapter;
 import org.cef.handler.CefContextMenuHandlerAdapter;
 import org.cef.callback.CefQueryCallback;
@@ -98,19 +85,15 @@ import org.cef.callback.CefMenuModel;
 public class SciOutputView extends JPanel implements OutputView, ViewFactory {
     private static final long serialVersionUID = 1L;
 
-    private static final int TOP_BORDER = 0;
-
-    private static final int BOTTOM_BORDER = 0;
-
-    private static final int LEFT_BORDER = 0;
-
-    private static final int RIGHT_BORDER = 0;
-
     private static final int BUFFER_SIZE = 10;
+
+    private Boolean ready = false;
 
     private String activeStyle;
 
     private String lastAppendedStyle;
+
+    private List<String> queue = new ArrayList<String>();
 
     private BlockingQueue<StringBuffer> bufferQueue;
 
@@ -131,7 +114,7 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
 // JCEF
     private static CefApp cefApp_;
     private CefClient client_;
-    private CefBrowser browser;
+    private CefBrowser browser_;
     private JFrame devToolsDialog;
 
 
@@ -152,11 +135,11 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
         client_ = cefApp_.createClient();
         String url = "file://" + ScilabConstants.SCI.getPath() + "/modules/console/src/web/console.html";
         System.out.println("url: " + url);
-        browser = client_.createBrowser(url, useOSR, false);
+        browser_ = client_.createBrowser(url, useOSR, false);
 
         client_.addContextMenuHandler(new CefContextMenuHandlerAdapter() {
             @Override
-            public void onBeforeContextMenu(CefBrowser browser, CefFrame frame, CefContextMenuParams params, CefMenuModel model){
+            public void onBeforeContextMenu(CefBrowser browser_, CefFrame frame, CefContextMenuParams params, CefMenuModel model){
                 model.clear();
             }
         });
@@ -164,18 +147,29 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
         // add listener from javascript
         client_.addMessageRouter(CefMessageRouter.create(new CefMessageRouterConfig("Scilab", "ScilabAbort"), new CefMessageRouterHandlerAdapter() {
             @Override
-            public boolean onQuery(CefBrowser browser, CefFrame frame, long queryId, String request, boolean persistent, CefQueryCallback callback) {
-                String[] req = request.split(":", 3);
+            public boolean onQuery(CefBrowser browser_, CefFrame frame, long queryId, String request, boolean persistent, CefQueryCallback callback) {
+                String[] req = request.split(":", -1);
                 System.out.println("onQuery: " + req[0]);
                 switch(req[0]) {
+                    case "ready":
+                        ready = true;
+                        /*
+                        ((SwingScilabDockablePanel)((SwingScilabConsole)getConsole()).getParent()).getParentWindow().addWindowListener(new WindowAdapter() {
+                            public void windowClosing(WindowEvent e) {
+                                close();
+                            }
+                        });
+                        */
+                        sendQueue();
+                        return true;
                     case "devtools":
                         openDevTools();
                         return true;
-                    case "id":
-                        callback.success("uid");
-                        return true;
-                    case "ready":
-                        openDevTools();
+                    case "size":
+                        int w = Integer.parseInt(req[1]);
+                        int h = Integer.parseInt(req[2]);
+                        System.out.println("Size: " + w + " " + h);
+                        setPreferredSize(new Dimension(w, h));
                         return true;
                     default:
                         return false;
@@ -183,11 +177,34 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
             }
         }));
 
-        setPreferredSize(new Dimension(100, 100));
+        setMaxSize(10000);
+        setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        setPreferredSize(new Dimension(100, 10));
+        // Enabled Drag&Drop with this component
+        //this.setDragEnabled(true);
+        //this.setDoubleBuffered(true);
 
         setLayout(new BorderLayout());
         //setHasLayout(true);
-        add(BorderLayout.CENTER, browser.getUIComponent());
+        add(BorderLayout.CENTER, browser_.getUIComponent());
+
+        //openDevTools();
+    }
+
+    public void close() {
+        if (devToolsDialog != null) {
+            browser_.getDevTools().close(true);
+            devToolsDialog.dispose();
+            devToolsDialog = null;
+        }
+
+        client_.dispose();
+    }
+
+    private void sendQueue() {
+        for (int i = 0; i < queue.size(); ++i) {
+            displayLineBufferHtml(queue.get(i), "");
+        }
     }
 
     private void clearContent() {
@@ -216,19 +233,12 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
      * @param style the style to use to format the string
      */
     private void displayLineBufferHtml(String buff, String style) {
-        System.out.println(buff);
-        /*
-        if (body.getElementCount() == 1) {
-            try {
-                ((HTMLDocument) getDocument()).remove(p.getStartOffset(), p.getEndOffset());
-            } catch (BadLocationException e1) {
-                e1.printStackTrace();
-            } catch (IOException e1) {
-                e1.printStackTrace();
-            }
+        System.out.println("!" + buff + "!");
+        if (ready == false) {
+            queue.add(buff);
+            return;
         }
-        */
-        /*
+
         // replace all CR+LF occurences by a LF
         buff = buff.replaceAll("\r\n","\n");
 
@@ -244,32 +254,28 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
             return;
         }
 
-        try {
-            String[] lines = buff.split("\n");
-            for (int i = 0; i < lines.length; ++i) {
-                if (lastEOL == false) {
-                    System.out.printf("NOCR [%s]", lines[i]);
-                    ((HTMLDocument) getDocument()).insertBeforeEnd(body, "<div class=\"console\">" + "NOCR " + lines[i] + "</div>");
-                } else {
-                    System.out.printf("[%s]\n", lines[i]);
-                    ((HTMLDocument) getDocument()).insertBeforeEnd(body, "<div class=\"console\">" + lines[i] + "</div>");
-                }
-
-                lastEOL = true;
+        String[] lines = buff.split("\n");
+        for (int i = 0; i < lines.length; ++i) {
+            if (lastEOL == false) {
+                System.out.printf("NOCR [%s]", lines[i]);
+                String code = String.format("fromJava({data: \"%s\"});", lines[i]);
+                browser_.executeJavaScript(code, "localhost", 1);
+            } else {
+                System.out.printf("[%s]\n", lines[i]);
+                String code = String.format("fromJava({data: \"%s\"});", lines[i]);
+                browser_.executeJavaScript(code, "localhost", 1);
             }
 
-            lastEOL = buff.endsWith("\n");
-            if (lines.length == 0 && lastEOL) {
-                System.out.println("LF2");
-                ((HTMLDocument) getDocument()).insertBeforeEnd(body, "<div class=\"console\"></div>");
-                lastEOL = false;
-            }
-        } catch (BadLocationException e1) {
-            e1.printStackTrace();
-        } catch (IOException e1) {
-            e1.printStackTrace();
+            lastEOL = true;
         }
-        */
+
+        lastEOL = buff.endsWith("\n");
+        if (lines.length == 0 && lastEOL) {
+            System.out.println("LF2");
+            String code = String.format("fromJava({data: \"\"});");
+            browser_.executeJavaScript(code, "localhost", 1);
+            lastEOL = false;
+        }
         /*
         if (buff.isEmpty()) {
             return;
@@ -507,7 +513,7 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
             devToolsDialog = new JFrame();
             devToolsDialog.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
             devToolsDialog.setSize(800, 600);
-            devToolsDialog.add(browser.getDevTools().getUIComponent());
+            devToolsDialog.add(browser_.getDevTools().getUIComponent());
             devToolsDialog.setVisible(true);
         } else {
             //just toogle visibility

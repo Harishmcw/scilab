@@ -821,14 +821,14 @@ public class CallScilabBridge {
      * Display a dialog to print the console text contents
      */
     public static void printConsoleContents() {
-
+        /*
         SciConsole scilabConsole = ((SciConsole) ScilabConsole.getConsole().getAsSimpleConsole());
         SciOutputView output = ((SciOutputView) scilabConsole.getConfiguration().getOutputView());
         String textToPrint = null;
 
-        /* Text selected in the input */
+        // Text selected in the input
         String strInputSelected = ((JTextPane) scilabConsole.getConfiguration().getInputCommandView()).getSelectedText();
-        /* Text selected in the output */
+        // Text selected in the output
         String strOutputSelected = output.getSelectedText();
 
         textToPrint = output.getText();
@@ -840,6 +840,7 @@ public class CallScilabBridge {
         } else {
             printString(textToPrint, new String(CONSOLE));
         }
+        */
     }
 
     /**

@@ -81,8 +81,10 @@ public class SciDropTargetListener implements DropTargetListener {
                 DropFiles.dropFiles(fileNames);
 
                 // Crappy method to make Scilab parser execute the commands stored by dropFiles
+                /*
                 ((SciOutputView) associatedConsole.getConfiguration().getOutputView())
                 .getConsole().sendCommandsToScilab("", false, false);
+                 */
             } else if (transferable.isDataFlavorSupported(uriListFlavor)) {
 
                 // --- FILE(S) DROP ---
@@ -107,7 +109,7 @@ public class SciDropTargetListener implements DropTargetListener {
                 DropFiles.dropFiles(fileNames);
 
                 // Crappy method to make Scilab parser execute the commands stored by dropFiles
-                ((SciInputCommandView) associatedConsole.getConfiguration().getInputCommandView()).setCmdBuffer("", false);
+                //((SciInputCommandView) associatedConsole.getConfiguration().getInputCommandView()).setCmdBuffer("", false);
 
             } else if (transferable.isDataFlavorSupported(DataFlavor.stringFlavor)) {
 
@@ -117,7 +119,7 @@ public class SciDropTargetListener implements DropTargetListener {
 
                 // Send text to the console and remove prompts in text if there are
                 //associatedConsole.sendCommandsToScilab(dropContents, true);
-                ((SciInputCommandView) associatedConsole.getConfiguration().getInputCommandView()).append(dropContents);
+                //((SciInputCommandView) associatedConsole.getConfiguration().getInputCommandView()).append(dropContents);
             }
 
             // If we made it this far, everything worked.

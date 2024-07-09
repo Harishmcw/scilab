@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <meta charset="UTF-8">
-    <link href="css/style.css" rel="stylesheet">
-    <link href="css/external/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div>
-        sdsdg sddfgd gd dsfgsd sdfsd g sdfsd sfdg dfs
-        sdsdg sddfgd gd dsfgsd sdfsd g sdfsd sfdg dfs
-        sdsdg sddfgd gd dsfgsd sdfsd g sdfsd sfdg dfs
-        sdsdg sddfgd gd dsfgsd sdfsd g sdfsd sfdg dfs
-        sdsdg sddfgd gd dsfgsd sdfsd g sdfsd sfdg dfs
-        sdsdg sddfgd gd dsfgsd sdfsd g sdfsd sfdg dfs
-        sdsdg sddfgd gd dsfgsd sdfsd g sdfsd sfdg dfs
-        sdsdg sddfgd gd dsfgsd sdfsd g sdfsd sfdg dfs
-        sdsdg sddfgd gd dsfgsd sdfsd g sdfsd sfdg dfs
-        sdsdg sddfgd gd dsfgsd sdfsd g sdfsd sfdg dfs
-    </div>
-    <script src="js/external/jquery-3.6.1.min.js"></script>
-    <script src="js/external/bootstrap.bundle.min.js"></script>
-    <script src="js/renderer.js"></script>
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <link href="css/style.css" rel="stylesheet">
+    </head>
+    <body>
+        <div class="console">
+            <div class="output">
+            </div>
+            <div class="input-group">
+              <pre class="prompt">--&gt; </pre>
+              <textarea rows="1" class="input"></textarea>
+            </div>
+        </div>
+        <div class="controls">
+            <button class="reload">Reload</button>
+            <button class="add">Add input</button>
+            <button class="addCR">Add input with CR</button>
+            <button class="remove">Remove</button>
+        </div>
+
+        <script src="js/external/jquery-3.6.1.min.js"></script>
+        <script src="js/renderer.js"></script>
+    </body>
 </html>

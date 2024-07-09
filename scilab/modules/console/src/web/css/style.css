@@ -1,7 +1,85 @@
+@font-face {
+    font-family: "Monospaced";
+    src: local("Courier New");
+}
+
 html, body {
-    user-select: none;
     height: 100%;
     width: 100%;
     margin: 0;
-    background-color: red;
+    display: flex;
+    flex-direction: column;
+}
+
+.compute {
+    cursor: progress;
+}
+
+.console {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+}
+
+.console pre {
+    font-family: Monospaced;
+    font-size: 13px;
+    margin: 0;
+}
+
+.output {
+    flex: 0 1 auto;
+    cursor: default;
+}
+
+.output-child {
+    margin: 0;
+}
+
+.input-group {
+    flex: 1 0 auto;
+    width: 100%;
+    display: flex;
+}
+
+.prompt {
+    user-select: none;
+    flex: 0 0 auto;
+    display: inline;
+    margin: 0;
+}
+
+.input {
+    flex: 1 1 auto;
+    resize: none;
+    border: none;
+    overflow: auto;
+    outline: none;
+    box-shadow: none;
+    background-color: transparent;
+}
+
+.hide-input {
+    visibility: hidden;
+}
+
+.withCR {
+    display: block;
+}
+
+.NoCR {
+    display: inline;
+}
+
+.output-prompt {
+    user-select: none;
+    display: inline;
+}
+
+.controls {
+    display: flex;
 }

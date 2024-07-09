@@ -35,6 +35,7 @@ int ConsolePrintf(const char *line)
     }
     else
     {
+        printf("[%s]", line);
         CallScilabBridge::display(vm, line);
     }
 
