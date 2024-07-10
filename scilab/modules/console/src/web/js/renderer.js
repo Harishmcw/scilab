@@ -7,6 +7,11 @@ $(document).ready(() => {
          }
     });
 
+    $("body").on( "contextmenu", function() {
+        console.log(this);
+        Scilab({request: "contextmenu"});
+    });
+
     $(".prompt").on("focus", () => {
         $(".input").focus();
     });
@@ -16,6 +21,11 @@ $(document).ready(() => {
     });
 
     $(".input").on("focus", () => {
+        console.log("focus");
+        Scilab({request: "focus"});
+    })
+
+    $(".controls").on("focus", () => {
         console.log("focus");
         Scilab({request: "focus"});
     })

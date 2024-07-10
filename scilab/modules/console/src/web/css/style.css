@@ -61,6 +61,7 @@ html, body {
     outline: none;
     box-shadow: none;
     background-color: transparent;
+    padding: 0;
 }
 
 .hide-input {

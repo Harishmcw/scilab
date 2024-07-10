@@ -19,6 +19,8 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Dimension;
+import java.awt.MouseInfo;
+import java.awt.Point;
 
 import java.util.Arrays;
 import java.util.Map;
@@ -147,7 +149,6 @@ public abstract class SciConsole extends JPanel {
 
         client_ = cefApp_.createClient();
         String url = "file://" + ScilabConstants.SCI.getPath() + "/modules/console/src/web/console.html";
-        System.out.println("url: " + url);
         browser_ = client_.createBrowser(url, useOSR, false);
 
         client_.addContextMenuHandler(new CefContextMenuHandlerAdapter() {
@@ -186,6 +187,10 @@ public abstract class SciConsole extends JPanel {
                         ready = true;
                         sendQueue();
                         return true;
+                    case "contextmenu":
+                        getComponentPopupMenu().setLocation(MouseInfo.getPointerInfo().getLocation());
+                        getComponentPopupMenu().setVisible(true);
+                        return true;
                     case "reload":
                         browser_.reloadIgnoreCache();
                         return true;
@@ -221,6 +226,7 @@ public abstract class SciConsole extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
         setPreferredSize(new Dimension(100, 10));
         add(BorderLayout.CENTER, browser_.getUIComponent());
+
 
         /*
         try {
@@ -821,7 +827,7 @@ public abstract class SciConsole extends JPanel {
     public void setBackground(Color color) {
         String hexColor = String.format("#%06x", Integer.valueOf(color.getRGB() & 0x00FFFFFF));
         sendToHTML("bgcolor", hexColor);
-
+        super.setBackground(Color.CYAN);
         /*
         if (sciConsole != null) {
             sciConsole.setBackground(color);
