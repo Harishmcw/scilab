@@ -40,6 +40,8 @@
 
 #include "macrofile.hxx"
 #include "macro.hxx"
+#include "class.hxx"
+#include "object.hxx"
 #include "cell.hxx"
 #include "listinsert.hxx"
 #include "filemanager_interface.h"
@@ -1358,7 +1360,22 @@ void RunVisitorT<T>::visitprivate(const ArgumentDec & e)
 template <class T>
 void RunVisitorT<T>::visitprivate(const ClassDec & e)
 {
-    /* FIXME: Implement Run Visitor for ClassDec */
+    CoverageInstance::invokeAndStartChrono((void*)&e);
+    symbol::Context* ctx = symbol::Context::getInstance();
+
+    types::Class* pClass = new types::Class(e.getSymbol().getName());
+    exps_t exps = e.getEnumeration();
+    for (exps_t::const_iterator it = exps.begin(); it != exps.end(); ++it)
+    {
+        SimpleVar *pSV = (*it)->getAs<SimpleVar>();
+        if (pSV)
+        {
+            pClass->addStaticObject(pSV->getSymbol(), new types::Object(pSV->getSymbol().getName(), pClass->getName()));
+        }
+    }
+
+    ctx->put(e.getSymbol(), pClass);
+    CoverageInstance::stopChrono((void*)&e);
 }
 
 template <class T>
