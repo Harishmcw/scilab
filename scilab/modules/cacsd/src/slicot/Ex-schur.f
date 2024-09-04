@@ -230,8 +230,6 @@ C     .. Scalar Arguments ..
 C     .. External Functions ..
       DOUBLE PRECISION   DLAPY2
       EXTERNAL           DLAPY2
-C     .. Intrinsic Functions ..
-      INTRINSIC          ABS
 C     .. Executable Statements ..
 C
       SB02OX = DLAPY2( ALPHAR, ALPHAI ).LT.ABS( BETA )
@@ -290,11 +288,9 @@ C     .. Parameters ..
       PARAMETER         ( ZERO = 0.0D0 )
 C     .. Scalar Arguments ..
       COMPLEX*16        EIG
-C     .. Intrinsic Functions ..
-      INTRINSIC         DREAL
 C     .. Executable Statements ..
 C
-      ZB02MV = DREAL(EIG).LT.ZERO
+      ZB02MV = REAL(EIG).LT.ZERO
 C
       RETURN
 C *** Last line of ZB02MV ***
@@ -417,11 +413,10 @@ C
       PARAMETER          ( ZERO = 0.0D0 )
 C     .. Scalar Arguments ..
       COMPLEX*16         ALPHA, BETA
-      INTRINSIC          DREAL
 C     .. Executable Statements ..
 C
       if (abs(BETA).ne.ZERO) then
-         ZB02OW =  DREAL(ALPHA/BETA).LT.ZERO 
+         ZB02OW =  REAL(ALPHA/BETA).LT.ZERO 
       else
           ZB02OW = .FALSE.
       endif

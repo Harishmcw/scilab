@@ -206,9 +206,6 @@ C     .. External Subroutines ..
      $                   ZGEMM, ZGEMV, ZGESVD, ZGETRF, ZGETRI, ZLACPY,
      $                   ZLASCL
 C     ..
-C     .. Intrinsic Functions ..
-      INTRINSIC          ABS, DCMPLX, DCONJG, DFLOAT, DREAL, INT, LOG,
-     $                   MAX, SQRT
 C     ..
 C     .. Executable Statements ..      
 C        
@@ -311,7 +308,7 @@ C
             BOUND = DWORK( 1 )
             LZA = N*N + INT( ZWORK( N*N+1 ) )
             DWORK( 1 ) = 5*N
-            ZWORK( 1 ) = DCMPLX( LZA )
+            ZWORK( 1 ) = CMPLX( LZA )
          END IF
          RETURN
       END IF 
@@ -506,7 +503,7 @@ C     Compute P*Z.
 C
       DO 190 J = 1, N
          DO 180 I = 1, N
-            ZWORK( IZ3+I+(J-1)*N ) = DCMPLX( DWORK( IW6+I ) )*
+            ZWORK( IZ3+I+(J-1)*N ) = CMPLX( DWORK( IW6+I ) )*
      $                               ZWORK( I+(J-1)*N )
   180    CONTINUE
   190 CONTINUE
@@ -544,7 +541,7 @@ C        Compute P*Z.
 C
          DO 240 J = 1, N
             DO 230 I = 1, N
-               ZWORK( IZ3+I+(J-1)*N ) = DCMPLX( DWORK( IW6+I ) )*
+               ZWORK( IZ3+I+(J-1)*N ) = CMPLX( DWORK( IW6+I ) )*
      $                                  ZWORK( I+(J-1)*N )
   230       CONTINUE
   240    CONTINUE
@@ -594,7 +591,7 @@ C           Compute P*Z.
 C
             DO 320 J = 1, N
                DO 310 I = 1, N
-                  ZWORK( IZ3+I+(J-1)*N ) = DCMPLX( DWORK( IW6+I ) )*
+                  ZWORK( IZ3+I+(J-1)*N ) = CMPLX( DWORK( IW6+I ) )*
      $                                     ZWORK( I+(J-1)*N )
   310          CONTINUE
   320       CONTINUE
@@ -606,9 +603,9 @@ C
                   TEMPIJ = ZWORK( IZ3+I+(J-1)*N ) 
                   TEMPJI = ZWORK( IZ3+J+(I-1)*N )
                   ZWORK( IZ4+I+(J-1)*N ) = CIMAG*( TEMPIJ - 
-     $                                             DCONJG( TEMPJI ) )
+     $                                             CONJG( TEMPJI ) )
                   ZWORK( IZ4+J+(I-1)*N ) = CIMAG*( TEMPJI - 
-     $                                             DCONJG( TEMPIJ ) )
+     $                                             CONJG( TEMPIJ ) )
   330          CONTINUE
   340       CONTINUE
 C
@@ -658,7 +655,7 @@ C
 C        Compute A(:) = A0 + AA*x.
 C
          DO 400 I = 1, MT
-            ZWORK( IZ10+I ) = DCMPLX( X( I ) )
+            ZWORK( IZ10+I ) = CMPLX( X( I ) )
   400    CONTINUE
          CALL ZCOPY( N*N, ZWORK( IZ5+1 ), 1, ZWORK( IZ7+1 ), 1 )
          CALL ZGEMV( 'N', N*N, MT, CONE, ZWORK( IZ6+1 ), N*N, 
@@ -677,7 +674,7 @@ C        Compute Binv*A.
 C
          DO 430 J = 1, N
             DO 420 I = 1, N
-               ZWORK( IZ11+I+(J-1)*N ) = DCMPLX( DWORK( IW12+I ) )*
+               ZWORK( IZ11+I+(J-1)*N ) = CMPLX( DWORK( IW12+I ) )*
      $                                   ZWORK( IZ7+I+(J-1)*N )
   420       CONTINUE
   430    CONTINUE
@@ -693,11 +690,11 @@ C
          END IF
          LZA = INT( ZWORK( IZWRK+1 ) )
          LZAMAX = MAX( LZA, LZAMAX )
-         E = DREAL( ZWORK( IZ12+1 ) )
+         E = REAL( ZWORK( IZ12+1 ) )
          IF( N.GT.1 ) THEN
             DO 440 I = 2, N
-               IF( DREAL( ZWORK( IZ12+I ) ).GT.E ) 
-     $                                   E = DREAL( ZWORK( IZ12+I ) )
+               IF( REAL( ZWORK( IZ12+I ) ).GT.E ) 
+     $                                   E = REAL( ZWORK( IZ12+I ) )
   440       CONTINUE
          END IF
 C
@@ -740,7 +737,7 @@ C
 C           Compute At(:) = A0 + AA*x.
 C
             DO 480 I = 1, MT
-               ZWORK( IZ10+I ) = DCMPLX( X( I ) )
+               ZWORK( IZ10+I ) = CMPLX( X( I ) )
   480       CONTINUE
             CALL ZCOPY( N*N, ZWORK( IZ5+1 ), 1, ZWORK( IZ9+1 ), 1 )
             CALL ZGEMV( 'N', N*N, MT, CONE, ZWORK( IZ6+1 ), N*N, 
@@ -757,7 +754,7 @@ C
             DO 500 J = 1, N
                DO 490 I = 1, N
                   IF( I.EQ.J ) THEN
-                     ZWORK( IZ13+I+(I-1)*N ) = DCMPLX( THETA*BETA*
+                     ZWORK( IZ13+I+(I-1)*N ) = CMPLX( THETA*BETA*
      $                      ( DWORK( IW14+1 ) - DWORK( IW13+1 ) ) /TWO -
      $                      DLAMBD*DWORK( IW21+I ) ) +
      $                      ZWORK( IZ9+I+(I-1)*N )
@@ -778,11 +775,11 @@ C
             END IF
             LZA = INT( ZWORK( IZWRK+1 ) )
             LZAMAX = MAX( LZA, LZAMAX )
-            EMAX = DREAL( ZWORK( IZ14+1 ) )
+            EMAX = REAL( ZWORK( IZ14+1 ) )
             IF( N.GT.1 ) THEN
                DO 510 I = 2, N
-                  IF( DREAL( ZWORK( IZ14+I ) ).GT.EMAX ) 
-     $               EMAX = DREAL( ZWORK( IZ14+I ) )
+                  IF( REAL( ZWORK( IZ14+I ) ).GT.EMAX ) 
+     $               EMAX = REAL( ZWORK( IZ14+I ) )
   510          CONTINUE
             END IF
             IF( EMAX.LE.ZERO ) THEN
@@ -829,8 +826,8 @@ C
                END IF
   540       CONTINUE
             CALL DSCAL( N, ZNORM, G, 1 )
-            DWORK( 1 ) = DFLOAT( MINWRK - 5*N + LWAMAX )
-            ZWORK( 1 ) = DCMPLX( MINZRK - 3*N + LZAMAX )
+            DWORK( 1 ) = FLOAT( MINWRK - 5*N + LWAMAX )
+            ZWORK( 1 ) = CMPLX( MINZRK - 3*N + LZAMAX )
             RETURN
          END IF
          SVLAM = DLAMBD
@@ -849,7 +846,7 @@ C
 C           Compute A(:) = A0 + AA*x.
 C
             DO 550 I = 1, MT
-               ZWORK( IZ10+I ) = DCMPLX( X( I ) )
+               ZWORK( IZ10+I ) = CMPLX( X( I ) )
   550       CONTINUE
             CALL ZCOPY( N*N, ZWORK( IZ5+1 ), 1, ZWORK( IZ7+1 ), 1 )
             CALL ZGEMV( 'N', N*N, MT, CONE, ZWORK( IZ6+1 ), N*N, 
@@ -866,7 +863,7 @@ C
             DO 556 J = 1, N
                DO 555 I = 1, N
                   IF( I.EQ.J ) THEN
-                     ZWORK( IZ15+I+(I-1)*N ) = DCMPLX( DLAMBD*
+                     ZWORK( IZ15+I+(I-1)*N ) = CMPLX( DLAMBD*
      $                      DWORK( IW24+I ) ) - ZWORK( IZ7+I+(I-1)*N )
                   ELSE
                      ZWORK( IZ15+I+(J-1)*N ) = -ZWORK( IZ7+I+(J-1)*N )
@@ -920,7 +917,7 @@ C
             DO 590 I = 1, 2*MT
                PROD = PROD*DWORK( IW25+I ) 
   590       CONTINUE
-            TEMP = DREAL( DETF )
+            TEMP = REAL( DETF )
             IF( TEMP.LT.EPS ) TEMP = EPS
             PHI = -LOG( TEMP ) - LOG( PROD )
 C
@@ -928,7 +925,7 @@ C           Compute g.
 C
             DO 610 J = 1, MT
                DO 600 I = 1, N*N
-                  ZWORK( IZ18+I+(J-1)*N*N ) = DCMPLX( DLAMBD*
+                  ZWORK( IZ18+I+(J-1)*N*N ) = CMPLX( DLAMBD*
      $            DWORK( IW9+I+(J-1)*N*N ) ) - ZWORK( IZ6+I+(J-1)*N*N )
   600          CONTINUE
   610       CONTINUE     
@@ -945,7 +942,7 @@ C
   630          CONTINUE
             END IF
             DO 640 I = 1, MT
-               DWORK( IW26+I ) = -DREAL( ZWORK( IZ19+I ) ) - 
+               DWORK( IW26+I ) = -REAL( ZWORK( IZ19+I ) ) - 
      $                                                   DWORK( IW26+I )
   640       CONTINUE
 C
@@ -1058,7 +1055,7 @@ C
 C              Compute A(:) = A0 + AA*x_new.
 C
                DO 710 I = 1, MT
-                  ZWORK( IZ10+I ) = DCMPLX( DWORK( IW20+I ) )
+                  ZWORK( IZ10+I ) = CMPLX( DWORK( IW20+I ) )
   710          CONTINUE
                CALL ZCOPY( N*N, ZWORK( IZ5+1 ), 1, ZWORK( IZ7+1 ), 1 )
                CALL ZGEMV( 'N', N*N, MT, CONE, ZWORK( IZ6+1 ), N*N, 
@@ -1075,7 +1072,7 @@ C
                DO 730 J = 1, N
                   DO 720 I = 1, N
                      IF( I.EQ.J ) THEN
-                        ZWORK( IZ15+I+(I-1)*N ) = DCMPLX( DLAMBD*
+                        ZWORK( IZ15+I+(I-1)*N ) = CMPLX( DLAMBD*
      $                       DWORK( IW24+I ) ) - ZWORK( IZ7+I+(I-1)*N )
                      ELSE
                         ZWORK( IZ15+I+(J-1)*N ) = 
@@ -1096,15 +1093,15 @@ C
                END IF
                LZA = INT( ZWORK( IZWRK+1 ) )
                LZAMAX = MAX( LZA, LZAMAX )
-               EMIN = DREAL( ZWORK( IZ16+1 ) )
+               EMIN = REAL( ZWORK( IZ16+1 ) )
                IF( N.GT.1 ) THEN
                   DO 740 I = 2, N
-                     IF( DREAL( ZWORK( IZ16+I ) ).LT.EMIN ) 
-     $                  EMIN = DREAL( ZWORK( IZ16+I ) )
+                     IF( REAL( ZWORK( IZ16+I ) ).LT.EMIN ) 
+     $                  EMIN = REAL( ZWORK( IZ16+I ) )
   740             CONTINUE
                END IF
                DO 750 I = 1, N
-                  DWORK( IW30+I ) = DREAL( ZWORK( IZ16+I ) )
+                  DWORK( IW30+I ) = REAL( ZWORK( IZ16+I ) )
   750          CONTINUE
                DO 760 I = 1, M-1
                   DWORK( IW30+N+I ) = DWORK( IW22+I ) - BETA
@@ -1145,7 +1142,7 @@ C
 C           Compute A(:) = A0 + AA*x.
 C
             DO 820 I = 1, MT
-               ZWORK( IZ10+I ) = DCMPLX( X( I ) )
+               ZWORK( IZ10+I ) = CMPLX( X( I ) )
   820       CONTINUE
             CALL ZCOPY( N*N, ZWORK( IZ5+1 ), 1, ZWORK( IZ7+1 ), 1 )
             CALL ZGEMV( 'N', N*N, MT, CONE, ZWORK( IZ6+1 ), N*N, 
@@ -1162,7 +1159,7 @@ C
             DO 840 J = 1, N
                DO 830 I = 1, N
                   IF( I.EQ.J ) THEN
-                     ZWORK( IZ15+I+(I-1)*N ) = DCMPLX( DLAMBD*
+                     ZWORK( IZ15+I+(I-1)*N ) = CMPLX( DLAMBD*
      $                      DWORK( IW24+I ) ) - ZWORK( IZ7+I+(I-1)*N )
                   ELSE
                      ZWORK( IZ15+I+(J-1)*N ) = -ZWORK( IZ7+I+(J-1)*N )
@@ -1216,7 +1213,7 @@ C
             DO 880 I = 1, 2*MT
                PROD = PROD*DWORK( IW25+I ) 
   880       CONTINUE
-            TEMP = DREAL( DETF )
+            TEMP = REAL( DETF )
             IF( TEMP.LT.EPS ) TEMP = EPS
             PHI = -LOG( TEMP ) - LOG( PROD )
 C
@@ -1224,7 +1221,7 @@ C           Compute the gradient of the barrier function.
 C
             DO 900 J = 1, MT
                DO 890 I = 1, N*N
-                  ZWORK( IZ18+I+(J-1)*N*N ) = DCMPLX( DLAMBD*
+                  ZWORK( IZ18+I+(J-1)*N*N ) = CMPLX( DLAMBD*
      $            DWORK(  IW9+I+(J-1)*N*N ) ) - ZWORK( IZ6+I+(J-1)*N*N )
   890          CONTINUE
   900       CONTINUE     
@@ -1241,7 +1238,7 @@ C
   920          CONTINUE
             END IF
             DO 925 I = 1, MT
-               DWORK( IW26+I ) = -DREAL( ZWORK( IZ19+I ) ) -
+               DWORK( IW26+I ) = -REAL( ZWORK( IZ19+I ) ) -
      $                                                 DWORK( IW26+I )
   925       CONTINUE
 C
@@ -1258,7 +1255,7 @@ C
                DO 940 J = 1, N
                   DO 930 I = 1, N
                      ZWORK( IZ23+I+(J-1)*N ) = 
-     $                              DCONJG( ZWORK( IZ22+J+(I-1)*N ) )
+     $                              CONJG( ZWORK( IZ22+J+(I-1)*N ) )
   930             CONTINUE
   940          CONTINUE                   
                CALL ZGEMV( 'C', N*N, K, CONE, ZWORK( IZ20+1 ), N*N, 
@@ -1266,7 +1263,7 @@ C
      $                     1 )
                DO 950 J = 1, K
                   DWORK( IW11+K+(J-1)*MT ) = 
-     $                               DREAL( DCONJG( ZWORK( IZ24+J ) ) )
+     $                               REAL( CONJG( ZWORK( IZ24+J ) ) )
   950          CONTINUE
   960       CONTINUE
             DO 970 I = 1, M-1
@@ -1348,7 +1345,7 @@ C
 C           Compute A(:) = A0 + AA*x_new.
 C
             DO 1140 I = 1, MT
-               ZWORK( IZ10+I ) = DCMPLX( DWORK( IW20+I ) )
+               ZWORK( IZ10+I ) = CMPLX( DWORK( IW20+I ) )
  1140       CONTINUE
             CALL ZCOPY( N*N, ZWORK( IZ5+1 ), 1, ZWORK( IZ7+1 ), 1 )
             CALL ZGEMV( 'N', N*N, MT, CONE, ZWORK( IZ6+1 ), N*N, 
@@ -1365,7 +1362,7 @@ C
             DO 1160 J = 1, N
                DO 1150 I = 1, N
                   IF( I.EQ.J ) THEN
-                     ZWORK( IZ15+I+(I-1)*N ) = DCMPLX( DLAMBD*
+                     ZWORK( IZ15+I+(I-1)*N ) = CMPLX( DLAMBD*
      $                     DWORK( IW24+I ) ) - ZWORK( IZ7+I+(I-1)*N )
                   ELSE
                      ZWORK( IZ15+I+(J-1)*N ) = -ZWORK( IZ7+I+(J-1)*N ) 
@@ -1385,7 +1382,7 @@ C
             LZA = INT( ZWORK( IZWRK+1 ) )
             LZAMAX = MAX( LZA, LZAMAX )
             DO 1190 I = 1, N
-               DWORK( IW30+I ) = DREAL( ZWORK( IZ16+I ) )
+               DWORK( IW30+I ) = REAL( ZWORK( IZ16+I ) )
  1190       CONTINUE
             DO 1200 I = 1, M-1
                DWORK( IW30+N+I ) = DWORK( IW22+I ) - BETA
@@ -1448,14 +1445,14 @@ C        Compute Fb.
 C
          DO 1280 J = 1, N         
             DO 1270 I = 1, N
-               ZWORK( IZ21+I+(J-1)*N ) = DCMPLX( DWORK( IW24+I ) )*
-     $                                 DCONJG( ZWORK( IZ17+J+(I-1)*N ) )
+               ZWORK( IZ21+I+(J-1)*N ) = CMPLX( DWORK( IW24+I ) )*
+     $                                 CONJG( ZWORK( IZ17+J+(I-1)*N ) )
  1270       CONTINUE
  1280    CONTINUE
          CALL ZGEMV( 'C', N*N, MT, CONE, ZWORK( IZ20+1 ), N*N, 
      $               ZWORK( IZ21+1 ), 1, CZERO, ZWORK( IZ24+1 ), 1 )
          DO 1300 I = 1, MT
-            DWORK( IW32+I ) = DREAL( ZWORK( IZ24+I ) )
+            DWORK( IW32+I ) = REAL( ZWORK( IZ24+I ) )
  1300    CONTINUE
 C
 C        Compute h1.
@@ -1496,7 +1493,7 @@ C
 C        Compute A(:) = A0 + AA*y(2:mt+1).
 C
          DO 1320 I = 1, MT
-            ZWORK( IZ10+I ) = DCMPLX( DWORK( IW13+1+I ) )
+            ZWORK( IZ10+I ) = CMPLX( DWORK( IW13+1+I ) )
  1320    CONTINUE
          CALL ZCOPY( N*N, ZWORK( IZ5+1 ), 1, ZWORK( IZ7+1 ), 1 )
          CALL ZGEMV( 'N', N*N, MT, CONE, ZWORK( IZ6+1 ), N*N, 
@@ -1513,7 +1510,7 @@ C
          DO 1340 J = 1, N
             DO 1330 I = 1, N
                IF( I.EQ.J ) THEN
-                  ZWORK( IZ15+I+(I-1)*N ) = DCMPLX( DWORK( IW13+1 )*
+                  ZWORK( IZ15+I+(I-1)*N ) = CMPLX( DWORK( IW13+1 )*
      $                   DWORK( IW24+I ) ) - ZWORK( IZ7+I+(I-1)*N )
                ELSE
                   ZWORK( IZ15+I+(J-1)*N ) = -ZWORK( IZ7+I+(J-1)*N )
@@ -1532,11 +1529,11 @@ C
          END IF
          LZA = INT( ZWORK( IZWRK+1 ) )
          LZAMAX = MAX( LZA, LZAMAX )
-         EMIN = DREAL( ZWORK( IZ16+1 ) )
+         EMIN = REAL( ZWORK( IZ16+1 ) )
          IF( N.GT.1 ) THEN
             DO 1350 I = 2, N
-               IF( DREAL( ZWORK( IZ16+I ) ).LT.EMIN )
-     $            EMIN = DREAL( ZWORK( IZ16+I ) )
+               IF( REAL( ZWORK( IZ16+I ) ).LT.EMIN )
+     $            EMIN = REAL( ZWORK( IZ16+I ) )
  1350       CONTINUE
          END IF
          POS = .TRUE.
@@ -1582,7 +1579,7 @@ C
 C           Compute A(:) = A0 + AA*y(2:mt+1).
 C
             DO 1420 I = 1, MT
-               ZWORK( IZ10+I ) = DCMPLX( DWORK( IW13+1+I ) )
+               ZWORK( IZ10+I ) = CMPLX( DWORK( IW13+1+I ) )
  1420       CONTINUE
             CALL ZCOPY( N*N, ZWORK( IZ5+1 ), 1, ZWORK( IZ7+1 ), 1 )
             CALL ZGEMV( 'N', N*N, MT, CONE, ZWORK( IZ6+1 ), N*N, 
@@ -1603,7 +1600,7 @@ C
             DO 1440 J = 1, N
                DO 1430 I = 1, N
                   IF( I.EQ.J ) THEN
-                     ZWORK( IZ15+I+(I-1)*N ) = DCMPLX( DWORK( IW13+1 )*
+                     ZWORK( IZ15+I+(I-1)*N ) = CMPLX( DWORK( IW13+1 )*
      $                      DWORK( IW24+I ) ) - ZWORK( IZ7+I+(I-1)*N )
                   ELSE
                      ZWORK( IZ15+I+(J-1)*N ) = -ZWORK( IZ7+I+(J-1)*N )
@@ -1622,11 +1619,11 @@ C
             END IF
             LZA = INT( ZWORK( IZWRK+1 ) )
             LZAMAX = MAX( LZA, LZAMAX )
-            EMIN = DREAL( ZWORK( IZ16+1 ) )
+            EMIN = REAL( ZWORK( IZ16+1 ) )
             IF( N.GT.1 ) THEN
                DO 1450 I = 2, N
-                  IF( DREAL( ZWORK( IZ16+I ) ).LT.EMIN ) 
-     $               EMIN = DREAL( ZWORK( IZ16+I ) )
+                  IF( REAL( ZWORK( IZ16+I ) ).LT.EMIN ) 
+     $               EMIN = REAL( ZWORK( IZ16+I ) )
  1450          CONTINUE
             END IF
             POS = .TRUE.
@@ -1669,7 +1666,7 @@ C
 C        Compute A(:) = A0 + AA*y1(2:mt+1).
 C
          DO 1510 I = 1, MT
-            ZWORK( IZ10+I ) = DCMPLX( DWORK( IW16+1+I ) )
+            ZWORK( IZ10+I ) = CMPLX( DWORK( IW16+1+I ) )
  1510    CONTINUE
          CALL ZCOPY( N*N, ZWORK( IZ5+1 ), 1, ZWORK( IZ7+1 ), 1 )
          CALL ZGEMV( 'N', N*N, MT, CONE, ZWORK( IZ6+1 ), N*N, 
@@ -1686,7 +1683,7 @@ C
          DO 1530 J = 1, N
             DO 1520 I = 1, N
                IF( I.EQ.J ) THEN
-                  ZWORK( IZ15+I+(I-1)*N ) = DCMPLX( DWORK( IW16+1 )*
+                  ZWORK( IZ15+I+(I-1)*N ) = CMPLX( DWORK( IW16+1 )*
      $                   DWORK( IW24+I ) ) - ZWORK( IZ7+I+(I-1)*N )
                ELSE
                   ZWORK( IZ15+I+(J-1)*N ) = -ZWORK( IZ7+I+(J-1)*N )
@@ -1705,11 +1702,11 @@ C
          END IF
          LZA = INT( ZWORK( IZWRK+1 ) )
          LZAMAX = MAX( LZA, LZAMAX )
-         EMIN = DREAL( ZWORK( IZ16+1 ) )
+         EMIN = REAL( ZWORK( IZ16+1 ) )
          IF( N.GT.1 ) THEN
             DO 1540 I = 2, N
-               IF( DREAL( ZWORK( IZ16+I ) ).LT.EMIN ) 
-     $            EMIN = DREAL( ZWORK( IZ16+I ) )
+               IF( REAL( ZWORK( IZ16+I ) ).LT.EMIN ) 
+     $            EMIN = REAL( ZWORK( IZ16+I ) )
  1540       CONTINUE
          END IF
          POS = .TRUE.

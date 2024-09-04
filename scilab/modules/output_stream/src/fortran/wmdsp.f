@@ -159,7 +159,7 @@ c
  21   continue
       l1=1
       if(fact.ne.1.0d+0) then
-         write(temp,'(i4)'),imax
+         write(temp,'(i4)') imax
          k1=0
  22      k1=k1+1
          if(temp(k1:k1).eq.' ') goto 22

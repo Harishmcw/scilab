@@ -1,5 +1,6 @@
 CS    REAL FUNCTION GAMMA(X)
       DOUBLE PRECISION FUNCTION DGAMMACODY(X)
+      use, intrinsic :: ieee_arithmetic
 C----------------------------------------------------------------------
 C
 C This routine calculates the GAMMA function for a real argument X.
@@ -262,11 +263,7 @@ C----------------------------------------------------------------------
             SUM = SUM + (Y-HALF)*LOG(Y)
             RES = EXP(SUM)
          ELSE
-*                  RES = XINF
-* modif bruno : return an Inf
-            xfinf = 0.d0
-            RES = 1 / xfinf
-* end modif bruno
+            RES = ieee_value(0d0, ieee_positive_inf)
             GO TO 900
          END IF
       END IF
