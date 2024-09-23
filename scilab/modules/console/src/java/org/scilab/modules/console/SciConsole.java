@@ -15,15 +15,17 @@
 
 package org.scilab.modules.console;
 
+import java.awt.Toolkit;
+import java.awt.datatransfer.StringSelection;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Dimension;
 import java.awt.MouseInfo;
-import java.awt.Point;
 
 import java.util.Arrays;
 import java.util.Map;
+import java.util.Vector;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Semaphore;
@@ -35,17 +37,17 @@ import javax.swing.JFrame;
 import javax.swing.KeyStroke;
 import javax.swing.BorderFactory;
 import javax.swing.WindowConstants;
-import javax.swing.SwingUtilities;
 
 import org.scilab.modules.commons.xml.ScilabXMLUtilities;
 import org.scilab.modules.commons.xml.XConfiguration;
+import org.scilab.modules.history_manager.HistoryManagement;
+import org.scilab.modules.completion.Completion;
+import org.scilab.modules.localization.Messages;
+import org.scilab.modules.action_binding.InterpreterManagement;
+import org.scilab.modules.commons.ScilabConstants;
 
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-
-import org.scilab.modules.commons.ScilabConstants;
 
 import org.cef.CefApp;
 import org.cef.CefClient;
@@ -56,9 +58,10 @@ import org.cef.browser.CefMessageRouter;
 import org.cef.browser.CefMessageRouter.CefMessageRouterConfig;
 import org.cef.handler.CefMessageRouterHandlerAdapter;
 import org.cef.handler.CefContextMenuHandlerAdapter;
-import org.cef.handler.CefFocusHandler;
+import org.cef.handler.CefDragHandler;
 import org.cef.callback.CefQueryCallback;
 import org.cef.callback.CefContextMenuParams;
+import org.cef.callback.CefDragData;
 import org.cef.callback.CefMenuModel;
 
 /**
@@ -131,9 +134,15 @@ public abstract class SciConsole extends JPanel {
     private Thread concurrentThread = null;
     private String defaultPrompt;
 
+    private String selectedText;
+
+    private Color background = null;
+    private Color foreground = null;
+    //DnD
+    private List<String> dragFiles = new ArrayList<String>();
+
     /**
      * Constructor
-     * @param configFilePath the configuration file to use
      */
     public SciConsole() {
         super(new BorderLayout());
@@ -160,8 +169,8 @@ public abstract class SciConsole extends JPanel {
 
         addFocusListener(new FocusListener() {
             public void focusGained(FocusEvent e) {
-                System.out.println("focus gained");
-                requestFocus();
+                browser_.setFocus(true);
+                sendToHTML("focus");
             }
 
             public void focusLost(FocusEvent e) {
@@ -169,24 +178,35 @@ public abstract class SciConsole extends JPanel {
             }
         });
 
+        client_.addDragHandler(new CefDragHandler() {
+
+            @Override
+            public boolean onDragEnter(CefBrowser browser, CefDragData data, int mask) {
+                if (data.isFile()) {
+                    Vector<String> names = new Vector<String>();
+                    if (data.getFileNames(names)) {
+                        dragFiles = new ArrayList<String>(names);
+                    }
+                }
+                return false;
+            }
+
+        });
         // add listener from javascript
         client_.addMessageRouter(CefMessageRouter.create(new CefMessageRouterConfig("Scilab", "ScilabAbort"), new CefMessageRouterHandlerAdapter() {
             @Override
             public boolean onQuery(CefBrowser browser_, CefFrame frame, long queryId, String request, boolean persistent, CefQueryCallback callback) {
                 String[] req = request.split("::", -1);
-                System.out.println("onQuery: " + request);
-                System.out.println("type: " + req[0]);
                 switch(req[0]) {
-                    case "ready":
-                        JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(getMe());
-                        topFrame.addWindowListener(new WindowAdapter() {
-                            public void windowClosing(WindowEvent e) {
-                                closeConsole();
-                            }
-                        });
+                    case "ready": {
+                        System.out.println("ready: " + request);
                         ready = true;
+                        //openDevTools();
+                        background = Color.getColor(req[1]);
+                        foreground = Color.getColor(req[1]);
                         sendQueue();
                         return true;
+                    }
                     case "contextmenu":
                         getComponentPopupMenu().setLocation(MouseInfo.getPointerInfo().getLocation());
                         getComponentPopupMenu().setVisible(true);
@@ -197,13 +217,19 @@ public abstract class SciConsole extends JPanel {
                     case "focus":
                         requestFocus();
                         return true;
+                    case "copy":
+                        Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(req[1]), null);
+                        return true;
+                    case "paste":
+                        pasteAction();
+                        return true;
                     case "devtools":
                         openDevTools();
                         return true;
                     case "size":
+                        System.out.println("size: " + request);
                         int w = Integer.parseInt(req[1]);
                         int h = Integer.parseInt(req[2]);
-                        System.out.println("Size: " + w + " " + h);
                         setPreferredSize(new Dimension(w, h));
                         return true;
                     case "input":
@@ -216,7 +242,47 @@ public abstract class SciConsole extends JPanel {
 
                         sendCommandsToScilab(command, true, true);
                         return true;
+                    case "previous": {
+                        String res = historyPrevious(req[1], Boolean.parseBoolean(req[2]));
+                        callback.success(res);
+                        return true;
+                    }
+                    case "next": {
+                        String res = historyNext(req[1], Boolean.parseBoolean(req[2]));
+                        callback.success(res);
+                        return true;
+                    }
+                    case "completion": {
+                        String res = completion(req[1], Integer.parseInt(req[2]));
+                        callback.success(res);
+                        return true;
+                    }
+                    case "completeline" : {
+                        boolean isFile = req[3].equals(Messages.gettext("File")) || req[3].equals(Messages.gettext("Directory"));
+                        String newLine = Completion.completelineforjava(req[1], req[2], isFile, req[4]);
+                        callback.success(newLine);
+                        return true;
+                    }
+                    case "file": {
+                        for (int i = 0; i < dragFiles.size(); ++i) {
+                            if (dragFiles.get(i).endsWith(req[1])) {
+                                System.out.printf("found: %s\n", dragFiles.get(i));
+                                InterpreterManagement.putCommandInScilabQueue(String.format("exec(\"%s\");", dragFiles.get(i)));
+                            }
+                        }
+                        return true;
+                    }
+                    case "interrupt": {
+                        System.out.println("interrupt");
+                        InterpreterManagement.requestScilabExec("pause;");
+                        return true;
+                    }
+                    case "select": {
+                        selectedText = req[1];
+                        return true;
+                    }
                     default:
+                        System.out.println("not managed: " + request);
                         return false;
                 }
             }
@@ -225,16 +291,7 @@ public abstract class SciConsole extends JPanel {
         setMaxSize(10000);
         setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
         setPreferredSize(new Dimension(100, 10));
-        add(BorderLayout.CENTER, browser_.getUIComponent());
-
-
-        /*
-        try {
-            Class hsf = Class.forName("org.scilab.modules.gui.utils.HelpSearchField");
-            Constructor constructor = hsf.getConstructor(JPanel.class, JTextComponent.class);
-            searchField = constructor.newInstance(this, (SciOutputView) config.getOutputView());
-        } catch (Exception e) { }
-        */
+        add(browser_.getUIComponent(), BorderLayout.CENTER);
 
         XConfiguration.addXConfigurationListener(new org.scilab.modules.console.ConsoleConfiguration(this));
 
@@ -242,7 +299,6 @@ public abstract class SciConsole extends JPanel {
         setBackground(ConsoleOptions.getConsoleColor().background);
         setFont(ConsoleOptions.getConsoleFont().font);
         setCaretColor(ConsoleOptions.getConsoleColor().cursor);
-        setKeyStrokeAction();
     }
 
     public SciConsole getMe() {
@@ -250,24 +306,22 @@ public abstract class SciConsole extends JPanel {
     }
 
     public void configurationChanged(org.scilab.modules.console.ConsoleConfiguration.Conf conf) {
-        /*
         if (conf.color) {
-            sciConsole.setForeground(ConsoleOptions.getConsoleColor().foreground);
-            sciConsole.setBackground(ConsoleOptions.getConsoleColor().background);
+            System.out.println("configurationChanged color");
+            setForeground(ConsoleOptions.getConsoleColor().foreground);
+            setBackground(ConsoleOptions.getConsoleColor().background);
             setCaretColor(ConsoleOptions.getConsoleColor().cursor);
         }
         if (conf.font) {
-            sciConsole.setFont(ConsoleOptions.getConsoleFont().font);
+            System.out.println("configurationChanged font");
+            setFont(ConsoleOptions.getConsoleFont().font);
         }
+
         if (conf.display) {
-            ((SciOutputView) config.getOutputView()).setMaxSize(ConsoleOptions.getConsoleDisplay().maxOutputLines);
+            System.out.println("configurationChanged lines");
+            setMaxSize(ConsoleOptions.getConsoleDisplay().maxOutputLines);
             scilabLinesUpdate();
         }
-        if (conf.keymap) {
-            actionKeys = null;
-            setKeyStrokeAction();
-        }
-        */
     }
 
     public static Map<KeyStroke, String> getActionKeys() {
@@ -292,50 +346,17 @@ public abstract class SciConsole extends JPanel {
      * @param ed
      *            the SciNotes editor
      */
-    private void setKeyStrokeAction() {
-        /*
-        Map<KeyStroke, String> map = getActionKeys();
-        ClassLoader loader = ClassLoader.getSystemClassLoader();
-
-        for (Map.Entry<KeyStroke, String> entry : map.entrySet()) {
-            KeyStroke key = entry.getKey();
-            String actionName = entry.getValue();
-            if (actionName.equals("console-search-field") && searchField != null) {
-                try {
-                    Method sks = searchField.getClass().getMethod("setKeyStroke", KeyStroke.class);
-                    sks.invoke(searchField, key);
-                } catch (Exception e) { }
-            }
-            String action = actionToName.get(actionName);
-            if (action != null) {
-                try {
-                    Class clazz = loader.loadClass(action);
-                    Constructor constructor = clazz.getConstructor(new Class[0]);
-                    Object act = constructor.newInstance(new Object[0]);
-                    ((ConsoleAction) act).setConfiguration(config);
-                    ((SciInputCommandView) config.getInputCommandView()).getInputMap().put(key, act);
-                } catch (ClassNotFoundException e) {
-                    System.err.println("No action: " + action);
-                } catch (InstantiationException e) {
-                    System.err.println("Problem to instantiate in action: " + action);
-                } catch (NoSuchMethodException e) {
-                    System.err.println("No valid constructor in action: " + action);
-                } catch (IllegalAccessException e) {
-                    System.err.println("The constructor must be public: " + action);
-                } catch (InvocationTargetException e) {
-                    System.err.println("The constructor in " + action + " threw an exception :");
-                    e.printStackTrace();
-                }
-            }
-        }
-        */
-    }
-
     /**
      * Updates Scilab internal variables containing the size of the console
      * These variables are used to format data before displaying it
      */
     public void scilabLinesUpdate() {
+        System.out.println("scilabLinesUpdate");
+        if (ConsoleOptions.getConsoleDisplay().adaptToDisplay) {
+            System.out.println("case 1");
+        } else {
+            GuiManagement.forceScilabLines(ConsoleOptions.getConsoleDisplay().nbLines, ConsoleOptions.getConsoleDisplay().nbColumns);
+        }
         /*
         if (ConsoleOptions.getConsoleDisplay().adaptToDisplay) {
             // Size of the console
@@ -370,11 +391,12 @@ public abstract class SciConsole extends JPanel {
         */
     }
 
-    /**
+    /*
      * Get the number of lines that can be displayed in the visible part of the console
      * @return the number of lines
      */
     public int getNumberOfLines() {
+        System.out.println("getNumberOfLines");
         /*
         // Size of the console
         int outputViewHeight = jSP.getViewport().getExtentSize().height;
@@ -398,39 +420,10 @@ public abstract class SciConsole extends JPanel {
     }
 
     /**
-     * Updates the scroll bars according to the contents
-     */
-    public void updateScrollPosition() {
-        /*
-        // Update the scrollbar properties
-        jSP.getVerticalScrollBar().setBlockIncrement(jSP.getViewport().getExtentSize().height);
-        jSP.getHorizontalScrollBar().setBlockIncrement(jSP.getViewport().getExtentSize().width);
-        SwingUtilities.invokeLater(new Runnable() {
-            public void run() {
-                jSP.getVerticalScrollBar().getModel().setValue(jSP.getVerticalScrollBar().getModel().getMaximum() - jSP.getVerticalScrollBar().getModel().getExtent());
-            }
-        });
-        */
-    }
-
-    /**
      * Clears the console and the output view
      */
     public void clear() {
-        /*
-        if (sciConsole.isPreferredSizeSet()) {
-            sciConsole.setPreferredSize(null);
-            sciConsole.invalidate();
-            sciConsole.doLayout();
-        }
-
-        try {
-            config.getInputCommandViewStyledDocument().remove(0, config.getInputCommandViewStyledDocument().getLength());
-        } catch (BadLocationException e) {
-            e.printStackTrace();
-        }
-        config.getOutputView().reset();
-        */
+        sendToHTML("clear");
     }
 
     /**
@@ -440,6 +433,7 @@ public abstract class SciConsole extends JPanel {
      * @param nbLines the number of lines to be deleted
      */
     public void clear(int nbLines) {
+        System.out.println("clear: " + nbLines);
         /*
         if (sciConsole.isPreferredSizeSet()) {
             sciConsole.setPreferredSize(null);
@@ -486,6 +480,19 @@ public abstract class SciConsole extends JPanel {
 */
     }
 
+    public void cutAction() {
+        sendToHTML("cut");
+    }
+
+    public void copyAction() {
+        sendToHTML("copy");
+    }
+
+    public abstract String getClipboardContents();
+
+    public void pasteAction() {
+        sendToHTML("paste", getClipboardContents());
+    }
     /**
      * Puts the prompt in the top left corner of the console
      */
@@ -494,6 +501,7 @@ public abstract class SciConsole extends JPanel {
     }
 
     public void setToHome() {
+        System.out.println("setToHome");
         /*
         if (isToHome) {
             Dimension jSPExtSize = jSP.getViewport().getExtentSize();
@@ -558,73 +566,19 @@ public abstract class SciConsole extends JPanel {
      */
     public void sendCommandsToScilab(String textToExec, boolean displayCmdInOutput, boolean storeInHistory) {
 
-        System.out.println("commands: " + textToExec);
-
         sendToHTML("lock-input");
         String[] linesToExec = textToExec.split("\n");
 
         for (int i = 0; i < linesToExec.length; ++i) {
             String line = linesToExec[i];
 
-            if (displayCmdInOutput) {
-                sendToHTML("output", line);
-            }
-
+            setInHistory(false);
             if (storeInHistory) {
-                //store in history
+                HistoryManagement.appendLineToScilabHistory(line);
             }
 
             setCmdBuffer(linesToExec[i].replace(CR, ""), displayCmdInOutput);
-            System.out.println("exec command: " + line);
-
         }
-
-        sendToHTML("unlock-input");
-
-        /*
-
-        a = 2000;
-        sleep(a);
-        atBottom = true;
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        while (nbStatements < linesToExec.length) {
-            // This loop contains code very similar to the code of ValidationAction.java
-            InputParsingManager inputParsingManager = config.getInputParsingManager();
-            PromptView promptView = config.getPromptView();
-
-            // Reset command line
-            inputParsingManager.reset();
-
-            // Reset history settings
-            config.getHistoryManager().setInHistory(false);
-
-            // Hide the prompt and command line
-            config.getInputCommandView().setEditable(false);
-            ((SciInputCommandView) config.getInputCommandView()).getCaret().setVisible(false);
-
-            config.getPromptView().setVisible(false);
-
-            // Remove the prompt if present at the beginning of the text to execute
-            // Bug 3002 fix: this "functionality" has been removed because:
-            // - Remove the --> even if not from paste action
-            // - Does not remove pause prompts
-
-            // Store the command in the buffer so that Scilab can read it
-            if (linesToExec[nbStatements].length() > MAX_CMD_LENGTH) {
-                config.getOutputView().append(String.format(Messages.gettext("Command is too long (more than %d characters long): could not send it to Scilab\n"), MAX_CMD_LENGTH));
-                ((SciInputCommandView) config.getInputCommandView()).setCmdBuffer("", false);
-                return;
-            }
-
-            ((SciInputCommandView) config.getInputCommandView())
-            .setCmdBuffer(linesToExec[nbStatements].replace(BACKSLASH_R, ""), displayCmdInOutput);
-            if (storeInHistory) {
-                ((SciHistoryManager) config.getHistoryManager()).addEntry(linesToExec[nbStatements].replace(BACKSLASH_R, ""));
-            }
-            nbStatements++;
-        }
-        */
     }
 
     public void setCmdBuffer(String command, boolean displayFlag) {
@@ -651,20 +605,8 @@ public abstract class SciConsole extends JPanel {
      * @return the command to execute
      */
     public String readLine() {
-        /*
-        InputCommandView inputCmdView = this.getConfiguration().getInputCommandView();
-
-        getConfiguration().getOutputView().setCaretPositionToEnd();
-
-        displayPrompt();
-
-        // Display Cursor to show Scilab is available.
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-
-        // Reads the buffer
-        return ((SciInputCommandView) inputCmdView).getCmdBuffer();
-        */
-
+        //unlock input
+        sendToHTML("unlock-input");
         String command = null;
         synchronized(this)
         {
@@ -683,13 +625,7 @@ public abstract class SciConsole extends JPanel {
 
             command = queue.take();
             if (displayQueue.take()) {
-                /*
-                OutputView outputView = console.getConfiguration().getOutputView();
-                PromptView promptView = console.getConfiguration().getPromptView();
-                outputView.append(StringConstants.NEW_LINE + promptView.getDefaultPrompt() + command + StringConstants.NEW_LINE);
-                */
-
-                append(LF + defaultPrompt + command + LF);
+                append(defaultPrompt + command + LF);
             }
         } catch (InterruptedException e) {
             /*
@@ -721,6 +657,7 @@ public abstract class SciConsole extends JPanel {
      * @param font the font to set
      */
     public void setFont(Font font) {
+        System.out.println("setFont");
         /*
         if (sciConsole != null && !font.equals(getFont())) {
             sciConsole.setFont(font);
@@ -750,6 +687,7 @@ public abstract class SciConsole extends JPanel {
      * @return the font
      */
     public Font getFont() {
+        System.out.println("getFont");
         /*
         if (sciConsole != null) {
             return ((SciPromptView) config.getPromptView()).getPromptUI().getFont();
@@ -765,14 +703,8 @@ public abstract class SciConsole extends JPanel {
      * @return the Foreground Color
      */
     public Color getForeground() {
-        /*
-        if (sciConsole != null) {
-            return sciConsole.getForeground();
-        } else {
-            return null;
-        }
-        */
-        return null;
+        System.out.println("getForeground:" + foreground);
+        return foreground;
     }
 
     /**
@@ -780,14 +712,8 @@ public abstract class SciConsole extends JPanel {
      * @return the Background Color
      */
     public Color getBackground() {
-        /*
-        if (sciConsole != null) {
-            return sciConsole.getBackground();
-        } else {
-            return null;
-        }
-        */
-        return null;
+        System.out.println("getBackground: " + background);
+        return background;
     }
 
     /**
@@ -795,6 +721,8 @@ public abstract class SciConsole extends JPanel {
      * @param color the Foreground Color
      */
     public void setForeground(Color color) {
+        System.out.println("setForeground:" + color);
+
         String hexColor = String.format("#%06x", Integer.valueOf(color.getRGB() & 0x00FFFFFF));
         sendToHTML("fgcolor", hexColor);
         /*
@@ -825,6 +753,8 @@ public abstract class SciConsole extends JPanel {
      * @param color the Background Color
      */
     public void setBackground(Color color) {
+        System.out.println("setBackground: " + color);
+
         String hexColor = String.format("#%06x", Integer.valueOf(color.getRGB() & 0x00FFFFFF));
         sendToHTML("bgcolor", hexColor);
         super.setBackground(Color.CYAN);
@@ -840,6 +770,10 @@ public abstract class SciConsole extends JPanel {
      * @param color the Background Color
      */
     public void setCaretColor(Color color) {
+        System.out.println("setCaretColor: " + color);
+        String hexColor = String.format("#%06x", Integer.valueOf(color.getRGB() & 0x00FFFFFF));
+        sendToHTML("caret", hexColor);
+
         /*
         if (sciConsole != null) {
             ((SciInputCommandView) config.getInputCommandView()).setCaretColor(color);
@@ -848,6 +782,7 @@ public abstract class SciConsole extends JPanel {
     }
 
     public void closeConsole() {
+        System.out.println(("closeConsole"));
         if (devToolsDialog != null) {
             browser_.getDevTools().close(true);
             devToolsDialog.dispose();
@@ -855,60 +790,39 @@ public abstract class SciConsole extends JPanel {
         }
 
         client_.dispose();
+        cefApp_.dispose();
     }
 
     public void append(String data) {
         data = data.replaceAll(CRLF, LF);
-        System.out.printf("<%s>\n", data);
-        boolean bWithCR = data.contains("\r");
-        if (bWithCR) {
-            System.out.println("CR");
-        }
-
-        if (lastEOL == false && data.equals(LF)) {
-            System.out.println("LF1");
-            lastEOL = true;
-            return;
-        }
-
-        String[] lines = data.split("\n");
-        for (int i = 0; i < lines.length; ++i) {
-            if (lastEOL == false) {
-                System.out.printf("NOCR [%s]", lines[i]);
-                sendToHTML("output", lines[i], false);
-            } else {
-                System.out.printf("[%s]\n", lines[i]);
-                sendToHTML("output", lines[i], true);
-            }
-
-            lastEOL = true;
-        }
-
-        lastEOL = data.endsWith(LF);
-        if (lines.length == 0 && lastEOL) {
-            System.out.println("LF2");
-            sendToHTML("output", "", true);
-            lastEOL = false;
-        }
-
+        sendToHTML("output", data, "monospace");
     }
 
     public void setInputEditable(boolean status) {
-
+        System.out.println("setInputEditable");
     }
 
     public void setPromptVisible(boolean status) {
-
+        System.out.println("setPromptVisible");
     }
 
     public void setPrompt(String prompt) {
         defaultPrompt = prompt;
-        System.out.println("defaultPrompt: " + defaultPrompt);
+        sendToHTML("prompt", prompt);
         //this.getConfiguration().getPromptView().setDefaultPrompt(prompt);
+    }
+
+    public String getSelectedText() {
+        return selectedText;
+    }
+
+    public void selectAll() {
+        sendToHTML("selectall");
     }
 
     public void setMaxSize(int number) {
         maxNumberOfLines = Math.max(1, number);
+        System.out.printf("maxNumberOfLines: %d\n", maxNumberOfLines);
     }
 
     private void sendQueue() {
@@ -919,50 +833,151 @@ public abstract class SciConsole extends JPanel {
         waitingQueue.clear();
     }
 
-    private void displayLineBufferHtml(String buff, String style) {
-        System.out.println("!" + buff + "!");
-        if (ready == false) {
-            waitingQueue.add(buff);
-            return;
+    //history manager
+    public String getTmpEntry() {
+        return HistoryManagement.getSearchedTokenInScilabHistory();
+    }
+
+    public void setTmpEntry(String currentCommandLine) {
+        if (currentCommandLine != null && currentCommandLine.trim().equals("")) {
+            HistoryManagement.resetSearchedTokenInScilabHistory();
+            HistoryManagement.setSearchedTokenInScilabHistory("");
+        } else {
+            HistoryManagement.resetSearchedTokenInScilabHistory();
+            HistoryManagement.setSearchedTokenInScilabHistory(currentCommandLine);
+        }
+    }
+
+    private boolean isInHistory = false;
+    public boolean isInHistory() {
+        /* Nothing to do in because Scilab core does the work */
+        return isInHistory;
+    }
+
+    public void setInHistory(boolean status) {
+        /* Nothing to do in because Scilab core does the work */
+        isInHistory = status;
+    }
+
+    public String getNextEntry(String beg) {
+        if (beg != null && !beg.equals(HistoryManagement.getSearchedTokenInScilabHistory())) {
+            HistoryManagement.setSearchedTokenInScilabHistory(beg);
+        }
+        return HistoryManagement.getNextLineInScilabHistory();
+    }
+
+    private String getPreviousEntry(String beg) {
+        if (beg != null && !beg.equals(HistoryManagement.getSearchedTokenInScilabHistory())) {
+            HistoryManagement.setSearchedTokenInScilabHistory(beg);
         }
 
-        // replace all CR+LF occurences by a LF
-        buff = buff.replaceAll("\r\n","\n");
+        return HistoryManagement.getPreviousLineInScilabHistory();
+    }
 
-        System.out.printf("<%s>\n", buff);
-        boolean bWithCR = buff.contains("\r");
-        if (bWithCR) {
-            System.out.println("CR");
+    private String historyNext(String beg, boolean forceReset) {
+
+        if (forceReset) {
+            setInHistory(false);
         }
 
-        if (lastEOL == false && buff.equals("\n")) {
-            System.out.println("LF1");
-            lastEOL = true;
-            return;
+        if (isInHistory() == false) {
+            setInHistory(true);
+            setTmpEntry(beg);
         }
 
-        String[] lines = buff.split("\n");
-        for (int i = 0; i < lines.length; ++i) {
-            if (lastEOL == false) {
-                System.out.printf("NOCR [%s]", lines[i]);
-                String code = String.format("fromJava({data: \"%s\"});", lines[i]);
-                browser_.executeJavaScript(code, "localhost", 1);
+        String history = getNextEntry(getTmpEntry());
+        if (history == null) {
+            history = getTmpEntry();
+            setTmpEntry(null);
+            setInHistory(false);
+        }
+
+        return history;
+    }
+
+    private String historyPrevious(String beg, boolean forceReset) {
+
+        if (forceReset) {
+            setInHistory(false);
+        }
+
+        if (isInHistory() == false) {
+            setInHistory(true);
+            setTmpEntry(beg);
+        }
+
+        String history = getPreviousEntry(getTmpEntry());
+        if (history == null) {
+            history = getTmpEntry();
+            setTmpEntry(null);
+            setInHistory(false);
+        }
+
+        return history;
+    }
+
+    public String completion(String entry, int caret) {
+        CompletionEntries entries = null;
+
+        String filePart = getFilePart(entry, caret);
+        String[] scilabFilesDictionary = Completion.searchFilesDictionary(filePart);
+        if (scilabFilesDictionary != null) {
+            entries = new CompletionEntries(filePart);
+            ArrayList<String> files = new ArrayList<String>();
+            ArrayList<String> directories = new ArrayList<String>();
+            separateFilesDirectories(scilabFilesDictionary, files, directories);
+            entries.add(Messages.gettext("File"), files);
+            entries.add(Messages.gettext("Directory"), directories);
+        } else {
+            String searchedPattern = getPart(entry, caret);
+            entries = new CompletionEntries(searchedPattern);
+            String[] scilabFieldsDictionary = Completion.searchFieldsDictionary(entry, searchedPattern);
+            if (scilabFieldsDictionary != null) {
+                entries.add("field", scilabFieldsDictionary);
             } else {
-                System.out.printf("[%s]\n", lines[i]);
-                String code = String.format("fromJava({data: \"%s\"});", lines[i]);
-                browser_.executeJavaScript(code, "localhost", 1);
+                entries.add(Messages.gettext("command"), Completion.searchCommandsDictionary(searchedPattern));
+                entries.add(Messages.gettext("function"), Completion.searchFunctionsDictionary(searchedPattern));
+                entries.add(Messages.gettext("handle property"), Completion.searchHandleGraphicsPropertiesDictionary(searchedPattern));
+                entries.add(Messages.gettext("macro"), Completion.searchMacrosDictionary(searchedPattern));
+                entries.add(Messages.gettext("variable"), Completion.searchVariablesDictionary(searchedPattern));
+                entries.add(Messages.gettext("arguments validator"), Completion.searchMustBeDictionary(searchedPattern));
             }
-
-            lastEOL = true;
         }
 
-        lastEOL = buff.endsWith("\n");
-        if (lines.length == 0 && lastEOL) {
-            System.out.println("LF2");
-            String code = String.format("fromJava({data: \"\"});");
-            browser_.executeJavaScript(code, "localhost", 1);
-            lastEOL = false;
+        return entries.toJson();
+    }
+
+    public void separateFilesDirectories(String[] scilabFilesDictionary, ArrayList<String> filesDictionary, ArrayList<String> directoriesDictionary) {
+        String fileSep = System.getProperty("file.separator");
+        for (String word : scilabFilesDictionary) {
+            if (word.endsWith(fileSep)) {
+                directoriesDictionary.add(new String(word));
+            } else {
+                filesDictionary.add(new String(word));
+            }
         }
+    }
+
+    public String getFilePart(String command, int caret) {
+        String returnLine = null;
+
+        String lineToParse = command.substring(0, caret);
+        if (lineToParse.length() > 0) {
+            returnLine = Completion.getFilePartLevel(lineToParse);
+        }
+
+        return returnLine;
+    }
+
+    public String getPart(String command, int caret) {
+        String returnLine = "";
+
+        String lineToParse = command.substring(0, caret);
+        if (lineToParse.length() > 0) {
+            returnLine = Completion.getPartLevel(lineToParse);
+        }
+
+        return returnLine;
     }
 
     public <T, U, V, W> void sendToHTML(String type) {
@@ -983,7 +998,7 @@ public abstract class SciConsole extends JPanel {
 
     public <T, U, V, W> void sendToHTML(String type, T data1, U data2, V data3, W data4) {
         ConsoleMessage<T, U, V, W> msg = new ConsoleMessage<T, U, V, W>(type, data1, data2, data3, data4);
-        String code = String.format("fromJava(" + msg.toJson() + ")");
+        String code = String.format("fromJava(%s)", msg.toJson());
         if (ready) {
             browser_.executeJavaScript(code, "localhost", 1);
         } else {

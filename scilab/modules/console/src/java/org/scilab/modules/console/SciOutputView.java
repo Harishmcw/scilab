@@ -124,6 +124,7 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
     public SciOutputView() {
         super();
 
+        System.out.println("SciOutputView cstor");
         boolean useOSR = false;
         if (cefApp_ == null) {
             CefSettings settings = new CefSettings();

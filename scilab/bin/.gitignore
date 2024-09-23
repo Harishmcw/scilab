@@ -24,7 +24,7 @@ refblas
 fftw
 openBLAS
 
-# linux 
+# linux
 loader.sce
 *.jar
 cachedir
@@ -36,3 +36,4 @@ libintertest.c
 *.so.*
 *.so
 libmatio*
+jcef/

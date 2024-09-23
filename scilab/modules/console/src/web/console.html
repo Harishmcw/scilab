@@ -4,20 +4,26 @@
         <meta charset="UTF-8">
         <link href="css/style.css" rel="stylesheet">
     </head>
-    <body>
-        <div class="console">
+    <body spellcheck="false">
+        <div tabindex="0" class="console">
             <div class="output">
             </div>
             <div class="input-group">
-              <pre class="prompt">--&gt; </pre>
-              <textarea rows="1" class="input"></textarea>
+              <pre class="prompt"></pre>
+              <textarea class="input" tabindex="0" oninput="adjustInputSize()" onpaste="return false;"></textarea>
             </div>
+            <div class="completion">
+                <div class="window">
+                    <ul class="listbox"></ul>
+                </div>
+            </div>
+            <div class="empty"></div>
         </div>
+        <div class="ghost"></div>
         <div class="controls">
             <button class="reload">Reload</button>
-            <button class="add">Add input</button>
-            <button class="addCR">Add input with CR</button>
-            <button class="remove">Remove</button>
+            <button class="remove">Clear</button>
+            <button class="test">Test</button>
         </div>
 
         <script src="js/external/jquery-3.6.1.min.js"></script>

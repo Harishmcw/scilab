@@ -22,6 +22,11 @@ import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.StringSelection;
 import java.awt.datatransfer.UnsupportedFlavorException;
+import java.awt.dnd.DropTarget;
+import java.awt.dnd.DropTargetDragEvent;
+import java.awt.dnd.DropTargetDropEvent;
+import java.awt.dnd.DropTargetEvent;
+import java.awt.dnd.DropTargetListener;
 import java.awt.event.ActionEvent;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
@@ -48,6 +53,7 @@ import org.scilab.modules.console.SciHistoryManager;
 import org.scilab.modules.console.SciInputCommandView;
 import org.scilab.modules.console.SciOutputView;
 import org.scilab.modules.graphic_objects.graphicObject.CallBack;
+import org.scilab.modules.gui.bridge.CallScilabBridge;
 import org.scilab.modules.gui.bridge.contextmenu.SwingScilabContextMenu;
 import org.scilab.modules.gui.bridge.tab.SwingScilabDockablePanel;
 import org.scilab.modules.gui.bridge.menuitem.SwingScilabMenuItem;
@@ -232,8 +238,6 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
         });
 
         //((SciOutputView) this.getConfiguration().getOutputView()).resetLastEOL();
-
-        updateScrollPosition();
     }
 
     /**
@@ -244,6 +248,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
             setUserInputValue((int) 'n');
         }
 
+        System.out.println("unblock");
         // interrupt any mscanf call (input, halt and so on)
         //((SciInputCommandView) this.getConfiguration().getInputCommandView()).interruptAndDisable();
     }
@@ -255,8 +260,6 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      */
     public int getCharWithoutOutput() {
         int retChar;
-
-        updateScrollPosition();
 
         // Avoids reading of an empty buffer
         try {
@@ -360,6 +363,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
     }
 
     public void close() {
+        System.out.println(("SwingConsole close"));
         closeConsole();
     }
 
@@ -412,90 +416,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * Paste clipboard contents in Console input line
      */
     public void pasteClipboard() {
-        // Gets the contents of the clipboard
-        Toolkit toolkit = Toolkit.getDefaultToolkit();
-        Clipboard systemClipboard = toolkit.getSystemClipboard();
-
-        // Verify that clibpboard data is of text type
-        boolean dataAvailable;
-        try {
-            dataAvailable = systemClipboard.isDataFlavorAvailable(DataFlavor.stringFlavor);
-        } catch (IllegalStateException exception) {
-            return;
-        }
-
-        // Exit if text data not available
-        if (!dataAvailable) {
-            return;
-        }
-
-        // Read data
-        String clipboardContents = null;
-        try {
-            clipboardContents = (String) systemClipboard.getData(DataFlavor.stringFlavor);
-        } catch (UnsupportedFlavorException e1) {
-            // Should never be here
-            e1.printStackTrace();
-        } catch (IOException e1) {
-            // Should never be here
-            e1.printStackTrace();
-        }
-
-        /*
-        JTextPane input = ((JTextPane) this.getConfiguration().getInputCommandView());
-        StyledDocument doc = input.getStyledDocument();
-
-        // If some text selected then it is replaced
-        if (input.getSelectedText() != null) {
-            try {
-                doc.remove(input.getSelectionStart(), input.getSelectionEnd() - input.getSelectionStart());
-            } catch (BadLocationException e) {
-                e.printStackTrace();
-            }
-        }
-        // Insert clipboard contents
-        try {
-            doc.insertString(((JTextPane) this.getConfiguration().getInputCommandView()).getCaretPosition(),
-                             clipboardContents, doc.getStyle(StyleContext.DEFAULT_STYLE));
-        } catch (BadLocationException e) {
-            e.printStackTrace();
-        }
-        */
-    }
-
-    /**
-     * Select all the console contents
-     */
-    public void selectAll() {
-        /*
-        SciOutputView output = (SciOutputView) this.getConfiguration().getOutputView();
-        //output.setSelectionStart(0);
-        //output.setSelectionEnd(output.getText().length());
-        output.setSelection(0, output.getText().length());
-        // TODO should also select the prompt and the input
-        */
-    }
-
-    /**
-     * Return the selected text in the console
-     * @return The selected text in the console
-     */
-    private String getSelectedText() {
-        /*
-        SciOutputView output = (SciOutputView) this.getConfiguration().getOutputView();
-        JTextPane input = (JTextPane) this.getConfiguration().getInputCommandView();
-
-        String selection = "";
-        if (output.getSelectedText() != null) {
-            selection += output.getSelectedText();
-        }
-        // TODO should also copy the prompt
-        if (input.getSelectedText() != null) {
-            selection += input.getSelectedText();
-        }
-        return selection;
-        */
-        return "";
+        pasteAction();
     }
 
     /**
@@ -545,14 +466,14 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * Put the console selected text in the clipboard
      */
     public void copyToClipboard() {
-        String selection = getSelectedText();
-        Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(selection), null);
+        copyAction();
     }
 
     /**
      * Cut selected text in the Console input line
      */
     public void cutSelection() {
+        cutAction();
         /*
         JTextPane input = (JTextPane) this.getConfiguration().getInputCommandView();
         StyledDocument doc = input.getStyledDocument();
@@ -576,7 +497,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * @param nbLines the number of lines
      */
     public void setMaxOutputSize(int nbLines) {
-        //((SciOutputView) this.getConfiguration().getOutputView()).setMaxSize(nbLines);
+        setMaxSize(nbLines);
     }
 
     @XConfAttribute
@@ -590,5 +511,9 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
         private void set(String checked) {
             this.checked = checked.equals("checked");
         }
+    }
+
+    public String getClipboardContents() {
+        return CallScilabBridge.getClipboardContents();
     }
 }

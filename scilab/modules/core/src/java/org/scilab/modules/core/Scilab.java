@@ -264,6 +264,8 @@ public class Scilab {
         final Object lock = new Object();
         finish = false;
 
+        System.out.println("canClose");
+
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {
@@ -297,6 +299,8 @@ public class Scilab {
     public static void forceClose() {
         final Object lock = new Object();
         finish = false;
+
+        System.out.println("forceClose");
 
         SwingUtilities.invokeLater(new Runnable() {
             @Override
