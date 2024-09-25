@@ -49,8 +49,6 @@ $(document).ready(() => {
     })
 
     $("body").on("mouseup", function(e) {
-        console.log("mouseup");
-
         if (window.getSelection) {
             var txt = window.getSelection();
         } else if (document.getSelection) {
@@ -59,7 +57,6 @@ $(document).ready(() => {
             var txt = document.selection.createRange().text;
         }
 
-        console.log("selection", txt.toString());
         Scilab({request: `select::${txt.toString()}`});
     });
 
@@ -168,7 +165,6 @@ $(document).ready(() => {
             case "c":
                 if (e.ctrlKey) {
                     if (isInputDisabled()) {
-                        console.log("interrupt");
                         Scilab({
                             request: "interrupt"
                         })
@@ -259,7 +255,6 @@ function openCompletion(autovalid) {
             request: `completion::${cmd}::${pos}`,
             onSuccess: (res) => {
                 res = JSON.parse(res);
-                console.log("completion", cmd, pos, res);
                 if (res.entries.length == 0) {
                     clearContent();
                     return;
@@ -282,8 +277,6 @@ function openCompletion(autovalid) {
 }
 
 function updateInput(pattern, entry) {
-    console.log("updateInput", pattern, entry);
-
     if (entry == undefined) {
         hideWindow();
         return;
@@ -294,11 +287,9 @@ function updateInput(pattern, entry) {
     let middle = entry.entry;
     let end = input.substring($(".input")[0].selectionEnd);
 
-    console.log("updateInput", `${start}::${middle}::${entry.type}::${end}`);
     Scilab({
         request: `completeline::${start}::${middle}::${entry.type}::${end}`,
         onSuccess: (res) => {
-            console.log("completeline", res);
             let idx = res.lastIndexOf(entry.entry);
             $(".input").val(res);
             if (idx != -1) {
@@ -306,7 +297,6 @@ function updateInput(pattern, entry) {
                 $(".input")[0].selectionEnd = $(".input")[0].selectionStart;
             }
 
-            console.log("type", entry.type);
             if (entry.type == "Directory") {
                 openCompletion(true);
             }
@@ -341,14 +331,12 @@ function isInputDisabled() {
 }
 
 function disableInput() {
-    console.log("disableInput");
     $(".input-group").addClass("hide-input");
     $(".console").focus();
     $("body").addClass(".progress");
 }
 
 function enableInput() {
-    console.log("enableInput");
     $(".input-group").removeClass("hide-input");
     $(".input").focus();
     $("body").removeClass(".progress");
@@ -365,8 +353,6 @@ function clearConsole() {
             $(".output").children().remove();
             clearInterval(loopTI);
             Scilab({request: "cleared"});
-        } else {
-            console.log("loop clear");
         }
     }, 20);
 }
@@ -427,7 +413,6 @@ function fromJava(msg) {
                     let c = $(".console")[0];
                     let lines = c.scrollHeight / 15;
                     if (lines > 10000 * 1.5) {
-                        console.log("clear output");
                         let arr = $(".output").children(":last-child")[0].innerHTML.split("\n");
                         arr = arr.slice(-10000);
                         $(".output").children(":last-child")[0].innerHTML = arr.join("\n");
@@ -440,11 +425,9 @@ function fromJava(msg) {
             }
             break;
         case "bgcolor":
-            //console.log("bgcolor", msg.data1);
             $("body").css("background-color", msg.data1)
             break;
         case "fgcolor":
-            //console.log("fgcolor", msg.data1);
             $("body").css("color", msg.data1)
             break;
         case "caret": {
@@ -461,7 +444,6 @@ function fromJava(msg) {
             pasteAction(msg.data1);
             break;
         case "prompt":
-            console.log("prompt", msg.data1);
             $(".prompt").text(msg.data1);
             break;
         case "debug":
@@ -521,17 +503,14 @@ function deleteSelection() {
 
 function copyAction() {
     let text = getSelectedText();
-    console.log("getSelectedText", text);
     Scilab({
         request: `copy::${text}`
     });
 }
 
 function pasteAction(clipText) {
-    console.log("pasteAction", clipText);
 
     if (clipText.slice(-1) == "\n") {
-        console.log("paste with \\n ending");
         sendCommand(clipText);
         return;
     }
@@ -558,7 +537,6 @@ function updateScrollView() {
 }
 
 function updateSize() {
-    console.log("updateSize");
     let c = $("body");
     let h = c[0].scrollHeight;
     let w = c[0].scrollWidth;
@@ -567,7 +545,6 @@ function updateSize() {
 
 function getConsoleSize() {
     let rect = getStringWidth("0123456789");
-    console.log("getConsoleSize", rect);
     return [Math.floor((($("body").width() - $(".prompt").width()) / rect.width * 10)),
         Math.floor((($("body").height() - $(".input-group").height()) / rect.height))];
 }

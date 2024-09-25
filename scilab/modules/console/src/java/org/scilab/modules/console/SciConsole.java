@@ -330,18 +330,18 @@ public abstract class SciConsole extends JPanel {
 
     public void configurationChanged(org.scilab.modules.console.ConsoleConfiguration.Conf conf) {
         if (conf.color) {
-            System.out.println("configurationChanged color");
+            //System.out.println("configurationChanged color");
             setForeground(ConsoleOptions.getConsoleColor().foreground);
             setBackground(ConsoleOptions.getConsoleColor().background);
             setCaretColor(ConsoleOptions.getConsoleColor().cursor);
         }
         if (conf.font) {
-            System.out.println("configurationChanged font");
+            //System.out.println("configurationChanged font");
             setFont(ConsoleOptions.getConsoleFont().font);
         }
 
         if (conf.display) {
-            System.out.println("configurationChanged lines");
+            //System.out.println("configurationChanged lines");
             setMaxSize(ConsoleOptions.getConsoleDisplay().maxOutputLines);
             scilabLinesUpdate();
         }
@@ -418,7 +418,7 @@ public abstract class SciConsole extends JPanel {
      * @return the number of lines
      */
     public int getNumberOfLines() {
-        System.out.println("getNumberOfLines");
+        //System.out.println("getNumberOfLines");
         /*
         // Size of the console
         int outputViewHeight = jSP.getViewport().getExtentSize().height;
@@ -458,7 +458,7 @@ public abstract class SciConsole extends JPanel {
      * @param nbLines the number of lines to be deleted
      */
     public void clear(int nbLines) {
-        System.out.println("clear: " + nbLines);
+        //System.out.println("clear: " + nbLines);
         /*
         if (sciConsole.isPreferredSizeSet()) {
             sciConsole.setPreferredSize(null);
@@ -526,7 +526,7 @@ public abstract class SciConsole extends JPanel {
     }
 
     public void setToHome() {
-        System.out.println("setToHome");
+        //System.out.println("setToHome");
         /*
         if (isToHome) {
             Dimension jSPExtSize = jSP.getViewport().getExtentSize();

@@ -73,7 +73,6 @@ types::Function::ReturnValue sci_exit(types::typed_list &in, int _iRetCount, typ
         }
         else
         {
-            printf("forceCloseMainScilabObject\n");
             forceCloseMainScilabObject();
         }
     }
