@@ -21,7 +21,6 @@
 /*--------------------------------------------------------------------------*/
 BOOL TerminateJVM(void)
 {
-    printf("TerminateJVM + forceCloseMainScilabObject\n");
     forceCloseMainScilabObject();
     freeClassPathxmlDocPtr();
     finishMainScilabObject();

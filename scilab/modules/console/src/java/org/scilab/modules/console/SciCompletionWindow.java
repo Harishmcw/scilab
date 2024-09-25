@@ -127,9 +127,8 @@ public class SciCompletionWindow extends AbstractSciCompletionWindow {
 
             /* Scrollbar update after displaying completion window */
             if (window.getHeight() > getTextComponent().getHeight()) {
-                sciConsole.updateScrollPosition();
+                //sciConsole.updateScrollPosition();
             }
-
         }
     }
 

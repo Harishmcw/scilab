@@ -42,8 +42,6 @@ import org.scilab.modules.commons.xml.ScilabXMLUtilities;
 import org.scilab.modules.commons.xml.XConfiguration;
 import org.scilab.modules.history_manager.HistoryManagement;
 import org.scilab.modules.completion.Completion;
-import org.scilab.modules.gui.console.ScilabConsole;
-import org.scilab.modules.gui.utils.Size;
 import org.scilab.modules.localization.Messages;
 import org.scilab.modules.action_binding.InterpreterManagement;
 import org.scilab.modules.commons.ScilabConstants;
@@ -236,7 +234,6 @@ public abstract class SciConsole extends JPanel {
                         int w = Integer.parseInt(req[1]);
                         int h = Integer.parseInt(req[2]);
                         setPreferredSize(new Dimension(w, h));
-                        ScilabConsole.getConsole().getAsSimpleConsole().setDims(new Size(w, h));
                         linesCol = Integer.parseInt(req[3]);
                         linesRow = Integer.parseInt(req[4]);
                         scilabLinesUpdate();
@@ -301,7 +298,7 @@ public abstract class SciConsole extends JPanel {
                     case "help": {
                         System.out.printf("help: %s\n", req[1]);
                         selectedText = req[1];
-                        ScilabConsole.getConsole().getAsSimpleConsole().helpOnTheKeyword();
+                        helpOnTheKeyword();
                         return false;
                     }
                     default:
@@ -1059,4 +1056,6 @@ public abstract class SciConsole extends JPanel {
             devToolsDialog.setVisible(!devToolsDialog.isVisible());
         }
     }
+
+    public abstract void helpOnTheKeyword();
 }

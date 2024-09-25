@@ -300,8 +300,6 @@ public class Scilab {
         final Object lock = new Object();
         finish = false;
 
-        System.out.println("forceClose");
-
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {

@@ -329,7 +329,7 @@ public class SciInputCommandView extends ConsoleTextPane implements InputCommand
             height = y + hl;
             if (height != sheight) {
                 validate();
-                console.updateScrollPosition();
+                //console.updateScrollPosition();
             }
             isLatex = true;
         } else {
