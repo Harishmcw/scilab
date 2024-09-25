@@ -115,9 +115,10 @@ public class ConsoleTab {
 
                 public void destroy() {
                     System.out.println("ConsoleTab destroy");
+                    SwingScilabConsole sciConsole = ((SwingScilabConsole) ScilabConsole.getConsole().getAsSimpleConsole());
+                    sciConsole.close();
+
                     if (!Scilab.getExitCalled()) {
-                        //SwingScilabConsole sciConsole = ((SwingScilabConsole) ScilabConsole.getConsole().getAsSimpleConsole());
-                        //sciConsole.close();
                         ScilabTermination.ScilabExit();
                     }
                 }

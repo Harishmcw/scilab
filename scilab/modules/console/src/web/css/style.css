@@ -33,6 +33,32 @@ body {
     overflow: auto;
 }
 
+.console::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+}
+
+.console::-webkit-scrollbar-track {
+    background: #F0F0F0;
+}
+
+.console::-webkit-scrollbar-thumb {
+    background: #858585;
+    border: 7px solid transparent;
+    border-radius: 9px;
+    background-clip: content-box;
+    transition: border-width 0.6s linear;
+}
+
+.console::-webkit-scrollbar-thumb:hover {
+    border-width: 5px;
+    transition: border-width 0.6s linear;
+}
+
+.console::-webkit-scrollbar-corner {
+    background: #85858540;
+}
+
 .console pre {
     margin: 0 0 3px 0;
 }

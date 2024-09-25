@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <link href="css/style.css" rel="stylesheet">
     </head>
-    <body spellcheck="false">
+    <body spellcheck="false" onresize="updateSize()">
         <div tabindex="0" class="console">
             <div class="output">
             </div>
@@ -20,11 +20,11 @@
             <div class="empty"></div>
         </div>
         <div class="ghost"></div>
-        <div class="controls">
+        <!--div class="controls">
             <button class="reload">Reload</button>
             <button class="remove">Clear</button>
             <button class="test">Test</button>
-        </div>
+        </div-->
 
         <script src="js/external/jquery-3.6.1.min.js"></script>
         <script src="js/renderer.js"></script>

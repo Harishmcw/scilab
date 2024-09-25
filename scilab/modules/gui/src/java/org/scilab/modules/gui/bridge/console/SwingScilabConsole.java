@@ -250,7 +250,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
 
         System.out.println("unblock");
         // interrupt any mscanf call (input, halt and so on)
-        //((SciInputCommandView) this.getConfiguration().getInputCommandView()).interruptAndDisable();
+        interruptAndDisable();
     }
 
     /**
@@ -341,7 +341,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * @param newSize the size we want to set to the console
      */
     public void setDims(Size newSize) {
-        System.out.println("setDims: " + newSize.getWidth() + " " + newSize.getHeight());
+        //System.out.println("setDims: " + newSize.getWidth() + " " + newSize.getHeight());
         this.setPreferredSize(new Dimension(newSize.getWidth(), newSize.getHeight()));
     }
 
@@ -350,7 +350,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * @param newPosition the position we want to set to the console
      */
     public void setPosition(Position newPosition) {
-        System.out.println("setPosition: " + newPosition.getX() + " " + newPosition.getY());
+        //System.out.println("setPosition: " + newPosition.getX() + " " + newPosition.getY());
         this.setLocation(newPosition.getX(), newPosition.getY());
     }
 
@@ -363,7 +363,6 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
     }
 
     public void close() {
-        System.out.println(("SwingConsole close"));
         closeConsole();
     }
 

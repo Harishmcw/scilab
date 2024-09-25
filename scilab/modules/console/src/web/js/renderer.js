@@ -1,7 +1,6 @@
-//TODO: completion navigation keyboard
-// exit
-// lines
-//lines(10) avec arret de la console
+//TODO:
+// lines(10) avec arret de la console
+//docking
 
 // bonus
 // erreur help sans .jar
@@ -18,6 +17,14 @@ $(document).ready(() => {
     document.addEventListener('keyup', function(event) {
         if (event.key == "I" && event.ctrlKey && event.shiftKey) {
             Scilab({request: "devtools"});
+            event.preventDefault();
+            return;
+         }
+
+         if (event.key == "R" && event.ctrlKey && event.shiftKey) {
+            Scilab({request: "reload"});
+            event.preventDefault();
+            return;
          }
     });
 
@@ -39,19 +46,6 @@ $(document).ready(() => {
         hideWindow();
         $(".input").focus();
         Scilab({request: "focus"});
-    })
-
-    $(".reload").click( () => {
-        Scilab({request: "reload"});
-    });
-
-    $(".test").click( () => {
-    });
-
-    $(".remove").click( () => {
-        $(".output").children().remove();
-        $(".console")[0].scrollTop = $(".console")[0].scrollHeight;
-        clearInput();
     })
 
     $("body").on("mouseup", function(e) {
@@ -150,7 +144,14 @@ $(document).ready(() => {
                 }
                 break;
             case "Tab":
-                openCompletion(true);
+                if (isCompletion()) {
+                    let pattern = $(".completion").data("pattern");
+                    updateInput(pattern, $(".listitem.selected").data("entry"));
+                    hideWindow();
+                } else {
+                    openCompletion(true);
+                }
+
                 e.preventDefault();
                 break;
             case " ":
@@ -182,6 +183,9 @@ $(document).ready(() => {
                         }
                     }
                 }
+                break;
+            case "F1":
+                Scilab({request: `help::${getSelectedText()}`});
                 break;
             }
     })
@@ -232,7 +236,7 @@ $(document).ready(() => {
 
     Scilab({request: `ready::${getBackground()}::${getForeground()}`});
     adjustInputSize();
-    //updateSize();
+    updateSize();
 });
 
 function sendCommand(cmd) {
@@ -295,11 +299,16 @@ function updateInput(pattern, entry) {
         request: `completeline::${start}::${middle}::${entry.type}::${end}`,
         onSuccess: (res) => {
             console.log("completeline", res);
-            let idx = res.indexOf(entry.entry);
+            let idx = res.lastIndexOf(entry.entry);
             $(".input").val(res);
             if (idx != -1) {
                 $(".input")[0].selectionStart = idx + entry.entry.length;
                 $(".input")[0].selectionEnd = $(".input")[0].selectionStart;
+            }
+
+            console.log("type", entry.type);
+            if (entry.type == "Directory") {
+                openCompletion(true);
             }
         }
     })
@@ -355,12 +364,12 @@ function clearConsole() {
         if (refreshTO == null) {
             $(".output").children().remove();
             clearInterval(loopTI);
+            Scilab({request: "cleared"});
         } else {
             console.log("loop clear");
         }
     }, 20);
 }
-
 
 var output = [];
 var refreshTO = null;
@@ -558,12 +567,13 @@ function updateSize() {
 
 function getConsoleSize() {
     let rect = getStringWidth("0123456789");
-    return [Math.floor(($("body").width() / rect.width) * 10) - $(".prompt").text().length,
-        Math.floor((($("body").height()- $(".input-group").height()) / rect.height) * 10)];
+    console.log("getConsoleSize", rect);
+    return [Math.floor((($("body").width() - $(".prompt").width()) / rect.width * 10)),
+        Math.floor((($("body").height() - $(".input-group").height()) / rect.height))];
 }
 
 function getStringWidth(s) {
-    $(".ghost").text($(".input").val().substring(0, $(".input")[0].selectionStart));
+    $(".ghost").text(s);
     return $(".ghost")[0].getBoundingClientRect();
 }
 
@@ -617,7 +627,11 @@ function updateSelection(increment) {
     let selected = $(`.listbox li:nth-child(${idx})`);
     $(".listitem").removeClass("selected");
     selected.addClass("selected");
-    win.scrollTop = selected[0].offsetTop - win.offsetTop;
+    selected[0].scrollIntoView({
+        block: "nearest",
+        inline: "start",
+        behavior: "auto"
+    });
 }
 
 function rgb2array(c) {

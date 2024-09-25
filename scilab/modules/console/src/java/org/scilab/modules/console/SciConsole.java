@@ -42,6 +42,8 @@ import org.scilab.modules.commons.xml.ScilabXMLUtilities;
 import org.scilab.modules.commons.xml.XConfiguration;
 import org.scilab.modules.history_manager.HistoryManagement;
 import org.scilab.modules.completion.Completion;
+import org.scilab.modules.gui.console.ScilabConsole;
+import org.scilab.modules.gui.utils.Size;
 import org.scilab.modules.localization.Messages;
 import org.scilab.modules.action_binding.InterpreterManagement;
 import org.scilab.modules.commons.ScilabConstants;
@@ -138,6 +140,9 @@ public abstract class SciConsole extends JPanel {
 
     private Color background = null;
     private Color foreground = null;
+
+    private int linesRow = 0;
+    private int linesCol = 80;
     //DnD
     private List<String> dragFiles = new ArrayList<String>();
 
@@ -227,10 +232,14 @@ public abstract class SciConsole extends JPanel {
                         openDevTools();
                         return true;
                     case "size":
-                        System.out.println("size: " + request);
+                        //System.out.println("size: " + request);
                         int w = Integer.parseInt(req[1]);
                         int h = Integer.parseInt(req[2]);
                         setPreferredSize(new Dimension(w, h));
+                        ScilabConsole.getConsole().getAsSimpleConsole().setDims(new Size(w, h));
+                        linesCol = Integer.parseInt(req[3]);
+                        linesRow = Integer.parseInt(req[4]);
+                        scilabLinesUpdate();
                         return true;
                     case "input":
                         String command = null;
@@ -266,20 +275,34 @@ public abstract class SciConsole extends JPanel {
                     case "file": {
                         for (int i = 0; i < dragFiles.size(); ++i) {
                             if (dragFiles.get(i).endsWith(req[1])) {
-                                System.out.printf("found: %s\n", dragFiles.get(i));
                                 InterpreterManagement.putCommandInScilabQueue(String.format("exec(\"%s\");", dragFiles.get(i)));
                             }
                         }
                         return true;
                     }
                     case "interrupt": {
-                        System.out.println("interrupt");
                         InterpreterManagement.requestScilabExec("pause;");
                         return true;
                     }
                     case "select": {
                         selectedText = req[1];
                         return true;
+                    }
+                    case "cleared": {
+                        lockOutput--;
+                        if (lockOutput == 0) {
+                            for (String s : outputList) {
+                                append(s);
+                            }
+                            outputList.clear();
+                        }
+                        return true;
+                    }
+                    case "help": {
+                        System.out.printf("help: %s\n", req[1]);
+                        selectedText = req[1];
+                        ScilabConsole.getConsole().getAsSimpleConsole().helpOnTheKeyword();
+                        return false;
                     }
                     default:
                         System.out.println("not managed: " + request);
@@ -351,9 +374,8 @@ public abstract class SciConsole extends JPanel {
      * These variables are used to format data before displaying it
      */
     public void scilabLinesUpdate() {
-        System.out.println("scilabLinesUpdate");
         if (ConsoleOptions.getConsoleDisplay().adaptToDisplay) {
-            System.out.println("case 1");
+            GuiManagement.setScilabLines(Math.max(1, linesRow), linesCol);
         } else {
             GuiManagement.forceScilabLines(ConsoleOptions.getConsoleDisplay().nbLines, ConsoleOptions.getConsoleDisplay().nbColumns);
         }
@@ -419,10 +441,13 @@ public abstract class SciConsole extends JPanel {
         return 0;
     }
 
+    private int lockOutput = 0;
     /**
      * Clears the console and the output view
      */
     public void clear() {
+        lockOutput++;
+        outputList.clear();
         sendToHTML("clear");
     }
 
@@ -639,6 +664,17 @@ public abstract class SciConsole extends JPanel {
         return command;
     }
 
+    final public void interruptAndDisable() {
+        synchronized(this)
+        {
+            disableLock = true;
+        }
+
+        if (concurrentThread != null) {
+            concurrentThread.interrupt();
+        }
+    }
+
     /**
      * This method is used to display the prompt
      */
@@ -657,7 +693,7 @@ public abstract class SciConsole extends JPanel {
      * @param font the font to set
      */
     public void setFont(Font font) {
-        System.out.println("setFont");
+        //System.out.println("setFont");
         /*
         if (sciConsole != null && !font.equals(getFont())) {
             sciConsole.setFont(font);
@@ -687,7 +723,7 @@ public abstract class SciConsole extends JPanel {
      * @return the font
      */
     public Font getFont() {
-        System.out.println("getFont");
+        //System.out.println("getFont");
         /*
         if (sciConsole != null) {
             return ((SciPromptView) config.getPromptView()).getPromptUI().getFont();
@@ -703,7 +739,7 @@ public abstract class SciConsole extends JPanel {
      * @return the Foreground Color
      */
     public Color getForeground() {
-        System.out.println("getForeground:" + foreground);
+        //System.out.println("getForeground:" + foreground);
         return foreground;
     }
 
@@ -712,7 +748,7 @@ public abstract class SciConsole extends JPanel {
      * @return the Background Color
      */
     public Color getBackground() {
-        System.out.println("getBackground: " + background);
+        //System.out.println("getBackground: " + background);
         return background;
     }
 
@@ -721,7 +757,7 @@ public abstract class SciConsole extends JPanel {
      * @param color the Foreground Color
      */
     public void setForeground(Color color) {
-        System.out.println("setForeground:" + color);
+        //System.out.println("setForeground:" + color);
 
         String hexColor = String.format("#%06x", Integer.valueOf(color.getRGB() & 0x00FFFFFF));
         sendToHTML("fgcolor", hexColor);
@@ -753,7 +789,7 @@ public abstract class SciConsole extends JPanel {
      * @param color the Background Color
      */
     public void setBackground(Color color) {
-        System.out.println("setBackground: " + color);
+        //System.out.println("setBackground: " + color);
 
         String hexColor = String.format("#%06x", Integer.valueOf(color.getRGB() & 0x00FFFFFF));
         sendToHTML("bgcolor", hexColor);
@@ -770,7 +806,7 @@ public abstract class SciConsole extends JPanel {
      * @param color the Background Color
      */
     public void setCaretColor(Color color) {
-        System.out.println("setCaretColor: " + color);
+        //System.out.println("setCaretColor: " + color);
         String hexColor = String.format("#%06x", Integer.valueOf(color.getRGB() & 0x00FFFFFF));
         sendToHTML("caret", hexColor);
 
@@ -782,20 +818,26 @@ public abstract class SciConsole extends JPanel {
     }
 
     public void closeConsole() {
-        System.out.println(("closeConsole"));
         if (devToolsDialog != null) {
             browser_.getDevTools().close(true);
             devToolsDialog.dispose();
             devToolsDialog = null;
         }
 
+        browser_.close(true);
         client_.dispose();
         cefApp_.dispose();
+        interruptAndDisable();
     }
 
+    private List<String> outputList = new ArrayList<String>();
     public void append(String data) {
-        data = data.replaceAll(CRLF, LF);
-        sendToHTML("output", data, "monospace");
+        if (lockOutput != 0) {
+            outputList.add(data);
+        } else {
+            data = data.replaceAll(CRLF, LF);
+            sendToHTML("output", data, "monospace");
+        }
     }
 
     public void setInputEditable(boolean status) {
@@ -809,7 +851,6 @@ public abstract class SciConsole extends JPanel {
     public void setPrompt(String prompt) {
         defaultPrompt = prompt;
         sendToHTML("prompt", prompt);
-        //this.getConfiguration().getPromptView().setDefaultPrompt(prompt);
     }
 
     public String getSelectedText() {
@@ -1008,7 +1049,6 @@ public abstract class SciConsole extends JPanel {
 
     public void openDevTools() {
         if (devToolsDialog == null) {
-            System.out.println("create devtools");
             devToolsDialog = new JFrame();
             devToolsDialog.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
             devToolsDialog.setSize(800, 600);
@@ -1017,7 +1057,6 @@ public abstract class SciConsole extends JPanel {
         } else {
             //just toogle visibility
             devToolsDialog.setVisible(!devToolsDialog.isVisible());
-            System.out.println("show/hide devtools");
         }
     }
 }
