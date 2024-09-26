@@ -83,6 +83,8 @@ $(document).ready(() => {
     });
 
     $(".console").on("keyup", function(e) {
+        $(".input").focus();
+
         if (e.key == "ArrowUp" || e.key == "ArrowDown") {
             return;
         }
@@ -93,6 +95,8 @@ $(document).ready(() => {
     })
 
     $(".console").on("keydown", function(e) {
+        $(".input").focus();
+
         switch (e.key) {
             case "ArrowUp":
                 if (isCompletion()) {
@@ -186,6 +190,12 @@ $(document).ready(() => {
             }
     })
 
+    //to resize input (scrollbar, ...)
+    $(".input").on("input", (e) => {
+        console.log("input change", $(".input").val());
+        updateInputCols();
+    });
+
     //paste in .input is disable to ensure all paste operations arrive here
     $("body").on("paste", function(e) {
         Scilab({request: "paste"});
@@ -215,7 +225,7 @@ $(document).ready(() => {
                     $(".input")[0].selectionStart = res.length;
                     $(".input")[0].selectionEnd = $(".input")[0].selectionStart
                     res += text.substring(end);
-                    $(".input").val(res);
+                    setInputVal(res);
                     $(".input").focus();
                 });
                 return;
@@ -291,7 +301,7 @@ function updateInput(pattern, entry) {
         request: `completeline::${start}::${middle}::${entry.type}::${end}`,
         onSuccess: (res) => {
             let idx = res.lastIndexOf(entry.entry);
-            $(".input").val(res);
+            setInputVal(res);
             if (idx != -1) {
                 $(".input")[0].selectionStart = idx + entry.entry.length;
                 $(".input")[0].selectionEnd = $(".input")[0].selectionStart;
@@ -308,7 +318,7 @@ function getPreviousHistory() {
     //get data before caret
     let c = $(".input")[0];
     let str = c.value.substring(0, c.selectionStart);
-    Scilab({request: `previous::${str}::${resetHisto}`, onSuccess: res => $(".input").val(res)});
+    Scilab({request: `previous::${str}::${resetHisto}`, onSuccess: res => setInputVal(res)});
     resetHisto = false;
 }
 
@@ -316,7 +326,7 @@ function getNextHistory() {
     //get data before caret
     let c = $(".input")[0];
     let str = c.value.substring(0, c.selectionStart);
-    Scilab({request: `next::${str}::${resetHisto}`, onSuccess: res => $(".input").val(res)});
+    Scilab({request: `next::${str}::${resetHisto}`, onSuccess: res => setInputVal(res)});
     resetHisto = false;
 }
 
@@ -343,7 +353,7 @@ function enableInput() {
 }
 
 function clearInput() {
-    $(".input").val("");
+    setInputVal("");
     $(".input").focus();
 }
 
@@ -393,7 +403,7 @@ function fromJava(msg) {
                             if (arr.length == 1) {//look in previous lines
                                 let arr2 = last[0].innerHTML.split("\n");
                                 arr2[arr2.length - 1] = ""; //remove last line content
-                                last[0].innerHTML = arr2.join("\n");
+                                last[0].textContent = arr2.join("\n");
                             }
 
                             arr[arr.length-1] = "";
@@ -404,9 +414,12 @@ function fromJava(msg) {
                         }
 
                         if (last.hasClass(o.style)) {
-                            last[0].innerHTML += o.text;
+                            last[0].textContent += o.text;
                         } else {
-                            $(".output")[0].innerHTML += `<pre class="${o.style}">${o.text}</pre>`;
+                            let pre = $("<pre>").addClass(o.style);
+                            pre.text(o.text);
+                            $(".output").append(pre);
+                            //$(".output")[0].innerHTML += `<pre class="${o.style}">${o.text}</pre>`;
                         }
                     })
 
@@ -497,7 +510,7 @@ function deleteSelection() {
         let text = $(".input").val();
         let res = text.substring(0, start);
         res += text.substring(end);
-        $(".input").val(res);
+        setInputVal(res);
     }
 }
 
@@ -626,4 +639,21 @@ function getForeground() {
 
 function getBackground() {
     return rgb2array($("body").css("background-color"));
+}
+
+function setInputVal(content) {
+    $(".input").val(content);
+
+    updateInputCols();
+    //to focus on caret position
+    $(".input").blur()
+    $(".input").focus()
+}
+
+function updateInputCols() {
+    //update textarea cols
+    let lines = $(".input").val().split(/\n/);
+    let min = getConsoleSize()[0] - $(".prompt").text().length;
+    let max = Math.max(...lines.map(l => l.length));
+    $(".input").attr("cols", Math.max(min, max));
 }
