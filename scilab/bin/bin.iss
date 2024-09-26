@@ -103,3 +103,6 @@ Source: bin\libcrypto-3-x64.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\scinotes.bat; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\xcos.bat; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\scilab.bat; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
+
+;jcef native libs
+Source: bin\jcef\*.*; DestDir: {app}\bin\jcef; Flags: recursesubdirs; Components: {#COMPN_SCILAB}
