@@ -344,6 +344,7 @@ function isInputDisabled() {
 function disableInput() {
     $(".input-group").addClass("hide-input");
     $(".console").focus();
+    $(".input").val("");
     $("body").addClass(".progress");
 }
 
