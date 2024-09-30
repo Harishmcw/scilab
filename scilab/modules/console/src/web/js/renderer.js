@@ -34,7 +34,7 @@ $(document).ready(() => {
 
     $(".output").on("click", (e) => {
         if (window.getSelection().toString() == "") {
-            $(".input").focus();
+            focus();
             e.preventDefault();
             e.stopPropagation();
         } else {
@@ -44,7 +44,7 @@ $(document).ready(() => {
 
     $(".console").on("click", (e) => {
         hideWindow();
-        $(".input").focus();
+        focus();
         Scilab({request: "focus"});
     })
 
@@ -61,7 +61,7 @@ $(document).ready(() => {
     });
 
     $(".console").on("keypress", function (e) {
-        $(".input").focus();
+        focus();
 
         switch (e.key) {
             case "Enter":
@@ -83,7 +83,7 @@ $(document).ready(() => {
     });
 
     $(".console").on("keyup", function(e) {
-        $(".input").focus();
+        focus();
 
         if (e.key == "ArrowUp" || e.key == "ArrowDown") {
             return;
@@ -95,7 +95,7 @@ $(document).ready(() => {
     })
 
     $(".console").on("keydown", function(e) {
-        $(".input").focus();
+        focus();
 
         switch (e.key) {
             case "ArrowUp":
@@ -198,6 +198,7 @@ $(document).ready(() => {
 
     //paste in .input is disable to ensure all paste operations arrive here
     $("body").on("paste", function(e) {
+        console.log("paste");
         Scilab({request: "paste"});
         e.preventDefault();
     });
@@ -226,7 +227,7 @@ $(document).ready(() => {
                     $(".input")[0].selectionEnd = $(".input")[0].selectionStart
                     res += text.substring(end);
                     setInputVal(res);
-                    $(".input").focus();
+                    focus();
                 });
                 return;
             }
@@ -348,13 +349,13 @@ function disableInput() {
 
 function enableInput() {
     $(".input-group").removeClass("hide-input");
-    $(".input").focus();
+    focus();
     $("body").removeClass(".progress");
 }
 
 function clearInput() {
     setInputVal("");
-    $(".input").focus();
+    focus();
 }
 
 function clearConsole() {
@@ -443,9 +444,9 @@ function fromJava(msg) {
         case "fgcolor":
             $("body").css("color", msg.data1)
             break;
-        case "caret": {
+        case "caret":
             $("body").css("caret-color", msg.data1)
-        }
+            break;
         case "cut":
             copyAction(msg.data1);
             deleteSelection();
@@ -477,7 +478,7 @@ function fromJava(msg) {
             }
             break;
         case "focus":
-            $(".input").focus();
+            focus();
             break;
         case "selectall":
             var range = document.createRange();
@@ -526,6 +527,8 @@ function pasteAction(clipText) {
     if (clipText.slice(-1) == "\n") {
         sendCommand(clipText);
         return;
+    } else {
+        console.log("pasteAction without \\", clipText.slice(-1));
     }
 
     let c = $(".input")[0];
@@ -536,7 +539,7 @@ function pasteAction(clipText) {
 
     c.value = before + clipText + after;
     c.setSelectionRange(start + clipText.length, start + clipText.length);
-    $(".input").focus();
+    focus();
     adjustInputSize();
 
     updateScrollView();
@@ -580,7 +583,7 @@ function showWindow() {
 
 function hideWindow() {
     $(".completion").hide();
-    $(".input").focus();
+    focus();
 }
 
 function clearContent() {
@@ -642,12 +645,13 @@ function getBackground() {
 }
 
 function setInputVal(content) {
+    console.log("content", content);
     $(".input").val(content);
 
     updateInputCols();
     //to focus on caret position
     $(".input").blur()
-    $(".input").focus()
+    focus()
 }
 
 function updateInputCols() {
@@ -656,4 +660,16 @@ function updateInputCols() {
     let min = getConsoleSize()[0] - $(".prompt").text().length;
     let max = Math.max(...lines.map(l => l.length));
     $(".input").attr("cols", Math.max(min, max));
+}
+
+function focus() {
+
+    /*
+    let l = $(".input").val().length;
+    $(".input")[0].selectionStart = l - 1;
+    $(".input")[0].selectionEnd = l - 1;
+    */
+
+    //window.getSelection().removeAllRanges();
+    $(".input").focus();
 }
