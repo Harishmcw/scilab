@@ -177,7 +177,9 @@ public abstract class SciConsole extends JPanel {
             }
 
             public void focusLost(FocusEvent e) {
+                browser_.setFocus(false);
                 sendToHTML("blur");
+                getComponentPopupMenu().setVisible(false);
             }
         });
 
@@ -200,9 +202,9 @@ public abstract class SciConsole extends JPanel {
             @Override
             public boolean onQuery(CefBrowser browser_, CefFrame frame, long queryId, String request, boolean persistent, CefQueryCallback callback) {
                 String[] req = request.split("::", -1);
+                System.out.printf("onQuery: %s\n",req[0]);
                 switch(req[0]) {
                     case "ready": {
-                        System.out.println("ready: " + request);
                         ready = true;
                         //openDevTools();
                         background = Color.getColor(req[1]);
@@ -211,6 +213,7 @@ public abstract class SciConsole extends JPanel {
                         return true;
                     }
                     case "contextmenu":
+                        requestFocus();
                         getComponentPopupMenu().setLocation(MouseInfo.getPointerInfo().getLocation());
                         getComponentPopupMenu().setVisible(true);
                         return true;
