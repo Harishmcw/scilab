@@ -15,39 +15,36 @@
 
 package org.scilab.modules.console;
 
-import java.awt.Toolkit;
-import java.awt.datatransfer.StringSelection;
+import java.awt.AWTException;
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
 import java.awt.MouseInfo;
-
-import java.util.Arrays;
-import java.util.Map;
-import java.util.Vector;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Semaphore;
-import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
-
-import javax.swing.JPanel;
-import javax.swing.JFrame;
-import javax.swing.KeyStroke;
-import javax.swing.BorderFactory;
-import javax.swing.WindowConstants;
-
-import org.scilab.modules.commons.xml.ScilabXMLUtilities;
-import org.scilab.modules.commons.xml.XConfiguration;
-import org.scilab.modules.history_manager.HistoryManagement;
-import org.scilab.modules.completion.Completion;
-import org.scilab.modules.localization.Messages;
-import org.scilab.modules.action_binding.InterpreterManagement;
-import org.scilab.modules.commons.ScilabConstants;
-
+import java.awt.Point;
+import java.awt.Rectangle;
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.datatransfer.StringSelection;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
+import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.Vector;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.Semaphore;
+
+import javax.swing.BorderFactory;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.KeyStroke;
+import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 
 import org.cef.CefApp;
 import org.cef.CefClient;
@@ -56,19 +53,45 @@ import org.cef.browser.CefBrowser;
 import org.cef.browser.CefFrame;
 import org.cef.browser.CefMessageRouter;
 import org.cef.browser.CefMessageRouter.CefMessageRouterConfig;
-import org.cef.handler.CefMessageRouterHandlerAdapter;
-import org.cef.handler.CefContextMenuHandlerAdapter;
-import org.cef.handler.CefDragHandler;
-import org.cef.callback.CefQueryCallback;
 import org.cef.callback.CefContextMenuParams;
 import org.cef.callback.CefDragData;
 import org.cef.callback.CefMenuModel;
+import org.cef.callback.CefQueryCallback;
+import org.cef.handler.CefContextMenuHandlerAdapter;
+import org.cef.handler.CefDragHandler;
+import org.cef.handler.CefMessageRouterHandlerAdapter;
+import org.flexdock.dockbar.DockbarManager;
+import org.scilab.modules.action_binding.InterpreterManagement;
+import org.scilab.modules.commons.ScilabConstants;
+import org.scilab.modules.commons.xml.ScilabXMLUtilities;
+import org.scilab.modules.commons.xml.XConfiguration;
+import org.scilab.modules.completion.Completion;
+import org.scilab.modules.history_manager.HistoryManagement;
+import org.scilab.modules.localization.Messages;
 
 /**
  * Main class for Scilab Console based on Generic Console from Artenum
  * @author Vincent COUVERT
  */
 public abstract class SciConsole extends JPanel {
+
+    private class FakeBrowser extends JPanel {
+
+        private BufferedImage image;
+
+        public FakeBrowser() {
+            setBackground(Color.WHITE);
+        }
+
+        public void setImage(BufferedImage image) {
+            this.image = image;
+        }
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            g.drawImage(image, 0, 0, null);
+        }
+    };
 
     private static final long serialVersionUID = 1L;
 
@@ -128,6 +151,8 @@ public abstract class SciConsole extends JPanel {
     private CefBrowser browser_;
     private JFrame devToolsDialog;
     public boolean ready;
+    
+    private FakeBrowser fakeBrowser = new FakeBrowser();
 
     //Input
     private boolean disableLock = false;
@@ -160,6 +185,7 @@ public abstract class SciConsole extends JPanel {
         }
 
         client_ = cefApp_.createClient();
+
         String url = "file://" + ScilabConstants.SCI.getPath() + "/modules/console/src/web/console.html";
         browser_ = client_.createBrowser(url, useOSR, false);
 
@@ -270,6 +296,11 @@ public abstract class SciConsole extends JPanel {
                         boolean isFile = req[3].equals(Messages.gettext("File")) || req[3].equals(Messages.gettext("Directory"));
                         String newLine = Completion.completelineforjava(req[1], req[2], isFile, req[4]);
                         callback.success(newLine);
+                        return true;
+                    }
+                    case "dragover":
+                    {
+                        System.out.println("dragover" + DockbarManager.getCurrent().isDragging());
                         return true;
                     }
                     case "file": {
@@ -1061,4 +1092,25 @@ public abstract class SciConsole extends JPanel {
     }
 
     public abstract void helpOnTheKeyword();
+
+    public void hideBrowser(boolean hide) {
+        if (hide) {
+            BufferedImage sc = null;
+            Rectangle r = browser_.getUIComponent().getBounds();
+            Point pt = new Point(browser_.getUIComponent().getLocation());
+            SwingUtilities.convertPointToScreen(pt, browser_.getUIComponent());
+            r.setLocation(pt);
+            try {
+                sc = new Robot().createScreenCapture(r);
+            } catch (AWTException e) {
+                e.printStackTrace();
+            }
+            fakeBrowser.setImage(sc);
+            add(fakeBrowser, BorderLayout.CENTER);
+            remove(browser_.getUIComponent());
+        } else {
+            add(browser_.getUIComponent(), BorderLayout.CENTER);
+            remove(fakeBrowser);
+        }
+    }
 }
