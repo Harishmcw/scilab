@@ -10,15 +10,13 @@
 package org.scilab.modules.gui.bridge.window;
 
 import org.flexdock.docking.DockingManager;
-import org.flexdock.docking.DockingPort;
 import org.flexdock.docking.defaults.DefaultDockingPort;
-import org.flexdock.docking.defaults.DefaultDockingStrategy;
 import org.scilab.modules.console.SciConsole;
 import org.scilab.modules.gui.console.ScilabConsole;
 
 public class SciDockingPort extends DefaultDockingPort {
 
-    static {
+    public static void initStatic() {
         DockingManager.setDockingStrategy(SciDockingPort.class, new SciDockingStrategy());
     }
 
@@ -28,10 +26,5 @@ public class SciDockingPort extends DefaultDockingPort {
         ((SciConsole) ScilabConsole.getConsole().getAsSimpleConsole()).hideBrowser(inProgress);
    }
 
-    private static class SciDockingStrategy extends DefaultDockingStrategy {
-        protected DockingPort createDockingPortImpl(DockingPort base) {
-            return new SciDockingPort();
-        }
-    }
 };
 

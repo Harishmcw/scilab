@@ -60,7 +60,6 @@ import org.cef.callback.CefQueryCallback;
 import org.cef.handler.CefContextMenuHandlerAdapter;
 import org.cef.handler.CefDragHandler;
 import org.cef.handler.CefMessageRouterHandlerAdapter;
-import org.flexdock.dockbar.DockbarManager;
 import org.scilab.modules.action_binding.InterpreterManagement;
 import org.scilab.modules.commons.ScilabConstants;
 import org.scilab.modules.commons.xml.ScilabXMLUtilities;
@@ -185,7 +184,6 @@ public abstract class SciConsole extends JPanel {
         }
 
         client_ = cefApp_.createClient();
-
         String url = "file://" + ScilabConstants.SCI.getPath() + "/modules/console/src/web/console.html";
         browser_ = client_.createBrowser(url, useOSR, false);
 
@@ -296,11 +294,6 @@ public abstract class SciConsole extends JPanel {
                         boolean isFile = req[3].equals(Messages.gettext("File")) || req[3].equals(Messages.gettext("Directory"));
                         String newLine = Completion.completelineforjava(req[1], req[2], isFile, req[4]);
                         callback.success(newLine);
-                        return true;
-                    }
-                    case "dragover":
-                    {
-                        System.out.println("dragover" + DockbarManager.getCurrent().isDragging());
                         return true;
                     }
                     case "file": {
