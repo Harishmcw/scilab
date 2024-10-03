@@ -58,7 +58,7 @@ export PATH="/usr/local/bin:$INSTALLUSRDIR/bin:$PATH"
 JDK_VERSION=17.0.7+7
 JRE_VERSION=17.0.7_7
 ANT_VERSION=1.10.5
-OPENBLAS_VERSION=0.3.27
+OPENBLAS_VERSION=0.3.28
 ARPACK_VERSION=3.9.1
 CURL_VERSION=7.64.1
 EIGEN_VERSION=3.3.2
@@ -78,6 +78,7 @@ XZ_VERSION=5.4.4
 JOGL_VERSION=2.5.0
 OPENXLSX_VERSION=0.3.2
 LIBARCHIVE_VERSION=3.7.1
+NLOHMANN_JSON_VERSION=3.11.3
 
 # CppServer and its deps
 CPPSERVER_VERSION=1.0.4.1
@@ -117,6 +118,7 @@ make_versions() {
     echo "JOGL_VERSION          = $JOGL_VERSION"
     echo "OPENXLSX_VERSION      = $OPENXLSX_VERSION"
     echo "LIBARCHIVE_VERSION    = $LIBARCHIVE_VERSION"
+    echo "NLOHMANN_JSON_VERSION = $NLOHMANN_JSON_VERSION"
     echo "CPPSERVER_VERSION     = $CPPSERVER_VERSION"
     echo "ASIO_VERSION          = $ASIO_VERSION"
     echo "CPPCOMMON_VERSION     = $CPPCOMMON_VERSION"
@@ -176,6 +178,9 @@ download_dependencies() {
 
     [ ! -f libarchive-$LIBARCHIVE_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/libarchive-$LIBARCHIVE_VERSION.tar.xz
 
+    # Path in source: single_include/nlohmann/json.hpp
+    [ ! -f nlohmann_json-$NLOHMANN_JSON_VERSION.hpp ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/nlohmann_json-$NLOHMANN_JSON_VERSION.hpp
+
     # CppServer and its deps
     [ ! -f cppserver-$CPPSERVER_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppserver-$CPPSERVER_VERSION.zip
     [ ! -f asio-$ASIO_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/asio-$ASIO_VERSION.zip
@@ -209,6 +214,7 @@ make_all() {
     build_ncurses
     build_openxlsx
     build_libarchive
+    build_nlohmann_json
     build_cppserver
 }
 
@@ -236,10 +242,15 @@ make_binary_directory() {
     mkdir -p "$INSTALLROOTDIR/lib/Eigen/include/"
     cp -R "$INSTALLUSRDIR/include/Eigen/" "$INSTALLROOTDIR/lib/Eigen/include/"
 
+    #########################
+    ##### NLOHMANN_JSON #####
+    #########################
+    mkdir -p "$INSTALLROOTDIR/lib/nlohmann/include/"
+    cp -R "$INSTALLUSRDIR/include/nlohmann/" "$INSTALLROOTDIR/lib/nlohmann/include/"
+
     #####################################
     ##### lib/thirdparty/ directory #####
     #####################################
-
     LIBTHIRDPARTYDIR=$INSTALLROOTDIR/lib/thirdparty
     mkdir -p "$LIBTHIRDPARTYDIR"
 
@@ -358,11 +369,13 @@ make_binary_directory() {
     cp -d /usr/local/lib/libsciquadmath.so* "$LIBTHIRDPARTYDIR/redist/"
     cp -d /usr/local/lib/libscigfortran.so* "$LIBTHIRDPARTYDIR/redist/"
     cp -d /usr/local/lib/libscigcc_s.so* "$LIBTHIRDPARTYDIR/redist/"
+    cp -d /usr/local/lib/libscigomp.so* "$LIBTHIRDPARTYDIR/redist/"
     cp -d /usr/local/lib/libscistdc++.so* "$LIBTHIRDPARTYDIR/redist/"
 
     cp -d /usr/local/lib/libsciquadmath.so* "$INSTALLUSRDIR/lib/"
     cp -d /usr/local/lib/libscigfortran.so* "$INSTALLUSRDIR/lib/"
     cp -d /usr/local/lib/libscigcc_s.so* "$INSTALLUSRDIR/lib/"
+    cp -d /usr/local/lib/libscigomp.so* "$INSTALLUSRDIR/lib/"
     cp -d /usr/local/lib/libscistdc++.so* "$INSTALLUSRDIR/lib/"
 
     # In case these libraries are not found on the system.
@@ -491,7 +504,7 @@ build_openblas() {
 
     tar -xzf "$DOWNLOADDIR/OpenBLAS-$OPENBLAS_VERSION.tar.gz"
     cd OpenBLAS-$OPENBLAS_VERSION || exit 1
-    make -j"$(nproc)" DYNAMIC_ARCH=1 NO_AVX2=1 NO_STATIC=1 NO_LAPACKE=1
+    make -j"$(nproc)" TARGET=NEHALEM DYNAMIC_ARCH=1 NO_AVX2=1 NO_STATIC=1 NO_LAPACKE=1
 
     # install openblas for runtime usage
     cp libopenblas.so "$INSTALLUSRDIR/lib/libopenblas.so.$OPENBLAS_VERSION"
@@ -855,6 +868,12 @@ build_libarchive() {
 
     cp -a "$INSTALL_DIR"/lib/*.so* "$INSTALLUSRDIR/lib/"
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
+}
+
+build_nlohmann_json() {
+    rm -rf "$INSTALLUSRDIR/include/nlohmann/"
+    mkdir -p "$INSTALLUSRDIR/include/nlohmann/"
+    cp -a "$DOWNLOADDIR"/nlohmann_json-$NLOHMANN_JSON_VERSION.hpp "$INSTALLUSRDIR/include/nlohmann/json.hpp"
 }
 
 build_suitesparse() {
