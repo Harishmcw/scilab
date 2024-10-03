@@ -40,6 +40,8 @@ public class SwingScilabDockingWindow extends SwingScilabWindow {
     static {
         DefaultDockingStrategy.setDefaultResizeWeight(0.5);
         DefaultDockingStrategy.keepConstantPercentage(true);
+        SciDockingPort.initStatic();
+        SciSplitPane.initStatic();
     }
 
     private SciDockingPort sciDockingPort;
