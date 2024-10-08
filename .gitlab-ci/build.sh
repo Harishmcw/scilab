@@ -32,14 +32,22 @@ elif [ -f "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" ]; then
 	cp -a "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" "prereq.tar.xz"
 else
 	# download prebuild for the MR branch
-	curl -k -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.bin.${ARCH}.tar.xz"
-	if ! xz -qt "prereq.tar.xz"; then
+	curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.bin.${ARCH}.tar.xz"
+	WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz")
+	if [ "$WITHOUT_CUSTOM_PREREQ" -ne 0 ]; then
 		# download prebuild for the target branch
-		curl -k -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz"
+		curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz"
+		WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz")
 	fi
-	if ! xz -qt "prereq.tar.xz"; then
+	if [ "$WITHOUT_CUSTOM_PREREQ" -ne 0 ]; then
 		# fallback to the default branch
-		curl -k -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_DEFAULT_BRANCH}.bin.${ARCH}.tar.xz"
+		curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_DEFAULT_BRANCH}.bin.${ARCH}.tar.xz"
+		WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz")
+	fi
+	if [ "$WITHOUT_CUSTOM_PREREQ" -ne 0 ]; then
+		# fallback to the default "main" branch
+		curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-main.bin.${ARCH}.tar.xz"
+		WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz")
 	fi
 fi
 # cleanup and extract
@@ -51,13 +59,13 @@ cat scilab/svn-info.txt || cat scilab/version.txt || exit 1
 echo -e "\e[0Ksection_end:$(date +%s):prerequirements\r\e[0K"
 
 # patch thirdparty JARs on WIP Merge-Request
-curl -k -o "thirdparty.zip" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
-unzip -qt "thirdparty.zip";
-if [ "$?" -ne 0 ]; then
-	curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${BRANCH}.zip"
-	unzip -qt "thirdparty.zip";
+curl -Lk -o "thirdparty.zip" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
+WITHOUT_CUSTOM_THIRDPARTY=$(unzip -qt "thirdparty.zip")
+if [ "$WITHOUT_CUSTOM_THIRDPARTY" -ne 0 ]; then
+	curl -Lk -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${BRANCH}.zip"
+	WITHOUT_CUSTOM_THIRDPARTY==$(unzip -qt "thirdparty.zip")
 fi
-if [ "$?" -eq 0 ]; then
+if [ "$WITHOUT_CUSTOM_THIRDPARTY" -eq 0 ]; then
 	rm -rf scilab/thirdparty/
 	mkdir scilab/thirdparty/
 	unzip -o thirdparty.zip -d scilab/thirdparty/
