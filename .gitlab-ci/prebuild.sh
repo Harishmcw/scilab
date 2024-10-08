@@ -1051,7 +1051,7 @@ build_jcef() {
     tools/compile.sh linux64
     tools/make_jar.sh linux64
 
-    # package
+    # package to prerequirements
     cp -a build/native/Release/* "$INSTALLROOTDIR/lib/thirdparty/jcef/"
     cp -a out/linux64/jcef.jar "$INSTALLROOTDIR/thirdparty/jcef-$JCEF_VERSION.jar"
 }

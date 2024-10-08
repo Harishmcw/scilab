@@ -33,21 +33,21 @@ elif [ -f "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" ]; then
 else
 	# download prebuild for the MR branch
 	curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.bin.${ARCH}.tar.xz"
-	WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz")
+	WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz" &>/dev/null && echo 0 || echo "$?")
 	if [ "$WITHOUT_CUSTOM_PREREQ" -ne 0 ]; then
 		# download prebuild for the target branch
 		curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz"
-		WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz")
+		WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz" &>/dev/null && echo 0 || echo "$?")
 	fi
 	if [ "$WITHOUT_CUSTOM_PREREQ" -ne 0 ]; then
 		# fallback to the default branch
 		curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_DEFAULT_BRANCH}.bin.${ARCH}.tar.xz"
-		WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz")
+		WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz" &>/dev/null && echo 0 || echo "$?")
 	fi
 	if [ "$WITHOUT_CUSTOM_PREREQ" -ne 0 ]; then
 		# fallback to the default "main" branch
 		curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-main.bin.${ARCH}.tar.xz"
-		WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz")
+		WITHOUT_CUSTOM_PREREQ=$(xz -qt "prereq.tar.xz" &>/dev/null && echo 0 || echo "$?")
 	fi
 fi
 # cleanup and extract
@@ -60,10 +60,10 @@ echo -e "\e[0Ksection_end:$(date +%s):prerequirements\r\e[0K"
 
 # patch thirdparty JARs on WIP Merge-Request
 curl -Lk -o "thirdparty.zip" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
-WITHOUT_CUSTOM_THIRDPARTY=$(unzip -qt "thirdparty.zip")
+WITHOUT_CUSTOM_THIRDPARTY=$(unzip -qt "thirdparty.zip" &>/dev/null && echo 0 || echo "$?")
 if [ "$WITHOUT_CUSTOM_THIRDPARTY" -ne 0 ]; then
 	curl -Lk -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${BRANCH}.zip"
-	WITHOUT_CUSTOM_THIRDPARTY==$(unzip -qt "thirdparty.zip")
+	WITHOUT_CUSTOM_THIRDPARTY==$(unzip -qt "thirdparty.zip" &>/dev/null && echo 0 || echo "$?")
 fi
 if [ "$WITHOUT_CUSTOM_THIRDPARTY" -eq 0 ]; then
 	rm -rf scilab/thirdparty/

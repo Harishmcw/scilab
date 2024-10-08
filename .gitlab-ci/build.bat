@@ -19,12 +19,16 @@ REM checkout pre-requirements
 REM Try with custom build for this commit or tag
 move /Y prerequirements-%SCI_VERSION_STRING%-windows_x64.zip prereq.zip
 IF %ERRORLEVEL% NEQ 0 (
+    REM custom build for this branch
+	copy prerequirements-scilab-branch-%BRANCH%.bin.%ARCH%.tar.xz prereq.zip
+)
+IF %ERRORLEVEL% NEQ 0 (
     REM failed, use the MR branch one
     curl.exe -Lk -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-%CI_MERGE_REQUEST_SOURCE_BRANCH_NAME%-windows_x64.zip
     unzip.exe -qt prereq.zip
 )
 IF %ERRORLEVEL% NEQ 0 (
-    REM failed, use the MR branch one
+    REM failed, use the target branch
     curl.exe -Lk -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-%BRANCH%-windows_x64.zip
     unzip.exe -qt prereq.zip
 )
