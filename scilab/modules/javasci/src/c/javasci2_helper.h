@@ -407,4 +407,6 @@ BOOL isExistingVariable(char* variableName);
  * @return TRUE if the given variable is complex, FALSE otherwise
  */
 BOOL isComplexVar(char *variableName);
+
+int setStructFieldDouble(char* _pstVarName, char* _pstFieldName, double variable[], int iRow, int iCol);
 #endif /* __JAVASCI2_HELPER_H__ */

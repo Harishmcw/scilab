@@ -195,3 +195,9 @@ int putBooleanSparse(char * variableName, int nbRow, int nbCol, int * nbRowItem,
 
 int putPolynomial(char * variableName, char * polyVarName, double ** data, int nbRow, int nbCol, int * nbCoef);
 int putComplexPolynomial(char * variableName, char * polyVarName, double ** data, int nbRow, int nbCol, int * nbCoef, double ** imag, int nbRowI, int nbColI, int * nbCoefI);
+
+
+
+int putStruct(char * variableName);
+int setStructFieldDouble(char * variableName, char * fieldName, double variable[], int nbRow, int nbCol);
+int setStructFieldString(char* _pstVarName, char* _pstFieldName, char** variable, int iRow, int iCol);

@@ -23,6 +23,7 @@
 #include "javasci2_helper.h"
 #include "api_scilab.h"
 #include "lasterror.h"
+#include "charEncoding.h"
 
 BOOL isComplexVar(char *variableName)
 {
@@ -622,6 +623,70 @@ int putComplexPolynomial(char * variableName, char * polyVarName, double ** data
     return 0;
 }
 
+int putStruct(char *_pstVarName)
+{
+    if (!checkNamedVarFormat(NULL, _pstVarName))
+    {
+        return 1;
+    }
+    
+    wchar_t* pwstVarName = to_wide_string(_pstVarName);
+    scilabVar var = scilab_createStruct(NULL);
+    if (var == NULL) 
+    {
+        return 1;
+    }
+
+    scilab_setVar(pwstVarName, var);
+    
+    return 0;
+}
+
+int setStructFieldDouble(char* _pstVarName, char* _pstFieldName, double _pdblValue[], int iRow, int iCol)
+{
+    if (!checkNamedVarFormat(NULL, _pstVarName) || !checkNamedVarFormat(NULL, _pstFieldName))
+    {
+        return 1;
+    }
+
+    wchar_t* pwstVarName = to_wide_string(_pstVarName);
+    wchar_t* pwstFieldName = to_wide_string(_pstFieldName);
+    scilabStatus status;
+
+    scilabVar sciStructVar = scilab_getVar(pwstVarName);
+    if (sciStructVar == NULL)
+    {
+        return 1;
+    }
+    scilabVar sciDoubleVar = scilab_createDoubleMatrix2d(NULL, iRow, iCol, 0);
+    if (sciDoubleVar == NULL)
+    {
+        return 1;
+    }
+
+    status = scilab_setDoubleArray(NULL, sciDoubleVar, _pdblValue);
+    if (status != STATUS_OK)
+    {
+        return 1;
+    }
+    int firstElement = 0;
+    status = scilab_addField(NULL, sciStructVar, pwstFieldName);
+    if (status != STATUS_OK)
+    {
+        return 1;
+    }
+    status = scilab_setStructMatrix2dData(NULL, sciStructVar, pwstFieldName, 0, 0, sciDoubleVar);
+    if (status != STATUS_OK)
+    {
+        return 1;
+    }
+}
+
+int setStructFieldString(char* _pstVarName, char* _pstFieldName, char variable[], int iRow, int iCol)
+{
+    // TODO : Not implemented Yet
+    return 1;
+}
 
 BOOL isExistingVariable(char *variableName)
 {

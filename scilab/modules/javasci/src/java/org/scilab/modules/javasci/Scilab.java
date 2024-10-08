@@ -30,6 +30,7 @@ import org.scilab.modules.types.ScilabList;
 import org.scilab.modules.types.ScilabMList;
 import org.scilab.modules.types.ScilabTList;
 import org.scilab.modules.types.ScilabString;
+import org.scilab.modules.types.ScilabStruct;
 import org.scilab.modules.types.ScilabBoolean;
 import org.scilab.modules.types.ScilabBooleanSparse;
 import org.scilab.modules.types.ScilabInteger;
@@ -780,6 +781,27 @@ public class Scilab {
                 ScilabMList sciMList = (ScilabMList) theVariable;
                 err = Call_ScilabJNI.putList(varname, sciMList.getSerializedObject(), 'm');
                 break;
+            case sci_struct :
+            	ScilabStruct sciStruct = (ScilabStruct) theVariable;
+            	err = Call_Scilab.putStruct(varname);
+            	if (err != 0) break;
+            	for (String key : sciStruct.getFieldNames()) {
+            		ScilabType fieldValue = sciStruct.getField(key);
+            		System.out.println("Looking for field " + key);
+            		if (fieldValue == null) {
+            			err = notHandledError;
+            			break;
+            		}
+            		switch (fieldValue.getType()) {
+            			case sci_matrix :
+            				ScilabDouble dblValue = (ScilabDouble) fieldValue;
+            				err = Call_Scilab.setStructFieldDouble(varname, key, dblValue.getRealPart());
+            				break;
+           				default :
+           					err = notHandledError;
+            		}
+            		if (err != 0) break;
+            	}
         }
 
         if (err == notHandledError) {
