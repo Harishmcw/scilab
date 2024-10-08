@@ -33,6 +33,11 @@ IF %ERRORLEVEL% NEQ 0 (
     curl.exe -k -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-%CI_DEFAULT_BRANCH%-windows_x64.zip
     unzip.exe -qt prereq.zip
 )
+IF %ERRORLEVEL% NEQ 0 (
+    REM fallback to the default "main" branch
+    curl.exe -k -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-main-windows_x64.zip
+    unzip.exe -qt prereq.zip
+)
 unzip -o prereq.zip -d scilab > %LOG_PATH%\build_prereq_%CI_COMMIT_SHORT_SHA%.log
 
 REM display svn revision
