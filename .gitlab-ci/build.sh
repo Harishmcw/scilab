@@ -52,7 +52,12 @@ echo -e "\e[0Ksection_end:$(date +%s):prerequirements\r\e[0K"
 
 # patch thirdparty JARs on WIP Merge-Request
 curl -k -o "thirdparty.zip" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
-if unzip -qt "thirdparty.zip"; then
+unzip -qt "thirdparty.zip";
+if [ "$?" -ne 0 ]; then
+	curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${BRANCH}.zip"
+	unzip -qt "thirdparty.zip";
+fi
+if [ "$?" -eq 0 ]; then
 	rm -rf scilab/thirdparty/
 	mkdir scilab/thirdparty/
 	unzip -o thirdparty.zip -d scilab/thirdparty/

@@ -51,14 +51,6 @@ IF %ERRORLEVEL% NEQ 0 (
     curl.exe -k -o thirdparty.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-%BRANCH%.zip
     unzip.exe -qt thirdparty.zip
 )
-IF %ERRORLEVEL% NEQ 0 (
-    curl.exe -k -o thirdparty.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-%CI_DEFAULT_BRANCH%.zip
-    unzip.exe -qt thirdparty.zip
-)
-IF %ERRORLEVEL% NEQ 0 (
-    curl.exe -k -o thirdparty.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-main.zip
-    unzip.exe -qt thirdparty.zip
-)
 IF %ERRORLEVEL% EQU 0 (
     rd /s /q scilab\thirdparty\
     mkdir scilab\thirdparty\

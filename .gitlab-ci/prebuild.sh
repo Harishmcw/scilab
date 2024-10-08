@@ -374,12 +374,6 @@ make_binary_directory() {
     cp -d /usr/local/lib/libscigcc_s.so* "$INSTALLUSRDIR/lib/"
     cp -d /usr/local/lib/libscistdc++.so* "$INSTALLUSRDIR/lib/"
 
-    #
-    # Java Chromium Embedded Framework and its dependencies
-    #
-    rm -fr "$LIBTHIRDPARTYDIR/jcef" && mkdir "$LIBTHIRDPARTYDIR/jcef"
-    unzip jcef-$JCEF_VERSION-natives.jar
-
 
     # In case these libraries are not found on the system.
     #
@@ -1056,7 +1050,7 @@ build_jcef() {
     tools/make_jar.sh linux64
 
     cp -a build/native/Release/* "$INSTALLROOTDIR/lib/thirdparty/jcef/"
-    cp -a out/linux64/jcef.jar "$INSTALLROOTDIR/thirdparty/"
+    cp -a out/linux64/jcef.jar "$INSTALLROOTDIR/thirdparty/jcef-$JCEF_VERSION.jar"
 }
 
 build_openxlsx() {
