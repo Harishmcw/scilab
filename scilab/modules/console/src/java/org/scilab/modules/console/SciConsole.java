@@ -150,7 +150,7 @@ public abstract class SciConsole extends JPanel {
     private CefBrowser browser_;
     private JFrame devToolsDialog;
     public boolean ready;
-    
+
     private FakeBrowser fakeBrowser = new FakeBrowser();
 
     //Input
@@ -180,6 +180,7 @@ public abstract class SciConsole extends JPanel {
             CefSettings settings = new CefSettings();
             settings.windowless_rendering_enabled = useOSR;
             settings.log_severity = CefSettings.LogSeverity.LOGSEVERITY_DISABLE;
+            CefApp.startup(new String[0]);
             cefApp_ = CefApp.getInstance(settings);
         }
 
@@ -226,7 +227,7 @@ public abstract class SciConsole extends JPanel {
             @Override
             public boolean onQuery(CefBrowser browser_, CefFrame frame, long queryId, String request, boolean persistent, CefQueryCallback callback) {
                 String[] req = request.split("::", -1);
-                System.out.printf("onQuery: %s\n",req[0]);
+                //System.out.printf("onQuery: %s\n",req[0]);
                 switch(req[0]) {
                     case "ready": {
                         ready = true;
@@ -265,7 +266,7 @@ public abstract class SciConsole extends JPanel {
                         linesRow = Integer.parseInt(req[4]);
                         scilabLinesUpdate();
                         return true;
-                    case "input":
+                    case "input": {
                         String command = null;
                         if (req.length > 2) {
                             command = String.join("::", Arrays.copyOfRange(req, 1, req.length));
@@ -275,6 +276,7 @@ public abstract class SciConsole extends JPanel {
 
                         sendCommandsToScilab(command, true, true);
                         return true;
+                    }
                     case "previous": {
                         String res = historyPrevious(req[1], Boolean.parseBoolean(req[2]));
                         callback.success(res);
@@ -308,6 +310,20 @@ public abstract class SciConsole extends JPanel {
                         InterpreterManagement.requestScilabExec("pause;");
                         return true;
                     }
+                    case "interruptcommand": {
+                        InterpreterManagement.interruptScilab();
+
+                        String command = null;
+                        if (req.length > 2) {
+                            command = String.join("::", Arrays.copyOfRange(req, 1, req.length));
+                        } else {
+                            command = req[1];
+                        }
+
+                        append(defaultPrompt + command + LF);
+                        sendCommandsToScilab("", false, false);
+                        return true;
+                    }
                     case "select": {
                         selectedText = req[1];
                         return true;
@@ -327,6 +343,11 @@ public abstract class SciConsole extends JPanel {
                         selectedText = req[1];
                         helpOnTheKeyword();
                         return false;
+                    }
+                    case "version": {
+                        String version = String.format("chrome: %s\njcef  : %s\ncef   : %s", cefApp_.getVersion().getChromeVersion(), cefApp_.getVersion().getJcefVersion(), cefApp_.getVersion().getCefVersion());
+                        callback.success(version);
+                        return true;
                     }
                     default:
                         System.out.println("not managed: " + request);
@@ -354,20 +375,24 @@ public abstract class SciConsole extends JPanel {
 
     public void configurationChanged(org.scilab.modules.console.ConsoleConfiguration.Conf conf) {
         if (conf.color) {
-            //System.out.println("configurationChanged color");
+            System.out.println("configurationChanged color");
             setForeground(ConsoleOptions.getConsoleColor().foreground);
             setBackground(ConsoleOptions.getConsoleColor().background);
             setCaretColor(ConsoleOptions.getConsoleColor().cursor);
         }
         if (conf.font) {
-            //System.out.println("configurationChanged font");
+            System.out.println("configurationChanged font");
             setFont(ConsoleOptions.getConsoleFont().font);
         }
 
         if (conf.display) {
-            //System.out.println("configurationChanged lines");
+            System.out.println("configurationChanged lines");
             setMaxSize(ConsoleOptions.getConsoleDisplay().maxOutputLines);
             scilabLinesUpdate();
+        }
+
+        if (conf.keymap) {
+            System.out.println("configurationChanged keymap");
         }
     }
 
@@ -685,6 +710,7 @@ public abstract class SciConsole extends JPanel {
             return "";
         }
         concurrentThread = null;
+        System.out.printf("command: |%s|\n", command);
         return command;
     }
 
@@ -1086,8 +1112,8 @@ public abstract class SciConsole extends JPanel {
 
     public abstract void helpOnTheKeyword();
 
-    public void hideBrowser(boolean hide) {
-        if (hide) {
+    public void setDragInProgress(boolean inProgress) {
+        if (inProgress) {
             BufferedImage sc = null;
             Rectangle r = browser_.getUIComponent().getBounds();
             Point pt = new Point(browser_.getUIComponent().getLocation());
@@ -1098,6 +1124,7 @@ public abstract class SciConsole extends JPanel {
             } catch (AWTException e) {
                 e.printStackTrace();
             }
+
             fakeBrowser.setImage(sc);
             add(fakeBrowser, BorderLayout.CENTER);
             remove(browser_.getUIComponent());

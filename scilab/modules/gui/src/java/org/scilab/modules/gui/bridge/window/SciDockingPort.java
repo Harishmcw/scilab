@@ -23,7 +23,7 @@ public class SciDockingPort extends DefaultDockingPort {
     @Override
     public void setDragInProgress(boolean inProgress) {
         super.setDragInProgress(inProgress);
-        ((SciConsole) ScilabConsole.getConsole().getAsSimpleConsole()).hideBrowser(inProgress);
+        ((SciConsole) ScilabConsole.getConsole().getAsSimpleConsole()).setDragInProgress(inProgress);
    }
 
 };

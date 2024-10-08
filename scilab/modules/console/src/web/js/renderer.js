@@ -173,16 +173,18 @@ $(document).ready(() => {
                             request: "interrupt"
                         })
                         e.preventDefault();
-                    } else {
-                        //clearInput if focus is in intput and there is no selection
-                        if (document.activeElement == $(".input")[0]) {
-                            if ($(".input")[0].selectionStart == $(".input")[0].selectionEnd) {
-                                clearInput();
-                                e.preventDefault();
-                            }
+                    } else if (document.activeElement == $(".input")[0]) {
+                        if ($(".prompt").text() !== "--> " || //in multiline command
+                            $(".input")[0].selectionStart == $(".input")[0].selectionEnd) { //selection in input
+                            Scilab({
+                                request: `interruptcommand::${$(".input").val()}`
+                            })
+
+                            e.preventDefault();
                         }
                     }
                 }
+
                 break;
             case "F1":
                 Scilab({request: `help::${getSelectedText()}`});
@@ -192,7 +194,7 @@ $(document).ready(() => {
 
     //to resize input (scrollbar, ...)
     $(".input").on("input", (e) => {
-        console.log("input change", $(".input").val());
+        //console.log("input change", $(".input").val());
         updateInputCols();
     });
 
@@ -459,6 +461,7 @@ function fromJava(msg) {
             pasteAction(msg.data1);
             break;
         case "prompt":
+            console.log("prompt", msg.data1);
             $(".prompt").text(msg.data1);
             break;
         case "debug":
@@ -483,9 +486,10 @@ function fromJava(msg) {
             break;
         case "selectall":
             var range = document.createRange();
-            range.selectNode($(".output")[0]);
+            range.selectNodeContents($(".output")[0]);
             window.getSelection().removeAllRanges();
             window.getSelection().addRange(range);
+            console.log("selection", window.getSelection());
             break;
         default:
             console.log(msg);
@@ -518,6 +522,7 @@ function deleteSelection() {
 
 function copyAction() {
     let text = getSelectedText();
+    console.log("copy", `|${text}|`);
     Scilab({
         request: `copy::${text}`
     });
@@ -526,7 +531,9 @@ function copyAction() {
 function pasteAction(clipText) {
 
     if (clipText.slice(-1) == "\n") {
-        sendCommand(clipText);
+        let lines = clipText.split("\n");
+        lines.forEach(l => sendCommand(l));
+        //sendCommand(clipText);
         return;
     } else {
         console.log("pasteAction without \\", clipText.slice(-1));
@@ -646,7 +653,6 @@ function getBackground() {
 }
 
 function setInputVal(content) {
-    console.log("content", content);
     $(".input").val(content);
 
     updateInputCols();
@@ -673,4 +679,13 @@ function focus() {
 
     //window.getSelection().removeAllRanges();
     $(".input").focus();
+}
+
+function getVersion() {
+    Scilab({
+        request: "version",
+        onSuccess: (data) => {
+            console.log(data);
+        }
+    })
 }
