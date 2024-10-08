@@ -28,6 +28,7 @@ modules/jar
 modules/*/jar
 modules/*/test-output
 junit-report
+/ivy.jar
 
 #
 # Documentation generation output files

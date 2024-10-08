@@ -13,6 +13,14 @@
         <!-- Else use "default" conf when no useless dependencies are downloaded -->
         <!-- Else use "master" conf -->
 
+        <!-- Java Chromium Embedded Framework and its dependencies -->
+        <dependency org="me.friwi" name="jcef-api" rev="jcef-37f25dc+cef-116.0.19+gc6a20bc+chromium-116.0.5845.141" conf="*->default">
+            <exclude module="gluegen-rt" />
+            <exclude module="jogl-all" />
+        </dependency>
+        <dependency org="me.friwi" name="jcef-natives-linux-amd64" rev="jcef-37f25dc+cef-116.0.19+gc6a20bc+chromium-116.0.5845.141" conf="*->default"/>
+        <dependency org="com.google.code.gson" name="gson" rev="2.10" conf="*->default"/>
+
         <!-- batik-all added as dependency (to replace batik-*.jar dependencies of fop) -->
         <!-- rev imposed by fop -->
         <dependency org="org.apache.xmlgraphics" name="fop" rev="2.9" conf="*->default"/>

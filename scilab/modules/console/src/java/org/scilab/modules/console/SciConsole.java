@@ -177,6 +177,8 @@ public abstract class SciConsole extends JPanel {
         ready = false;
         boolean useOSR = false;
         if (cefApp_ == null) {
+            CefApp.startup(new String[0]);
+
             CefSettings settings = new CefSettings();
             settings.windowless_rendering_enabled = useOSR;
             settings.log_severity = CefSettings.LogSeverity.LOGSEVERITY_DISABLE;

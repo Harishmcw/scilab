@@ -31,6 +31,7 @@ AC_DEFUN([AC_JAVA_COMPILE_CHECKER_CLASS], [
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -70,30 +71,35 @@ public class conftestSharedChecker {
             }
         }
         
-        URLClassLoader localClassLoader = new URLClassLoader(found.toArray(new URL[[found.size()]]));
-        URL klassURL = null;
-        Class<?> klass = null;
-        try {
-            String resourceName = className.replace(".", "/") + ".class";
-            klassURL = localClassLoader.getResource(resourceName);
-            klass = localClassLoader.loadClass(className);
-        } catch (ClassNotFoundException ex) {
-            System.err.println(className + " not found");
-            System.exit(-1);
+        try(URLClassLoader localClassLoader = new URLClassLoader(found.toArray(new URL[[found.size()]])))
+        {
+            URL klassURL = null;
+            Class<?> klass = null;
+            try {
+                String resourceName = className.replace(".", "/") + ".class";
+                klassURL = localClassLoader.getResource(resourceName);
+                klass = localClassLoader.loadClass(className);
+            } catch (ClassNotFoundException ex) {
+                System.err.println(className + " not found");
+                System.exit(-1);
+            }
+            
+            String pathURL = klassURL.getPath().substring(0, klassURL.getPath().indexOf('!'));
+            String path = pathURL.substring(pathURL.indexOf(':') + 1);
+            System.err.println("found: " + path);
+            
+            String version;
+            if (!"".equals(argv[[3]])) {
+                version = checkVersion(klass, argv);
+            } else {
+                version = klass.getPackage().getSpecificationVersion();
+            }
+            
+            System.out.println(path + " " + version);
+        } catch (IOException ex) {
+            System.err.println(ex);
+            System.exit(-2);
         }
-        
-        String pathURL = klassURL.getPath().substring(0, klassURL.getPath().indexOf('!'));
-        String path = pathURL.substring(pathURL.indexOf(':') + 1);
-        System.err.println("found: " + path);
-        
-        String version;
-        if (!"".equals(argv[[3]])) {
-            version = checkVersion(klass, argv);
-        } else {
-            version = klass.getPackage().getSpecificationVersion();
-        }
-        
-        System.out.println(path + " " + version);
     }
 
     private static String checkVersion(Class<?> klass, String[[]] argv) throws SecurityException, IllegalArgumentException {
@@ -131,10 +137,14 @@ public class conftestSharedChecker {
                     value = String.valueOf(method.invoke(null));
                     compareAndDisplay(atLeastOrEqual, expected, value);
                 } catch (NullPointerException ex) {
-                    value = String.valueOf(method.invoke(klass.newInstance()));
+                    Constructor cstr = klass.getConstructor();
+                    value = String.valueOf(method.invoke(cstr.newInstance()));
                     compareAndDisplay(atLeastOrEqual, expected, value);
                 }
             }
+        } catch (NoSuchMethodException ex) {
+            System.err.println(ex);
+            System.exit(-2);
         } catch (IllegalAccessException ex) {
             System.err.println(ex);
             System.exit(-2);
@@ -237,7 +247,7 @@ AC_DEFUN([AC_JAVA_CHECK_JAR], [
     AC_MSG_CHECKING($1)
     PACKAGE_JAR_FILE=
 
-    DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
+    DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
    
     jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -type f -name '$1.jar' -or -name 'lib$1.jar' -or -name 'lib$1-java.jar' -or -name '$1*.jar' \) 2>/dev/null |tr '\n' ':')."
 

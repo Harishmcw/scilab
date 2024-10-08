@@ -39,6 +39,7 @@ create_folders() {
     mkdir -p "$INSTALLROOTDIR/thirdparty"
     mkdir -p "$INSTALLROOTDIR/lib"
     mkdir -p "$INSTALLROOTDIR/lib/thirdparty"
+    mkdir -p "$INSTALLROOTDIR/lib/thirdparty/jcef"
     mkdir -p "$INSTALLROOTDIR/modules"
     mkdir -p "$INSTALLUSRDIR"
     mkdir -p "$INSTALLUSRDIR/lib"
@@ -76,6 +77,7 @@ BWIDGET_VERSION=1.9.16
 ZLIB_VERSION=1.2.11
 XZ_VERSION=5.4.4
 JOGL_VERSION=2.5.0
+JCEF_VERSION=99c2f7a9c74b
 OPENXLSX_VERSION=0.3.2
 LIBARCHIVE_VERSION=3.7.1
 
@@ -115,6 +117,7 @@ make_versions() {
     echo "ZLIB_VERSION          = $ZLIB_VERSION"
     echo "XZ_VERSION            = $XZ_VERSION"
     echo "JOGL_VERSION          = $JOGL_VERSION"
+    echo "JCEF_VERSION          = $JCEF_VERSION"
     echo "OPENXLSX_VERSION      = $OPENXLSX_VERSION"
     echo "LIBARCHIVE_VERSION    = $LIBARCHIVE_VERSION"
     echo "CPPSERVER_VERSION     = $CPPSERVER_VERSION"
@@ -155,6 +158,8 @@ download_dependencies() {
     [ ! -f jcpp-v$JOGL_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/jcpp-v$JOGL_VERSION.tar.xz
     [ ! -f jogl-v$JOGL_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/jogl-v$JOGL_VERSION.tar.xz
 
+    [ ! -f jcef-$JCEF_VERSION.zip ] && curl -L -o jcef-$JCEF_VERSION.zip https://bitbucket.org/chromiumembedded/java-cef/get/$JCEF_VERSION.zip
+
     [ ! -f OpenXLSX-$OPENXLSX_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/OpenXLSX-$OPENXLSX_VERSION.tar.gz
 
     # This archive contains .jar and directories that have been copied from Scilab prerequirements
@@ -191,6 +196,7 @@ make_all() {
     build_ant
     build_gluegen
     build_jogl
+    build_jcef
     build_openblas
     build_eigen
     build_zlib
@@ -365,6 +371,13 @@ make_binary_directory() {
     cp -d /usr/local/lib/libscigcc_s.so* "$INSTALLUSRDIR/lib/"
     cp -d /usr/local/lib/libscistdc++.so* "$INSTALLUSRDIR/lib/"
 
+    #
+    # Java Chromium Embedded Framework and its dependencies
+    #
+    rm -fr "$LIBTHIRDPARTYDIR/jcef" && mkdir "$LIBTHIRDPARTYDIR/jcef"
+    unzip jcef-$JCEF_VERSION-natives.jar
+
+
     # In case these libraries are not found on the system.
     #
     # The ".so" is not shipped on purpose for compilers support libraries,
@@ -400,7 +413,7 @@ make_jar() {
     cd thirdparty || exit 1
     unzip "$DOWNLOADDIR/thirdparty.zip"
     # remove .jar already managed
-    rm gluegen*.jar jogl*.jar
+    rm gluegen*.jar jogl*.jar jcef*.jar
     # Copy all JARs from thirdparty.zip
     # JAR versions are enforced to trigger a prerequirement rebuild on upgrade
     cp -a -t "$JAVATHIRDPARTYDIR"           \
@@ -1016,6 +1029,31 @@ build_jogl() {
     cd "$BUILDDIR/jogl-v$JOGL_VERSION" || exit 1
     cp -a -t "$INSTALLROOTDIR/lib/thirdparty" build/lib/libjogl_desktop.so build/lib/libnativewindow_awt.so build/lib/libnativewindow_drm.so build/lib/libnativewindow_x11.so build/lib/libnewt_drm.so build/lib/libnewt_head.so
     cp -a build/jar/jogl-all.jar "$INSTALLROOTDIR/thirdparty"
+}
+
+build_jcef() {
+    # Java Chromium Embedded Framework
+    #  - ship prebuild CEF libraries   
+    #  - build its Java JNI lib and JARs
+
+    cd "$BUILDDIR" || exit 1
+
+    unzip "$DOWNLOADDIR/jcef-$JCEF_VERSION.zip"
+    cd chromiumembedded-java-cef-$JCEF_VERSION || exit 1
+
+    mkdir -p build || exit 1
+    cd build || exit 1
+    cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
+        -D CMAKE_BUILD_TYPE=Release \
+        -G "Unix Makefiles"
+    cmake --build . --parallel --config Release
+    cd .. || exit 1
+    
+    tools/compile.sh linux64
+    tools/make_jar.sh linux64
+
+    cp -a build/native/Release/* "$INSTALLROOTDIR/lib/thirdparty/jcef/"
+    cp -a out/linux64/jcef.jar "$INSTALLROOTDIR/thirdparty/"
 }
 
 build_openxlsx() {
