@@ -1038,6 +1038,7 @@ build_jcef() {
     unzip "$DOWNLOADDIR/jcef-$JCEF_VERSION.zip"
     cd chromiumembedded-java-cef-$JCEF_VERSION || exit 1
 
+    # compile C JNI
     mkdir -p build || exit 1
     cd build || exit 1
     cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
@@ -1046,9 +1047,11 @@ build_jcef() {
     cmake --build . --parallel --config Release
     cd .. || exit 1
     
+    # compile Java
     tools/compile.sh linux64
     tools/make_jar.sh linux64
 
+    # package
     cp -a build/native/Release/* "$INSTALLROOTDIR/lib/thirdparty/jcef/"
     cp -a out/linux64/jcef.jar "$INSTALLROOTDIR/thirdparty/jcef-$JCEF_VERSION.jar"
 }
