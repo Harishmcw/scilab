@@ -164,18 +164,22 @@ download_dependencies() {
 
     # This archive contains .jar and directories that have been copied from Scilab prerequirements
     # JavaFX/openjfx is only shipped as JARs, no rebuild is needed for now
-    curl -L --time-cond -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
-    if ! unzip -qt "thirdparty.zip"; then
+    curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
+    unzip -qt "thirdparty.zip";
+    if [ "$?" -ne 0 ]; then
         # use thirdparty from the target branch
         curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${BRANCH}.zip"
+        unzip -qt "thirdparty.zip";
     fi
-    if ! unzip -qt "thirdparty.zip"; then
+    if [ "$?" -ne 0 ]; then
         # fallback to the default branch
         curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_DEFAULT_BRANCH}.zip"
+        unzip -qt "thirdparty.zip";
     fi
-    if ! unzip -qt "thirdparty.zip"; then
+    if [ "$?" -ne 0 ]; then
         # fallback to the default "main" branch
         curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-main.zip"
+        unzip -qt "thirdparty.zip";
     fi
 
     [ ! -f libarchive-$LIBARCHIVE_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/libarchive-$LIBARCHIVE_VERSION.tar.xz
@@ -191,31 +195,30 @@ download_dependencies() {
 }
 
 make_all() {
-    echo "building"
-    echo "  openjdk";       build_openjdk
-    echo "  ant";           build_ant
-    echo "  gluegen";       build_gluegen
-    echo "  jogl";          build_jogl
-    echo "  jcef";          build_jcef
-    echo "  openblas";      build_openblas
-    echo "  eigen";         build_eigen
-    echo "  zlib";          build_zlib
-    echo "  lzma";          build_lzma
-    echo "  hdf5";          build_hdf5
-    echo "  pcre";          build_pcre
-    echo "  fftw";          build_fftw
-    echo "  libxml2";       build_libxml2
-    echo "  arpack";        build_arpack
-    echo "  suitesparse";   build_suitesparse
-    echo "  tcl";           build_tcl
-    echo "  tk";            build_tk
-    echo "  matio";         build_matio
-    echo "  openssl";       build_openssl
-    echo "  curl";          build_curl
-    echo "  ncurses";       build_ncurses
-    echo "  openxlsx";      build_openxlsx
-    echo "  libarchive";    build_libarchive
-    echo "  cppserver";     build_cppserver
+    build_openjdk
+    build_ant
+    build_gluegen
+    build_jogl
+    build_jcef
+    build_openblas
+    build_eigen
+    build_zlib
+    build_lzma
+    build_hdf5
+    build_pcre
+    build_fftw
+    build_libxml2
+    build_arpack
+    build_suitesparse
+    build_tcl
+    build_tk
+    build_matio
+    build_openssl
+    build_curl
+    build_ncurses
+    build_openxlsx
+    build_libarchive
+    build_cppserver
 }
 
 make_binary_directory() {
