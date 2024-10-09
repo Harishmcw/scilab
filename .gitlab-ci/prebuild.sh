@@ -443,6 +443,7 @@ make_jar() {
         freehep-graphicsio-2.4.jar          \
         freehep-graphicsio-emf-2.4.jar      \
         freehep-io-2.2.2.jar                \
+        gson-2.10.jar                       \
         guava-33.2.0-jre.jar                \
         httpclient5-5.1.3.jar               \
         httpcore5-5.1.3.jar                 \
