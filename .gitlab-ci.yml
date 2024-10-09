@@ -65,6 +65,7 @@ workflow:
         SCI_VERSION_STRING: "${CI_PROJECT_PATH_SLUG}-${BRANCH}-${CI_COMMIT_SHORT_SHA}"
         DOCKER_LINUX_BUILDER: "registry.gitlab.com/scilab/scilab/linux-builder"
         DOCKER_LINUX_PREBUILD: "registry.gitlab.com/scilab/scilab/linux-prebuild"
+        DOCKER_LINUX_TESTER: "registry.gitlab.com/scilab/scilab/ubuntu-20.04"
         DOCKER_WINDOWS_BUILDER: "registry.gitlab.com/scilab/scilab/windows-builder"
     # Scheduled pipeline
     - if: $CI_PIPELINE_SOURCE == "schedule"
