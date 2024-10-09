@@ -96,7 +96,6 @@ linux_build_prereq:
           - .gitlab-ci/prebuild.sh
           - .gitlab-ci/Dockerfile.linux
           - .gitlab-ci/Dockerfile.linux.prebuild
-        compare_to: main
 
 # update windows dependencies
 windows_build_prereq:
@@ -122,4 +121,3 @@ windows_build_prereq:
         paths:
           - .gitlab-ci/prebuild.yml
           - .gitlab-ci/prebuild.bat
-        compare_to: main

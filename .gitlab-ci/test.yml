@@ -40,13 +40,11 @@ windows_basic:
       changes:
         paths:
           - scilab/modules/$TEST/**/*
-        compare_to: main
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
         paths:
           - .gitlab-ci.yml
           - .gitlab-ci/*
-        compare_to: main
   parallel:
     matrix: &BASIC_TEST_ANCHOR
       - TEST:
@@ -85,7 +83,6 @@ windows_intermediate:
       changes:
         paths:
           - scilab/modules/$TEST/**/*
-        compare_to: main
   parallel:
     matrix: &INTERMEDIATE_TEST_ANCHOR
       - TEST:
@@ -131,7 +128,6 @@ windows_advanced:
       changes:
         paths:
           - scilab/modules/$TEST/**/*
-        compare_to: main
   parallel:
     matrix: &ADVANCED_TEST_ANCHOR
       - TEST:
@@ -161,7 +157,6 @@ windows_only:
       changes:
         paths:
           - scilab/modules/$TEST/**/*
-        compare_to: main
   parallel:
     matrix:
       - TEST:
@@ -200,13 +195,11 @@ linux_basic:
       changes:
         paths:
           - scilab/modules/$TEST/**/*
-        compare_to: main
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
         paths:
           - .gitlab-ci.yml
           - .gitlab-ci/*
-        compare_to: main
   parallel:
     matrix: *BASIC_TEST_ANCHOR
 
@@ -222,7 +215,6 @@ linux_intermediate:
       changes:
         paths:
           - scilab/modules/$TEST/**/*
-        compare_to: main
   parallel:
     matrix: *INTERMEDIATE_TEST_ANCHOR
 
@@ -238,7 +230,6 @@ linux_advanced:
       changes:
         paths:
           - scilab/modules/$TEST/**/*
-        compare_to: main
   parallel:
     matrix: *ADVANCED_TEST_ANCHOR
 
@@ -259,7 +250,6 @@ windows_atoms:
       changes:
         paths:
           - scilab/modules/$TEST/**/*
-        compare_to: main
   parallel:
     matrix:
       - TEST: [atoms]
@@ -277,7 +267,6 @@ linux_atoms:
       changes:
         paths:
           - scilab/modules/$TEST/**/*
-        compare_to: main
   parallel:
     matrix:
       - TEST: [atoms]
