@@ -138,6 +138,10 @@ public class Call_Scilab {
     return Call_ScilabJNI.putStruct(variableName);
   }
 
+  public static String[][] getStructFields(String variableName) {
+    return Call_ScilabJNI.getStructFields(variableName);
+  }
+
   public static int setStructFieldDouble(String variableName, String fieldName, double[][] variable) {
     return Call_ScilabJNI.setStructFieldDouble(variableName, fieldName, variable);
   }

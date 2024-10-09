@@ -439,7 +439,7 @@ SWIGEXPORT jint JNICALL Java_org_scilab_modules_javasci_Call_1ScilabJNI_getVaria
     arg1 = (char *)(*jenv)->GetStringUTFChars(jenv, jarg1, 0);
     if (!arg1) return 0;
   }
-  result = (sci_types)getVariableType(arg1);
+  result = (sci_types)getType(arg1);
   jresult = (jint)result; 
   if (arg1) (*jenv)->ReleaseStringUTFChars(jenv, jarg1, (const char *)arg1);
   return jresult;
@@ -1523,6 +1523,56 @@ SWIGEXPORT jint JNICALL Java_org_scilab_modules_javasci_Call_1ScilabJNI_putStruc
   }
   result = (int)putStruct(arg1);
   jresult = (jint)result; 
+  if (arg1) (*jenv)->ReleaseStringUTFChars(jenv, jarg1, (const char *)arg1);
+  return jresult;
+}
+
+
+SWIGEXPORT jobjectArray JNICALL Java_org_scilab_modules_javasci_Call_1ScilabJNI_getStructFields(JNIEnv *jenv, jclass jcls, jstring jarg1) {
+  jobjectArray jresult = 0 ;
+  char *arg1 = (char *) 0 ;
+  int nbRow ;
+  int nbCol ;
+  char **result = 0 ;
+  
+  (void)jenv;
+  (void)jcls;
+  arg1 = 0;
+  if (jarg1) {
+    arg1 = (char *)(*jenv)->GetStringUTFChars(jenv, jarg1, 0);
+    if (!arg1) return 0;
+  }
+  result = (char **)getStructFields(arg1);
+  {
+    const jclass clazz = (*jenv)->FindClass(jenv, "java/lang/Object");
+    int i = 0, j = 0;
+    
+    jresult = (*jenv)->NewObjectArray(jenv, nbRow,clazz, NULL);
+    
+    for (; i < nbRow; i++)
+    {
+      jobjectArray jarray = (*jenv)->NewObjectArray(jenv, nbCol, clazz, NULL);
+      if (jarray == NULL)
+      {
+        printf("Could not allocate\n");
+        fflush(NULL);
+      }
+      
+      for (j = 0; j < nbCol; j++) {
+        /* Scilab is storing matrice cols by cols while Java is doing it
+        	       row by row. Therefor, we need to convert it */
+        jstring temp_string = (*jenv)->NewStringUTF(jenv, (const char *)result[nbRow*j+i]);
+        (*jenv)->SetObjectArrayElement(jenv, jarray, j, temp_string);
+        (*jenv)->DeleteLocalRef(jenv, temp_string);
+      }
+      
+      (*jenv)->SetObjectArrayElement(jenv, jresult, i, jarray);
+      (*jenv)->DeleteLocalRef(jenv, jarray);
+    }
+    
+    if (arg1) (*jenv)->ReleaseStringUTFChars(jenv, jarg1, (const char *)arg1);
+    free(result);
+  }
   if (arg1) (*jenv)->ReleaseStringUTFChars(jenv, jarg1, (const char *)arg1);
   return jresult;
 }

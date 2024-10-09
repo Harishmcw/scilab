@@ -72,6 +72,7 @@ class Call_ScilabJNI {
   public final static native int putPolynomial(String jarg1, String jarg2, double[][][] jarg3);
   public final static native int putComplexPolynomial(String jarg1, String jarg2, double[][][] jarg3, double[][][] jarg7);
   public final static native int putStruct(String jarg1);
+  public final static native String[][] getStructFields(String jarg1);
   public final static native int setStructFieldDouble(String jarg1, String jarg2, double[][] jarg3);
   public final static native int setStructFieldString(String jarg1, String jarg2, String[][] jarg3, int jarg4, int jarg5);
 }

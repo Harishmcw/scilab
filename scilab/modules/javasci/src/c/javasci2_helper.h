@@ -37,6 +37,16 @@
 typedef unsigned char byte;
 
 /**
+ * Return the real type of a scilab variable
+ * struct => sci_sctruct
+ * cell => sci_cell
+ *
+ * @param variableName The name of the variable
+ * @return the type of the variable (see sci_types)
+ */
+sci_types getType(char *variableName);
+
+/**
  * If the variable is complex or not
  *
  * @param variableName The name of the variable

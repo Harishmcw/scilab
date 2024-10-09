@@ -31,6 +31,14 @@ BOOL isComplexVar(char *variableName)
     return isNamedVarComplex(NULL, variableName) != 0;
 }
 
+/*--------------------------------------------------------------------------*/
+sci_types getType(char* varName)
+{
+    wchar_t* pwstVarName = to_wide_string(varName);
+    scilabVar sciVar = scilab_getVar(pwstVarName);
+    return scilab_getType(NULL, sciVar);
+}
+
 sci_int_types getIntegerPrecision(char *variableName)
 {
     SciErr sciErr;
@@ -640,6 +648,18 @@ int putStruct(char *_pstVarName)
     scilab_setVar(pwstVarName, var);
     
     return 0;
+}
+
+void getStructFields(char* _pstVarName)
+{
+    wchar_t* pwstVarName = to_wide_string(_pstVarName);
+    scilabVar sciStructVar = scilab_getVar(pwstVarName);
+    wchar_t** fields = NULL;
+    int nbFields = scilab_getFields(NULL, sciStructVar, &fields);
+
+    printf("nbField = %i\n");
+
+    //return NULL;
 }
 
 int setStructFieldDouble(char* _pstVarName, char* _pstFieldName, double _pdblValue[], int iRow, int iCol)

@@ -137,7 +137,8 @@ BOOL isExistingVariable(char* varname);
 %rename(getLastErrorMessage) getLastErrorMessageSingle;
 char* getLastErrorMessageSingle();
 
-sci_types getVariableType(char *varname);
+%rename(getVariableType) getType;
+sci_types getType(char *varname);
 
 sci_int_types getIntegerPrecision(char* varname);
 
@@ -197,7 +198,7 @@ int putPolynomial(char * variableName, char * polyVarName, double ** data, int n
 int putComplexPolynomial(char * variableName, char * polyVarName, double ** data, int nbRow, int nbCol, int * nbCoef, double ** imag, int nbRowI, int nbColI, int * nbCoefI);
 
 
-
 int putStruct(char * variableName);
+void getStructFields(char * variableName);
 int setStructFieldDouble(char * variableName, char * fieldName, double variable[], int nbRow, int nbCol);
 int setStructFieldString(char* _pstVarName, char* _pstFieldName, char** variable, int iRow, int iCol);
