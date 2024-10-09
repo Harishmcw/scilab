@@ -273,8 +273,9 @@ linux_atoms:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_linux/
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - scilab/modules/$TEST/**/*
-      compare_to: main
+        paths:
+          - scilab/modules/$TEST/**/*
+        compare_to: main
   parallel:
     matrix:
       - TEST: [atoms]
