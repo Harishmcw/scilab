@@ -86,6 +86,7 @@ workflow:
           - .gitlab-ci/docker_setup.sh
           - .gitlab-ci/Dockerfile*
           - .gitlab-ci/linux-images/Dockerfile*
+      compare_to: main
       variables:
         GIT_STRATEGY: "fetch"
         GIT_CLEAN_FLAGS: "-fX **.bin **/lib"
@@ -104,6 +105,7 @@ workflow:
     # update docker images after a MR merge
     - if: $CI_PIPELINE_SOURCE == "push"
       changes: *DOCKER_CHANGES
+      compare_to: main
     # Run on other cases (web, api, etc..), default variables may be modified
     - if: $CI_PIPELINE_SOURCE != "push"
       when: always
