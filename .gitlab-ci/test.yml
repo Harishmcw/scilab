@@ -38,7 +38,9 @@ windows_basic:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - scilab/modules/$TEST/**/*
+        paths:
+          - scilab/modules/$TEST/**/*
+        compare_to: main
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
         paths:
