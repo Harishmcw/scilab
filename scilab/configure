@@ -16189,7 +16189,7 @@ fi
 
         if test "$with_gui" != no; then
 
-                # GSON - JCEF dependency (from https://github.com/jcefmaven/jcefmaven/releases)
+                # GSON (from https://github.com/google/gson)
 
     cat << \EOF > conftestSharedChecker.java
 // #line 16195 "configure"
