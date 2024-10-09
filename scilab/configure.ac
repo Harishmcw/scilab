@@ -921,7 +921,6 @@ if test "$with_javasci" != no -o "$with_gui" != no -o "$enable_build_help" != no
    if test "$ac_java_jvm_name" = "jdk"; then
         JAVA_HOME=$ac_java_jvm_dir
         JAVA_VERSION=$ac_java_jvm_version
-#     AC_JAVA_TOOLS
 
         AC_JAVA_JNI_INCLUDE
         JAVA_JNI_INCLUDE=$ac_java_jvm_jni_include_flags
