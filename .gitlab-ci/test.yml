@@ -171,7 +171,7 @@ windows_only:
 .linux_test:
   stage: test
   tags: [x86_64-linux-gnu, docker, scilab]
-  image: ${DOCKER_LINUX_BUILDER}:${DOCKER_TAG}
+  image: ${DOCKER_LINUX_TESTER}:${DOCKER_TAG}
   script: bash -e -x .gitlab-ci/test.sh
   artifacts:
     when: always
