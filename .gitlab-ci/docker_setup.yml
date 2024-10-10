@@ -88,6 +88,7 @@ tester_linux:
         DOCKER_TAG: "${CI_COMMIT_TAG}"
     # rebuild on demand
     - changes: *DOCKER_CHANGES
+      allow_failure: true
 
 # builder_windows:
 #   stage: docker_setup
