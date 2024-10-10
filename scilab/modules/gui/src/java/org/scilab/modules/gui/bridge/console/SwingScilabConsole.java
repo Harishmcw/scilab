@@ -22,11 +22,6 @@ import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.StringSelection;
 import java.awt.datatransfer.UnsupportedFlavorException;
-import java.awt.dnd.DropTarget;
-import java.awt.dnd.DropTargetDragEvent;
-import java.awt.dnd.DropTargetDropEvent;
-import java.awt.dnd.DropTargetEvent;
-import java.awt.dnd.DropTargetListener;
 import java.awt.event.ActionEvent;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
@@ -39,6 +34,7 @@ import java.util.StringTokenizer;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JCheckBox;
+import javax.swing.JEditorPane;
 import javax.swing.JPanel;
 import javax.swing.JTextPane;
 import javax.swing.SwingUtilities;
@@ -53,9 +49,7 @@ import org.scilab.modules.console.SciHistoryManager;
 import org.scilab.modules.console.SciInputCommandView;
 import org.scilab.modules.console.SciOutputView;
 import org.scilab.modules.graphic_objects.graphicObject.CallBack;
-import org.scilab.modules.gui.bridge.CallScilabBridge;
 import org.scilab.modules.gui.bridge.contextmenu.SwingScilabContextMenu;
-import org.scilab.modules.gui.bridge.tab.SwingScilabDockablePanel;
 import org.scilab.modules.gui.bridge.menuitem.SwingScilabMenuItem;
 import org.scilab.modules.gui.console.SimpleConsole;
 import org.scilab.modules.gui.events.callback.ScilabCallBack;
@@ -93,8 +87,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * Constructor
      */
     public SwingScilabConsole() {
-        //super(ConfigManager.getUserConfigFile());
-        super();
+        super(ConfigManager.getUserConfigFile());
 
         SwingScilabContextMenu menu = new SwingScilabContextMenu();
 
@@ -210,7 +203,19 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
         menu.add(evalWithEchoMenu);
         menu.add(evalWithNoEchoMenu);
 
-        setComponentPopupMenu(menu);
+        ((JEditorPane) getConfiguration().getOutputView()).setComponentPopupMenu(menu);
+        ((JTextPane) getConfiguration().getInputCommandView()).setComponentPopupMenu(menu);
+        ((JPanel) getConfiguration().getPromptView()).setComponentPopupMenu(menu);
+
+        ((JTextPane) getConfiguration().getInputCommandView()).requestFocus();
+
+        addFocusListener(new FocusListener() {
+            public void focusGained(FocusEvent e) {
+                ((JTextPane) getConfiguration().getInputCommandView()).requestFocus();
+            }
+
+            public void focusLost(FocusEvent e) { }
+        });
     }
 
     /**
@@ -219,7 +224,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * @see fr.scilab.console.HelpBrowser#display(java.lang.String)
      */
     public void display(String dataToDisplay) {
-        append(dataToDisplay);
+        this.getConfiguration().getOutputView().append(dataToDisplay);
     }
 
     /**
@@ -228,16 +233,24 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
     public void displayPrompt() {
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
+                InputCommandView inputCmdView = SwingScilabConsole.this.getConfiguration().getInputCommandView();
+
                 // Show the prompt
-                setPromptVisible(true);
+                SwingScilabConsole.this.getConfiguration().getPromptView().setVisible(true);
 
                 // Show the input command view and its hidden components
-                setInputEditable(true);
+                inputCmdView.setEditable(true);
+                JTextPane tp = (JTextPane) inputCmdView;
+                if (tp.isFocusOwner()) {
+                    tp.getCaret().setVisible(true);
+                }
                 setToHome();
             }
         });
 
-        //((SciOutputView) this.getConfiguration().getOutputView()).resetLastEOL();
+        ((SciOutputView) this.getConfiguration().getOutputView()).resetLastEOL();
+
+        updateScrollPosition();
     }
 
     /**
@@ -248,9 +261,8 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
             setUserInputValue((int) 'n');
         }
 
-        System.out.println("unblock");
         // interrupt any mscanf call (input, halt and so on)
-        interruptAndDisable();
+        ((SciInputCommandView) this.getConfiguration().getInputCommandView()).interruptAndDisable();
     }
 
     /**
@@ -261,45 +273,48 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
     public int getCharWithoutOutput() {
         int retChar;
 
+        updateScrollPosition();
+
         // Avoids reading of an empty buffer
         try {
-            getCanReadUserInputValue().acquire();
+            ((SciConsole) this).getCanReadUserInputValue().acquire();
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
 
-        setPromptVisible(false);
-        setInputEditable(false);
+        this.getConfiguration().getPromptView().setVisible(false);
+        this.getConfiguration().getInputCommandView().setEditable(false);
 
         // Add a keylistener which will set the returned char
-        /*
         OneCharKeyEventListener keyListener = new OneCharKeyEventListener(this);
         ((JTextPane) this.getConfiguration().getInputCommandView()).addKeyListener(keyListener);
-        ((JPanel) this.getConfiguration().getOutputView()).addKeyListener(keyListener);
-        */
+        ((JEditorPane) this.getConfiguration().getOutputView()).addKeyListener(keyListener);
 
         // Reads the buffer
-        retChar = getUserInputValue();
-        getCanReadUserInputValue().release();
+        retChar = this.getUserInputValue();
+        ((SciConsole) this).getCanReadUserInputValue().release();
 
         // Remove the "more" message and replace it by an empty line
         this.clear(-1);
         this.display(StringConstants.NEW_LINE);
 
         // Remove the key listener
-        /*
         ((JTextPane) this.getConfiguration().getInputCommandView()).removeKeyListener(keyListener);
-        ((JPanel) this.getConfiguration().getOutputView()).removeKeyListener(keyListener);
-        */
+        ((JEditorPane) this.getConfiguration().getOutputView()).removeKeyListener(keyListener);
 
-        setPromptVisible(true);
-        setInputEditable(true);
+        this.getConfiguration().getPromptView().setVisible(true);
+        this.getConfiguration().getInputCommandView().setEditable(true);
 
         // Send back the focus of the input view
-        /*
         this.getConfiguration().getInputCommandView().reset();
         this.getConfiguration().getInputCommandView().requestFocus();
-        */
+
+        final JTextPane cmdView = (JTextPane) this.getConfiguration().getInputCommandView();
+        SwingUtilities.invokeLater(new Runnable() {
+            public void run() {
+                cmdView.getCaret().setVisible(true);
+            }
+        });
 
         return retChar;
     }
@@ -341,7 +356,6 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * @param newSize the size we want to set to the console
      */
     public void setDims(Size newSize) {
-        //System.out.println("setDims: " + newSize.getWidth() + " " + newSize.getHeight());
         this.setPreferredSize(new Dimension(newSize.getWidth(), newSize.getHeight()));
     }
 
@@ -350,7 +364,6 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * @param newPosition the position we want to set to the console
      */
     public void setPosition(Position newPosition) {
-        //System.out.println("setPosition: " + newPosition.getX() + " " + newPosition.getY());
         this.setLocation(newPosition.getX(), newPosition.getY());
     }
 
@@ -360,10 +373,6 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      */
     public void setVisible(boolean newVisibleState) {
         super.setVisible(newVisibleState);
-    }
-
-    public void close() {
-        closeConsole();
     }
 
     /**
@@ -405,17 +414,101 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
     }
 
     /**
+     * Sets the prompt displayed in the console
+     * @param prompt the prompt to be displayed in the console
+     */
+    public void setPrompt(String prompt) {
+        this.getConfiguration().getPromptView().setDefaultPrompt(prompt);
+    }
+
+    /**
      * Clear the commands history
      */
     public void clearHistory() {
-        //((SciHistoryManager) this.getConfiguration().getHistoryManager()).reset();
+        ((SciHistoryManager) this.getConfiguration().getHistoryManager()).reset();
     }
 
     /**
      * Paste clipboard contents in Console input line
      */
     public void pasteClipboard() {
-        pasteAction();
+        // Gets the contents of the clipboard
+        Toolkit toolkit = Toolkit.getDefaultToolkit();
+        Clipboard systemClipboard = toolkit.getSystemClipboard();
+
+        // Verify that clibpboard data is of text type
+        boolean dataAvailable;
+        try {
+            dataAvailable = systemClipboard.isDataFlavorAvailable(DataFlavor.stringFlavor);
+        } catch (IllegalStateException exception) {
+            return;
+        }
+
+        // Exit if text data not available
+        if (!dataAvailable) {
+            return;
+        }
+
+        // Read data
+        String clipboardContents = null;
+        try {
+            clipboardContents = (String) systemClipboard.getData(DataFlavor.stringFlavor);
+        } catch (UnsupportedFlavorException e1) {
+            // Should never be here
+            e1.printStackTrace();
+        } catch (IOException e1) {
+            // Should never be here
+            e1.printStackTrace();
+        }
+
+        JTextPane input = ((JTextPane) this.getConfiguration().getInputCommandView());
+        StyledDocument doc = input.getStyledDocument();
+
+        // If some text selected then it is replaced
+        if (input.getSelectedText() != null) {
+            try {
+                doc.remove(input.getSelectionStart(), input.getSelectionEnd() - input.getSelectionStart());
+            } catch (BadLocationException e) {
+                e.printStackTrace();
+            }
+        }
+        // Insert clipboard contents
+        try {
+            doc.insertString(((JTextPane) this.getConfiguration().getInputCommandView()).getCaretPosition(),
+                             clipboardContents, doc.getStyle(StyleContext.DEFAULT_STYLE));
+        } catch (BadLocationException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Select all the console contents
+     */
+    public void selectAll() {
+        JEditorPane output = (JEditorPane) this.getConfiguration().getOutputView();
+        output.setSelectionStart(0);
+        output.setSelectionEnd(output.getText().length());
+        // TODO should also select the prompt and the input
+    }
+
+    /**
+     * Return the selected text in the console
+     * @return The selected text in the console
+     */
+    private String getSelectedText() {
+        JEditorPane output = (JEditorPane) this.getConfiguration().getOutputView();
+        JTextPane input = (JTextPane) this.getConfiguration().getInputCommandView();
+
+        String selection = "";
+        if (output.getSelectedText() != null) {
+            selection += output.getSelectedText();
+        }
+        // TODO should also copy the prompt
+        if (input.getSelectedText() != null) {
+            selection += input.getSelectedText();
+        }
+        return selection;
+
     }
 
     /**
@@ -465,30 +558,28 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * Put the console selected text in the clipboard
      */
     public void copyToClipboard() {
-        copyAction();
+        String selection = getSelectedText();
+        Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(selection), null);
     }
 
     /**
      * Cut selected text in the Console input line
      */
     public void cutSelection() {
-        cutAction();
-        /*
         JTextPane input = (JTextPane) this.getConfiguration().getInputCommandView();
         StyledDocument doc = input.getStyledDocument();
 
         // If some text selected then it is replaced
         if (input.getSelectedText() != null) {
             try {
-                // Put the selection in the clipboard
+                /* Put the selection in the clipboard */
                 Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(input.getSelectedText()), null);
-                // Remove selected text
+                /* Remove selected text */
                 doc.remove(input.getSelectionStart(), input.getSelectionEnd() - input.getSelectionStart());
             } catch (BadLocationException e) {
                 e.printStackTrace();
             }
         }
-        */
     }
 
     /**
@@ -496,7 +587,7 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * @param nbLines the number of lines
      */
     public void setMaxOutputSize(int nbLines) {
-        setMaxSize(nbLines);
+        ((SciOutputView) this.getConfiguration().getOutputView()).setMaxSize(nbLines);
     }
 
     @XConfAttribute
@@ -510,9 +601,5 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
         private void set(String checked) {
             this.checked = checked.equals("checked");
         }
-    }
-
-    public String getClipboardContents() {
-        return CallScilabBridge.getClipboardContents();
     }
 }

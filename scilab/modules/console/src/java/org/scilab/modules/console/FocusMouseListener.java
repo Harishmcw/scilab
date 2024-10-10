@@ -46,14 +46,12 @@ public class FocusMouseListener implements MouseListener {
      */
     public void mouseClicked(MouseEvent e) {
         // If the user clicks in the Outputview then the focus is given to the input command view
-        /*
         if (((JPanel) c.getConfiguration().getPromptView()).isVisible()) {
             ((JTextPane) c.getConfiguration().getInputCommandView()).grabFocus();
         } else {
             // In case of "more ?"
             c.grabFocus();
         }
-        */
     }
 
     /**
@@ -99,13 +97,11 @@ public class FocusMouseListener implements MouseListener {
      */
     public void mouseOver(MouseEvent e) {
         // If the user clicks in the Outputview then the focus is given to the input command view
-        /*
         if (((JPanel) c.getConfiguration().getPromptView()).isVisible()) {
             ((JTextPane) c.getConfiguration().getInputCommandView()).grabFocus();
         } else {
             // In case of "more ?"
             c.grabFocus();
         }
-        */
     }
 }

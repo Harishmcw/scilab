@@ -108,7 +108,7 @@ public class SciInputCommandView extends ConsoleTextPane implements InputCommand
         this.setEditable(false);
         ScilabCaret caret = new ScilabCaret(this) {
             public void mousePressed(MouseEvent e) {
-                //((SciOutputView) console.getConfiguration().getOutputView()).removeSelection();
+                ((SciOutputView) console.getConfiguration().getOutputView()).removeSelection();
                 super.mousePressed(e);
             }
         };
@@ -189,11 +189,9 @@ public class SciInputCommandView extends ConsoleTextPane implements InputCommand
             }
             command = queue.take();
             if (displayQueue.take()) {
-                /*
                 OutputView outputView = console.getConfiguration().getOutputView();
                 PromptView promptView = console.getConfiguration().getPromptView();
                 outputView.append(StringConstants.NEW_LINE + promptView.getDefaultPrompt() + command + StringConstants.NEW_LINE);
-                */
             }
         } catch (InterruptedException e) {
             /*
@@ -215,7 +213,6 @@ public class SciInputCommandView extends ConsoleTextPane implements InputCommand
         {
             disableLock = true;
         }
-
         if (concurrentThread != null) {
             concurrentThread.interrupt();
         }
@@ -253,7 +250,7 @@ public class SciInputCommandView extends ConsoleTextPane implements InputCommand
 
             public void insertUpdate(DocumentEvent e) {
                 // Validates commands if followed by a carriage return
-                final String wholeTxt = "";//console.getConfiguration().getInputParsingManager().getCommandLine();
+                final String wholeTxt = console.getConfiguration().getInputParsingManager().getCommandLine();
                 if ((e.getLength()) > 1 && (wholeTxt.lastIndexOf(StringConstants.NEW_LINE) == (wholeTxt.length() - 1))) {
                     EventQueue.invokeLater(new Runnable() {
                         public void run() {
@@ -275,13 +272,11 @@ public class SciInputCommandView extends ConsoleTextPane implements InputCommand
                 }
 
                 // key char is equal to 65535 when the hit key is only shift, meta, alt,...
-                /*
                 if (e.getKeyChar() != 65535 && e.getKeyCode() != KeyEvent.VK_LEFT && e.getKeyCode() != KeyEvent.VK_RIGHT && !keysForHistory.contains(KeyStroke.getKeyStrokeForEvent(e))) {
                     if (console.getConfiguration().getHistoryManager().isInHistory()) {
                         console.getConfiguration().getHistoryManager().setInHistory(false);
                     }
                 }
-                */
 
                 if (e.getKeyLocation() == KeyEvent.KEY_LOCATION_NUMPAD
                         && e.getKeyCode() == KeyEvent.VK_DELETE
@@ -306,7 +301,7 @@ public class SciInputCommandView extends ConsoleTextPane implements InputCommand
      * @param e event
      */
     public void caretUpdate(CaretEvent e) {
-        //((SciOutputView) console.getConfiguration().getOutputView()).removeSelection();
+        ((SciOutputView) console.getConfiguration().getOutputView()).removeSelection();
 
         String str = getText().substring(0, e.getDot());
         int lastPos = str.lastIndexOf("\"$");
@@ -329,7 +324,7 @@ public class SciInputCommandView extends ConsoleTextPane implements InputCommand
             height = y + hl;
             if (height != sheight) {
                 validate();
-                //console.updateScrollPosition();
+                console.updateScrollPosition();
             }
             isLatex = true;
         } else {

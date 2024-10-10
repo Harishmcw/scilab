@@ -48,7 +48,6 @@ public class PasteClipboard extends AbstractConsoleAction {
      */
     public void actionPerformed(ActionEvent e) {
         // Gets the contents of the clipboard
-        System.out.println("paste");
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         Clipboard systemClipboard = toolkit.getSystemClipboard();
 
@@ -78,6 +77,6 @@ public class PasteClipboard extends AbstractConsoleAction {
         }
 
         // Send data to Scilab Console
-        //((SciOutputView) configuration.getOutputView()).getConsole().sendCommandsToScilab(clipboardContents, true, true);
+        ((SciOutputView) configuration.getOutputView()).getConsole().sendCommandsToScilab(clipboardContents, true, true);
     }
 }

@@ -55,7 +55,6 @@ import javax.swing.text.Document;
 
 import org.scilab.modules.commons.ScilabCommons;
 import org.scilab.modules.console.SciConsole;
-import org.scilab.modules.console.SciOutputView;
 import org.scilab.modules.graphic_export.FileExporter;
 import org.scilab.modules.graphic_objects.ScilabNativeView;
 import org.scilab.modules.graphic_objects.figure.Figure;
@@ -347,6 +346,15 @@ public class CallScilabBridge {
      */
     public static void setMessageBoxMessage(int id, String[] message) {
         ((MessageBox) UIElementMapper.getCorrespondingUIElement(id)).setMessage(message);
+    }
+
+    /**
+     * Set the MessageBox password mode
+     * @param id the id of the messageBox
+     * @param isPassword true is a password will be entered
+     */
+    public static void setMessageBoxPasswordMode(int id, int[] isPassword) {
+        ((MessageBox) UIElementMapper.getCorrespondingUIElement(id)).setPasswordMode(isPassword);
     }
 
     /**
@@ -821,18 +829,21 @@ public class CallScilabBridge {
      * Display a dialog to print the console text contents
      */
     public static void printConsoleContents() {
-        /*
+
         SciConsole scilabConsole = ((SciConsole) ScilabConsole.getConsole().getAsSimpleConsole());
-        SciOutputView output = ((SciOutputView) scilabConsole.getConfiguration().getOutputView());
+        Document doc = ((JEditorPane) scilabConsole.getConfiguration().getOutputView()).getDocument();
         String textToPrint = null;
 
-        // Text selected in the input
+        /* Text selected in the input */
         String strInputSelected = ((JTextPane) scilabConsole.getConfiguration().getInputCommandView()).getSelectedText();
-        // Text selected in the output
-        String strOutputSelected = output.getSelectedText();
+        /* Text selected in the output */
+        String strOutputSelected = ((JEditorPane) scilabConsole.getConfiguration().getOutputView()).getSelectedText();
 
-        textToPrint = output.getText();
-
+        try {
+            textToPrint = doc.getText(0, doc.getLength());
+        } catch (BadLocationException e) {
+            e.printStackTrace();
+        }
         if (strInputSelected != null) {
             printString(strInputSelected, new String(CONSOLE));
         } else if (strOutputSelected != null) {
@@ -840,7 +851,6 @@ public class CallScilabBridge {
         } else {
             printString(textToPrint, new String(CONSOLE));
         }
-        */
     }
 
     /**
@@ -1362,7 +1372,7 @@ public class CallScilabBridge {
             ClosingOperationsManager.removeFromDunnoList((SwingScilabDockablePanel) view);
         }
     }
-
+    
     public static void registerSwingView() {
         SwingView.registerSwingView();
     }

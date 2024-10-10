@@ -24,6 +24,7 @@ import org.flexdock.docking.Dockable;
 import org.flexdock.docking.DockingManager;
 import org.flexdock.docking.DockingPort;
 import org.flexdock.docking.activation.ActiveDockableTracker;
+import org.flexdock.docking.defaults.DefaultDockingPort;
 import org.flexdock.docking.defaults.DefaultDockingStrategy;
 import org.flexdock.docking.drag.effects.EffectsManager;
 import org.flexdock.docking.drag.preview.GhostPreview;
@@ -40,17 +41,16 @@ public class SwingScilabDockingWindow extends SwingScilabWindow {
     static {
         DefaultDockingStrategy.setDefaultResizeWeight(0.5);
         DefaultDockingStrategy.keepConstantPercentage(true);
-        SciDockingPort.initStatic();
-        SciSplitPane.initStatic();
     }
 
-    private SciDockingPort sciDockingPort;
+    private DefaultDockingPort sciDockingPort;
     private SciDockingListener sciDockingListener;
 
     public SwingScilabDockingWindow() {
         super();
         /* Create automatically a docking port associated to the window */
-        sciDockingPort = new SciDockingPort();
+        sciDockingPort = new DefaultDockingPort();
+
         EffectsManager.setPreview(new GhostPreview());
 
         /* The docking port is the center of the Layout of the Window */
