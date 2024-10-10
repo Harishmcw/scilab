@@ -151,6 +151,7 @@ GRAPHICS_C_SOURCES = \
     src/c/getHandleProperty/get_cube_scaling_property.c \
     src/c/getHandleProperty/get_tics_segment_property.c \
     src/c/getHandleProperty/get_cdata_mapping_property.c \
+    src/c/getHandleProperty/get_cdata_bounds_property.c \
     src/c/getHandleProperty/get_colored_property.c \
     src/c/getHandleProperty/get_triangles_property.c \
     src/c/getHandleProperty/get_viewport_property.c \
@@ -257,6 +258,7 @@ GRAPHICS_C_SOURCES = \
     src/c/getHandleProperty/set_callback_property.c \
     src/c/getHandleProperty/set_closed_property.c \
     src/c/getHandleProperty/set_cdata_mapping_property.c \
+    src/c/getHandleProperty/set_cdata_bounds_property.c \
     src/c/getHandleProperty/set_y_ticks_property.c \
     src/c/getHandleProperty/set_z_bounds_property.c \
     src/c/getHandleProperty/set_position_property.c \
@@ -595,7 +597,11 @@ pkglib_LTLIBRARIES += libscigraphics.la
 noinst_LTLIBRARIES = libscigraphics-algo.la
 endif
 
-
-
 include $(top_srcdir)/Makefile.incl.am
 
+#### ast : include files ####
+libscigraphics_scilab_la_includedir=$(pkgincludedir)
+libscigraphics_scilab_la_include_HEADERS = \
+includes/getDictionarySetProperties.h \
+includes/getDictionaryGetProperties.h \
+includes/dynlib_graphics.h

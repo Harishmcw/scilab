@@ -80,7 +80,15 @@ void RunVisitorT<T>::visitprivate(const DoubleExp & e)
     CoverageInstance::invokeAndStartChrono((void*)&e);
     if (e.getConstant() == nullptr)
     {
-        types::Double *pdbl = new types::Double(e.getValue());
+        types::Double *pdbl;
+        if (e.isComplex())
+        {
+            pdbl = new types::Double(0.0, e.getValue());
+        }
+        else
+        {
+            pdbl = new types::Double(e.getValue());
+        }
         (const_cast<DoubleExp *>(&e))->setConstant(pdbl);
     }
     setResult(e.getConstant());
@@ -1313,26 +1321,24 @@ void RunVisitorT<T>::visitprivate(const FunctionDec & e)
         }
     }
 
-    types::Macro* pMacro = const_cast<ast::FunctionDec&>(e).getMacro();
-    if (pMacro == nullptr)
+    types::Macro* pMacro = nullptr;
+    if (e.isLambda())
     {
-        if (e.isLambda())
-        {
-            pMacro = new types::Macro(*pVarList, const_cast<SeqExp&>(static_cast<const SeqExp&>(e.getBody())), L"script");
-        }
-        else
+        // in case of lambda, recreate the Macro because the input argument at the lambda creation may change.
+        pMacro = new types::Macro(*pVarList, const_cast<SeqExp&>(static_cast<const SeqExp&>(e.getBody())), L"script");
+    }
+    else
+    {
+        // no need to recreate the same Macro of the same exp (ie: define a macro in a for exp)
+        pMacro = const_cast<ast::FunctionDec&>(e).getMacro();
+        if (pMacro == nullptr)
         {
             pMacro = new types::Macro(e.getSymbol().getName(), *pVarList, *pRetList, const_cast<SeqExp&>(static_cast<const SeqExp&>(e.getBody())), L"script");
-            pMacro->IncreaseRef();
             const_cast<ast::FunctionDec&>(e).setMacro(pMacro);
         }
-
-        pMacro->setLines(e.getLocation().first_line, e.getLocation().last_line);
-        if (e.getMacro())
-        {
-            pMacro->setFileName(e.getMacro()->getFileName());
-        }
     }
+
+    pMacro->setLines(e.getLocation().first_line, e.getLocation().last_line);
 
     if (ctx->isprotected(symbol::Symbol(pMacro->getName())))
     {
@@ -1359,6 +1365,17 @@ void RunVisitorT<T>::visitprivate(const FunctionDec & e)
         pMacro->killMe();
         CoverageInstance::stopChrono((void*)&e);
         throw InternalError(wstError, 999, e.getLocation());
+    }
+
+    // In case of exec file, set the file name in the Macro to store where it is defined.
+    std::wstring strFile = ConfigVariable::getExecutedFile();
+    const std::vector<ConfigVariable::WhereEntry>& lWhereAmI = ConfigVariable::getWhere();
+    if (strFile != L"" &&  // check if we are executing a script or a macro
+        lWhereAmI.empty() == false &&
+        lWhereAmI.back().m_file_name != nullptr && // check the last function execution is a macro
+        *(lWhereAmI.back().m_file_name) == strFile) // check the last execution is the same macro as the executed one
+    {
+        pMacro->setFileName(strFile);
     }
 
     CoverageInstance::stopChrono((void*)&e);
@@ -1616,6 +1633,18 @@ void RunVisitorT<T>::visitprivate(const TryCatchExp  &e)
                 const_cast<Exp*>(&e.getTry())->resetReturn();
                 const_cast<TryCatchExp*>(&e)->setReturn();
             }
+
+            if (e.getTry().isContinue())
+            {
+                const_cast<Exp*>(&e.getTry())->resetContinue();
+                const_cast<TryCatchExp*>(&e)->setContinue();
+            }
+
+            if (e.getTry().isBreak())
+            {
+                const_cast<Exp*>(&e.getTry())->resetBreak();
+                const_cast<TryCatchExp*>(&e)->setBreak();
+            }
         }
         catch (const RecursionException& /* re */)
         {
@@ -1665,6 +1694,18 @@ void RunVisitorT<T>::visitprivate(const TryCatchExp  &e)
             {
                 const_cast<Exp*>(&e.getCatch())->resetReturn();
                 const_cast<TryCatchExp*>(&e)->setReturn();
+            }
+
+            if (e.getCatch().isContinue())
+            {
+                const_cast<Exp*>(&e.getCatch())->resetContinue();
+                const_cast<TryCatchExp*>(&e)->setContinue();
+            }
+
+            if (e.getCatch().isBreak())
+            {
+                const_cast<Exp*>(&e.getCatch())->resetBreak();
+                const_cast<TryCatchExp*>(&e)->setBreak();
             }
         }
         catch (ScilabException &)
