@@ -21,6 +21,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
+import java.awt.KeyboardFocusManager;
 import java.awt.MouseInfo;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -29,6 +30,9 @@ import java.awt.Toolkit;
 import java.awt.datatransfer.StringSelection;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
+import java.awt.event.InputEvent;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -59,8 +63,13 @@ import org.cef.callback.CefMenuModel;
 import org.cef.callback.CefQueryCallback;
 import org.cef.handler.CefContextMenuHandlerAdapter;
 import org.cef.handler.CefDragHandler;
+import org.cef.handler.CefKeyboardHandler;
+import org.cef.handler.CefKeyboardHandlerAdapter;
 import org.cef.handler.CefMessageRouterHandlerAdapter;
+import org.cef.misc.BoolRef;
+import org.cef.misc.EventFlags;
 import org.scilab.modules.action_binding.InterpreterManagement;
+import org.scilab.modules.commons.OS;
 import org.scilab.modules.commons.ScilabConstants;
 import org.scilab.modules.commons.xml.ScilabXMLUtilities;
 import org.scilab.modules.commons.xml.XConfiguration;
@@ -203,7 +212,6 @@ public abstract class SciConsole extends JPanel {
 
             public void focusLost(FocusEvent e) {
                 browser_.setFocus(false);
-                sendToHTML("blur");
                 getComponentPopupMenu().setVisible(false);
             }
         });
@@ -220,8 +228,38 @@ public abstract class SciConsole extends JPanel {
                 }
                 return false;
             }
-
         });
+
+        client_.addKeyboardHandler(new CefKeyboardHandlerAdapter() {
+            @Override
+            public boolean onKeyEvent(CefBrowser browser, CefKeyEvent event) {
+                boolean isMac = OS.get() == OS.MAC;
+                boolean isCTRL = isMac == false && event.modifiers == EventFlags.EVENTFLAG_CONTROL_DOWN;
+                boolean isCOMMAND = isMac && event.modifiers == EventFlags.EVENTFLAG_COMMAND_DOWN;
+
+                if (event.type == CefKeyEvent.EventType.KEYEVENT_RAWKEYDOWN && (isCTRL || isCOMMAND))
+                {
+                    switch (event.windows_key_code) {
+                        case KeyEvent.VK_E:
+                        case KeyEvent.VK_O:
+                        case KeyEvent.VK_L:
+                        case KeyEvent.VK_S:
+                        case KeyEvent.VK_P:
+                        case KeyEvent.VK_Q: {
+                            KeyEvent ke = new KeyEvent(getMe(), KeyEvent.KEY_PRESSED, System.currentTimeMillis(), isMac ? InputEvent.META_DOWN_MASK : InputEvent.CTRL_DOWN_MASK , event.windows_key_code, (char)event.windows_key_code);
+                            KeyboardFocusManager.getCurrentKeyboardFocusManager().dispatchKeyEvent(ke);
+                            return true;
+                        }
+                        default: {
+                            return false;
+                        }
+                    }
+                }
+
+                return false;
+            }
+        });
+
         // add listener from javascript
         client_.addMessageRouter(CefMessageRouter.create(new CefMessageRouterConfig("Scilab", "ScilabAbort"), new CefMessageRouterHandlerAdapter() {
             @Override
@@ -232,6 +270,7 @@ public abstract class SciConsole extends JPanel {
                     case "ready": {
                         ready = true;
                         //openDevTools();
+                        updateKeys();
                         background = Color.getColor(req[1]);
                         foreground = Color.getColor(req[1]);
                         sendQueue();
@@ -328,6 +367,10 @@ public abstract class SciConsole extends JPanel {
                         selectedText = req[1];
                         return true;
                     }
+                    case "clear": {
+                        clear();
+                        return true;
+                    }
                     case "cleared": {
                         lockOutput--;
                         if (lockOutput == 0) {
@@ -393,6 +436,25 @@ public abstract class SciConsole extends JPanel {
 
         if (conf.keymap) {
             System.out.println("configurationChanged keymap");
+            updateKeys();
+        }
+    }
+
+    public void updateKeys() {
+
+        //clear all shorctuts
+        sendToHTML("clear-shortcut");
+        for (Map.Entry<KeyStroke, String> entry : getActionKeys().entrySet()) {
+            System.out.println(entry.getKey().getModifiers() + "+" + entry.getKey().getKeyCode() + ":" + entry.getValue());
+
+            int charCode = entry.getKey().getKeyCode();
+            boolean isCTRL = (entry.getKey().getModifiers() & InputEvent.CTRL_DOWN_MASK) == InputEvent.CTRL_DOWN_MASK;
+            isCTRL |= (entry.getKey().getModifiers() & InputEvent.META_DOWN_MASK) == InputEvent.META_DOWN_MASK;
+
+            boolean isALT  = (entry.getKey().getModifiers() & InputEvent.ALT_DOWN_MASK) == InputEvent.ALT_DOWN_MASK;
+            String action = entry.getValue();
+
+            sendToHTML("shortcut", action, charCode, isCTRL, isALT);
         }
     }
 
@@ -743,29 +805,7 @@ public abstract class SciConsole extends JPanel {
      * @param font the font to set
      */
     public void setFont(Font font) {
-        //System.out.println("setFont");
-        /*
-        if (sciConsole != null && !font.equals(getFont())) {
-            sciConsole.setFont(font);
-
-            // Have to update the output view contents with new font
-            String txt;
-            try {
-                Document outputDoc = ((JEditorPane) config.getOutputView()).getDocument();
-                txt = outputDoc.getText(0, outputDoc.getLength());
-                outputDoc.remove(0, outputDoc.getLength());
-                config.getOutputView().append(txt);
-            } catch (BadLocationException e) {
-                System.err.println(Messages.gettext("Could not change the Console Font."));
-                return;
-            }
-
-            // Update the prompt
-            ((SciPromptView) config.getPromptView()).getPromptUI().setFont(font);
-            config.getPromptView().updatePrompt();
-            scilabLinesUpdate();
-        }
-        */
+        sendToHTML("font", font.getName(), font.getSize(), font.isBold(), font.isItalic());
     }
 
     /**
@@ -773,14 +813,6 @@ public abstract class SciConsole extends JPanel {
      * @return the font
      */
     public Font getFont() {
-        //System.out.println("getFont");
-        /*
-        if (sciConsole != null) {
-            return ((SciPromptView) config.getPromptView()).getPromptUI().getFont();
-        } else {
-            return null;
-        }
-        */
         return null;
     }
 

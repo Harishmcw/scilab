@@ -190,7 +190,7 @@ pre.monospace {
 }
 
 .listitem.selected {
-    background: red;
+    background: #3367D1;
     color: #fff;
 }
 

@@ -1,13 +1,3 @@
-//TODO:
-// lines(10) avec arret de la console
-//docking
-
-// bonus
-// erreur help sans .jar
-// latex
-// formatting output (html)
-
-
 let resetHisto = false;
 
 $(document).ready(() => {
@@ -62,7 +52,6 @@ $(document).ready(() => {
 
     $(".console").on("keypress", function (e) {
         focus();
-
         switch (e.key) {
             case "Enter":
                 if (isCompletion()) {
@@ -83,20 +72,27 @@ $(document).ready(() => {
     });
 
     $(".console").on("keyup", function(e) {
-        focus();
-
-        if (e.key == "ArrowUp" || e.key == "ArrowDown") {
-            return;
-        }
-
         if (isCompletion()) {
+            if (e.key == "ArrowUp" || e.key == "ArrowDown") {
+                e.preventDefault();
+                return;
+            }
+
+            if (e.key == "PageUp" || e.key == "PageDown") {
+                e.preventDefault();
+                return;
+            }
+
+            if (e.key == "Home" || e.key == "End") {
+                e.preventDefault();
+                return;
+            }
+
             openCompletion(false);
         }
     })
 
     $(".console").on("keydown", function(e) {
-        focus();
-
         switch (e.key) {
             case "ArrowUp":
                 if (isCompletion()) {
@@ -116,6 +112,13 @@ $(document).ready(() => {
                 }
                 break;
             }
+            case "Home":
+                if (isCompletion()) {
+                    updateSelection(0, "absolute");
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                break;
             case "ArrowDown":
                 if (isCompletion()) {
                     updateSelection(+1);
@@ -134,6 +137,13 @@ $(document).ready(() => {
                 }
                 break;
             }
+            case "End":
+                if (isCompletion()) {
+                    updateSelection(-1, "absolute");
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                break;
             case "Escape":
                 if (isCompletion()) {
                     hideWindow();
@@ -173,6 +183,8 @@ $(document).ready(() => {
                             request: "interrupt"
                         })
                         e.preventDefault();
+                    } else if ($(".output")[0].selectionStart == $(".output")[0].selectionEnd) {
+                        return; //let browser copy selected content
                     } else if (document.activeElement == $(".input")[0]) {
                         if ($(".prompt").text() !== "--> " || //in multiline command
                             $(".input")[0].selectionStart == $(".input")[0].selectionEnd) { //selection in input
@@ -184,23 +196,53 @@ $(document).ready(() => {
                         }
                     }
                 }
-
+                break;
+            case "s":
+                if (e.ctrlKey) {
+                    if (e.ctrlKey) {
+                        selectAllAction(true);
+                        e.preventDefault();
+                    }
+                }
+                break;
+            case "a":
+                if (e.ctrlKey) {
+                    if (e.ctrlKey) {
+                        lineBeginAction(true);
+                        e.preventDefault();
+                    }
+                }
+                break;
+            case "e":
+                if (e.ctrlKey) {
+                    if (e.ctrlKey) {
+                        lineEndAction(true);
+                        e.preventDefault();
+                    }
+                }
                 break;
             case "F1":
                 Scilab({request: `help::${getSelectedText()}`});
                 break;
+        }
+
+        let o = e.originalEvent;
+        let s = shortcuts.filter(s => o.keyCode == s.keyCode && s.isALT == o.altKey && (o.ctrlKey || o.metaKey) == s.isCTRL);
+        if (s.length != 0) {
+            if (Object.keys(actionBinding).includes(s[0].action)) {
+                console.log("action", s[0].action);
+                actionBinding[s[0].action]();
             }
+        }
     })
 
     //to resize input (scrollbar, ...)
     $(".input").on("input", (e) => {
-        //console.log("input change", $(".input").val());
         updateInputCols();
     });
 
     //paste in .input is disable to ensure all paste operations arrive here
     $("body").on("paste", function(e) {
-        console.log("paste");
         Scilab({request: "paste"});
         e.preventDefault();
     });
@@ -278,10 +320,7 @@ function openCompletion(autovalid) {
                 } else {
                     clearContent();
                     $(".completion").data("pattern", res.pattern);
-                    res.entries.forEach(r => {
-                        addEntry(r.entry, r.type);
-                    })
-
+                    res.entries.forEach(r => addEntry(r.entry, r.type));
                     showWindow();
                 }
             }
@@ -385,9 +424,6 @@ function fromJava(msg) {
         case "clear":
             clearConsole();
             break;
-        case "blur":
-            $(".input").blur();
-            break;
         case "output":
             if (output.length > 0 && output[output.length-1].style == msg.data2) {
                 output[output.length-1].text += msg.data1
@@ -461,7 +497,6 @@ function fromJava(msg) {
             pasteAction(msg.data1);
             break;
         case "prompt":
-            console.log("prompt", msg.data1);
             $(".prompt").text(msg.data1);
             break;
         case "debug":
@@ -485,14 +520,27 @@ function fromJava(msg) {
             focus();
             break;
         case "selectall":
-            var range = document.createRange();
-            range.selectNodeContents($(".output")[0]);
-            window.getSelection().removeAllRanges();
-            window.getSelection().addRange(range);
-            console.log("selection", window.getSelection());
+            selectAll();
+            break;
+        case "font":
+            $("body").css("font-family", msg.data1)
+            $("body").css("font-size", msg.data2)
+            $("body").css("font-weight", msg.data3 ? "bold" : "regular")
+            break;
+        case "clear-shortcut":
+            shortcuts = [];
+            break;
+        case "shortcut":
+            shortcuts.push({
+                action: msg.data1,
+                keyCode: msg.data2,
+                isCTRL: msg.data3,
+                isALT: msg.data4
+             });
+
             break;
         default:
-            console.log(msg);
+            console.log("unmanaged msg", msg.type);
             break;
         }
 }
@@ -522,7 +570,6 @@ function deleteSelection() {
 
 function copyAction() {
     let text = getSelectedText();
-    console.log("copy", `|${text}|`);
     Scilab({
         request: `copy::${text}`
     });
@@ -533,10 +580,7 @@ function pasteAction(clipText) {
     if (clipText.slice(-1) == "\n") {
         let lines = clipText.split("\n");
         lines.forEach(l => sendCommand(l));
-        //sendCommand(clipText);
         return;
-    } else {
-        console.log("pasteAction without \\", clipText.slice(-1));
     }
 
     let c = $(".input")[0];
@@ -586,6 +630,7 @@ function showWindow() {
 
     $(".listitem:first-child").addClass("selected");
     $(".completion").show();
+    updateSelection(0, "absolute");
     updateScrollView();
 }
 
@@ -612,19 +657,29 @@ function addEntry(entry, type) {
     $(".listbox").append(li);
 }
 
-function updateSelection(increment) {
+function updateSelection(increment, mode) {
+    let idx = 0;
     let count = $(".listbox").children().length;
-    let idx = $(".listitem.selected").index();
-    idx += increment + 1;
-    if (idx > count) {
-        idx = 1;
+
+    if (mode == "absolute") {
+        idx = increment == 0 ? 1 : count;
+    } else {
+        let count = $(".listbox").children().length;
+        idx = $(".listitem.selected").index();
+        idx += increment + 1;
+        if (idx > count) {
+            idx = 1;
+        }
+
+        if (idx <= 0) {
+            idx = count;
+        }
     }
 
-    if (idx <= 0) {
-        idx = count;
-    }
+    selectCompletion(idx);
+}
 
-    let win = $(".completion .window")[0];
+function selectCompletion(idx) {
     let selected = $(`.listbox li:nth-child(${idx})`);
     $(".listitem").removeClass("selected");
     selected.addClass("selected");
@@ -635,7 +690,7 @@ function updateSelection(increment) {
     });
 }
 
-function rgb2array(c) {
+function rgb2hex(c) {
     function hex(x) {
         return ("0" + parseInt(x).toString(16)).slice(-2);
     }
@@ -645,11 +700,11 @@ function rgb2array(c) {
 }
 
 function getForeground() {
-    return rgb2array($("body").css("color"));
+    return rgb2hex($("body").css("color"));
 }
 
 function getBackground() {
-    return rgb2array($("body").css("background-color"));
+    return rgb2hex($("body").css("background-color"));
 }
 
 function setInputVal(content) {
@@ -678,7 +733,13 @@ function focus() {
     */
 
     //window.getSelection().removeAllRanges();
-    $(".input").focus();
+    if (document.activeElement != $(".input")[0]) {
+        let cur = document.activeElement;
+        $(".input").focus();
+        if (cur != $("body")) { //focus from outside
+            lineEndAction();
+        }
+    }
 }
 
 function getVersion() {
@@ -688,4 +749,50 @@ function getVersion() {
             console.log(data);
         }
     })
+}
+
+/*shortcut*/
+let shortcuts = [];
+let actionBinding = {
+    "console-clear": () => clearAction(),
+    "console-box": () => openConsoleBox()
+}
+
+function helpBrowserAction() {
+    Scilab({request: `help::${getSelectedText()}`});
+}
+
+function clearAction() {
+    Scilab({request: `clear`});
+}
+
+function selectAllAction() {
+    var range = document.createRange();
+    range.selectNodeContents($(".output")[0]);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+}
+
+function moveInputCaret(pos) {
+    let el = $(".input")[0];
+    if (typeof el.selectionStart == "number") {
+        el.selectionStart = el.selectionEnd = pos;
+    } else if (typeof el.createTextRange != "undefined") {
+        el.focus();
+        let range = el.createTextRange();
+        range.collapse(false);
+        range.select();
+    }
+}
+
+function lineBeginAction() {
+    moveInputCaret(0);
+}
+
+function lineEndAction() {
+    moveInputCaret($(".input").val().length);
+}
+
+function openConsoleBox() {
+
 }

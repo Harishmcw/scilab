@@ -7,7 +7,7 @@ package org.scilab.modules.console;
 
 import com.google.gson.Gson;
 
-public class ConsoleMessage<T, U, V,W> {
+public class ConsoleMessage<T, U, V, W> {
     private String type;
     private T data1;
     private U data2;
