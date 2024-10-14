@@ -201,4 +201,5 @@ int putComplexPolynomial(char * variableName, char * polyVarName, double ** data
 int putStruct(char * variableName);
 void getStructFields(char * variableName);
 int setStructFieldDouble(char * variableName, char * fieldName, double variable[], int nbRow, int nbCol);
-int setStructFieldString(char* _pstVarName, char* _pstFieldName, char** variable, int iRow, int iCol);
+int setStructFieldString(char* variableName, char* _pstFieldName, char** variable, int nbRow, int nbCol);
+int setStructFieldBoolean(char* variableName, char* _pstFieldName, BOOL variable[], int nbRow, int nbCol);

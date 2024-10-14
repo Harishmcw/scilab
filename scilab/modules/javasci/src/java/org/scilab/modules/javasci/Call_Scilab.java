@@ -138,16 +138,20 @@ public class Call_Scilab {
     return Call_ScilabJNI.putStruct(variableName);
   }
 
-  public static String[][] getStructFields(String variableName) {
-    return Call_ScilabJNI.getStructFields(variableName);
+  public static void getStructFields(String variableName) {
+    Call_ScilabJNI.getStructFields(variableName);
   }
 
   public static int setStructFieldDouble(String variableName, String fieldName, double[][] variable) {
     return Call_ScilabJNI.setStructFieldDouble(variableName, fieldName, variable);
   }
 
-  public static int setStructFieldString(String _pstVarName, String _pstFieldName, String[][] variable, int iRow, int iCol) {
-    return Call_ScilabJNI.setStructFieldString(_pstVarName, _pstFieldName, variable, iRow, iCol);
+  public static int setStructFieldString(String variableName, String _pstFieldName, String[][] variable) {
+    return Call_ScilabJNI.setStructFieldString(variableName, _pstFieldName, variable);
+  }
+
+  public static int setStructFieldBoolean(String variableName, String _pstFieldName, boolean[][] variable) {
+    return Call_ScilabJNI.setStructFieldBoolean(variableName, _pstFieldName, variable);
   }
 
 }

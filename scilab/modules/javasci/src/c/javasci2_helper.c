@@ -700,12 +700,102 @@ int setStructFieldDouble(char* _pstVarName, char* _pstFieldName, double _pdblVal
     {
         return 1;
     }
+
+    return 0;
 }
 
-int setStructFieldString(char* _pstVarName, char* _pstFieldName, char variable[], int iRow, int iCol)
+int setStructFieldString(char* _pstVarName, char* _pstFieldName, char **variable, int iRow, int iCol)
 {
-    // TODO : Not implemented Yet
-    return 1;
+    if (!checkNamedVarFormat(NULL, _pstVarName) || !checkNamedVarFormat(NULL, _pstFieldName))
+    {
+        return 1;
+    }
+
+    wchar_t* pwstVarName = to_wide_string(_pstVarName);
+    wchar_t* pwstFieldName = to_wide_string(_pstFieldName);
+    scilabStatus status;
+
+    scilabVar sciStructVar = scilab_getVar(pwstVarName);
+    if (sciStructVar == NULL)
+    {
+        return 1;
+    }
+    scilabVar sciStringVar = scilab_createStringMatrix2d(NULL, iRow, iCol);
+    if (sciStringVar == NULL)
+    {
+        return 1;
+    }
+
+    wchar_t **pwstValue = MALLOC(iRow * iCol * sizeof(wchar_t *));
+    for (int i = 0; i < iRow * iCol; ++i)
+    {
+        pwstValue[i] = to_wide_string(variable[i]);
+    }
+
+    status = scilab_setStringArray(NULL, sciStringVar, pwstValue);
+    if (status != STATUS_OK)
+    {
+        FREE(pwstValue);
+        return 1;
+    }
+    FREE(pwstValue);
+
+    int firstElement = 0;
+    status = scilab_addField(NULL, sciStructVar, pwstFieldName);
+    if (status != STATUS_OK)
+    {
+        return 1;
+    }
+    status = scilab_setStructMatrix2dData(NULL, sciStructVar, pwstFieldName, 0, 0, sciStringVar);
+    if (status != STATUS_OK)
+    {
+        return 1;
+    }
+    
+    return 0;
+}
+
+int setStructFieldBoolean(char* _pstVarName, char* _pstFieldName, BOOL *variable, int iRow, int iCol)
+{
+    if (!checkNamedVarFormat(NULL, _pstVarName) || !checkNamedVarFormat(NULL, _pstFieldName))
+    {
+        return 1;
+    }
+
+    wchar_t* pwstVarName = to_wide_string(_pstVarName);
+    wchar_t* pwstFieldName = to_wide_string(_pstFieldName);
+    scilabStatus status;
+
+    scilabVar sciStructVar = scilab_getVar(pwstVarName);
+    if (sciStructVar == NULL)
+    {
+        return 1;
+    }
+    scilabVar sciBooleanVar = scilab_createBooleanMatrix2d(NULL, iRow, iCol);
+    if (sciBooleanVar == NULL)
+    {
+        return 1;
+    }
+
+    status = scilab_setBooleanArray(NULL, sciBooleanVar, variable);
+    if (status != STATUS_OK)
+    {
+        return 1;
+    }
+    
+    int firstElement = 0;
+    status = scilab_addField(NULL, sciStructVar, pwstFieldName);
+    if (status != STATUS_OK)
+    {
+        return 1;
+    }
+    status = scilab_setStructMatrix2dData(NULL, sciStructVar, pwstFieldName, 0, 0, sciBooleanVar);
+    if (status != STATUS_OK)
+    {
+        return 1;
+    }
+
+    return 0;
 }
 
 BOOL isExistingVariable(char *variableName)

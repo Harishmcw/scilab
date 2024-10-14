@@ -51,14 +51,12 @@ public class ScilabStruct implements ScilabType {
 
 	@Override
 	public int getWidth() {
-		// TODO Auto-generated method stub
-		return 0;
+		return 1;
 	}
 
 	@Override
 	public int getHeight() {
-		// TODO Auto-generated method stub
-		return 0;
+		return 1;
 	}
 
 	@Override
@@ -69,7 +67,7 @@ public class ScilabStruct implements ScilabType {
 	@Override
 	public String getVarName() {
 		// TODO Auto-generated method stub
-		return null;
+		return varName;
 	}
 
 	@Override

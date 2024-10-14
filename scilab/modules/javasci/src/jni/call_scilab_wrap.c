@@ -1528,53 +1528,18 @@ SWIGEXPORT jint JNICALL Java_org_scilab_modules_javasci_Call_1ScilabJNI_putStruc
 }
 
 
-SWIGEXPORT jobjectArray JNICALL Java_org_scilab_modules_javasci_Call_1ScilabJNI_getStructFields(JNIEnv *jenv, jclass jcls, jstring jarg1) {
-  jobjectArray jresult = 0 ;
+SWIGEXPORT void JNICALL Java_org_scilab_modules_javasci_Call_1ScilabJNI_getStructFields(JNIEnv *jenv, jclass jcls, jstring jarg1) {
   char *arg1 = (char *) 0 ;
-  int nbRow ;
-  int nbCol ;
-  char **result = 0 ;
   
   (void)jenv;
   (void)jcls;
   arg1 = 0;
   if (jarg1) {
     arg1 = (char *)(*jenv)->GetStringUTFChars(jenv, jarg1, 0);
-    if (!arg1) return 0;
+    if (!arg1) return ;
   }
-  result = (char **)getStructFields(arg1);
-  {
-    const jclass clazz = (*jenv)->FindClass(jenv, "java/lang/Object");
-    int i = 0, j = 0;
-    
-    jresult = (*jenv)->NewObjectArray(jenv, nbRow,clazz, NULL);
-    
-    for (; i < nbRow; i++)
-    {
-      jobjectArray jarray = (*jenv)->NewObjectArray(jenv, nbCol, clazz, NULL);
-      if (jarray == NULL)
-      {
-        printf("Could not allocate\n");
-        fflush(NULL);
-      }
-      
-      for (j = 0; j < nbCol; j++) {
-        /* Scilab is storing matrice cols by cols while Java is doing it
-        	       row by row. Therefor, we need to convert it */
-        jstring temp_string = (*jenv)->NewStringUTF(jenv, (const char *)result[nbRow*j+i]);
-        (*jenv)->SetObjectArrayElement(jenv, jarray, j, temp_string);
-        (*jenv)->DeleteLocalRef(jenv, temp_string);
-      }
-      
-      (*jenv)->SetObjectArrayElement(jenv, jresult, i, jarray);
-      (*jenv)->DeleteLocalRef(jenv, jarray);
-    }
-    
-    if (arg1) (*jenv)->ReleaseStringUTFChars(jenv, jarg1, (const char *)arg1);
-    free(result);
-  }
+  getStructFields(arg1);
   if (arg1) (*jenv)->ReleaseStringUTFChars(jenv, jarg1, (const char *)arg1);
-  return jresult;
 }
 
 
@@ -1641,14 +1606,13 @@ SWIGEXPORT jint JNICALL Java_org_scilab_modules_javasci_Call_1ScilabJNI_setStruc
 }
 
 
-SWIGEXPORT jint JNICALL Java_org_scilab_modules_javasci_Call_1ScilabJNI_setStructFieldString(JNIEnv *jenv, jclass jcls, jstring jarg1, jstring jarg2, jobjectArray jarg3, jint jarg4, jint jarg5) {
+SWIGEXPORT jint JNICALL Java_org_scilab_modules_javasci_Call_1ScilabJNI_setStructFieldString(JNIEnv *jenv, jclass jcls, jstring jarg1, jstring jarg2, jobjectArray jarg3) {
   jint jresult = 0 ;
   char *arg1 = (char *) 0 ;
   char *arg2 = (char *) 0 ;
   char **arg3 = (char **) 0 ;
   int arg4 ;
   int arg5 ;
-  jint size3 ;
   int result;
   
   (void)jenv;
@@ -1664,35 +1628,113 @@ SWIGEXPORT jint JNICALL Java_org_scilab_modules_javasci_Call_1ScilabJNI_setStruc
     if (!arg2) return 0;
   }
   {
-    int i = 0;
-    size3 = (*jenv)->GetArrayLength(jenv, jarg3);
-    arg3 = (char **) MALLOC((size3+1)*sizeof(char *));
-    /* make a copy of each string */
-    for (i = 0; i<size3; i++) {
-      jstring j_string = (jstring)(*jenv)->GetObjectArrayElement(jenv, jarg3, i);
-      const char * c_string = (*jenv)->GetStringUTFChars(jenv, j_string, 0);
-      arg3[i] = MALLOC((strlen(c_string)+1)*sizeof(const char *));
-      strcpy(arg3[i], c_string);
-      (*jenv)->ReleaseStringUTFChars(jenv, j_string, c_string);
-      (*jenv)->DeleteLocalRef(jenv, j_string);
+    int i=0, j=0;
+    // Convert the String[][] => char *
+    arg4 = (*jenv)->GetArrayLength(jenv, jarg3);
+    arg5 = 0;
+    arg3 = NULL;
+    
+    for (; i < arg4; i++)
+    {
+      jobjectArray oneDim = (jobjectArray)(*jenv)->GetObjectArrayElement(jenv, jarg3, i);
+      if (arg5 == 0)
+      {
+        /* First time we are here, init + create the array where we store the data */
+        arg5 = (*jenv)->GetArrayLength(jenv, oneDim);
+        arg3 = (char**)malloc(sizeof(char*) * arg4 * arg5);
+      }
+      for (j = 0; j < arg5; j++)
+      {
+        jstring j_string = (jstring)(*jenv)->GetObjectArrayElement(jenv, oneDim, j);
+        jboolean isCopy = JNI_FALSE;
+        char *str = (char *)(*jenv)->GetStringUTFChars(jenv, j_string, &isCopy);
+        arg3[j * arg4 + i] = (char*)MALLOC(sizeof(char)*(strlen(str) + 1));
+        strcpy(arg3[j * arg4 + i], str);
+        if (isCopy)
+        {
+          (*jenv)->ReleaseStringUTFChars(jenv, j_string, (const char *)str);
+        }
+        (*jenv)->DeleteLocalRef(jenv, j_string);
+      }
+      (*jenv)->DeleteLocalRef(jenv, oneDim);
     }
-    arg3[i] = 0;
   }
-  arg4 = (int)jarg4; 
-  arg5 = (int)jarg5; 
   result = (int)setStructFieldString(arg1,arg2,arg3,arg4,arg5);
   jresult = (jint)result; 
-  if (arg1) (*jenv)->ReleaseStringUTFChars(jenv, jarg1, (const char *)arg1);
-  if (arg2) (*jenv)->ReleaseStringUTFChars(jenv, jarg2, (const char *)arg2);
   {
-    int i;
-    for (i=0; i<size3-1; i++) {
+    // Specific target because it was freeing the wrong argument
+    int i = 0;
+    for (; i < arg4 * arg5; i++)
+    {
       FREE(arg3[i]);
-      arg3[i] = NULL;
     }
     FREE(arg3);
-    arg3 = NULL;
   }
+  if (arg1) (*jenv)->ReleaseStringUTFChars(jenv, jarg1, (const char *)arg1);
+  if (arg2) (*jenv)->ReleaseStringUTFChars(jenv, jarg2, (const char *)arg2);
+  return jresult;
+}
+
+
+SWIGEXPORT jint JNICALL Java_org_scilab_modules_javasci_Call_1ScilabJNI_setStructFieldBoolean(JNIEnv *jenv, jclass jcls, jstring jarg1, jstring jarg2, jobjectArray jarg3) {
+  jint jresult = 0 ;
+  char *arg1 = (char *) 0 ;
+  char *arg2 = (char *) 0 ;
+  BOOL *arg3 = (BOOL *) (BOOL *)0 ;
+  int arg4 ;
+  int arg5 ;
+  int result;
+  
+  (void)jenv;
+  (void)jcls;
+  arg1 = 0;
+  if (jarg1) {
+    arg1 = (char *)(*jenv)->GetStringUTFChars(jenv, jarg1, 0);
+    if (!arg1) return 0;
+  }
+  arg2 = 0;
+  if (jarg2) {
+    arg2 = (char *)(*jenv)->GetStringUTFChars(jenv, jarg2, 0);
+    if (!arg2) return 0;
+  }
+  {
+    // Convert the BOOL[][] => BOOL *
+    int i = 0, j = 0;
+    arg4 = (*jenv)->GetArrayLength(jenv, jarg3);
+    arg5 = 0;
+    arg3 = NULL;
+    
+    
+    for (; i < arg4; i++)
+    {
+      jboolean isCopy = JNI_FALSE;
+      jboolean* element = NULL;
+      jbooleanArray oneDim = (jbooleanArray)(*jenv)->GetObjectArrayElement(jenv, jarg3, i);
+      if (arg5 == 0)
+      {
+        /* First time we are here, init + create the array where we store the data */
+        arg5 = (*jenv)->GetArrayLength(jenv, oneDim);
+        arg3 = (BOOL*)malloc(sizeof(BOOL) * arg4 * arg5);
+      }
+      isCopy = JNI_FALSE;
+      element = (jboolean*)(*jenv)->GetPrimitiveArrayCritical(jenv, oneDim, &isCopy);
+      
+      for (j = 0; j < arg5; j++)
+      {
+        arg3[j * arg4 + i] = element[j];
+      }
+      (*jenv)->ReleasePrimitiveArrayCritical(jenv, oneDim, element, JNI_ABORT);
+      (*jenv)->DeleteLocalRef(jenv, oneDim);
+    }
+  }
+  result = (int)setStructFieldBoolean(arg1,arg2,arg3,arg4,arg5);
+  jresult = (jint)result; 
+  {
+    // Specific target because it was freeing the wrong argument
+    free(arg3);
+  }
+  if (arg1) (*jenv)->ReleaseStringUTFChars(jenv, jarg1, (const char *)arg1);
+  if (arg2) (*jenv)->ReleaseStringUTFChars(jenv, jarg2, (const char *)arg2);
   return jresult;
 }
 

@@ -808,6 +808,14 @@ public class Scilab {
             				ScilabDouble dblValue = (ScilabDouble) fieldValue;
             				err = Call_Scilab.setStructFieldDouble(varname, key, dblValue.getRealPart());
             				break;
+            			case sci_strings :
+            				ScilabString stringValue = (ScilabString) fieldValue;
+            				err = Call_Scilab.setStructFieldString(varname, key, stringValue.getData());
+            				break;
+            			case sci_boolean :
+            				ScilabBoolean booleanValue = (ScilabBoolean) fieldValue;
+            				err = Call_Scilab.setStructFieldBoolean(varname, key, booleanValue.getData());
+            				break;
            				default :
            					err = notHandledError;
             		}
