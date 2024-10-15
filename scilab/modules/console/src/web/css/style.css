@@ -1,6 +1,18 @@
+/*
 @font-face {
     font-family: "Monospaced";
     src: local("Courier New");
+}
+*/
+
+@font-face {
+    font-family: "scilab-font";
+    src:local("3ds-SemiBold");
+}
+
+@font-face {
+    font-family: "3DS";
+    src: local("3ds");
 }
 
 html, body {
@@ -9,8 +21,9 @@ html, body {
     margin: 0;
     display: flex;
     flex-direction: column;
-    font-family: Monospaced;
+    font-family: scilab-font;
     font-size: 13px;
+    font-weight: normal;
 }
 
 body {
@@ -170,6 +183,7 @@ pre.monospace {
     min-width: 150px;
     width: fit-content;
     overflow: auto;
+    display: none;
 }
 
 .listbox {
@@ -211,6 +225,31 @@ pre.monospace {
 .empty {
     flex: 1 1 auto;
     background-color: #ffffff00;
+}
+
+.formula {
+    flex: 0 0 auto;
+    max-width: fit-content;
+    background-color: #fff;
+    display: none;
+}
+
+.formula-img {
+    border: 1px solid #888;
+    font-size: 13px;
+    padding: 0 5px;
+    position: relative;
+    left: 0;
+}
+
+.mathml {
+    font-size: 20px;
+    padding: 14px 3px;
+}
+
+.latex {
+    font-size: 13px;
+    padding: 0px 5px;
 }
 
 .controls {

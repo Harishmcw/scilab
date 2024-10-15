@@ -76,6 +76,7 @@ import org.scilab.modules.commons.xml.XConfiguration;
 import org.scilab.modules.completion.Completion;
 import org.scilab.modules.history_manager.HistoryManagement;
 import org.scilab.modules.localization.Messages;
+import org.scilab.modules.renderer.utils.textRendering.FontManager;
 
 /**
  * Main class for Scilab Console based on Generic Console from Artenum
@@ -805,7 +806,10 @@ public abstract class SciConsole extends JPanel {
      * @param font the font to set
      */
     public void setFont(Font font) {
-        sendToHTML("font", font.getName(), font.getSize(), font.isBold(), font.isItalic());
+        sendToHTML("font", font.getFontName(), font.getFamily(), font.getSize(), font.isBold());
+        System.out.println(font.getFontName());
+        System.out.println(font.getFamily());
+        System.out.println(font.getPSName());
     }
 
     /**

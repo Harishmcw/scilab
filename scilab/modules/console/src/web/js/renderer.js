@@ -1,7 +1,10 @@
 let resetHisto = false;
+let scilabFont = null;
 
-$(document).ready(() => {
+$(document).ready(async () => {
     hideWindow();
+
+    await updateFont("Consolas", "", 13, "normal");
 
     $(".prompt").text("--> ");
     document.addEventListener('keyup', function(event) {
@@ -90,6 +93,8 @@ $(document).ready(() => {
 
             openCompletion(false);
         }
+
+        updateLatexML();
     })
 
     $(".console").on("keydown", function(e) {
@@ -412,7 +417,7 @@ function clearConsole() {
 
 var output = [];
 var refreshTO = null;
-function fromJava(msg) {
+async function fromJava(msg) {
     switch(msg.type)
     {
         case "lock-input":
@@ -523,9 +528,9 @@ function fromJava(msg) {
             selectAll();
             break;
         case "font":
-            $("body").css("font-family", msg.data1)
-            $("body").css("font-size", msg.data2)
-            $("body").css("font-weight", msg.data3 ? "bold" : "regular")
+            setTimeout(async () => {
+                await updateFont(msg.data1, msg.data2, msg.data3, msg.data4 ? "bold" : "normal");
+            }, 1);
             break;
         case "clear-shortcut":
             shortcuts = [];
@@ -612,19 +617,19 @@ function updateSize() {
 }
 
 function getConsoleSize() {
-    let rect = getStringWidth("0123456789");
+    let rect = getStringRect("0123456789");
     return [Math.floor((($("body").width() - $(".prompt").width()) / rect.width * 10)),
         Math.floor((($("body").height() - $(".input-group").height()) / rect.height))];
 }
 
-function getStringWidth(s) {
+function getStringRect(s) {
     $(".ghost").text(s);
     return $(".ghost")[0].getBoundingClientRect();
 }
 
 /* completion */
 function showWindow() {
-    let width = getStringWidth($(".input").val().substring(0, $(".input")[0].selectionStart)).width;
+    let width = getStringRect($(".input").val().substring(0, $(".input")[0].selectionStart)).width;
     let left = $(".input")[0].getBoundingClientRect().x + width;
     $(".window").css("left", left);
 
@@ -795,4 +800,113 @@ function lineEndAction() {
 
 function openConsoleBox() {
 
+}
+
+function updateLatexML() {
+    let c = $(".input")[0];
+    let comp = $(".formula-img");
+    let idx1 = c.value.indexOf(`"$`);
+    let idx2 = c.value.indexOf(`'$`);
+    let idx = Math.max(idx1, idx2);
+
+    if (idx != -1) { //latex
+        start = idx + 2;
+        let end = c.value.indexOf(`$`, start);
+        console.log("end", c.value.indexOf(`$`, start));
+        if (end == -1) {
+            end = c.value.length;
+        }
+
+        console.log("bound", $(".input")[0].selectionStart, start, end);
+        if (c.selectionStart >= start && c.selectionStart <= end) {
+            let latex = c.value.substring(start, end);
+            comp.empty();
+            MathJax.texReset();
+            var options = MathJax.getMetricsFor(comp[0]);
+            options.display = true;
+
+            MathJax.tex2svgPromise(latex, options).then(function (node) {
+                comp.removeClass("mathml").addClass("latex");
+                comp[0].appendChild(node);
+                MathJax.startup.document.clear();
+                MathJax.startup.document.updateDocument();
+
+                //img position
+                let width = getStringRect($(".input").val().substring(0, start)).width;
+                let left = $(".input")[0].getBoundingClientRect().x + width;
+                comp.css("left", left);
+
+                $(".formula").show();
+            }).catch(function (err) {
+                $(".formula").hide();
+            }).then(function () {
+                updateScrollView();
+            });
+        }
+    } else {
+        let res = c.value.match(/"<(.*?)>.*<\/(.*)>/);
+        if (res) {
+            if (res.length == 3 && res[1] == res[2]) {
+                let mathml = res[0].substring(1);
+                comp.empty();
+
+                MathJax.mathmlReset();
+                var options = MathJax.getMetricsFor(comp[0]);
+                options.display = true;
+
+                console.log("mathml", mathml);
+                MathJax.mathml2svgPromise(`<math>${mathml}</math>`, options).then(function (node) {
+                    comp.removeClass("latex").addClass("mathml");
+                    comp[0].appendChild(node);
+                    MathJax.startup.document.clear();
+                    MathJax.startup.document.updateDocument();
+
+                    /*
+                    //img position
+                    let width = getStringRect($(".input").val().substring(0, start)).width;
+                    let left = $(".input")[0].getBoundingClientRect().x + width;
+                    comp.css("left", left);
+                    */
+
+                    $(".formula").show();
+                }).catch(function (err) {
+                    console.log(err);
+                    $(".formula").hide();
+                }).then(function () {
+                    updateScrollView();
+                });
+            }
+        }
+    }
+
+    $(".formula").hide();
+}
+
+async function updateFont(name, family, size, weight) {
+    //remove current scilab-console font
+    console.log("pdateFont" ,family, size, weight);
+    if (scilabFont) {
+        document.fonts.delete(scilabFont);
+        scilabfont = null;
+    }
+
+    if (family == "Monospaced") {
+        $("body").css("font-family", "monospace");
+        $("body").css("font-size", size);
+        $("body").css("font-weight", weight);
+        return;
+    }
+
+    scilabFont = new FontFace("scilab-font", `local("${name}")`);
+
+    try {
+        await scilabFont.load();
+        document.fonts.add(scilabFont);
+        $("body").css("font-family", "scilab-font");
+        $("body").css("font-size", size);
+        $("body").css("font-weight", weight);
+
+    } catch(e) {
+        console.log(`Font ${family} failed to load`, e);
+    }
 }
