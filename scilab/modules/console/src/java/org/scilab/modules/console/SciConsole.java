@@ -63,10 +63,8 @@ import org.cef.callback.CefMenuModel;
 import org.cef.callback.CefQueryCallback;
 import org.cef.handler.CefContextMenuHandlerAdapter;
 import org.cef.handler.CefDragHandler;
-import org.cef.handler.CefKeyboardHandler;
 import org.cef.handler.CefKeyboardHandlerAdapter;
 import org.cef.handler.CefMessageRouterHandlerAdapter;
-import org.cef.misc.BoolRef;
 import org.cef.misc.EventFlags;
 import org.scilab.modules.action_binding.InterpreterManagement;
 import org.scilab.modules.commons.OS;
@@ -76,7 +74,6 @@ import org.scilab.modules.commons.xml.XConfiguration;
 import org.scilab.modules.completion.Completion;
 import org.scilab.modules.history_manager.HistoryManagement;
 import org.scilab.modules.localization.Messages;
-import org.scilab.modules.renderer.utils.textRendering.FontManager;
 
 /**
  * Main class for Scilab Console based on Generic Console from Artenum
