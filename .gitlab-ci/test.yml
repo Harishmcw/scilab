@@ -38,11 +38,15 @@ windows_basic:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - scilab/modules/$TEST/**/*
+        paths:
+          - scilab/modules/$TEST/**/*
+        compare_to: main
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - .gitlab-ci.yml
-        - .gitlab-ci/*
+        paths:
+          - .gitlab-ci.yml
+          - .gitlab-ci/*
+        compare_to: main
   parallel:
     matrix: &BASIC_TEST_ANCHOR
       - TEST:
@@ -79,7 +83,9 @@ windows_intermediate:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - scilab/modules/$TEST/**/*
+        paths:
+          - scilab/modules/$TEST/**/*
+        compare_to: main
   parallel:
     matrix: &INTERMEDIATE_TEST_ANCHOR
       - TEST:
@@ -123,7 +129,9 @@ windows_advanced:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - scilab/modules/$TEST/**/*
+        paths:
+          - scilab/modules/$TEST/**/*
+        compare_to: main
   parallel:
     matrix: &ADVANCED_TEST_ANCHOR
       - TEST:
@@ -151,7 +159,9 @@ windows_only:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - scilab/modules/$TEST/**/*
+        paths:
+          - scilab/modules/$TEST/**/*
+        compare_to: main
   parallel:
     matrix:
       - TEST:
@@ -161,7 +171,7 @@ windows_only:
 .linux_test:
   stage: test
   tags: [x86_64-linux-gnu, docker, scilab]
-  image: ${CI_REGISTRY_IMAGE}/ubuntu-20.04:${DOCKER_TAG}
+  image: ${DOCKER_LINUX_TESTER}:${DOCKER_TAG}
   script: bash -e -x .gitlab-ci/test.sh
   artifacts:
     when: always
@@ -188,11 +198,15 @@ linux_basic:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_linux/
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - scilab/modules/$TEST/**/*
+        paths:
+          - scilab/modules/$TEST/**/*
+        compare_to: main
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - .gitlab-ci.yml
-        - .gitlab-ci/*
+        paths:
+          - .gitlab-ci.yml
+          - .gitlab-ci/*
+        compare_to: main
   parallel:
     matrix: *BASIC_TEST_ANCHOR
 
@@ -206,7 +220,9 @@ linux_intermediate:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_linux/
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - scilab/modules/$TEST/**/*
+        paths:
+          - scilab/modules/$TEST/**/*
+        compare_to: main
   parallel:
     matrix: *INTERMEDIATE_TEST_ANCHOR
 
@@ -220,7 +236,9 @@ linux_advanced:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_linux/
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - scilab/modules/$TEST/**/*
+        paths:
+          - scilab/modules/$TEST/**/*
+        compare_to: main
   parallel:
     matrix: *ADVANCED_TEST_ANCHOR
 
@@ -239,7 +257,9 @@ windows_atoms:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - scilab/modules/$TEST/**/*
+        paths:
+          - scilab/modules/$TEST/**/*
+        compare_to: main
   parallel:
     matrix:
       - TEST: [atoms]
@@ -255,7 +275,9 @@ linux_atoms:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_linux/
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/ || $CI_PIPELINE_SOURCE == "push"
       changes:
-        - scilab/modules/$TEST/**/*
+        paths:
+          - scilab/modules/$TEST/**/*
+        compare_to: main
   parallel:
     matrix:
       - TEST: [atoms]

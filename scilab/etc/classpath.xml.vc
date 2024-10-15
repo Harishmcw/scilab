@@ -39,8 +39,8 @@ The option is "disableUnderMode" and can be:
     <path value="$SCILAB/thirdparty/javafx.base.jar"/>
     <path value="$SCILAB/thirdparty/javafx.graphics.jar"/>
     <path value="$SCILAB/thirdparty/javafx.swing.jar"/>
-    <path value="$SCILAB/thirdparty/jcef/jcef-116.0.19.313.jar"/>
-    <path value="$SCILAB/thirdparty/jcef/gson-2.10.1.jar"/>
+    <path value="$SCILAB/thirdparty/jcef-116.0.19.313.jar"/>
+    <path value="$SCILAB/thirdparty/gson-2.10.1.jar"/>
 
 
     <!-- Load when needed -->

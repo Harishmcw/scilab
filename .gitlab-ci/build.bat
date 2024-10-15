@@ -19,18 +19,27 @@ REM checkout pre-requirements
 REM Try with custom build for this commit or tag
 move /Y prerequirements-%SCI_VERSION_STRING%-windows_x64.zip prereq.zip
 IF %ERRORLEVEL% NEQ 0 (
-    REM failed, use the MR branch one
-    curl.exe -k -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-%CI_MERGE_REQUEST_SOURCE_BRANCH_NAME%-windows_x64.zip
-    unzip.exe -qt prereq.zip
+    REM custom build for this branch
+	copy prerequirements-scilab-branch-%BRANCH%.bin.%ARCH%.tar.xz prereq.zip
 )
 IF %ERRORLEVEL% NEQ 0 (
     REM failed, use the MR branch one
-    curl.exe -k -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-%BRANCH%-windows_x64.zip
+    curl.exe -Lk -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-%CI_MERGE_REQUEST_SOURCE_BRANCH_NAME%-windows_x64.zip
+    unzip.exe -qt prereq.zip
+)
+IF %ERRORLEVEL% NEQ 0 (
+    REM failed, use the target branch
+    curl.exe -Lk -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-%BRANCH%-windows_x64.zip
     unzip.exe -qt prereq.zip
 )
 IF %ERRORLEVEL% NEQ 0 (
     REM fallback to the default branch
-    curl.exe -k -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-%CI_DEFAULT_BRANCH%-windows_x64.zip
+    curl.exe -Lk -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-%CI_DEFAULT_BRANCH%-windows_x64.zip
+    unzip.exe -qt prereq.zip
+)
+IF %ERRORLEVEL% NEQ 0 (
+    REM fallback to the default "main" branch
+    curl.exe -Lk -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-main-windows_x64.zip
     unzip.exe -qt prereq.zip
 )
 unzip -o prereq.zip -d scilab > %LOG_PATH%\build_prereq_%CI_COMMIT_SHORT_SHA%.log
@@ -40,8 +49,12 @@ type scilab\svn-info.txt
 IF %ERRORLEVEL% NEQ 0 exit 1
 
 REM patch thirdparty JARs on WIP Merge-Request
-curl.exe -k -o thirdparty.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-%CI_MERGE_REQUEST_SOURCE_BRANCH_NAME%.zip
+curl.exe -Lk -o thirdparty.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-%CI_MERGE_REQUEST_SOURCE_BRANCH_NAME%.zip
 unzip.exe -qt thirdparty.zip
+IF %ERRORLEVEL% NEQ 0 (
+    curl.exe -Lk -o thirdparty.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-%BRANCH%.zip
+    unzip.exe -qt thirdparty.zip
+)
 IF %ERRORLEVEL% EQU 0 (
     rd /s /q scilab\thirdparty\
     mkdir scilab\thirdparty\

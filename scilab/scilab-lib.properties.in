@@ -65,6 +65,10 @@ avalon-framework.jar=@AVALON_FRAMEWORK@
 
 library.src.path=src/java/
 
+; webview jcef
+jcef.jar=@JCEF@
+gson.jar=@GSON@
+
 library.scirenderer.dir=${modules.dir}/scirenderer/${build.jar.dir}/
 library.scirenderer.src.dir=${modules.dir}/scirenderer/${library.src.path}
 library.scirenderer.name=scirenderer.jar

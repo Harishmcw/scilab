@@ -150,4 +150,5 @@ linux:
           - scilab/Makefile.in
           - scilab/modules/Makefile.in
           - scilab/modules/*/Makefile.in
+        compare_to: main
       allow_failure: true

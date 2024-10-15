@@ -66,8 +66,8 @@ avalon-framework.jar=${thirdparty.dir}/avalon-framework-4.1.4.jar
 ;library.src.path=src/java/
 
 ; webview jcef
-jcef.jar=${thirdparty.dir}/jcef/jcef-116.0.19.313.jar
-gson.jar=${thirdparty.dir}/jcef/gson-2.10.1.jar
+jcef.jar=${thirdparty.dir}/jcef-116.0.19.313.jar
+gson.jar=${thirdparty.dir}/gson-2.10.1.jar
 
 library.scirenderer.dir=${modules.dir}/scirenderer/${build.jar.dir}/
 library.scirenderer.src.dir=${modules.dir}/scirenderer/${library.src.path}

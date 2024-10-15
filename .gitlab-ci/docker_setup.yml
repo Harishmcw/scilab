@@ -37,6 +37,7 @@ builder_linux:
           - .gitlab-ci/docker_setup.sh
           - .gitlab-ci/Dockerfile*
           - .gitlab-ci/linux-images/Dockerfile*
+        compare_to: main
       allow_failure: true
 
 prebuild_linux:
