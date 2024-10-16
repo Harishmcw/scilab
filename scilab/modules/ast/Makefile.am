@@ -118,6 +118,12 @@ if ENABLE_DEBUG
 libsciast_la_SOURCES += src/cpp/types/inspector.cpp
 endif
 
+if IS_MACOSX
+if !IS_SYS_FMEMOPEN
+libsciast_la_SOURCES += src/cpp/parse/fmemopen.c
+endif
+endif
+
 
 libsciast_la_CPPFLAGS = \
 	-I$(srcdir)/includes/ast \
@@ -144,6 +150,12 @@ libsciast_la_CPPFLAGS = \
 	-I$(top_srcdir)/modules/graphic_objects/includes \
 	$(EIGEN_CPPFLAGS) \
 	$(AM_CPPFLAGS)
+
+if IS_MACOSX
+if IS_SYS_FMEMOPEN
+libsciast_la_CPPFLAGS += -DHAVE_SYS_FMEMOPEN
+endif
+endif
 
 
 libsciast_la_includedir=$(pkgincludedir)
@@ -188,6 +200,8 @@ includes/exps/alldec.hxx \
 includes/exps/allexp.hxx \
 includes/exps/all.hxx \
 includes/exps/allvar.hxx \
+includes/exps/argumentsexp.hxx \
+includes/exps/argumentdec.hxx \
 includes/exps/arraylistexp.hxx \
 includes/exps/arraylistvar.hxx \
 includes/exps/assignexp.hxx \

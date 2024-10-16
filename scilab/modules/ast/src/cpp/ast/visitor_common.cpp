@@ -850,6 +850,7 @@ types::InternalType* evaluateFields(const ast::Exp* _pExp, std::list<ExpHistory*
     std::list<ExpHistory*> workFields;
 
     bool bPutInCtx = false;
+    bool bDecreaseMain = false;
     types::InternalType* pITMain = NULL;
 
     try
@@ -1569,6 +1570,16 @@ types::InternalType* evaluateFields(const ast::Exp* _pExp, std::list<ExpHistory*
                     throw ast::InternalError(err, 999, pEH->getExp()->getLocation());
                 }
 
+                if(evalFields.size() == 1)
+                {
+                    // gcf().prop = value
+                    // In case where out[0] is an handle, replace the callable (ie: gcf(), figure()) by the handle.
+                    // This is used to print the handle properties instead of the function after the insertion.
+                    pITMain = out[0];
+                    pITMain->IncreaseRef();
+                    bDecreaseMain = true;
+                }
+
                 pEH->setCurrent(out[0]);
                 pEH->setArgs(NULL);
                 pEH->resetReinsertion();
@@ -1749,6 +1760,11 @@ types::InternalType* evaluateFields(const ast::Exp* _pExp, std::list<ExpHistory*
         {
             pITMain->DecreaseRef();
             ctx->put(spMainExp->getStack(), pITMain);
+        }
+
+        if(bDecreaseMain)
+        {
+            pITMain->DecreaseRef();
         }
 
         if (!evalFields.empty())
@@ -2574,4 +2590,69 @@ void printLine(const std::string& _stPrompt, const std::string& _stLine, bool _b
 
     scilabWrite(st.c_str());
 }
+
+std::wstring printTypeDimsInfo(types::InternalType *pIT)
+{
+    // print outline (dims + type)
+    std::wostringstream ostr;
+    types::Double* pDblOne = new types::Double(1);
+    types::typed_list in;
+    types::typed_list out;
+
+    pIT->IncreaseRef();
+    pDblOne->IncreaseRef();
+    in.push_back(pIT);
+    in.push_back(pDblOne);
+    types::Function::ReturnValue ret = Overload::generateNameAndCall(L"outline", in, 1, out, false, false);
+    if(ret == types::Callable::OK_NoResult)
+    {
+        // fallthrough: call generic %tlist_outline
+        if (pIT->isMList() || pIT->isTList())
+        {
+            std::wstring wstrFuncName = L"%tlist_outline";
+            ret = Overload::call(wstrFuncName, in, 1, out, false, false);
+        }
+    }
+
+    pIT->DecreaseRef();
+    pDblOne->DecreaseRef();
+    pDblOne->killMe();
+    if (ret != types::Function::OK_NoResult)
+    {
+        if (out.size() != 0 && out[0]->isString())
+        {
+            types::String* pStr = out[0]->getAs<types::String>();
+            ostr << pStr->get(0);
+            pStr->killMe();
+        }
+    }
+
+    return ostr.str();
+}
+
+std::wstring printVarEqualTypeDimsInfo(types::InternalType *pIT, std::wstring wcsVarName)
+{
+    // print var = outline (dims + type)
+    std::wostringstream ostr;
+
+    if (ConfigVariable::isPrintCompact() == false)
+    {
+        ostr << std::endl;
+    }
+    ostr << L" " << wcsVarName << L" = ";
+#ifndef NDEBUG
+    ostr << L"(" << pIT->getRef() << L")";
+#endif
+
+    ostr << printTypeDimsInfo(pIT);
+
+    ostr << std::endl;
+    if (ConfigVariable::isPrintCompact() == false)
+    {
+        ostr << std::endl;
+    }
+
+    return ostr.str();
+}
+
 /*--------------------------------------------------------------------------*/

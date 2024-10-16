@@ -4,8 +4,12 @@
  *
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
  *
- * This file is hereby licensed under the terms of the GNU GPL v2.0,
- * pursuant to article 5.3.4 of the CeCILL v.2.1.
+ * As of Scilab 2024.1.0, this file is hereby released under
+ * the 3-clause BSD license. See COPYING-BSD.
+ * 
+ * This file was previously licensed under the terms of the GNU GPL v2.0,
+ * pursuant to article 5.3.4 of the CeCILL v.2.1 and continues to be
+ * available under such terms.
  * This file was originally licensed under the terms of the CeCILL v2.1,
  * and continues to be available under such terms.
  * For more information, see the COPYING file which you should have received
@@ -33,7 +37,7 @@ extern "C" {
     {
         char * varName = (char*)(*jenv)->GetStringUTFChars(jenv, jvarName, 0);
         SciErr sciErr = sendList(jenv, list, 0, 0, varName, (char)type);
-        (*jenv)->ReleaseStringUTFChars(jenv, jvarName, (const char *)varName);
+        (*jenv)->ReleaseStringUTFChars(jenv, jvarName, varName);
 
         if (sciErr.iErr)
         {
@@ -251,7 +255,7 @@ extern "C" {
                         }
                         (*jenv)->DeleteLocalRef(jenv, data);
 
-                        sciErr = createMatrixOfPolyInNamedList(NULL, varName, currentList, i + 1, polyVarName, nbRow, nbCol, nbCoef, (const double * const*)real);
+                        sciErr = createMatrixOfPolyInNamedList(NULL, varName, currentList, i + 1, polyVarName, nbRow, nbCol, nbCoef, real);
                         for (j = 0; j < nbRow * nbCol; j++)
                         {
                             FREE(real[j]);
@@ -302,7 +306,7 @@ extern "C" {
                         (*jenv)->DeleteLocalRef(jenv, data);
                         (*jenv)->DeleteLocalRef(jenv, imagData);
 
-                        sciErr = createComplexMatrixOfPolyInNamedList(NULL, varName, currentList, i + 1, polyVarName, nbRow, nbCol, nbCoef, (const double * const*)real, (const double * const*)imag);
+                        sciErr = createComplexMatrixOfPolyInNamedList(NULL, varName, currentList, i + 1, polyVarName, nbRow, nbCol, nbCoef, real, imag);
                         for (j = 0; j < nbRow * nbCol; j++)
                         {
                             FREE(real[j]);
@@ -360,7 +364,7 @@ extern "C" {
                     }
                     (*jenv)->DeleteLocalRef(jenv, data);
 
-                    sciErr = createMatrixOfBooleanInNamedList(NULL, varName, currentList, i + 1, nbRow, nbCol, (const int *)b);
+                    sciErr = createMatrixOfBooleanInNamedList(NULL, varName, currentList, i + 1, nbRow, nbCol, b);
                     FREE(b);
                     break;
                 }
@@ -890,7 +894,7 @@ extern "C" {
                             strcpy(strings[k * nbRow + j], str);
                             if (isCopy1)
                             {
-                                (*jenv)->ReleaseStringUTFChars(jenv, j_string, (const char *)str);
+                                (*jenv)->ReleaseStringUTFChars(jenv, j_string, str);
                             }
                             (*jenv)->DeleteLocalRef(jenv, j_string);
                         }
@@ -898,7 +902,7 @@ extern "C" {
                     }
                     (*jenv)->DeleteLocalRef(jenv, data);
 
-                    sciErr = createMatrixOfStringInNamedList(NULL, varName, currentList, i + 1, nbRow, nbCol, (const char * const*)strings);
+                    sciErr = createMatrixOfStringInNamedList(NULL, varName, currentList, i + 1, nbRow, nbCol, strings);
                     for (j = 0; j < nbRow * nbCol; j++)
                     {
                         FREE(strings[j]);

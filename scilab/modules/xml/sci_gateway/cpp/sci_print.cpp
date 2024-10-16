@@ -60,28 +60,14 @@ int sci_print(char *fname, void *pvApiCtx)
 
     const std::string str = obj->toString();
 
-    sciprint("%s\n", str.c_str());
+    if (str.size()>0)
+    {
+        sciprint("%s\n", str.c_str());        
+    }
 
     return 0;
 }
 
-/*--------------------------------------------------------------------------*/
-int sci_percent_XMLDoc_p(char *fname, void* pvApiCtx)
-{
-    return sci_print(fname, pvApiCtx);
-}
-
-/*--------------------------------------------------------------------------*/
-int sci_percent_XMLElem_p(char *fname, void* pvApiCtx)
-{
-    return sci_print(fname, pvApiCtx);
-}
-
-/*--------------------------------------------------------------------------*/
-int sci_percent_XMLNs_p(char *fname, void* pvApiCtx)
-{
-    return sci_print(fname, pvApiCtx);
-}
 
 /*--------------------------------------------------------------------------*/
 int sci_percent_XMLList_p(char *fname, void* pvApiCtx)

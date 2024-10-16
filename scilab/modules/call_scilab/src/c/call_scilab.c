@@ -34,6 +34,7 @@
 #include "scilabRead.h"
 #include "scilabWrite.hxx"
 #include "storeCommand.h"
+#include "fromjava.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -87,6 +88,19 @@ BOOL StartScilab(char* SCIpath, char* ScilabStartup, int Stacksize)
 
 #define FORMAT_SCRIPT_STARTUP "_errorCall_ScilabOpen = exec(\"%s\", \"errcatch\", -1);"
 
+static void* runScilabEngine(void* arg)
+{
+    int ret = RunScilabEngine((ScilabEngineInfo*) arg);
+    if (ret == 0)
+    {
+        return NULL;
+    }
+    else
+    {
+        return arg;
+    }
+}
+
 int Call_ScilabOpen(char* SCIpath, BOOL advancedMode, char* ScilabStartup, int Stacksize)
 {
     __threadKey threadKeyScilab;
@@ -104,6 +118,7 @@ int Call_ScilabOpen(char* SCIpath, BOOL advancedMode, char* ScilabStartup, int S
     }
 
     SetFromCToON();
+    setAPIMode();
 
     if (SCIpath == NULL) /* No SCIpath provided... */
     {
@@ -157,13 +172,12 @@ int Call_ScilabOpen(char* SCIpath, BOOL advancedMode, char* ScilabStartup, int S
         return ierr;
     }
 
-    __CreateThreadWithParams(&threadIdScilab, &threadKeyScilab, &RunScilabEngine, pGlobalSEI);
+    __CreateThreadWithParams(&threadIdScilab, &threadKeyScilab, &runScilabEngine, pGlobalSEI);
 
     setCallScilabEngineState(CALL_SCILAB_ENGINE_STARTED);
 
     return 0;
 }
-
 /*--------------------------------------------------------------------------*/
 BOOL TerminateScilab(char* ScilabQuit)
 {
@@ -188,7 +202,7 @@ BOOL TerminateScilab(char* ScilabQuit)
         setCallScilabEngineState(CALL_SCILAB_ENGINE_STOP);
 
         /* restore default mode */
-        setScilabMode(SCILAB_API);
+        setScilabMode(SCILAB_NW);
 
         FREE(pGlobalSEI);
         pGlobalSEI = NULL;

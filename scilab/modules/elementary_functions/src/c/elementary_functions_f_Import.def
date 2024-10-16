@@ -9,7 +9,9 @@ coef_
 dad_
 dmcopy_
 dmmul_
+dset_
 dclmat_
 cerr_
 nearfloat_
+dexpm1_
 ; ---------------------------------------

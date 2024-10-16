@@ -80,23 +80,59 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
             end
 
             d = t.vars(groupvars).data;
-            if groupbins == "none" then
-                [uniqueVal(1), km, vindex, count] = unique(d)
-            else
-                // for example: groupbins = ["second", "minute", "hour", "day", "month", "year", "dayname", "monthname"])
-                [uniqueVal(1), km, vindex, count] = groupBinsCheck(groupbins, d, includeEmpty);
-                if includeEmpty then
-                    nb = zeros(size(uniqueVal(1), "r"), 1);
-                    nb(unique(vindex)) = count;
-                    count = nb;
+            select typeof(groupbins)
+            case "string"
+                if groupbins == "none" then
+                    [uniqueVal(1), km, vindex, count] = unique(d)
+                else
+                    // for example: groupbins = ["second", "minute", "hour", "day", "month", "year", "dayname", "monthname"])
+                    [uniqueVal(1), km, vindex, count] = groupBinsCheck(groupbins, d, includeEmpty);
+                    if includeEmpty then
+                        nb = zeros(size(uniqueVal(1), "r"), 1);
+                        nb(unique(vindex)) = count;
+                        count = nb;
+                    end
                 end
-            end
 
-            val = uniqueVal;
+                val = uniqueVal;
+            case {"datetime", "calendarDuration", "duration"}
+                [groupbins, rowtimes, dt] = groupTimeCheck(groupbins, d);
+                if includedEdge == "left" then
+                    if size(dt, "*") > 2 then
+                        dt(2:$-1) = dt(2:$-1)-1d-5;
+                    end
+                    str = "[ " + string(groupbins(1:$-1))+ ", "+ string(groupbins(2:$)) + " )";
+                    str($) = strsubst(str($), " )", " ]");   
+                    val = str;
+                else
+                    str = "( " + string(groupbins(1:$-1))+ ", "+ string(groupbins(2:$)) + " ]";
+                    str(1) = strsubst(str(1), "( ", "[ ");   
+                    val = str;
+                end   
+
+                [i_bin, count] = dsearch(rowtimes, dt);
+
+                if ~includeEmpty then
+                    idx = count == 0;
+                    val(idx) = [];
+                    count(idx) = [];
+                else
+                    idx = find(count == 1, 1);
+                    val(1:idx-1)= [];
+                    count(1:idx-1) =[];
+                end
+
+                val = list(val);
+                vindex = i_bin';
+                uniqueVal = val;
+
+            else
+                error(msprintf(_("%s: Wrong value for input argument #%d: a double, string, datetime or duration expected.\n"), "groupcounts", 3));
+            end
         end
     else
 
-        // groupvars can be scalar or vector
+        // groupvars can be vector
         // groupbins will be applied on all groupvars
         if type(groupbins) == 1 then
             // for example: groupbins = [0 3 6 9]
@@ -197,6 +233,59 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                 count(idx) = [];
             end
 
+        elseif or(typeof(groupbins) == ["datetime", "duration", "calendarDuration"]) then
+            // a groupbins for all groupvars
+            V = zeros(size(t, 1), sizeGroupvars);
+            vv = [];
+            kmd = list();
+            for i = 1:sizeGroupvars
+                d = t.vars(groupvars(i)).data
+                [u, rowtimes, dt] = groupTimeCheck(groupbins, d);
+
+                if includedEdge == "left" then
+                    if size(dt, "*") > 2 then
+                        dt(2:$-1) = dt(2:$-1)-1d-5;
+                    end
+                    str = "[ " + string(u(1:$-1))+ ", "+ string(u(2:$)) + " )";
+                    str($) = strsubst(str($), " )", " ]");   
+                    val = str;
+                else
+                    str = "( " + string(u(1:$-1))+ ", "+ string(u(2:$)) + " ]";
+                    str(1) = strsubst(str(1), "( ", "[ ");   
+                    val = str;
+                end   
+
+                V(:,i) = dsearch(rowtimes, dt); 
+
+                idx = find(V(:,i) == 0);
+                if idx <> [] then
+                    str = [str; "<undefined>"];
+                    V(idx, i) = size(str, "*");
+                    km(km == 0) = idx(1);
+                end
+                uniqueVal(i) = str;
+                kmd(i) = km;
+            end
+
+            [rV, km, vindex, nbV] = unique(V, "r");
+
+            if includeEmpty then
+                vv = list();
+                kmd = list();
+                for i = 1:sizeGroupvars
+                    [tmp, kmd(i), vv(i)] = unique(uniqueVal(i));
+                end
+                [val, b] = %_allCombinations(uniqueVal, vv, kmd)
+                count = zeros(size(b, 1), 1);
+                [res, kmres, index, nbres] = unique([b; rV], "r");
+                count(nbres == 2) = nbV;
+            else
+                count = nbV
+                val = list();
+                for i = 1:sizeGroupvars
+                    val(i) = uniqueVal(i)(rV(:,i))
+                end
+            end
         else
             if sizeGroupbins == 1 then
                 V = zeros(size(t, 1), sizeGroupvars);
@@ -304,6 +393,37 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                                 km($+1) = idx(1);
                             end
 
+                            uniqueVal(k) = str;
+                            kmd(k) = km;
+                        elseif or(typeof(bins) == ["datetime", "duration", "calendarDuration"]) then
+                            [vecbins, rowtimes, dt] = groupTimeCheck(bins, d);
+                            // dt(2:$) = dt(2:$)-1d-10;
+
+                            if includedEdge == "left" then
+                                if size(dt, "*") > 2 then
+                                    dt(2:$-1) = dt(2:$-1)-1d-5;
+                                end
+                                str = "[ " + string(vecbins(1:$-1))+ ", "+ string(vecbins(2:$)) + " )";
+                                str($) = strsubst(str($), " )", " ]");   
+                                val = str;
+                            else
+                                str = "( " + string(vecbins(1:$-1))+ ", "+ string(vecbins(2:$)) + " ]";
+                                str(1) = strsubst(str(1), "( ", "[ ");   
+                                val = str;
+                            end
+            
+                            V(:,k) = dsearch(rowtimes, dt); 
+                            [tmp, km] = unique(V(:,k));
+
+                            // str = "[ " + string(vecbins(1:$-1))+ ", "+ string(vecbins(2:$)) + " )";
+                            // str($) = strsubst(str($), " )", " ]");
+
+                            idx = find(V(:,k) == 0);
+                            if idx <> [] then
+                                str = [str; "<undefined>"];
+                                V(idx, k) = size(str, "*");
+                                km(km == 0) = idx(1);
+                            end
                             uniqueVal(k) = str;
                             kmd(k) = km;
                         else
@@ -449,6 +569,116 @@ function [u, km, vindex, count] = groupBinsCheck(bins, d, includeEmpty)
         // only necessary for monthname and dayname
         if monthOrdayname then
             u = g(u);
+        end
+    end
+endfunction
+
+function [groupbins, rowtimes, dt] = groupTimeCheck(groupbins, d)
+    
+    sizeGroupbins = size(groupbins, "*");
+    select typeof(groupbins)
+    case "datetime"
+        if sizeGroupbins == 1 then
+            error(msprintf(_("%s: Wrong size for input argument #%d: a vector of datetime expected.\n"), "groupcounts", 3));
+        end
+        if isduration(d) then
+            error(msprintf(_("%s: Wrong type for input argument #%d: a duration expected.\n"), "groupcounts", 3));
+        end
+        if size(groupbins, 1) == 1 then
+            groupbins = groupbins';
+        end
+
+        rowtimes = d.date * 24*60*60 + d.time;
+        dt = groupbins.date * 24*60*60 + groupbins.time;
+
+    case "calendarDuration"
+        if isduration(d) then
+            error(msprintf(_("%s: Wrong type for input argument #%d: a duration expected.\n"), "groupcounts", 3));
+        end
+        if sizeGroupbins <> 1 then
+            error(msprintf(_("%s: Wrong size for input argument #%d: a calendarDuration scalar expected.\n"), "groupcounts", 3));
+        end
+        
+        dura = gsort(d, "g", "i");
+        dStart = dura(1);
+        dEnd = dura($);
+        step = groupbins;
+
+        dv = datevec(dStart.date);
+        if step.y <> 0 then
+            dv([2 3 4 5 6]) = [1 1 0 0 0];
+            dStart.time = 0;
+            dStart.date = datenum(dv);
+        elseif step.m <> 0 then
+            dv([2 3 4 5 6]) = [1 1 0 0 0];
+            dStart.time = 0;
+            dStart.date = datenum(dv);
+        elseif step.d <> 0 then //into days
+            dv([3 4 5 6]) = [1 0 0 0];
+            dStart.time = 0;
+            dStart.date = datenum(dv);
+        elseif step.t >= hours(1) then
+            dv([4 5 6]) = [0 0 0];
+            dStart.time = 0;
+            dStart.date = datenum(dv);
+        elseif step.t >= minutes(1) then
+            dv([5 6]) = [0 0];
+            dStart.time = 0;
+            dStart.date = datenum(dv);
+        elseif step.t >= seconds(1) then
+            dStart.time = floor(dStart.time);
+        end
+
+        if dEnd.time <> 0 then
+            dEnd = dEnd + step;
+        end
+
+        groupbins = (dStart:step:dEnd)';
+        if groupbins($) < dEnd then
+            groupbins($+1) = groupbins($) + step;
+        end
+
+        rowtimes = d.date * 24*60*60 + d.time;
+        dt = groupbins.date * 24*60*60 + groupbins.time;        
+
+    case "duration"
+        if sizeGroupbins == 1 then
+            dura = gsort(d, "g", "i");
+            dStart = dura(1);
+            dEnd = dura($);
+
+            step = groupbins;
+
+            if isduration(d) then
+                dStart.duration = 0;
+            elseif isdatetime(d) then
+                dStart.time = 0;
+            end
+
+            groupbins = (dStart:step:dEnd)';
+            if groupbins($) < dEnd then
+                groupbins($+1) = groupbins($) + step;
+            end
+
+            if isdatetime(d) then 
+                rowtimes = d.date * 24*60*60 + d.time;
+                dt = groupbins.date * 24*60*60 + groupbins.time;
+            else
+                rowtimes = d.duration;
+                dt = groupbins.duration;
+            end
+
+        else
+            if isdatetime(d) then
+                error(msprintf(_("%s: Wrong size for input argument #%d: a duration scalar expected.\n"), "groupcounts", 3));
+            end
+
+            if size(groupbins, 1) == 1 then
+                groupbins = groupbins';
+            end
+
+            rowtimes = d.duration;
+            dt = groupbins.duration;
         end
     end
 endfunction

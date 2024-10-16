@@ -26,6 +26,12 @@
 #include "sci_malloc.h"
 #endif
 
+#ifdef __APPLE__
+#ifndef HAVE_SYS_FMEMOPEN
+#include "fmemopen.h"
+#endif
+#endif
+
 extern "C"
 {
 #include "sci_tmpdir.h"
@@ -50,18 +56,6 @@ void Parser::cleanup()
 
 void Parser::parseFile(const std::wstring& fileName, const std::wstring& progName)
 {
-    // Calling Parse state machine in C with global values
-    // Must be locked to avoid concurrent access
-    // FIXME : LOCK
-    if (getParseTrace() == true)
-    {
-        ParserSingleInstance::enableParseTrace();
-    }
-    else
-    {
-        ParserSingleInstance::disableParseTrace();
-    }
-
     try
     {
         ParserSingleInstance::parseFile(fileName, progName);
@@ -129,18 +123,6 @@ void ParserSingleInstance::parseFile(const std::wstring& fileName, const std::ws
 
 void Parser::parse(const char *command)
 {
-    // Calling Parse state machine in C with global values
-    // Must be locked to avoid concurrent access
-    // FIXME : LOCK
-    if (getParseTrace() == true)
-    {
-        ParserSingleInstance::enableParseTrace();
-    }
-    else
-    {
-        ParserSingleInstance::disableParseTrace();
-    }
-
     ParserSingleInstance::parse(command);
     this->setExitStatus(ParserSingleInstance::getExitStatus());
     this->setControlStatus(ParserSingleInstance::getControlStatus());
@@ -256,7 +238,10 @@ char *ParserSingleInstance::getCodeLine(int line, char **codeLine)
     */
     for (i = 1 ; i <= line ; ++i)
     {
-        fgets(*codeLine, 4096, yyin);
+        if(fgets(*codeLine, 4096, yyin) == NULL)
+        {
+            break;
+        }
     }
     return *codeLine;
 }

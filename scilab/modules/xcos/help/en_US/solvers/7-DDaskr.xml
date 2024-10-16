@@ -212,7 +212,7 @@ try xcos_simulate(scs_m, 4); catch disp(lasterror()); end
                 <link linkend="Comparisons">Comparisons</link>
             </member>
             <member>
-                <link linkend="daskr">daskr</link>
+                <link linkend="dae">dae</link>
             </member>
             <member>
                 <link linkend="ode">ode</link>
@@ -225,9 +225,6 @@ try xcos_simulate(scs_m, 4); catch disp(lasterror()); end
             </member>
             <member>
                 <link linkend="odedc">odedc</link>
-            </member>
-            <member>
-                <link linkend="impl">impl</link>
             </member>
         </simplelist>
     </refsection>

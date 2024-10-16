@@ -17,6 +17,7 @@
     <refnamediv>
         <refname>daskr</refname>
         <refpurpose>DAE solver with zero crossing</refpurpose>
+        <refpurpose><emphasis role="bold">This function is obsolete. Please use <link linkend="dae">dae</link> instead.</emphasis></refpurpose>
     </refnamediv>
     <refsynopsisdiv>
         <title>Syntax</title>
@@ -636,7 +637,7 @@ nn
                 <link linkend="dassl">dassl</link>
             </member>
             <member>
-                <link linkend="impl">impl</link>
+                <link linkend="dae">dae</link>
             </member>
             <member>
                 <link linkend="call">call</link>
@@ -655,6 +656,17 @@ nn
             <revision>
                 <revnumber>5.5.0</revnumber>
                 <revdescription>daskr solver added</revdescription>
+            </revision>
+        </revhistory>
+    </refsection>
+    <refsection>
+        <title>History</title>
+        <revhistory>
+            <revision>
+                <revnumber>2024.1.0</revnumber>
+                <revremark>
+                    Tagged obsolete and will be removed in Scilab 2026.0.0.
+                </revremark>
             </revision>
         </revhistory>
     </refsection>

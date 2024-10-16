@@ -22,16 +22,11 @@ function show_pca(lambda,facpr,N)
     //
     //Extracted out of pca, author: carlos klimann
 
-    [lhs, rhs] = argn(0);
-    if rhs < 2 then
-        error(msprintf(gettext("%s: Wrong number of input arguments: %d to %d expected.\n"),"show_pca",2,3))
+    arguments
+        lambda
+        facpr
+        N (1, 2) = [1 2]
     end
-    if rhs<3 then
-        N=[1 2]
-    end
-    if size(N,"*")<>2 then
-        error(msprintf(gettext("%s: Wrong size for input argument #%d: Size %s expected.\n"),"show_pca",2,"2x1")),
-    end,
 
     colx=size(facpr,2)
     if max(N)>colx then
@@ -42,7 +37,6 @@ function show_pca(lambda,facpr,N)
     if  rango==[] then
         rango=size(lambda,1)
     end
-
 
     rc = (ones(colx,1)* sqrt((lambda(N,1))')) .* facpr(:,N) ;
     ra = [1:rango]';
@@ -68,7 +62,8 @@ function show_pca(lambda,facpr,N)
 
     // Plot the ratio of each eigenvalue over the sum.
     subplot(122)
-    bar(lambda(:,2))
-    plot(ra,cumsum(lambda(:,2)),"r*-")
+    l = lambda(:, 1) / sum(lambda(:, 1))
+    bar(l)
+    plot(ra,cumsum(l),"r*-")
     xtitle(gettext("Eigenvalues"),"Indice","Ratio")
 endfunction

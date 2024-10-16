@@ -12,6 +12,7 @@
 function out = datetime(varargin)
 
     function [dt, input1] = datetimeWithInputFormat(infmt, t, sep, replace, index)
+        infmtRef = infmt;
         [row, col] = size(t);
         if size(t, 1) >=1 & size(t, 2) > 1 then
             t = t(:);
@@ -36,7 +37,7 @@ function out = datetime(varargin)
             [r, km, vindex, nb] = unique(m, "keepOrder");
             [m_nb, m_loc] = members(r, mount_list1);
             if or(m_loc == 0) then
-                error(msprintf(_("%s: Wrong or missing ""InputFormat"" to be applied.\n"), "datetime"));
+                error(msprintf(_("%s: Unable to apply the %s input format.\n"), "datetime", sci2exp(infmtRef)));
             end
         end
 
@@ -47,7 +48,7 @@ function out = datetime(varargin)
         nbSpace = length(strindex(t(jdx), " "));
 
         if nbSpace <> nbSpaceExpected then
-            error(msprintf(_("%s: Wrong or missing ""InputFormat"" to be applied.\n"), "datetime"));
+            error(msprintf(_("%s: Unable to apply the %s input format.\n"), "datetime", sci2exp(infmtRef)));
         end
         
         test = find(length(t) <> expectedLen);
@@ -68,8 +69,17 @@ function out = datetime(varargin)
 
         tmp = csvTextScan(t, " ");
         
-        if size(tmp, "c") > 3 & (or(tmp(:, 4) > 24) | or(tmp(:, 5) > 59) | or(tmp(:,6) > 59)) then
-            error(msprintf(_("%s: Unable to convert the time: hours must be in [0, 24], minutes in [0, 59] and seconds in [0, 59].\n"), "datetime"))
+        if size(tmp, "c") > 3 then
+            // hours, minutes and seconds
+            if size(tmp, "c") == 6 & (or(tmp(:, 4) > 24) | or(tmp(:, 5) > 59) | or(tmp(:,6) > 59)) then
+                error(msprintf(_("%s: Unable to convert the time: hours must be in [0, 24], minutes in [0, 59] and seconds in [0, 59].\n"), "datetime"))
+            elseif size(tmp, "c") == 5 & (or(tmp(:, 4) > 24) | or(tmp(:, 5) > 59)) then
+                // hours and minutes only
+                error(msprintf(_("%s: Unable to convert the time: hours must be in [0, 24] and minutes in [0, 59].\n"), "datetime"));
+            elseif or(tmp(:, 4) > 24) then
+                // hours only
+                error(msprintf(_("%s: Unable to convert the time: hours must be in [0, 24].\n"), "datetime"));
+            end
         end
 
         if and(isnan(tmp(:,$))) then
@@ -83,7 +93,12 @@ function out = datetime(varargin)
                 tmp(jdx, 4) = modulo(tmp(jdx, 4) + hasAMPM(jdx) * 12, 24);
             end
             tmp(:,$) = [];
+        else
+            if grep(infmt, "hh") then
+                error(msprintf(_("%s: Unable to apply the %s input format, use ""HH"" instead of ""hh"".\n"), "datetime", sci2exp(infmtRef)));
+            end
         end
+        
         t = tmp;
 
         if monthStr then
@@ -96,6 +111,8 @@ function out = datetime(varargin)
         select size(t, 2)
         case 3
             d(idx, index(:,1)) = t(:, [1 2 3]);
+        case 4
+            d(idx, index(:,1)) = t(:, [1 2 3 4]);
         case 5
             d(idx, index(:,1)) = t(:, [1 2 3 4 5]);
         case 6
@@ -299,7 +316,6 @@ function out = datetime(varargin)
         end
     end
 
-    noDate = %f;
     if type(input1) == 1 then
         if input1 == [] then
             out = mlist(["datetime", "date", "time", "format"], [], [], outputFormat);
@@ -518,22 +534,22 @@ function out = datetime(varargin)
                 end
             else //with infmt
                 reg_list = list(...
-                    ["yyyy", "yy"], ...
+                    ["[y]{1,}"], ...
                     ["MMMM", "MMM", "MM", "M"], ...
-                    ["dd", "d"], ...
-                    ["HH", "H"], ..
+                    ["[d]{1,}"], ...
+                    ["[H]{1,}"], ..
                     ["mm"], ...
                     ["ss.SSS", "ss"], ...
                     ["[e]{3,4}"], ...
                     ["hh:mm:ss a", "h:mm:ss a", "hh:mm a", "h:mm a"]);
 
                 reg_replace = list(...
-                    ["[0-9]{4}", "[0-9]{2}"], ...
+                    ["[0-9]{1,}"], ...
                     ["[a-zA-Z]{3,}", "[a-zA-Z]{3}", "[0-9]{2}", "[0-9]{1,2}"], ...
-                    ["[0-9]{2}", "[0-9]{1,2}"], ...
-                    ["[0-9]{2}", "[0-9]{1,2}"], ...
-                    ["[0-9]{2}"], ...
-                    ["[0-9]{2}\.[0-9]{3}", "[0-9]{2}"], ...
+                    ["[0-9]{1,2}"], ...
+                    ["[0-9]{1,2}"], ...
+                    ["[0-9]{1,2}"], ...
+                    ["[0-9]{2}\.[0-9]{3}", "[0-9]{1,2}"], ...
                     ["[a-zA-Z]{3,}"], ...
                     ["[0-9]{2}:[0-9]{2}:[0-9]{2} [aApP][mM]", "[0-9]{1,2}:[0-9]{2} [aApP][mM]", "[0-9]{2}:[0-9]{2} [aApP][mM]", "[0-9]{1,2}:[0-9]{2} [aApP][mM]"]);
 
@@ -556,7 +572,6 @@ function out = datetime(varargin)
                 index(idx_remove, :) = [];
                 order(idx_remove) = [];
 
-                
                 Y = ["yy"; "yyyy"];
                 M = ["M"; "MM"; "MMM"];
                 D = ["d"; "dd"];
@@ -654,7 +669,7 @@ function out = datetime(varargin)
 
                     count = length(find(order <= 6));
 
-                    inputFormat = "/" + inputFormat + "/"
+                    inputFormat = "/" + inputFormat + "/";
                     kk = find(input1 <> "");
                     [_a, _b, _c, size_d] = regexp(input1(kk(1)), inputFormat);
                     d = emptystr(size(input1, "*"), size(size_d, 2));
@@ -671,7 +686,7 @@ function out = datetime(varargin)
                     mount_val = d(:, order == 2);
                     h = d(:, posAMPM);
                     d = strtod(d);
-                
+
                     if hasAMPM then
                         d2 = emptystr(size(input1, "*"), 4);
                         for i = 1:size(input1, "*")
@@ -724,23 +739,26 @@ function out = datetime(varargin)
                         error(msprintf(_("%s: Wrong or missing ""InputFormat"" to be applied.\n"), fname));
                     end
 
-                    select count
-                    case 2
-                        dt = datenum(0, 1, 1, d(:, order == 4), d(:, order == 5), 0);
-                        noDate = %t;
-                    case 3
-                        if or(order == 1) then
-                            dt = datenum(d(:, order == 1), d(:, order == 2), d(:, order == 3));
-                        else
-                            dt = datenum(0, 1, 1, d(:, order == 4), d(:, order == 5), d(:, order == 6));
-                            noDate = %t;
-                        end
-                    case 5
-                        dt = datenum(d(:, order == 1), d(:, order == 2), d(:, order == 3), d(:, order == 4), d(:, order == 5), 0);
-                    case 6
-                        dt = datenum(d(:, order == 1), d(:, order == 2), d(:, order == 3), d(:, order == 4), d(:, order == 5), d(:, order == 6));
+                    g = getdate();
+                    g = g([1 2 6]);
+                    v = zeros(size(input1, "*"), 6);
+
+                    if and(order <> 2) && or(order < 2) then
+                        g(2) = 1;
+                    end
+                    if and(order <> 3) && or(order < 3) then
+                        g(3) = 1;
                     end
 
+                    v(:, 1:3) = g .*. ones(size(input1, "*"), 1);
+
+                    for k = 1:6
+                        if or(order == k) then
+                            v(:, k) = d(:, order == k);
+                        end
+                    end
+
+                    dt = datenum(v);
                     dt = matrix(dt, size(input1, 1), size(input1, 2));
                 end
             end
@@ -761,14 +779,8 @@ function out = datetime(varargin)
     end
 
     [d,t] = %datetime_splitter(dt);
-
-    if noDate then
-        d = zeros(d);
-    end
-
     d(input1 == "") = -1;
 
     out = mlist(["datetime", "date", "time", "format"], d, t, outputFormat);
 
-    
 endfunction

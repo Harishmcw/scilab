@@ -432,7 +432,13 @@
         <title>History</title>
         <revhistory>
             <revision>
-                <revnumber>2024.1</revnumber>
+                <revnumber>2024.0.0</revnumber>
+                <revdescription>
+                    Introduction in Scilab.
+                </revdescription>
+            </revision>
+            <revision>
+                <revnumber>2024.1.0</revnumber>
                 <revdescription>
                     <literal>datetime()</literal> and <literal>datetime("now")</literal> handle milliseconds values.
                 </revdescription>

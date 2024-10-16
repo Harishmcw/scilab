@@ -448,10 +448,7 @@ ode("stiff",[0;1],0,1,f,Jacobian)
                 <link linkend="ode_discrete">ode_discrete</link>
             </member>
             <member>
-                <link linkend="dassl">dassl</link>
-            </member>
-            <member>
-                <link linkend="impl">impl</link>
+                <link linkend="dae">dae</link>
             </member>
             <member>
                 <link linkend="odedc">odedc</link>

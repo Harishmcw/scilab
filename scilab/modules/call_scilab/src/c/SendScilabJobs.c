@@ -60,7 +60,7 @@ static int ExecuteJob(char* job, char** msg, char** stack, int mode)
     SetLastJob(job);
 
     /* Creation of a temp variable in Scilab which contains the command */
-    sciErr = createNamedMatrixOfString(NULL, "TMP_EXEC_STRING", 1, 1, (char const* const*)&job);
+    sciErr = createNamedMatrixOfString(NULL, "TMP_EXEC_STRING", 1, 1, &job);
     if (sciErr.iErr)
     {
         printError(&sciErr, 0);
@@ -81,14 +81,12 @@ static int ExecuteJob(char* job, char** msg, char** stack, int mode)
         if (Err_Job)
         {
             wchar_t* tmp = NULL;
-            *msg = NULL;
             if (msg != NULL)
             {
                 scilab_getString(NULL, scilab_getVar(L"ErrMsg_Job"), &tmp);
                 *msg = wide_string_to_UTF8(tmp);
             }
 
-            *stack = NULL;
             if (stack)
             {
                 scilab_getString(NULL, scilab_getVar(L"ErrStack_Job"), &tmp);

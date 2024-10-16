@@ -3393,43 +3393,43 @@ msgid ""
 msgstr ""
 
 #
-# File: modules/graphics/macros/autumncolormap.sci, line: 24
-# File: modules/graphics/macros/bonecolormap.sci, line: 25
-# File: modules/graphics/macros/coolcolormap.sci, line: 25
-# File: modules/graphics/macros/coppercolormap.sci, line: 25
-# File: modules/graphics/macros/graycolormap.sci, line: 26
-# File: modules/graphics/macros/hotcolormap.sci, line: 25
-# File: modules/graphics/macros/hsvcolormap.sci, line: 23
-# File: modules/graphics/macros/jetcolormap.sci, line: 29
-# File: modules/graphics/macros/oceancolormap.sci, line: 25
-# File: modules/graphics/macros/parulacolormap.sci, line: 28
-# File: modules/graphics/macros/pinkcolormap.sci, line: 25
-# File: modules/graphics/macros/rainbowcolormap.sci, line: 25
-# File: modules/graphics/macros/springcolormap.sci, line: 25
-# File: modules/graphics/macros/summercolormap.sci, line: 25
-# File: modules/graphics/macros/whitecolormap.sci, line: 25
-# File: modules/graphics/macros/wintercolormap.sci, line: 25
+# File: modules/graphics/macros/autumn.sci, line: 24
+# File: modules/graphics/macros/bone.sci, line: 25
+# File: modules/graphics/macros/cool.sci, line: 25
+# File: modules/graphics/macros/copper.sci, line: 25
+# File: modules/graphics/macros/gray.sci, line: 26
+# File: modules/graphics/macros/hot.sci, line: 25
+# File: modules/graphics/macros/hsv.sci, line: 23
+# File: modules/graphics/macros/jet.sci, line: 29
+# File: modules/graphics/macros/ocean.sci, line: 25
+# File: modules/graphics/macros/parula.sci, line: 28
+# File: modules/graphics/macros/pink.sci, line: 25
+# File: modules/graphics/macros/rainbow.sci, line: 25
+# File: modules/graphics/macros/spring.sci, line: 25
+# File: modules/graphics/macros/summer.sci, line: 25
+# File: modules/graphics/macros/white.sci, line: 25
+# File: modules/graphics/macros/winter.sci, line: 25
 #, c-format
 msgid "%s: Wrong type for input argument #%d: a real scalar expected.\n"
 msgstr ""
 
 #
-# File: modules/graphics/macros/autumncolormap.sci, line: 29
-# File: modules/graphics/macros/bonecolormap.sci, line: 30
-# File: modules/graphics/macros/coolcolormap.sci, line: 30
-# File: modules/graphics/macros/coppercolormap.sci, line: 30
-# File: modules/graphics/macros/graycolormap.sci, line: 31
-# File: modules/graphics/macros/hotcolormap.sci, line: 30
-# File: modules/graphics/macros/hsvcolormap.sci, line: 28
-# File: modules/graphics/macros/jetcolormap.sci, line: 34
-# File: modules/graphics/macros/oceancolormap.sci, line: 30
-# File: modules/graphics/macros/parulacolormap.sci, line: 32
-# File: modules/graphics/macros/pinkcolormap.sci, line: 30
-# File: modules/graphics/macros/rainbowcolormap.sci, line: 30
-# File: modules/graphics/macros/springcolormap.sci, line: 30
-# File: modules/graphics/macros/summercolormap.sci, line: 30
-# File: modules/graphics/macros/whitecolormap.sci, line: 30
-# File: modules/graphics/macros/wintercolormap.sci, line: 30
+# File: modules/graphics/macros/autumn.sci, line: 29
+# File: modules/graphics/macros/bone.sci, line: 30
+# File: modules/graphics/macros/cool.sci, line: 30
+# File: modules/graphics/macros/copper.sci, line: 30
+# File: modules/graphics/macros/gray.sci, line: 31
+# File: modules/graphics/macros/hot.sci, line: 30
+# File: modules/graphics/macros/hsv.sci, line: 28
+# File: modules/graphics/macros/jet.sci, line: 34
+# File: modules/graphics/macros/ocean.sci, line: 30
+# File: modules/graphics/macros/parula.sci, line: 32
+# File: modules/graphics/macros/pink.sci, line: 30
+# File: modules/graphics/macros/rainbow.sci, line: 30
+# File: modules/graphics/macros/spring.sci, line: 30
+# File: modules/graphics/macros/summer.sci, line: 30
+# File: modules/graphics/macros/white.sci, line: 30
+# File: modules/graphics/macros/winter.sci, line: 30
 #, c-format
 msgid "%s: Wrong size for input argument #%d: a real scalar expected.\n"
 msgstr ""
@@ -3981,32 +3981,10 @@ msgid "%s: widths vector: %d components expected.\n"
 msgstr ""
 
 #
-# File: modules/graphics/macros/datatips/datatipCreatePopupMenu.sci, line: 43
-msgid "createPopupItems: found an empty cascading menu."
-msgstr ""
-
-#
 # File: modules/graphics/macros/datatips/datatipGetEntities.sci, line: 42
 # File: modules/graphics/macros/datatips/datatipSetOrientation.sci, line: 20
 #, c-format
 msgid "%s: Wrong type for input argument #%d: A '%s' handle expected.\n"
-msgstr ""
-
-#
-# File: modules/graphics/macros/datatips/datatipManagerMode.sci, line: 48
-#, c-format
-msgid "%s: too many input arguments"
-msgstr ""
-
-#
-# File: modules/graphics/macros/datatips/datatipManagerMode.sci, line: 71
-msgid ""
-"Datatip manager cannot be enabled, user data figure field is already used"
-msgstr ""
-
-#
-# File: modules/graphics/macros/datatips/datatipManagerMode.sci, line: 78
-msgid "Left click on a curve to create a datatip, right opens contextual menu"
 msgstr ""
 
 #

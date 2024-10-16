@@ -31,8 +31,14 @@ void clean(double* pdblReal, double* pdblImg, int iSize, double dEpsA, double dE
             double d = dabss(pdblReal[i])+dabss(pdblImg[i]);
             if (std::isfinite(d))
             {
-               dNorm += d;
+               dNorm = Max(dNorm, d);
             }
+        }
+
+        if(dNorm == 0)
+        {
+            // only no finite or zero values
+            return;
         }
 
         double dEps = Max(dEpsA, dEpsR * dNorm);
@@ -51,16 +57,22 @@ void clean(double* pdblReal, double* pdblImg, int iSize, double dEpsA, double dE
     }
     else
     {
-        int iOne = 1;
         double dNorm = 0;
         for (int i = 0 ; i < iSize ; i++)
         {
             double d = dabss(pdblReal[i]);
             if (std::isfinite(d))
             {
-               dNorm += d;
+               dNorm = Max(dNorm, d);
             }
         }
+
+        if(dNorm == 0)
+        {
+            // only no finite or zero values
+            return;
+        }
+
         double dEps = Max(dEpsA, dEpsR * dNorm);
         for (int i = 0 ; i < iSize ; i++)
         {

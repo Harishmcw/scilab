@@ -17,10 +17,11 @@
     <refnamediv>
         <refname>princomp</refname>
         <refpurpose>主成分解析</refpurpose>
+        <refpurpose>This function is obsolete. Please use <link linkend="pca">pca</link> instead.</refpurpose>
     </refnamediv>
     <refsynopsisdiv>
         <title>呼び出し手順</title>
-        <synopsis>[facpr,comprinc,lambda,tsquare] = princomp(x,eco)</synopsis>
+        <synopsis>[facpr,comprinc,lambda,tsquare, explained, mu] = princomp(x,eco)</synopsis>
     </refsynopsisdiv>
     <refsection>
         <title>パラメータ</title>
@@ -83,6 +84,24 @@
                     </para>
                 </listitem>
             </varlistentry>
+            <varlistentry>
+                <term>explained</term>
+                <listitem>
+                    <para>
+                        a column vector of length "number of components". The percentage of variance explained by 
+                        each principal component.
+                    </para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>mu</term>
+                <listitem>
+                    <para>
+                        a row vector of length <literal>p</literal>. The estimated mean of each variable of 
+                        <literal>x</literal>.
+                    </para>
+                </listitem>
+            </varlistentry>
         </variablelist>
     </refsection>
     <refsection>
@@ -117,6 +136,11 @@
 a=rand(100,10,'n');
 [facpr,comprinc,lambda,tsquare] = princomp(a);
  ]]></programlisting>
+ <programlisting role="example"><![CDATA[
+    x = [1 2 1;2 1 3; 3 2 3]
+    [facpr, comprinc, lambda, tsquare, explained, mu] = princomp(x, %t);
+    comprinc * facpr' + ones(3, 1) * mu // == x
+     ]]></programlisting>
     </refsection>
     <refsection role="see also">
         <title>参照</title>
@@ -131,8 +155,25 @@ a=rand(100,10,'n');
     </refsection>
     <refsection>
         <title>参考文献</title>
-        <para>Saporta, Gilbert, Probabilites,  Analyse des
-            Donnees et Statistique, Editions Technip, Paris, 1990.
+        <para>Saporta, Gilbert, Probabilités, Analyse des
+            Données et Statistique, Editions Technip, Paris, 1990.
         </para>
+    </refsection>
+    <refsection>
+        <title>History</title>
+        <revhistory>
+            <revision>
+                <revnumber>2024.1.0</revnumber>
+                <revdescription><literal>princomp</literal> now returns the percentage of the variance explained by each principal component and
+                    the estimated mean of each variable of x.
+                </revdescription>
+            </revision>
+            <revision>
+                <revnumber>2025.0.0</revnumber>
+                <revremark>
+                    Tagged obsolete and will be removed in Scilab 2026.0.0.
+                </revremark>
+            </revision>
+        </revhistory>
     </refsection>
 </refentry>

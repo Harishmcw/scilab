@@ -48,9 +48,6 @@ ELEMENTARY_FUNCTIONS_IMPEXP DCOEFF_struct C2F(dcoeff);
 
 #endif
 
-static double spdblExpmC[41] = {0};
-static double sdblExpmN = 0;
-
 /*--------------------------------------------------------------------------*/
 void vSwitchVal(double *_pdblVal, int _iPos1, int _iPos2);
 
@@ -59,7 +56,7 @@ void vExchangeVal(  double *_pdblScale, double *_pdblVal,
                     int _iStart2, int _iEnd2,
                     int _iSize, int _iCoord1, int _iCoord2);
 
-int dexpms(int _iLeadDim, int _iSize, double *_pdblVal, double *_pdblReturn);
+ELEMENTARY_FUNCTIONS_IMPEXP int dexpms(int _iLeadDim, int _iSize, double* _pdblVal, double* _pdblReturn);
 
 int dbalancs(   int _iRows, int _iSize, double *_pdblVal,
                 int *_piLow, int *_piHigh, double *_pdblScale);
