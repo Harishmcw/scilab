@@ -18,14 +18,17 @@ if not exist %LOG_PATH% mkdir %LOG_PATH%
 REM checkout pre-requirements
 REM Try with custom build for this commit or tag
 move /Y prerequirements-%SCI_VERSION_STRING%-windows_x64.zip prereq.zip
+set OVERRIDE_THIRDPARTY=%ERRORLEVEL%
 IF %ERRORLEVEL% NEQ 0 (
     REM custom build for this branch
 	copy prerequirements-scilab-branch-%BRANCH%.bin.%ARCH%.tar.xz prereq.zip
+    set OVERRIDE_THIRDPARTY=%ERRORLEVEL%
 )
 IF %ERRORLEVEL% NEQ 0 (
     REM failed, use the MR branch one
     curl.exe -Lk -o prereq.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-%CI_MERGE_REQUEST_SOURCE_BRANCH_NAME%-windows_x64.zip
     unzip.exe -qt prereq.zip
+    set OVERRIDE_THIRDPARTY=%ERRORLEVEL%
 )
 IF %ERRORLEVEL% NEQ 0 (
     REM failed, use the target branch
@@ -48,7 +51,8 @@ REM display svn revision
 type scilab\svn-info.txt
 IF %ERRORLEVEL% NEQ 0 exit 1
 
-REM patch thirdparty JARs on WIP Merge-Request
+REM patch thirdparty JARs on WIP Merge-Request, without pre-requirements modification
+if %OVERRIDE_THIRDPARTY% NEQ 0 (
 curl.exe -Lk -o thirdparty.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-%CI_MERGE_REQUEST_SOURCE_BRANCH_NAME%.zip
 unzip.exe -qt thirdparty.zip
 IF %ERRORLEVEL% NEQ 0 (
@@ -59,6 +63,7 @@ IF %ERRORLEVEL% EQU 0 (
     rd /s /q scilab\thirdparty\
     mkdir scilab\thirdparty\
     unzip.exe -o thirdparty.zip -d scilab\thirdparty\
+)
 )
 
 REM Define environment variables if not defined

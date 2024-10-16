@@ -39,7 +39,6 @@ create_folders() {
     mkdir -p "$INSTALLROOTDIR/thirdparty"
     mkdir -p "$INSTALLROOTDIR/lib"
     mkdir -p "$INSTALLROOTDIR/lib/thirdparty"
-    mkdir -p "$INSTALLROOTDIR/lib/thirdparty/jcef"
     mkdir -p "$INSTALLROOTDIR/include"
     mkdir -p "$INSTALLROOTDIR/modules"
     mkdir -p "$INSTALLUSRDIR"
