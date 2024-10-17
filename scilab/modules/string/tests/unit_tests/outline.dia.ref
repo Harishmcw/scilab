@@ -422,7 +422,7 @@ Hello world
   font_style = 6
   font_size = 1
   font_color = -1
-  fractional_font = "off"
+  fractional_font = "on"
   
   isoview = "off"
   cube_scaling = "off"
@@ -493,7 +493,7 @@ Hello world
   font_style = 6
   font_size = 1
   font_color = -1
-  fractional_font = "off"
+  fractional_font = "on"
   
   isoview = "off"
   cube_scaling = "off"

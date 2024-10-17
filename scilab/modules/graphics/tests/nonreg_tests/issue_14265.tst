@@ -1,18 +1,18 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2013 - Scilab Enterprises - Charlotte HECQUET
+// Copyright (C) 2024 - Dassault Systemes S.E. - Cédric Delamarre
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
 //
-// <-- TEST WITH GRAPHIC -->
-//
-// <-- Non-regression test for bug 12143 -->
+// <-- Non-regression test for bug 14265 -->
 //
 // <-- GitLab URL -->
-// https://gitlab.com/scilab/scilab/-/issues/12143
+// https://gitlab.com/scilab/scilab/-/issues/14265
 //
 // <-- Short Description -->
-// "stop entity picker" (ged(11)) returns error 4
-assert_checktrue(execstr("ged(11)", "errcatch") == 0);
-close;
+// Display properties instead of the function
+// when inserting in gcf()
+
+gcf().info_message = "Non-regression test for bug 14265."
+figure().info_message = "Non-regression test for bug 14265."
