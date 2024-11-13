@@ -1,18 +1,23 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2010 - DIGITEO - Allan CORNET
+// Copyright (C) 2024 - 3DS - Antoine ELIAS
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
-//
-// <-- Non-regression test for bug 5222 -->
+
+// <-- CLI SHELL MODE -->
+// <-- NO CHECK REF -->
+
+// <-- Non-regression test for bug 17274 -->
 //
 // <-- GitLab URL -->
-// https://gitlab.com/scilab/scilab/-/issues/5222
+// https://gitlab.com/scilab/scilab/-/issues/17274
 //
 // <-- Short Description -->
-// help command can generate a "critical exception".
-for i = 1:100
-    ierr = execstr("help numderivative","errcatch");
-    if ierr <> 0 then bugmes();quit;end
-end
+// toJSON creates "\/" string in place of "/"
+
+txt = "{""burn_rate_units"": ""m/s""}";
+st = fromJSON(txt);
+json = toJSON(st);
+assert_checkequal(json, txt)
+
