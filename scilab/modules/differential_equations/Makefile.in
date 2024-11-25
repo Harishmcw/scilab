@@ -257,6 +257,7 @@ am__objects_4 = sci_gateway/fortran/Ex-impl.lo \
 	sci_gateway/fortran/Ex-int2d.lo \
 	sci_gateway/fortran/Ex-int3d.lo sci_gateway/fortran/Ex-intg.lo \
 	sci_gateway/fortran/Ex-dasrt.lo \
+	sci_gateway/fortran/Ex-daskr.lo \
 	sci_gateway/fortran/Ex-dassl.lo \
 	sci_gateway/fortran/Ex-bvode.lo
 am__objects_5 = sci_gateway/cpp/libscidifferential_equations_la-differential_equations_gw.lo \
@@ -1033,6 +1034,7 @@ GATEWAY_FORTRAN_SOURCES = \
     sci_gateway/fortran/Ex-int3d.f \
     sci_gateway/fortran/Ex-intg.f \
     sci_gateway/fortran/Ex-dasrt.f \
+    sci_gateway/fortran/Ex-daskr.f \
     sci_gateway/fortran/Ex-dassl.f \
     sci_gateway/fortran/Ex-bvode.f
 
@@ -1663,6 +1665,8 @@ sci_gateway/fortran/Ex-int3d.lo: sci_gateway/fortran/$(am__dirstamp) \
 sci_gateway/fortran/Ex-intg.lo: sci_gateway/fortran/$(am__dirstamp) \
 	sci_gateway/fortran/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/fortran/Ex-dasrt.lo: sci_gateway/fortran/$(am__dirstamp) \
+	sci_gateway/fortran/$(DEPDIR)/$(am__dirstamp)
+sci_gateway/fortran/Ex-daskr.lo: sci_gateway/fortran/$(am__dirstamp) \
 	sci_gateway/fortran/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/fortran/Ex-dassl.lo: sci_gateway/fortran/$(am__dirstamp) \
 	sci_gateway/fortran/$(DEPDIR)/$(am__dirstamp)
@@ -4221,13 +4225,14 @@ install-data-local:
 	for dir in $(TESTS_DIR) $(TESTS_DIREXT) ; do \
 	  if test -d $(srcdir)/$$dir/; then \
 	    $(mkinstalldirs) $(DESTDIR)$(pkgmacrosdir)/$$dir && \
-		  for file in `find $(srcdir)/$$dir | sed "s|^$(srcdir)/$$dir||" 2>/dev/null`; do \
+		  find $(srcdir)/$$dir -print0 | sed -z "s|^$(srcdir)/$$dir||" 2>/dev/null | \
+		  while IFS= read -r -d '' file; do \
 		    if test -d "$(srcdir)/$$dir/$$file"; then \
 			  echo $(mkinstalldirs) $(DESTDIR)$(pkgmacrosdir)/$$dir/$$file; \
 			  $(mkinstalldirs) "$(DESTDIR)$(pkgmacrosdir)/$$dir/$$file"; \
 		    else \
-		      echo "$(INSTALL_DATA) $(srcdir)/$$dir/$$file $(DESTDIR)$(pkgmacrosdir)/`dirname $$dir/$$file`" ; \
-	    	  $(INSTALL_DATA) "$(srcdir)/$$dir/$$file" "$(DESTDIR)$(pkgmacrosdir)/`dirname $$dir/$$file`" ; \
+		      echo "$(INSTALL_DATA) $(srcdir)/$$dir/$$file $(DESTDIR)$(pkgmacrosdir)/$$(dirname "$$dir/$$file")" ; \
+	    	  $(INSTALL_DATA) "$(srcdir)/$$dir/$$file" "$(DESTDIR)$(pkgmacrosdir)/$$(dirname "$$dir/$$file")" ; \
 		    fi \
 		  done; \
 	  fi; \

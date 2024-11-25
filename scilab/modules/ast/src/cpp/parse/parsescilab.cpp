@@ -4847,7 +4847,7 @@ yyreduce:
     break;
 
   case 299: /* argumentsDeclarations: argumentsDeclarations argumentDeclaration lineEnd  */
-                                                        { 
+                                                        {
         (yyval.t_arguments_exp)->getExps().push_back((yyvsp[-1].t_argument_dec));
         (yyval.t_arguments_exp) = (yyvsp[-2].t_arguments_exp);
         print_rules("argumentsDeclarations", "argumentsDeclarations EOL argumentDeclaration EOL");
@@ -4855,7 +4855,7 @@ yyreduce:
     break;
 
   case 300: /* argumentsDeclarations: argumentsDeclarations "line comment" "end of line"  */
-                                                        { 
+                                                        {
         (yyval.t_arguments_exp)->getExps().push_back(new ast::CommentExp((yylsp[-1]), (yyvsp[-1].comment)));
         (yyval.t_arguments_exp) = (yyvsp[-2].t_arguments_exp);
         print_rules("argumentsDeclarations", "argumentsDeclarations EOL argumentDeclaration EOL");
@@ -4863,24 +4863,24 @@ yyreduce:
     break;
 
   case 301: /* argumentsDeclarations: argumentDeclaration lineEnd  */
-                                                        { 
+                                                        {
         ast::exps_t* tmp = new ast::exps_t;
         tmp->push_back((yyvsp[-1].t_argument_dec));
-        (yyval.t_arguments_exp) = new ast::ArgumentsExp((yyloc), *tmp); 
+        (yyval.t_arguments_exp) = new ast::ArgumentsExp((yyloc), *tmp);
         print_rules("argumentsDeclarations", "argumentDeclaration EOL");
     }
     break;
 
   case 302: /* argumentsDeclarations: "line comment" "end of line"  */
-                                                        { 
+                                                        {
         ast::exps_t* tmp = new ast::exps_t;
         tmp->push_back(new ast::CommentExp((yylsp[-1]), (yyvsp[-1].comment)));
-        (yyval.t_arguments_exp) = new ast::ArgumentsExp((yyloc), *tmp); 
+        (yyval.t_arguments_exp) = new ast::ArgumentsExp((yyloc), *tmp);
     }
     break;
 
   case 303: /* argumentDeclaration: argumentName argumentDimension argumentValidators argumentDefaultValue  */
-                                                                                 { 
+                                                                                 {
     (yyval.t_argument_dec) = new ast::ArgumentDec((yyloc),
                                 *(yyvsp[-3].t_exp),
                                 *(yyvsp[-2].t_exp),
@@ -4892,7 +4892,7 @@ yyreduce:
     break;
 
   case 304: /* argumentDeclaration: argumentName argumentDimension "identifier" argumentValidators argumentDefaultValue  */
-                                                                                  { 
+                                                                                  {
     (yyval.t_argument_dec) = new ast::ArgumentDec((yyloc),
                                 *(yyvsp[-4].t_exp),
                                 *(yyvsp[-3].t_exp),

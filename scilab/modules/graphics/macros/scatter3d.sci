@@ -121,7 +121,7 @@ function varargout = scatter3d(varargin)
     // "markeredgecolor" "markerforeground" "markerbackgroundcolor"
     // "thickness" "linewidth"
     // Markers Text styles (available)
-    properties = ["marker" "markerstyle" "markstyle" ..
+    props = ["marker" "markerstyle" "markstyle" ..
                   "markerfacecolor" "markerbackground" ..
                   "markeredgecolor" "markerforeground" ..
                   "thickness" "linewidth" "datatips"];
@@ -171,7 +171,7 @@ function varargout = scatter3d(varargin)
                        varargin(1) = null()
                        continue
                    end
-                   if or(v==properties)
+                   if or(v==props)
                        step = 5
                        continue
                    end
@@ -324,7 +324,7 @@ function varargout = scatter3d(varargin)
             msg = _("%s: Argument #%d: Scalar (1 element) expected.\n");
             error(msprintf(msg, fname, iarg));
         end
-        if ~or(convstr(v)==properties)
+        if ~or(convstr(v)==props)
             msg = _("%s: Argument #%d: Unknown property name ''%s''.\n");
             error(msprintf(msg, fname, iarg, v));
         end
@@ -459,13 +459,10 @@ function varargout = scatter3d(varargin)
     f.immediate_drawing = "off";
 
     if isempty(Z) then
-        plot(axesHandle, X,Y);
-        currentEntity = gce();
-        polyLine = currentEntity.children;
+        polyLine = plot(axesHandle, X,Y);
     else
         set("current_axes", axesHandle);
-        param3d(X,Y,Z);
-        polyLine = gce();
+        polyLine = param3d(X,Y,Z);
     end
 
     if polyLine.Type <> "Polyline" then
