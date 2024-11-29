@@ -14,53 +14,52 @@
  *
  */
 
-#include <cstdio>
-#include <cmath>
-#include <memory>
-#include <iostream>
-#include <sstream>
 #include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <iostream>
+#include <memory>
+#include <sstream>
 
 #include "UTF8.hxx"
+#include "argumentvisitor.hxx"
 #include "configvariable.hxx"
 #include "context.hxx"
+#include "double.hxx"
 #include "filemanager.hxx"
+#include "int.hxx"
 #include "list.hxx"
 #include "listinsert.hxx"
 #include "macro.hxx"
-#include "string.hxx"
-#include "int.hxx"
-#include "double.hxx"
+#include "macrovarvisitor.hxx"
+#include "mlist.hxx"
+#include "parser.hxx"
 #include "runvisitor.hxx"
 #include "scilabWrite.hxx"
 #include "serializervisitor.hxx"
+#include "string.hxx"
 #include "symbol.hxx"
-#include "parser.hxx"
-#include "types_comparison_eq.hxx"
-#include "types_comparison_ne.hxx"
-#include "types_comparison_lt_le_gt_ge.hxx"
-#include "user.hxx"
-#include "mlist.hxx"
 #include "tlist.hxx"
-#include "argumentvisitor.hxx"
-#include "macrovarvisitor.hxx"
+#include "types_comparison_eq.hxx"
+#include "types_comparison_lt_le_gt_ge.hxx"
+#include "types_comparison_ne.hxx"
+#include "user.hxx"
 
 extern "C"
 {
+#include "FileExist.h"
 #include "Scierror.h"
+#include "Sciwarning.h"
+#include "expandPathVariable.h"
+#include "graphicObjectProperties.h"
+#include "hasHandleType.h"
+#include "hasUIControlStyle.h"
+#include "isdir.h"
 #include "localization.h"
 #include "os_string.h"
 #include "sci_malloc.h"
 #include "sciprint.h"
-#include "Sciwarning.h"
-#include "graphicObjectProperties.h"
-#include "hasUIControlStyle.h"
-#include "hasHandleType.h"
-#include "FileExist.h"
-#include "isdir.h"
-#include "expandPathVariable.h"
 }
-
 
 bool mustBeDouble(types::InternalType* x) { return x->isDouble(); }
 bool mustBeString(types::InternalType* x) { return x->isString(); }
@@ -89,27 +88,28 @@ bool mustBeMacro(types::InternalType* x) { return x->isMacro() || x->isMacroFile
 bool mustBeSparse(types::InternalType* x) { return x->isSparse(); }
 bool mustBeBoolSparse(types::InternalType* x) { return x->isSparseBool(); }
 bool mustBeImplicitList(types::InternalType* x) { return x->isImplicitList(); }
-template<int go> bool mustBeHandleType(types::InternalType* x) { return x->isHandle() && hasHandleType(x->getAs<types::GraphicHandle>()->get()[0], go); }
-template<int go> bool mustBeUIControlStyle(types::InternalType* x) { return mustBeHandleType<__GO_UICONTROL__>(x) && hasUIControlStyle(x->getAs<types::GraphicHandle>()->get()[0], go); }
+template<int go>
+bool mustBeHandleType(types::InternalType* x) { return x->isHandle() && hasHandleType(x->getAs<types::GraphicHandle>()->get()[0], go); }
+template<int go>
+bool mustBeUIControlStyle(types::InternalType* x) { return mustBeHandleType<__GO_UICONTROL__>(x) && hasUIControlStyle(x->getAs<types::GraphicHandle>()->get()[0], go); }
 
 std::map<std::wstring, std::function<bool(types::InternalType*)>> typeValidator = {
-    {L"double", mustBeDouble}, {L"constant", mustBeDouble}, {L"bool", mustBeBool}, {L"boolean", mustBeBool}, {L"string", mustBeString}, {L"int", mustBeInt},
-    {L"int8", mustBeInt8}, {L"uint8", mustBeUInt8}, {L"int16", mustBeInt16}, {L"uint16", mustBeUInt16}, {L"int32", mustBeInt32}, {L"uint32", mustBeUInt32},
-    {L"int64", mustBeInt64}, {L"uint64", mustBeUInt64}, {L"poly", mustBePoly}, {L"polynomial", mustBePoly}, {L"list", mustBeList}, {L"tlist", mustBeTList},
-    {L"mlist", mustBeMList}, {L"pointer", mustBePointer}, {L"handle", mustBeHandle}, {L"struct", mustBeStruct}, {L"st", mustBeStruct}, {L"cell", mustBeCell}, 
-    {L"library", mustBeLib}, {L"lib", mustBeLib}, {L"function", mustBeFunction}, {L"builtin", mustBeBuiltin}, {L"gateway", mustBeBuiltin}, {L"macro", mustBeMacro}, 
-    {L"sparse", mustBeSparse}, {L"booleansparse", mustBeBoolSparse}, {L"boolsparse", mustBeBoolSparse}, {L"implicitlist", mustBeImplicitList}, {L"range", mustBeImplicitList}, 
-    {L"axes", mustBeHandleType<__GO_AXES__>}, {L"axis", mustBeHandleType<__GO_AXIS__>}, {L"champ", mustBeHandleType<__GO_CHAMP__>}, {L"compound", mustBeHandleType<__GO_COMPOUND__>},
-    {L"fac3d", mustBeHandleType<__GO_FAC3D__>}, {L"fec", mustBeHandleType<__GO_FEC__>}, {L"figure", mustBeHandleType<__GO_FIGURE__>},  {L"grayplot", mustBeHandleType<__GO_GRAYPLOT__>}, 
-    {L"label", mustBeHandleType<__GO_LABEL__>}, {L"legend", mustBeHandleType<__GO_LEGEND__>}, {L"matplot", mustBeHandleType<__GO_MATPLOT__>}, {L"plot3d", mustBeHandleType<__GO_PLOT3D__>}, 
-    {L"polyline", mustBeHandleType<__GO_POLYLINE__>}, {L"rect", mustBeHandleType<__GO_RECTANGLE__>}, {L"segs", mustBeHandleType<__GO_SEGS__>}, /*{L"text", mustBeHandleType<__GO_TEXT__>},*/ 
-    {L"uicontrol", mustBeHandleType<__GO_UICONTROL__>}, {L"uimenu", mustBeHandleType<__GO_UIMENU__>}, 
-    {L"checkbox", mustBeUIControlStyle<__GO_UI_CHECKBOX__>}, {L"edit", mustBeUIControlStyle<__GO_UI_EDIT__>}, {L"spinner", mustBeUIControlStyle<__GO_UI_SPINNER__>}, 
-    {L"frame", mustBeUIControlStyle<__GO_UI_FRAME__>}, {L"image", mustBeUIControlStyle<__GO_UI_IMAGE__>}, {L"listbox", mustBeUIControlStyle<__GO_UI_LISTBOX__>}, 
-    {L"popupmenu", mustBeUIControlStyle<__GO_UI_POPUPMENU__>}, {L"pushbutton", mustBeUIControlStyle<__GO_UI_PUSHBUTTON__>}, {L"radiobutton", mustBeUIControlStyle<__GO_UI_RADIOBUTTON__>}, 
-    {L"slider", mustBeUIControlStyle<__GO_UI_SLIDER__>}, {L"text", mustBeUIControlStyle<__GO_UI_TEXT__>}, {L"layer", mustBeUIControlStyle<__GO_UI_LAYER__>}, 
-    {L"tab", mustBeUIControlStyle<__GO_UI_TAB__>}
-};
+    {L"double", mustBeDouble}, {L"constant", mustBeDouble}, {L"bool", mustBeBool}, {L"boolean", mustBeBool}, {L"string", mustBeString}, {L"int", mustBeInt}, {L"int8", mustBeInt8}, {L"uint8", mustBeUInt8}, {L"int16", mustBeInt16}, {L"uint16", mustBeUInt16}, {L"int32", mustBeInt32}, {L"uint32", mustBeUInt32}, {L"int64", mustBeInt64}, {L"uint64", mustBeUInt64}, {L"poly", mustBePoly}, {L"polynomial", mustBePoly}, {L"list", mustBeList}, {L"tlist", mustBeTList}, {L"mlist", mustBeMList}, {L"pointer", mustBePointer}, {L"handle", mustBeHandle}, {L"struct", mustBeStruct}, {L"st", mustBeStruct}, {L"cell", mustBeCell}, {L"library", mustBeLib}, {L"lib", mustBeLib}, {L"function", mustBeFunction}, {L"builtin", mustBeBuiltin}, {L"gateway", mustBeBuiltin}, {L"macro", mustBeMacro}, {L"sparse", mustBeSparse}, {L"booleansparse", mustBeBoolSparse}, {L"boolsparse", mustBeBoolSparse}, {L"implicitlist", mustBeImplicitList}, {L"range", mustBeImplicitList}, {L"axes", mustBeHandleType<__GO_AXES__>}, {L"axis", mustBeHandleType<__GO_AXIS__>}, {L"champ", mustBeHandleType<__GO_CHAMP__>}, {L"compound", mustBeHandleType<__GO_COMPOUND__>}, {L"fac3d", mustBeHandleType<__GO_FAC3D__>}, {L"fec", mustBeHandleType<__GO_FEC__>}, {L"figure", mustBeHandleType<__GO_FIGURE__>}, {L"grayplot", mustBeHandleType<__GO_GRAYPLOT__>}, {L"label", mustBeHandleType<__GO_LABEL__>}, {L"legend", mustBeHandleType<__GO_LEGEND__>}, {L"matplot", mustBeHandleType<__GO_MATPLOT__>}, {L"plot3d", mustBeHandleType<__GO_PLOT3D__>}, {L"polyline", mustBeHandleType<__GO_POLYLINE__>}, {L"rect", mustBeHandleType<__GO_RECTANGLE__>}, {L"segs", mustBeHandleType<__GO_SEGS__>}, /*{L"text", mustBeHandleType<__GO_TEXT__>},*/
+    {L"uicontrol", mustBeHandleType<__GO_UICONTROL__>},
+    {L"uimenu", mustBeHandleType<__GO_UIMENU__>},
+    {L"checkbox", mustBeUIControlStyle<__GO_UI_CHECKBOX__>},
+    {L"edit", mustBeUIControlStyle<__GO_UI_EDIT__>},
+    {L"spinner", mustBeUIControlStyle<__GO_UI_SPINNER__>},
+    {L"frame", mustBeUIControlStyle<__GO_UI_FRAME__>},
+    {L"image", mustBeUIControlStyle<__GO_UI_IMAGE__>},
+    {L"listbox", mustBeUIControlStyle<__GO_UI_LISTBOX__>},
+    {L"popupmenu", mustBeUIControlStyle<__GO_UI_POPUPMENU__>},
+    {L"pushbutton", mustBeUIControlStyle<__GO_UI_PUSHBUTTON__>},
+    {L"radiobutton", mustBeUIControlStyle<__GO_UI_RADIOBUTTON__>},
+    {L"slider", mustBeUIControlStyle<__GO_UI_SLIDER__>},
+    {L"text", mustBeUIControlStyle<__GO_UI_TEXT__>},
+    {L"layer", mustBeUIControlStyle<__GO_UI_LAYER__>},
+    {L"tab", mustBeUIControlStyle<__GO_UI_TAB__>}};
 
 static types::InternalType* callComparison(std::function<types::InternalType*(types::InternalType*, types::InternalType*)> cmp, ast::OpExp::Oper oper, types::InternalType* x, types::InternalType* y)
 {
@@ -303,7 +303,7 @@ types::InternalType* toBool(types::InternalType* val, const std::wstring& name)
     }
 }
 
-template <class T>
+template<class T>
 types::String* toStringNum(T* in)
 {
     types::String* s = new types::String(in->getDims(), in->getDimsArray());
@@ -416,9 +416,7 @@ std::map<std::wstring, std::function<types::InternalType*(types::InternalType*, 
     {L"uint64", toInt<types::UInt64>},
     {L"bool", toBool},
     {L"boolean", toBool},
-    {L"string", toString}
-};
-
+    {L"string", toString}};
 
 bool andBool(types::InternalType* ret)
 {
@@ -482,7 +480,7 @@ int mustBeNonpositive(types::typed_list& x)
 
 int mustBeNonnegative(types::typed_list& x)
 {
-    types::InternalType* tmp2 = callComparison(GenericGreaterEqual, ast::OpExp::Oper::ge, x[0], new types::Double(0)); 
+    types::InternalType* tmp2 = callComparison(GenericGreaterEqual, ast::OpExp::Oper::ge, x[0], new types::Double(0));
     if (tmp2)
     {
         bool res = andBool(tmp2);
@@ -788,7 +786,7 @@ int mustBeSquare(types::typed_list& x)
     {
         return 1;
     }
-    
+
     types::GenericType* gt = x[0]->getAs<types::GenericType>();
 
     if (gt->isDouble() && gt->getAs<types::Double>()->isEmpty())
@@ -816,7 +814,7 @@ int mustBeSquare(types::typed_list& x)
 
 int mustBeInRange(types::typed_list& x)
 {
-    #define checkFunc(name) [](types::InternalType* x1, types::InternalType* x2) { return name(x1, x2); }
+#define checkFunc(name) [](types::InternalType* x1, types::InternalType* x2) { return name(x1, x2); }
     typedef std::function<types::InternalType*(types::InternalType*, types::InternalType*)> checker;
     checker checkLeft = checkFunc(GenericGreaterEqual);
     checker checkRight = checkFunc(GenericLessEqual);
@@ -1050,8 +1048,7 @@ std::map<std::wstring, std::tuple<std::function<int(types::typed_list&)>, std::v
     {L"mustBeValidVariableName", {mustBeValidVariableName, {1}}},
     {L"mustBeEqualDims", {mustBeEqualDims, {2, 3}}},
     {L"mustBeSameType", {mustBeSameType, {2}}},
-    {L"mustBeEqualDimsOrScalar", {mustBeEqualDimsOrScalar, {-1}}}
-};
+    {L"mustBeEqualDimsOrScalar", {mustBeEqualDimsOrScalar, {-1}}}};
 
 std::map<std::wstring, std::tuple<std::string, int>> errorValidators = {
     {L"mustBePositive", {"%s: Wrong value for input argument #%d: Positive numbers expected.\n", 2}},
@@ -1225,7 +1222,8 @@ types::InternalType* expandvar(types::InternalType* x, const std::vector<std::tu
         if (convertDims.size() != 0)
         {
             int size = 1;
-            std::for_each(convertDims.begin(), convertDims.end(), [&size](int v) { size *= v; });
+            std::for_each(convertDims.begin(), convertDims.end(), [&size](int v)
+                          { size *= v; });
 
             if (size != 1)
             {
@@ -1405,7 +1403,7 @@ std::wstring dims2str(const std::vector<std::tuple<std::vector<int>, symbol::Var
 namespace types
 {
 Macro::Macro(std::vector<symbol::Variable*>& _inputArgs, ast::SeqExp& _body, const std::wstring& _stModule, std::unordered_map<std::wstring, types::InternalType*> captured) : Callable(),
-    m_inputArgs(&_inputArgs), m_body(_body.clone()), m_isLambda(true), m_outputArgs(nullptr),
+    m_inputArgs(&_inputArgs), m_body(_body.clone()), m_isLambda(true), m_outputArgs(nullptr), parent(nullptr),
     m_Nargin(symbol::Context::getInstance()->getOrCreate(symbol::Symbol(L"nargin"))),
     m_Nargout(symbol::Context::getInstance()->getOrCreate(symbol::Symbol(L"nargout"))),
     m_Varargin(symbol::Context::getInstance()->getOrCreate(symbol::Symbol(L"varargin"))),
@@ -1430,7 +1428,7 @@ Macro::Macro(std::vector<symbol::Variable*>& _inputArgs, ast::SeqExp& _body, con
 
     for (auto&& c : m_captured)
     {
-        c.second->IncreaseRef();//protect loaded variable
+        c.second->IncreaseRef(); // protect loaded variable
     }
 
     // external variables
@@ -1504,7 +1502,7 @@ Macro::Macro(std::vector<symbol::Variable*>& _inputArgs, ast::SeqExp& _body, con
 }
 
 Macro::Macro(const std::wstring& _stName, std::vector<symbol::Variable*>& _inputArgs, std::vector<symbol::Variable*>& _outputArgs, ast::SeqExp& _body, const std::wstring& _stModule) : Callable(),
-    m_inputArgs(&_inputArgs), m_outputArgs(&_outputArgs), m_body(_body.clone()), m_isLambda(false),
+    m_inputArgs(&_inputArgs), m_outputArgs(&_outputArgs), m_body(_body.clone()), m_isLambda(false), parent(nullptr),
     m_Nargin(symbol::Context::getInstance()->getOrCreate(symbol::Symbol(L"nargin"))),
     m_Nargout(symbol::Context::getInstance()->getOrCreate(symbol::Symbol(L"nargout"))),
     m_Varargin(symbol::Context::getInstance()->getOrCreate(symbol::Symbol(L"varargin"))),
@@ -1568,6 +1566,11 @@ void Macro::cleanCall(symbol::Context* pContext, int oldPromptMode)
     ConfigVariable::setPromptMode(oldPromptMode);
     // close the current scope
     pContext->scope_end();
+    if (parent != nullptr)
+    {
+        parent->DecreaseRef();
+    }
+
     ConfigVariable::macroFirstLine_end();
 }
 
@@ -1667,6 +1670,11 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
 
     // open a new scope
     pContext->scope_begin();
+    if (parent != nullptr)
+    {
+        parent->IncreaseRef(); // protect it
+        pContext->put(symbol::Symbol(L"this"), parent);
+    }
     // store the line number where is stored this macro in file.
     ConfigVariable::macroFirstLine_begin(getFirstLine());
 
@@ -1736,6 +1744,10 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
         }
 
         pContext->scope_end();
+        if (parent != nullptr)
+        {
+            parent->DecreaseRef();
+        }
         ConfigVariable::fillWhereError(getBody()->getLocation());
         ConfigVariable::macroFirstLine_end();
         return Callable::Error;
@@ -1759,6 +1771,11 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
         {
             Scierror(999, _("%s: Named argument are not compatible with arguments block.\n"), scilab::UTF8::toUTF8(m_wstName).data());
             pContext->scope_end();
+            if (parent != nullptr)
+            {
+                parent->DecreaseRef();
+            }
+
             ConfigVariable::fillWhereError(getBody()->getLocation());
             ConfigVariable::macroFirstLine_end();
             return Callable::Error;
@@ -1812,7 +1829,7 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
                 }
             }
 
-            //manage default_value of all inputs before everything else
+            // manage default_value of all inputs before everything else
             for (int i = 0; i < m_inputArgs->size(); ++i)
             {
                 std::wstring name = (*m_inputArgs)[i]->getSymbol().getName();
@@ -1944,9 +1961,14 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
         catch (const ast::InternalError& ie)
         {
             pContext->scope_end();
+            if (parent != nullptr)
+            {
+                parent->DecreaseRef();
+            }
+
             ConfigVariable::fillWhereError(ie.GetErrorLocation());
             ConfigVariable::macroFirstLine_end();
-            //return types::Function::Error;
+            // return types::Function::Error;
             throw ie;
         }
     }
@@ -2006,9 +2028,9 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
 
     if (isLambda())
     {
-        //add varargout in new context
-        //List* pL = new List();
-        //pContext->put(m_Varargout, pL);
+        // add varargout in new context
+        // List* pL = new List();
+        // pContext->put(m_Varargout, pL);
 
         for (auto&& c : m_captured)
         {
@@ -2179,7 +2201,7 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
     // close the current scope
     cleanCall(pContext, oldVal);
 
-    //reduce ref of outputs to case of in and out have same symbol
+    // reduce ref of outputs to case of in and out have same symbol
     for (typed_list::iterator i = out.begin(), end = out.end(); i != end; ++i)
     {
         (*i)->DecreaseRef();
@@ -2207,7 +2229,7 @@ int Macro::getNbOutputArgument(void)
 {
     if (isLambda())
     {
-        return -1;//will be manage later in call()
+        return -1; // will be manage later in call()
     }
 
     if (m_outputArgs->size() >= 1 && m_outputArgs->back()->getSymbol().getName() == L"varargout")
@@ -2325,14 +2347,16 @@ void Macro::updateArguments()
     bool bvarargin = false;
     for (auto&& e : m_body->getExps())
     {
-        if (e->isCommentExp()) continue;
+        if (e->isCommentExp())
+            continue;
 
         if (e->isArgumentsExp())
         {
-            for (int  i = 0; i < e->getExps().size(); ++i)
+            for (int i = 0; i < e->getExps().size(); ++i)
             {
                 ast::Exp* d = e->getExps()[i];
-                if (d->isCommentExp()) continue;
+                if (d->isCommentExp())
+                    continue;
 
                 ast::ArgumentDec* dec = d->getAs<ast::ArgumentDec>();
                 std::wstring name;
@@ -2389,7 +2413,7 @@ void Macro::updateArguments()
 
                 if (name == L"varargin")
                 {
-                    //check that there is no information !
+                    // check that there is no information !
                     if (dec->getArgumentDims()->getExps().size() != 0 ||
                         dec->getArgumentDefaultValue()->getExps().size() != 0 ||
                         dec->getArgumentType()->getExps().size() != 0 ||
@@ -2403,7 +2427,6 @@ void Macro::updateArguments()
                     bvarargin = true;
                     continue;
                 }
-
 
                 ARG arg;
                 arg.loc = d->getLocation();
@@ -2437,7 +2460,7 @@ void Macro::updateArguments()
                     else if (dim->isMatrixExp())
                     {
                         std::vector<int> d;
-                        //allow only one line matrix
+                        // allow only one line matrix
                         ast::MatrixExp* m = dim->getAs<ast::MatrixExp>();
                         if (m->getLines().size() != 1)
                         {
@@ -2474,8 +2497,10 @@ void Macro::updateArguments()
                 {
                     bool isStatic = checkStaticDims(dims);
 
-                    arg.dimsConvertor = [dims, isStatic](types::InternalType* x) { return checksize(x, dims, isStatic); };
-                    arg.dimsStr = [dims](){ return dims2str(dims); };
+                    arg.dimsConvertor = [dims, isStatic](types::InternalType* x)
+                    { return checksize(x, dims, isStatic); };
+                    arg.dimsStr = [dims]()
+                    { return dims2str(dims); };
                 }
 
                 // conversion
@@ -2492,7 +2517,8 @@ void Macro::updateArguments()
                     }
 
                     std::wstring callerName(m_wstName);
-                    argConv.convertor = [f, callerName](types::InternalType* x) { return f(x, callerName); };
+                    argConv.convertor = [f, callerName](types::InternalType* x)
+                    { return f(x, callerName); };
                     arg.convertors.push_back(argConv);
                 }
 
@@ -2543,7 +2569,7 @@ void Macro::updateArguments()
                         {
                             if (std::get<0>(args[k]) != -1)
                             {
-                                //never occur
+                                // never occur
                                 sciprint("arg != -1");
                                 argValidator.errorArgs.push_back("arg != -1");
                             }
@@ -2655,11 +2681,11 @@ void Macro::updateArguments()
                         auto args = errorArgs[name];
                         for (int k = 0; k < args.size(); ++k)
                         {
-                            
-                            if (std::get<0>(args[k]) != -1) //not a constant string
+
+                            if (std::get<0>(args[k]) != -1) // not a constant string
                             {
                                 types::InternalType* pIT = std::get<1>(argValidator.inputs[std::get<0>(args[k])]);
-                                if (pIT) //data from variable
+                                if (pIT) // data from variable
                                 {
                                     std::wostringstream ostr;
                                     std::wstring output;
@@ -2693,7 +2719,7 @@ void Macro::updateArguments()
 
                                     argValidator.errorArgs.push_back(scilab::UTF8::toUTF8(output));
                                 }
-                                else //use position of variable as message information
+                                else // use position of variable as message information
                                 {
                                     int pos = std::get<0>(argValidator.inputs[std::get<0>(args[k])]) + 1;
                                     argValidator.errorArgs.push_back(std::to_string(pos));
@@ -2710,7 +2736,7 @@ void Macro::updateArguments()
                 }
 
                 m_arguments[name] = arg;
-            } //for
+            } // for
 
             if (m_arguments.size() + (bvarargin ? 1 : 0) != m_inputArgs->size())
             {

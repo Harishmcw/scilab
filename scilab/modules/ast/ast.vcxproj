@@ -404,6 +404,7 @@ lib /DEF:"$(ProjectDir)functions_manager_import.def" /SUBSYSTEM:WINDOWS /MACHINE
     <ClInclude Include="includes\types\bool.hxx" />
     <ClInclude Include="includes\types\callable.hxx" />
     <ClInclude Include="includes\types\cell.hxx" />
+    <ClInclude Include="includes\types\classdef.hxx" />
     <ClInclude Include="includes\types\colon.hxx" />
     <ClInclude Include="includes\types\container.hxx" />
     <ClInclude Include="includes\types\cpp_gateway_prototype.hxx" />
@@ -427,6 +428,7 @@ lib /DEF:"$(ProjectDir)functions_manager_import.def" /SUBSYSTEM:WINDOWS /MACHINE
     <ClInclude Include="includes\types\macrofile.hxx" />
     <ClInclude Include="includes\types\matrixiterator.hxx" />
     <ClInclude Include="includes\types\mlist.hxx" />
+    <ClInclude Include="includes\types\object.hxx" />
     <ClInclude Include="includes\types\overload.hxx" />
     <ClInclude Include="includes\types\pointer.hxx" />
     <ClInclude Include="includes\types\polynom.hxx" />
@@ -507,6 +509,7 @@ lib /DEF:"$(ProjectDir)functions_manager_import.def" /SUBSYSTEM:WINDOWS /MACHINE
     <ClCompile Include="src\cpp\types\bool.cpp" />
     <ClCompile Include="src\cpp\types\callable.cpp" />
     <ClCompile Include="src\cpp\types\cell.cpp" />
+    <ClCompile Include="src\cpp\types\classdef.cpp" />
     <ClCompile Include="src\cpp\types\double.cpp" />
     <ClCompile Include="src\cpp\types\file.cpp" />
     <ClCompile Include="src\cpp\types\function.cpp" />
@@ -523,6 +526,7 @@ lib /DEF:"$(ProjectDir)functions_manager_import.def" /SUBSYSTEM:WINDOWS /MACHINE
     <ClCompile Include="src\cpp\types\macro.cpp" />
     <ClCompile Include="src\cpp\types\macrofile.cpp" />
     <ClCompile Include="src\cpp\types\mlist.cpp" />
+    <ClCompile Include="src\cpp\types\object.cpp" />
     <ClCompile Include="src\cpp\types\overload.cpp" />
     <ClCompile Include="src\cpp\types\polynom.cpp" />
     <ClCompile Include="src\cpp\types\singlepoly.cpp" />

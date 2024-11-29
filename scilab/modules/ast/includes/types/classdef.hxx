@@ -1,0 +1,101 @@
+/*
+ *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+ *  Copyright (C) 2024 - 3DS - Antoine ELIAS
+ *
+ * For more information, see the COPYING file which you should have received
+ * along with this program.
+ */
+
+#ifndef __CLASSDEF_HXX__
+#define __CLASSDEF_HXX__
+
+#include "callable.hxx"
+#include "function.hxx"
+#include "internal.hxx"
+#include <map>
+
+namespace types
+{
+class EXTERN_AST Classdef : public types::InternalType
+{
+  public:
+    Classdef(const std::wstring& name,
+             std::vector<std::wstring>& properties,
+             std::map<std::wstring, types::Callable*>& methods,
+             std::map<std::wstring, std::vector<types::InternalType*>> enumerations);
+
+    virtual ~Classdef();
+
+    ScilabType getType(void) { return ScilabClassdef; }
+    ScilabId getId(void) { return IdClassdef; }
+
+    bool isClassdef() { return true; }
+    bool toString(std::wostringstream& ostr)
+    {
+        if (properties.size() != 0)
+        {
+            ostr << name << L" with properties :" << std::endl;
+            for (auto&& p : properties)
+            {
+                ostr << "    " << p << std::endl;
+            }
+        }
+
+        if (methods.size() != 0)
+        {
+            ostr << name << L" with methods:" << std::endl;
+            for (auto&& m : methods)
+            {
+                ostr << "    " << m.first << std::endl;
+            }
+        }
+
+        if (enumerations.size() > 0)
+        {
+            ostr << name << L" with enumeration :" << std::endl;
+            for (auto&& e : enumerations)
+            {
+                ostr << "    " << e.first << std::endl;
+            }
+        }
+
+        return true;
+    }
+
+    virtual std::wstring getTypeStr() const override { return name; };
+    virtual std::wstring getShortTypeStr() const override { return name; }
+
+    InternalType* Classdef::clone(void)
+    {
+        return this;
+    }
+
+    std::wstring getName() { return name; }
+    std::vector<std::wstring> getProperties() { return properties; }
+
+    std::map<std::wstring, types::Callable*> getMethods() { return methods; }
+
+    types::Callable* getMethod(const std::wstring& method)
+    {
+        auto value = methods.find(method);
+        return value != methods.end() ? value->second : nullptr;
+    }
+
+    bool isInvokable() const
+    {
+        return true;
+    }
+
+    bool invoke(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e);
+    bool extract(const std::wstring& name, InternalType*& out);
+
+  private:
+    std::wstring name;
+    std::vector<std::wstring> properties;
+    std::map<std::wstring, types::Callable*> methods;
+    std::map<std::wstring, std::vector<types::InternalType*>> enumerations;
+    std::map<std::wstring, InternalType*> instances;
+};
+} // namespace types
+
+#endif /* __CLASSDEF_HXX__ */

@@ -201,11 +201,19 @@ types::InternalType* Context::get(const Variable* _var)
     types::InternalType* pIT = _var->get();
     if (pIT == NULL)
     {
-        //look in libraries
-        pIT = libraries.get(_var->getSymbol(), SCOPE_ALL);
-        if (pIT && pIT->isLibrary() == false)
+        auto f = classes.find(_var->getSymbol());
+        if (f != classes.end())
         {
-            put((Variable*)_var, pIT);
+            pIT = f->second;
+        }
+        else
+        {
+            // look in libraries
+            pIT = libraries.get(_var->getSymbol(), SCOPE_ALL);
+            if (pIT && pIT->isLibrary() == false)
+            {
+                put((Variable*)_var, pIT);
+            }
         }
     }
 
@@ -236,8 +244,16 @@ types::InternalType* Context::get(const Symbol& _key, int _iLevel)
         pIT = variables.get(_key, _iLevel);
         if (pIT == NULL)
         {
-            //find in libraries
-            pIT = libraries.get(_key, _iLevel);
+            auto f = classes.find(_key);
+            if (f != classes.end())
+            {
+                pIT = f->second;
+            }
+            else
+            {
+                // find in libraries
+                pIT = libraries.get(_key, _iLevel);
+            }
         }
     }
     return pIT;
@@ -374,6 +390,15 @@ bool Context::put(const Symbol& _key, types::InternalType* _pIT)
 
     return put(var, _pIT);
 }
+
+bool Context::addClassdef(types::Classdef* c)
+{
+    Symbol s = Symbol(c->getName());
+    c->IncreaseRef();
+    classes[s] = c;
+    return true;
+}
+
 
 bool Context::remove(const Symbol& _key)
 {

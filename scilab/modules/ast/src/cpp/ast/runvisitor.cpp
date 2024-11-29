@@ -40,7 +40,7 @@
 
 #include "macrofile.hxx"
 #include "macro.hxx"
-#include "class.hxx"
+#include "classdef.hxx"
 #include "object.hxx"
 #include "cell.hxx"
 #include "listinsert.hxx"
@@ -413,6 +413,10 @@ void RunVisitorT<T>::visitprivate(const FieldExp &e)
         if (pValue->isGenericType() || pValue->isUserType())
         {
             ok = pValue->getAs<types::GenericType>()->extract(wstField, pReturn);
+        }
+        else if (pValue->isClassdef())
+        {
+            ok = pValue->getAs<types::Classdef>()->extract(wstField, pReturn);
         }
     }
     catch (std::wstring & err)
@@ -1187,6 +1191,27 @@ void RunVisitorT<T>::visitprivate(const NotExp &e)
 
     types::InternalType * pValue = getResult();
     types::InternalType * pReturn = NULL;
+
+    if (pValue->isObject() && pValue->getAs<types::Object>()->hasMethod(L"not"))
+    {
+        types::typed_list in, out;
+        types::optional_list opt;
+
+        pValue->IncreaseRef();
+        in.push_back(pValue);
+        if (pValue->getAs<types::Object>()->callMethod(L"not", in, opt, 1, out) != types::Function::OK)
+        {
+            cleanInOut(in, out);
+            CoverageInstance::stopChrono((void*)&e);
+            throw InternalError(ConfigVariable::getLastErrorMessage(), ConfigVariable::getLastErrorNumber(), e.getLocation());
+        }
+
+        setResult(out);
+        cleanIn(in, out);
+        CoverageInstance::stopChrono((void*)&e);
+        return;
+    }
+
     if (pValue->neg(pReturn))
     {
         if (pValue != pReturn)
@@ -1247,6 +1272,47 @@ void RunVisitorT<T>::visitprivate(const TransposeExp &e)
     types::InternalType * pReturn = NULL;
     const bool bConjug = e.getConjugate() == TransposeExp::_Conjugate_;
 
+
+    if (bConjug && pValue->isObject() && pValue->getAs<types::Object>()->hasMethod(L"ctranspose"))
+    {
+        types::typed_list in, out;
+        types::optional_list opt;
+
+        pValue->IncreaseRef();
+        in.push_back(pValue);
+        if (pValue->getAs<types::Object>()->callMethod(L"ctranspose", in, opt, 1, out) != types::Function::OK)
+        {
+            cleanInOut(in, out);
+            CoverageInstance::stopChrono((void*)&e);
+            throw InternalError(ConfigVariable::getLastErrorMessage(), ConfigVariable::getLastErrorNumber(), e.getLocation());
+        }
+
+        setResult(out);
+        cleanIn(in, out);
+        CoverageInstance::stopChrono((void*)&e);
+        return;
+    }
+
+    if (bConjug == false && pValue->isObject() && pValue->getAs<types::Object>()->hasMethod(L"transpose"))
+    {
+        types::typed_list in, out;
+        types::optional_list opt;
+
+        pValue->IncreaseRef();
+        in.push_back(pValue);
+        if (pValue->getAs<types::Object>()->callMethod(L"transpose", in, opt, 1, out) != types::Function::OK)
+        {
+            cleanInOut(in, out);
+            CoverageInstance::stopChrono((void*)&e);
+            throw InternalError(ConfigVariable::getLastErrorMessage(), ConfigVariable::getLastErrorNumber(), e.getLocation());
+        }
+
+        setResult(out);
+        cleanIn(in, out);
+        CoverageInstance::stopChrono((void*)&e);
+        return;
+    }
+
     if ((bConjug && pValue->adjoint(pReturn)) || (!bConjug && pValue->transpose(pReturn)))
     {
         if (pValue != pReturn)
@@ -1304,44 +1370,7 @@ void RunVisitorT<T>::visitprivate(const FunctionDec & e)
 
     // funcprot(0) : do nothing
     // funcprot(1) && warning(on) : warning
-    //get input parameters list
-    std::vector<symbol::Variable*>* pVarList = new std::vector<symbol::Variable*>();
-    const exps_t & vars = e.getArgs().getVars();
-    for (const auto var : vars)
-    {
-        pVarList->push_back(var->getAs<SimpleVar>()->getStack());
-    }
-
-    //get output parameters list
-    std::vector<symbol::Variable*>* pRetList = new std::vector<symbol::Variable*>();
-    if (e.isLambda() == false)
-    {
-        const exps_t& rets = e.getReturns().getVars();
-        for (const auto ret : rets)
-        {
-            pRetList->push_back(ret->getAs<SimpleVar>()->getStack());
-        }
-    }
-
-    types::Macro* pMacro = nullptr;
-    if (e.isLambda())
-    {
-        // in case of lambda, recreate the Macro because the input argument at the lambda creation may change.
-        pMacro = new types::Macro(*pVarList, const_cast<SeqExp&>(static_cast<const SeqExp&>(e.getBody())), L"script");
-    }
-    else
-    {
-        // no need to recreate the same Macro of the same exp (ie: define a macro in a for exp)
-        pMacro = const_cast<ast::FunctionDec&>(e).getMacro();
-        if (pMacro == nullptr)
-        {
-            pMacro = new types::Macro(e.getSymbol().getName(), *pVarList, *pRetList, const_cast<SeqExp&>(static_cast<const SeqExp&>(e.getBody())), L"script");
-            const_cast<ast::FunctionDec&>(e).setMacro(pMacro);
-        }
-    }
-
-    pMacro->setLines(e.getLocation().first_line, e.getLocation().last_line);
-
+    types::Macro* pMacro = parseFunctionDec(e);
     if (ctx->isprotected(symbol::Symbol(pMacro->getName())))
     {
         pMacro->killMe();
@@ -1393,20 +1422,65 @@ template <class T>
 void RunVisitorT<T>::visitprivate(const ClassDec & e)
 {
     CoverageInstance::invokeAndStartChrono((void*)&e);
-    symbol::Context* ctx = symbol::Context::getInstance();
 
-    types::Class* pClass = new types::Class(e.getSymbol().getName());
-    exps_t exps = e.getEnumeration();
-    for (exps_t::const_iterator it = exps.begin(); it != exps.end(); ++it)
+    std::vector<std::wstring> props;
+    for (auto&& p : e.getProperties())
     {
-        SimpleVar *pSV = (*it)->getAs<SimpleVar>();
-        if (pSV)
+        ArgumentDec* var = p->getAs<ArgumentDec>();
+        if (var)
         {
-            pClass->addStaticObject(pSV->getSymbol(), new types::Object(pSV->getSymbol().getName(), pClass->getName()));
+            props.push_back(var->getArgumentName()->getAs<ast::SimpleVar>()->getSymbol().getName());
         }
     }
 
-    ctx->put(e.getSymbol(), pClass);
+    std::map<std::wstring, types::Callable*> methods;
+    for (auto&& m : e.getMethods())
+    {
+        if (m->isFunctionDec())
+        {
+            types::Macro* method = parseFunctionDec(*m->getAs<ast::FunctionDec>());
+            if (method)
+            {
+                methods[method->getName()] = method;
+            }
+
+        }
+    }
+
+    std::map<std::wstring, std::vector<types::InternalType*>> enumerations;
+    for (auto&& e : e.getEnumeration())
+    {
+        if (e->isSimpleVar())
+        {
+            enumerations[e->getAs<SimpleVar>()->getSymbol().getName()] = {};
+        }
+        else if (e->isCallExp())
+        {
+            ast::CallExp* c = e->getAs<CallExp>();
+            std::vector<types::InternalType*> args;
+            for (auto&& a : c->getArgs())
+            {
+                a->accept(*this);
+                if (getResult() == nullptr)
+                {
+                    //mama mia
+                }
+
+                types::InternalType* pIT = getResult();
+                pIT->IncreaseRef();
+                args.push_back(pIT);
+                setResult(nullptr);
+            }
+
+            if (c->getName().isSimpleVar())
+            {
+                enumerations[c->getName().getAs<SimpleVar>()->getSymbol().getName()] = args;
+            }
+        }
+    }
+
+    symbol::Context::getInstance()->addClassdef(new types::Classdef(e.getSymbol().getName(), props, methods, enumerations));
+
     CoverageInstance::stopChrono((void*)&e);
 }
 

@@ -53,6 +53,6 @@
 #include "void.hxx"
 #include "library.hxx"
 #include "user.hxx"
-#include "class.hxx"
+#include "classdef.hxx"
 
 #endif /* !ALL_TYPES_HXX */

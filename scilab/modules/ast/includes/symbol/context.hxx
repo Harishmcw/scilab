@@ -24,6 +24,7 @@
 #include "function.hxx"
 #include "variables.hxx"
 #include "libraries.hxx"
+#include "classdef.hxx"
 
 extern "C"
 {
@@ -130,6 +131,7 @@ public:
     bool put(Variable* _var, types::InternalType* _pIT);
     /*add symbol and value in the previous scope*/
     bool putInPreviousScope(Variable* _var, types::InternalType* _pIT);
+    bool addClassdef(types::Classdef*);
 
     /* remove symbol/value association */
     //clear("a")
@@ -160,6 +162,7 @@ private:
     VarStack varStack;
     Variables variables;
     Libraries libraries;
+    std::map<Symbol, types::Classdef*> classes;
     VarList* console;
     int m_iLevel;
 

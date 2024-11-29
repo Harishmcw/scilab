@@ -231,3 +231,73 @@ std::wstring Overload::getNameFromOper(const int _oper)
             return std::wstring(L"???");
     }
 }
+
+std::pair<std::wstring, int> Overload::getMethodFromOper(const int _oper)
+{
+    switch (_oper)
+    {
+        /* standard operators */
+        case ast::OpExp::plus:
+            return {std::wstring(L"plus"), 2};
+        case ast::OpExp::unaryPlus:
+            return {std::wstring(L"uplus"), 1};
+        case ast::OpExp::unaryMinus:
+            return {std::wstring(L"uminus"), 1};
+        case ast::OpExp::minus:
+            return {std::wstring(L"minus"), 2};
+        case ast::OpExp::times:
+            return {std::wstring(L"mtimes"), 2};
+        case ast::OpExp::rdivide:
+            return {std::wstring(L"mrdivide"), 2};
+        case ast::OpExp::ldivide:
+            return {std::wstring(L"mldivide"), 2};
+        case ast::OpExp::power:
+            return {std::wstring(L"mpower"), 2};
+        /* dot operators */
+        case ast::OpExp::dottimes:
+            return {std::wstring(L"times"), 2};
+        case ast::OpExp::dotrdivide:
+            return {std::wstring(L"rdivide"), 2};
+        case ast::OpExp::dotldivide:
+            return {std::wstring(L"ldivide"), 2};
+        case ast::OpExp::dotpower:
+            return {std::wstring(L"power"), 2};
+        /* Kron operators */
+        case ast::OpExp::krontimes:
+            return {std::wstring(L"kron"), 2};
+        case ast::OpExp::kronrdivide:
+            return {std::wstring(L"rkron"), 2};
+        case ast::OpExp::kronldivide:
+            return {std::wstring(L"lkron"), 2};
+        /* Control Operators ??? */
+        case ast::OpExp::controltimes:
+            return {std::wstring(L"controltimes"), 2};
+        case ast::OpExp::controlrdivide:
+            return {std::wstring(L"controlrdivide"), 2};
+        case ast::OpExp::controlldivide:
+            return {std::wstring(L"controlldivide"), 2};
+        /* comparison */
+        case ast::OpExp::eq:
+            return {std::wstring(L"eq"), 2};
+        case ast::OpExp::ne:
+            return {std::wstring(L"ne"), 2};
+        case ast::OpExp::lt:
+            return {std::wstring(L"lt"), 2};
+        case ast::OpExp::le:
+            return {std::wstring(L"le"), 2};
+        case ast::OpExp::gt:
+            return {std::wstring(L"gt"), 2};
+        case ast::OpExp::ge:
+            return {std::wstring(L"ge"), 2};
+        case ast::OpExp::logicalAnd:
+            return {std::wstring(L"and"), 2};
+        case ast::OpExp::logicalOr:
+            return {std::wstring(L"or"), 2};
+        case ast::OpExp::logicalShortCutAnd:
+            return {std::wstring(L"shortand"), 2};
+        case ast::OpExp::logicalShortCutOr:
+            return {std::wstring(L"shortor"), 2};
+        default:
+            return {std::wstring(L"???"), 2};
+    }
+}

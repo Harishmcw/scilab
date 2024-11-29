@@ -1,86 +1,71 @@
 /*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
- *  Copyright (C) 2024 - Dassault Systemes - Bruno JOFRET
+ *  Copyright (C) 2024 - 3DS - Antoine ELIAS
  *
- *
+ * For more information, see the COPYING file which you should have received
+ * along with this program.
  */
 
 #ifndef __OBJECT_HXX__
 #define __OBJECT_HXX__
 
+#include <map>
+#include "function.hxx"
+#include "classdef.hxx"
+#include "double.hxx"
 #include "user.hxx"
 
 namespace types
 {
-class Object : public UserType
+class EXTERN_AST Object : public UserType
 {
 public:
-    Object()
-    {
-        m_wstName = L"Object";
-        m_parentClassName = L"Class";
-    }
+    Object(Classdef* classdef);
 
-    Object(std::wstring _wstName, std::wstring _parentClassName)
-    {
-        m_wstName = _wstName;
-        m_parentClassName = _parentClassName;
-    }
+    virtual ~Object();
 
-    virtual ~Object() {}
+    ScilabType getType(void) { return ScilabClassdef; }
+    ScilabId getId(void) { return IdClassdef; }
 
-    bool hasToString()
-    {
-        return true;
-    }
+    bool isObject() { return true; }
 
-    std::wstring getTypeStr() const
-    {
-        return m_parentClassName;
-    }
+    std::wstring getTypeStr() const override { return def->getName(); };
+    std::wstring getShortTypeStr() const override { return def->getName(); }
 
-    std::wstring getShortTypeStr() const
-    {
-        return m_parentClassName;
-    }
+    bool isAssignable() { return true; }
+    bool isInvokable() const override { return true; }
 
-    bool isClass(void)
-    {
-        return true;
-    }
+    bool hasMethod(const std::wstring& method);
+    Callable* getMethod(const std::wstring& method);
 
-    bool toString(std::wostringstream& ostr)
-    {
-        ostr << m_wstName << std::endl;
-        return true;
-    }
+    bool hasProperty(const std::wstring& property);
+    InternalType* getProperty(const std::wstring& properties);
 
-    Object* clone()
+    Function::ReturnValue callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
+    Function::ReturnValue callMethod(const std::wstring& method, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
+    bool invoke(typed_list& in, optional_list& /*opt*/, int /*_iRetCount*/, typed_list& out, const ast::Exp& /*e*/) override;
+
+    bool extract(const std::wstring& name, InternalType*& out);
+    UserType* insert(typed_list* _pArgs, InternalType* _pSource) override;
+
+    UserType* clone()
     {
-        this->IncreaseRef();
+        //IncreaseRef();
         return this;
-    }
-
-    bool isAssignable(void)
-    {
-        return true;
-    }
-
-    bool operator==(const InternalType& it)
-    {
-        return (&it == this);
-    }
-
-    virtual Bool* equal(UserType*& ut)
-    {
-        return new types::Bool(ut == this ? 1 : 0);
     }
 
 
 protected:
-    std::wstring m_wstName;  
-    std::wstring m_parentClassName;
-};
-}
+    types::Function::ReturnValue object_disp(types::typed_list& in, int _iRetCount, types::typed_list& out);
+    types::Function::ReturnValue object_eq(types::typed_list& in, int _iRetCount, types::typed_list& out);
+    types::Function::ReturnValue object_ne(types::typed_list& in, int _iRetCount, types::typed_list& out);
+    types::Function::ReturnValue object_outline(types::typed_list& in, int _iRetCount, types::typed_list& out);
 
-#endif /* !__CLASS_HXX__ */
+  private:
+    Classdef* def;
+    std::map<std::wstring, types::InternalType*> properties;
+    std::map<std::wstring, types::Callable*> methods;
+};
+} // namespace types
+
+#endif /* __OBJECT_HXX__ */

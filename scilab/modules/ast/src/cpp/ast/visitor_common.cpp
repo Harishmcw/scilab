@@ -2597,28 +2597,51 @@ std::wstring printTypeDimsInfo(types::InternalType *pIT)
 {
     // print outline (dims + type)
     std::wostringstream ostr;
+    types::Function::ReturnValue ret;
     types::Double* pDblOne = new types::Double(1);
     types::typed_list in;
     types::typed_list out;
 
-    pIT->IncreaseRef();
-    pDblOne->IncreaseRef();
-    in.push_back(pIT);
-    in.push_back(pDblOne);
-    types::Function::ReturnValue ret = Overload::generateNameAndCall(L"outline", in, 1, out, false, false);
-    if(ret == types::Callable::OK_NoResult)
+    bool normalProcess = true;
+    if (pIT->isObject() && pIT->getAs<types::Object>()->hasMethod(L"outline"))
     {
-        // fallthrough: call generic %tlist_outline
-        if (pIT->isMList() || pIT->isTList())
+        types::optional_list opt;
+        pDblOne->IncreaseRef();
+        in.push_back(pDblOne);
+        ret = pIT->getAs<types::Object>()->callMethod(L"outline", in, opt, 1, out);
+        if (ret == types::Function::OK && out.size() == 1)
         {
-            std::wstring wstrFuncName = L"%tlist_outline";
-            ret = Overload::call(wstrFuncName, in, 1, out, false, false);
+            normalProcess = false;
+        }
+        else
+        {
+            pDblOne->DecreaseRef();
         }
     }
 
-    pIT->DecreaseRef();
-    pDblOne->DecreaseRef();
-    pDblOne->killMe();
+    if (normalProcess)
+    {
+        pIT->IncreaseRef();
+        pDblOne->IncreaseRef();
+        in.push_back(pIT);
+        in.push_back(pDblOne);
+
+        ret = Overload::generateNameAndCall(L"outline", in, 1, out, false, false);
+        if (ret == types::Callable::OK_NoResult)
+        {
+            // fallthrough: call generic %tlist_outline
+            if (pIT->isMList() || pIT->isTList())
+            {
+                std::wstring wstrFuncName = L"%tlist_outline";
+                ret = Overload::call(wstrFuncName, in, 1, out, false, false);
+            }
+        }
+
+        pIT->DecreaseRef();
+        pDblOne->DecreaseRef();
+        pDblOne->killMe();
+    }
+
     if (ret != types::Function::OK_NoResult)
     {
         if (out.size() != 0 && out[0]->isString())
@@ -2657,4 +2680,45 @@ std::wstring printVarEqualTypeDimsInfo(types::InternalType *pIT, std::wstring wc
     return ostr.str();
 }
 
+types::Macro* parseFunctionDec(const ast::FunctionDec& e)
+{
+    // get input parameters list
+    std::vector<symbol::Variable*>* pVarList = new std::vector<symbol::Variable*>();
+    const ast::exps_t& vars = e.getArgs().getVars();
+    for (const auto var : vars)
+    {
+        pVarList->push_back(var->getAs<ast::SimpleVar>()->getStack());
+    }
+
+    // get output parameters list
+    std::vector<symbol::Variable*>* pRetList = new std::vector<symbol::Variable*>();
+    if (e.isLambda() == false)
+    {
+        const ast::exps_t& rets = e.getReturns().getVars();
+        for (const auto ret : rets)
+        {
+            pRetList->push_back(ret->getAs<ast::SimpleVar>()->getStack());
+        }
+    }
+
+    types::Macro* pMacro = nullptr;
+    if (e.isLambda())
+    {
+        // in case of lambda, recreate the Macro because the input argument at the lambda creation may change.
+        pMacro = new types::Macro(*pVarList, const_cast<ast::SeqExp&>(static_cast<const ast::SeqExp&>(e.getBody())), L"script");
+    }
+    else
+    {
+        // no need to recreate the same Macro of the same exp (ie: define a macro in a for exp)
+        pMacro = const_cast<ast::FunctionDec&>(e).getMacro();
+        if (pMacro == nullptr)
+        {
+            pMacro = new types::Macro(e.getSymbol().getName(), *pVarList, *pRetList, const_cast<ast::SeqExp&>(static_cast<const ast::SeqExp&>(e.getBody())), L"script");
+            const_cast<ast::FunctionDec&>(e).setMacro(pMacro);
+        }
+    }
+
+    pMacro->setLines(e.getLocation().first_line, e.getLocation().last_line);
+    return pMacro;
+}
 /*--------------------------------------------------------------------------*/
