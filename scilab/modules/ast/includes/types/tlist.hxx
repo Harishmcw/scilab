@@ -48,7 +48,12 @@ public :
         return true;
     }
 
-    virtual TList*                  clone() override;
+    bool isA(const std::wstring& type)
+    {
+        return type == L"tlist";
+    }
+
+    virtual TList* clone() override;
 
     bool                            exists(const std::wstring& _sKey);
     InternalType*                   getField(const std::wstring& _sKey);

@@ -78,6 +78,11 @@ public :
         return true;
     }
 
+    bool isA(const std::wstring& type)
+    {
+        return type == L"double";
+    }
+
     bool isComplex() override
     {
         return (m_pImgData != NULL) || isViewAsZComplex();

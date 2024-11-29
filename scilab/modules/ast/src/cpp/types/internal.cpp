@@ -335,6 +335,11 @@ bool InternalType::isObject(void)
     return false;
 }
 
+bool InternalType::isA(const std::wstring& type)
+{
+    return getTypeStr() == type;
+}
+
 void InternalType::clearPrintState()
 {
     m_bPrintFromStart = true;

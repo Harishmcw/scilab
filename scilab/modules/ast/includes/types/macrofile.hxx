@@ -47,7 +47,12 @@ public :
         return true;
     }
 
-    void                    whoAmI() override;
+    bool isA(const std::wstring& type)
+    {
+        return type == L"function";
+    }
+
+    void whoAmI() override;
 
     bool                    toString(std::wostringstream& ostr) override;
 

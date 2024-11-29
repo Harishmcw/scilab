@@ -421,6 +421,7 @@ class EXTERN_AST InternalType
     virtual bool isClassdef(void);
     virtual bool isObject(void);
 
+    virtual bool isA(const std::wstring& type);
     void clearPrintState();
 
   protected:

@@ -101,7 +101,12 @@ public :
         return true;
     }
 
-    void                    whoAmI() override;
+    bool isA(const std::wstring& type)
+    {
+        return type == L"fptr" || type == L"builtin";
+    }
+
+    void whoAmI() override;
 
     bool                    toString(std::wostringstream& ostr) override;
 

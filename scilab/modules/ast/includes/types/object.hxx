@@ -28,6 +28,10 @@ public:
     ScilabId getId(void) { return IdClassdef; }
 
     bool isObject() { return true; }
+    bool isA(const std::wstring& type)
+    {
+        return type == L"object" || type == def->getName();
+    }
 
     std::wstring getTypeStr() const override { return def->getName(); };
     std::wstring getShortTypeStr() const override { return def->getName(); }

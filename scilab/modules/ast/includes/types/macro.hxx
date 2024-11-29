@@ -83,6 +83,11 @@ class EXTERN_AST Macro : public Callable
         return true;
     }
 
+    bool isA(const std::wstring& type)
+    {
+        return type == L"function";
+    }
+
     bool isLambda()
     {
         return m_isLambda;
