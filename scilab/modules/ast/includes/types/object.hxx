@@ -24,13 +24,18 @@ public:
 
     virtual ~Object();
 
-    ScilabType getType(void) { return ScilabClassdef; }
-    ScilabId getId(void) { return IdClassdef; }
+    ScilabType getType(void) { return ScilabObject; }
+    ScilabId getId(void) { return IdObject; }
 
     bool isObject() { return true; }
     bool isA(const std::wstring& type)
     {
-        return type == L"object" || type == def->getName();
+        if (type == L"object" || type == def->getName())
+        {
+            return true;
+        }
+
+        return def->isA(type);
     }
 
     std::wstring getTypeStr() const override { return def->getName(); };
@@ -41,12 +46,17 @@ public:
 
     bool hasMethod(const std::wstring& method);
     Callable* getMethod(const std::wstring& method);
+    virtual bool hasGetFields() { return true; }
+
+    // overload this method if hasGetFields method return true
+    virtual types::String* getFields();
 
     bool hasProperty(const std::wstring& property);
     InternalType* getProperty(const std::wstring& properties);
 
     Function::ReturnValue callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
     Function::ReturnValue callMethod(const std::wstring& method, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
+    Function::ReturnValue callSuperclassContructor(Classdef* super, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
     bool invoke(typed_list& in, optional_list& /*opt*/, int /*_iRetCount*/, typed_list& out, const ast::Exp& /*e*/) override;
 
     bool extract(const std::wstring& name, InternalType*& out);
@@ -58,8 +68,11 @@ public:
         return this;
     }
 
+    void loadClassdef(Classdef* def);
 
-protected:
+    void AddHelper(const std::wstring& name, Function::ReturnValue (Object::*_pFunc)(typed_list&, int, typed_list&));
+
+  protected:
     types::Function::ReturnValue object_disp(types::typed_list& in, int _iRetCount, types::typed_list& out);
     types::Function::ReturnValue object_eq(types::typed_list& in, int _iRetCount, types::typed_list& out);
     types::Function::ReturnValue object_ne(types::typed_list& in, int _iRetCount, types::typed_list& out);
@@ -69,6 +82,7 @@ protected:
     Classdef* def;
     std::map<std::wstring, types::InternalType*> properties;
     std::map<std::wstring, types::Callable*> methods;
+    std::set<std::wstring> hidden;
 };
 } // namespace types
 

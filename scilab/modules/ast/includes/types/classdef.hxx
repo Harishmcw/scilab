@@ -9,10 +9,11 @@
 #ifndef __CLASSDEF_HXX__
 #define __CLASSDEF_HXX__
 
+#include <map>
 #include "callable.hxx"
 #include "function.hxx"
 #include "internal.hxx"
-#include <map>
+#include "arguments.hxx"
 
 namespace types
 {
@@ -20,9 +21,10 @@ class EXTERN_AST Classdef : public types::InternalType
 {
   public:
     Classdef(const std::wstring& name,
-             std::vector<std::wstring>& properties,
-             std::map<std::wstring, types::Callable*>& methods,
-             std::map<std::wstring, std::vector<types::InternalType*>> enumerations);
+            std::map<std::wstring, ARG>& properties,
+            std::map<std::wstring, types::Callable*>& methods,
+            std::map<std::wstring, std::vector<types::InternalType*>>& enumerations,
+            std::vector<std::wstring>& superclass);
 
     virtual ~Classdef();
 
@@ -37,7 +39,7 @@ class EXTERN_AST Classdef : public types::InternalType
             ostr << name << L" with properties :" << std::endl;
             for (auto&& p : properties)
             {
-                ostr << "    " << p << std::endl;
+                ostr << "    " << p.first << std::endl;
             }
         }
 
@@ -62,6 +64,24 @@ class EXTERN_AST Classdef : public types::InternalType
         return true;
     }
 
+    bool isA(const std::wstring& type)
+    {
+        if (std::find(superclass.begin(), superclass.end(), type) != superclass.end())
+        {
+            return true;
+        }
+
+        for (auto&& s : supers)
+        {
+            if (s->isA(type))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     virtual std::wstring getTypeStr() const override { return name; };
     virtual std::wstring getShortTypeStr() const override { return name; }
 
@@ -71,7 +91,7 @@ class EXTERN_AST Classdef : public types::InternalType
     }
 
     std::wstring getName() { return name; }
-    std::vector<std::wstring> getProperties() { return properties; }
+    std::map<std::wstring, ARG> getProperties() { return properties; }
 
     std::map<std::wstring, types::Callable*> getMethods() { return methods; }
 
@@ -80,6 +100,8 @@ class EXTERN_AST Classdef : public types::InternalType
         auto value = methods.find(method);
         return value != methods.end() ? value->second : nullptr;
     }
+
+    std::vector<Classdef*> getSuperclass();
 
     bool isInvokable() const
     {
@@ -91,10 +113,12 @@ class EXTERN_AST Classdef : public types::InternalType
 
   private:
     std::wstring name;
-    std::vector<std::wstring> properties;
+    std::map<std::wstring, ARG> properties;
     std::map<std::wstring, types::Callable*> methods;
     std::map<std::wstring, std::vector<types::InternalType*>> enumerations;
     std::map<std::wstring, InternalType*> instances;
+    std::vector<std::wstring> superclass;
+    std::vector<Classdef*> supers;
 };
 } // namespace types
 

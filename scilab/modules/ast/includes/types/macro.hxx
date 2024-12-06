@@ -22,32 +22,10 @@
 #include "object.hxx"
 #include "seqexp.hxx"
 #include "types.hxx"
+#include "arguments.hxx"
 #include <functional>
 #include <string>
 #include <vector>
-
-struct ARG_VALIDATOR
-{
-    std::function<int(std::vector<types::InternalType*>&)> validator;
-    std::vector<std::tuple<int, types::InternalType*>> inputs;
-    std::tuple<std::string, int> error;
-    std::vector<std::string> errorArgs;
-};
-
-struct ARG_CONVERTOR
-{
-    std::function<types::InternalType*(types::InternalType*)> convertor;
-};
-
-struct ARG
-{
-    std::vector<ARG_CONVERTOR> convertors;
-    std::function<types::InternalType*(types::InternalType* x)> dimsConvertor;
-    std::function<std::wstring()> dimsStr;
-    std::vector<ARG_VALIDATOR> validators;
-    ast::Exp* default_value = nullptr;
-    Location loc;
-};
 
 namespace types
 {

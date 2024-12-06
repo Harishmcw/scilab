@@ -8,6 +8,7 @@
 
 #include "classdef.hxx"
 #include "object.hxx"
+#include "context.hxx"
 
 extern "C"
 {
@@ -17,16 +18,38 @@ extern "C"
 namespace types
 {
 Classdef::Classdef(const std::wstring& name,
-            std::vector<std::wstring>& properties,
-            std::map<std::wstring, types::Callable*>& methods,
-            std::map<std::wstring, std::vector<types::InternalType*>> enumerations)
-    : name(name), properties(properties), methods(methods), enumerations(enumerations)
+        std::map<std::wstring, ARG>& properties,
+        std::map<std::wstring, types::Callable*>& methods,
+        std::map<std::wstring, std::vector<types::InternalType*>>& enumerations, 
+        std::vector<std::wstring>& superclass)
+    : name(name), properties(properties), methods(methods), enumerations(enumerations), superclass(superclass)
 {
 }
 
 Classdef::~Classdef()
 {
     sciprint("delete Classdef\n");
+}
+
+std::vector<Classdef*> Classdef::getSuperclass()
+{
+    if (superclass.size() > 0 && superclass.size() != supers.size())
+    {
+        for (auto&& s : superclass)
+        {
+            Classdef* def = symbol::Context::getInstance()->getClassdef(s);
+            if (def)
+            {
+                supers.push_back(def);
+            }
+            else
+            {
+                sciprint("'%s' does not exist\n", scilab::UTF8::toUTF8(s).data());
+            }
+        }
+    }
+
+    return supers;
 }
 
 bool Classdef::invoke(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e)

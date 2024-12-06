@@ -17,6 +17,8 @@
 
 #include "dynlib_localization.h"
 
+#ifndef __SCILAB_UTF8__
+#define  __SCILAB_UTF8__
 namespace scilab
 {
 
@@ -35,4 +37,5 @@ private:
 
 };
 
-}
+} // namespace scilab
+#endif /* !__SCILAB_UTF8__ */

@@ -8,7 +8,7 @@
 
 #include "object.hxx"
 #include "macro.hxx"
-
+#include "runvisitor.hxx"
 extern "C"
 {
 #include "sciprint.h"
@@ -18,9 +18,88 @@ namespace types
 {
 Object::Object(Classdef* classdef) : def(classdef)
 {
-    for (auto&& prop : classdef->getProperties())
+    //classdef
+    loadClassdef(classdef);
+
+    // add undefined useful overload
+    AddHelper(L"disp", &Object::object_disp);
+    AddHelper(L"outline", &Object::object_outline);
+    AddHelper(L"eq", &Object::object_eq);
+    AddHelper(L"ne", &Object::object_ne);
+}
+
+void Object::AddHelper(const std::wstring& name, Function::ReturnValue(Object::* _pFunc)(typed_list&, int, typed_list&))
+{
+    if (methods.find(name) == methods.end())
     {
-        properties[prop] = types::Double::Empty();
+        methods[name] = Function::createFunction(name, this, _pFunc, def->getName());
+        hidden.insert(name);
+    }
+}
+
+Object::~Object()
+{
+    sciprint("delete obj\n");
+    for (auto&& prop : properties)
+    {
+        prop.second->DecreaseRef();
+        prop.second->killMe();
+    }
+
+    for (auto&& method : methods)
+    {
+        method.second->DecreaseRef();
+        method.second->killMe();
+    }
+}
+
+void Object::loadClassdef(Classdef* def)
+{
+    // superclass
+    for (auto&& s : def->getSuperclass())
+    {
+        loadClassdef(s);
+    }
+
+    for (auto&& prop : def->getProperties())
+    {
+        if (prop.second.default_value == nullptr)
+        {
+            InternalType* pIT = types::Double::Empty();
+            pIT->IncreaseRef();
+            //remove previous instance from superclass
+            if (properties.find(prop.first) != properties.end())
+            {
+                properties[prop.first]->DecreaseRef();
+                properties[prop.first]->killMe();
+            }
+
+            properties[prop.first] = pIT;
+        }
+        else
+        {
+            ast::RunVisitor* exec = (ast::RunVisitor*)ConfigVariable::getDefaultVisitor();
+            prop.second.default_value->accept(*exec);
+            InternalType* pIT = exec->getResult();
+            if (pIT == nullptr || pIT->isAssignable() == false)
+            {
+                char msg[128];
+                os_sprintf(msg, _("%s: Unable to evaluate default value.\n"), scilab::UTF8::toUTF8(prop.first).data());
+                throw ast::InternalError(scilab::UTF8::toWide(msg), 999, prop.second.default_value->getLocation());
+            }
+
+            pIT->IncreaseRef();
+
+            // remove previous instance from superclass
+            if (properties.find(prop.first) != properties.end())
+            {
+                properties[prop.first]->DecreaseRef();
+                properties[prop.first]->killMe();
+            }
+
+            properties[prop.first] = pIT;
+            delete exec;
+        }
     }
 
     for (auto&& method : def->getMethods())
@@ -40,35 +119,29 @@ Object::Object(Classdef* classdef) : def(classdef)
 
         ast::SeqExp* body = m->getBody()->clone()->getAs<ast::SeqExp>();
 
-        Macro* clone = new Macro(m->getName(), *inputs, *outputs, *body, classdef->getName());
-        clone->setParent(this);
-        clone->IncreaseRef();
-        methods[method.first] = clone;
-    }
+        Macro* macro = new Macro(m->getName(), *inputs, *outputs, *body, def->getName());
+        macro->setParent(this);
+        macro->IncreaseRef();
 
-    // add undefined useful overload
-    if (methods.find(L"disp") == methods.end())
-    {
-        methods[L"disp"] = Function::createFunction(L"disp", this, &Object::object_disp, def->getName());
-    }
+        // remove previous instance from superclass
+        if (methods.find(method.first) != methods.end())
+        {
+            methods[method.first]->DecreaseRef();
+            methods[method.first]->killMe();
+        }
 
-    if (methods.find(L"outline") == methods.end())
-    {
-        methods[L"outline"] = Function::createFunction(L"outline", this, &Object::object_outline, def->getName());
-    }
-
-    if (methods.find(L"eq") == methods.end())
-    {
-        methods[L"eq"] = Function::createFunction(L"eq", this, &Object::object_eq, def->getName());
-    }
-
-    if (methods.find(L"ne") == methods.end())
-    {
-        methods[L"ne"] = Function::createFunction(L"ne", this, &Object::object_ne, def->getName());
+        if (method.first == def->getName())
+        {
+            hidden.insert(method.first);
+        }
+        else
+        {
+            methods[method.first] = macro;
+        }
     }
 }
 
- bool Object::invoke(typed_list& in, optional_list& /*opt*/, int /*_iRetCount*/, typed_list& out, const ast::Exp& /*e*/)
+bool Object::invoke(typed_list& in, optional_list& /*opt*/, int /*_iRetCount*/, typed_list& out, const ast::Exp& /*e*/)
 {
     return true;
 }
@@ -107,7 +180,31 @@ UserType* Object::insert(typed_list* _pArgs, InternalType* _pSource)
 
 Function::ReturnValue Object::callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)
 {
+    for (auto&& s : def->getSuperclass())
+    {
+        if (callSuperclassContructor(s, in, opt, _iRetCount, out) == Function::Error)
+        {
+            return Function::Error;
+        }
+    }
+
     Function::ReturnValue ret = callMethod(def->getName(), in, opt, _iRetCount, out);
+    if (ret == Function::Error)
+    {
+        return Function::Error;
+    }
+
+    return Function::OK;
+}
+
+Function::ReturnValue Object::callSuperclassContructor(Classdef* super, typed_list & in, optional_list& opt, int _iRetCount, typed_list& out)
+{
+    for (auto&& s : super->getSuperclass())
+    {
+        callSuperclassContructor(s, in, opt, _iRetCount, out);
+    }
+
+    Function::ReturnValue ret = callMethod(super->getName(), in, opt, _iRetCount, out);
     if (ret == Function::Error)
     {
         return Function::Error;
@@ -121,17 +218,12 @@ Function::ReturnValue Object::callMethod(const std::wstring& method, typed_list&
     Callable* call = getMethod(method);
     if (call == nullptr)
     {
-        //function not found
+        // function not found
         return Function::OK_NoResult;
     }
 
     call->getAs<Macro>()->setParent(this);
     return call->call(in, opt, _iRetCount, out);
-}
-
-Object::~Object()
-{
-    //sciprint("delete obj\n");
 }
 
 bool Object::hasMethod(const std::wstring& method)
@@ -164,16 +256,45 @@ InternalType* Object::getProperty(const std::wstring& property)
     return nullptr;
 }
 
+types::String* Object::getFields()
+{
+    std::vector<std::wstring> fields;
+
+    for (auto&& p : properties)
+    {
+        if (hidden.find(p.first) == hidden.end())
+        {
+            fields.push_back(p.first);
+        }
+    }
+
+    for (auto&& m : methods)
+    {
+        if (hidden.find(m.first) == hidden.end())
+        {
+            fields.push_back(m.first);
+        }
+    }
+
+    types::String* pFields = new types::String(fields.size(), 1);
+    for (int i = 0; i < fields.size(); ++i)
+    {
+        pFields->set(i, fields[i].data());
+    }
+
+    return pFields;
+}
+
 /* gateways for default overload*/
 types::Function::ReturnValue Object::object_disp(types::typed_list& in, int _iRetCount, types::typed_list& out)
 {
-    sciprint("Object::object_disp\n");
+    //sciprint("Object::object_disp\n");
     return types::Function::OK;
 }
 
 types::Function::ReturnValue Object::object_outline(types::typed_list& in, int _iRetCount, types::typed_list& out)
 {
-    sciprint("Object::object_outline\n");
+    //sciprint("Object::object_outline\n");
     std::wostringstream ostr;
     ostr << " " << def->getName() << " object";
     out.push_back(new types::String(ostr.str().data()));

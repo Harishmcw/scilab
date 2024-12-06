@@ -399,6 +399,15 @@ bool Context::addClassdef(types::Classdef* c)
     return true;
 }
 
+types::Classdef* Context::getClassdef(const std::wstring& name)
+{
+    if (classes.find(symbol::Symbol(name)) != classes.end())
+    {
+        return classes[symbol::Symbol(name)];
+    }
+
+    return nullptr;
+}
 
 bool Context::remove(const Symbol& _key)
 {

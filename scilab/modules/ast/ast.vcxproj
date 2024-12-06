@@ -400,6 +400,7 @@ lib /DEF:"$(ProjectDir)functions_manager_import.def" /SUBSYSTEM:WINDOWS /MACHINE
     <ClInclude Include="includes\system_env\threadmanagement.hxx" />
     <ClInclude Include="includes\types\addfunction.h" />
     <ClInclude Include="includes\types\alltypes.hxx" />
+    <ClInclude Include="includes\types\arguments.hxx" />
     <ClInclude Include="includes\types\arrayof.hxx" />
     <ClInclude Include="includes\types\bool.hxx" />
     <ClInclude Include="includes\types\callable.hxx" />
@@ -505,6 +506,7 @@ lib /DEF:"$(ProjectDir)functions_manager_import.def" /SUBSYSTEM:WINDOWS /MACHINE
     <ClCompile Include="src\cpp\system_env\setenvvar.cpp" />
     <ClCompile Include="src\cpp\system_env\threadmanagement.cpp" />
     <ClCompile Include="src\cpp\types\addfunction.cpp" />
+    <ClCompile Include="src\cpp\types\arguments.cpp" />
     <ClCompile Include="src\cpp\types\arrayof.cpp" />
     <ClCompile Include="src\cpp\types\bool.cpp" />
     <ClCompile Include="src\cpp\types\callable.cpp" />

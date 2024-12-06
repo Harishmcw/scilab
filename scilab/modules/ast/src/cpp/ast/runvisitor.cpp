@@ -1423,13 +1423,21 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
 {
     CoverageInstance::invokeAndStartChrono((void*)&e);
 
-    std::vector<std::wstring> props;
+    std::map<std::wstring, ARG> props;
     for (auto&& p : e.getProperties())
     {
-        ArgumentDec* var = p->getAs<ArgumentDec>();
-        if (var)
+        ArgumentDec* dec = p->getAs<ArgumentDec>();
+        if (dec)
         {
-            props.push_back(var->getArgumentName()->getAs<ast::SimpleVar>()->getSymbol().getName());
+            std::wstring name = dec->getArgumentName()->getAs<ast::SimpleVar>()->getSymbol().getName();
+            ARG arg;
+            // default value
+            if (dec->getArgumentDefaultValue()->isNilExp() == false)
+            {
+                arg.default_value = dec->getArgumentDefaultValue();
+            }
+
+            props[name] = arg;
         }
     }
 
@@ -1443,7 +1451,6 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
             {
                 methods[method->getName()] = method;
             }
-
         }
     }
 
@@ -1479,7 +1486,16 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
         }
     }
 
-    symbol::Context::getInstance()->addClassdef(new types::Classdef(e.getSymbol().getName(), props, methods, enumerations));
+    std::vector<std::wstring> superclass;
+    for (auto&& e : e.getSuperClasses())
+    {
+        if (e->isSimpleVar())
+        {
+            superclass.push_back(e->getAs<SimpleVar>()->getSymbol().getName());
+        }
+    }
+
+    symbol::Context::getInstance()->addClassdef(new types::Classdef(e.getSymbol().getName(), props, methods, enumerations, superclass));
 
     CoverageInstance::stopChrono((void*)&e);
 }
