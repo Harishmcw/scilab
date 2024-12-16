@@ -60,25 +60,27 @@ public:
     bool invoke(typed_list& in, optional_list& /*opt*/, int /*_iRetCount*/, typed_list& out, const ast::Exp& /*e*/) override;
 
     bool extract(const std::wstring& name, InternalType*& out);
-    UserType* insert(typed_list* _pArgs, InternalType* _pSource) override;
+    Object* insert(typed_list* _pArgs, InternalType* _pSource) override;
 
-    UserType* clone()
+    Object* clone()
     {
         //IncreaseRef();
-        return this;
+        return new Object(*this);
     }
 
     void loadClassdef(Classdef* def);
 
     void AddHelper(const std::wstring& name, Function::ReturnValue (Object::*_pFunc)(typed_list&, int, typed_list&));
 
-  protected:
+protected:
     types::Function::ReturnValue object_disp(types::typed_list& in, int _iRetCount, types::typed_list& out);
     types::Function::ReturnValue object_eq(types::typed_list& in, int _iRetCount, types::typed_list& out);
     types::Function::ReturnValue object_ne(types::typed_list& in, int _iRetCount, types::typed_list& out);
     types::Function::ReturnValue object_outline(types::typed_list& in, int _iRetCount, types::typed_list& out);
 
-  private:
+private:
+    Object(const Object& obj);
+
     Classdef* def;
     std::map<std::wstring, types::InternalType*> properties;
     std::map<std::wstring, types::Callable*> methods;

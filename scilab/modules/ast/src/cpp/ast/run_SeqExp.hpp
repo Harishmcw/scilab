@@ -87,12 +87,13 @@ void RunVisitorT<T>::visitprivate(const SeqExp  &e)
             StorePrioritaryCommand("pause");
         }
 
+        /*
         // interrupt me to execute a prioritary command
         while (isEmptyCommandQueuePrioritary() == 0 && StaticRunner_isInterruptibleCommand() == 1)
         {
             StaticRunner_launch();
         }
-
+        */
         //printf input expression line following mode configuration
         if (file && ConfigVariable::isPrintInput())
         {

@@ -9,6 +9,7 @@
 #include "object.hxx"
 #include "macro.hxx"
 #include "runvisitor.hxx"
+
 extern "C"
 {
 #include "sciprint.h"
@@ -20,6 +21,30 @@ Object::Object(Classdef* classdef) : def(classdef)
 {
     //classdef
     loadClassdef(classdef);
+
+    // add undefined useful overload
+    AddHelper(L"disp", &Object::object_disp);
+    AddHelper(L"outline", &Object::object_outline);
+    AddHelper(L"eq", &Object::object_eq);
+    AddHelper(L"ne", &Object::object_ne);
+}
+
+//copy cstor called by clone
+Object::Object(const Object& obj)
+{
+    def = obj.def;
+    loadClassdef(def);
+
+    for (auto&& prop : obj.properties)
+    {
+        InternalType* old = properties[prop.first];
+        old->DecreaseRef();
+        old->killMe();
+
+        InternalType* val = prop.second->clone();
+        properties[prop.first] = val;
+        val->IncreaseRef();
+    }
 
     // add undefined useful overload
     AddHelper(L"disp", &Object::object_disp);
@@ -63,7 +88,7 @@ void Object::loadClassdef(Classdef* def)
 
     for (auto&& prop : def->getProperties())
     {
-        if (prop.second.default_value == nullptr)
+        if (prop.second.arg.default_value == nullptr)
         {
             InternalType* pIT = types::Double::Empty();
             pIT->IncreaseRef();
@@ -79,13 +104,13 @@ void Object::loadClassdef(Classdef* def)
         else
         {
             ast::RunVisitor* exec = (ast::RunVisitor*)ConfigVariable::getDefaultVisitor();
-            prop.second.default_value->accept(*exec);
+            prop.second.arg.default_value->accept(*exec);
             InternalType* pIT = exec->getResult();
             if (pIT == nullptr || pIT->isAssignable() == false)
             {
                 char msg[128];
                 os_sprintf(msg, _("%s: Unable to evaluate default value.\n"), scilab::UTF8::toUTF8(prop.first).data());
-                throw ast::InternalError(scilab::UTF8::toWide(msg), 999, prop.second.default_value->getLocation());
+                throw ast::InternalError(scilab::UTF8::toWide(msg), 999, prop.second.arg.default_value->getLocation());
             }
 
             pIT->IncreaseRef();
@@ -104,7 +129,7 @@ void Object::loadClassdef(Classdef* def)
 
     for (auto&& method : def->getMethods())
     {
-        Macro* m = method.second->getAs<Macro>();
+        Macro* m = method.second.callable->getAs<Macro>();
         std::vector<symbol::Variable*>* inputs = new std::vector<symbol::Variable*>();
         for (auto&& i : *m->getInputs())
         {
@@ -159,8 +184,14 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
     return out != nullptr;
 }
 
-UserType* Object::insert(typed_list* _pArgs, InternalType* _pSource)
+Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
 {
+    Object* pIT = checkRef(this, &Object::insert, _pArgs, _pSource);
+    if (pIT != this)
+    {
+        return pIT;
+    }
+
     std::wstring field((*_pArgs)[0]->getAs<types::String>()->get(0));
     if (properties.find(field) != properties.end())
     {
@@ -304,14 +335,14 @@ types::Function::ReturnValue Object::object_outline(types::typed_list& in, int _
 types::Function::ReturnValue Object::object_eq(types::typed_list& in, int _iRetCount, types::typed_list& out)
 {
     sciprint("Object::object_eq\n");
-    out.push_back(types::Bool::True());
+    out.push_back(new types::Bool(in[0] == in[1]));
     return types::Function::OK;
 }
 
 types::Function::ReturnValue Object::object_ne(types::typed_list& in, int _iRetCount, types::typed_list& out)
 {
     sciprint("Object::object_ne\n");
-    out.push_back(types::Bool::False());
+    out.push_back(new types::Bool(in[0] != in[1]));
     return types::Function::OK;
 }
 } // namespace types

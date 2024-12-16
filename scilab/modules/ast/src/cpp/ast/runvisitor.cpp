@@ -1423,25 +1423,25 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
 {
     CoverageInstance::invokeAndStartChrono((void*)&e);
 
-    std::map<std::wstring, ARG> props;
+    std::map<std::wstring, types::OBJ_ATTR> props;
     for (auto&& p : e.getProperties())
     {
         ArgumentDec* dec = p->getAs<ArgumentDec>();
         if (dec)
         {
             std::wstring name = dec->getArgumentName()->getAs<ast::SimpleVar>()->getSymbol().getName();
-            ARG arg;
+            types::OBJ_ATTR attr;
             // default value
             if (dec->getArgumentDefaultValue()->isNilExp() == false)
             {
-                arg.default_value = dec->getArgumentDefaultValue();
+                attr.arg.default_value = dec->getArgumentDefaultValue();
             }
 
-            props[name] = arg;
+            props[name] = attr;
         }
     }
 
-    std::map<std::wstring, types::Callable*> methods;
+    std::map<std::wstring, types::OBJ_ATTR> methods;
     for (auto&& m : e.getMethods())
     {
         if (m->isFunctionDec())
@@ -1449,7 +1449,9 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
             types::Macro* method = parseFunctionDec(*m->getAs<ast::FunctionDec>());
             if (method)
             {
-                methods[method->getName()] = method;
+                types::OBJ_ATTR attr;
+                attr.callable = method;
+                methods[method->getName()] = attr;
             }
         }
     }

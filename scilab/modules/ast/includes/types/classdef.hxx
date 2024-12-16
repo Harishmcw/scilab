@@ -10,6 +10,7 @@
 #define __CLASSDEF_HXX__
 
 #include <map>
+#include <tuple>
 #include "callable.hxx"
 #include "function.hxx"
 #include "internal.hxx"
@@ -17,14 +18,30 @@
 
 namespace types
 {
+
+enum Visibility
+{
+    PRIVATE,
+    PROTECTED,
+    PUBLIC
+};
+
+struct OBJ_ATTR
+{
+    ARG arg;
+    Visibility visibility;
+    bool isStatic;
+    Callable* callable;
+};
+
 class EXTERN_AST Classdef : public types::InternalType
 {
-  public:
+public:
     Classdef(const std::wstring& name,
-            std::map<std::wstring, ARG>& properties,
-            std::map<std::wstring, types::Callable*>& methods,
-            std::map<std::wstring, std::vector<types::InternalType*>>& enumerations,
-            std::vector<std::wstring>& superclass);
+        std::map<std::wstring, OBJ_ATTR>& properties,
+        std::map<std::wstring, OBJ_ATTR>& methods,
+        std::map<std::wstring, std::vector<types::InternalType*>>& enumerations,
+        std::vector<std::wstring>& superclass);
 
     virtual ~Classdef();
 
@@ -85,20 +102,20 @@ class EXTERN_AST Classdef : public types::InternalType
     virtual std::wstring getTypeStr() const override { return name; };
     virtual std::wstring getShortTypeStr() const override { return name; }
 
-    InternalType* Classdef::clone(void)
+    InternalType* clone(void)
     {
         return this;
     }
 
     std::wstring getName() { return name; }
-    std::map<std::wstring, ARG> getProperties() { return properties; }
+    std::map<std::wstring, OBJ_ATTR> getProperties() { return properties; }
 
-    std::map<std::wstring, types::Callable*> getMethods() { return methods; }
+    std::map<std::wstring, OBJ_ATTR> getMethods() { return methods; }
 
     types::Callable* getMethod(const std::wstring& method)
     {
         auto value = methods.find(method);
-        return value != methods.end() ? value->second : nullptr;
+        return value != methods.end() ? value->second.callable : nullptr;
     }
 
     std::vector<Classdef*> getSuperclass();
@@ -113,8 +130,8 @@ class EXTERN_AST Classdef : public types::InternalType
 
   private:
     std::wstring name;
-    std::map<std::wstring, ARG> properties;
-    std::map<std::wstring, types::Callable*> methods;
+    std::map<std::wstring, OBJ_ATTR> properties;
+    std::map<std::wstring, OBJ_ATTR> methods;
     std::map<std::wstring, std::vector<types::InternalType*>> enumerations;
     std::map<std::wstring, InternalType*> instances;
     std::vector<std::wstring> superclass;

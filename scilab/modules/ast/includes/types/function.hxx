@@ -37,6 +37,8 @@ extern "C"
 
 namespace types
 {
+template<typename T> class ObjectFunction;
+
 class EXTERN_AST Function : public Callable
 {
 public :

@@ -18,8 +18,8 @@ extern "C"
 namespace types
 {
 Classdef::Classdef(const std::wstring& name,
-        std::map<std::wstring, ARG>& properties,
-        std::map<std::wstring, types::Callable*>& methods,
+        std::map<std::wstring, OBJ_ATTR>& properties,
+        std::map<std::wstring, OBJ_ATTR>& methods,
         std::map<std::wstring, std::vector<types::InternalType*>>& enumerations, 
         std::vector<std::wstring>& superclass)
     : name(name), properties(properties), methods(methods), enumerations(enumerations), superclass(superclass)
@@ -35,6 +35,7 @@ std::vector<Classdef*> Classdef::getSuperclass()
 {
     if (superclass.size() > 0 && superclass.size() != supers.size())
     {
+        supers.clear();
         for (auto&& s : superclass)
         {
             Classdef* def = symbol::Context::getInstance()->getClassdef(s);
