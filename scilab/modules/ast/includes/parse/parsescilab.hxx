@@ -61,86 +61,89 @@ extern int yydebug;
     BOOLFALSE = 262,               /* "%f or %F"  */
     QUOTE = 263,                   /* "'"  */
     NOT = 264,                     /* "~ or @"  */
-    DOLLAR = 265,                  /* "$"  */
-    COMMA = 266,                   /* ","  */
-    COLON = 267,                   /* ":"  */
-    SEMI = 268,                    /* ";"  */
-    LPAREN = 269,                  /* "("  */
-    RPAREN = 270,                  /* ")"  */
-    LBRACK = 271,                  /* "["  */
-    RBRACK = 272,                  /* "]"  */
-    LBRACE = 273,                  /* "{"  */
-    RBRACE = 274,                  /* "}"  */
-    DOT = 275,                     /* "."  */
-    DOTQUOTE = 276,                /* ".'"  */
-    PLUS = 277,                    /* "+"  */
-    MINUS = 278,                   /* "-"  */
-    TIMES = 279,                   /* "*"  */
-    DOTTIMES = 280,                /* ".*"  */
-    KRONTIMES = 281,               /* ".*."  */
-    CONTROLTIMES = 282,            /* "*."  */
-    RDIVIDE = 283,                 /* "/"  */
-    DOTRDIVIDE = 284,              /* "./"  */
-    CONTROLRDIVIDE = 285,          /* "/."  */
-    KRONRDIVIDE = 286,             /* "./."  */
-    LDIVIDE = 287,                 /* "\\"  */
-    DOTLDIVIDE = 288,              /* ".\\"  */
-    CONTROLLDIVIDE = 289,          /* "\\."  */
-    KRONLDIVIDE = 290,             /* ".\\."  */
-    POWER = 291,                   /* "** or ^"  */
-    DOTPOWER = 292,                /* ".^"  */
-    EQ = 293,                      /* "=="  */
-    NE = 294,                      /* "<> or ~="  */
-    LT = 295,                      /* "<"  */
-    LE = 296,                      /* "<="  */
-    GT = 297,                      /* ">"  */
-    GE = 298,                      /* ">="  */
-    AND = 299,                     /* "&"  */
-    ANDAND = 300,                  /* "&&"  */
-    OR = 301,                      /* "|"  */
-    OROR = 302,                    /* "||"  */
-    ASSIGN = 303,                  /* "="  */
-    ARGUMENTS = 304,               /* "arguments"  */
-    CLASSDEF = 305,                /* "classdef"  */
-    ENUMERATION = 306,             /* "enumeration"  */
-    METHODS = 307,                 /* "methods"  */
-    PROPERTIES = 308,              /* "properties"  */
-    IF = 309,                      /* "if"  */
-    THEN = 310,                    /* "then"  */
-    ELSE = 311,                    /* "else"  */
-    ELSEIF = 312,                  /* "elseif"  */
-    END = 313,                     /* "end"  */
-    SELECT = 314,                  /* "select"  */
-    SWITCH = 315,                  /* "switch"  */
-    CASE = 316,                    /* "case"  */
-    OTHERWISE = 317,               /* "otherwise"  */
-    FUNCTION = 318,                /* "function"  */
-    ENDFUNCTION = 319,             /* "endfunction"  */
-    FOR = 320,                     /* "for"  */
-    WHILE = 321,                   /* "while"  */
-    DO = 322,                      /* "do"  */
-    BREAK = 323,                   /* "break"  */
-    CONTINUE = 324,                /* "continue"  */
-    TRY = 325,                     /* "try"  */
-    CATCH = 326,                   /* "catch"  */
-    RETURN = 327,                  /* "return"  */
-    FLEX_ERROR = 328,              /* FLEX_ERROR  */
-    STR = 329,                     /* "string"  */
-    ID = 330,                      /* "identifier"  */
-    VARINT = 331,                  /* "integer"  */
-    VARFLOAT = 332,                /* "float"  */
-    NUM = 333,                     /* "number"  */
-    PATH = 334,                    /* "path"  */
-    COMMENT = 335,                 /* "line comment"  */
-    BLOCKCOMMENT = 336,            /* "block comment"  */
-    TOPLEVEL = 337,                /* TOPLEVEL  */
-    HIGHLEVEL = 338,               /* HIGHLEVEL  */
-    UPLEVEL = 339,                 /* UPLEVEL  */
-    LISTABLE = 340,                /* LISTABLE  */
-    CONTROLBREAK = 341,            /* CONTROLBREAK  */
-    UMINUS = 342,                  /* UMINUS  */
-    UPLUS = 343,                   /* UPLUS  */
-    FUNCTIONCALL = 344             /* FUNCTIONCALL  */
+    ARROW = 265,                   /* "->"  */
+    SHARP = 266,                   /* "#"  */
+    DOLLAR = 267,                  /* "$"  */
+    COMMA = 268,                   /* ","  */
+    COLON = 269,                   /* ":"  */
+    SEMI = 270,                    /* ";"  */
+    LPAREN = 271,                  /* "("  */
+    RPAREN = 272,                  /* ")"  */
+    LBRACK = 273,                  /* "["  */
+    RBRACK = 274,                  /* "]"  */
+    LBRACE = 275,                  /* "{"  */
+    RBRACE = 276,                  /* "}"  */
+    DOT = 277,                     /* "."  */
+    DOTQUOTE = 278,                /* ".'"  */
+    PLUS = 279,                    /* "+"  */
+    MINUS = 280,                   /* "-"  */
+    TIMES = 281,                   /* "*"  */
+    DOTTIMES = 282,                /* ".*"  */
+    KRONTIMES = 283,               /* ".*."  */
+    CONTROLTIMES = 284,            /* "*."  */
+    RDIVIDE = 285,                 /* "/"  */
+    DOTRDIVIDE = 286,              /* "./"  */
+    CONTROLRDIVIDE = 287,          /* "/."  */
+    KRONRDIVIDE = 288,             /* "./."  */
+    LDIVIDE = 289,                 /* "\\"  */
+    DOTLDIVIDE = 290,              /* ".\\"  */
+    CONTROLLDIVIDE = 291,          /* "\\."  */
+    KRONLDIVIDE = 292,             /* ".\\."  */
+    POWER = 293,                   /* "** or ^"  */
+    DOTPOWER = 294,                /* ".^"  */
+    EQ = 295,                      /* "=="  */
+    NE = 296,                      /* "<> or ~="  */
+    LT = 297,                      /* "<"  */
+    LE = 298,                      /* "<="  */
+    GT = 299,                      /* ">"  */
+    GE = 300,                      /* ">="  */
+    AND = 301,                     /* "&"  */
+    ANDAND = 302,                  /* "&&"  */
+    OR = 303,                      /* "|"  */
+    OROR = 304,                    /* "||"  */
+    ASSIGN = 305,                  /* "="  */
+    ARGUMENTS = 306,               /* "arguments"  */
+    CLASSDEF = 307,                /* "classdef"  */
+    ENUMERATION = 308,             /* "enumeration"  */
+    METHODS = 309,                 /* "methods"  */
+    PROPERTIES = 310,              /* "properties"  */
+    IF = 311,                      /* "if"  */
+    THEN = 312,                    /* "then"  */
+    ELSE = 313,                    /* "else"  */
+    ELSEIF = 314,                  /* "elseif"  */
+    END = 315,                     /* "end"  */
+    SELECT = 316,                  /* "select"  */
+    SWITCH = 317,                  /* "switch"  */
+    CASE = 318,                    /* "case"  */
+    OTHERWISE = 319,               /* "otherwise"  */
+    FUNCTION = 320,                /* "function"  */
+    ENDFUNCTION = 321,             /* "endfunction"  */
+    FOR = 322,                     /* "for"  */
+    WHILE = 323,                   /* "while"  */
+    DO = 324,                      /* "do"  */
+    BREAK = 325,                   /* "break"  */
+    CONTINUE = 326,                /* "continue"  */
+    TRY = 327,                     /* "try"  */
+    CATCH = 328,                   /* "catch"  */
+    RETURN = 329,                  /* "return"  */
+    FLEX_ERROR = 330,              /* FLEX_ERROR  */
+    STR = 331,                     /* "string"  */
+    ID = 332,                      /* "identifier"  */
+    VARINT = 333,                  /* "integer"  */
+    VARFLOAT = 334,                /* "float"  */
+    COMPLEXNUM = 335,              /* "complex number"  */
+    NUM = 336,                     /* "number"  */
+    PATH = 337,                    /* "path"  */
+    COMMENT = 338,                 /* "line comment"  */
+    BLOCKCOMMENT = 339,            /* "block comment"  */
+    TOPLEVEL = 340,                /* TOPLEVEL  */
+    HIGHLEVEL = 341,               /* HIGHLEVEL  */
+    UPLEVEL = 342,                 /* UPLEVEL  */
+    LISTABLE = 343,                /* LISTABLE  */
+    CONTROLBREAK = 344,            /* CONTROLBREAK  */
+    UMINUS = 345,                  /* UMINUS  */
+    UPLUS = 346,                   /* UPLUS  */
+    FUNCTIONCALL = 347             /* FUNCTIONCALL  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -156,86 +159,89 @@ extern int yydebug;
 #define BOOLFALSE 262
 #define QUOTE 263
 #define NOT 264
-#define DOLLAR 265
-#define COMMA 266
-#define COLON 267
-#define SEMI 268
-#define LPAREN 269
-#define RPAREN 270
-#define LBRACK 271
-#define RBRACK 272
-#define LBRACE 273
-#define RBRACE 274
-#define DOT 275
-#define DOTQUOTE 276
-#define PLUS 277
-#define MINUS 278
-#define TIMES 279
-#define DOTTIMES 280
-#define KRONTIMES 281
-#define CONTROLTIMES 282
-#define RDIVIDE 283
-#define DOTRDIVIDE 284
-#define CONTROLRDIVIDE 285
-#define KRONRDIVIDE 286
-#define LDIVIDE 287
-#define DOTLDIVIDE 288
-#define CONTROLLDIVIDE 289
-#define KRONLDIVIDE 290
-#define POWER 291
-#define DOTPOWER 292
-#define EQ 293
-#define NE 294
-#define LT 295
-#define LE 296
-#define GT 297
-#define GE 298
-#define AND 299
-#define ANDAND 300
-#define OR 301
-#define OROR 302
-#define ASSIGN 303
-#define ARGUMENTS 304
-#define CLASSDEF 305
-#define ENUMERATION 306
-#define METHODS 307
-#define PROPERTIES 308
-#define IF 309
-#define THEN 310
-#define ELSE 311
-#define ELSEIF 312
-#define END 313
-#define SELECT 314
-#define SWITCH 315
-#define CASE 316
-#define OTHERWISE 317
-#define FUNCTION 318
-#define ENDFUNCTION 319
-#define FOR 320
-#define WHILE 321
-#define DO 322
-#define BREAK 323
-#define CONTINUE 324
-#define TRY 325
-#define CATCH 326
-#define RETURN 327
-#define FLEX_ERROR 328
-#define STR 329
-#define ID 330
-#define VARINT 331
-#define VARFLOAT 332
-#define NUM 333
-#define PATH 334
-#define COMMENT 335
-#define BLOCKCOMMENT 336
-#define TOPLEVEL 337
-#define HIGHLEVEL 338
-#define UPLEVEL 339
-#define LISTABLE 340
-#define CONTROLBREAK 341
-#define UMINUS 342
-#define UPLUS 343
-#define FUNCTIONCALL 344
+#define ARROW 265
+#define SHARP 266
+#define DOLLAR 267
+#define COMMA 268
+#define COLON 269
+#define SEMI 270
+#define LPAREN 271
+#define RPAREN 272
+#define LBRACK 273
+#define RBRACK 274
+#define LBRACE 275
+#define RBRACE 276
+#define DOT 277
+#define DOTQUOTE 278
+#define PLUS 279
+#define MINUS 280
+#define TIMES 281
+#define DOTTIMES 282
+#define KRONTIMES 283
+#define CONTROLTIMES 284
+#define RDIVIDE 285
+#define DOTRDIVIDE 286
+#define CONTROLRDIVIDE 287
+#define KRONRDIVIDE 288
+#define LDIVIDE 289
+#define DOTLDIVIDE 290
+#define CONTROLLDIVIDE 291
+#define KRONLDIVIDE 292
+#define POWER 293
+#define DOTPOWER 294
+#define EQ 295
+#define NE 296
+#define LT 297
+#define LE 298
+#define GT 299
+#define GE 300
+#define AND 301
+#define ANDAND 302
+#define OR 303
+#define OROR 304
+#define ASSIGN 305
+#define ARGUMENTS 306
+#define CLASSDEF 307
+#define ENUMERATION 308
+#define METHODS 309
+#define PROPERTIES 310
+#define IF 311
+#define THEN 312
+#define ELSE 313
+#define ELSEIF 314
+#define END 315
+#define SELECT 316
+#define SWITCH 317
+#define CASE 318
+#define OTHERWISE 319
+#define FUNCTION 320
+#define ENDFUNCTION 321
+#define FOR 322
+#define WHILE 323
+#define DO 324
+#define BREAK 325
+#define CONTINUE 326
+#define TRY 327
+#define CATCH 328
+#define RETURN 329
+#define FLEX_ERROR 330
+#define STR 331
+#define ID 332
+#define VARINT 333
+#define VARFLOAT 334
+#define COMPLEXNUM 335
+#define NUM 336
+#define PATH 337
+#define COMMENT 338
+#define BLOCKCOMMENT 339
+#define TOPLEVEL 340
+#define HIGHLEVEL 341
+#define UPLEVEL 342
+#define LISTABLE 343
+#define CONTROLBREAK 344
+#define UMINUS 345
+#define UPLUS 346
+#define FUNCTIONCALL 347
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED

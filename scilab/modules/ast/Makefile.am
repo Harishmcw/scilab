@@ -82,12 +82,15 @@ src/cpp/system_env/coverage_instance.cpp \
 src/cpp/types/addfunction.cpp \
 src/cpp/types/internal.cpp \
 src/cpp/types/arrayof.cpp \
+src/cpp/types/arguments.cpp \
 src/cpp/types/bool.cpp \
 src/cpp/types/callable.cpp \
 src/cpp/types/cell.cpp \
 src/cpp/types/double.cpp \
 src/cpp/types/file.cpp \
 src/cpp/types/function.cpp \
+src/cpp/types/classdef.cpp \
+src/cpp/types/object.cpp \
 src/cpp/types/graphichandle.cpp \
 src/cpp/types/implicitlist.cpp \
 src/cpp/types/int.cpp \

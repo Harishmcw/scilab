@@ -83,6 +83,7 @@ GATEWAY_C_SOURCES = \
 
 GATEWAY_CPP_SOURCES = \
 	sci_gateway/cpp/core_gw.cpp \
+    sci_gateway/cpp/sci_isa.cpp \
 	sci_gateway/cpp/sci_abort.cpp \
 	sci_gateway/cpp/sci_analyzeroptions.cpp \
 	sci_gateway/cpp/sci_argn.cpp \

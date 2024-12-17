@@ -37,7 +37,6 @@ classdef Colors
    end
 end
 
-/*
 classdef Colors
    properties
       R = 0
@@ -58,16 +57,15 @@ classdef Colors
       LightBlue (77/255,190/255,238/255)
    end
 end
-*/
 
-classdef Cars //< CarPainter
+classdef Cars < CarPainter
    enumeration
       Hybrid (2,'Manual',55,Colors.Reddish)
       Compact(4,'Manual',32,Colors.Greenish)
       MiniVan(6,'Automatic',24,Colors.Blueish)
       SUV    (8,'Automatic',12,Colors.Yellowish)
    end
-   properties //(SetAccess = private)
+   properties (SetAccess = private)
       Cylinders
       Transmission
       MPG
@@ -85,7 +83,7 @@ classdef Cars //< CarPainter
             obj.Color = colorobj;
          else
             //[~,cls] = enumeration('Colors');
-            //[_,cls] = enumeration('Colors');
+            [_,cls] = enumeration('Colors');
             disp('Not an available color')
             disp(cls)
          end
@@ -93,17 +91,15 @@ classdef Cars //< CarPainter
    end
 end
 
-/*
 classdef CarPainter < handle
    methods (Abstract)
       paint(carobj,colorobj)
    end
 end
-*/
 
 classdef BasicClass
     properties
-        Value //{mustBeNumeric}
+        Value {mustBeNumeric}
     end
     methods
         function obj = BasicClass(val)
