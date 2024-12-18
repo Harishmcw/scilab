@@ -69,6 +69,7 @@ public:
     }
 
     void loadClassdef(Classdef* def);
+    Classdef* getClassdef() { return def; }
 
     void AddHelper(const std::wstring& name, Function::ReturnValue (Object::*_pFunc)(typed_list&, int, typed_list&));
 

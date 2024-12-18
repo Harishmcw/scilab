@@ -93,6 +93,8 @@ CPP_GATEWAY_PROTOTYPE(sci_checkNamedArguments);
 CPP_GATEWAY_PROTOTYPE(sci_skipArguments);
 CPP_GATEWAY_PROTOTYPE(sci_getdeprecated);
 CPP_GATEWAY_PROTOTYPE(sci_isa);
+CPP_GATEWAY_PROTOTYPE(sci_properties);
+CPP_GATEWAY_PROTOTYPE(sci_methods);
 
 #ifndef NDEBUG
 CPP_GATEWAY_PROTOTYPE(sci_inspectorGetItemCount);

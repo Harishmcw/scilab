@@ -109,7 +109,6 @@ public:
 
     std::wstring getName() { return name; }
     std::map<std::wstring, OBJ_ATTR> getProperties() { return properties; }
-
     std::map<std::wstring, OBJ_ATTR> getMethods() { return methods; }
 
     types::Callable* getMethod(const std::wstring& method)
