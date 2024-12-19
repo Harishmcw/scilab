@@ -218,7 +218,7 @@ sharp             "#"
   return scan_throw(CLASSDEF);
 }
 
-<CLASSDEC,BEGINID>"enumeration"    {
+<CLASSDEC>"enumeration"    {
   if (last_token != DOT)
   {
     ParserSingleInstance::pushControlStatus(Parser::WithinEnumeration);
@@ -228,7 +228,7 @@ sharp             "#"
   return scan_throw(ENUMERATION);
 }
 
-<CLASSDEC,BEGINID>"properties"    {
+<CLASSDEC>"properties"    {
   if (last_token != DOT)
   {
     ParserSingleInstance::pushControlStatus(Parser::WithinProperties);
@@ -238,7 +238,7 @@ sharp             "#"
   return scan_throw(PROPERTIES);
 }
 
-<CLASSDEC,BEGINID>"methods"    {
+<CLASSDEC>"methods"    {
   if (last_token != DOT)
   {
     ParserSingleInstance::pushControlStatus(Parser::WithinMethods);
@@ -1507,9 +1507,11 @@ std::string token_to_string(int token)
   {
     case INITIAL :               str = "INITIAL"; break;
     case MATRIX :                str = "MATRIX"; break;
-    case CLASSDEC :              str = "CLASSDEC"; break;
     case BEGINID :               str = "BEGINID"; break;
     case SHELLMODE :             str = "SHELLMODE"; break;
+    case CLASSDEC :              str = "CLASSDEC"; break;
+    case PROPERTIES :            str = "PROPERTIES"; break;
+    case METHODS :               str = "METHODS"; break;
     case AND :                   str = "AND"; break;
     case ASSIGN :                str = "ASSIGN"; break;
     case BOOLFALSE :             str = "BOOLFALSE"; break;
