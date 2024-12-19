@@ -1183,6 +1183,7 @@ void PrintVisitor::visit (const ClassDec  &e)
     *ostr << SCI_CLASSDEF;
     *ostr << L" " << e.getSymbol().getName();
     
+    ast::exps_t expsAttribute;
     ast::exps_t exps = e.getSuperClasses();
     if (exps.size() > 0)
     {
@@ -1200,11 +1201,27 @@ void PrintVisitor::visit (const ClassDec  &e)
     *ostr << std::endl;
 
     exps = e.getEnumeration();
+    expsAttribute = e.getEnumerationAttributes();
     if (exps.size() > 0)
     {
         ++indent;
         this->apply_indent();
-        *ostr << SCI_ENUMERATION << std::endl;
+        *ostr << SCI_ENUMERATION;
+        if (expsAttribute.size() > 0)
+        {
+            *ostr << L" " << SCI_LPAREN;
+            for (exps_t::const_iterator it = expsAttribute.begin(); it != expsAttribute.end(); )
+            {
+                (*it)->accept(*this);
+                ++it;
+                if(it != expsAttribute.end())
+                {
+                    *ostr << SCI_COMMA << L" ";
+                }
+            }
+            *ostr << SCI_RPAREN;
+        }
+        *ostr << std::endl;
         ++indent;
         for (exps_t::const_iterator it = exps.begin(); it != exps.end(); ++it)
         {
@@ -1220,11 +1237,27 @@ void PrintVisitor::visit (const ClassDec  &e)
     }
 
     exps = e.getProperties();
+    expsAttribute = e.getPropertiesAttributes();
     if (exps.size() > 0)
     {
         ++indent;
         this->apply_indent();
-        *ostr << SCI_PROPERTIES << std::endl;
+        *ostr << SCI_PROPERTIES;
+        if (expsAttribute.size() > 0)
+        {
+            *ostr << L" " << SCI_LPAREN;
+            for (exps_t::const_iterator it = expsAttribute.begin(); it != expsAttribute.end(); )
+            {
+                (*it)->accept(*this);
+                ++it;
+                if(it != expsAttribute.end())
+                {
+                    *ostr << SCI_COMMA << L" ";
+                }
+            }
+            *ostr << SCI_RPAREN;
+        }
+        *ostr << std::endl;
         ++indent;
         for (exps_t::const_iterator it = exps.begin(); it != exps.end(); ++it)
         {
@@ -1237,11 +1270,27 @@ void PrintVisitor::visit (const ClassDec  &e)
     }
 
     exps = e.getMethods();
+    expsAttribute = e.getMethodsAttributes();
     if (exps.size() > 0)
     {
         ++indent;
         this->apply_indent();
-        *ostr << SCI_METHODS << std::endl;
+        *ostr << SCI_METHODS;
+        if (expsAttribute.size() > 0)
+        {
+            *ostr << L" " << SCI_LPAREN;
+            for (exps_t::const_iterator it = expsAttribute.begin(); it != expsAttribute.end(); )
+            {
+                (*it)->accept(*this);
+                ++it;
+                if(it != expsAttribute.end())
+                {
+                    *ostr << SCI_COMMA << L" ";
+                }
+            }
+            *ostr << SCI_RPAREN;
+        }
+        *ostr << std::endl;
         ++indent;
         for (exps_t::const_iterator it = exps.begin(); it != exps.end(); ++it)
         {

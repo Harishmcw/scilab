@@ -91,11 +91,13 @@ classdef Cars < CarPainter
    end
 end
 
+/*
 classdef CarPainter < handle
    methods (Abstract)
       paint(carobj,colorobj)
    end
 end
+*/
 
 classdef BasicClass
     properties

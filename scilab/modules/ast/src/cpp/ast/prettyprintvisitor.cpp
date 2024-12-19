@@ -669,19 +669,19 @@ void PrettyPrintVisitor::visit(const ClassDec & e)
 {
     START_NODE(e);
     print(e);
-    for (exps_t::const_iterator it = e.getSuperClasses().begin (), itEnd = e.getSuperClasses().end(); it != itEnd; ++it)
+    for (exps_t::const_iterator it = e.getSuperClasses().begin(), itEnd = e.getSuperClasses().end(); it != itEnd; ++it)
     {
         (*it)->accept(*this);
     }
-    for (exps_t::const_iterator it = e.getEnumeration().begin (), itEnd = e.getEnumeration().end(); it != itEnd; ++it)
+    for (exps_t::const_iterator it = e.getEnumeration().begin(), itEnd = e.getEnumeration().end(); it != itEnd; ++it)
     {
         (*it)->accept(*this);
     }
-    for (exps_t::const_iterator it = e.getProperties().begin (), itEnd = e.getProperties().end(); it != itEnd; ++it)
+    for (exps_t::const_iterator it = e.getProperties().begin(), itEnd = e.getProperties().end(); it != itEnd; ++it)
     {
         (*it)->accept(*this);
     }
-    for (exps_t::const_iterator it = e.getMethods().begin (), itEnd = e.getMethods().end(); it != itEnd; ++it)
+    for (exps_t::const_iterator it = e.getMethods().begin(), itEnd = e.getMethods().end(); it != itEnd; ++it)
     {
         (*it)->accept(*this);
     }

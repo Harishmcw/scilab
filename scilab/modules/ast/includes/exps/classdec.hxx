@@ -13,6 +13,7 @@
 #define AST_CLASSDEC_HXX
 
 #include <list>
+#include <tuple>
 
 #include "macro.hxx"
 
@@ -48,6 +49,21 @@ public:
                  exps_t& methods)
         : Dec (location),
           _name (name),
+          _superclasses (superclasses)
+    {
+        _enumeration = std::make_tuple(*new ast::exps_t, enumeration);
+        _properties = std::make_tuple(*new ast::exps_t, properties);
+        _methods = std::make_tuple(*new ast::exps_t, methods);
+    }
+
+    ClassDec (const Location& location,
+                 symbol::Symbol name,
+                 exps_t& superclasses,
+                 std::tuple<exps_t,exps_t>& enumeration,
+                 std::tuple<exps_t,exps_t>& properties,
+                 std::tuple<exps_t,exps_t>& methods)
+        : Dec (location),
+          _name (name),
           _superclasses (superclasses),
           _enumeration (enumeration),
           _properties (properties),
@@ -62,22 +78,22 @@ public:
     virtual ClassDec* clone()
     {
         exps_t newSuperClasses;
-        for (exps_t::const_iterator it = _superclasses.begin(); it != _superclasses.end(); ++it)
+        for (exps_t::const_iterator it = getSuperClasses().begin(); it != getSuperClasses().end(); ++it)
         {
             newSuperClasses.push_back(*it);
         }
         exps_t newEnumeration;
-        for (exps_t::const_iterator it = _enumeration.begin(); it != _enumeration.end(); ++it)
+        for (exps_t::const_iterator it = getEnumeration().begin(); it != getEnumeration().end(); ++it)
         {
             newEnumeration.push_back(*it);
         }
         exps_t newMethods;
-        for (exps_t::const_iterator it = _methods.begin(); it != _methods.end(); ++it)
+        for (exps_t::const_iterator it = getMethods().begin(); it != getMethods().end(); ++it)
         {
             newMethods.push_back(*it);
         }
         exps_t newProperties;
-        for (exps_t::const_iterator it = _properties.begin(); it != _properties.end(); ++it)
+        for (exps_t::const_iterator it = getProperties().begin(); it != getProperties().end(); ++it)
         {
             newProperties.push_back(*it);
         }
@@ -118,32 +134,62 @@ public:
 
     const exps_t& getEnumeration(void) const
     {
-        return _enumeration;
+        return std::get<1>(_enumeration);
     }
 
     exps_t& getEnumeration(void)
     {
-        return _enumeration;
+        return std::get<1>(_enumeration);
+    }
+
+    const exps_t& getEnumerationAttributes(void) const
+    {
+        return std::get<0>(_enumeration);
+    }
+
+    exps_t& getEnumerationAttributes(void)
+    {
+        return std::get<0>(_enumeration);
     }
 
     const exps_t& getMethods(void) const
     {
-        return _methods;
+        return std::get<1>(_methods);
     }
 
     exps_t& getMethods(void)
     {
-        return _methods;
+        return std::get<1>(_methods);
+    }
+
+    const exps_t& getMethodsAttributes(void) const
+    {
+        return std::get<0>(_methods);
+    }
+
+    exps_t& getMethodsAttributes(void)
+    {
+        return std::get<0>(_methods);
     }
 
     const exps_t& getProperties(void) const
     {
-        return _properties;
+        return std::get<1>(_properties);
     }
 
     exps_t& getProperties(void)
     {
-        return _properties;
+        return std::get<1>(_properties);
+    }
+
+    const exps_t& getPropertiesAttributes(void) const
+    {
+        return std::get<0>(_properties);
+    }
+
+    exps_t& getPropertiesAttributes(void)
+    {
+        return std::get<0>(_properties);
     }
 
     virtual ExpType getType() const
@@ -154,9 +200,9 @@ public:
 protected:
     symbol::Symbol _name;
     exps_t _superclasses;
-    exps_t _enumeration;
-    exps_t _methods;
-    exps_t _properties;
+    std::tuple<exps_t,exps_t> _enumeration;
+    std::tuple<exps_t,exps_t> _methods;
+    std::tuple<exps_t,exps_t> _properties;
 };
 
 } // namespace ast
