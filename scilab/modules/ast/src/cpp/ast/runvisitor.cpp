@@ -40,8 +40,8 @@
 
 #include "macrofile.hxx"
 #include "macro.hxx"
-#include "classdef.hxx"
 #include "object.hxx"
+#include "classdef.hxx"
 #include "cell.hxx"
 #include "listinsert.hxx"
 #include "filemanager_interface.h"

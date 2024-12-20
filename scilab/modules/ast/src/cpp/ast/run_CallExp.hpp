@@ -315,8 +315,6 @@ void RunVisitorT<T>::visitprivate(const CallExp& e)
                 {
                     types::optional_list opt;
 
-                    pIT->IncreaseRef();
-                    in.insert(in.begin(), pIT); //insert at first position
                     if (pIT->getAs<types::Object>()->callMethod(L"extract", in, opt, 1, out) != types::Function::OK)
                     {
                         throw InternalError(ConfigVariable::getLastErrorMessage(), ConfigVariable::getLastErrorNumber(), e.getLocation());

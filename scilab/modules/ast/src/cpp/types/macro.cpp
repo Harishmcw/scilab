@@ -203,12 +203,9 @@ void Macro::cleanCall(symbol::Context* pContext, int oldPromptMode)
 {
     // restore previous prompt mode
     ConfigVariable::setPromptMode(oldPromptMode);
+
     // close the current scope
     pContext->scope_end();
-    if (parent != nullptr)
-    {
-        parent->DecreaseRef();
-    }
 
     ConfigVariable::macroFirstLine_end();
 }
@@ -311,7 +308,6 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
     pContext->scope_begin();
     if (parent != nullptr)
     {
-        parent->IncreaseRef(); // protect it
         pContext->put(symbol::Symbol(L"this"), parent);
     }
     // store the line number where is stored this macro in file.
@@ -383,10 +379,6 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
         }
 
         pContext->scope_end();
-        if (parent != nullptr)
-        {
-            parent->DecreaseRef();
-        }
         ConfigVariable::fillWhereError(getBody()->getLocation());
         ConfigVariable::macroFirstLine_end();
         return Callable::Error;
@@ -409,12 +401,8 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
         if (m_arguments.size() != 0 && opt.size() != 0)
         {
             Scierror(999, _("%s: Named argument are not compatible with arguments block.\n"), scilab::UTF8::toUTF8(m_wstName).data());
-            pContext->scope_end();
-            if (parent != nullptr)
-            {
-                parent->DecreaseRef();
-            }
 
+            pContext->scope_end();
             ConfigVariable::fillWhereError(getBody()->getLocation());
             ConfigVariable::macroFirstLine_end();
             return Callable::Error;
@@ -600,11 +588,6 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
         catch (const ast::InternalError& ie)
         {
             pContext->scope_end();
-            if (parent != nullptr)
-            {
-                parent->DecreaseRef();
-            }
-
             ConfigVariable::fillWhereError(ie.GetErrorLocation());
             ConfigVariable::macroFirstLine_end();
             // return types::Function::Error;

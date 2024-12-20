@@ -21,6 +21,7 @@ class EXTERN_AST Object : public UserType
 {
 public:
     Object(Classdef* classdef);
+    Object(const Object& obj);
 
     virtual ~Object();
 
@@ -53,6 +54,7 @@ public:
 
     bool hasProperty(const std::wstring& property);
     InternalType* getProperty(const std::wstring& properties);
+    std::map<std::wstring, types::InternalType*> getProperties() const { return properties; }
 
     Function::ReturnValue callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
     Function::ReturnValue callMethod(const std::wstring& method, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
@@ -65,23 +67,24 @@ public:
     Object* clone()
     {
         //IncreaseRef();
-        return new Object(*this);
+        return this;
+        //return new Object(*this);
     }
 
     void loadClassdef(Classdef* def);
-    Classdef* getClassdef() { return def; }
+    Classdef* getClassdef() const { return def; }
 
-    void AddHelper(const std::wstring& name, Function::ReturnValue (Object::*_pFunc)(typed_list&, int, typed_list&));
+    void addHelpers();
+    void addHelper(const std::wstring& name, Function::ReturnValue (Object::*_pFunc)(typed_list&, int, typed_list&));
 
 protected:
     types::Function::ReturnValue object_disp(types::typed_list& in, int _iRetCount, types::typed_list& out);
     types::Function::ReturnValue object_eq(types::typed_list& in, int _iRetCount, types::typed_list& out);
     types::Function::ReturnValue object_ne(types::typed_list& in, int _iRetCount, types::typed_list& out);
     types::Function::ReturnValue object_outline(types::typed_list& in, int _iRetCount, types::typed_list& out);
+    types::Function::ReturnValue object_clone(types::typed_list& in, int _iRetCount, types::typed_list& out);
 
 private:
-    Object(const Object& obj);
-
     Classdef* def;
     std::map<std::wstring, types::InternalType*> properties;
     std::map<std::wstring, types::Callable*> methods;

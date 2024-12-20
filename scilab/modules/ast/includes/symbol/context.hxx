@@ -49,7 +49,7 @@ public:
     /** Open a context scope i.e
     ** open the heap table one
     ** and the env table too. */
-    void scope_begin();
+    void scope_begin(types::InternalType* object = nullptr);
 
     /** Close a context scope i.e
     ** close the heap table one

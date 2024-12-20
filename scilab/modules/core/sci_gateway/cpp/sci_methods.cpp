@@ -24,7 +24,7 @@ extern "C"
 
 types::Function::ReturnValue sci_methods(types::typed_list& in, int _iRetCount, types::typed_list& out)
 {
-    if (in.size() > 1)
+    if (in.size() != 1)
     {
         Scierror(77, _("%s: Wrong number of input argument(s): %d expected.\n"), "methods", 1);
         return types::Function::Error;

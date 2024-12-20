@@ -904,8 +904,9 @@ types::InternalType* evaluateFields(const ast::Exp* _pExp, std::list<ExpHistory*
             // a will be create in insertionCall
         }
         else if (pITMain->getRef() > 1 &&
-                pITMain->isHandle() == false &&
-                pITMain->isCallable() == false)
+                 pITMain->isHandle() == false &&
+                 pITMain->isObject() == false &&
+                 pITMain->isCallable() == false)
         {
             bPutInCtx = true;
             pITMain = pITMain->clone();
@@ -1520,8 +1521,17 @@ types::InternalType* evaluateFields(const ast::Exp* _pExp, std::list<ExpHistory*
                     }
                     else
                     {
-                        types::InternalType* pExtract = pITCurrent->getAs<types::UserType>()->extract(args);
-                        if (pExtract == NULL)
+                        types::InternalType* pExtract = nullptr;
+                        if (pITCurrent->isObject())
+                        {
+                            pITCurrent->getAs<types::Object>()->extract(pwcsFieldname, pExtract);
+                        }
+                        else
+                        {
+                            pExtract = pITCurrent->getAs<types::UserType>()->extract(args);
+                        }
+
+                        if (pExtract == nullptr)
                         {
                             // call overload
                             pExtract = callOverload(*pEH->getExp(), L"e", args, pITCurrent, NULL);

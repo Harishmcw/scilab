@@ -73,7 +73,7 @@ void Context::destroyInstance(void)
     }
 }
 
-void Context::scope_begin()
+void Context::scope_begin(types::InternalType* object)
 {
     m_iLevel++;
     if (m_iLevel == SCOPE_CONSOLE)

@@ -19,23 +19,17 @@ namespace types
 {
 Object::Object(Classdef* classdef) : def(classdef)
 {
-    //classdef
     loadClassdef(classdef);
-
-    // add undefined useful overload
-    AddHelper(L"disp", &Object::object_disp);
-    AddHelper(L"outline", &Object::object_outline);
-    AddHelper(L"eq", &Object::object_eq);
-    AddHelper(L"ne", &Object::object_ne);
+    addHelpers();
 }
 
 //copy cstor called by clone
 Object::Object(const Object& obj)
 {
-    def = obj.def;
+    sciprint("clone obj\n");
+    def = obj.getClassdef();
     loadClassdef(def);
-
-    for (auto&& prop : obj.properties)
+    for (auto&& prop : obj.getProperties())
     {
         InternalType* old = properties[prop.first];
         old->DecreaseRef();
@@ -46,14 +40,10 @@ Object::Object(const Object& obj)
         val->IncreaseRef();
     }
 
-    // add undefined useful overload
-    AddHelper(L"disp", &Object::object_disp);
-    AddHelper(L"outline", &Object::object_outline);
-    AddHelper(L"eq", &Object::object_eq);
-    AddHelper(L"ne", &Object::object_ne);
+    addHelpers();
 }
 
-void Object::AddHelper(const std::wstring& name, Function::ReturnValue(Object::* _pFunc)(typed_list&, int, typed_list&))
+void Object::addHelper(const std::wstring& name, Function::ReturnValue(Object::* _pFunc)(typed_list&, int, typed_list&))
 {
     if (methods.find(name) == methods.end())
     {
@@ -186,27 +176,57 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
 
 Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
 {
-    Object* pIT = checkRef(this, &Object::insert, _pArgs, _pSource);
-    if (pIT != this)
+    // update of property
+    if (_pArgs->size() == 1 && (*_pArgs)[0]->isString())
     {
-        return pIT;
+        std::wstring field((*_pArgs)[0]->getAs<types::String>()->get(0));
+        if (properties.find(field) != properties.end())
+        {
+            InternalType* old = properties[field];
+            old->DecreaseRef();
+            old->killMe();
+
+            properties[field] = _pSource;
+            _pSource->IncreaseRef();
+            return this;
+        }
+
+        wchar_t szError[bsiz];
+        os_swprintf(szError, bsiz, _W("Wrong insertion: property '%ls' does not exist.\n").c_str(), field.data());
+        throw ast::InternalError(szError);
     }
 
-    std::wstring field((*_pArgs)[0]->getAs<types::String>()->get(0));
-    if (properties.find(field) != properties.end())
+    //insertion
+    //obj(1,2) = 42
+    if (hasMethod(L"insert"))
     {
-        InternalType* old = properties[field];
-        old->DecreaseRef();
-        old->killMe();
+        typed_list in;
+        optional_list opt;
+        typed_list out;
 
-        properties[field] = _pSource;
+        for (auto&& p : *_pArgs)
+        {
+            in.push_back(p);
+            p->IncreaseRef();
+        }
+
+        in.push_back(_pSource);
         _pSource->IncreaseRef();
+
+        Function::ReturnValue ret = callMethod(L"insert", in, opt, 0, out);
+        for (auto&& p : *_pArgs)
+        {
+            p->DecreaseRef();
+        }
+
+        _pSource->DecreaseRef();
+
         return this;
     }
 
-    std::wostringstream os;
-    os << _W("Wrong insertion: property does not exist.\n");
-    throw ast::InternalError(os.str());
+    wchar_t szError[bsiz];
+    os_swprintf(szError, bsiz, _W("Wrong insertion: method '%ls' does not exist.\n").c_str(), L"insert");
+    throw ast::InternalError(szError);
 }
 
 Function::ReturnValue Object::callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)
@@ -316,16 +336,24 @@ types::String* Object::getFields()
     return pFields;
 }
 
+void Object::addHelpers()
+{
+    // add undefined useful overload
+    addHelper(L"disp", &Object::object_disp);
+    addHelper(L"outline", &Object::object_outline);
+    addHelper(L"eq", &Object::object_eq);
+    addHelper(L"ne", &Object::object_ne);
+    addHelper(L"clone", &Object::object_clone);
+}
+
 /* gateways for default overload*/
 types::Function::ReturnValue Object::object_disp(types::typed_list& in, int _iRetCount, types::typed_list& out)
 {
-    //sciprint("Object::object_disp\n");
     return types::Function::OK;
 }
 
 types::Function::ReturnValue Object::object_outline(types::typed_list& in, int _iRetCount, types::typed_list& out)
 {
-    //sciprint("Object::object_outline\n");
     std::wostringstream ostr;
     ostr << " " << def->getName() << " object";
     out.push_back(new types::String(ostr.str().data()));
@@ -343,6 +371,13 @@ types::Function::ReturnValue Object::object_ne(types::typed_list& in, int _iRetC
 {
     sciprint("Object::object_ne\n");
     out.push_back(new types::Bool(in[0] != in[1]));
+    return types::Function::OK;
+}
+
+types::Function::ReturnValue Object::object_clone(types::typed_list& in, int _iRetCount, types::typed_list& out)
+{
+    sciprint("Object::object_clone\n");
+    out.push_back(new types::Object(*this));
     return types::Function::OK;
 }
 } // namespace types

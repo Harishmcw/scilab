@@ -51,7 +51,7 @@ public:
     bool isClassdef() { return true; }
     bool toString(std::wostringstream& ostr)
     {
-        if (properties.size() != 0)
+        if (properties.size() > 0)
         {
             ostr << name << L" with properties :" << std::endl;
             for (auto&& p : properties)
@@ -60,7 +60,7 @@ public:
             }
         }
 
-        if (methods.size() != 0)
+        if (methods.size() > 0)
         {
             ostr << name << L" with methods:" << std::endl;
             for (auto&& m : methods)
