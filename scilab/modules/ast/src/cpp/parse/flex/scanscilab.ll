@@ -737,7 +737,7 @@ sharp             "#"
   }
 }
 
-<*>{spaces}         scan_step();
+<INITIAL,MATRIX,CLASSDEC>{spaces}         scan_step();
 
 <INITIAL,CLASSDEC>{newline}               {
   yylloc.last_line += 1;
@@ -1446,9 +1446,9 @@ int scan_throw(int token) {
   last_token = token;
 #ifdef DEV
   std::cout << "--> [DEBUG] " << token_to_string(YY_START) << " TOKEN : " << token_to_string(token);
-  if (token == ID)
+  if (token == ID || token == STR)
   {
-    std::cout << " : " << yytext;
+    std::cout << " [" << yytext << "]";
   }
   std::cout << std::endl;
 #endif
