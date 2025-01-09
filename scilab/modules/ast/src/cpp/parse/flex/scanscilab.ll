@@ -540,16 +540,19 @@ sharp             "#"
 
 <INITIAL,MATRIX,CLASSDEC>{controltimes}   {
   unput(yytext[yyleng - 1]);
+  yylloc.last_column--;
   return scan_throw(CONTROLTIMES);
 }
 
 <INITIAL,MATRIX,CLASSDEC>{controlrdivide} {
   unput(yytext[yyleng - 1]);
+  yylloc.last_column--;
   return scan_throw(CONTROLRDIVIDE);
 }
 
 <INITIAL,MATRIX,CLASSDEC>{controlldivide} {
   unput(yytext[yyleng - 1]);
+  yylloc.last_column--;
   return scan_throw(CONTROLLDIVIDE);
 }
 
@@ -1446,6 +1449,7 @@ int scan_throw(int token) {
   last_token = token;
 #ifdef DEV
   std::cout << "--> [DEBUG] " << token_to_string(YY_START) << " TOKEN : " << token_to_string(token);
+  std::cout << " @(" << yylloc.first_line << "." << yylloc.first_column << " -> " << yylloc.last_line << "." << yylloc.last_column << ")";
   if (token == ID || token == STR)
   {
     std::cout << " [" << yytext << "]";

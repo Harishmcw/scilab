@@ -29,7 +29,6 @@
 #include <string>
 #include <sstream>
 #include <list>
-#include <tuple>
 #include "all.hxx"
 #include "parse.hxx"
 #include "parser_private.hxx"
@@ -122,7 +121,6 @@ static void print_rules(const std::string& _parent, const double _value)
     }
 
 #define EMPTY_LIST_EXP new ast::exps_t
-#define EMPTY_TUPLE new std::tuple<ast::exps_t, ast::exps_t>(*new ast::exps_t, *new ast::exps_t)
 
 %}
 
@@ -186,6 +184,9 @@ static void print_rules(const std::string& _parent, const double _value)
 
     ast::FunctionDec*           t_function_dec;
     ast::ArgumentDec*           t_argument_dec;
+    ast::EnumDec*               t_enum_dec;
+    ast::PropertiesDec*         t_properties_dec;
+    ast::MethodsDec*               t_methods_dec;
 
     ast::ArrayListExp*          t_arraylist_exp;
     ast::AssignListExp*         t_assignlist_exp;
@@ -377,11 +378,14 @@ static void print_rules(const std::string& _parent, const double _value)
 
 // Class Declaration
 %type <t_exp>               classDeclaration
-%type <t_tuple_list_exp>    enumerationDeclaration
+%type <t_list_exp>          enumerationDeclarationList
+%type <t_enum_dec>          enumerationDeclaration
 %type <t_list_exp>          enumerationBody
-%type <t_tuple_list_exp>    propertiesDeclaration
+%type <t_list_exp>          propertiesDeclarationList
+%type <t_properties_dec>    propertiesDeclaration
 %type <t_list_exp>          propertiesBody
-%type <t_tuple_list_exp>    methodsDeclaration
+%type <t_list_exp>          methodsDeclarationList
+%type <t_methods_dec>       methodsDeclaration
 %type <t_list_exp>          methodsBody
 %type <t_list_exp>          superClassList
 
@@ -725,30 +729,30 @@ variable                                    {$$ = new ast::exps_t;$$->push_back(
 */
 /* How to declare a class */
 classDeclaration :
-CLASSDEF ID declarationBreak enumerationDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$4, *EMPTY_TUPLE, *EMPTY_TUPLE); }
-| CLASSDEF ID LT superClassList declarationBreak enumerationDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *EMPTY_TUPLE, *EMPTY_TUPLE); }
-| CLASSDEF ID declarationBreak enumerationDeclaration declarationBreak propertiesDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$4, *$6, *EMPTY_TUPLE); }
-| CLASSDEF ID LT superClassList declarationBreak enumerationDeclaration declarationBreak propertiesDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *$8, *EMPTY_TUPLE); }
-| CLASSDEF ID declarationBreak enumerationDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$4, *EMPTY_TUPLE, *$6); }
-| CLASSDEF ID LT superClassList declarationBreak enumerationDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *EMPTY_TUPLE, *$8); }
-| CLASSDEF ID declarationBreak enumerationDeclaration declarationBreak propertiesDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$4, *$6, *$8); }
-| CLASSDEF ID LT superClassList declarationBreak enumerationDeclaration declarationBreak propertiesDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *$8, *$10); }
-| CLASSDEF ID declarationBreak enumerationDeclaration declarationBreak methodsDeclaration declarationBreak propertiesDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$4, *$8, *$6); }
-| CLASSDEF ID LT superClassList declarationBreak enumerationDeclaration declarationBreak methodsDeclaration declarationBreak propertiesDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *$10, *$8); }
-| CLASSDEF ID declarationBreak propertiesDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *EMPTY_TUPLE, *$4, *EMPTY_TUPLE); }
-| CLASSDEF ID LT superClassList declarationBreak propertiesDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *EMPTY_TUPLE, *$6, *EMPTY_TUPLE); }
-| CLASSDEF ID declarationBreak propertiesDeclaration declarationBreak enumerationDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$6, *$4, *EMPTY_TUPLE); }
-| CLASSDEF ID LT superClassList declarationBreak propertiesDeclaration declarationBreak enumerationDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$8, *$6, *EMPTY_TUPLE); }
-| CLASSDEF ID declarationBreak propertiesDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *EMPTY_TUPLE, *$4, *$6); }
-| CLASSDEF ID LT superClassList declarationBreak propertiesDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *EMPTY_TUPLE, *$6, *$8); }
-| CLASSDEF ID declarationBreak propertiesDeclaration declarationBreak enumerationDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$6, *$4, *$8); }
-| CLASSDEF ID LT superClassList declarationBreak propertiesDeclaration declarationBreak enumerationDeclaration declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$8, *$6, *$10); }
-| CLASSDEF ID declarationBreak propertiesDeclaration declarationBreak methodsDeclaration declarationBreak enumerationDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$8, *$4, *$6); }
-| CLASSDEF ID LT superClassList declarationBreak propertiesDeclaration declarationBreak methodsDeclaration declarationBreak enumerationDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$10, *$8, *$6); }
-| CLASSDEF ID declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *EMPTY_TUPLE, *EMPTY_TUPLE, *$4); }
-| CLASSDEF ID LT superClassList declarationBreak methodsDeclaration declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *EMPTY_TUPLE, *EMPTY_TUPLE, *$6); }
-| CLASSDEF ID declarationBreak /* epsilon */ END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *EMPTY_TUPLE, *EMPTY_TUPLE, *EMPTY_TUPLE); }
-| CLASSDEF ID LT superClassList declarationBreak /* epsilon */ END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *EMPTY_TUPLE, *EMPTY_TUPLE, *EMPTY_TUPLE); }
+CLASSDEF ID declarationBreak enumerationDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$4, *EMPTY_LIST_EXP, *EMPTY_LIST_EXP); }
+| CLASSDEF ID LT superClassList declarationBreak enumerationDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *EMPTY_LIST_EXP, *EMPTY_LIST_EXP); }
+| CLASSDEF ID declarationBreak enumerationDeclarationList declarationBreak propertiesDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$4, *$6, *EMPTY_LIST_EXP); }
+| CLASSDEF ID LT superClassList declarationBreak enumerationDeclarationList declarationBreak propertiesDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *$8, *EMPTY_LIST_EXP); }
+| CLASSDEF ID declarationBreak enumerationDeclarationList declarationBreak methodsDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$4, *EMPTY_LIST_EXP, *$6); }
+| CLASSDEF ID LT superClassList declarationBreak enumerationDeclarationList declarationBreak methodsDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *EMPTY_LIST_EXP, *$8); }
+| CLASSDEF ID declarationBreak enumerationDeclarationList declarationBreak propertiesDeclarationList declarationBreak methodsDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$4, *$6, *$8); }
+| CLASSDEF ID LT superClassList declarationBreak enumerationDeclarationList declarationBreak propertiesDeclarationList declarationBreak methodsDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *$8, *$10); }
+| CLASSDEF ID declarationBreak enumerationDeclarationList declarationBreak methodsDeclarationList declarationBreak propertiesDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$4, *$8, *$6); }
+| CLASSDEF ID LT superClassList declarationBreak enumerationDeclarationList declarationBreak methodsDeclarationList declarationBreak propertiesDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$6, *$10, *$8); }
+| CLASSDEF ID declarationBreak propertiesDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *EMPTY_LIST_EXP, *$4, *EMPTY_LIST_EXP); }
+| CLASSDEF ID LT superClassList declarationBreak propertiesDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *EMPTY_LIST_EXP, *$6, *EMPTY_LIST_EXP); }
+| CLASSDEF ID declarationBreak propertiesDeclarationList declarationBreak enumerationDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$6, *$4, *EMPTY_LIST_EXP); }
+| CLASSDEF ID LT superClassList declarationBreak propertiesDeclarationList declarationBreak enumerationDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$8, *$6, *EMPTY_LIST_EXP); }
+| CLASSDEF ID declarationBreak propertiesDeclarationList declarationBreak methodsDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *EMPTY_LIST_EXP, *$4, *$6); }
+| CLASSDEF ID LT superClassList declarationBreak propertiesDeclarationList declarationBreak methodsDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *EMPTY_LIST_EXP, *$6, *$8); }
+| CLASSDEF ID declarationBreak propertiesDeclarationList declarationBreak enumerationDeclarationList declarationBreak methodsDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$6, *$4, *$8); }
+| CLASSDEF ID LT superClassList declarationBreak propertiesDeclarationList declarationBreak enumerationDeclarationList declarationBreak methodsDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$8, *$6, *$10); }
+| CLASSDEF ID declarationBreak propertiesDeclarationList declarationBreak methodsDeclarationList declarationBreak enumerationDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *$8, *$4, *$6); }
+| CLASSDEF ID LT superClassList declarationBreak propertiesDeclarationList declarationBreak methodsDeclarationList declarationBreak enumerationDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *$10, *$8, *$6); }
+| CLASSDEF ID declarationBreak methodsDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *EMPTY_LIST_EXP, *EMPTY_LIST_EXP, *$4); }
+| CLASSDEF ID LT superClassList declarationBreak methodsDeclarationList declarationBreak END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *EMPTY_LIST_EXP, *EMPTY_LIST_EXP, *$6); }
+| CLASSDEF ID declarationBreak /* epsilon */ END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *EMPTY_LIST_EXP, *EMPTY_LIST_EXP, *EMPTY_LIST_EXP, *EMPTY_LIST_EXP); }
+| CLASSDEF ID LT superClassList declarationBreak /* epsilon */ END { $$ = new ast::ClassDec(@$, symbol::Symbol(*$2), *$4, *EMPTY_LIST_EXP, *EMPTY_LIST_EXP, *EMPTY_LIST_EXP); }
 ;
 
 /*
@@ -761,12 +765,21 @@ ID { $$ = new ast::exps_t; $$->push_back(new ast::SimpleVar(@1, symbol::Symbol(*
 ;
 
 /*
+** -*- ENUMERATION DECLARATION LIST -*-
+*/
+/* How to declare an enumeration */
+enumerationDeclarationList :
+enumerationDeclaration { $$ = new ast::exps_t; $$->push_back($1); }
+| enumerationDeclarationList declarationBreak enumerationDeclaration { $$ = $1; $$->push_back($3); }
+;
+
+/*
 ** -*- ENUMERATION DECLARATION -*-
 */
 /* How to declare an enumeration */
 enumerationDeclaration :
-ENUMERATION declarationBreak enumerationBody END { $$ = new std::tuple<ast::exps_t, ast::exps_t>(*EMPTY_LIST_EXP, *$3); }
-| ENUMERATION LPAREN functionArgs RPAREN declarationBreak enumerationBody END { $$ = new std::tuple<ast::exps_t, ast::exps_t>(*$3, *$6); }
+ENUMERATION declarationBreak enumerationBody END { $$ = new ast::EnumDec(@$, *EMPTY_LIST_EXP, *$3); }
+| ENUMERATION LPAREN functionArgs RPAREN declarationBreak enumerationBody END { $$ = new ast::EnumDec(@$, *$3, *$6); }
 ;
 
 /*
@@ -781,12 +794,21 @@ enumerationBody ID declarationBreak { $$ = $1; $$->push_back(new ast::SimpleVar(
 ;
 
 /*
+** -*- PROPERTIES DECLARATION LIST -*-
+*/
+/* How to declare an properties list */
+propertiesDeclarationList :
+propertiesDeclaration { $$ = new ast::exps_t; $$->push_back($1); }
+| propertiesDeclarationList declarationBreak propertiesDeclaration { $$ = $1; $$->push_back($3); }
+;
+
+/*
 ** -*- PROPERTIES DECLARATION -*-
 */
 /* How to declare properties */
 propertiesDeclaration :
-PROPERTIES declarationBreak propertiesBody END { $$ = new std::tuple<ast::exps_t, ast::exps_t>(*EMPTY_LIST_EXP, *$3); }
-| PROPERTIES LPAREN functionArgs RPAREN declarationBreak propertiesBody END { $$ = new std::tuple<ast::exps_t, ast::exps_t>(*$3, *$6); }
+PROPERTIES declarationBreak propertiesBody END { $$ = new ast::PropertiesDec(@$, *EMPTY_LIST_EXP, *$3); }
+| PROPERTIES LPAREN functionArgs RPAREN declarationBreak propertiesBody END { $$ = new ast::PropertiesDec(@$, *$3, *$6); }
 ;
 
 /*
@@ -799,12 +821,21 @@ propertiesBody argumentDeclaration declarationBreak { $$ = $1; $$->push_back($2)
 ;
 
 /*
+** -*- METHODS DECLARATION LIST -*-
+*/
+/* How to declare an methods list */
+methodsDeclarationList :
+methodsDeclaration { $$ = new ast::exps_t; $$->push_back($1); }
+| methodsDeclarationList declarationBreak methodsDeclaration { $$ = $1; $$->push_back($3); }
+;
+
+/*
 ** -*- METHODS DECLARATION -*-
 */
 /* How to declare methods */
 methodsDeclaration :
-METHODS declarationBreak methodsBody END { $$ = new std::tuple<ast::exps_t, ast::exps_t>(*EMPTY_LIST_EXP, *$3); }
-| METHODS LPAREN functionArgs RPAREN declarationBreak methodsBody END { $$ = new std::tuple<ast::exps_t, ast::exps_t>(*$3, *$6);}
+METHODS declarationBreak methodsBody END { $$ = new ast::MethodsDec(@$, *EMPTY_LIST_EXP, *$3); }
+| METHODS LPAREN functionArgs RPAREN declarationBreak methodsBody END { $$ = new ast::MethodsDec(@$, *$3, *$6);}
 ;
 
 /*
@@ -812,8 +843,17 @@ METHODS declarationBreak methodsBody END { $$ = new std::tuple<ast::exps_t, ast:
 */
 /* How to declare methods content */
 methodsBody :
-methodsBody functionDeclaration declarationBreak { $$ = $1; $$->push_back($2); print_rules("methodsBody", "methodsBody functionDeclaration declarationBreak"); }
-| functionDeclaration declarationBreak { $$ = new ast::exps_t; $$->push_back($1); print_rules("methodsBody", "functionDeclaration declarationBreak"); }
+methodsBody functionDeclaration declarationBreak { $$ = $1; $$->push_back($2); }
+| functionDeclaration declarationBreak { $$ = new ast::exps_t; $$->push_back($1); }
+| ID ASSIGN ID declarationBreak {
+                  $$ = new ast::exps_t;
+                  $$->push_back(new ast::AssignExp(@$,
+                                *new ast::SimpleVar(@1, symbol::Symbol(*$1)),
+                                *new ast::SimpleVar(@3, symbol::Symbol(*$3))));
+                  delete $1;
+                  delete $3;
+                }
+
 ;
 
 /*

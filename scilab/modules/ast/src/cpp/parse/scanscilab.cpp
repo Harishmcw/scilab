@@ -2789,6 +2789,7 @@ case 67:
 YY_RULE_SETUP
 {
   unput(yytext[yyleng - 1]);
+  yylloc.last_column--;
   return scan_throw(CONTROLTIMES);
 }
 	YY_BREAK
@@ -2797,6 +2798,7 @@ case 68:
 YY_RULE_SETUP
 {
   unput(yytext[yyleng - 1]);
+  yylloc.last_column--;
   return scan_throw(CONTROLRDIVIDE);
 }
 	YY_BREAK
@@ -2805,6 +2807,7 @@ case 69:
 YY_RULE_SETUP
 {
   unput(yytext[yyleng - 1]);
+  yylloc.last_column--;
   return scan_throw(CONTROLLDIVIDE);
 }
 	YY_BREAK
@@ -4910,6 +4913,7 @@ int scan_throw(int token) {
   last_token = token;
 #ifdef DEV
   std::cout << "--> [DEBUG] " << token_to_string(YY_START) << " TOKEN : " << token_to_string(token);
+  std::cout << " @(" << yylloc.first_line << "." << yylloc.first_column << " -> " << yylloc.last_line << "." << yylloc.last_column << ")";
   if (token == ID || token == STR)
   {
     std::cout << " [" << yytext << "]";

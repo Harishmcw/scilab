@@ -297,6 +297,9 @@ union YYSTYPE
 
     ast::FunctionDec*           t_function_dec;
     ast::ArgumentDec*           t_argument_dec;
+    ast::EnumDec*               t_enum_dec;
+    ast::PropertiesDec*         t_properties_dec;
+    ast::MethodsDec*               t_methods_dec;
 
     ast::ArrayListExp*          t_arraylist_exp;
     ast::AssignListExp*         t_assignlist_exp;

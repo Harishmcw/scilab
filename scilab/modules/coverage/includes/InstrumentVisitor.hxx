@@ -202,6 +202,18 @@ public:
     void visit(ast::ClassDec & e)
     {
     }
+
+    void visit(ast::EnumDec & e)
+    {
+    }
+
+    void visit(ast::PropertiesDec & e)
+    {
+    }
+
+    void visit(ast::MethodsDec & e)
+    {
+    }
 };
 
 } // namespace analysis

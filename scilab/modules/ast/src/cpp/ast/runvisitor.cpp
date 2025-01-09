@@ -1503,6 +1503,24 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
 }
 
 template <class T>
+void RunVisitorT<T>::visitprivate(const EnumDec & e)
+{
+    /* FIXME: Implement Run Visitor for EnumDec */
+}
+
+template <class T>
+void RunVisitorT<T>::visitprivate(const PropertiesDec & e)
+{
+    /* FIXME: Implement Run Visitor for PropertiesDec */
+}
+
+template <class T>
+void RunVisitorT<T>::visitprivate(const MethodsDec & e)
+{
+    /* FIXME: Implement Run Visitor for MethodsDec */
+}
+
+template <class T>
 void RunVisitorT<T>::visitprivate(const ListExp &e)
 {
     CoverageInstance::invokeAndStartChrono((void*)&e);
