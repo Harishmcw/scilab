@@ -312,6 +312,21 @@ protected:
             arg->accept(*this);
         }
     }
+
+    virtual void visit (const EnumDec  &e)
+    {
+        /* FIXME */
+    }
+
+    virtual void visit (const PropertiesDec  &e)
+    {
+        /* FIXME */
+    }
+
+    virtual void visit (const MethodsDec  &e)
+    {
+        /* FIXME */
+    }
     /** \} */
 
     /** \name Visit Type dedicated Expressions related node.

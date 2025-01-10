@@ -226,6 +226,21 @@ public :
         visitprivate(e);
     }
 
+    void visit (const EnumDec &e)
+    {
+        visitprivate(e);
+    }
+    
+    void visit (const PropertiesDec &e)
+    {
+        visitprivate(e);
+    }
+    
+    void visit (const MethodsDec &e)
+    {
+        visitprivate(e);
+    }
+
     void visit(const ListExp &e)
     {
         visitprivate(e);

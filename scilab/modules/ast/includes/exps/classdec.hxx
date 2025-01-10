@@ -12,9 +12,6 @@
 #ifndef AST_CLASSDEC_HXX
 #define AST_CLASSDEC_HXX
 
-#include <list>
-#include <tuple>
-
 #include "macro.hxx"
 
 #include "context.hxx"
@@ -25,9 +22,12 @@
 namespace ast
 {
 /*
-** \brief Abstract a Function Declaration node.
+** \brief Abstract a Class Declaration node.
 **
-** \b Example: function foo(s : string) : int = (print(s); 2097)
+** \b Example: 
+** classdef MyClass
+**      ...
+** end
 */
 class ClassDec : public Dec
 {
@@ -49,25 +49,10 @@ public:
                  exps_t& methods)
         : Dec (location),
           _name (name),
-          _superclasses (superclasses)
-    {
-        _enumeration = std::make_tuple(*new ast::exps_t, enumeration);
-        _properties = std::make_tuple(*new ast::exps_t, properties);
-        _methods = std::make_tuple(*new ast::exps_t, methods);
-    }
-
-    ClassDec (const Location& location,
-                 symbol::Symbol name,
-                 exps_t& superclasses,
-                 std::tuple<exps_t,exps_t>& enumeration,
-                 std::tuple<exps_t,exps_t>& properties,
-                 std::tuple<exps_t,exps_t>& methods)
-        : Dec (location),
-          _name (name),
           _superclasses (superclasses),
           _enumeration (enumeration),
-          _properties (properties),
-          _methods (methods)
+         _properties (properties),
+         _methods (methods)
     {
     }
 
@@ -114,7 +99,6 @@ public:
         v.visit (*this);
     }
 
-
     // \name Accessors.
 public:
     const symbol::Symbol & getSymbol(void) const
@@ -134,62 +118,62 @@ public:
 
     const exps_t& getEnumeration(void) const
     {
-        return std::get<1>(_enumeration);
+        return _enumeration;
     }
 
     exps_t& getEnumeration(void)
     {
-        return std::get<1>(_enumeration);
+        return _enumeration;
     }
 
     const exps_t& getEnumerationAttributes(void) const
     {
-        return std::get<0>(_enumeration);
+        return _enumeration;
     }
 
     exps_t& getEnumerationAttributes(void)
     {
-        return std::get<0>(_enumeration);
+        return _enumeration;
     }
 
     const exps_t& getMethods(void) const
     {
-        return std::get<1>(_methods);
+        return _methods;
     }
 
     exps_t& getMethods(void)
     {
-        return std::get<1>(_methods);
+        return _methods;
     }
 
     const exps_t& getMethodsAttributes(void) const
     {
-        return std::get<0>(_methods);
+        return _methods;
     }
 
     exps_t& getMethodsAttributes(void)
     {
-        return std::get<0>(_methods);
+        return _methods;
     }
 
     const exps_t& getProperties(void) const
     {
-        return std::get<1>(_properties);
+        return _properties;
     }
 
     exps_t& getProperties(void)
     {
-        return std::get<1>(_properties);
+        return _properties;
     }
 
     const exps_t& getPropertiesAttributes(void) const
     {
-        return std::get<0>(_properties);
+        return _properties;
     }
 
     exps_t& getPropertiesAttributes(void)
     {
-        return std::get<0>(_properties);
+        return _properties;
     }
 
     virtual ExpType getType() const
@@ -200,9 +184,9 @@ public:
 protected:
     symbol::Symbol _name;
     exps_t _superclasses;
-    std::tuple<exps_t,exps_t> _enumeration;
-    std::tuple<exps_t,exps_t> _methods;
-    std::tuple<exps_t,exps_t> _properties;
+    exps_t _enumeration;
+    exps_t _properties;
+    exps_t _methods;
 };
 
 } // namespace ast
