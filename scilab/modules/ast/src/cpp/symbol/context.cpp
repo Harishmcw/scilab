@@ -85,6 +85,8 @@ void Context::scope_begin(types::InternalType* object)
     {
         varStack.push(new VarList());
     }
+
+    objects.push(object);
 }
 
 void Context::clearAll()
@@ -99,6 +101,7 @@ void Context::scope_end()
     if (varStack.empty() == false)
     {
         clearCurrentScope(true);
+        objects.pop();
     }
 
     m_iLevel--;
@@ -755,4 +758,10 @@ int Context::protectedVars(std::list<std::wstring>& vars)
 {
     return variables.getProtectedVarsName(vars);
 }
+
+types::InternalType* Context::getCurrentObject()
+{
+    return objects.top();
+}
+
 }

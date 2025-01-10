@@ -20,6 +20,7 @@
 #endif
 
 #include <string>
+#include <cwctype>
 
 #include "execvisitor.hxx"
 #include "stepvisitor.hxx"
@@ -1424,6 +1425,37 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
     CoverageInstance::invokeAndStartChrono((void*)&e);
 
     std::map<std::wstring, types::OBJ_ATTR> props;
+    bool staticFlag = false;
+    types::AccessModifier accessFlag = types::AccessModifier::PUBLIC;
+
+    for (auto&& p : e.getPropertiesAttributes())
+    {
+        if (p->isSimpleVar())
+        {
+            std::wstring attr(p -> getAs<SimpleVar>()->getSymbol().getName());
+            std::transform(attr.begin(), attr.end(), attr.begin(), std::towlower);
+            if (attr == L"static")
+            {
+                staticFlag = true;
+            }
+
+            if (attr == L"private")
+            {
+                accessFlag = types::AccessModifier::PRIVATE;
+            }
+
+            if (attr == L"protected")
+            {
+                accessFlag = types::AccessModifier::PROTECTED;
+            }
+        }
+
+        if (p->isAssignExp())
+        {
+            //later
+        }
+    }
+
     for (auto&& p : e.getProperties())
     {
         ArgumentDec* dec = p->getAs<ArgumentDec>();
@@ -1431,6 +1463,9 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
         {
             std::wstring name = dec->getArgumentName()->getAs<ast::SimpleVar>()->getSymbol().getName();
             types::OBJ_ATTR attr;
+            attr.isStatic = staticFlag;
+            attr.access = accessFlag;
+
             // default value
             if (dec->getArgumentDefaultValue()->isNilExp() == false)
             {

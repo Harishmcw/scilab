@@ -71,7 +71,7 @@ public:
         //return new Object(*this);
     }
 
-    void loadClassdef(Classdef* def);
+    void loadClassdef(Classdef* def, int level = 0);
     Classdef* getClassdef() const { return def; }
 
     void addHelpers();
@@ -84,11 +84,14 @@ protected:
     types::Function::ReturnValue object_outline(types::typed_list& in, int _iRetCount, types::typed_list& out);
     types::Function::ReturnValue object_clone(types::typed_list& in, int _iRetCount, types::typed_list& out);
 
+    AccessModifier getAccess(const std::wstring& name);
+
 private:
     Classdef* def;
     std::map<std::wstring, types::InternalType*> properties;
     std::map<std::wstring, types::Callable*> methods;
     std::set<std::wstring> hidden;
+    std::stack<std::wstring> scope;
 };
 } // namespace types
 

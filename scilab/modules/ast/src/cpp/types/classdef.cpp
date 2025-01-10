@@ -56,7 +56,9 @@ std::vector<Classdef*> Classdef::getSuperclass()
 bool Classdef::invoke(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e)
 {
     Object* obj = new Object(this);
+    obj->IncreaseRef();
     obj->callConstructor(in, opt, _iRetCount, out);
+    obj->DecreaseRef();
     out.push_back(obj);
     return true;
 }
@@ -87,4 +89,82 @@ bool Classdef::extract(const std::wstring& name, InternalType*& out)
     return false;
 }
 
+AccessModifier Classdef::getPropertyAccess(const std::wstring& name)
+{
+    auto it = properties.find(name);
+    if (it != properties.end())
+    {
+        return it->second.access;
+    }
+
+    for (auto&& s : supers)
+    {
+        auto props = s->getProperties();
+        it = props.find(name);
+        if (it != props.end())
+        {
+            AccessModifier a = s->getPropertyAccess(name);
+            switch (a)
+            {  
+                case AccessModifier::NONE:
+                case AccessModifier::PRIVATE:
+                    return AccessModifier::NONE;
+                case AccessModifier::PROTECTED:
+                    return AccessModifier::PRIVATE;
+                case AccessModifier::PUBLIC:
+                    return AccessModifier::PUBLIC;
+            }
+        }
+    }
+
+    return AccessModifier::PRIVATE;
+}
+
+int Classdef::getMethodLevel(const std::wstring& name)
+{
+    auto it = methods.find(name);
+    if (it != methods.end())
+    {
+        return 0;
+    }
+
+    for (auto&& s : supers)
+    {
+        int lvl = s->getMethodLevel(name);
+        if (lvl != -1)
+        {
+            return lvl + 1;
+        }
+    }
+
+    return -1;
+}
+
+AccessModifier Classdef::getMethodAccess(const std::wstring& name)
+{
+    auto it = methods.find(name);
+    if (it != methods.end())
+    {
+        return it->second.access;
+    }
+
+    for (auto&& s : supers)
+    {
+        auto meths = s->getMethods();
+        it = meths.find(name);
+        if (it != meths.end())
+        {
+            if (it->second.access == AccessModifier::PROTECTED)
+            {
+                return AccessModifier::PRIVATE;
+            }
+            else
+            {
+                return it->second.access;
+            }
+        }
+    }
+
+    return AccessModifier::PRIVATE;
+}
 } // namespace types

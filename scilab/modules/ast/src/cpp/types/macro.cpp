@@ -305,7 +305,7 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
     symbol::Context* pContext = symbol::Context::getInstance();
 
     // open a new scope
-    pContext->scope_begin();
+    pContext->scope_begin(parent);
     if (parent != nullptr)
     {
         pContext->put(symbol::Symbol(L"this"), parent);

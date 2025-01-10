@@ -31,6 +31,7 @@ extern "C"
 #include "isdir.h"
 }
 
+bool mustBeEmpty(types::InternalType* x) { return x->isDouble() && x->getAs<types::Double>()->isEmpty(); }
 bool mustBeDouble(types::InternalType* x) { return x->isDouble(); }
 bool mustBeString(types::InternalType* x) { return x->isString(); }
 bool mustBeBool(types::InternalType* x) { return x->isBool(); }

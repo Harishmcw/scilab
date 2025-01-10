@@ -41,6 +41,8 @@ class EXTERN_AST Context
 public:
     typedef std::map<Symbol, Variable*> VarList;
     typedef std::stack<VarList*> VarStack;
+    typedef std::stack<types::InternalType*> ObjectStack;
+    typedef std::map<Symbol, types::Classdef*> Classes;
 
     static Context* getInstance(void);
 
@@ -96,6 +98,7 @@ public:
     int getScopedVars(std::list<Variable*>& lst, int iLevel);
     int getGlobalVars(std::list<Variable*>& lst);
     int getLocalVars(std::list<Variable*>& lst, int iLevel = -1);
+    types::InternalType* getCurrentObject();
     /* global functions */
 
     /*return global variable visibility status*/
@@ -163,7 +166,8 @@ private:
     VarStack varStack;
     Variables variables;
     Libraries libraries;
-    std::map<Symbol, types::Classdef*> classes;
+    ObjectStack objects     ;
+    Classes classes;
     VarList* console;
     int m_iLevel;
 

@@ -17,6 +17,7 @@ extern "C"
 
 namespace types
 {
+
 Object::Object(Classdef* classdef) : def(classdef)
 {
     loadClassdef(classdef);
@@ -68,12 +69,12 @@ Object::~Object()
     }
 }
 
-void Object::loadClassdef(Classdef* def)
+void Object::loadClassdef(Classdef* def, int level)
 {
     // superclass
     for (auto&& s : def->getSuperclass())
     {
-        loadClassdef(s);
+        loadClassdef(s, level - 1);
     }
 
     for (auto&& prop : def->getProperties())
@@ -149,10 +150,8 @@ void Object::loadClassdef(Classdef* def)
         {
             hidden.insert(method.first);
         }
-        else
-        {
-            methods[method.first] = macro;
-        }
+
+        methods[method.first] = macro;
     }
 }
 
@@ -166,8 +165,18 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
     auto p = properties.find(name);
     if (p != properties.end())
     {
-        out = p->second;
-        return true;
+        AccessModifier access = def->getPropertyAccess(name);
+        if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+        {
+            out = p->second;
+            return true;
+        }
+        else
+        {
+            wchar_t szError[bsiz];
+            os_swprintf(szError, bsiz, _W("Wrong extraction: property '%ls' is not accessible.\n").c_str(), name.data());
+            throw ast::InternalError(szError);
+        }
     }
 
     out = getMethod(name);
@@ -182,17 +191,27 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
         std::wstring field((*_pArgs)[0]->getAs<types::String>()->get(0));
         if (properties.find(field) != properties.end())
         {
-            InternalType* old = properties[field];
-            old->DecreaseRef();
-            old->killMe();
+            AccessModifier access = def->getPropertyAccess(field);
+            if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+            {
+                InternalType* old = properties[field];
+                old->DecreaseRef();
+                old->killMe();
 
-            properties[field] = _pSource;
-            _pSource->IncreaseRef();
-            return this;
+                properties[field] = _pSource;
+                _pSource->IncreaseRef();
+                return this;
+            }
+            else
+            {
+                wchar_t szError[128];
+                os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' is not accessible.\n").c_str(), field.data());
+                throw ast::InternalError(szError);
+            }
         }
 
-        wchar_t szError[bsiz];
-        os_swprintf(szError, bsiz, _W("Wrong insertion: property '%ls' does not exist.\n").c_str(), field.data());
+        wchar_t szError[128];
+        os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' does not exist.\n").c_str(), field.data());
         throw ast::InternalError(szError);
     }
 
@@ -274,7 +293,10 @@ Function::ReturnValue Object::callMethod(const std::wstring& method, typed_list&
     }
 
     call->getAs<Macro>()->setParent(this);
-    return call->call(in, opt, _iRetCount, out);
+    scope.push(method);
+    Function::ReturnValue res = call->call(in, opt, _iRetCount, out);
+    scope.pop();
+    return res;
 }
 
 bool Object::hasMethod(const std::wstring& method)
@@ -305,6 +327,19 @@ InternalType* Object::getProperty(const std::wstring& property)
     }
 
     return nullptr;
+}
+
+
+AccessModifier types::Object::getAccess(const std::wstring& name)
+{
+    std::wstring method = scope.top();
+
+
+    int level = def->getMethodLevel(name);
+    sciprint("level %d\n", level);
+
+    //find method in class hierarchy
+    return AccessModifier::PUBLIC;
 }
 
 types::String* Object::getFields()

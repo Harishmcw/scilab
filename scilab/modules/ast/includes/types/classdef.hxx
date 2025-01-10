@@ -19,8 +19,9 @@
 namespace types
 {
 
-enum Visibility
+enum AccessModifier
 {
+    NONE,
     PRIVATE,
     PROTECTED,
     PUBLIC
@@ -29,7 +30,7 @@ enum Visibility
 struct OBJ_ATTR
 {
     ARG arg;
-    Visibility visibility;
+    AccessModifier access;
     bool isStatic;
     Callable* callable;
 };
@@ -127,6 +128,9 @@ public:
     bool invoke(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e);
     bool extract(const std::wstring& name, InternalType*& out);
 
+    AccessModifier getPropertyAccess(const std::wstring& name);
+    AccessModifier getMethodAccess(const std::wstring& name);
+    int Classdef::getMethodLevel(const std::wstring& name);
   private:
     std::wstring name;
     std::map<std::wstring, OBJ_ATTR> properties;
