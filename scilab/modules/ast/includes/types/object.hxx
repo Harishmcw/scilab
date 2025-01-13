@@ -86,7 +86,7 @@ protected:
 
     AccessModifier getAccess(const std::wstring& name);
 
-private:
+  private:
     Classdef* def;
     std::map<std::wstring, types::InternalType*> properties;
     std::map<std::wstring, types::Callable*> methods;

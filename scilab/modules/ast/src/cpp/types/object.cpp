@@ -165,17 +165,26 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
     auto p = properties.find(name);
     if (p != properties.end())
     {
-        AccessModifier access = def->getPropertyAccess(name);
-        if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+        AccessModifier access;
+        std::wstring s = def->getName();
+        if (scope.size() > 0)
         {
-            out = p->second;
-            return true;
+            s = scope.top();
         }
-        else
+
+        if (def->getPropertyAccess(s, name, access))
         {
-            wchar_t szError[bsiz];
-            os_swprintf(szError, bsiz, _W("Wrong extraction: property '%ls' is not accessible.\n").c_str(), name.data());
-            throw ast::InternalError(szError);
+            if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+            {
+                out = p->second;
+                return true;
+            }
+            else
+            {
+                wchar_t szError[bsiz];
+                os_swprintf(szError, bsiz, _W("Wrong extraction: property '%ls' is not accessible.\n").c_str(), name.data());
+                throw ast::InternalError(szError);
+            }
         }
     }
 
@@ -191,22 +200,25 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
         std::wstring field((*_pArgs)[0]->getAs<types::String>()->get(0));
         if (properties.find(field) != properties.end())
         {
-            AccessModifier access = def->getPropertyAccess(field);
-            if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+            AccessModifier access;
+            if (def->getPropertyAccess(scope.top(), field, access))
             {
-                InternalType* old = properties[field];
-                old->DecreaseRef();
-                old->killMe();
+                if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+                {
+                    InternalType* old = properties[field];
+                    old->DecreaseRef();
+                    old->killMe();
 
-                properties[field] = _pSource;
-                _pSource->IncreaseRef();
-                return this;
-            }
-            else
-            {
-                wchar_t szError[128];
-                os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' is not accessible.\n").c_str(), field.data());
-                throw ast::InternalError(szError);
+                    properties[field] = _pSource;
+                    _pSource->IncreaseRef();
+                    return this;
+                }
+                else
+                {
+                    wchar_t szError[128];
+                    os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' is not accessible.\n").c_str(), field.data());
+                    throw ast::InternalError(szError);
+                }
             }
         }
 
@@ -292,9 +304,20 @@ Function::ReturnValue Object::callMethod(const std::wstring& method, typed_list&
         return Function::OK_NoResult;
     }
 
+    scope.push(def->getMethodClassdef(method));
     call->getAs<Macro>()->setParent(this);
-    scope.push(method);
-    Function::ReturnValue res = call->call(in, opt, _iRetCount, out);
+
+    Function::ReturnValue res;
+    try
+    {
+        res = call->call(in, opt, _iRetCount, out);
+    }
+    catch (ast::InternalError& e)
+    {
+        scope.pop();
+        throw e;
+    }
+
     scope.pop();
     return res;
 }

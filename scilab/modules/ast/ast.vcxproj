@@ -316,6 +316,7 @@ lib /DEF:"$(ProjectDir)functions_manager_import.def" /SUBSYSTEM:WINDOWS /MACHINE
     <ClInclude Include="includes\exps\decls.hxx" />
     <ClInclude Include="includes\exps\dollarvar.hxx" />
     <ClInclude Include="includes\exps\doubleexp.hxx" />
+    <ClInclude Include="includes\exps\enumdec.hxx" />
     <ClInclude Include="includes\exps\exp.hxx" />
     <ClInclude Include="includes\exps\fieldexp.hxx" />
     <ClInclude Include="includes\exps\forexp.hxx" />
@@ -327,9 +328,11 @@ lib /DEF:"$(ProjectDir)functions_manager_import.def" /SUBSYSTEM:WINDOWS /MACHINE
     <ClInclude Include="includes\exps\mathexp.hxx" />
     <ClInclude Include="includes\exps\matrixexp.hxx" />
     <ClInclude Include="includes\exps\matrixlineexp.hxx" />
+    <ClInclude Include="includes\exps\methodsdec.hxx" />
     <ClInclude Include="includes\exps\nilexp.hxx" />
     <ClInclude Include="includes\exps\notexp.hxx" />
     <ClInclude Include="includes\exps\opexp.hxx" />
+    <ClInclude Include="includes\exps\propertiesdec.hxx" />
     <ClInclude Include="includes\exps\returnexp.hxx" />
     <ClInclude Include="includes\exps\selectexp.hxx" />
     <ClInclude Include="includes\exps\seqexp.hxx" />

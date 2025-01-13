@@ -112,11 +112,8 @@ public:
     std::map<std::wstring, OBJ_ATTR> getProperties() { return properties; }
     std::map<std::wstring, OBJ_ATTR> getMethods() { return methods; }
 
-    types::Callable* getMethod(const std::wstring& method)
-    {
-        auto value = methods.find(method);
-        return value != methods.end() ? value->second.callable : nullptr;
-    }
+    types::OBJ_ATTR* getMethodAttribut(const std::wstring& name);
+    types::OBJ_ATTR* getPropertyAttribut(const std::wstring& name);
 
     std::vector<Classdef*> getSuperclass();
 
@@ -128,9 +125,14 @@ public:
     bool invoke(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e);
     bool extract(const std::wstring& name, InternalType*& out);
 
-    AccessModifier getPropertyAccess(const std::wstring& name);
+    bool Classdef::getPropertyAccess(const std::wstring& super, const std::wstring& name, AccessModifier& access);
+    int Classdef::getPropertyLevel(const std::wstring& name);
     AccessModifier getMethodAccess(const std::wstring& name);
     int Classdef::getMethodLevel(const std::wstring& name);
+
+    std::wstring getPropertyClassdef(const std::wstring& name);
+    std::wstring getMethodClassdef(const std::wstring& name);
+
   private:
     std::wstring name;
     std::map<std::wstring, OBJ_ATTR> properties;

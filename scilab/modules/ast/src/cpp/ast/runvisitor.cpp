@@ -1425,68 +1425,111 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
     CoverageInstance::invokeAndStartChrono((void*)&e);
 
     std::map<std::wstring, types::OBJ_ATTR> props;
-    bool staticFlag = false;
-    types::AccessModifier accessFlag = types::AccessModifier::PUBLIC;
-
-    for (auto&& p : e.getPropertiesAttributes())
-    {
-        if (p->isSimpleVar())
-        {
-            std::wstring attr(p -> getAs<SimpleVar>()->getSymbol().getName());
-            std::transform(attr.begin(), attr.end(), attr.begin(), std::towlower);
-            if (attr == L"static")
-            {
-                staticFlag = true;
-            }
-
-            if (attr == L"private")
-            {
-                accessFlag = types::AccessModifier::PRIVATE;
-            }
-
-            if (attr == L"protected")
-            {
-                accessFlag = types::AccessModifier::PROTECTED;
-            }
-        }
-
-        if (p->isAssignExp())
-        {
-            //later
-        }
-    }
-
     for (auto&& p : e.getProperties())
     {
-        ArgumentDec* dec = p->getAs<ArgumentDec>();
-        if (dec)
-        {
-            std::wstring name = dec->getArgumentName()->getAs<ast::SimpleVar>()->getSymbol().getName();
-            types::OBJ_ATTR attr;
-            attr.isStatic = staticFlag;
-            attr.access = accessFlag;
+        PropertiesDec* prop = p->getAs<PropertiesDec>();
 
-            // default value
-            if (dec->getArgumentDefaultValue()->isNilExp() == false)
+        bool staticFlag = false;
+        types::AccessModifier accessFlag = types::AccessModifier::PUBLIC;
+
+        for (auto&& a : prop->getAttributes())
+        {
+            if (a->isSimpleVar())
             {
-                attr.arg.default_value = dec->getArgumentDefaultValue();
+                std::wstring attr(a->getAs<SimpleVar>()->getSymbol().getName());
+                std::transform(attr.begin(), attr.end(), attr.begin(), std::towlower);
+                if (attr == L"static")
+                {
+                    staticFlag = true;
+                }
+
+                if (attr == L"private")
+                {
+                    accessFlag = types::AccessModifier::PRIVATE;
+                }
+
+                if (attr == L"protected")
+                {
+                    accessFlag = types::AccessModifier::PROTECTED;
+                }
             }
 
-            props[name] = attr;
+            if (a->isAssignExp())
+            {
+                // later
+            }
+        }
+
+        for (auto&& p : prop->getProperties())
+        {
+            ArgumentDec* dec = p->getAs<ArgumentDec>();
+            if (dec)
+            {
+                std::wstring name = dec->getArgumentName()->getAs<ast::SimpleVar>()->getSymbol().getName();
+                types::OBJ_ATTR attr;
+                attr.isStatic = staticFlag;
+                attr.access = accessFlag;
+
+                // default value
+                if (dec->getArgumentDefaultValue()->isNilExp() == false)
+                {
+                    attr.arg.default_value = dec->getArgumentDefaultValue();
+                }
+
+                props[name] = attr;
+            }
         }
     }
 
     std::map<std::wstring, types::OBJ_ATTR> methods;
     for (auto&& m : e.getMethods())
     {
-        if (m->isFunctionDec())
+        MethodsDec* method = m->getAs<MethodsDec>();
+
+        bool staticFlag = false;
+        types::AccessModifier accessFlag = types::AccessModifier::PUBLIC;
+
+        for (auto&& a : method->getAttributes())
         {
-            types::Macro* method = parseFunctionDec(*m->getAs<ast::FunctionDec>());
-            if (method)
+            if (a->isSimpleVar())
             {
-                types::OBJ_ATTR attr;
-                attr.callable = method;
-                methods[method->getName()] = attr;
+                std::wstring attr(a->getAs<SimpleVar>()->getSymbol().getName());
+                std::transform(attr.begin(), attr.end(), attr.begin(), std::towlower);
+                if (attr == L"static")
+                {
+                    staticFlag = true;
+                }
+
+                if (attr == L"private")
+                {
+                    accessFlag = types::AccessModifier::PRIVATE;
+                }
+
+                if (attr == L"protected")
+                {
+                    accessFlag = types::AccessModifier::PROTECTED;
+                }
+            }
+
+            if (a->isAssignExp())
+            {
+                // later
+            }
+        }
+
+        for (auto&& me : method->getMethods())
+        {
+            if (me->isFunctionDec())
+            {
+                types::Macro* method = parseFunctionDec(*me->getAs<ast::FunctionDec>());
+                if (method)
+                {
+                    types::OBJ_ATTR attr;
+                    attr.isStatic = staticFlag;
+                    attr.access = accessFlag;
+                    attr.callable = method;
+                    methods[method->getName()] = attr;
+                }
             }
         }
     }

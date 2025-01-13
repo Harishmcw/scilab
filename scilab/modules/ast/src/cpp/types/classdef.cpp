@@ -24,6 +24,20 @@ Classdef::Classdef(const std::wstring& name,
         std::vector<std::wstring>& superclass)
     : name(name), properties(properties), methods(methods), enumerations(enumerations), superclass(superclass)
 {
+    for (auto&& s : superclass)
+    {
+        Classdef* def = symbol::Context::getInstance()->getClassdef(s);
+        if (def)
+        {
+            supers.push_back(def);
+        }
+        else
+        {
+            char msg[128];
+            os_sprintf(msg, _("'%s' does not exist\n"), scilab::UTF8::toUTF8(s).data());
+            throw ast::InternalError(scilab::UTF8::toWide(msg));
+        }
+    }
 }
 
 Classdef::~Classdef()
@@ -33,23 +47,6 @@ Classdef::~Classdef()
 
 std::vector<Classdef*> Classdef::getSuperclass()
 {
-    if (superclass.size() > 0 && superclass.size() != supers.size())
-    {
-        supers.clear();
-        for (auto&& s : superclass)
-        {
-            Classdef* def = symbol::Context::getInstance()->getClassdef(s);
-            if (def)
-            {
-                supers.push_back(def);
-            }
-            else
-            {
-                sciprint("'%s' does not exist\n", scilab::UTF8::toUTF8(s).data());
-            }
-        }
-    }
-
     return supers;
 }
 
@@ -89,48 +86,121 @@ bool Classdef::extract(const std::wstring& name, InternalType*& out)
     return false;
 }
 
-AccessModifier Classdef::getPropertyAccess(const std::wstring& name)
+std::wstring Classdef::getPropertyClassdef(const std::wstring& name)
 {
-    auto it = properties.find(name);
-    if (it != properties.end())
+    auto p = properties.find(name);
+    if (p != properties.end())
     {
-        return it->second.access;
+        return this->name;
     }
 
     for (auto&& s : supers)
     {
-        auto props = s->getProperties();
-        it = props.find(name);
-        if (it != props.end())
+        std::wstring p = s->getPropertyClassdef(name);
+        if (p != L"")
         {
-            AccessModifier a = s->getPropertyAccess(name);
-            switch (a)
-            {  
-                case AccessModifier::NONE:
-                case AccessModifier::PRIVATE:
-                    return AccessModifier::NONE;
-                case AccessModifier::PROTECTED:
-                    return AccessModifier::PRIVATE;
-                case AccessModifier::PUBLIC:
-                    return AccessModifier::PUBLIC;
-            }
+            return p;
+        }
+    }
+    return L"";
+}
+
+std::wstring Classdef::getMethodClassdef(const std::wstring& name)
+{
+    auto p = methods.find(name);
+    if (p != methods.end())
+    {
+        return this->name;
+    }
+
+    for (auto&& s : supers)
+    {
+        std::wstring p = s->getMethodClassdef(name);
+        if (p != L"")
+        {
+            return p;
+        }
+    }
+    return L"";
+}
+
+types::OBJ_ATTR* Classdef::getPropertyAttribut(const std::wstring& name)
+{
+    auto it = properties.find(name);
+    if (it != properties.end())
+    {
+        return &it->second;
+    }
+
+    for (auto&& s : supers)
+    {
+        OBJ_ATTR* attr = s->getPropertyAttribut(name);
+        if (attr)
+        {
+            return attr;
         }
     }
 
-    return AccessModifier::PRIVATE;
+    return nullptr;
 }
 
-int Classdef::getMethodLevel(const std::wstring& name)
+bool Classdef::getPropertyAccess(const std::wstring& super, const std::wstring& name, AccessModifier& access)
 {
-    auto it = methods.find(name);
-    if (it != methods.end())
+    if (super == this->name)
+    {
+        auto it = properties.find(name);
+        if (it != properties.end())
+        {
+            access = it->second.access;
+            return true;
+        }
+
+        int lvl = getPropertyLevel(name);
+        OBJ_ATTR* attr = getPropertyAttribut(name);
+        if (attr)
+        {
+            switch (attr->access)
+            {
+                case AccessModifier::NONE:
+                case AccessModifier::PRIVATE:
+                    access = AccessModifier::NONE;
+                    return true;
+                case AccessModifier::PROTECTED:
+                    access = lvl > 1 ? AccessModifier::NONE : AccessModifier::PRIVATE;
+                    return true;
+                case AccessModifier::PUBLIC:
+                    access = AccessModifier::PUBLIC;
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    for (auto&& s : supers)
+    {
+        AccessModifier a;
+        if (s->getPropertyAccess(super, name, a))
+        {
+            access = a;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+int Classdef::getPropertyLevel(const std::wstring& name)
+{
+    auto it = properties.find(name);
+    if (it != properties.end())
     {
         return 0;
     }
 
     for (auto&& s : supers)
     {
-        int lvl = s->getMethodLevel(name);
+        int lvl = s->getPropertyLevel(name);
         if (lvl != -1)
         {
             return lvl + 1;
@@ -138,6 +208,11 @@ int Classdef::getMethodLevel(const std::wstring& name)
     }
 
     return -1;
+}
+
+types::OBJ_ATTR* getMethodAttribut(const std::wstring& name)
+{
+    return nullptr;
 }
 
 AccessModifier Classdef::getMethodAccess(const std::wstring& name)
@@ -167,4 +242,25 @@ AccessModifier Classdef::getMethodAccess(const std::wstring& name)
 
     return AccessModifier::PRIVATE;
 }
+
+int Classdef::getMethodLevel(const std::wstring& name)
+{
+    auto it = methods.find(name);
+    if (it != methods.end())
+    {
+        return 0;
+    }
+
+    for (auto&& s : supers)
+    {
+        int lvl = s->getMethodLevel(name);
+        if (lvl != -1)
+        {
+            return lvl + 1;
+        }
+    }
+
+    return -1;
+}
+
 } // namespace types

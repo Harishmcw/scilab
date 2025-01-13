@@ -655,6 +655,15 @@
     <ClInclude Include="includes\types\arguments.hxx">
       <Filter>Header Files\types</Filter>
     </ClInclude>
+    <ClInclude Include="includes\exps\enumdec.hxx">
+      <Filter>Header Files\exps</Filter>
+    </ClInclude>
+    <ClInclude Include="includes\exps\methodsdec.hxx">
+      <Filter>Header Files\exps</Filter>
+    </ClInclude>
+    <ClInclude Include="includes\exps\propertiesdec.hxx">
+      <Filter>Header Files\exps</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\cpp\ast\expHistory.cpp">
