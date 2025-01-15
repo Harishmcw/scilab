@@ -77,7 +77,6 @@ if [ -f "thirdparty.zip" ]; then
 	mkdir scilab/thirdparty/
 	unzip -o thirdparty.zip -d scilab/thirdparty/
 fi
-fi
 
 # patch version numbers
 sed -i \
