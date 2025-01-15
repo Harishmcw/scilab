@@ -90,15 +90,6 @@ linux_build_prereq:
     - if: $CI_COMMIT_TAG
       when: never
     # rebuild on demand
-<<<<<<< HEAD
-    - changes:
-        paths:
-          - .gitlab-ci/prebuild.yml
-          - .gitlab-ci/prebuild.sh
-          - .gitlab-ci/Dockerfile.linux
-          - .gitlab-ci/Dockerfile.linux.prebuild
-        compare_to: main
-=======
     - changes: &PREBUILD_LINUX_CHANGED
         - .gitlab-ci/prebuild.yml
         - .gitlab-ci/prebuild.sh
@@ -109,7 +100,6 @@ linux_build_prereq:
       changes:
         paths: *PREBUILD_LINUX_CHANGED
         compare_to: ${CI_DEFAULT_BRANCH}
->>>>>>> origin/minor
 
 # update windows dependencies
 windows_build_prereq:
