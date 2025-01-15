@@ -16482,8 +16482,7 @@ printf %s "checking gson... " >&6; }
 
     DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
 
-    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -type f -name 'gson.jar' -or -name 'libgson.jar' -or -name 'libgson-java.jar' -or -name 'gson*.jar' \) 2>/dev/null |tr '\n' ':')."
-    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'jakarta.activation.jar' -or -name 'libjakarta.activation.jar' -or -name 'libjakarta.activation-java.jar' -or -name 'jakarta.activation*.jar' \) 2>/dev/null |tr '\n' ':')."
+    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'gson.jar' -or -name 'libgson.jar' -or -name 'libgson-java.jar' -or -name 'gson*.jar' \) 2>/dev/null |tr '\n' ':')."
 
 
         if test ! -f conftestSharedChecker.class ; then
@@ -16729,7 +16728,7 @@ printf %s "checking jcef... " >&6; }
 
     DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
 
-    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -type f -name 'jcef.jar' -or -name 'libjcef.jar' -or -name 'libjcef-java.jar' -or -name 'jcef*.jar' \) 2>/dev/null |tr '\n' ':')."
+    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'jcef.jar' -or -name 'libjcef.jar' -or -name 'libjcef-java.jar' -or -name 'jcef*.jar' \) 2>/dev/null |tr '\n' ':')."
 
 
         if test ! -f conftestSharedChecker.class ; then
@@ -16977,7 +16976,7 @@ printf %s "checking jakarta.activation... " >&6; }
 
     DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
 
-    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -type f -name 'jakarta.activation.jar' -or -name 'libjakarta.activation.jar' -or -name 'libjakarta.activation-java.jar' -or -name 'jakarta.activation*.jar' \) 2>/dev/null |tr '\n' ':')."
+    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'jakarta.activation.jar' -or -name 'libjakarta.activation.jar' -or -name 'libjakarta.activation-java.jar' -or -name 'jakarta.activation*.jar' \) 2>/dev/null |tr '\n' ':')."
 
 
         if test ! -f conftestSharedChecker.class ; then

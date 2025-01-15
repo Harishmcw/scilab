@@ -37,6 +37,20 @@ libsciconsole_la_etc_DATA = \
 	etc/XConfiguration-general.xsl \
 	etc/Actions-Configuration.xml
 
+#### console : web files ####
+libsciconsole_la_webdir = $(mydatadir)/src/web
+libsciconsole_la_web_DATA = src/web/console.html
+libsciconsole_la_cssdir = $(mydatadir)/src/web/css
+libsciconsole_la_css_DATA = src/web/css/style.css
+libsciconsole_la_jsdir = $(mydatadir)/src/web/js
+libsciconsole_la_js_DATA = src/web/js/renderer.js
+# TODO: these files should be moved to prerequirements.
+libsciconsole_la_externaldir = $(mydatadir)/src/web/js/external
+libsciconsole_la_external_DATA = \
+    src/web/js/external/jquery-3.6.1.min.js \
+    src/web/js/external/jquery-3.6.1.min.map \
+    src/web/js/external/tex-mml-svg.js
+
 #### console : List of the cpp files ####
 CONSOLE_CPP_JNI_SOURCES = src/jni/CallScilabBridge.cpp
 
