@@ -166,22 +166,14 @@ download_dependencies() {
 
     # This archive contains .jar and directories that have been copied from Scilab prerequirements
     # JavaFX/openjfx is only shipped as JARs, no rebuild is needed for now
-    curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
-    unzip -qt "thirdparty.zip";
-    if [ "$?" -ne 0 ]; then
+    curl -L --time-cond -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
+    if ! unzip -qt "thirdparty.zip"; then
         # use thirdparty from the target branch
         curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${BRANCH}.zip"
-        unzip -qt "thirdparty.zip";
     fi
     if ! unzip -qt "thirdparty.zip"; then
         # fallback to the default branch
         curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_DEFAULT_BRANCH}.zip"
-        unzip -qt "thirdparty.zip";
-    fi
-    if [ "$?" -ne 0 ]; then
-        # fallback to the default "main" branch
-        curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-main.zip"
-        unzip -qt "thirdparty.zip";
     fi
     if ! unzip -qt "thirdparty.zip"; then
         echo "Unable to retrieve thirdparty.zip"
@@ -389,7 +381,6 @@ make_binary_directory() {
     cp -d /usr/local/lib/libscigcc_s.so* "$INSTALLUSRDIR/lib/"
     cp -d /usr/local/lib/libscigomp.so* "$INSTALLUSRDIR/lib/"
     cp -d /usr/local/lib/libscistdc++.so* "$INSTALLUSRDIR/lib/"
-
 
     # In case these libraries are not found on the system.
     #
