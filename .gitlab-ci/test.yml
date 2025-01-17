@@ -42,8 +42,8 @@ windows_basic:
           - scilab/modules/$TEST/**/*
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
       changes:
-          - .gitlab-ci.yml
-          - .gitlab-ci/*
+        - .gitlab-ci.yml
+        - .gitlab-ci/*
   parallel:
     matrix: &BASIC_TEST_ANCHOR
       - TEST:
