@@ -789,8 +789,10 @@ ENUMERATION declarationBreak enumerationBody END { $$ = new ast::EnumDec(@$, *EM
 enumerationBody :
 enumerationBody ID declarationBreak { $$ = $1; $$->push_back(new ast::SimpleVar(@2, symbol::Symbol(*$2))); }
 | enumerationBody simpleFunctionCall declarationBreak { $$ = $1; $$->push_back($2); }
+| enumerationBody COMMENT declarationBreak { $$ = $1; $$->push_back(new ast::CommentExp(@2, $2)); }
 | ID declarationBreak { $$ = new ast::exps_t; $$->push_back(new ast::SimpleVar(@1, symbol::Symbol(*$1))); }
 | simpleFunctionCall declarationBreak { $$ = new ast::exps_t; $$->push_back($1); }
+| COMMENT declarationBreak { $$ = new ast::exps_t; $$->push_back(new ast::CommentExp(@1, $1)); }
 ;
 
 /*
@@ -817,7 +819,9 @@ PROPERTIES declarationBreak propertiesBody END { $$ = new ast::PropertiesDec(@$,
 /* How to declare properties content */
 propertiesBody :
 propertiesBody argumentDeclaration declarationBreak { $$ = $1; $$->push_back($2); }
+| propertiesBody COMMENT declarationBreak { $$ = $1; $$->push_back(new ast::CommentExp(@2, $2)); }
 | argumentDeclaration declarationBreak { $$ = new ast::exps_t; $$->push_back($1); }
+| COMMENT declarationBreak { $$ = new ast::exps_t; $$->push_back(new ast::CommentExp(@1, $1)); }
 ;
 
 /*
@@ -844,6 +848,16 @@ METHODS declarationBreak methodsBody END { $$ = new ast::MethodsDec(@$, *EMPTY_L
 /* How to declare methods content */
 methodsBody :
 methodsBody functionDeclaration declarationBreak { $$ = $1; $$->push_back($2); }
+| methodsBody ID ASSIGN ID declarationBreak {
+                  $$ = $1;
+                  $$->push_back(new ast::AssignExp(@$,
+                                *new ast::SimpleVar(@2, symbol::Symbol(*$2)),
+                                *new ast::SimpleVar(@4, symbol::Symbol(*$4))));
+                  delete $2;
+                  delete $4;
+                }
+
+| methodsBody COMMENT declarationBreak { $1->push_back(new ast::CommentExp(@2, $2)); }
 | functionDeclaration declarationBreak { $$ = new ast::exps_t; $$->push_back($1); }
 | ID ASSIGN ID declarationBreak {
                   $$ = new ast::exps_t;
@@ -853,7 +867,7 @@ methodsBody functionDeclaration declarationBreak { $$ = $1; $$->push_back($2); }
                   delete $1;
                   delete $3;
                 }
-
+| COMMENT declarationBreak { $$ = new ast::exps_t; $$->push_back(new ast::CommentExp(@1, $1)); }
 ;
 
 /*

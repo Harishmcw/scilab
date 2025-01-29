@@ -408,7 +408,7 @@ Object* Object::getInstance(const std::wstring& name)
         }
     }
 
-    return false;
+    return nullptr;
 }
 
 bool Object::hasMethod(const std::wstring& method)
