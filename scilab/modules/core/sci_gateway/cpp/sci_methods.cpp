@@ -63,20 +63,7 @@ types::Function::ReturnValue sci_methods(types::typed_list& in, int _iRetCount, 
 
     if (def != nullptr)
     {
-        std::vector<std::wstring> methods;
-        for (auto&& p : def->getMethods())
-        {
-            methods.push_back(p.first);
-        }
-
-        for (auto&& s : def->getSuperclass())
-        {
-            for (auto&& p : s->getMethods())
-            {
-                methods.push_back(p.first);
-            }
-        }
-
+        std::vector<std::wstring> methods = def->getPublicMethods();
         if (_iRetCount == 0) // print in console
         {
             sciprint("Methods of class \"%ls\":\n\n", def->getName().data());
@@ -89,6 +76,16 @@ types::Function::ReturnValue sci_methods(types::typed_list& in, int _iRetCount, 
             {
                 sciprint("    %ls\n", p.data());
             }
+        }
+        else
+        {
+            types::String* pFields = new types::String(methods.size(), 1);
+            for (int i = 0; i < methods.size(); ++i)
+            {
+                pFields->set(i, methods[i].data());
+            }
+
+            out.push_back(pFields);
         }
     }
 

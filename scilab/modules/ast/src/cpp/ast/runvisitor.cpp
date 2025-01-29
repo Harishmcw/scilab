@@ -1537,31 +1537,35 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
     std::map<std::wstring, std::vector<types::InternalType*>> enumerations;
     for (auto&& e : e.getEnumeration())
     {
-        if (e->isSimpleVar())
+        EnumDec* enums = e->getAs<EnumDec>();
+        for (auto&& e : enums->getEnumeration())
         {
-            enumerations[e->getAs<SimpleVar>()->getSymbol().getName()] = {};
-        }
-        else if (e->isCallExp())
-        {
-            ast::CallExp* c = e->getAs<CallExp>();
-            std::vector<types::InternalType*> args;
-            for (auto&& a : c->getArgs())
+            if (e->isSimpleVar())
             {
-                a->accept(*this);
-                if (getResult() == nullptr)
+                enumerations[e->getAs<SimpleVar>()->getSymbol().getName()] = {};
+            }
+            else if (e->isCallExp())
+            {
+                ast::CallExp* c = e->getAs<CallExp>();
+                std::vector<types::InternalType*> args;
+                for (auto&& a : c->getArgs())
                 {
-                    //mama mia
+                    a->accept(*this);
+                    if (getResult() == nullptr)
+                    {
+                        // mama mia
+                    }
+
+                    types::InternalType* pIT = getResult();
+                    pIT->IncreaseRef();
+                    args.push_back(pIT);
+                    setResult(nullptr);
                 }
 
-                types::InternalType* pIT = getResult();
-                pIT->IncreaseRef();
-                args.push_back(pIT);
-                setResult(nullptr);
-            }
-
-            if (c->getName().isSimpleVar())
-            {
-                enumerations[c->getName().getAs<SimpleVar>()->getSymbol().getName()] = args;
+                if (c->getName().isSimpleVar())
+                {
+                    enumerations[c->getName().getAs<SimpleVar>()->getSymbol().getName()] = args;
+                }
             }
         }
     }

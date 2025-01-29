@@ -63,20 +63,7 @@ types::Function::ReturnValue sci_properties(types::typed_list& in, int _iRetCoun
 
     if (def != nullptr)
     {
-        std::vector<std::wstring> props;
-        for (auto&& p : def->getProperties())
-        {
-            props.push_back(p.first);
-        }
-
-        for (auto&& s : def->getSuperclass())
-        {
-            for (auto&& p : s->getProperties())
-            {
-                props.push_back(p.first);
-            }
-        }
-
+        std::vector<std::wstring> props = def-> getPublicProperties();
         if (_iRetCount == 0) // print in console
         {
             sciprint("Properties of class \"%ls\":\n\n", def->getName().data());
@@ -89,6 +76,16 @@ types::Function::ReturnValue sci_properties(types::typed_list& in, int _iRetCoun
             {
                 sciprint("    %ls\n", p.data());
             }
+        }
+        else
+        {
+            types::String* pFields = new types::String(props.size(), 1);
+            for (int i = 0; i < props.size(); ++i)
+            {
+                pFields->set(i, props[i].data());
+            }
+
+            out.push_back(pFields);
         }
     }
 

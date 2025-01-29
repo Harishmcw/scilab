@@ -84,14 +84,14 @@ public:
 
     bool isA(const std::wstring& type)
     {
-        if (std::find(superclass.begin(), superclass.end(), type) != superclass.end())
+        if (type == L"classdef" || type == name)
         {
             return true;
         }
 
         for (auto&& s : supers)
         {
-            if (s->isA(type))
+            if (std::get<1>(s)->isA(type))
             {
                 return true;
             }
@@ -112,10 +112,10 @@ public:
     std::map<std::wstring, OBJ_ATTR> getProperties() { return properties; }
     std::map<std::wstring, OBJ_ATTR> getMethods() { return methods; }
 
-    types::OBJ_ATTR* getMethodAttribut(const std::wstring& name);
-    types::OBJ_ATTR* getPropertyAttribut(const std::wstring& name);
+    std::vector<std::wstring> getPublicProperties();
+    std::vector<std::wstring> getPublicMethods();
 
-    std::vector<Classdef*> getSuperclass();
+    std::vector<std::tuple<std::wstring, Classdef*>> getSuperclass();
 
     bool isInvokable() const
     {
@@ -124,11 +124,6 @@ public:
 
     bool invoke(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e);
     bool extract(const std::wstring& name, InternalType*& out);
-
-    bool Classdef::getPropertyAccess(const std::wstring& super, const std::wstring& name, AccessModifier& access);
-    int Classdef::getPropertyLevel(const std::wstring& name);
-    AccessModifier getMethodAccess(const std::wstring& name);
-    int Classdef::getMethodLevel(const std::wstring& name);
 
     std::wstring getPropertyClassdef(const std::wstring& name);
     std::wstring getMethodClassdef(const std::wstring& name);
@@ -139,8 +134,7 @@ public:
     std::map<std::wstring, OBJ_ATTR> methods;
     std::map<std::wstring, std::vector<types::InternalType*>> enumerations;
     std::map<std::wstring, InternalType*> instances;
-    std::vector<std::wstring> superclass;
-    std::vector<Classdef*> supers;
+    std::vector<std::tuple<std::wstring, Classdef*>> supers;
 };
 } // namespace types
 

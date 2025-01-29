@@ -46,7 +46,7 @@ Object::Object(const Object& obj)
 
 void Object::addHelper(const std::wstring& name, Function::ReturnValue(Object::* _pFunc)(typed_list&, int, typed_list&))
 {
-    if (methods.find(name) == methods.end())
+    if (getMethod(name) == nullptr)
     {
         methods[name] = Function::createFunction(name, this, _pFunc, def->getName());
         hidden.insert(name);
@@ -55,7 +55,13 @@ void Object::addHelper(const std::wstring& name, Function::ReturnValue(Object::*
 
 Object::~Object()
 {
-    sciprint("delete obj\n");
+    sciprint("delete %ls\n", def->getName().data());
+    typed_list in;
+    optional_list opt;
+    typed_list out;
+    IncreaseRef();
+    callMethod(L"delete", in, opt, 0, out);
+    DecreaseRef();
     for (auto&& prop : properties)
     {
         prop.second->DecreaseRef();
@@ -67,6 +73,12 @@ Object::~Object()
         method.second->DecreaseRef();
         method.second->killMe();
     }
+
+    for (auto&& i : instances)
+    {
+        i.second->DecreaseRef();
+        i.second->killMe();
+    }
 }
 
 void Object::loadClassdef(Classdef* def, int level)
@@ -74,7 +86,10 @@ void Object::loadClassdef(Classdef* def, int level)
     // superclass
     for (auto&& s : def->getSuperclass())
     {
-        loadClassdef(s, level - 1);
+        Classdef* c = std::get<1>(s);
+        Object* i = new Object(c);
+        i->IncreaseRef();
+        instances[c->getName()] = i;
     }
 
     for (auto&& prop : def->getProperties())
@@ -162,6 +177,23 @@ bool Object::invoke(typed_list& in, optional_list& /*opt*/, int /*_iRetCount*/, 
 
 bool Object::extract(const std::wstring& name, InternalType*& out)
 {
+    AccessModifier access;
+    if (getAccessProperty(name, access))
+    {
+        if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+        {
+            out = getProperty(name);
+            return true;
+        }
+        else
+        {
+            wchar_t szError[bsiz];
+            os_swprintf(szError, bsiz, _W("Wrong extraction: property '%ls' is not accessible.\n").c_str(), name.data());
+            throw ast::InternalError(szError);
+        }
+    }
+
+    /*
     auto p = properties.find(name);
     if (p != properties.end())
     {
@@ -187,9 +219,24 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
             }
         }
     }
+    */
 
-    out = getMethod(name);
-    return out != nullptr;
+    if (getAccessMethod(name, access))
+    {
+        if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+        {
+            out = getMethod(name);
+            return true;
+        }
+        else
+        {
+            wchar_t szError[bsiz];
+            os_swprintf(szError, bsiz, _W("Wrong extraction: method '%ls' is not accessible.\n").c_str(), name.data());
+            throw ast::InternalError(szError);
+        }
+    }
+    
+    return false;
 }
 
 Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
@@ -200,6 +247,15 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
         std::wstring field((*_pArgs)[0]->getAs<types::String>()->get(0));
         if (properties.find(field) != properties.end())
         {
+            InternalType* old = properties[field];
+            old->DecreaseRef();
+            old->killMe();
+
+            properties[field] = _pSource;
+            _pSource->IncreaseRef();
+            return this;
+
+            /*
             AccessModifier access;
             if (def->getPropertyAccess(scope.top(), field, access))
             {
@@ -219,6 +275,19 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
                     os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' is not accessible.\n").c_str(), field.data());
                     throw ast::InternalError(szError);
                 }
+            }
+            */
+        }
+
+        for (auto&& i : instances)
+        {
+            try
+            {
+                return i.second->insert(_pArgs, _pSource);
+            }
+            catch (ast::InternalError& e)
+            {
+                continue;
             }
         }
 
@@ -264,7 +333,7 @@ Function::ReturnValue Object::callConstructor(typed_list& in, optional_list& opt
 {
     for (auto&& s : def->getSuperclass())
     {
-        if (callSuperclassContructor(s, in, opt, _iRetCount, out) == Function::Error)
+        if (callSuperclassContructor(std::get<1>(s), in, opt, _iRetCount, out) == Function::Error)
         {
             return Function::Error;
         }
@@ -283,7 +352,7 @@ Function::ReturnValue Object::callSuperclassContructor(Classdef* super, typed_li
 {
     for (auto&& s : super->getSuperclass())
     {
-        callSuperclassContructor(s, in, opt, _iRetCount, out);
+        callSuperclassContructor(std::get<1>(s), in, opt, _iRetCount, out);
     }
 
     Function::ReturnValue ret = callMethod(super->getName(), in, opt, _iRetCount, out);
@@ -322,47 +391,182 @@ Function::ReturnValue Object::callMethod(const std::wstring& method, typed_list&
     return res;
 }
 
-bool Object::hasMethod(const std::wstring& method)
+Object* Object::getInstance(const std::wstring& name)
 {
-    return methods.find(method) != methods.end();
+    auto it = instances.find(name);
+    if (it != instances.end())
+    {
+        return it->second;
+    }
+
+    for (auto&& i : instances)
+    {
+        Object* o = i.second->getInstance(name);
+        if (o)
+        {
+            return o;
+        }
+    }
+
+    return false;
 }
 
-Callable* Object::getMethod(const std::wstring& method)
+bool Object::hasMethod(const std::wstring& method)
 {
-    if (hasMethod(method))
+    return getMethod(method) != nullptr;
+}
+
+Callable* Object::getMethod(const std::wstring& name)
+{
+    std::map<std::wstring, Object*>::iterator it = instances.begin();
+    Object* o = this;
+    if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
     {
-        return methods[method];
+        if (methods.find(name) != methods.end())
+        {
+            return methods[name];
+        }
+
+        for (auto&& i : instances)
+        {
+            Callable* call = i.second->getMethod(name);
+            if (call)
+            {
+                return call;
+            }
+        }
+    }
+    else
+    {
+        o = getInstance(scope.top());
+        if (o)
+        {
+            return o->getMethod(name);
+        }
     }
 
     return nullptr;
+}
+
+bool types::Object::getAccessMethod(const std::wstring& name, AccessModifier& access)
+{
+    if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
+    {
+        auto props = def->getMethods();
+        auto p = props.find(name);
+        if (p != props.end())
+        {
+            access = p->second.access;
+            return true;
+        }
+
+        for (auto&& i : instances)
+        {
+            if (i.second->getAccessMethod(name, access))
+            {
+                switch (access)
+                {
+                    case types::PRIVATE:
+                        access = AccessModifier::NONE;
+                        break;
+                    case types::PROTECTED:
+                        access = AccessModifier::PRIVATE;
+                        break;
+                }
+
+                return true;
+            }
+        }
+    }
+    else
+    {
+        Object* o = getInstance(scope.top());
+        if (o)
+        {
+            return o->getAccessMethod(name, access);
+        }
+    }
+
+    return false;
 }
 
 bool Object::hasProperty(const std::wstring& property)
 {
-    return properties.find(property) != properties.end();
+    return getProperty(property) != nullptr;
 }
 
-InternalType* Object::getProperty(const std::wstring& property)
+InternalType* Object::getProperty(const std::wstring& name)
 {
-    if (hasProperty(property))
+    std::map<std::wstring, Object*>::iterator it = instances.begin();
+    Object* o = this;
+    if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
     {
-        return properties[property];
+        if (properties.find(name) != properties.end())
+        {
+            return properties[name];
+        }
+
+        for (auto&& i : instances)
+        {
+            InternalType* pIT = i.second->getProperty(name);
+            if (pIT)
+            {
+                return pIT;
+            }
+        }
+    }
+    else
+    {
+        o = getInstance(scope.top());
+        if (o)
+        {
+            return o->getProperty(name);
+        }
     }
 
     return nullptr;
 }
 
-
-AccessModifier types::Object::getAccess(const std::wstring& name)
+bool types::Object::getAccessProperty(const std::wstring& name, AccessModifier& access)
 {
-    std::wstring method = scope.top();
+    if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
+    {
+        auto props = def->getProperties();
+        auto p = props.find(name);
+        if (p != props.end())
+        {
+            access = p->second.access;
+            return true;
+        }
 
+        for (auto&& i : instances)
+        {
+            if (i.second->getAccessProperty(name, access))
+            {
+                switch (access)
+                {
+                    case types::PRIVATE:
+                        access = AccessModifier::NONE;
+                        break;
+                    case types::PROTECTED:
+                        access = AccessModifier::PRIVATE;
+                        break;
+                }
 
-    int level = def->getMethodLevel(name);
-    sciprint("level %d\n", level);
+                return true;
+            }
+        }
+    }
+    else
+    {
+        Object* o = getInstance(scope.top());
+        if (o)
+        {
+            return o->getAccessProperty(name, access);
+        }
+    }
 
-    //find method in class hierarchy
-    return AccessModifier::PUBLIC;
+    return false;
 }
 
 types::String* Object::getFields()
@@ -402,6 +606,7 @@ void Object::addHelpers()
     addHelper(L"eq", &Object::object_eq);
     addHelper(L"ne", &Object::object_ne);
     addHelper(L"clone", &Object::object_clone);
+    addHelper(L"delete", &Object::object_delete);
 }
 
 /* gateways for default overload*/
@@ -436,6 +641,12 @@ types::Function::ReturnValue Object::object_clone(types::typed_list& in, int _iR
 {
     sciprint("Object::object_clone\n");
     out.push_back(new types::Object(*this));
+    return types::Function::OK;
+}
+
+types::Function::ReturnValue Object::object_delete(types::typed_list& in, int _iRetCount, types::typed_list& out)
+{
+    sciprint("Object::object_delete\n");
     return types::Function::OK;
 }
 } // namespace types

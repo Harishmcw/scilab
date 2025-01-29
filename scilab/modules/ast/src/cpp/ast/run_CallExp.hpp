@@ -295,16 +295,13 @@ void RunVisitorT<T>::visitprivate(const CallExp& e)
                 {
                     std::wstring method = e.getName().getAs<SimpleVar>()->getSymbol().getName();
                     types::Object* obj = in[0]->getAs<types::Object>();
-                    if (obj->hasMethod(method))
-                    {
-                        types::typed_list in2(in.begin() + 1, in.end());
-                        types::optional_list opt;
-                        ret = obj->callMethod(method, in2, opt, iRetCount, out);
+                    types::typed_list in2(in.begin() + 1, in.end());
+                    types::optional_list opt;
+                    ret = obj->callMethod(method, in2, opt, iRetCount, out);
 
-                        if (ret != types::Function::Error)
-                        {
-                            skipNormalProcess = true;
-                        }
+                    if (ret == types::Function::OK)
+                    {
+                        skipNormalProcess = true;
                     }
                 }
             }
@@ -340,6 +337,10 @@ void RunVisitorT<T>::visitprivate(const CallExp& e)
                     {
                         // call overload
                         ret = Overload::call(L"%" + pIT->getShortTypeStr() + L"_e", in, iRetCount, out, true, true, e.getLocation());
+                    }
+                    else
+                    {
+                        ret = ret2 ? types::Function::OK : types::Function::Error;
                     }
                 }
             }

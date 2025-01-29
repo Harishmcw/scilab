@@ -46,14 +46,14 @@ public:
     bool isInvokable() const override { return true; }
 
     bool hasMethod(const std::wstring& method);
-    Callable* getMethod(const std::wstring& method);
+    Callable* getMethod(const std::wstring& name);
     virtual bool hasGetFields() { return true; }
 
     // overload this method if hasGetFields method return true
     virtual types::String* getFields();
 
     bool hasProperty(const std::wstring& property);
-    InternalType* getProperty(const std::wstring& properties);
+    InternalType* getProperty(const std::wstring& name);
     std::map<std::wstring, types::InternalType*> getProperties() const { return properties; }
 
     Function::ReturnValue callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
@@ -83,15 +83,20 @@ protected:
     types::Function::ReturnValue object_ne(types::typed_list& in, int _iRetCount, types::typed_list& out);
     types::Function::ReturnValue object_outline(types::typed_list& in, int _iRetCount, types::typed_list& out);
     types::Function::ReturnValue object_clone(types::typed_list& in, int _iRetCount, types::typed_list& out);
+    types::Function::ReturnValue object_delete(types::typed_list& in, int _iRetCount, types::typed_list& out);
 
-    AccessModifier getAccess(const std::wstring& name);
+    bool getAccessProperty(const std::wstring& name, AccessModifier& access);
+    bool getAccessMethod(const std::wstring& name, AccessModifier& access);
 
-  private:
+    Object* getInstance(const std::wstring& name);
+
+private:
     Classdef* def;
     std::map<std::wstring, types::InternalType*> properties;
     std::map<std::wstring, types::Callable*> methods;
     std::set<std::wstring> hidden;
     std::stack<std::wstring> scope;
+    std::map<std::wstring, types::Object*> instances;
 };
 } // namespace types
 
