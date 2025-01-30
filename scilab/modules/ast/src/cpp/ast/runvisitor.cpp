@@ -1462,6 +1462,11 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
 
         for (auto&& p : prop->getProperties())
         {
+            if (p->isCommentExp())
+            {
+                continue;
+            }
+
             ArgumentDec* dec = p->getAs<ArgumentDec>();
             if (dec)
             {
@@ -1491,6 +1496,11 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
 
         for (auto&& a : method->getAttributes())
         {
+            if (a->isCommentExp())
+            {
+                continue;
+            }
+
             if (a->isSimpleVar())
             {
                 std::wstring attr(a->getAs<SimpleVar>()->getSymbol().getName());
@@ -1537,6 +1547,11 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
     std::map<std::wstring, std::vector<types::InternalType*>> enumerations;
     for (auto&& e : e.getEnumeration())
     {
+        if (e->isCommentExp())
+        {
+            continue;
+        }
+
         EnumDec* enums = e->getAs<EnumDec>();
         for (auto&& e : enums->getEnumeration())
         {
