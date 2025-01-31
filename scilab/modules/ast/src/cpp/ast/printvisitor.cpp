@@ -1232,7 +1232,7 @@ void PrintVisitor::visit (const EnumDec  &e)
 {
     ast::exps_t exps = e.getEnumeration();
     ast::exps_t expsAttribute = e.getAttributes();
-    if (exps.size() > 0)
+    if (exps.size() > 0 || expsAttribute.size() > 0)
     {
         this->apply_indent();
         *ostr << SCI_ENUMERATION;
@@ -1269,7 +1269,7 @@ void PrintVisitor::visit (const PropertiesDec  &e)
 {
     ast::exps_t exps = e.getProperties();
     ast::exps_t expsAttribute = e.getAttributes();
-    if (exps.size() > 0)
+    if (exps.size() > 0 || expsAttribute.size() > 0)
     {
         this->apply_indent();
         *ostr << SCI_PROPERTIES;
@@ -1306,7 +1306,7 @@ void PrintVisitor::visit (const MethodsDec  &e)
 {
     ast::exps_t exps = e.getMethods();
     ast::exps_t expsAttribute = e.getAttributes();
-    if (exps.size() > 0)
+    if (exps.size() > 0 || expsAttribute.size() > 0)
     {
         this->apply_indent();
         *ostr << SCI_METHODS;

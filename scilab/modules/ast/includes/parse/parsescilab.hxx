@@ -258,7 +258,7 @@ union YYSTYPE
 
     ast::exps_t*                t_list_var;
     ast::exps_t*                t_list_exp;
-    std::tuple<ast::exps_t, ast::exps_t>* t_tuple_list_exp;
+    std::tuple<ast::exps_t, ast::exps_t, ast::exps_t>* t_tuple_list_exp;
     ast::Exp*                   t_exp;
 
     ast::SeqExp*                t_seq_exp;

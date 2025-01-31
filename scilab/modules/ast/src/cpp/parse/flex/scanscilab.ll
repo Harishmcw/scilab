@@ -254,6 +254,7 @@ sharp             "#"
     ParserSingleInstance::pushControlStatus(Parser::WithinArguments);
   }
   if (YY_START == BEGINID) yy_pop_state();
+  if (YY_START == CLASSDEC) classdef_inner_level++;
   return scan_throw(ARGUMENTS);
 }
 
@@ -263,6 +264,7 @@ sharp             "#"
     ParserSingleInstance::pushControlStatus(Parser::WithinIf);
   }
   if (YY_START == BEGINID) yy_pop_state();
+  if (YY_START == CLASSDEC) classdef_inner_level++;
   return scan_throw(IF);
 }
 
@@ -302,9 +304,7 @@ sharp             "#"
 }
 
 <CLASSDEC>"end" {
-  //DEBUG("<CLASSDEC>\"end\"");
   classdef_inner_level--;
-  //std::cout << "classdef_inner_level " << classdef_inner_level << std::endl;
   if (classdef_inner_level < 0) yy_pop_state();
   return scan_throw(END);
 }
@@ -315,6 +315,7 @@ sharp             "#"
     ParserSingleInstance::pushControlStatus(Parser::WithinSelect);
   }
   if (YY_START == BEGINID) yy_pop_state();
+  if (YY_START == CLASSDEC) classdef_inner_level++;
   return scan_throw(SELECT);
 }
 
@@ -324,6 +325,7 @@ sharp             "#"
     ParserSingleInstance::pushControlStatus(Parser::WithinSwitch);
   }
   if (YY_START == BEGINID) yy_pop_state();
+  if (YY_START == CLASSDEC) classdef_inner_level++;
   return scan_throw(SWITCH);
 }
 
@@ -347,39 +349,23 @@ sharp             "#"
   return scan_throw(CASE);
 }
 
-<INITIAL,BEGINID>"function" {
+<INITIAL,BEGINID,CLASSDEC>"function" {
   if (last_token != DOT)
   {
     ParserSingleInstance::pushControlStatus(Parser::WithinFunction);
   }
   if (YY_START == BEGINID) yy_pop_state();
+  if (YY_START == CLASSDEC) classdef_inner_level++;
   return scan_throw(FUNCTION);
 }
 
-<CLASSDEC>"function" {
-  if (last_token != DOT)
-  {
-    ParserSingleInstance::pushControlStatus(Parser::WithinFunction);
-  }
-  classdef_inner_level++;
-  return scan_throw(FUNCTION);
-}
-
-<INITIAL,BEGINID>"endfunction" {
+<INITIAL,BEGINID,CLASSDEC>"endfunction" {
   if (last_token != DOT)
   {
     ParserSingleInstance::popControlStatus();
   }
   if (YY_START == BEGINID) yy_pop_state();
-  return scan_throw(ENDFUNCTION);
-}
-
-<CLASSDEC>"endfunction" {
-  if (last_token != DOT)
-  {
-    ParserSingleInstance::popControlStatus();
-  }
-  classdef_inner_level--;
+  if (YY_START == CLASSDEC) classdef_inner_level--;
   return scan_throw(ENDFUNCTION);
 }
 
@@ -389,6 +375,7 @@ sharp             "#"
     ParserSingleInstance::pushControlStatus(Parser::WithinFor);
   }
   if (YY_START == BEGINID) yy_pop_state();
+  if (YY_START == CLASSDEC) classdef_inner_level++;
   return scan_throw(FOR);
 }
 
@@ -398,6 +385,7 @@ sharp             "#"
     ParserSingleInstance::pushControlStatus(Parser::WithinWhile);
   }
   if (YY_START == BEGINID) yy_pop_state();
+  if (YY_START == CLASSDEC) classdef_inner_level++;
   return scan_throw(WHILE);
 }
 
@@ -419,6 +407,7 @@ sharp             "#"
 <INITIAL,BEGINID,CLASSDEC>"try" {
   ParserSingleInstance::pushControlStatus(Parser::WithinTry);
   if (YY_START == BEGINID) yy_pop_state();
+  if (YY_START == CLASSDEC) classdef_inner_level++;
   return scan_throw(TRY);
 }
 
