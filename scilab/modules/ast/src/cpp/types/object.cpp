@@ -8,7 +8,6 @@
 
 #include "object.hxx"
 #include "macro.hxx"
-#include "runvisitor.hxx"
 
 extern "C"
 {
@@ -94,33 +93,8 @@ void Object::loadClassdef(Classdef* def, int level)
 
     for (auto&& prop : def->getProperties())
     {
-        if (prop.second.arg.default_value == nullptr)
+        if (prop.second.isStatic == false)
         {
-            InternalType* pIT = types::Double::Empty();
-            pIT->IncreaseRef();
-            //remove previous instance from superclass
-            if (properties.find(prop.first) != properties.end())
-            {
-                properties[prop.first]->DecreaseRef();
-                properties[prop.first]->killMe();
-            }
-
-            properties[prop.first] = pIT;
-        }
-        else
-        {
-            ast::RunVisitor* exec = (ast::RunVisitor*)ConfigVariable::getDefaultVisitor();
-            prop.second.arg.default_value->accept(*exec);
-            InternalType* pIT = exec->getResult();
-            if (pIT == nullptr || pIT->isAssignable() == false)
-            {
-                char msg[128];
-                os_sprintf(msg, _("%s: Unable to evaluate default value.\n"), scilab::UTF8::toUTF8(prop.first).data());
-                throw ast::InternalError(scilab::UTF8::toWide(msg), 999, prop.second.arg.default_value->getLocation());
-            }
-
-            pIT->IncreaseRef();
-
             // remove previous instance from superclass
             if (properties.find(prop.first) != properties.end())
             {
@@ -128,32 +102,12 @@ void Object::loadClassdef(Classdef* def, int level)
                 properties[prop.first]->killMe();
             }
 
-            properties[prop.first] = pIT;
-            delete exec;
+            properties[prop.first] = def->instantiateProperty(prop.first, prop.second);
         }
     }
 
     for (auto&& method : def->getMethods())
     {
-        Macro* m = method.second.callable->getAs<Macro>();
-        std::vector<symbol::Variable*>* inputs = new std::vector<symbol::Variable*>();
-        for (auto&& i : *m->getInputs())
-        {
-            inputs->push_back(i);
-        }
-
-        std::vector<symbol::Variable*>* outputs = new std::vector<symbol::Variable*>();
-        for (auto&& o : *m->getOutputs())
-        {
-            outputs->push_back(o);
-        }
-
-        ast::SeqExp* body = m->getBody()->clone()->getAs<ast::SeqExp>();
-
-        Macro* macro = new Macro(m->getName(), *inputs, *outputs, *body, def->getName());
-        macro->setParent(this);
-        macro->IncreaseRef();
-
         // remove previous instance from superclass
         if (methods.find(method.first) != methods.end())
         {
@@ -161,11 +115,15 @@ void Object::loadClassdef(Classdef* def, int level)
             methods[method.first]->killMe();
         }
 
+        //hide constructor for completion (obj.[TAB])
         if (method.first == def->getName())
         {
             hidden.insert(method.first);
         }
 
+        Macro* macro = def->instantiateMethod(method.first, method.second)->getAs<Macro>();
+        macro->setParent(this);
+        macro->IncreaseRef();
         methods[method.first] = macro;
     }
 }
@@ -183,43 +141,19 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
         if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
         {
             out = getProperty(name);
+            if (out == nullptr)
+            {
+                out = def->getStatic(name);
+            }
             return true;
         }
         else
         {
-            wchar_t szError[bsiz];
-            os_swprintf(szError, bsiz, _W("Wrong extraction: property '%ls' is not accessible.\n").c_str(), name.data());
+            wchar_t szError[128];
+            os_swprintf(szError, 128, _W("Wrong extraction: property '%ls' is not accessible.\n").c_str(), name.data());
             throw ast::InternalError(szError);
         }
     }
-
-    /*
-    auto p = properties.find(name);
-    if (p != properties.end())
-    {
-        AccessModifier access;
-        std::wstring s = def->getName();
-        if (scope.size() > 0)
-        {
-            s = scope.top();
-        }
-
-        if (def->getPropertyAccess(s, name, access))
-        {
-            if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
-            {
-                out = p->second;
-                return true;
-            }
-            else
-            {
-                wchar_t szError[bsiz];
-                os_swprintf(szError, bsiz, _W("Wrong extraction: property '%ls' is not accessible.\n").c_str(), name.data());
-                throw ast::InternalError(szError);
-            }
-        }
-    }
-    */
 
     if (getAccessMethod(name, access))
     {
@@ -230,8 +164,8 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
         }
         else
         {
-            wchar_t szError[bsiz];
-            os_swprintf(szError, bsiz, _W("Wrong extraction: method '%ls' is not accessible.\n").c_str(), name.data());
+            wchar_t szError[128];
+            os_swprintf(szError, 128, _W("Wrong extraction: method '%ls' is not accessible.\n").c_str(), name.data());
             throw ast::InternalError(szError);
         }
     }
@@ -245,21 +179,12 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
     if (_pArgs->size() == 1 && (*_pArgs)[0]->isString())
     {
         std::wstring field((*_pArgs)[0]->getAs<types::String>()->get(0));
-        if (properties.find(field) != properties.end())
+        AccessModifier access;
+        if (getAccessProperty(field, access))
         {
-            InternalType* old = properties[field];
-            old->DecreaseRef();
-            old->killMe();
-
-            properties[field] = _pSource;
-            _pSource->IncreaseRef();
-            return this;
-
-            /*
-            AccessModifier access;
-            if (def->getPropertyAccess(scope.top(), field, access))
+            if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
             {
-                if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+                if (properties.find(field) != properties.end())
                 {
                     InternalType* old = properties[field];
                     old->DecreaseRef();
@@ -271,29 +196,35 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
                 }
                 else
                 {
-                    wchar_t szError[128];
-                    os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' is not accessible.\n").c_str(), field.data());
-                    throw ast::InternalError(szError);
+                    if (def->setStatic(field, _pSource))
+                    {
+                        return this;
+                    }
                 }
-            }
-            */
-        }
 
-        for (auto&& i : instances)
-        {
-            try
-            {
-                return i.second->insert(_pArgs, _pSource);
+                for (auto&& i : instances)
+                {
+                    try
+                    {
+                        return i.second->insert(_pArgs, _pSource);
+                    }
+                    catch (ast::InternalError& e)
+                    {
+                        continue;
+                    }
+                }
+
+                wchar_t szError[128];
+                os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' does not exist.\n").c_str(), field.data());
+                throw ast::InternalError(szError);
             }
-            catch (ast::InternalError& e)
+            else
             {
-                continue;
+                wchar_t szError[128];
+                os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' is not accessible.\n").c_str(), field.data());
+                throw ast::InternalError(szError);
             }
         }
-
-        wchar_t szError[128];
-        os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' does not exist.\n").c_str(), field.data());
-        throw ast::InternalError(szError);
     }
 
     //insertion

@@ -115,6 +115,10 @@ public:
     std::vector<std::wstring> getPublicProperties();
     std::vector<std::wstring> getPublicMethods();
 
+
+    InternalType* instantiateProperty(const std::wstring& name, const OBJ_ATTR& attr);
+    Callable* Classdef::instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr);
+
     std::vector<std::tuple<std::wstring, Classdef*>> getSuperclass();
 
     bool isInvokable() const
@@ -127,6 +131,12 @@ public:
 
     std::wstring getPropertyClassdef(const std::wstring& name);
     std::wstring getMethodClassdef(const std::wstring& name);
+
+    void addStaticProperty(const std::wstring& name, const OBJ_ATTR& attr);
+    void addStaticMethod(const std::wstring& name, const OBJ_ATTR& attr);
+    InternalType* getStatic(const std::wstring& name);
+    bool hasStatic(const std::wstring& name);
+    bool setStatic(const std::wstring& name, InternalType* pIT);
 
   private:
     std::wstring name;

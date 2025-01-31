@@ -398,6 +398,12 @@ bool Context::addClassdef(types::Classdef* c)
 {
     Symbol s = Symbol(c->getName());
     c->IncreaseRef();
+    if (classes.find(s) != classes.end())
+    {
+        classes[s]->DecreaseRef();
+        classes[s]->killMe();
+    }
+
     classes[s] = c;
     return true;
 }
