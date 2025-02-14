@@ -60,7 +60,7 @@ Classdef::Classdef(const std::wstring& name,
 
 Classdef::~Classdef()
 {
-    sciprint("delete Classdef\n");
+    //sciprint("delete Classdef\n");
     for (auto&& i : instances)
     {
         i.second->DecreaseRef();
@@ -84,12 +84,94 @@ std::vector<std::tuple<std::wstring, Classdef*>> Classdef::getSuperclass()
 
 bool Classdef::invoke(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e)
 {
+    if (methods.find(name) != methods.end())
+    {
+        if (methods[name].access != AccessModifier::PUBLIC)
+        {
+            InternalType* pIT = symbol::Context::getInstance()->getCurrentObject();
+            if (pIT == nullptr || (pIT->isClassdef() && pIT != this) || (pIT->isObject() && pIT->getAs<Object>()->getClassdef() != this))
+            {
+                wchar_t szError[128];
+                os_swprintf(szError, 128, _W("Wrong call: constructor of '%ls' is not accessible.\n").c_str(), name.data());
+                throw ast::InternalError(szError);
+            }
+        }
+    }
+
     Object* obj = new Object(this);
     obj->IncreaseRef();
     obj->callConstructor(in, opt, _iRetCount, out);
     obj->DecreaseRef();
     out.push_back(obj);
     return true;
+}
+
+Classdef* Classdef::insert(typed_list* _pArgs, InternalType* _pSource)
+{
+    if (_pArgs->size() == 1 && (*_pArgs)[0]->isString())
+    {
+        std::wstring field((*_pArgs)[0]->getAs<types::String>()->get(0));
+        //InternalType* pIT = symbol::Context::getInstance()->getCurrentObject();
+        AccessModifier access;
+        if (getAccessProperty(field, access))
+        {
+            if (access == AccessModifier::PUBLIC || 
+                (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+            {
+                setStatic(field, _pSource);
+            }
+            else
+            {
+                wchar_t szError[128];
+                os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' is not accessible.\n").c_str(), field.data());
+                throw ast::InternalError(szError);
+            }
+        }
+        else
+        {
+            wchar_t szError[128];
+            os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' does not exist.\n").c_str(), field.data());
+            throw ast::InternalError(szError);
+        }
+    }
+    else
+    {
+        wchar_t szError[128];
+        os_swprintf(szError, 128, _W("Wrong insertion: invalid index.\n").c_str());
+        throw ast::InternalError(szError);
+    }
+
+    return this;
+}
+
+bool Classdef::getAccessProperty(const std::wstring& name, AccessModifier& access)
+{
+    InternalType* pIT = symbol::Context::getInstance()->getCurrentObject();
+    auto p = properties.find(name);
+    if (p != properties.end())
+    {
+        access = p->second.access;
+        return true;
+    }
+
+    for (auto&& s : supers)
+    {
+        if (std::get<1>(s)->getAccessProperty(name, access))
+        {
+            switch (access)
+            {
+                case types::PRIVATE:
+                    access = AccessModifier::NONE;
+                    break;
+                case types::PROTECTED:
+                    access = AccessModifier::PRIVATE;
+                    break;
+            }
+
+            return true;
+        }
+    }
+    return false;
 }
 
 bool Classdef::extract(const std::wstring& name, InternalType*& out)
@@ -199,13 +281,14 @@ std::vector<std::wstring> Classdef::getPublicMethods()
 
 void Classdef::addStaticProperty(const std::wstring& name, const OBJ_ATTR& attr)
 {
-    InternalType* pIT = instantiateProperty(name, attr);
-    instances[name] = pIT;
+    instances[name] = instantiateProperty(name, attr);
+    instances[name]->IncreaseRef();
 }
 
 void Classdef::addStaticMethod(const std::wstring& name, const OBJ_ATTR& attr)
 {
-    instances[name] = instantiateMethod(name, attr);
+    instances[name] = instantiateMethod(name, attr, true);
+    instances[name]->IncreaseRef();
 }
 
 bool Classdef::hasStatic(const std::wstring& name)
@@ -263,8 +346,9 @@ InternalType* Classdef::instantiateProperty(const std::wstring& name, const OBJ_
     }
 }
 
-Callable* Classdef::instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr)
+Callable* Classdef::instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr, bool isStatic)
 {
+    //sciprint("instantiateMethod: %ls\n", name.data());
     Macro* m = attr.callable->getAs<Macro>();
     std::vector<symbol::Variable*>* inputs = new std::vector<symbol::Variable*>();
     for (auto&& i : *m->getInputs())
@@ -279,6 +363,14 @@ Callable* Classdef::instantiateMethod(const std::wstring& name, const OBJ_ATTR& 
     }
 
     ast::SeqExp* body = m->getBody()->clone()->getAs<ast::SeqExp>();
-    return new Macro(m->getName(), *inputs, *outputs, *body, getName());
+
+    if (isStatic)
+    {
+        return new Macro(m->getName(), this, *inputs, *outputs, *body, getName());
+    }
+    else
+    {
+        return new Macro(m->getName(), *inputs, *outputs, *body, getName());
+    }
 }
 } // namespace types

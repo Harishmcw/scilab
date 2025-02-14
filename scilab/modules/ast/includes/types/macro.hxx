@@ -40,9 +40,13 @@ class EXTERN_AST Macro : public Callable
               m_firstCall(true)*/
     {
     }
-
+    //standard
     Macro(const std::wstring& _stName, std::vector<symbol::Variable*>& _inputArgs, std::vector<symbol::Variable*>& _outputArgs, ast::SeqExp& _body, const std::wstring& _stModule);
+    //lambda
     Macro(std::vector<symbol::Variable*>& _inputArgs, ast::SeqExp& _body, const std::wstring& _stModule, std::unordered_map<std::wstring, types::InternalType*> captured = {});
+    //static for classdef
+    Macro(const std::wstring& _stName, Classdef* def, std::vector<symbol::Variable*>& _inputArgs, std::vector<symbol::Variable*>& _outputArgs, ast::SeqExp& _body, const std::wstring& _stModule);
+
     virtual ~Macro();
 
     // FIXME : Should not return NULL;
@@ -151,7 +155,7 @@ class EXTERN_AST Macro : public Callable
     /*lambda*/
     bool m_isLambda;
     std::unordered_map<std::wstring, types::InternalType*> m_captured;
-    Object* parent;
+    InternalType* parent;
 };
 } // namespace types
 

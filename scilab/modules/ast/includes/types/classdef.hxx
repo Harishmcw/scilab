@@ -115,9 +115,10 @@ public:
     std::vector<std::wstring> getPublicProperties();
     std::vector<std::wstring> getPublicMethods();
 
+    bool getAccessProperty(const std::wstring& name, AccessModifier& access);
 
     InternalType* instantiateProperty(const std::wstring& name, const OBJ_ATTR& attr);
-    Callable* Classdef::instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr);
+    Callable* Classdef::instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr, bool isStatic = false);
 
     std::vector<std::tuple<std::wstring, Classdef*>> getSuperclass();
 
@@ -128,6 +129,7 @@ public:
 
     bool invoke(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e);
     bool extract(const std::wstring& name, InternalType*& out);
+    Classdef* insert(typed_list* _pArgs, InternalType* _pSource);
 
     std::wstring getPropertyClassdef(const std::wstring& name);
     std::wstring getMethodClassdef(const std::wstring& name);

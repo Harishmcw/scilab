@@ -164,6 +164,31 @@ Macro::Macro(const std::wstring& _stName, std::vector<symbol::Variable*>& _input
     ConfigVariable::setEnableDebug(isDebug);
 }
 
+Macro::Macro(const std::wstring& _stName, Classdef* def, std::vector<symbol::Variable*>& _inputArgs, std::vector<symbol::Variable*>& _outputArgs, ast::SeqExp& _body, const std::wstring& _stModule) : Callable(),
+      m_inputArgs(&_inputArgs), m_outputArgs(&_outputArgs), m_body(_body.clone()), m_isLambda(false), parent(nullptr),
+      m_Nargin(symbol::Context::getInstance()->getOrCreate(symbol::Symbol(L"nargin"))),
+      m_Nargout(symbol::Context::getInstance()->getOrCreate(symbol::Symbol(L"nargout"))),
+      m_Varargin(symbol::Context::getInstance()->getOrCreate(symbol::Symbol(L"varargin"))),
+      m_Varargout(symbol::Context::getInstance()->getOrCreate(symbol::Symbol(L"varargout")))
+{
+    setName(_stName);
+    setModule(_stModule);
+    m_pDblArgIn = new Double(1);
+    m_pDblArgIn->IncreaseRef(); // never delete
+    m_pDblArgOut = new Double(1);
+    m_pDblArgOut->IncreaseRef(); // never delete
+
+    m_body->setReturnable();
+    m_stPath = L"";
+    parent = def;
+
+    // Do not enable debug for Macro called when checking arguments (calling sci2exp)
+    bool isDebug = ConfigVariable::getEnableDebug();
+    ConfigVariable::setEnableDebug(false);
+    updateArguments();
+    ConfigVariable::setEnableDebug(isDebug);
+}
+
 Macro::~Macro()
 {
     delete m_body;

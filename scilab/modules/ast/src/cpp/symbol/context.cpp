@@ -264,7 +264,17 @@ types::InternalType* Context::get(const Symbol& _key, int _iLevel)
 
 types::InternalType* Context::getCurrentLevel(const Symbol& _key)
 {
-    return variables.get(_key, m_iLevel);
+    types::InternalType* pIT = variables.get(_key, m_iLevel);
+    if (pIT == nullptr)
+    {
+        auto f = classes.find(_key);
+        if (f != classes.end())
+        {
+            pIT = f->second;
+        }
+    }
+
+    return pIT;
 }
 
 types::InternalType* Context::getCurrentLevel(Variable* _var)

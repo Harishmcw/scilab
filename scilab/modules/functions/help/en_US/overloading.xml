@@ -77,10 +77,8 @@
         </para>
         <informaltable border="1">
             <tr>
-                <td>data type</td>
-                <td>char code</td>
-                <td>typeof</td>
-                <td>comments</td>
+                <td>Operation</td>
+                <td>method</td>
             </tr>
             <tr>
                 <td>double matrix</td>

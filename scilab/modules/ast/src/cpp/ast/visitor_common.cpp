@@ -1466,7 +1466,7 @@ types::InternalType* evaluateFields(const ast::Exp* _pExp, std::list<ExpHistory*
                     throw ast::InternalError(os.str(), 999, _pExp->getLocation());
                 }
             }
-            else if (pITCurrent->isUserType()) // not a Scilab defined datatype, access field after field
+            else if (pITCurrent->isUserType() || pITCurrent->isClassdef()) // not a Scilab defined datatype, access field after field
             {
                 // call userType extract method
                 if (pEH->getArgs())
@@ -1525,6 +1525,10 @@ types::InternalType* evaluateFields(const ast::Exp* _pExp, std::list<ExpHistory*
                         if (pITCurrent->isObject())
                         {
                             pITCurrent->getAs<types::Object>()->extract(pwcsFieldname, pExtract);
+                        }
+                        else if (pITCurrent->isClassdef())
+                        {
+                            pITCurrent->getAs<types::Classdef>()->extract(pwcsFieldname, pExtract);
                         }
                         else
                         {
@@ -2330,7 +2334,7 @@ types::InternalType* insertionCall(const ast::Exp& e, types::typed_list* _pArgs,
                     pRet = _pVar->getAs<types::GraphicHandle>()->insert(_pArgs, _pInsert);
                 }
             }
-            else if (_pVar->isUserType())
+            else if (_pVar->isUserType() || _pVar->isClassdef())
             {
                 for (int i = 0; i < _pArgs->size(); i++)
                 {
@@ -2346,7 +2350,15 @@ types::InternalType* insertionCall(const ast::Exp& e, types::typed_list* _pArgs,
                     }
                 }
 
-                pRet = _pVar->getAs<types::UserType>()->insert(_pArgs, _pInsert);
+                if (_pVar->isUserType())
+                {
+                    pRet = _pVar->getAs<types::UserType>()->insert(_pArgs, _pInsert);
+                }
+                else
+                {
+                    pRet = _pVar->getAs<types::Classdef>()->insert(_pArgs, _pInsert);
+                }
+
                 if (pRet == NULL)
                 {
                     pRet = callOverload(e, L"i", _pArgs, _pInsert, _pVar);
