@@ -59,6 +59,7 @@ public class JavaHelpDocbookTagConverter extends HTMLDocbookTagConverter {
         }
 
         prependToProgramListing = "<table border=\"0\" width=\"100%\"><tr><td width=\"98%\">";
+        appendToEditorProgramListing = "</td><td valign=\"top\"><a href=\"scilab://scilab.editexample/\"><img src=\"" + getBaseImagePath() + "ScilabEdit.png\" border=\"0\"/></a></td><td></td></tr></table>";
         appendToProgramListing = "</td><td valign=\"top\"><a href=\"scilab://scilab.execexample/\"><img src=\"" + getBaseImagePath() + "ScilabExecute.png\" border=\"0\"/></a></td><td valign=\"top\"><a href=\"scilab://scilab.editexample/\"><img src=\"" + getBaseImagePath() + "ScilabEdit.png\" border=\"0\"/></a></td><td></td></tr></table>";
         appendForExecToProgramListing = "</td><td valign=\"top\"><a href=\"scilab://scilab.execexample/\"><img src=\"" + getBaseImagePath() + "ScilabExecute.png\" border=\"0\"/></a></td><td></td></tr></table>";
     }
@@ -100,7 +101,7 @@ public class JavaHelpDocbookTagConverter extends HTMLDocbookTagConverter {
      * {@inheritDoc}
      */
     public void endDocument() throws SAXException {
-                
+
         try ( FileOutputStream outToc = new FileOutputStream("jhelptoc.xml");
               FileOutputStream outMap = new FileOutputStream("jhelpmap.jhm");
               FileOutputStream outSet = new FileOutputStream("jhelpset.hs");
@@ -110,44 +111,44 @@ public class JavaHelpDocbookTagConverter extends HTMLDocbookTagConverter {
               OutputStreamWriter writerMap = new OutputStreamWriter(outMap, Charset.forName("UTF-8"));
               OutputStreamWriter writerToc = new OutputStreamWriter(outToc, Charset.forName("UTF-8")))
             {
-                                  
+
             writerMap.append(XMLSTRING);
             writerMap.append("<!DOCTYPE map PUBLIC \"-//Sun Microsystems Inc.//DTD JavaHelp Map Version 1.0//EN\" \"http://java.sun.com/products/javahelp/map_1_0.dtd\">\n");
             writerMap.append(convertMapId());
             writerMap.flush();
-            
+
             outMap.flush();
-            
+
 
             writerToc.append(XMLSTRING);
             writerToc.append("<!DOCTYPE toc PUBLIC \"-//Sun Microsystems Inc.//DTD JavaHelp TOC Version 1.0//EN\" \"http://java.sun.com/products/javahelp/toc_1_0.dtd\">\n");
             writerToc.append(convertTocItem());
             writerToc.flush();
-            
+
             outToc.flush();
-            
+
 
             writerSet.append(XMLSTRING);
             String str = "<!DOCTYPE helpset\n  PUBLIC \"-//Sun Microsystems Inc.//DTD JavaHelp HelpSet Version 1.0//EN\" \"http://java.sun.com/products/javahelp/helpset_1_0.dtd\">\n<helpset version=\"1.0\">\n<title>TITLE</title>\n<maps>\n<homeID>top</homeID>\n<mapref location=\"jhelpmap.jhm\"/>\n</maps>\n<view>\n<name>TOC</name>\n<label>Table Of Contents</label>\n<type>javax.help.TOCView</type>\n<data>jhelptoc.xml</data>\n</view>\n<view>\n<name>Index</name>\n<label>Index</label>\n<type>javax.help.IndexView</type>\n<data>jhelpidx.xml</data>\n</view>\n<view>\n<name>Search</name>\n<label>Search</label>\n<type>javax.help.SearchView</type>\n<data engine=\"com.sun.java.help.search.DefaultSearchEngine\">JavaHelpSearch</data>\n</view>\n</helpset>".replaceFirst("TITLE", bookTitle);
             writerSet.append(str);
             writerSet.flush();
-            
+
             outSet.flush();
-            
+
 
             writerIndex.append(XMLSTRING);
             writerIndex.append("<!DOCTYPE index PUBLIC \"-//Sun Microsystems Inc.//DTD JavaHelp Index Version 1.0//EN\" \"http://java.sun.com/products/javahelp/index_1_0.dtd\">\n<index version=\"1.0\"/>");
             writerIndex.flush();
-            
+
             outIndex.flush();
-            
+
 
             if (!isToolbox) {
                 getImageConverter().saveMD5s(ScilabConstants.SCI.getPath() + "/modules/helptools/etc");
             }
         } catch (IOException e) {
             fatalExceptionOccurred(e);
-        }       
+        }
     }
 
     /**

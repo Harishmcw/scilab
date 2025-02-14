@@ -94,6 +94,7 @@ public class HTMLDocbookTagConverter extends DocbookTagConverter implements Temp
     protected String version;
     protected String appendToProgramListing;
     protected String appendForExecToProgramListing;
+    protected String appendToEditorProgramListing;
     protected String prependToProgramListing;
     protected String currentId;
     protected String indexFilename = "index" /*UUID.randomUUID().toString()*/ + ".html";
@@ -158,7 +159,7 @@ public class HTMLDocbookTagConverter extends DocbookTagConverter implements Temp
                     if (id.length() > 0 && id.charAt(0) == '%') {
                         id = id.replace("%", "percent");
                     }
-                    
+
                     String link = mapId.get(id);
                     if (link == null) {
                         error(new SAXParseException("The function " + id + " is used in an example and is undocumented.", getDocumentLocator()));
@@ -427,7 +428,7 @@ public class HTMLDocbookTagConverter extends DocbookTagConverter implements Temp
             int urlProtocolLength = currentFileName.lastIndexOf(SCI);
             return currentFileName.substring(urlProtocolLength + SCI.length());
         }
-        
+
         return "";
     }
 
@@ -1023,7 +1024,7 @@ public class HTMLDocbookTagConverter extends DocbookTagConverter implements Temp
      * @throws SAXEception if an error is encountered
      */
     public String handleRefname(final Map<String, String> attributes, final String contents) throws SAXException {
-        if (refname == "") { 
+        if (refname == "") {
         	refname = contents;
         }
         return encloseContents("h1", "refname", contents);
@@ -1037,7 +1038,7 @@ public class HTMLDocbookTagConverter extends DocbookTagConverter implements Temp
      * @throws SAXEception if an error is encountered
      */
     public String handleRefpurpose(final Map<String, String> attributes, final String contents) throws SAXException {
-        if (refpurpose == "") { 
+        if (refpurpose == "") {
         	refpurpose = contents;
         }
         return encloseContents("p", "refpurpose", contents);
@@ -1218,6 +1219,15 @@ public class HTMLDocbookTagConverter extends DocbookTagConverter implements Temp
             } else if (role.equals("no-scilab-exec")) {
                 hasExamples = true;
                 String code = encloseContents("pre", "scilabcode", scilabLexer.convert(HTMLScilabCodeHandler.getInstance(refname, currentFileName), contents));
+                str = encloseContents("div", programListingAttrs, code);
+            } else if (role.equals("scilab-editor")) {
+                String code = encloseContents("pre", "scilabcode", scilabLexer.convert(HTMLScilabCodeHandler.getInstance(refname, currentFileName), contents));
+                if (prependToProgramListing != null) {
+                    code = prependToProgramListing + code;
+                }
+                if (appendToEditorProgramListing != null) {
+                    code += appendToEditorProgramListing;
+                }
                 str = encloseContents("div", programListingAttrs, code);
             } else {
                 String code = encloseContents("pre", "scilabcode", scilabLexer.convert(HTMLScilabCodeHandler.getInstance(refname, currentFileName), contents));
