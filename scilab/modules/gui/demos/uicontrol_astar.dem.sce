@@ -29,10 +29,7 @@ uicontrol(fr, ...
 f.resizefcn = "cbResize";
 
 function cbAStar(msg, cb)
-
-    disp(msg, cb);
     if msg == "loaded" then
-        disp("loaded");
         return;
     end
 

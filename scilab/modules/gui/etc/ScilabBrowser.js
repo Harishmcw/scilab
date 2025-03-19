@@ -13,9 +13,7 @@ function toScilab(msg, cb) {
 }
 
 function fromScilabInternal(msg) {
-    console.log("fromScilabInternal", msg);
     msg = JSON.parse(msg);
-
     if (typeof msg === "object" && Object.keys(msg).includes("scilabcallbackID")) {
         let cb = callback[msg.scilabcallbackID]
         if (cb !== undefined) {
@@ -23,7 +21,7 @@ function fromScilabInternal(msg) {
             delete callback[msg.scilabcallbackID];
         }
     } else {
-        if (fromScilab != undefined) {
+        if (typeof fromScilab != "undefined") {
             fromScilab(msg)
         }
     }

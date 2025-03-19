@@ -130,7 +130,7 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
 
             @Override
             public void onLoadEnd(CefBrowser browser, CefFrame frame, int httpStatusCode) {
-                ExecuteCallBack("loaded", -1);
+                ExecuteCallBack("\"loaded\"", -1);
             }
         });
 
@@ -335,7 +335,7 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
             String data = msg.replace("\"", "\"\"");
             String str = "if exists(\"gcbo\") then %oldgcbo = gcbo; end;"
                     + "gcbo = getcallbackobject(" + uid + ");"
-                    + "%cb = #(data) -> (u = gcbo;u.data = toJSON(struct(\"scilabcallbackID\", " + queryId + ", \"data\", data));u.data = \"\";);"
+                    + "%cb = #(data) -> (u = gcbo;u.data = struct(\"scilabcallbackID\", " + queryId + ", \"data\", data););"
                     + callback + "(fromJSON(\"" + data + "\"), %cb);"
                     + "if exists(\"%oldgcbo\") then gcbo = %oldgcbo; else clear gcbo; end;"
                     + "clear %cb;";
