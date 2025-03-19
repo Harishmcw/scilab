@@ -73,5 +73,6 @@
     <gateway name="sci_figure"                      function="figure"                   type="0" />
     <gateway name="sci_saveGui"                     function="saveGui"                  type="0" />
     <gateway name="sci_loadGui"                     function="loadGui"                  type="0" />
+    <gateway name="sci_browserdebug"                function="browserdebug"             type="1" />
 
 </module>

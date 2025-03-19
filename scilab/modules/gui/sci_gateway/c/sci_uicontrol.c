@@ -79,7 +79,9 @@ static const char* propertiesNames[] =
     "title_position",
     "title_scroll",
     "scrollable",
-    "icon"
+    "icon",
+    "url",
+    "debug"
 };
 /*--------------------------------------------------------------------------*/
 static int style_property = -1;
