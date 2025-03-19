@@ -139,7 +139,7 @@ function idle_gui()
         "visible", "off", ...
         "closerequestfcn", "global idle;idle.quit = %t;", ...
         "tag", "idle_fig");
-    end    
+    end
 
     fr = uicontrol(f, ...
         "style", "frame", ...
@@ -592,7 +592,7 @@ function idle_check_dice_price()
         if idle.dices(i).level >= 100 then
             set(tag, "foregroundcolor", [0 0.5 0]);
             set(tag, "backgroundcolor", [0.95 0.95 0.95]);
-                set(tag, "fontweight", "bold");
+            set(tag, "fontweight", "bold");
             set(tag, "enable", "off");
         else
             if idle.gain >= idle_dice_upgrade_cost(i) then
