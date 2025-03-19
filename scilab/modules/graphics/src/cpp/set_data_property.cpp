@@ -364,10 +364,7 @@ int set_data_property(void* _pvCtx, int iObjUID, void* _pvData, int valueType, i
 
         types::InternalType* pIT = (types::InternalType*)_pvData;
 
-        char* data = wide_string_to_UTF8(pIT->getAs<types::String>()->get()[0]);
-        std::string json = data;
-        FREE(data);
-
+        std::string json = toJSON(pIT);
         setGraphicObjectProperty(iObjUID, __GO_UI_DATA__, json.data(), jni_string, 1);
         return SET_PROPERTY_SUCCEED;
     }
