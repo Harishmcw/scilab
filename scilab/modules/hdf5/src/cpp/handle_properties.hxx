@@ -854,9 +854,6 @@ struct UicontrolHandle
         m.emplace_back("border_padding", std::vector<int>({SAVE_LOAD, __GO_BORDER_OPT_PADDING__, jni_int_vector, -1, -2}));
         //tab
         m.emplace_back("title_position", std::vector<int>({SAVE_LOAD, __GO_UI_TITLE_POSITION__, jni_int}));
-        //browser
-        m.emplace_back("debug", std::vector<int>({SAVE_LOAD, __GO_UI_DEBUG__, jni_bool}));
-
 
         m.emplace_back("groupname", std::vector<int>({SAVE_LOAD, __GO_UI_GROUP_NAME__, jni_string}));
         m.emplace_back("icon", std::vector<int>({SAVE_LOAD, __GO_UI_ICON__, jni_string}));

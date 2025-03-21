@@ -52,7 +52,7 @@ u = uicontrol(f, ...
 
 function cbBrowser(msg, cb)
     if msg == "loaded" then
-        //openDevtools(gcbo);
+        openDevtools(gcbo);
     end
 endfunction
 ]]>
