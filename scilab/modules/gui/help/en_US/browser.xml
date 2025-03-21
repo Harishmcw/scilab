@@ -16,7 +16,7 @@
     <refsection>
         <title>Architecture</title>
         <para>Browser uicontrol is based on <ulink url="https://github.com/chromiumembedded/java-cef">JCEF framework</ulink>.</para>
-        <para>Browser uicontrol must be placed in a frame with layout border.</para>
+        <para>Browser uicontrol must be placed in a frame or figure with layout border.</para>
     </refsection>
     <refsection>
         <title>Communication</title>
@@ -76,7 +76,7 @@ html = [...
     "</body>"
     "</html>"];
 
-    mputl(html, TMPDIR + "/com.html");
+mputl(html, TMPDIR + "/com.html");
 
 browser = uicontrol(fr, ...
     "style", "browser", ...
@@ -86,12 +86,12 @@ browser = uicontrol(fr, ...
     "tag", "browser");
 
 function cbPercent(data, cb)
-    if data == "loaded" then
-        set("browser", "data", "50%");
+    if data == "loaded" then //inital message from web part to indicate that loading phase is done
+        set("browser", "data", "50%"); //call "fromScilab" js function
         return;
     end
 
-    cb(sprintf("%d%%", data * 100));
+    cb(sprintf("%d%%", data * 100)); //return data in callback function give in toScilab.
 endfunction
 
 ]]>

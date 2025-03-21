@@ -73,10 +73,6 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
     public SwingScilabBrowser() {
         client_ = ScilabBrowser.get();
         browser_ = client_.createBrowser(url, false, false);
-        setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        setLayout(new BorderLayout(0, 0));
-        setPreferredSize(new Dimension(10, 10));
-        add(browser_.getUIComponent(), BorderLayout.CENTER);
 
         client_.addMessageRouter(CefMessageRouter.create(new CefMessageRouterConfig("Scilab", "ScilabAbort"), new CefMessageRouterHandlerAdapter() {
             public boolean onQuery(CefBrowser browser_, CefFrame frame, long queryId, String request, boolean persistent, CefQueryCallback callback) {
@@ -139,6 +135,14 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        invalidate();
+
+        setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        setLayout(new BorderLayout(0, 0));
+        add(browser_.getUIComponent(), BorderLayout.CENTER);
+
+        validate();
     }
 
     @Override
