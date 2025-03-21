@@ -435,7 +435,6 @@ public class GraphicObjectProperties {
 
     /* UI BROWSER */
     public static final int __GO_UI_BROWSER__ = 412;
-    public static final int __GO_UI_URL__ = 413;
-    public static final int __GO_UI_DATA__ = 414;
-    public static final int __GO_UI_DEBUG__ = 415;
+    public static final int __GO_UI_DATA__ = 413;
+    public static final int __GO_UI_DEBUG__ = 414;
 }

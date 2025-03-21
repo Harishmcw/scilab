@@ -62,7 +62,7 @@ function uicontrol_plot3dHTML()
     uicontrol(frame_left, ...
         "style", "browser", ...
         "debug", "on", ...
-        "url", SCI + "/modules/gui/demos/uicontrol_plot3d.html", ...
+        "string", SCI + "/modules/gui/demos/uicontrol_plot3d.html", ...
         "callback", "cbBrowser", ...
         "tag", "browser");
 
@@ -93,6 +93,11 @@ function uicontrol_plot3dHTML()
 endfunction
 
 function cbBrowser(msg, cb)
+
+    if msg == "loaded" then
+        return;
+    end
+
     select (msg.type)
     case "init"
         initGui();

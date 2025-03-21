@@ -265,7 +265,6 @@ static getHashTableCouple propertyGetTable[] =
     {"ticks_format", get_ticks_format_property},
     {"ticks_st", get_ticks_st_property},
     {"colors", get_colors_property},
-    {"url", GetUicontrolUrl},
     {"debug", GetUicontrolDebug}
 };
 
