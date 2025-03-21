@@ -24,14 +24,14 @@
         <itemizedlist>
             <listitem>
                 <para>Use the <literal>data</literal> property of uicontrol.</para>
-                <para>Data will arrive by the callback JS function <literal>fromScilab</literal>.</para>
+                <para>Data will arrive by the callback javascript function <literal>fromScilab</literal>.</para>
             </listitem>
         </itemizedlist>
         <para>Browser to Scilab</para>
         <itemizedlist>
             <listitem>
-                <para>Use the <literal>toScilab</literal> function provided in JS.</para>
-                <para>Data will arrive by the callback Scilab function associated of <literal>callback</literal> property.</para>
+                <para>Use the <literal>toScilab</literal> function provided in javascript.</para>
+                <para>Data will arrive by the callback Scilab function associated of the <literal>callback</literal> property.</para>
             </listitem>
         </itemizedlist>
     </refsection>
@@ -87,7 +87,7 @@ browser = uicontrol(fr, ...
 
 function cbPercent(data, cb)
     if data == "loaded" then //inital message from web part to indicate that loading phase is done
-        set("browser", "data", "50%"); //call "fromScilab" js function
+        set("browser", "data", "50%"); //call "fromScilab" javascript function
         return;
     end
 

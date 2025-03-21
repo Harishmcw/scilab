@@ -648,7 +648,7 @@
                 <listitem>
                     <para>on | {off}</para>
                     <para>Must be set at uicontrol creation.</para>
-                    <para>Allow to open devTools in Browser to debug HTML/js code (ctrl+shit+i).</para>
+                    <para>Allow to open devTools in Browser to debug HTML/javascript code (ctrl+shit+i).</para>
                     <para>Useful during development phase.</para>
                 </listitem>
             </varlistentry>
