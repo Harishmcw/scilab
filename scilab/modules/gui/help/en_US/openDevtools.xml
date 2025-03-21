@@ -19,7 +19,7 @@
             <varlistentry>
                 <term>h</term>
                 <listitem>
-                    <para>Handle of type </literal>uicontrol</literal> and style <literal>browser</literal>.</para>
+                    <para>Handle of type <literal>uicontrol</literal> and style <literal>browser</literal>.</para>
                 </listitem>
             </varlistentry>
         </variablelist>
@@ -44,7 +44,7 @@ html = [...
 
 mputl(html, TMPDIR + "/debug.html");
 
-uicontrol(f, ...
+u = uicontrol(f, ...
     "style", "browser", ...
     "debug", "on", ... //allow devtools (ctrl+shit+i) in browser component
     "string", TMPDIR + "/debug.html", ...
@@ -52,7 +52,7 @@ uicontrol(f, ...
 
 function cbBrowser(msg, cb)
     if msg == "loaded" then
-        openDevtools(gcbo);
+        //openDevtools(gcbo);
     end
 endfunction
 ]]>
