@@ -473,7 +473,7 @@
     <ClCompile Include="..\cpp\GetUicontrolDebug.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\sci_gateway\cpp\sci_browerdebug.cpp">
+    <ClCompile Include="..\..\sci_gateway\cpp\sci_openDevtools.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\cpp\GetUicontrolUrl.cpp">
