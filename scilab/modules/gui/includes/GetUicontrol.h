@@ -60,6 +60,5 @@ GUI_IMPEXP void* GetUicontrolRelief(void* _pvCtx, int iObjUID);
 GUI_IMPEXP void* GetConsoleUseDeprecatedLF(void* _pvCtx, int iObjUID);
 GUI_IMPEXP void* GetUicontrolTooltipString(void* _pvCtx, int iObjUID);
 GUI_IMPEXP void* GetUicontrolDebug(void* _pvCtx, int iObjUID);
-GUI_IMPEXP void* GetUicontrolUrl(void* _pvCtx, int iObjUID);
 
 #endif /* __GET_UICONTROL_H__ */

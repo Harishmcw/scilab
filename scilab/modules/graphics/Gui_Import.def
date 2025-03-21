@@ -76,5 +76,3 @@ GetUicontrolSnapToTicks
 SetUicontrolSnapToTicks
 SetUicontrolDebug
 GetUicontrolDebug
-SetUicontrolUrl
-GetUicontrolUrl
