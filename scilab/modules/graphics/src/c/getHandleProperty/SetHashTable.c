@@ -271,7 +271,6 @@ static setHashTableCouple propertySetTable[] =
     {"ticks_format", set_ticks_format_property},
     {"ticks_st", set_ticks_st_property},
     {"colors", set_colors_property},
-    {"url", SetUicontrolUrl},
     {"debug", SetUicontrolDebug}
 };
 

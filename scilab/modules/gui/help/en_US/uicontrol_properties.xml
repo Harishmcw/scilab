@@ -497,8 +497,11 @@
                                 and different background/foreground colors for items.
                             </para>
                         </listitem>
+                        <listitem>
+                            <para>For <literal>Browser</literal> uicontrol, define the url to render.</para>
+                            <para>Can be a local html file (ex: <literal>project/index.html</literal>) or an external website (ex: <literal>https://www.scilab.org</literal>)</para>
+                        </listitem>
                     </itemizedlist>
-
                 </listitem>
             </varlistentry>
             <varlistentry>
@@ -628,14 +631,6 @@
                         Set the visibility of the uicontrol. If this property is set to <literal>"on"</literal> (default), the uicontrol is visible,
                         but if this property is set to <literal>"off"</literal>, the uicontrol will not appear in its parent figure.
                     </para>
-                </listitem>
-            </varlistentry>
-            <varlistentry>
-                <term>Url</term>
-                <listitem>
-                    <para>String</para>
-                    <para>For <literal>Browser</literal> uicontrol only, define the url to render.</para>
-                    <para>Can be a local html file (ex: <literal>project/index.html</literal>) or an external website (ex: <literal>https://www.scilab.org</literal>)</para>
                 </listitem>
             </varlistentry>
             <varlistentry>
@@ -821,7 +816,7 @@ counter_main_fig.visible = "on";
             <revision>
                 <revnumber>2025.1.0</revnumber>
                 <revremark>
-                    Properties <literal>Url</literal>, <literal>Data</literal>, <literal>Debug</literal> added for uicontrol Browser.
+                    Properties <literal>Data</literal>, <literal>Debug</literal> added for uicontrol Browser.
                 </revremark>
             </revision>
         </revhistory>

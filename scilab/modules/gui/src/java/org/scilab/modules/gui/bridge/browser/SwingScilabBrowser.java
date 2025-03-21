@@ -53,8 +53,8 @@ import org.scilab.modules.commons.OS;
 import org.scilab.modules.commons.ScilabConstants;
 
 import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_UI_DEBUG__;
+import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_UI_STRING__;
 import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_UI_DATA__;
-import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_UI_URL__;
 import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_CALLBACK__;
 import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_CALLBACKTYPE__;
 
@@ -274,8 +274,8 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
     public void update(int property, Object value) {
 
         switch (property) {
-            case __GO_UI_URL__:
-                url = ((String) value);
+            case __GO_UI_STRING__:
+                url = ((String[]) value)[0];
                 browser_.loadURL(url);
                 break;
             case __GO_UI_DATA__:

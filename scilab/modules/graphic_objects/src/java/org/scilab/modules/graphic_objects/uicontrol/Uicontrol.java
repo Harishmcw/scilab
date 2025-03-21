@@ -81,7 +81,6 @@ import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProp
 import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_UI_TOOLTIPSTRING_SIZE__;
 import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_UI_TOOLTIPSTRING__;
 import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_UI_UNITS__;
-import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_UI_URL__;
 import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_UI_VALUE_SIZE__;
 import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_UI_VALUE__;
 import static org.scilab.modules.graphic_objects.graphicObject.GraphicObjectProperties.__GO_UI_VERTICALALIGNMENT__;
@@ -500,7 +499,6 @@ public class Uicontrol extends GraphicObject {
 
     /** browser properties */
     private Boolean debug = false;
-    private String url = "";
     private String data = "";
 
     private EventHandler eventHandler;
@@ -561,7 +559,6 @@ public class Uicontrol extends GraphicObject {
         EVENTHANDLER,
         EVENTHANDLERENABLE,
         FOCUS,
-        URL,
         DATA,
         DEBUG
     };
@@ -813,8 +810,6 @@ public class Uicontrol extends GraphicObject {
                 return UicontrolProperty.EVENTHANDLERENABLE;
             case __GO_UI_FOCUS__:
                 return UicontrolProperty.FOCUS;
-            case __GO_UI_URL__:
-                return UicontrolProperty.URL;
             case __GO_UI_DATA__:
                 return UicontrolProperty.DATA;
             case __GO_UI_DEBUG__:
@@ -928,8 +923,6 @@ public class Uicontrol extends GraphicObject {
             return getEventHandler();
         } else if (property == UicontrolProperty.EVENTHANDLERENABLE) {
             return getEventHandlerEnable();
-        } else if (property == UicontrolProperty.URL) {
-            return getUrl();
         } else if (property == UicontrolProperty.DATA) {
             return getData();
         } else if (property == UicontrolProperty.DEBUG) {
@@ -1042,8 +1035,6 @@ public class Uicontrol extends GraphicObject {
                 return setEventHandlerEnable((Boolean) value);
             case FOCUS:
                 return UpdateStatus.Success;
-            case URL:
-                return setUrl((String) value);
             case DATA:
                 return setData((String) value);
             case DEBUG:
@@ -1924,19 +1915,6 @@ public class Uicontrol extends GraphicObject {
 
     public static String getDefaultFontUnits() {
         return defaultFontUnits;
-    }
-
-    public String getUrl() {
-        return url;
-    }
-
-    public UpdateStatus setUrl(String value) {
-        if (url.equals(value)) {
-            return UpdateStatus.NoChange;
-        }
-
-        url = value;
-        return UpdateStatus.Success;
     }
 
     public String getData() {

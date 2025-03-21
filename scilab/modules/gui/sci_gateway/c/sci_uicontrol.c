@@ -80,8 +80,8 @@ static const char* propertiesNames[] =
     "title_scroll",
     "scrollable",
     "icon",
-    "url",
-    "debug"
+    "debug",
+    "data"
 };
 /*--------------------------------------------------------------------------*/
 static int style_property = -1;
