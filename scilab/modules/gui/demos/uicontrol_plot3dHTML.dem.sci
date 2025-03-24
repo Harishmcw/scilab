@@ -48,7 +48,7 @@ function uicontrol_plot3dHTML()
 
     uimenu(h, ...
         "label"     , gettext("Close"), ...
-        "callback"  , "demo_plot3d=findobj(""figure_id"",100001);delete(demo_plot3d);", ...
+        "callback"  , "demo_plot3d=findobj(""figure_id"",100002);delete(demo_plot3d);", ...
         "tag"       , "close_menu");
 
     demo_viewCode(SCI+ "/modules/gui/demos/uicontrol_plot3dHTML.dem.sci");
@@ -95,6 +95,7 @@ endfunction
 function cbBrowser(msg, cb)
 
     if msg == "loaded" then
+
         return;
     end
 
@@ -194,7 +195,7 @@ function initGui()
 
     data.type = "update";
     data.data = st;
-    b.data = toJSON(data);
+    b.data = data;
 endfunction
 
 function r = getBoolString(v)

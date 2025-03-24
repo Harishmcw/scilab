@@ -23,7 +23,6 @@ function toScilab(msg) {
 }
 
 function fromScilab(msg) {
-    msg = JSON.parse(msg);
     switch(msg.type) {
         case "update":
             updateGui(msg.data);

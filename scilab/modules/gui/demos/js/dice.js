@@ -49,7 +49,9 @@ $(document).ready(() => {
 });
 
 function fromScilab(msg) {
-    console.log("fromScilab", msg);
+    if (msg.type == "config") {
+        updateGui(msg.data);
+    }
 }
 
 function showDice(x) {

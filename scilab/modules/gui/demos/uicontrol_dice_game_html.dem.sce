@@ -15,10 +15,8 @@ else
         "position", [10 250 800 600], ...
         "resize", "off",...
         "layout", "border", ...
-        "closerequestfcn", "close_dice", ...
         "tag", "dice_html");
 end
-
 
 fr = uicontrol(f, ...
     "style", "frame", ...
@@ -34,15 +32,14 @@ uicontrol(fr, ...
 
 function cbDice(msg, cb)
     if msg == "loaded" then
+        initConfig();
+        sendConfig(%t);
         return;
     end
 
     select msg.type
-    case "init"
-        initConfig();
-        sendConfig(%t);
     case "roll"
-        roll(msg.time);
+        roll();
     case "buy"
         buy(msg.data);
     case "history"
@@ -73,7 +70,6 @@ function initConfig()
     idle.history = [];
     idle.dice = 1;
     idle.dices = [];
-    idle.time = 0;
     idle.msg = ["" ""];
     idle.dices($ + 1) = struct(...
         "base", 10, ...
@@ -86,31 +82,31 @@ function initConfig()
     idle.dices($ + 1) = struct(...
         "base", 100, ...
         "cost", 1.08, ...
-        "multCoef", 2, ...
+        "multCoef", 3, ...
         "score", 0, ...
         "value", 1, ...
         "level", 0);
 
     idle.dices($ + 1) = struct(...
-        "base", 1000 * 1.08, ...
+        "base", 1000, ...
         "cost", 1.08, ...
-        "multCoef", 4, ...
+        "multCoef", 9, ...
         "score", 0, ...
         "value", 1, ...
         "level", 0);
 
     idle.dices($ + 1) = struct(...
-        "base", 10000 * 1.08, ...
+        "base", 10000, ...
         "cost", 1.08, ...
-        "multCoef", 8, ...
+        "multCoef", 27, ...
         "score", 0, ...
         "value", 1, ...
         "level", 0);
 
     idle.dices($ + 1) = struct(...
-        "base", 100000 * 1.08, ...
+        "base", 100000, ...
         "cost", 1.08, ...
-        "multCoef", 16, ...
+        "multCoef", 81, ...
         "score", 0, ...
         "value", 1, ...
         "level", 0);
@@ -118,19 +114,15 @@ function initConfig()
     set("dice", "userdata", idle);
 endfunction
 
-
-function sendConfig(bInit)
+function data = getConfig(init)
     idle = get("dice", "userdata");
 
     data = [];
     data.total = idle.total;
     data.gain = idle.last_gain;
     data.msg = idle.msg;
-    data.time = idle.time;
     data.history = idle.history;
-    if exists("bInit", "l") && bInit then
-        data.init = exists("bInit", "l") && bInit;
-    end
+    data.init = init;
 
     data.dices = [];
     for i = 1:idle.dice
@@ -144,15 +136,21 @@ function sendConfig(bInit)
         dice.score = d.score;
         data.dices(i) = dice;
     end
+endfunction
 
-    cb(data)
+function sendConfig(init)
+    idle = getConfig(init);
+    msg = [];
+    msg.type = "config";
+    msg.data = idle;
+    set("dice", "data", msg);
 endfunction
 
 function c = upgrade_cost(dice, n)
     c = sum(round(dice.base * dice.cost ** (dice.level : min(dice.level + n-1, 100))));
 endfunction
 
-function roll(t)
+function roll()
     idle = get("dice", "userdata");
 
     n = idle.dice;
@@ -171,7 +169,6 @@ function roll(t)
         s = s + s1;
     end
 
-    idle.time = t;
     total = s * gain;
     idle.cumul_gain = idle.cumul_gain + total;
     idle.total = idle.total + total;
@@ -181,7 +178,7 @@ function roll(t)
     idle.history(1:$-100) = []; //max 100 results
     set("dice", "userdata", idle);
 
-    sendConfig();
+    cb(getConfig(%f));
 endfunction
 
 function [g, msg] = roll_gain(r)
@@ -236,7 +233,7 @@ function buy(data)
     end
 
     set("dice", "userdata", idle);
-    sendConfig();
+    cb(getConfig(%f));
 endfunction
 
 function str = formatEng(x)
@@ -252,10 +249,4 @@ function str = formatEng(x)
     else
         str = sprintf("%0.f", x);
     end
-endfunction
-
-function close_dice()
-    //idle = get("dice", "userdata");
-    //toJSON(idle, SCIHOME + "/idle.json")
-    //delete(get("dice_html"));
 endfunction
