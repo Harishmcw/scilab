@@ -267,6 +267,8 @@ am__objects_2 = src/cpp/libscigui_algo_la-InitializeGUI.lo \
 	src/cpp/libscigui_algo_la-GetUicontrolSnapToTicks.lo \
 	src/cpp/libscigui_algo_la-SetUicontrolIcon.lo \
 	src/cpp/libscigui_algo_la-GetUicontrolIcon.lo \
+	src/cpp/libscigui_algo_la-SetUicontrolDebug.lo \
+	src/cpp/libscigui_algo_la-GetUicontrolDebug.lo \
 	src/cpp/libscigui_algo_la-SetConsoleShowHiddenHandles.lo \
 	src/cpp/libscigui_algo_la-GetConsoleShowHiddenHandles.lo \
 	src/cpp/libscigui_algo_la-UnitsConversion.lo \
@@ -441,6 +443,7 @@ am__depfiles_remade =  \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-GetConsoleShowHiddenHandles.Plo \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-GetScreenProperty.Plo \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolBackgroundColor.Plo \
+	src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolDebug.Plo \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontAngle.Plo \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontName.Plo \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontSize.Plo \
@@ -469,6 +472,7 @@ am__depfiles_remade =  \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-InitializeGUI.Plo \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-SetConsoleShowHiddenHandles.Plo \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolBackgroundColor.Plo \
+	src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolDebug.Plo \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontAngle.Plo \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontName.Plo \
 	src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontSize.Plo \
@@ -1022,6 +1026,8 @@ GUI_CXX_SOURCES = \
     src/cpp/GetUicontrolSnapToTicks.cpp \
     src/cpp/SetUicontrolIcon.cpp \
     src/cpp/GetUicontrolIcon.cpp \
+    src/cpp/SetUicontrolDebug.cpp \
+    src/cpp/GetUicontrolDebug.cpp \
     src/cpp/SetConsoleShowHiddenHandles.cpp \
     src/cpp/GetConsoleShowHiddenHandles.cpp \
     src/cpp/UnitsConversion.cpp \
@@ -1645,6 +1651,10 @@ src/cpp/libscigui_algo_la-SetUicontrolIcon.lo:  \
 	src/cpp/$(am__dirstamp) src/cpp/$(DEPDIR)/$(am__dirstamp)
 src/cpp/libscigui_algo_la-GetUicontrolIcon.lo:  \
 	src/cpp/$(am__dirstamp) src/cpp/$(DEPDIR)/$(am__dirstamp)
+src/cpp/libscigui_algo_la-SetUicontrolDebug.lo:  \
+	src/cpp/$(am__dirstamp) src/cpp/$(DEPDIR)/$(am__dirstamp)
+src/cpp/libscigui_algo_la-GetUicontrolDebug.lo:  \
+	src/cpp/$(am__dirstamp) src/cpp/$(DEPDIR)/$(am__dirstamp)
 src/cpp/libscigui_algo_la-SetConsoleShowHiddenHandles.lo:  \
 	src/cpp/$(am__dirstamp) src/cpp/$(DEPDIR)/$(am__dirstamp)
 src/cpp/libscigui_algo_la-GetConsoleShowHiddenHandles.lo:  \
@@ -1956,6 +1966,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-GetConsoleShowHiddenHandles.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-GetScreenProperty.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolBackgroundColor.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolDebug.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontAngle.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontName.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontSize.Plo@am__quote@ # am--include-marker
@@ -1984,6 +1995,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-InitializeGUI.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-SetConsoleShowHiddenHandles.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolBackgroundColor.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolDebug.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontAngle.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontName.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontSize.Plo@am__quote@ # am--include-marker
@@ -2728,6 +2740,20 @@ src/cpp/libscigui_algo_la-GetUicontrolIcon.lo: src/cpp/GetUicontrolIcon.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscigui_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/cpp/libscigui_algo_la-GetUicontrolIcon.lo `test -f 'src/cpp/GetUicontrolIcon.cpp' || echo '$(srcdir)/'`src/cpp/GetUicontrolIcon.cpp
 
+src/cpp/libscigui_algo_la-SetUicontrolDebug.lo: src/cpp/SetUicontrolDebug.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscigui_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/cpp/libscigui_algo_la-SetUicontrolDebug.lo -MD -MP -MF src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolDebug.Tpo -c -o src/cpp/libscigui_algo_la-SetUicontrolDebug.lo `test -f 'src/cpp/SetUicontrolDebug.cpp' || echo '$(srcdir)/'`src/cpp/SetUicontrolDebug.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolDebug.Tpo src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolDebug.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/cpp/SetUicontrolDebug.cpp' object='src/cpp/libscigui_algo_la-SetUicontrolDebug.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscigui_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/cpp/libscigui_algo_la-SetUicontrolDebug.lo `test -f 'src/cpp/SetUicontrolDebug.cpp' || echo '$(srcdir)/'`src/cpp/SetUicontrolDebug.cpp
+
+src/cpp/libscigui_algo_la-GetUicontrolDebug.lo: src/cpp/GetUicontrolDebug.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscigui_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/cpp/libscigui_algo_la-GetUicontrolDebug.lo -MD -MP -MF src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolDebug.Tpo -c -o src/cpp/libscigui_algo_la-GetUicontrolDebug.lo `test -f 'src/cpp/GetUicontrolDebug.cpp' || echo '$(srcdir)/'`src/cpp/GetUicontrolDebug.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolDebug.Tpo src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolDebug.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/cpp/GetUicontrolDebug.cpp' object='src/cpp/libscigui_algo_la-GetUicontrolDebug.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscigui_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/cpp/libscigui_algo_la-GetUicontrolDebug.lo `test -f 'src/cpp/GetUicontrolDebug.cpp' || echo '$(srcdir)/'`src/cpp/GetUicontrolDebug.cpp
+
 src/cpp/libscigui_algo_la-SetConsoleShowHiddenHandles.lo: src/cpp/SetConsoleShowHiddenHandles.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscigui_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/cpp/libscigui_algo_la-SetConsoleShowHiddenHandles.lo -MD -MP -MF src/cpp/$(DEPDIR)/libscigui_algo_la-SetConsoleShowHiddenHandles.Tpo -c -o src/cpp/libscigui_algo_la-SetConsoleShowHiddenHandles.lo `test -f 'src/cpp/SetConsoleShowHiddenHandles.cpp' || echo '$(srcdir)/'`src/cpp/SetConsoleShowHiddenHandles.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/cpp/$(DEPDIR)/libscigui_algo_la-SetConsoleShowHiddenHandles.Tpo src/cpp/$(DEPDIR)/libscigui_algo_la-SetConsoleShowHiddenHandles.Plo
@@ -3422,6 +3448,7 @@ distclean: distclean-am
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetConsoleShowHiddenHandles.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetScreenProperty.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolBackgroundColor.Plo
+	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolDebug.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontAngle.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontName.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontSize.Plo
@@ -3450,6 +3477,7 @@ distclean: distclean-am
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-InitializeGUI.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetConsoleShowHiddenHandles.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolBackgroundColor.Plo
+	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolDebug.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontAngle.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontName.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontSize.Plo
@@ -3616,6 +3644,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetConsoleShowHiddenHandles.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetScreenProperty.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolBackgroundColor.Plo
+	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolDebug.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontAngle.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontName.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-GetUicontrolFontSize.Plo
@@ -3644,6 +3673,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-InitializeGUI.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetConsoleShowHiddenHandles.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolBackgroundColor.Plo
+	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolDebug.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontAngle.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontName.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscigui_algo_la-SetUicontrolFontSize.Plo

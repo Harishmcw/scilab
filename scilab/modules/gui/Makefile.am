@@ -128,6 +128,8 @@ GUI_CXX_SOURCES = \
     src/cpp/GetUicontrolSnapToTicks.cpp \
     src/cpp/SetUicontrolIcon.cpp \
     src/cpp/GetUicontrolIcon.cpp \
+    src/cpp/SetUicontrolDebug.cpp \
+    src/cpp/GetUicontrolDebug.cpp \
     src/cpp/SetConsoleShowHiddenHandles.cpp \
     src/cpp/GetConsoleShowHiddenHandles.cpp \
     src/cpp/UnitsConversion.cpp \
