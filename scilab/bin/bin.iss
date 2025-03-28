@@ -104,7 +104,7 @@ Source: bin\zstd.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\libcrypto-3-x64.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 ;
 ; JCEF
-Source: bin\jecf\*.*; DestDir: {app}\bin\jcef; Flags: recursesubdirs; Components: {#COMPN_SCILAB}
+Source: bin\jcef\*.*; DestDir: {app}\bin\jcef; Flags: recursesubdirs; Components: {#COMPN_SCILAB}
 ;
 ; batch files
 Source: bin\scinotes.bat; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
