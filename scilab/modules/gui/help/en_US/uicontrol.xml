@@ -140,7 +140,7 @@
                 <para>Text: a text control (generally static).</para>
             </listitem>
             <listitem>
-                <para>Browser: an embedded browser.</para>
+                <para>Browser: an embedded <link linkend="browser">browser</link>.</para>
             </listitem>
         </itemizedlist>
     </refsection>

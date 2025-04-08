@@ -1,6 +1,6 @@
 $(document).ready(() => {
-    $("#refresh").click(() => {
-        toScilab({type: "refresh", data: ""});
+    $("#help").click(() => {
+        toScilab({type: "help"});
     })
 
     $("#history").click(() => {

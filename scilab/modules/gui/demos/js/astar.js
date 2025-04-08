@@ -1,7 +1,7 @@
 $(document).ready(() => {
-    $("#refresh").click(() => {
-        toScilab({type: "refresh", data: ""});
-    })
+    // $("#refresh").click(() => {
+    //     toScilab({type: "refresh", data: ""});
+    // })
 
     $("#gridx, #gridy").change(function() {
         checkInput($(this));
@@ -33,6 +33,10 @@ $(document).ready(() => {
     $("#compute").click(() => {
         compute();
     });
+
+    $("#clear").click(() => {
+        clearGUI();
+    })
 
     $(".center").click((e) => {
         changeCellCost(e.offsetX, e.offsetY, 1);
@@ -226,6 +230,7 @@ function drawImage(x, y, name) {
 }
 
 function compute() {
+    console.log("compute")
     let data = $("#main").data();
     let rows = data.grid[0];
     let cols = data.grid[1];

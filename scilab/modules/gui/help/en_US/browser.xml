@@ -60,7 +60,7 @@ html = [...
     "    </style>"
     "</head>"
     "<body>"
-    "    <input type=""range""id=""slider"" class=""child"" value=""0.5"" min=""0"" max=""1"" step=""0.05"" oninput=""onSliderChange()"">"
+    "    <input type=""range"" id=""slider"" class=""child"" value=""0.5"" min=""0"" max=""1"" step=""0.05"" oninput=""onSliderChange()"">"
     "    <div id=""result"" class=""child"">0%</div>"
     "    <script>"
     "    function onSliderChange() {"
@@ -80,7 +80,7 @@ mputl(html, TMPDIR + "/com.html");
 
 browser = uicontrol(fr, ...
     "style", "browser", ...
-    "debug", "on", ... //allow devtools (ctrl+shit+i) in browser component
+    "debug", "on", ... //allow devtools (ctrl+shift+i) in browser component
     "string", TMPDIR + "/com.html", ...
     "callback", "cbPercent", ...
     "tag", "browser");
