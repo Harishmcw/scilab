@@ -80,7 +80,7 @@ mputl(html, TMPDIR + "/com.html");
 
 browser = uicontrol(fr, ...
     "style", "browser", ...
-    "debug", "on", ... //allow devtools (ctrl+shift+i) in browser component
+    "debug", "on", ... //allow to open devtools in browser component: use (ctrl+shift+i) commands or openDevtools(get("browser"))
     "string", TMPDIR + "/com.html", ...
     "callback", "cbPercent", ...
     "tag", "browser");
@@ -105,6 +105,9 @@ endfunction
             </member>
             <member>
                 <link linkend="uicontrol_properties">Uicontrol properties</link>
+            </member>
+            <member>
+                <link linkend="openDevtools">openDevtools</link>
             </member>
         </simplelist>
     </refsection>

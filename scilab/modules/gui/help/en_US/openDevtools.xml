@@ -19,7 +19,7 @@
             <varlistentry>
                 <term>h</term>
                 <listitem>
-                    <para>Handle of type <literal>uicontrol</literal> and style <literal>browser</literal>.</para>
+                    <para>Handle of type <link linkend="uicontrol">uicontrol</link> and style <link linkend="browser">browser</link>.</para>
                 </listitem>
             </varlistentry>
         </variablelist>
@@ -27,7 +27,7 @@
     <refsection>
         <title>Description</title>
         <para>Browser must allow <literal>debug</literal>.</para>
-        <para>see <link linkend="uicontrol_properties">uicontrol properties</link> dedicated page about <literal>debug</literal> properties.</para>
+        <para>See <link linkend="uicontrol_properties">uicontrol properties</link> dedicated page about <literal>debug</literal> properties.</para>
     </refsection>
     <refsection>
         <title>Examples</title>

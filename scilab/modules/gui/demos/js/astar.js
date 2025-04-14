@@ -61,6 +61,16 @@ $(document).ready(() => {
     createGrid(rows, cols);
 });
 
+function clearGUI() {
+    let data = $("#main").data();
+    let rows = data.grid[0];
+    let cols = data.grid[1];
+    let costs = new Array(rows).fill(0).map(() => new Array(cols).fill(0));
+    $("#main").data("costs", costs);
+
+    redraw();
+}
+
 function changeCellCost(x, y, offset) {
     let data = $("#main").data();
     let j = (x - data.startX) / (data.cellSize + 1);
