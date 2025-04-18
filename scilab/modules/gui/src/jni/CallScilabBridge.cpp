@@ -167,6 +167,7 @@ voidscilabAboutBoxID=NULL;
 voidfireClosingFinishedjintintID=NULL;
 voidregisterSwingViewID=NULL;
 voidbrowserDebugjintintID=NULL;
+jstringgetBrowserCookiesjintintID=NULL;
 
 
 }
@@ -253,6 +254,7 @@ voidscilabAboutBoxID=NULL;
 voidfireClosingFinishedjintintID=NULL;
 voidregisterSwingViewID=NULL;
 voidbrowserDebugjintintID=NULL;
+jstringgetBrowserCookiesjintintID=NULL;
 
 
 }
@@ -2086,6 +2088,41 @@ void CallScilabBridge::browserDebug (JavaVM * jvm_, int objUID){
                         if (curEnv->ExceptionCheck()) {
                         throw GiwsException::JniCallMethodException(curEnv);
                         }
+}
+
+char* CallScilabBridge::getBrowserCookies (JavaVM * jvm_, int objUID){
+
+                JNIEnv * curEnv = NULL;
+                jvm_->AttachCurrentThread(reinterpret_cast<void **>(&curEnv), NULL);
+                jclass cls = initClass(curEnv);
+                if ( cls == NULL) {
+                throw GiwsException::JniCallMethodException(curEnv);
+                }
+                
+                static jmethodID jstringgetBrowserCookiesjintintID = curEnv->GetStaticMethodID(cls, "getBrowserCookies", "(I)Ljava/lang/String;" ) ;
+                if (jstringgetBrowserCookiesjintintID == NULL) {
+                throw GiwsException::JniMethodNotFoundException(curEnv, "getBrowserCookies");
+                }
+                
+                        jstring res =  static_cast<jstring>( curEnv->CallStaticObjectMethod(cls, jstringgetBrowserCookiesjintintID ,objUID));
+                        if (curEnv->ExceptionCheck()) {
+                        throw GiwsException::JniCallMethodException(curEnv);
+                        }if (res != NULL) { 
+
+const char *tempString = curEnv->GetStringUTFChars(res, 0);
+char * myStringBuffer = new char[strlen(tempString) + 1];
+strcpy(myStringBuffer, tempString);
+curEnv->ReleaseStringUTFChars(res, tempString);
+curEnv->DeleteLocalRef(res);
+if (curEnv->ExceptionCheck()) {
+                        delete[] myStringBuffer;
+                                throw GiwsException::JniCallMethodException(curEnv);
+                        }
+return myStringBuffer;
+ } else {
+curEnv->DeleteLocalRef(res);
+return NULL;
+}
 }
 
                 }

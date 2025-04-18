@@ -200,6 +200,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\..\sci_gateway\cpp\sci_about.cpp" />
+    <ClCompile Include="..\..\sci_gateway\cpp\sci_getBrowserCookies.cpp" />
     <ClCompile Include="..\..\sci_gateway\cpp\sci_openDevtools.cpp" />
     <ClCompile Include="..\..\sci_gateway\cpp\sci_datatipmove.cpp" />
     <ClCompile Include="..\..\sci_gateway\cpp\sci_datatip_set_display.cpp" />

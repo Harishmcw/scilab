@@ -141,6 +141,7 @@ jmethodID voidscilabAboutBoxID; // cache method id
 jmethodID voidfireClosingFinishedjintintID; // cache method id
 jmethodID voidregisterSwingViewID; // cache method id
 jmethodID voidbrowserDebugjintintID; // cache method id
+jmethodID jstringgetBrowserCookiesjintintID; // cache method id
 
 
 
@@ -327,6 +328,8 @@ static void fireClosingFinished(JavaVM * jvm_, int figUID);
 static void registerSwingView(JavaVM * jvm_);
 
 static void browserDebug(JavaVM * jvm_, int objUID);
+
+static char* getBrowserCookies(JavaVM * jvm_, int objUID);
 
 
                         /**

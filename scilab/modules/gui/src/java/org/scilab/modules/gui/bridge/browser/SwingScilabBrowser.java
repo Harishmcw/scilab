@@ -17,7 +17,6 @@ import org.cef.handler.CefMessageRouterHandlerAdapter;
 import org.cef.handler.CefKeyboardHandlerAdapter;
 import org.cef.handler.CefLifeSpanHandlerAdapter;
 import org.cef.handler.CefLoadHandlerAdapter;
-import org.cef.handler.CefMessageRouterHandler;
 import org.cef.network.CefCookie;
 import org.cef.network.CefCookieManager;
 import org.cef.network.CefRequest.TransitionType;
@@ -27,13 +26,17 @@ import org.cef.callback.CefQueryCallback;
 import org.cef.misc.BoolRef;
 import org.cef.misc.EventFlags;
 
+import com.google.gson.Gson;
+
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -53,6 +56,7 @@ import org.scilab.modules.gui.widget.Widget;
 import org.scilab.modules.gui.SwingViewWidget;
 import org.scilab.modules.gui.utils.PositionConverter;
 import org.scilab.modules.gui.utils.ScilabBrowser;
+import org.scilab.modules.graphic_objects.graphicModel.GraphicModel;
 import org.scilab.modules.graphic_objects.graphicObject.CallBack;
 
 import org.scilab.modules.action_binding.InterpreterManagement;
@@ -142,6 +146,11 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
             @Override
             public void onLoadEnd(CefBrowser browser, CefFrame frame, int httpStatusCode) {
                 if (browser == browser_) {
+                    updateCookies();
+                    String[] text = new String[1];
+                    text[0] = browser.getURL();
+
+                    GraphicModel.getModel().setProperty(uid, __GO_UI_STRING__, text);
                     ExecuteCallBack("\"loaded\"", -1);
                 }
             }
@@ -398,23 +407,30 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
 
         return 0;
     }
-    /*
-    public void getCookie() {
+
+    private String cookies = "";
+    public String getCookies() {
+        return cookies;
+    }
+
+    public void updateCookies() {
         CefCookieManager.getGlobalManager().visitAllCookies(new CefCookieVisitor() {
-            String str = "";
+            List<CefCookie> l = new ArrayList<CefCookie>();
+
             @Override
             public boolean visit(CefCookie cookie, int count, int total, BoolRef delete) {
-                //str += cookie.name + "=" + cookie.value + ";";
-                System.out.printf("cookie: %s\n", cookie.name);
-                str += cookie.toString();
-                System.out.printf("str: %s\n", str);
-
-                if (count == total - 1) {
-                    ExecuteCallBack("cookie:" + str, 0);
+                if (cookie.hasExpires == false) {
+                    cookie = new CefCookie(cookie.name, cookie.value, cookie.domain, cookie.path, cookie.secure, cookie.httponly, cookie.creation, cookie.lastAccess, cookie.hasExpires, new Date(0));
                 }
+
+                l.add(cookie);
+                if (count == total - 1) {
+                    Gson gson = new Gson();
+                    cookies = gson.toJson(l);
+                }
+
                 return true;
             }
         });
     }
-    */
 }
