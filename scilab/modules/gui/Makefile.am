@@ -226,7 +226,8 @@ GATEWAY_CXX_SOURCES = \
     sci_gateway/cpp/sci_uigetcolor.cpp \
     sci_gateway/cpp/sci_ClipBoard.cpp \
     sci_gateway/cpp/sci_x_mdialog.cpp \
-    sci_gateway/cpp/sci_x_dialog.cpp
+    sci_gateway/cpp/sci_x_dialog.cpp \
+    sci_gateway/cpp/sci_getBrowserCookies.cpp
 
 libscigui_la_CPPFLAGS = \
     -I$(srcdir)/includes/ \
