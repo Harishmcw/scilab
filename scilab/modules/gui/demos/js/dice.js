@@ -1,3 +1,9 @@
+// Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+// Copyright (C) 2025 - Dassault Systèmes S.E. - Antoine ELIAS
+//
+// For more information, see the COPYING file which you should have received
+// along with this program.
+
 $(document).ready(() => {
     $("#help").click(() => {
         toScilab({type: "help"});
@@ -152,7 +158,6 @@ function roll() {
     $("#roll").prop("disabled", true);
     $("#roll").data("res", null);
     toScilab({type: "roll", time: Date.now()}, (res) => {
-        //console.log("roll time", Date.now() - res.time);
         $("#roll").data("res", res);
     });
 

@@ -1,3 +1,9 @@
+// Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+// Copyright (C) 2025 - Dassault Systèmes S.E. - Antoine ELIAS
+//
+// For more information, see the COPYING file which you should have received
+// along with this program.
+
 function dice_game_html()
     if get("dice_html") <> [] then
         f = get("dice_html");
@@ -254,8 +260,8 @@ endfunction
 function dice_help()
     msg = ["Welcome in ""Game of Dice""";
             ""
-            "This demo is based on `uicontrol browser`";
-            "To access the source code: [crtl + shift + i] in GUI."
+            "This demo is based on `browser uicontrol`";
+            "To access the source code: [crtl + shift + i] or openDevtools(get(""dice""))."
             ""
             "Goal: ";
             "-  Reach level 100 for each of the 5 dices";

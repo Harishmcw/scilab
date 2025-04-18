@@ -1,8 +1,10 @@
-$(document).ready(() => {
-    // $("#refresh").click(() => {
-    //     toScilab({type: "refresh", data: ""});
-    // })
+// Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+// Copyright (C) 2025 - Dassault Systèmes S.E. - Antoine ELIAS
+//
+// For more information, see the COPYING file which you should have received
+// along with this program.
 
+$(document).ready(() => {
     $("#gridx, #gridy").change(function() {
         checkInput($(this));
         let x = parseInt($("#gridx").val());
@@ -51,9 +53,6 @@ $(document).ready(() => {
     //init
     let rows = parseInt($("#gridx").val());
     let cols = parseInt($("#gridy").val());
-    //$("#main").data("colors", ["#29AAFE", "#2799E2", "#2288CA", "#2077AC", "#1D668F", "#1D668F", "#1D668F"]);
-    //$("#main").data("colors", ["#28b8d5", "#229abd", "#1b7ca5", "#155e8d", "#0f3f74", "#08215c", "#020344"]);
-    //$("#main").data("colors", ["#95f9c3", "#7ed9b4", "#67b9a4", "#509995", "#397885", "#225876", "#0b3866"]);
     $("#main").data("colors", ["#f4e784", "#f4cc85", "#f3b086", "#f39587", "#f37a87", "#f25e88", "#f24389"]);
     $("#main").data("start", [parseInt($("#startx").val()), parseInt($("#starty").val())]);
     $("#main").data("finish", [parseInt($("#finishx").val()), parseInt($("#finishy").val())]);
@@ -291,8 +290,6 @@ function drawPath(res) {
     drawStart(res[res.length-2], res[res.length-1]);
 }
 
-//447.5 191.5 399 191.5
-//447.5 193.5 399 193.5
 function drawStart(a, b) {
     let dir = getDirection(a, b);
     let data = $("#main").data();

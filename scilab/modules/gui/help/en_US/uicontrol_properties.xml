@@ -639,8 +639,7 @@
                     <para>Any scilab data convertible in JSON</para>
                     <para>Send data to web part using <literal>fromScilab</literal> javascript function.</para>
                     <para>After page is loaded, the callback function will be called with <literal>"loaded"</literal> payload to indicate that communication can begin.</para>
-                    <para>see <link linkend="browser">browser</link> dedicated page.</para>
-                    <para>and <link linkend="toJSON">toJSON</link> about managed data.</para>
+                    <para>See <link linkend="browser">browser</link> dedicated page and <link linkend="toJSON">toJSON</link> about managed data.</para>
                 </listitem>
             </varlistentry>
             <varlistentry>
