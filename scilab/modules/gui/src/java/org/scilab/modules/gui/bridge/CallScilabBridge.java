@@ -1384,4 +1384,14 @@ public class CallScilabBridge {
             ((SwingScilabBrowser) uicontrol).openDebug(false);
         }
     }
+/*
+    public static String browserCookie(int uicontrolUID) {
+        SwingViewObject uicontrol = SwingView.getFromId(uicontrolUID);
+        if (uicontrol instanceof SwingScilabBrowser) {
+            return ((SwingScilabBrowser) uicontrol).getCookie();
+        }
+
+        return "";
+    }
+*/
 }

@@ -20,6 +20,7 @@ extern "C"
 #include "getScilabJavaVM.h"
 #include "Scierror.h"
 #include "sciprint.h"
+#include "Sciwarning.h"
 }
 
 static const std::string funname = "openDevtools";
@@ -58,6 +59,16 @@ types::Function::ReturnValue sci_openDevtools(types::typed_list& in, int _iRetCo
         return types::Function::Error;
     }
 
-    org_scilab_modules_gui_bridge::CallScilabBridge::browserDebug(getScilabJavaVM(), handle);
+
+    getGraphicObjectProperty(handle, __GO_UI_DEBUG__, jni_bool, (void**)&piVal);
+    if (iVal == 1)
+    {
+        org_scilab_modules_gui_bridge::CallScilabBridge::browserDebug(getScilabJavaVM(), handle);
+    }
+    else
+    {
+        Sciwarning(_("%s: WARNING: The browser uicontrol is not in debug mode.\n"), funname.data());
+    }
+
     return types::Function::OK;
 }

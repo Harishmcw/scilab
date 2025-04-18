@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.scilab.modules.commons.OS;
+import org.scilab.modules.commons.ScilabCommons;
 import org.scilab.modules.commons.ScilabConstants;
 
 import org.cef.CefApp;
@@ -50,6 +51,9 @@ public final class ScilabBrowser {
                 settings.locales_dir_path = ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/Chromium Embedded Framework.framework/Resources/";
                 settings.browser_subprocess_path = ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/jcef Helper.app";
             }
+
+            settings.cache_path = ScilabCommons.getSCIHOME() + "/jcef";
+            settings.persist_session_cookies = true;
 
             CefApp.startup(cefArgs.toArray(new String[0]));
             cefApp_ = CefApp.getInstance(cefArgs.toArray(new String[0]), settings);

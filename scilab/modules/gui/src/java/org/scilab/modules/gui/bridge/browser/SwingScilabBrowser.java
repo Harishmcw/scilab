@@ -17,9 +17,14 @@ import org.cef.handler.CefMessageRouterHandlerAdapter;
 import org.cef.handler.CefKeyboardHandlerAdapter;
 import org.cef.handler.CefLifeSpanHandlerAdapter;
 import org.cef.handler.CefLoadHandlerAdapter;
+import org.cef.handler.CefMessageRouterHandler;
+import org.cef.network.CefCookie;
+import org.cef.network.CefCookieManager;
 import org.cef.network.CefRequest.TransitionType;
 import org.cef.browser.CefFrame;
+import org.cef.callback.CefCookieVisitor;
 import org.cef.callback.CefQueryCallback;
+import org.cef.misc.BoolRef;
 import org.cef.misc.EventFlags;
 
 import java.awt.BorderLayout;
@@ -27,7 +32,10 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
@@ -48,7 +56,7 @@ import org.scilab.modules.gui.utils.ScilabBrowser;
 import org.scilab.modules.graphic_objects.graphicObject.CallBack;
 
 import org.scilab.modules.action_binding.InterpreterManagement;
-
+import org.scilab.modules.commons.CommonFileUtils;
 import org.scilab.modules.commons.OS;
 import org.scilab.modules.commons.ScilabConstants;
 
@@ -66,7 +74,7 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
     private CefClient client_;
     private CefBrowser browser_;
     private JFrame devToolsDialog;
-    private Boolean debug;
+    private Boolean debug = false;
     private String url = "";
     private String helpers;
 
@@ -75,32 +83,37 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
         browser_ = client_.createBrowser(url, false, false);
 
         client_.addMessageRouter(CefMessageRouter.create(new CefMessageRouterConfig("Scilab", "ScilabAbort"), new CefMessageRouterHandlerAdapter() {
-            public boolean onQuery(CefBrowser browser_, CefFrame frame, long queryId, String request, boolean persistent, CefQueryCallback callback) {
-                //System.out.printf("onQuery: %s\n", request);
-                callback.success(String.valueOf(queryId));
-                return ExecuteCallBack(request, queryId) == 0;
+            public boolean onQuery(CefBrowser browser, CefFrame frame, long queryId, String request, boolean persistent, CefQueryCallback callback) {
+                if (browser_ == browser) {
+                    callback.success(String.valueOf(queryId));
+                    return ExecuteCallBack(request, queryId) == 0;
+                }
+
+                return false;
             }
         }));
 
         client_.addKeyboardHandler(new CefKeyboardHandlerAdapter() {
             @Override
             public boolean onKeyEvent(CefBrowser browser, CefKeyEvent event) {
-                boolean isMac = OS.get() == OS.MAC;
-                boolean isCTRL = isMac == false && (event.modifiers & EventFlags.EVENTFLAG_CONTROL_DOWN) == EventFlags.EVENTFLAG_CONTROL_DOWN;
-                boolean isCOMMAND = isMac && (event.modifiers & EventFlags.EVENTFLAG_COMMAND_DOWN) == EventFlags.EVENTFLAG_COMMAND_DOWN;
-                boolean isSHIFT = (event.modifiers & EventFlags.EVENTFLAG_SHIFT_DOWN) == EventFlags.EVENTFLAG_SHIFT_DOWN;
+                if (browser == browser_) {
+                    boolean isMac = OS.get() == OS.MAC;
+                    boolean isCTRL = isMac == false && (event.modifiers & EventFlags.EVENTFLAG_CONTROL_DOWN) == EventFlags.EVENTFLAG_CONTROL_DOWN;
+                    boolean isCOMMAND = isMac && (event.modifiers & EventFlags.EVENTFLAG_COMMAND_DOWN) == EventFlags.EVENTFLAG_COMMAND_DOWN;
+                    boolean isSHIFT = (event.modifiers & EventFlags.EVENTFLAG_SHIFT_DOWN) == EventFlags.EVENTFLAG_SHIFT_DOWN;
 
-                if (event.type == CefKeyEvent.EventType.KEYEVENT_RAWKEYDOWN)
-                {
-                    switch (event.windows_key_code) {
-                        case KeyEvent.VK_I: {
-                            if ((isCTRL || isCOMMAND) && isSHIFT) {
-                                if (debug) {
-                                    openDebug(true);
+                    if (event.type == CefKeyEvent.EventType.KEYEVENT_RAWKEYDOWN)
+                    {
+                        switch (event.windows_key_code) {
+                            case KeyEvent.VK_I: {
+                                if ((isCTRL || isCOMMAND) && isSHIFT) {
+                                    if (debug) {
+                                        openDebug(true);
+                                    }
+                                    return true;
                                 }
-                                return true;
+                                break;
                             }
-                            break;
                         }
                     }
                 }
@@ -111,7 +124,7 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
         client_.addLifeSpanHandler(new CefLifeSpanHandlerAdapter() {
             @Override
             public void onAfterCreated(CefBrowser browser) {
-                if (url != "") {
+                if (browser == browser_ && url != "") {
                     browser.loadURL(url);
                     url = "";
                 }
@@ -121,12 +134,24 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
         client_.addLoadHandler(new CefLoadHandlerAdapter() {
             @Override
             public void onLoadStart(CefBrowser browser, CefFrame frame, TransitionType transitionType) {
-                browser.executeJavaScript(helpers, "localhost", 1);
+                if (browser == browser_) {
+                    browser.executeJavaScript(helpers, "localhost", 1);
+                }
             }
 
             @Override
             public void onLoadEnd(CefBrowser browser, CefFrame frame, int httpStatusCode) {
-                ExecuteCallBack("\"loaded\"", -1);
+                if (browser == browser_) {
+                    ExecuteCallBack("\"loaded\"", -1);
+                }
+            }
+
+            @Override
+            public void onLoadError(CefBrowser browser, CefFrame frame, ErrorCode errorCode, String errorText, String failedUrl) {
+                if (browser == browser_) {
+                    //load 404 page from Scilab
+                    browser_.loadURL(ScilabConstants.SCI.getAbsolutePath() + "/modules/gui/etc/404.html");
+                }
             }
         });
 
@@ -167,16 +192,7 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
 
     @Override
     public void setDims(Size newSize) {
-
         setSize(newSize.getWidth(), newSize.getHeight());
-
-        if (browser_ != null)
-        {
-            Dimension s = browser_.getUIComponent().getSize();
-            //System.out.printf("Size: %f %f\n", s.getWidth(), s.getHeight());
-            //browser_.getUIComponent().setSize(newSize.getWidth(), newSize.getHeight());
-            //browser_.getUIComponent().setPreferredSize(new Dimension(newSize.getWidth(), newSize.getHeight()));
-        }
     }
 
     @Override
@@ -275,7 +291,33 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
 
         switch (property) {
             case __GO_UI_STRING__:
-                url = ((String[]) value)[0];
+                String[] strings = (String[])value;
+                if (strings.length == 0 || strings[0].isEmpty()) {
+                    url = "about:blank";
+                } else {
+                    url = strings[0];
+                    //check paths
+                    if (url.contains("://") == false) {
+                        Path p = Paths.get(url);
+                        if (p.isAbsolute() == false) {
+                            url = CommonFileUtils.getCWD() + "/" + url;
+                        }
+                    } else {
+                        if (url.startsWith("file://")) {
+                            Pattern pattern = Pattern.compile("(file:/+)(.*)");
+                            Matcher matcher = pattern.matcher(url);
+                            if (matcher.find()) {
+                                String head = matcher.group(1);
+                                String path = matcher.group(2);
+                                Path p  = Paths.get(path);
+                                if (p.isAbsolute() == false) {
+                                    url = head + CommonFileUtils.getCWD() + "/" + path;
+                                }
+                            }
+                        }
+                    }
+                }
+
                 browser_.loadURL(url);
                 break;
             case __GO_UI_DATA__:
@@ -353,6 +395,26 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
                     return InterpreterManagement.requestScilabExec(str);
             }
         }
+
         return 0;
     }
+    /*
+    public void getCookie() {
+        CefCookieManager.getGlobalManager().visitAllCookies(new CefCookieVisitor() {
+            String str = "";
+            @Override
+            public boolean visit(CefCookie cookie, int count, int total, BoolRef delete) {
+                //str += cookie.name + "=" + cookie.value + ";";
+                System.out.printf("cookie: %s\n", cookie.name);
+                str += cookie.toString();
+                System.out.printf("str: %s\n", str);
+
+                if (count == total - 1) {
+                    ExecuteCallBack("cookie:" + str, 0);
+                }
+                return true;
+            }
+        });
+    }
+    */
 }
