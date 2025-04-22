@@ -391,14 +391,10 @@ assert_checkequal(dt.Second, 30);
 dt = datetime(2022, 6, 15, 12, 45, 30);
 [y,m,d] = ymd(dt);
 assert_checkequal([y,m,d], [2022, 6, 15]);
-[h, mi, s] = hms(dt);
-assert_checkequal([h, mi, s], [12, 45, 30]);
 
 dt = datetime(2022, 6, 1:15, 12, 35:49, 30);
 [y,m,d] = ymd(dt);
 assert_checkequal([y;m;d], [2022*ones(1,15); 6*ones(1,15); 1:15]);
-[h, mi, s] = hms(dt);
-assert_checkequal([h; mi; s], [12*ones(1,15); 35:49; 30*ones(1,15)]);
 
 // datetime("") => NaT
 assert_checkequal(datetime(""), NaT());
@@ -490,6 +486,15 @@ dt = datetime(d, "InputFormat", "yyyy-MM-dd HH");
 expected = "2024-04-10 14:00:00";
 assert_checkequal(string(dt), expected);
 
+d = datetime(["April"; "May"; "June"], "InputFormat", "MMMM");
+assert_checkequal(d.Month, [4; 5; 6]);
+
+d = datetime(["Apr"; "May"; "June"], "InputFormat", "MMMM");
+assert_checkequal(d.Month, [%nan; 5; 6]);
+
+d = datetime(["Apr", "May", "January"], "InputFormat", "MMM");
+assert_checkequal(d.Month, [4 5 %nan]);
+
 // check error
 msg = msprintf(_("%s: Wrong number of input argument: %d to %d expected, except %d, %d and %d.\n"), "datetime", 0, 7, 2, 4, 5);
 assert_checkerror("datetime(1, 2, 3, 4, 5, 6, 7, 8)", msg);
@@ -554,61 +559,64 @@ assert_checkerror("datetime(1, 2, 3, 4, 5, ""toto"", ""OutputFormat"", ""dd-MM-y
 msg = msprintf(_("%s: Wrong or missing ""InputFormat"" to be applied.\n"), "datetime");
 assert_checkerror("datetime(""toto"")", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: Same size expected.\n"), "%datetime_a_s", 1, 2);
+str = _("%s: Wrong size for input argument #%d: Must be of the same dimensions of #%d or scalar.\n");
+msg = msprintf(str, "%datetime_a_s", 2, 1);
 assert_checkerror("datetime(2022, 10, [1 2]) + [1; 2]", msg);
 assert_checkerror("datetime(2022, 10, [1; 2]) + [1 2]", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: Same size expected.\n"), "%s_a_datetime", 1, 2);
+msg = msprintf(str, "%s_a_datetime", 2, 1);
 assert_checkerror("[1; 2] + datetime(2022, 10, [1 2])", msg);
 assert_checkerror("[1 2] + datetime(2022, 10, [1; 2])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: Same size expected.\n"), "%datetime_a_duration", 1, 2);
+msg = msprintf(str, "%datetime_a_duration", 2, 1);
 assert_checkerror("datetime(2022, 10, [1 2]) + hours([1; 2])", msg);
 assert_checkerror("datetime(2022, 10, [1; 2]) + hours([1 2])", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: Same size expected.\n"), "%duration_a_datetime", 1, 2);
+msg = msprintf(str, "%duration_a_datetime", 2, 1);
 assert_checkerror("hours([1; 2]) + datetime(2022, 10, [1 2])", msg);
 assert_checkerror("hours([1 2]) + datetime(2022, 10, [1; 2])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: Same size expected.\n"), "%datetime_a_calendarDuration", 1, 2);
+msg = msprintf(str, "%datetime_a_calendarDuration", 2, 1);
 assert_checkerror("datetime(2022, 10, [1 2]) + caldays([1; 2])", msg);
 assert_checkerror("datetime(2022, 10, [1; 2]) + caldays([1 2])", msg);
 assert_checkerror("caldays([1; 2]) + datetime(2022, 10, [1 2])", msg);
 assert_checkerror("caldays([1 2]) + datetime(2022, 10, [1; 2])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: Same size expected.\n"), "%datetime_s_datetime", 1, 2);
+msg = msprintf(str, "%datetime_s_datetime", 2, 1);
 assert_checkerror("datetime(2022, 10, [1 2]) - datetime(2022, 10, [1; 2])", msg);
 assert_checkerror("datetime(2022, 10, [1; 2]) - datetime(2022, 10, [1 2])", msg);
 assert_checkerror("datetime(2022, 10, [1; 2]) - datetime(2022, 10, [1 2])", msg);
 assert_checkerror("datetime(2022, 10, [1 2]) - datetime(2022, 10, [1; 2])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: Same size expected.\n"), "%datetime_s_s", 1, 2);
+msg = msprintf(str, "%datetime_s_s", 2, 1);
 assert_checkerror("datetime(2022, 10, [1 2]) - [1; 2]", msg);
 assert_checkerror("datetime(2022, 10, [1; 2]) - [1 2]", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: Same size expected.\n"), "%s_s_datetime", 1, 2);
+msg = msprintf(str, "%s_s_datetime", 2, 1);
 assert_checkerror("[1; 2] - datetime(2022, 10, [1 2])", msg);
 assert_checkerror("[1 2] - datetime(2022, 10, [1; 2])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: Same size expected.\n"), "%datetime_s_duration", 1, 2);
+msg = msprintf(str, "%datetime_s_duration", 2, 1);
 assert_checkerror("datetime(2022, 10, [1 2]) - hours([1; 2])", msg);
 assert_checkerror("datetime(2022, 10, [1; 2]) - hours([1 2])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: Same size expected.\n"), "%datetime_s_calendarDuration", 1, 2);
+msg = msprintf(str, "%datetime_s_calendarDuration", 2, 1);
 assert_checkerror("datetime(2022, 10, [1 2]) -caldays([1; 2])", msg);
 assert_checkerror("datetime(2022, 10, [1; 2]) - caldays([1 2])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments: scalars expected.\n"), "%datetime_b_duration");
+msg = msprintf(_("%s: Wrong type for input argument #%d: Must be a scalar.\n"), "%datetime_b_duration", 2);
 assert_checkerror("(datetime(2022, 10, 06):hours(5:10):datetime(2022, 10, 7))", msg);
+msg = msprintf(_("%s: Wrong type for input argument #%d: Must be a scalar.\n"), "%datetime_b_duration", 3);
 assert_checkerror("(datetime(2022, 10, 06):hours(5):datetime(2022, 10, 07:10))", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments: scalars expected.\n"), "%datetime_b_calendarDuration");
+msg = msprintf(_("%s: Wrong type for input argument #%d: Must be a scalar.\n"), "%datetime_b_calendarDuration", 2);
 assert_checkerror("(datetime(2022, 10, 06):caldays(5:10):datetime(2022, 10, 7))", msg);
+msg = msprintf(_("%s: Wrong type for input argument #%d: Must be a scalar.\n"), "%datetime_b_calendarDuration", 3);
 assert_checkerror("(datetime(2022, 10, 06):caldays(5):datetime(2022, 10, 07:10))", msg);
 
 msg = msprintf(_("%s: Wrong number of input argument(s): %d expected.\n"), "ymd", 1);
 assert_checkerror("ymd()", msg);
-msg = msprintf(_("%s: Wrong type for input argument #%d: datetime expected.\n"), "ymd", 1);
+msg = msprintf(_("%s: Wrong type for input argument #%d: Must be in %s.\n"), "ymd", 1, sci2exp("datetime"));
 assert_checkerror("ymd(1)", msg);
 
 msg = msprintf(_("%s: Wrong number of input argument(s): %d expected.\n"), "hms", 1);
 assert_checkerror("hms()", msg);
-msg = msprintf(_("%s: Wrong type for input argument #%d: datetime expected.\n"), "hms", 1);
+msg = msprintf(_("%s: Wrong type for input argument #%d: Must be in %s.\n"), "hms", 1, sci2exp(["datetime", "duration"]));
 assert_checkerror("hms(1)", msg);

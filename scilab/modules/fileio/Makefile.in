@@ -131,9 +131,10 @@ am__aclocal_m4_deps = $(top_srcdir)/m4/ax_cxx_compile_stdcxx.m4 \
 	$(top_srcdir)/m4/ltversion.m4 $(top_srcdir)/m4/lt~obsolete.m4 \
 	$(top_srcdir)/m4/mpi.m4 $(top_srcdir)/m4/ocaml.m4 \
 	$(top_srcdir)/m4/pcre.m4 $(top_srcdir)/m4/pkg.m4 \
-	$(top_srcdir)/m4/relocatable.m4 $(top_srcdir)/m4/swig.m4 \
-	$(top_srcdir)/m4/symlinks.m4 $(top_srcdir)/m4/tcltk.m4 \
-	$(top_srcdir)/m4/umfpack.m4 $(top_srcdir)/configure.ac
+	$(top_srcdir)/m4/rapidjson.m4 $(top_srcdir)/m4/relocatable.m4 \
+	$(top_srcdir)/m4/swig.m4 $(top_srcdir)/m4/symlinks.m4 \
+	$(top_srcdir)/m4/tcltk.m4 $(top_srcdir)/m4/umfpack.m4 \
+	$(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 DIST_COMMON = $(srcdir)/Makefile.am $(libscifileio_la_include_HEADERS) \
@@ -234,15 +235,16 @@ am__v_lt_0 = --silent
 am__v_lt_1 = 
 @MAINTAINER_MODE_FALSE@am_libscifileio_algo_la_rpath =
 @MAINTAINER_MODE_TRUE@am_libscifileio_algo_la_rpath =
-libscifileio_la_DEPENDENCIES = libscifileio-algo.la
+am__DEPENDENCIES_1 =
+libscifileio_la_DEPENDENCIES = $(am__DEPENDENCIES_1) \
+	libscifileio-algo.la
 am__objects_3 = sci_gateway/c/libscifileio_la-sci_fprintfMat.lo \
 	sci_gateway/c/libscifileio_la-sci_fscanfMat.lo \
 	sci_gateway/c/libscifileio_la-sci_chdir.lo \
 	sci_gateway/c/libscifileio_la-sci_pwd.lo \
 	sci_gateway/c/libscifileio_la-sci_copyfile.lo \
 	sci_gateway/c/libscifileio_la-sci_tempname.lo \
-	sci_gateway/c/libscifileio_la-sci_movefile.lo \
-	sci_gateway/c/libscifileio_la-sci_getURL.lo
+	sci_gateway/c/libscifileio_la-sci_movefile.lo
 am__objects_4 = sci_gateway/cpp/libscifileio_la-fileio_gw.lo \
 	sci_gateway/cpp/libscifileio_la-sci_mopen.lo \
 	sci_gateway/cpp/libscifileio_la-sci_mclose.lo \
@@ -284,6 +286,7 @@ am__objects_4 = sci_gateway/cpp/libscifileio_la-fileio_gw.lo \
 	sci_gateway/cpp/libscifileio_la-sci_getdrives.lo \
 	sci_gateway/cpp/libscifileio_la-sci_compress.lo \
 	sci_gateway/cpp/libscifileio_la-sci_decompress.lo \
+	sci_gateway/cpp/libscifileio_la-scanf_utils.lo \
 	sci_gateway/cpp/libscifileio_la-archive_utils.lo
 am_libscifileio_la_OBJECTS = $(am__objects_3) $(am__objects_4)
 libscifileio_la_OBJECTS = $(am_libscifileio_la_OBJECTS)
@@ -313,12 +316,12 @@ am__depfiles_remade =  \
 	sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_copyfile.Plo \
 	sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_fprintfMat.Plo \
 	sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_fscanfMat.Plo \
-	sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_getURL.Plo \
 	sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_movefile.Plo \
 	sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_pwd.Plo \
 	sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_tempname.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscifileio_la-archive_utils.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscifileio_la-fileio_gw.Plo \
+	sci_gateway/cpp/$(DEPDIR)/libscifileio_la-scanf_utils.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_basename.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_compress.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_createdir.Plo \
@@ -691,6 +694,7 @@ POSUB = @POSUB@
 POW_LIB = @POW_LIB@
 PYTHON = @PYTHON@
 RANLIB = @RANLIB@
+RAPIDJSON_CPPFLAGS = @RAPIDJSON_CPPFLAGS@
 RELOCATABLE = @RELOCATABLE@
 RT_LIB = @RT_LIB@
 SAXON = @SAXON@
@@ -840,8 +844,7 @@ GATEWAY_C_SOURCES = \
     sci_gateway/c/sci_pwd.c \
     sci_gateway/c/sci_copyfile.c \
     sci_gateway/c/sci_tempname.c \
-    sci_gateway/c/sci_movefile.c \
-	sci_gateway/c/sci_getURL.c
+    sci_gateway/c/sci_movefile.c
 
 GATEWAY_CPP_SOURCES = \
 	sci_gateway/cpp/fileio_gw.cpp \
@@ -885,6 +888,7 @@ GATEWAY_CPP_SOURCES = \
 	sci_gateway/cpp/sci_getdrives.cpp \
 	sci_gateway/cpp/sci_compress.cpp \
 	sci_gateway/cpp/sci_decompress.cpp \
+	sci_gateway/cpp/scanf_utils.cpp \
 	sci_gateway/cpp/archive_utils.cpp
 
 FILEIO_CPP_SOURCES = \
@@ -933,6 +937,7 @@ libscifileio_la_CPPFLAGS = \
 	$(HDF5_CFLAGS) \
 	$(XML_FLAGS) \
 	$(LIBARCHIVE_CFLAGS) \
+	$(CURL_CFLAGS) \
 	$(AM_CPPFLAGS)
 
 @MAINTAINER_MODE_TRUE@pkglib_LTLIBRARIES = libscifileio.la
@@ -948,7 +953,7 @@ CHECK_SRC = $(FILEIO_C_SOURCES) $(FILEIO_CPP_SOURCES) $(GATEWAY_C_SOURCES) $(GAT
 INCLUDE_FLAGS = $(libscifileio_la_CPPFLAGS)
 
 # pb of order $(top_builddir)/modules/console/libsciconsole.la
-libscifileio_la_LIBADD = libscifileio-algo.la
+libscifileio_la_LIBADD = $(CURL_LIBS) libscifileio-algo.la
 
 #### Target ######
 modulename = fileio
@@ -963,8 +968,14 @@ libscifileio_la_etc_DATA = etc/fileio.quit etc/fileio.start
 
 #### fileio : include files ####
 libscifileio_la_includedir = $(pkgincludedir)
-libscifileio_la_include_HEADERS = includes/getFullFilename.h \
-includes/dynlib_fileio.h
+libscifileio_la_include_HEADERS = \
+includes/getFullFilename.h \
+includes/dynlib_fileio.h \
+includes/FileExist.h \
+includes/expandPathVariable.h \
+includes/scicurdir.h \
+includes/isdir.h \
+includes/fullpath.h
 
 
 # Where all the Scilab stuff is installed (macros, help, ...)
@@ -1261,9 +1272,6 @@ sci_gateway/c/libscifileio_la-sci_tempname.lo:  \
 sci_gateway/c/libscifileio_la-sci_movefile.lo:  \
 	sci_gateway/c/$(am__dirstamp) \
 	sci_gateway/c/$(DEPDIR)/$(am__dirstamp)
-sci_gateway/c/libscifileio_la-sci_getURL.lo:  \
-	sci_gateway/c/$(am__dirstamp) \
-	sci_gateway/c/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/cpp/$(am__dirstamp):
 	@$(MKDIR_P) sci_gateway/cpp
 	@: > sci_gateway/cpp/$(am__dirstamp)
@@ -1393,6 +1401,9 @@ sci_gateway/cpp/libscifileio_la-sci_compress.lo:  \
 sci_gateway/cpp/libscifileio_la-sci_decompress.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
+sci_gateway/cpp/libscifileio_la-scanf_utils.lo:  \
+	sci_gateway/cpp/$(am__dirstamp) \
+	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/cpp/libscifileio_la-archive_utils.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
@@ -1418,12 +1429,12 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_copyfile.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_fprintfMat.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_fscanfMat.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_getURL.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_movefile.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_pwd.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_tempname.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscifileio_la-archive_utils.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscifileio_la-fileio_gw.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscifileio_la-scanf_utils.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_basename.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_compress.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_createdir.Plo@am__quote@ # am--include-marker
@@ -1803,13 +1814,6 @@ sci_gateway/c/libscifileio_la-sci_movefile.lo: sci_gateway/c/sci_movefile.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='sci_gateway/c/sci_movefile.c' object='sci_gateway/c/libscifileio_la-sci_movefile.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscifileio_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o sci_gateway/c/libscifileio_la-sci_movefile.lo `test -f 'sci_gateway/c/sci_movefile.c' || echo '$(srcdir)/'`sci_gateway/c/sci_movefile.c
-
-sci_gateway/c/libscifileio_la-sci_getURL.lo: sci_gateway/c/sci_getURL.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscifileio_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT sci_gateway/c/libscifileio_la-sci_getURL.lo -MD -MP -MF sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_getURL.Tpo -c -o sci_gateway/c/libscifileio_la-sci_getURL.lo `test -f 'sci_gateway/c/sci_getURL.c' || echo '$(srcdir)/'`sci_gateway/c/sci_getURL.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_getURL.Tpo sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_getURL.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='sci_gateway/c/sci_getURL.c' object='sci_gateway/c/libscifileio_la-sci_getURL.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscifileio_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o sci_gateway/c/libscifileio_la-sci_getURL.lo `test -f 'sci_gateway/c/sci_getURL.c' || echo '$(srcdir)/'`sci_gateway/c/sci_getURL.c
 
 .cpp.o:
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)depbase=`echo $@ | sed 's|[^/]*$$|$(DEPDIR)/&|;s|\.o$$||'`;\
@@ -2262,6 +2266,13 @@ sci_gateway/cpp/libscifileio_la-sci_decompress.lo: sci_gateway/cpp/sci_decompres
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscifileio_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscifileio_la-sci_decompress.lo `test -f 'sci_gateway/cpp/sci_decompress.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_decompress.cpp
 
+sci_gateway/cpp/libscifileio_la-scanf_utils.lo: sci_gateway/cpp/scanf_utils.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscifileio_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscifileio_la-scanf_utils.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscifileio_la-scanf_utils.Tpo -c -o sci_gateway/cpp/libscifileio_la-scanf_utils.lo `test -f 'sci_gateway/cpp/scanf_utils.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/scanf_utils.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscifileio_la-scanf_utils.Tpo sci_gateway/cpp/$(DEPDIR)/libscifileio_la-scanf_utils.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='sci_gateway/cpp/scanf_utils.cpp' object='sci_gateway/cpp/libscifileio_la-scanf_utils.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscifileio_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscifileio_la-scanf_utils.lo `test -f 'sci_gateway/cpp/scanf_utils.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/scanf_utils.cpp
+
 sci_gateway/cpp/libscifileio_la-archive_utils.lo: sci_gateway/cpp/archive_utils.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscifileio_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscifileio_la-archive_utils.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscifileio_la-archive_utils.Tpo -c -o sci_gateway/cpp/libscifileio_la-archive_utils.lo `test -f 'sci_gateway/cpp/archive_utils.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/archive_utils.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscifileio_la-archive_utils.Tpo sci_gateway/cpp/$(DEPDIR)/libscifileio_la-archive_utils.Plo
@@ -2482,12 +2493,12 @@ distclean: distclean-am
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_copyfile.Plo
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_fprintfMat.Plo
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_fscanfMat.Plo
-	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_getURL.Plo
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_movefile.Plo
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_pwd.Plo
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_tempname.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-archive_utils.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-fileio_gw.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-scanf_utils.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_basename.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_compress.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_createdir.Plo
@@ -2629,12 +2640,12 @@ maintainer-clean: maintainer-clean-am
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_copyfile.Plo
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_fprintfMat.Plo
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_fscanfMat.Plo
-	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_getURL.Plo
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_movefile.Plo
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_pwd.Plo
 	-rm -f sci_gateway/c/$(DEPDIR)/libscifileio_la-sci_tempname.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-archive_utils.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-fileio_gw.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-scanf_utils.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_basename.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_compress.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscifileio_la-sci_createdir.Plo
@@ -2913,13 +2924,14 @@ install-data-local:
 	for dir in $(TESTS_DIR) $(TESTS_DIREXT) ; do \
 	  if test -d $(srcdir)/$$dir/; then \
 	    $(mkinstalldirs) $(DESTDIR)$(pkgmacrosdir)/$$dir && \
-		  for file in `find $(srcdir)/$$dir | sed "s|^$(srcdir)/$$dir||" 2>/dev/null`; do \
+		  find $(srcdir)/$$dir -print0 | sed -z "s|^$(srcdir)/$$dir||" 2>/dev/null | \
+		  while IFS= read -r -d '' file; do \
 		    if test -d "$(srcdir)/$$dir/$$file"; then \
 			  echo $(mkinstalldirs) $(DESTDIR)$(pkgmacrosdir)/$$dir/$$file; \
 			  $(mkinstalldirs) "$(DESTDIR)$(pkgmacrosdir)/$$dir/$$file"; \
 		    else \
-		      echo "$(INSTALL_DATA) $(srcdir)/$$dir/$$file $(DESTDIR)$(pkgmacrosdir)/`dirname $$dir/$$file`" ; \
-	    	  $(INSTALL_DATA) "$(srcdir)/$$dir/$$file" "$(DESTDIR)$(pkgmacrosdir)/`dirname $$dir/$$file`" ; \
+		      echo "$(INSTALL_DATA) $(srcdir)/$$dir/$$file $(DESTDIR)$(pkgmacrosdir)/$$(dirname "$$dir/$$file")" ; \
+	    	  $(INSTALL_DATA) "$(srcdir)/$$dir/$$file" "$(DESTDIR)$(pkgmacrosdir)/$$(dirname "$$dir/$$file")" ; \
 		    fi \
 		  done; \
 	  fi; \

@@ -278,3 +278,22 @@ assert_checkequal(string(T), ["1" "3" "%i*2"; "2" "%i" "4"]);
 
 msg = msprintf(_("%s: Wrong number of input argument: At least %d expected.\n"), "table", 1);
 assert_checkerror("table()", msg);
+
+t = table(["A"; "B"; "C"], [1; 2; 3], "VariableNames", ["Key", "Value"]);
+assert_checkequal(t(t.Key == "A"), table("A", 1, "VariableNames", ["Key", "Value"]));
+
+// insertion in table
+t = table([], [], "VariableNames", ["A", "B"]);
+t("a", :) = [0, 1];
+assert_checkequal(t, table(0, 1, "VariableNames", ["A", "B"], "RowNames", "a"));
+
+t("b", :) = [1, 2];
+assert_checkequal(t, table([0 1; 1 2], "VariableNames", ["A", "B"], "RowNames", ["a"; "b"]));
+
+t("c", :) = [2, 3];
+assert_checkequal(t, table([0 1; 1 2; 2 3], "VariableNames", ["A", "B"], "RowNames", ["a"; "b"; "c"]));
+
+t("", :) = [3, 4];
+assert_checkequal(t, table([0 1; 1 2; 2 3; 3 4], "VariableNames", ["A", "B"], "RowNames", ["a"; "b"; "c"; ""]));
+t.Row($) = "d";
+assert_checkequal(t.Row, ["a"; "b"; "c"; "d"]);

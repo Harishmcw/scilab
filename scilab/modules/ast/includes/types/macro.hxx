@@ -30,7 +30,7 @@ struct ARG_VALIDATOR
     std::function<int(std::vector<types::InternalType*>&)> validator;
     std::vector<std::tuple<int, types::InternalType*>> inputs;
     std::tuple<std::string, int> error;
-    std::vector<std::string> errorArgs;
+    std::vector<std::tuple<int, std::string>> errorArgs;
 };
 
 struct ARG_CONVERTOR
@@ -165,8 +165,9 @@ public :
     /*lambda*/
     bool                                m_isLambda;
     std::unordered_map<std::wstring, types::InternalType*> m_captured;
+
+    void cleanup();
 };
 }
-
 
 #endif /* !__MACRO_HXX__ */

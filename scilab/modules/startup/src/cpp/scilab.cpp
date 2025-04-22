@@ -81,9 +81,9 @@ static void usage(void)
     std::cerr << "      -args arg1 arg2..: Send directly some arg1 arg2 .. data to the session." << std::endl;
     std::cerr << "                         arg1 arg2 .. values can then be read through sciargs()." << std::endl;
     std::cerr << "      -e Instruction   : Execute the scilab instruction given in Instruction argument." << std::endl;
-    std::cerr << "                         -e and -f arguments are mutually exclusive." << std::endl;
+    std::cerr << "                         -e and -f are executed in argument order." << std::endl;
     std::cerr << "      -f File          : Execute the scilab script given in File argument." << std::endl;
-    std::cerr << "                         -e and -f arguments are mutually exclusive." << std::endl;
+    std::cerr << "                         -e and -f are executed in argument order." << std::endl;
     std::cerr << "      -quit            : Force scilab exit after execution of script from -e or -f argument." << std::endl;
     std::cerr << "                         Flag ignored if it is not used with -e or -f argument and when Scilab is in a pipe." << std::endl;
     std::cerr << "      -l lang          : Change the language of scilab (default : en_US)." << std::endl;
@@ -194,6 +194,7 @@ static int get_option(const int argc, char *argv[], ScilabEngineInfo* _pSEI)
             if (argc > i)
             {
                 _pSEI->pstFile = argv[i];
+                _pSEI->iFilePos = i;
             }
         }
         else if (!strcmp("-e", argv[i]))
@@ -202,6 +203,7 @@ static int get_option(const int argc, char *argv[], ScilabEngineInfo* _pSEI)
             if (argc > i)
             {
                 _pSEI->pstExec = argv[i];
+                _pSEI->iExecPos = i;
             }
         }
         else if (!strcmp("-l", argv[i]))
@@ -411,7 +413,6 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR szCmdLin
 int main(int argc, char *argv[])
 {
 #endif
-    int iRet = 0;
 
 #ifdef ENABLE_MPI
     initScilabMPI();
@@ -495,9 +496,9 @@ int main(int argc, char *argv[])
     /* if file descriptor returned is -2 stdin is not associated with an input stream */
     /* example : echo plot3d | scilex -e */
 
-    if (!isatty(_fileno(stdin)) && (_fileno(stdin) != -2) && getScilabMode() != SCILAB_STD)
+    if (!isatty(_fileno(stdin)) && (_fileno(stdin) != -2) && (getScilabMode() != SCILAB_STD))
 #else
-    if (!isatty(fileno(stdin)) && getScilabMode() != SCILAB_STD)
+    if (!isatty(fileno(stdin)) && (getScilabMode() != SCILAB_STD))
 #endif
     {
         ConfigVariable::setisatty(true);

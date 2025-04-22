@@ -5,13 +5,13 @@
 
 
 WEBTOOLS_C_SOURCES = \
-    src/c/DllmainWebtools.c \
-    src/c/jsmn.c
+    src/c/DllmainWebtools_gw.c
 
 WEBTOOLS_CPP_SOURCES = \
-    src/cpp/sciCurl.cpp \
     src/cpp/webtools.cpp \
-    src/cpp/json.cpp
+    src/cpp/json.cpp \
+    src/cpp/fromJSON.cpp \
+    src/cpp/toJSON.cpp
 
 GATEWAY_C_SOURCES = \
     sci_gateway/c/sci_url_split.c
@@ -28,13 +28,15 @@ GATEWAY_CPP_SOURCES = \
     sci_gateway/cpp/sci_url_decode.cpp \
     sci_gateway/cpp/sci_toJSON.cpp \
     sci_gateway/cpp/sci_fromJSON.cpp \
-    sci_gateway/cpp/checkCommonOpt.cpp \
-    sci_gateway/cpp/setPreferences.cpp
+    sci_gateway/cpp/gateway_tools.cpp \
+    sci_gateway/cpp/sciCurl.cpp \
+    sci_gateway/cpp/webtools_gw.cpp
 
 libsciwebtools_la_CPPFLAGS= \
     -I$(srcdir)/includes/ \
     -I$(srcdir)/src/cpp/ \
     -I$(srcdir)/src/c/ \
+    -I$(srcdir)/sci_gateway/cpp/ \
     -I$(top_srcdir)/modules/ast/includes/ast/ \
     -I$(top_srcdir)/modules/ast/includes/exps/ \
     -I$(top_srcdir)/modules/ast/includes/operations/ \
@@ -53,7 +55,7 @@ libsciwebtools_la_CPPFLAGS= \
     $(XML_FLAGS) \
     $(AM_CPPFLAGS)
 
-libsciwebtools_algo_la_CPPFLAGS = $(libsciwebtools_la_CPPFLAGS)
+libsciwebtools_algo_la_CPPFLAGS = $(libsciwebtools_la_CPPFLAGS) -Wno-unused-parameter
 
 pkglib_LTLIBRARIES = libsciwebtools.la
 noinst_LTLIBRARIES = libsciwebtools-algo.la
@@ -82,11 +84,12 @@ libsciwebtools_la_root_DATA =  license.txt
 libsciwebtools_la_etcdir = $(mydatadir)/etc
 libsciwebtools_la_etc_DATA = etc/webtools.quit etc/webtools.start
 
-#### webtools : gateway declaration ####
-libsciwebtools_la_sci_gatewaydir = $(mydatadir)/sci_gateway
-libsciwebtools_la_sci_gateway_DATA = sci_gateway/webtools_gateway.xml
 
 #### webtools : include files ####
 libsciwebtools_la_includedir=$(pkgincludedir)
+libsciwebtools_la_include_HEADERS = \
+includes/json.hxx \
+includes/dynlib_webtools.h \
+includes/dynlib_webtools_gw.h
 
 include $(top_srcdir)/Makefile.incl.am

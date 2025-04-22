@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
+ * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+ * Copyright (C) 2023 - Dassault Systèmes S.E. - Adeline CARNIS
  *
- * This file is released under the 3-clause BSD license. See COPYING-BSD.
+ * For more information, see the COPYING file which you should have received
+ * along with this program.
  *
  -->
 <refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" 
@@ -18,8 +21,8 @@
             t = readtable(filename)
             t = readtable(filename, opts)
 
-            t = readtable(filename, Name, Value)
-            t = readtable(filename, opts, Name, Value)
+            t = readtable(filename, OptionName, Value, ...)
+            t = readtable(filename, opts, OptionName, Value, ...)
         </synopsis>
     </refsynopsisdiv>
     <refsection>
@@ -29,7 +32,6 @@
                 <term>filename</term>
                 <listitem>
                     <para>path or name of file to read</para>
-                    <para>format accepted: .txt, .dat and .csv</para>
                     <para/>
                 </listitem>
             </varlistentry>
@@ -40,19 +42,25 @@
                     <para/>
                 </listitem>
             </varlistentry>
+            <para>
+                Optional pairs <emphasis role="bold">OptionName, Value</emphasis> are:
+            </para>
+            <para/>
             <varlistentry>
-                <term>Name, Value</term>
+                <term><emphasis role="bold">"VariableNames"</emphasis>, vector of strings</term>
                 <listitem>
-                    <para>
-                        <emphasis role="bold">Name: 'VariableNames', Value: vector of strings</emphasis>: extracts from the file only the data 
-                        corresponding to the entered variable names.
+                    <para> 
+                        extracts from the file only the data corresponding to the entered variable names.
                     </para>
                     <para/>
                 </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term><emphasis role="bold">"ReadRowNames"</emphasis>, boolean</term>
                 <listitem>
                     <para>
-                        <emphasis role="bold">Name: 'ReadRowNames', Value: boolean (default value: %f)</emphasis>: 
                         the first column of the file will be stored in the RowNames property of the table t.
+                        Default value: %f.
                     </para>
                     <para/>
                 </listitem>
@@ -60,7 +68,7 @@
             <varlistentry>
                 <term>t</term>
                 <listitem>
-                    <para>table object.</para>
+                    <para>output argument - table object.</para>
                     <para/>
                 </listitem>
             </varlistentry>
@@ -74,7 +82,7 @@
             Accepted file formats are .txt, .dat or .csv.
         </para>
         <para>
-            readtable detects the format file thanks to detectImportOptions function. opts contains all information on the file.
+            readtable detects the format file thanks to <link linkend="detectImportOptions">detectImportOptions</link> function. opts contains all information on the file.
         </para>
         <para>
             To extract only the necessary variables (columns), use <emphasis role="bold">t = readtable(filename, "VariableNames", value)</emphasis>.

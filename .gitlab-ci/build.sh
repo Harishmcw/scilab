@@ -24,35 +24,54 @@ LOG_PATH=$SCI_VERSION_STRING
 
 # checkout pre-requirements
 echo -e "\e[0Ksection_start:$(date +%s):prerequirements[collapsed=true]\r\e[0KGetting prerequirements"
-if [ -f "prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" ]; then
-	# custom build for this commit or tag
-	mv -f "prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" "prereq.tar.xz"
-elif [ -f "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" ]; then
+
+rm -f prereq.tar.xz
+OVERRIDE_THIRDPARTY=0
+
+# custom build for this commit or tag
+mv -f "prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" "prereq.tar.xz" || true
+if [ ! -f "prereq.tar.xz" ]; then
 	# custom build for this branch
-	cp -a "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" "prereq.tar.xz"
-else
-	# download prebuild for the MR branch
-	curl -k -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.bin.${ARCH}.tar.xz"
-	if ! xz -qt "prereq.tar.xz"; then
-		# download prebuild for the target branch
-		curl -k -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz"
-	fi
-	if ! xz -qt "prereq.tar.xz"; then
-		# fallback to the default branch
-		curl -k -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_DEFAULT_BRANCH}.bin.${ARCH}.tar.xz"
-	fi
+	cp -a "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" "prereq.tar.xz" || true
 fi
+if [ ! -f "prereq.tar.xz" ]; then
+	# download prebuild for the MR branch
+	curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.bin.${ARCH}.tar.xz"
+	xz -qt "prereq.tar.xz" &>/dev/null || rm -f "prereq.tar.xz"
+fi
+if [ ! -f "prereq.tar.xz" ]; then
+	# download prebuild for the target branch
+	curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz"
+	xz -qt "prereq.tar.xz" &>/dev/null || rm -f "prereq.tar.xz"
+	OVERRIDE_THIRDPARTY=1
+fi
+if [ ! -f "prereq.tar.xz" ]; then
+	# fallback to the default branch
+	curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_DEFAULT_BRANCH}.bin.${ARCH}.tar.xz"
+	xz -qt "prereq.tar.xz" &>/dev/null || rm -f "prereq.tar.xz"
+	OVERRIDE_THIRDPARTY=1
+fi
+if [ ! -f "prereq.tar.xz" ]; then
+	# fallback to the default branch main
+	curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-main.bin.${ARCH}.tar.xz"
+	xz -qt "prereq.tar.xz" &>/dev/null || rm -f "prereq.tar.xz"
+	OVERRIDE_THIRDPARTY=1
+fi
+
 # cleanup and extract
 git clean -fxd scilab/java scilab/lib scilab/thirdparty scilab/usr scilab/modules/tclsci/tcl
 rm -f scilab/svn-info.txt scilab/version.txt
-tar -xvf prereq.tar.xz -C scilab >"${LOG_PATH}/build_prereq_${CI_COMMIT_SHORT_SHA}.log"
+tar -xvf prereq.tar.xz -C scilab >"${LOG_PATH}/build_prereq_${CI_COMMIT_SHORT_SHA}.log" || exit 1
 # display svn revision
 cat scilab/svn-info.txt || cat scilab/version.txt || exit 1
 echo -e "\e[0Ksection_end:$(date +%s):prerequirements\r\e[0K"
 
 # patch thirdparty JARs on WIP Merge-Request
-curl -k -o "thirdparty.zip" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
-if unzip -qt "thirdparty.zip"; then
+if [ "$OVERRIDE_THIRDPARTY" -ne 0 ]; then
+	curl -Lk -o "thirdparty.zip" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
+	unzip -qt "thirdparty.zip" || rm -f "thirdparty.zip"
+fi
+if [ -f "thirdparty.zip" ]; then
 	rm -rf scilab/thirdparty/
 	mkdir scilab/thirdparty/
 	unzip -o thirdparty.zip -d scilab/thirdparty/
@@ -84,10 +103,11 @@ if [ "${CONFIGURE_STATUS}" -ne 0 ]; then
 fi
 echo -e "\e[0Ksection_end:$(date +%s):configure\r\e[0K"
 
-# make 
+# make
 echo -e "\e[0Ksection_start:$(date +%s):make\r\e[0KMake"
 make --jobs="$(nproc)" all &>>"../${LOG_PATH}/build_make_${CI_COMMIT_SHORT_SHA}.log" ||(tail --lines=100 "../${LOG_PATH}/build_make_${CI_COMMIT_SHORT_SHA}.log"; exit 1)
 make doc &>"../${LOG_PATH}/build_doc_${CI_COMMIT_SHORT_SHA}.log" ||(tail --lines=100 "../$LOG_PATH/build_doc_${CI_COMMIT_SHORT_SHA}.log"; exit 1)
+make doc-inline &>"../${LOG_PATH}/build_help_${CI_COMMIT_SHORT_SHA}.log" ||(tail --lines=100 "../$LOG_PATH/build_help_${CI_COMMIT_SHORT_SHA}.log"; exit 1)
 echo -e "\e[0Ksection_end:$(date +%s):make\r\e[0K"
 
 # install to tmpdir
@@ -104,6 +124,7 @@ cp -a README.md "/tmp/${SCI_VERSION_STRING}/"
 
 # copy thirdparties
 cp -a lib/thirdparty "/tmp/${SCI_VERSION_STRING}/lib/"
+cp -r include/* "/tmp/${SCI_VERSION_STRING}/include/"
 cp -a thirdparty "/tmp/${SCI_VERSION_STRING}/"
 cp -r java/jre/ "/tmp/${SCI_VERSION_STRING}/thirdparty/java"
 cp -a modules/tclsci/tcl "/tmp/${SCI_VERSION_STRING}/share/scilab/modules/tclsci/"

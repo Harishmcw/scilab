@@ -39,6 +39,7 @@ create_folders() {
     mkdir -p "$INSTALLROOTDIR/thirdparty"
     mkdir -p "$INSTALLROOTDIR/lib"
     mkdir -p "$INSTALLROOTDIR/lib/thirdparty"
+    mkdir -p "$INSTALLROOTDIR/include"
     mkdir -p "$INSTALLROOTDIR/modules"
     mkdir -p "$INSTALLUSRDIR"
     mkdir -p "$INSTALLUSRDIR/lib"
@@ -60,13 +61,13 @@ JRE_VERSION=17.0.7_7
 ANT_VERSION=1.10.5
 OPENBLAS_VERSION=0.3.28
 ARPACK_VERSION=3.9.1
-CURL_VERSION=7.64.1
+CURL_VERSION=8.10.1
 EIGEN_VERSION=3.3.2
 FFTW_VERSION=3.3.3
 HDF5_VERSION=1.14.4
 NCURSES_VERSION=6.4
 LIBXML2_VERSION=2.9.9
-MATIO_VERSION=1.5.27
+MATIO_VERSION=1.5.28
 OPENSSL_VERSION=1.1.1c
 PCRE_VERSION=8.38
 SUITESPARSE_VERSION=4.4.5
@@ -78,13 +79,14 @@ XZ_VERSION=5.4.4
 JOGL_VERSION=2.5.0
 OPENXLSX_VERSION=0.3.2
 LIBARCHIVE_VERSION=3.7.1
+RAPIDJSON_VERSION=24b5e7a
 
-# CppServer and its deps
-CPPSERVER_VERSION=1.0.4.1
-ASIO_VERSION=1.29.0
-CPPCOMMON_VERSION=1.0.4.0
-CPPSERVER_FMT_VERSION=10.2.1
-CPPSERVER_CMAKE_VERSION=1.0.0.0
+# # CppServer and its deps
+# CPPSERVER_VERSION=1.0.4.1
+# ASIO_VERSION=1.29.0
+# CPPCOMMON_VERSION=1.0.4.0
+# CPPSERVER_FMT_VERSION=10.2.1
+# CPPSERVER_CMAKE_VERSION=1.0.0.0
 
 # Variables used by ant to build Java deps in Java 8
 export JAVA_HOME="$BUILDDIR/java/jdk-$JDK_VERSION/"
@@ -117,10 +119,11 @@ make_versions() {
     echo "JOGL_VERSION          = $JOGL_VERSION"
     echo "OPENXLSX_VERSION      = $OPENXLSX_VERSION"
     echo "LIBARCHIVE_VERSION    = $LIBARCHIVE_VERSION"
-    echo "CPPSERVER_VERSION     = $CPPSERVER_VERSION"
-    echo "ASIO_VERSION          = $ASIO_VERSION"
-    echo "CPPCOMMON_VERSION     = $CPPCOMMON_VERSION"
-    echo "CPPSERVER_FMT_VERSION = $CPPSERVER_FMT_VERSION"
+    echo "RAPIDJSON_VERSION     = $RAPIDJSON_VERSION"
+    # echo "CPPSERVER_VERSION     = $CPPSERVER_VERSION"
+    # echo "ASIO_VERSION          = $ASIO_VERSION"
+    # echo "CPPCOMMON_VERSION     = $CPPCOMMON_VERSION"
+    # echo "CPPSERVER_FMT_VERSION = $CPPSERVER_FMT_VERSION"
 }
 
 ####################
@@ -164,24 +167,27 @@ download_dependencies() {
         # use thirdparty from the target branch
         curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${BRANCH}.zip"
     fi
-    #FIXME: hard-coded branch name, remove before merge
-    if ! unzip -qt "thirdparty.zip"; then
-        # fallback to the default branch
-        curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-update-thirdparty-jars.zip"
-    fi
     if ! unzip -qt "thirdparty.zip"; then
         # fallback to the default branch
         curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_DEFAULT_BRANCH}.zip"
     fi
+    if ! unzip -qt "thirdparty.zip"; then
+        echo "Unable to retrieve thirdparty.zip"
+        exit 1
+    fi
 
     [ ! -f libarchive-$LIBARCHIVE_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/libarchive-$LIBARCHIVE_VERSION.tar.xz
 
-    # CppServer and its deps
-    [ ! -f cppserver-$CPPSERVER_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppserver-$CPPSERVER_VERSION.zip
-    [ ! -f asio-$ASIO_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/asio-$ASIO_VERSION.zip
-    [ ! -f cppcommon-$CPPCOMMON_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppcommon-$CPPCOMMON_VERSION.zip
-    [ ! -f cppserverfmt-$CPPSERVER_FMT_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppserverfmt-$CPPSERVER_FMT_VERSION.zip
-    [ ! -f cppservercmake-$CPPSERVER_FMT_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppservercmake-$CPPSERVER_CMAKE_VERSION.zip
+    # $RAPIDJSON_VERSION=24b5e7a
+    # curl -o rapidjson-$RAPIDJSON_VERSION.tar.gz https://github.com/Tencent/rapidjson/archive/$RAPIDJSON_VERSION.tar.gz
+    [ ! -f rapidjson-$RAPIDJSON_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/rapidjson-$RAPIDJSON_VERSION.tar.gz
+
+    # # CppServer and its deps
+    # [ ! -f cppserver-$CPPSERVER_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppserver-$CPPSERVER_VERSION.zip
+    # [ ! -f asio-$ASIO_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/asio-$ASIO_VERSION.zip
+    # [ ! -f cppcommon-$CPPCOMMON_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppcommon-$CPPCOMMON_VERSION.zip
+    # [ ! -f cppserverfmt-$CPPSERVER_FMT_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppserverfmt-$CPPSERVER_FMT_VERSION.zip
+    # [ ! -f cppservercmake-$CPPSERVER_FMT_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppservercmake-$CPPSERVER_CMAKE_VERSION.zip
 
     true;
 }
@@ -209,7 +215,8 @@ make_all() {
     build_ncurses
     build_openxlsx
     build_libarchive
-    build_cppserver
+    build_rapidjson
+    # build_cppserver
 }
 
 make_binary_directory() {
@@ -227,19 +234,21 @@ make_binary_directory() {
         --exclude=demo \
         bwidget-$BWIDGET_VERSION/images bwidget-$BWIDGET_VERSION/lang --wildcards bwidget-$BWIDGET_VERSION/*.tcl
     # fix permissions to fix issue #17231
-    chmod 644 "$(find "$TCL_DIR/BWidget" -type f)"
-    chmod 755 "$(find "$TCL_DIR/BWidget" -type d)"
+    find "$TCL_DIR" -type d -print0 | xargs -0 chmod 755
+    find "$TCL_DIR" -type f -not -name '*.tcl' -print0 | xargs -0 chmod 644
+    find "$TCL_DIR" -type f -name '*.tcl' -print0 | xargs -0 chmod 755
 
-    #################
-    ##### EIGEN #####
-    #################
-    mkdir -p "$INSTALLROOTDIR/lib/Eigen/include/"
-    cp -R "$INSTALLUSRDIR/include/Eigen/" "$INSTALLROOTDIR/lib/Eigen/include/"
+    ####################
+    ##### INCLUDES #####
+    ####################
+    cp -R "$INSTALLUSRDIR/include/Eigen/" "$INSTALLROOTDIR/include/"
+    cp -R "$INSTALLUSRDIR/include/rapidjson/" "$INSTALLROOTDIR/include/"
+    cp -R "$INSTALLUSRDIR/include/libxml2/" "$INSTALLROOTDIR/include/"
+    cp -R "$INSTALLUSRDIR/include/pcre.h" "$INSTALLROOTDIR/include/"
 
     #####################################
     ##### lib/thirdparty/ directory #####
     #####################################
-
     LIBTHIRDPARTYDIR=$INSTALLROOTDIR/lib/thirdparty
     mkdir -p "$LIBTHIRDPARTYDIR"
 
@@ -259,8 +268,8 @@ make_binary_directory() {
     rm -f "$LIBTHIRDPARTYDIR"/libcrypto.*
     cp -d "$INSTALLUSRDIR"/lib/libcrypto.* "$LIBTHIRDPARTYDIR/"
 
-    rm -f "$LIBTHIRDPARTYDIR"/libcurl.*
-    cp -d "$INSTALLUSRDIR"/lib/libcurl.* "$LIBTHIRDPARTYDIR/"
+    rm -f "$LIBTHIRDPARTYDIR"/libscicurl.*
+    cp -d "$INSTALLUSRDIR"/lib/libscicurl.* "$LIBTHIRDPARTYDIR/"
 
     rm -f "$LIBTHIRDPARTYDIR"/libarchive.*
     cp -d "$INSTALLUSRDIR"/lib/libarchive.* "$LIBTHIRDPARTYDIR/"
@@ -341,15 +350,17 @@ make_binary_directory() {
     rm -f "$LIBTHIRDPARTYDIR"/redist/libncurses.* "$LIBTHIRDPARTYDIR"/redist/libscincurses.*
     cp -d "$INSTALLUSRDIR"/lib/libscincurses.so* "$LIBTHIRDPARTYDIR/redist/"
 
-    # cppserver lib and its deps
-    rm -f "$LIBTHIRDPARTYDIR"/libasio.so*
-    cp -d "$INSTALLUSRDIR"/lib/libasio.so "$LIBTHIRDPARTYDIR/"
-    rm -f "$LIBTHIRDPARTYDIR"/libfmt.so*
-    cp -d "$INSTALLUSRDIR"/lib/libfmt.so "$LIBTHIRDPARTYDIR/"
-    rm -f "$LIBTHIRDPARTYDIR"/libcppserver.so*
-    cp -d "$INSTALLUSRDIR"/lib/libcppserver.so "$LIBTHIRDPARTYDIR/"
-    rm -f "$LIBTHIRDPARTYDIR"/libcppcommon.so*
-    cp -d "$INSTALLUSRDIR"/lib/libcppcommon.so "$LIBTHIRDPARTYDIR/"
+    # # cppserver lib and its deps
+    # rm -f "$LIBTHIRDPARTYDIR"/libasio.so*
+    # cp -d "$INSTALLUSRDIR"/lib/libasio.so "$LIBTHIRDPARTYDIR/"
+    # rm -f "$LIBTHIRDPARTYDIR"/libfmt.so*
+    # cp -d "$INSTALLUSRDIR"/lib/libfmt.so "$LIBTHIRDPARTYDIR/"
+    # rm -f "$LIBTHIRDPARTYDIR"/libcppserver.so*
+    # cp -d "$INSTALLUSRDIR"/lib/libcppserver.so "$LIBTHIRDPARTYDIR/"
+    # rm -f "$LIBTHIRDPARTYDIR"/libcppcommon.so*
+    # cp -d "$INSTALLUSRDIR"/lib/libcppcommon.so "$LIBTHIRDPARTYDIR/"
+    # # cppserver include
+    # cp -R "$INSTALLUSRDIR/include/cppserver/" "$INSTALLROOTDIR/include/"
 
     # GCC libs could be there but are prefixed with "sci" to avoid clashing
     # system libraries static linked into scilab libraries instead.  This
@@ -481,7 +492,7 @@ make_archive() {
 
     export XZ_OPT="-9T0"
     tar -cJf "prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" -C "$INSTALLROOTDIR" \
-        -- java lib modules thirdparty usr version.txt
+        -- java lib include modules thirdparty usr version.txt
 }
 
 ####################
@@ -617,7 +628,7 @@ build_zlib() {
 
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
 
-    # Rename libz to scilibz
+    # Rename libz to libsciz
     cp "$INSTALL_DIR/lib/libz.so.$ZLIB_VERSION" "$INSTALLUSRDIR/lib/libsciz.so.$ZLIB_VERSION"
     cd "$INSTALLUSRDIR/lib" || exit 1
     ln -sf libsciz.so.$ZLIB_VERSION libz.so
@@ -639,7 +650,7 @@ build_lzma() {
 
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
 
-    # Rename liblzma to sciliblzma
+    # Rename liblzma to libscilzma
     cp "$INSTALL_DIR/lib/liblzma.so.$XZ_VERSION" "$INSTALLUSRDIR/lib/libscilzma.so.$XZ_VERSION"
     cd "$INSTALLUSRDIR/lib" || exit 1
     ln -sf "libscilzma.so.$XZ_VERSION" liblzma.so
@@ -820,6 +831,7 @@ build_curl() {
         --with-ssl="$INSTALLUSRDIR" --without-nss \
         --with-zlib="$INSTALLUSRDIR" \
 	    --disable-ldap \
+        --without-libpsl \
         --prefix= \
         CFLAGS="-O2 -g"
     make "-j$(nproc)"
@@ -827,10 +839,18 @@ build_curl() {
 
     # shellcheck disable=SC2016
     sed -i -e 's|^prefix=.*|prefix=$( cd -- "$(dirname "$0")" >/dev/null 2>\&1 ; pwd -P )/..|' "$INSTALL_DIR/bin/curl-config"
+    sed -i -e 's|lcurl|lscicurl|' "$INSTALL_DIR/bin/curl-config"
     cp "$INSTALL_DIR/bin/curl-config" "$INSTALLUSRDIR/bin/"
 
-    cp -a "$INSTALL_DIR"/lib/*.so* "$INSTALLUSRDIR/lib/"
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
+
+    # Rename libcurl to libscicurl
+    cp "$INSTALL_DIR/lib/libcurl.so.4.8.0" "$INSTALLUSRDIR/lib/libscicurl.so.4.8.0"
+    cd "$INSTALLUSRDIR/lib" || exit 1
+    ln -sf "libscicurl.so.4.8.0" libcurl.so
+    ln -sf "libscicurl.so.4.8.0" libscicurl.so.4
+    ln -sf libscicurl.so.4 libscicurl.so
+    patchelf --set-soname libscicurl.so.4 "libscicurl.so.4.8.0"
 }
 
 build_libarchive() {
@@ -857,6 +877,11 @@ build_libarchive() {
 
     cp -a "$INSTALL_DIR"/lib/*.so* "$INSTALLUSRDIR/lib/"
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
+}
+
+build_rapidjson() {
+    rm -rf "$INSTALLUSRDIR/include/rapidjson/"
+    tar -xzf "$DOWNLOADDIR"/rapidjson-$RAPIDJSON_VERSION.tar.gz -C "$INSTALLUSRDIR/include/" --strip-components=2 --wildcards rapidjson-$RAPIDJSON_VERSION*/include
 }
 
 build_suitesparse() {
@@ -1047,73 +1072,73 @@ build_openxlsx() {
     cp -a libOpenXLSX.so "$INSTALLUSRDIR/lib/"
 }
 
-build_cppserver() {
-    cd "$BUILDDIR" || exit 1
+# build_cppserver() {
+#     cd "$BUILDDIR" || exit 1
 
-    INSTALL_DIR=$BUILDDIR/cppserver-$CPPSERVER_VERSION/install_dir
+#     INSTALL_DIR=$BUILDDIR/cppserver-$CPPSERVER_VERSION/install_dir
 
-    rm -rf cppserver
-    unzip -q "$DOWNLOADDIR/cppserver-$CPPSERVER_VERSION.zip"
-    mv CppServer-$CPPSERVER_VERSION cppserver
-    cd cppserver || exit 1
-    # add cmake files
-    unzip -q "$DOWNLOADDIR/cppservercmake-$CPPSERVER_CMAKE_VERSION.zip"
-    mv CppCMakeScripts-$CPPSERVER_CMAKE_VERSION cmake
+#     rm -rf cppserver
+#     unzip -q "$DOWNLOADDIR/cppserver-$CPPSERVER_VERSION.zip"
+#     mv CppServer-$CPPSERVER_VERSION cppserver
+#     cd cppserver || exit 1
+#     # add cmake files
+#     unzip -q "$DOWNLOADDIR/cppservercmake-$CPPSERVER_CMAKE_VERSION.zip"
+#     mv CppCMakeScripts-$CPPSERVER_CMAKE_VERSION cmake
 
-    # add cppserver needed modules
-    cd modules || exit 1
-    unzip -q "$DOWNLOADDIR/asio-$ASIO_VERSION.zip"
-    mv asio-asio-"$(echo $ASIO_VERSION | tr "." "-")" asio
-    unzip -q "$DOWNLOADDIR/cppcommon-$CPPCOMMON_VERSION.zip"
-    mv CppCommon-$CPPCOMMON_VERSION CppCommon
-    cd CppCommon/modules || exit 1
-    unzip -q "$DOWNLOADDIR/cppserverfmt-$CPPSERVER_FMT_VERSION.zip"
-    mv fmt-$CPPSERVER_FMT_VERSION fmt
-    cd ../../../
+#     # add cppserver needed modules
+#     cd modules || exit 1
+#     unzip -q "$DOWNLOADDIR/asio-$ASIO_VERSION.zip"
+#     mv asio-asio-"$(echo $ASIO_VERSION | tr "." "-")" asio
+#     unzip -q "$DOWNLOADDIR/cppcommon-$CPPCOMMON_VERSION.zip"
+#     mv CppCommon-$CPPCOMMON_VERSION CppCommon
+#     cd CppCommon/modules || exit 1
+#     unzip -q "$DOWNLOADDIR/cppserverfmt-$CPPSERVER_FMT_VERSION.zip"
+#     mv fmt-$CPPSERVER_FMT_VERSION fmt
+#     cd ../../../
 
-    # link against our openssl
-    export OPENSSL_ROOT_DIR="$INSTALLUSRDIR"
+#     # link against our openssl
+#     export OPENSSL_ROOT_DIR="$INSTALLUSRDIR"
 
-    ln -s "$BUILDDIR/cppserver/cmake" modules/CppCommon/cmake
+#     ln -s "$BUILDDIR/cppserver/cmake" modules/CppCommon/cmake
 
-    # update cmake files to include only needed sources
-    sed -i '/Catch2/s/^/#/' modules/CMakeLists.txt
-    sed -i '/CppBenchmark/s/^/#/' modules/CMakeLists.txt
-    sed -i '/cpp-optparse/s/^/#/' modules/CMakeLists.txt
-    sed -i '/Catch2/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
-    sed -i '/CppBenchmark/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
-    sed -i '/vld/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
+#     # update cmake files to include only needed sources
+#     sed -i '/Catch2/s/^/#/' modules/CMakeLists.txt
+#     sed -i '/CppBenchmark/s/^/#/' modules/CMakeLists.txt
+#     sed -i '/cpp-optparse/s/^/#/' modules/CMakeLists.txt
+#     sed -i '/Catch2/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
+#     sed -i '/CppBenchmark/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
+#     sed -i '/vld/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
 
-    # generate makefile
-    mkdir -p build
-    cd build || exit 1
-    # DCPPSERVER_MODULE: remove execution of benchmarks and tests from build
-    cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
-        -DBUILD_SHARED_LIBS=ON \
-        -DCPPSERVER_MODULE=true \
-        -G "Unix Makefiles"
-    # build cppserver
-    cmake --build . --parallel --config Release
+#     # generate makefile
+#     mkdir -p build
+#     cd build || exit 1
+#     # DCPPSERVER_MODULE: remove execution of benchmarks and tests from build
+#     cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
+#         -DBUILD_SHARED_LIBS=ON \
+#         -DCPPSERVER_MODULE=true \
+#         -G "Unix Makefiles"
+#     # build cppserver
+#     cmake --build . --parallel --config Release
 
-    # copy libs
-    cd ../
-    cp -- $(find . -name *.so) "$INSTALLUSRDIR/lib/"
+#     # copy libs
+#     cd ../
+#     cp -- $(find . -name *.so) "$INSTALLUSRDIR/lib/"
 
-    # copy includes
-    rm -rf "$INSTALLUSRDIR/include/cppserver/"
-    mkdir -p "$INSTALLUSRDIR/include/cppserver/cppserver"
-    mkdir -p "$INSTALLUSRDIR/include/cppserver/cppcommon"
-    mkdir -p "$INSTALLUSRDIR/include/cppserver/asio"
-    mkdir -p "$INSTALLUSRDIR/include/cppserver/fmt"
+#     # copy includes
+#     rm -rf "$INSTALLUSRDIR/include/cppserver/"
+#     mkdir -p "$INSTALLUSRDIR/include/cppserver/cppserver"
+#     mkdir -p "$INSTALLUSRDIR/include/cppserver/cppcommon"
+#     mkdir -p "$INSTALLUSRDIR/include/cppserver/asio"
+#     mkdir -p "$INSTALLUSRDIR/include/cppserver/fmt"
 
-    cp -r include/server "$INSTALLUSRDIR/include/cppserver/cppserver"
+#     cp -r include/server "$INSTALLUSRDIR/include/cppserver/cppserver"
 
-    rm modules/asio/asio/include/Makefile.am
-    cp -r modules/asio/asio/include/* "$INSTALLUSRDIR/include/cppserver/asio/"
+#     rm modules/asio/asio/include/Makefile.am
+#     cp -r modules/asio/asio/include/* "$INSTALLUSRDIR/include/cppserver/asio/"
 
-    cp -r modules/CppCommon/include/* "$INSTALLUSRDIR/include/cppserver/cppcommon/"
-    cp -r modules/CppCommon/modules/fmt/include/* "$INSTALLUSRDIR/include/cppserver/fmt/"
-}
+#     cp -r modules/CppCommon/include/* "$INSTALLUSRDIR/include/cppserver/cppcommon/"
+#     cp -r modules/CppCommon/modules/fmt/include/* "$INSTALLUSRDIR/include/cppserver/fmt/"
+# }
 
 #########################
 ##### DEFAULT FLAGS #####

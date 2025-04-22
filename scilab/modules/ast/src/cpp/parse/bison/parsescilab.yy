@@ -130,7 +130,7 @@ static void print_rules(const std::string& _parent, const double _value)
 %defines
 
 // error displayed in Scilab
-//%define parse.error detailed
+%define parse.error detailed
 
 %union
 {
@@ -288,6 +288,7 @@ static void print_rules(const std::string& _parent, const double _value)
 %token <str>        ID              "identifier"
 %token <number>     VARINT          "integer"
 %token <number>     VARFLOAT        "float"
+%token <number>     COMPLEXNUM      "complex number"
 %token <number>     NUM             "number"
 
 %token <path>       PATH            "path"
@@ -1072,6 +1073,7 @@ NOT variable                %prec NOT       { $$ = new ast::NotExp(@$, *$2); pri
 | VARINT                %prec LISTABLE      { $$ = new ast::DoubleExp(@$, $1); print_rules("variable", $1);}
 | NUM                   %prec LISTABLE      { $$ = new ast::DoubleExp(@$, $1); print_rules("variable", $1);}
 | VARFLOAT                                  { $$ = new ast::DoubleExp(@$, $1); print_rules("variable", $1);}
+| COMPLEXNUM                                { $$ = (new ast::DoubleExp(@$, $1))->imag(); print_rules("variable", $1);}
 | STR                                       { $$ = new ast::StringExp(@$, *$1); delete $1;print_rules("variable", "STR");}
 | DOLLAR                                    { $$ = new ast::DollarVar(@$); print_rules("variable", "DOLLAR");}
 | BOOLTRUE              %prec BOOLTRUE      { $$ = new ast::BoolExp(@$, true); print_rules("variable", "BOOLTRUE");}
@@ -1225,8 +1227,10 @@ matrixOrCellColumns matrixOrCellColumnsBreak variable       %prec HIGHLEVEL {$1-
 */
 /* How to tell the column is now ended. */
 matrixOrCellColumnsBreak :
-matrixOrCellColumnsBreak COMMA  { /* !! Do Nothing !! */ print_rules("matrixOrCellColumnsBreak", "matrixOrCellColumnsBreak COMMA");}
-| COMMA                         { /* !! Do Nothing !! */ print_rules("matrixOrCellColumnsBreak", "COMMA");}
+matrixOrCellColumnsBreak COMMA      { /* !! Do Nothing !! */ print_rules("matrixOrCellColumnsBreak", "matrixOrCellColumnsBreak COMMA");}
+| matrixOrCellColumnsBreak SPACES   { /* !! Do Nothing !! */ print_rules("matrixOrCellColumnsBreak", "matrixOrCellColumnsBreak SPACES");}
+| COMMA                             { /* !! Do Nothing !! */ print_rules("matrixOrCellColumnsBreak", "COMMA");}
+| SPACES                            { /* !! Do Nothing !! */ print_rules("matrixOrCellColumnsBreak", "SPACES");}
 ;
 
 /*
@@ -1290,12 +1294,12 @@ ARGUMENTS EOL argumentsDeclarations END           { $$ = $3; print_rules("argume
 */
 argumentsDeclarations :
 argumentsDeclarations argumentDeclaration lineEnd       {
-        $$->getExps().push_back($2);
+        $1->getExps().push_back($2);
         $$ = $1;
         print_rules("argumentsDeclarations", "argumentsDeclarations EOL argumentDeclaration EOL");
     }
 | argumentsDeclarations COMMENT EOL                     {
-        $$->getExps().push_back(new ast::CommentExp(@2, $2));
+        $1->getExps().push_back(new ast::CommentExp(@2, $2));
         $$ = $1;
         print_rules("argumentsDeclarations", "argumentsDeclarations EOL argumentDeclaration EOL");
     }
@@ -1333,6 +1337,7 @@ argumentName argumentDimension argumentValidators argumentDefaultValue          
                                 *$4,
                                 *$5);
                                 print_rules("argumentDeclaration", "ID LPAREN RPAREN ID");
+    delete $3;
 }
 ;
 
@@ -1340,8 +1345,17 @@ argumentName argumentDimension argumentValidators argumentDefaultValue          
 ** -*- ARGUMENT NAME -*-
 */
 argumentName :
-ID          { $$ = new ast::SimpleVar(@$, symbol::Symbol(*$1)); print_rules("argumentName", "ID");}
-| ID DOT ID { $$ = new ast::FieldExp(@$, *new ast::SimpleVar(@1, symbol::Symbol(*$1)), *new ast::SimpleVar(@3, symbol::Symbol(*$3))); print_rules("argumentName", "ID DOT ID");}
+ID          {
+    $$ = new ast::SimpleVar(@$, symbol::Symbol(*$1));
+    print_rules("argumentName", "ID");
+    delete $1;
+}
+| ID DOT ID {
+    $$ = new ast::FieldExp(@$, *new ast::SimpleVar(@1, symbol::Symbol(*$1)), *new ast::SimpleVar(@3, symbol::Symbol(*$3)));
+    print_rules("argumentName", "ID DOT ID");
+    delete $1;
+    delete $3;
+}
 ;
 
 /*
@@ -1865,7 +1879,7 @@ bool endsWith(const std::string & str, const std::string & end)
 }
 
 void yyerror(std::string msg) {
-    if (!endsWith(msg, "FLEX_ERROR") && !ParserSingleInstance::isStrictMode()
+    if ((!endsWith(msg, "FLEX_ERROR") && !ParserSingleInstance::isStrictMode())
        || ParserSingleInstance::getExitStatus() == Parser::Succeded)
     {
         wchar_t* pstMsg = to_wide_string(msg.c_str());

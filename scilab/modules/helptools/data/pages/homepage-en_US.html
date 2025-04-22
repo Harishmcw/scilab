@@ -30,81 +30,65 @@
     <br/>
     <br/>
     <div class="refsection">
-        <h2 class="title">Welcome to Scilab 2024.1.0</h2>
+        <h2 class="title">Welcome to Scilab 2025.0.0</h2>
         <p class="para">
-            Scilab 2024.1.0 is a new stable release of Scilab, the open-source
+            Scilab 2025.0.0 is a new stable release of Scilab, the open-source
             platform for numerical computation.
         </p>
         <p class="para">
-            Here is a tour of the changes since Scilab 2023.1.0.
+            Here is a tour of the changes since Scilab 2024.1.0.
         </p>
         <p class="para">
-            To view it in the help browser, enter <code>help("2024.1.0")</code>
+            To view it in the help browser, enter <code>doc("2025.0.0")</code>
             in the console, and browse related pages.
         </p>
         <h3 class="title">Feature changes and additions</h3>
         <ul>
             <li>New functions:
                 <ul>
-                    <li>Timeseries introduces a large set of functions and features to simplify the management of timed data and data tables in Scilab.</li>
-                    <li><code>cvode()</code>, <code>arkode()</code>, <code>ida()</code> and <code>kinsol()</code> from <a href="https://computing.llnl.gov/projects/sundials">SUNDIALS</a>.</li>
-                    <li><code>compress()</code> and <code>decompress()</code> functions manage compressed archives (ZIP, tar.gz and tar.xz files).</li>
-                    <li><code>angle()</code> computes the argument of complex numbers, in radians.</li>
-                    <li><code>uiimport()</code> GUI facilitating the import data from CSV or TXT file.</li>
-                    <li><code>scilab()</code> runs another Scilab in interactive or batch mode with command line options.</li>
-                    <li><code>colormap()</code> sets and/or gets a figure colormap.</li>
-                    <li><code>bezier()</code> computes the points of a Bezier curve using <code>bernstein()</code> matrix.</li>
-                    <li><code>princomp()</code> now returns the variance percentage and the estimated mean of each variable of input.</li>
-                    <li><a href="https://help.scilab.org/predefined_colormaps">Predefined colormaps</a> function helpers have been added to generate different types of <a href="https://help.scilab.org/colormaps">colormaps</a>.</li>
+                    <li><code>frank</code>: Computes Frank matrix.</li>
+                    <li><code>getdeprecated</code>: Gets names of deprecated functions and replacement function names.</li>
+                    <li><code>hilbm</code>: Computes Hilbert matrix.</li>
+                    <li><code>invhilb</code>: Computes inverse of Hilbert matrix.</li>
+                    <li><code>kmeans</code>: K-means clustering function.</li>
+                    <li><code>magic</code>: Computes magic square matrix.</li>
+                    <li><code>polyfit</code>: Fits a curve with a polynomial.</li>
+                    <li><code>polyval</code>: Evaluates a polynomial for some given values.</li>
+                    <li><code>vander</code>: Computes Vandermonde matrix.</li>
                 </ul>
             </li>
             <li>Language changes:
                 <ul>
-                    <li><code>arguments/end</code> keywords added: validate function input arguments in a standard way (using standard error messages) and faster than using Scilab code (<code>type</code>, <code>typeof</code>, ...).
-                    Some helpers have been added for this new block: <code>mustBeSameType</code>, <code>mustBeEqualDimsOrScalar</code>, ...
-                    Some Scilab functions (<code>modulo</code>, <code>pmodulo</code>, ...) and modules (<code>elementary functions</code>, <code>statistics</code>, <code>time</code>, ...) have been updated to use this new block hence enhancing theirs performances.</li>
-                    <li><code>select/case</code> supports multiple cases with <code>cells</code>.</li>
-                    <li>When calling a function or extracting values, it is possible to skip an output argument. If a variable is named <code>_</code> the output value will not be assigned (e.g. <code>[r1, _, r3,...] = func(...)</code>).</li>
+                    <li>Anonymous/Lambda functions are now available in Scilab using a dedicated syntax <code>#(x) -> (x+1)</code>.</li>
+                    <li>New simplified syntax to declare complex numbers: <code>1i</code> and <code>1j</code> (equivalent to <code>1*%i</code>).</li>
                 </ul>
             </li>
             <li>Web Tools:
                 <ul>
-                <li>Use <code>curl</code> as default in <code>atomsDownload()</code> for all OS to handle local file repositories.</li>
-                <li><code>url_encode()</code> and <code>url_decode()</code> are added.</li>
-                <li>Headers added as optional input and output argument to <code>http_*</code> functions.</li>
-                <li>Cookie management added to webtools module.</li>
+                    <li><code>timeout</code> optional parameter has been added to <code>http_*</code> functions.</li>
+                    <li><code>http_upload</code> can be used to upload a remote file with a different name as local one.</li>
                 </ul>
             </li>
             <li>Graphics:
                 <ul>
-                <li>New markers types added for graphic objects:
-                <ul>
-                <li>triangles pointing to data: upward, downward, left, right,</li>
-                <li>horizontal line (minus sign) centered on data,</li>
-                <li>vertical line centered on data.</li>
+                    <li>New property <code>"TooltipString"</code> added for <code>uimenu</code> handles.</li>
+                    <li>New properties <code>"cdata_bounds"</code> &amp; <code>"color_range"</code> added for <code>Fac3d</code> handles.</li>
+                    <li><code>"anti_aliasing"</code> property value is now <code>"8x"</code> by default for graphic figures (Anti-aliasing was deactivated by default in previous versions).</li>
+                    <li><code>"fractional_font"</code> property value is now <code>"on"</code> by default for text handles (is was <code>"off"</code> by default in previous versions).</li>
+                    <li>Graphics functions now return the handles they created: <code>h = plot()</code>, <code>h = surf()</code>, ... This feature can be used to replace <code>h = gce()</code> in some cases.</li>
+                    <li>New way to manage rendering (raw text, LaTeX, MathML) of strings in graphics figures with:
+                        <ul>
+                            <li><code>"interpreter"</code> property added for <code>Text</code>, <code>Datatip</code>, <code>Label</code> and <code>Legend</code> handles,</li>
+                            <li><code>"tics_interpreters"</code> property added for <code>Axis</code> handles,</li>
+                            <li><code>"interpreters"</code> property added for <code>x_ticks</code>, <code>y_ticks</code> and <code>z_ticks</code> for <code>Axes</code> handles.</li>
+                        </ul>
+                    </li>
                 </ul>
-                </li>
-                <li><code>errbar()</code> function uses horiontal line marks.</li>
-                <li><code>subplot()</code> manages <code>frame</code> uicontrols.</li>
-                </ul>
-            </li>
-            <li>Differential equations:
-                <ul>
-                <li>Several features added to <code>cvode()</code>, <code>arkode()</code>, <code>ida()</code> and <code>kinsol()</code> through optional arguments (<code>cvode()</code> and <code>ida()</code> have specific sensitivity features).</li>
-                <li>Absolute and relative numerical tolerances added to <code>intl()</code> input arguments.</li>
-                </ul>
-            </li>
-            <li>Sparse matrices:
-                <ul>
-                <li><a href="https://github.com/CSCsw/ColPack">ColPack</a> graph coloring algorithms for sparse jacobian computation have been integrated.</li>
-                <li>Sparse matrix concatenation and product operations have been speedup (See <a href="https://gitlab.com/scilab/scilab/-/issues/17183">#17183</a>).</li>
-            </ul>
             </li>
             <li>Other Improvements:
                 <ul>
-                    <li><code>strsubst()</code> manages group in replacement.</li>
-                    <li><code>string()</code> accepts <code>lists</code>, <code>cells</code> and <code>structs</code>.</li>
-                    <li>Type and Dimensions of variables are now displayed in command line output.</li>
+                    <li>Some Scilab modules (`CACSD`, `Linear Algebra`, ...) have been updated to use the `arguments` block hence enhancing their performances.</li>
+                    <li><code>pca()</code> function now manages more input/output arguments.</li>
                 </ul>
             </li>
         </ul>

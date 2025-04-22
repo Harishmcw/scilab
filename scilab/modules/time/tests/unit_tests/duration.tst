@@ -193,6 +193,22 @@ t = []; t($+1) = seconds(1);
 assert_checktrue(t == duration(0, 0, 1));
 checkstring(t, "00:00:01");
 
+t = hours(1:3);
+t(2) = 4;
+assert_checktrue(t == duration([1 4 3], 0, 0));
+
+t = hours([1 2; 3 4]);
+t(1, 3) = 5;
+assert_checktrue(t == duration([1 2 5; 3 4 0], 0, 0));
+
+t = [1 2 3];
+t(2) = hours(4);
+assert_checktrue(t == [1 4 3]);
+
+t = [1 2; 3 4];
+t(1, 3) = hours(5);
+assert_checktrue(t == [1 2 5; 3 4 0]);
+
 checkstring(duration(1,0,0, "OutputFormat", "mm:ss"), "60:00");
 checkstring(duration(["01:00:00" "02:00:00"; "03:00:00" "04:00:00"], "InputFormat", "hh:mm:ss"), ["01:00:00" "02:00:00"; "03:00:00" "04:00:00"]);
 checkstring(duration(["01:00" "02:00"; "03:00" "04:00"], "InputFormat", "hh:mm"), ["01:00:00" "02:00:00"; "03:00:00" "04:00:00"]);
@@ -227,6 +243,14 @@ checkstring(duration(["2:15"; "65:23"], "InputFormat", "mm:ss", "OutputFormat", 
 checkstring(duration("70:50.300", "InputFormat", "mm:ss.SSS", "OutputFormat", "hh:mm:ss.SSS"), "01:10:50.300");
 checkstring(duration(["2:15.300" "65:23.456"], "InputFormat", "mm:ss.SSS", "OutputFormat", "hh:mm:ss.SSS"), ["00:02:15.300", "01:05:23.456"]);
 checkstring(duration(["2:15.300"; "65:23.456"], "InputFormat", "mm:ss.SSS", "OutputFormat", "hh:mm:ss.SSS"), ["00:02:15.300"; "01:05:23.456"]);
+
+checkstring(duration(0, 0, 24.2986574, "OutputFormat", "mm:ss.SSSSS"), "00:24.29865");
+checkstring(duration(0, 0, 24.2986574, "OutputFormat", "mm:ss.SS"), "00:24.29");
+checkstring(duration(0, 0, 24.2986574, "OutputFormat", "hh:mm:ss.SSSSSSSSS"), "00:00:24.298657400");
+
+checkstring(duration(0, 0, [24.2986574; 10.26], "OutputFormat", "mm:ss.SSSSS"), ["00:24.29865"; "00:10.26000"]);
+checkstring(duration(0, 0, [24.2986574; 10.26], "OutputFormat", "mm:ss.SS"), ["00:24.29"; "00:10.26"]);
+checkstring(duration(0, 0, [24.2986574; 10.26], "OutputFormat", "hh:mm:ss.SSSSSSSSS"), ["00:00:24.298657400"; "00:00:10.260000000"]);
 
 d = duration("01:01:01");
 d.format = "h";
@@ -372,18 +396,19 @@ assert_checkerror("duration([12; 13], 20, [15 30], 300)", msg);
 assert_checkerror("duration([12; 13], [20 25], [15 30], 300)", msg);
 assert_checkerror("duration([12; 13], 20, 30, [300 400])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_a_duration", 1, 2);
+str = _("%s: Wrong size for input argument #%d: Must be of the same dimensions of #%d or scalar.\n");
+msg = msprintf(str, "%duration_a_duration", 2, 1);
 assert_checkerror("duration(1:3, 0, 0) + hours(1:2)", msg);
 assert_checkerror("hours(1:2) + duration(1:3, 0, 0)", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_a_s", 1, 2);
+msg = msprintf(str, "%duration_a_s", 2, 1);
 assert_checkerror("duration(1:3, 0, 0) + [1:2]", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%s_a_duration", 1, 2);
+msg = msprintf(str, "%s_a_duration", 2, 1);
 assert_checkerror("[1:2] + duration(1:3, 0, 0)", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_s_duration", 1, 2);
+msg = msprintf(str, "%duration_s_duration", 2, 1);
 assert_checkerror("duration(1:3, 0, 0) - hours(1:2)", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_s_s", 1, 2);
+msg = msprintf(str, "%duration_s_s", 2, 1);
 assert_checkerror("duration(1:3, 0, 0) - [1:2]", msg);
 
 msg = msprintf(_("%s: Inconsistent row/column dimensions.\n"), "%duration_m_s");
@@ -391,37 +416,37 @@ assert_checkerror("duration(1:3, 0, 0) * [1:2]", msg);
 msg = msprintf(_("%s: Inconsistent row/column dimensions.\n"), "%s_m_duration");
 assert_checkerror("[1:2] * duration(1:3, 0, 0)", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_r_s", 1, 2);
+msg = msprintf(str, "%duration_r_s", 2, 1);
 assert_checkerror("duration(1:3, 0, 0)/[1:2]", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_r_duration", 1, 2);
+msg = msprintf(str, "%duration_r_duration", 2, 1);
 assert_checkerror("duration(1:3, 0, 0)/duration(1:2, 0, 0)", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_2_s", 1, 2);
+msg = msprintf(str, "%duration_2_s", 2, 1);
 assert_checkerror("duration([6 30 30; 4 15 0]) > [5 6]", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_2_duration", 1, 2);
+msg = msprintf(str, "%duration_2_duration", 2, 1);
 assert_checkerror("duration([6 30 30; 4 15 0]) > duration([5 6], 0, 0)", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%s_2_duration", 1, 2);
+msg = msprintf(str, "%s_2_duration", 2, 1);
 assert_checkerror("[5 6] > duration([6 30 30; 4 15 0])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_4_s", 1, 2);
+msg = msprintf(str, "%duration_4_s", 2, 1);
 assert_checkerror("duration([6 30 30; 4 15 0]) >= [5 6]", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_4_duration", 1, 2);
+msg = msprintf(str, "%duration_4_duration", 2, 1);
 assert_checkerror("duration([6 30 30; 4 15 0]) >= duration([5 6], 0, 0)", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%s_4_duration", 1, 2);
+msg = msprintf(str, "%s_4_duration", 2, 1);
 assert_checkerror("[5 6] >= duration([6 30 30; 4 15 0])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_1_s", 1, 2);
+msg = msprintf(str, "%duration_1_s", 2, 1);
 assert_checkerror("duration([6 30 30; 4 15 0]) < [7 5]", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_1_duration", 1, 2);
+msg = msprintf(str, "%duration_1_duration", 2, 1);
 assert_checkerror("duration([6 30 30; 4 15 0]) < duration([7 6], 0, 0)", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%s_1_duration", 1, 2);
+msg = msprintf(str, "%s_1_duration", 2, 1);
 assert_checkerror("[5 6] < duration([6 30 30; 6 15 0])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_3_s", 1, 2);
+msg = msprintf(str, "%duration_3_s", 2, 1);
 assert_checkerror("duration([6 30 30; 4 15 0]) <= [7 5]", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_3_duration", 1, 2);
+msg = msprintf(str, "%duration_3_duration", 2, 1);
 assert_checkerror("duration([6 30 30; 4 15 0]) <= duration([7 6], 0, 0)", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%s_3_duration", 1, 2);
+msg = msprintf(str, "%s_3_duration", 2, 1);
 assert_checkerror("[5 6] <= duration([6 30 30; 6 15 0])", msg);
 
 msg = msprintf(_("%s: Wrong size for input arguments: scalars expected.\n"), "%duration_b_duration");
