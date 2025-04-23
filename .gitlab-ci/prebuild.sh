@@ -78,6 +78,7 @@ ZLIB_VERSION=1.2.11
 XZ_VERSION=5.4.4
 JOGL_VERSION=2.5.0
 JCEF_VERSION=99c2f7a9c74b # jcef-99c2f7a+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100
+CEF_VERSION=127.3.1+g6cbb30e+chromium-127.0.6533.100
 OPENXLSX_VERSION=0.3.2
 LIBARCHIVE_VERSION=3.7.1
 RAPIDJSON_VERSION=24b5e7a
@@ -161,6 +162,7 @@ download_dependencies() {
     [ ! -f jogl-v$JOGL_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/jogl-v$JOGL_VERSION.tar.xz
 
     [ ! -f jcef-$JCEF_VERSION.zip ] && curl -L -o jcef-$JCEF_VERSION.zip https://bitbucket.org/chromiumembedded/java-cef/get/$JCEF_VERSION.zip
+    [ ! -f cef_binary_$CEF_VERSION_linux64.tar.bz2 ] && curl -L -o cef_binary_$CEF_VERSION_linux64.tar.bz2 https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cef_binary_$CEF_VERSION_linux64.tar.bz2
 
     [ ! -f OpenXLSX-$OPENXLSX_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/OpenXLSX-$OPENXLSX_VERSION.tar.gz
 
@@ -1059,6 +1061,7 @@ build_jcef() {
     cd "$BUILDDIR" || exit 1
 
     unzip "$DOWNLOADDIR/jcef-$JCEF_VERSION.zip"
+    tar -xjf "$DOWNLOADDIR/cef_binary_$CEF_VERSION_linux64.tar.bz2" -C "chromiumembedded-java-cef-$JCEF_VERSION/third_party/cef/"
     cd chromiumembedded-java-cef-$JCEF_VERSION || exit 1
 
     # compile C JNI
