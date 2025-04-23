@@ -14,6 +14,7 @@ import org.cef.browser.CefBrowser;
 import org.cef.browser.CefMessageRouter;
 import org.cef.browser.CefMessageRouter.CefMessageRouterConfig;
 import org.cef.handler.CefMessageRouterHandlerAdapter;
+import org.cef.handler.CefContextMenuHandlerAdapter;
 import org.cef.handler.CefKeyboardHandlerAdapter;
 import org.cef.handler.CefLifeSpanHandlerAdapter;
 import org.cef.handler.CefLoadHandlerAdapter;
@@ -21,7 +22,9 @@ import org.cef.network.CefCookie;
 import org.cef.network.CefCookieManager;
 import org.cef.network.CefRequest.TransitionType;
 import org.cef.browser.CefFrame;
+import org.cef.callback.CefContextMenuParams;
 import org.cef.callback.CefCookieVisitor;
+import org.cef.callback.CefMenuModel;
 import org.cef.callback.CefQueryCallback;
 import org.cef.misc.BoolRef;
 import org.cef.misc.EventFlags;
@@ -160,6 +163,18 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
                 if (browser == browser_) {
                     //load 404 page from Scilab
                     browser_.loadURL(ScilabConstants.SCI.getAbsolutePath() + "/modules/gui/etc/404.html");
+                }
+            }
+        });
+
+        client_.addContextMenuHandler(new CefContextMenuHandlerAdapter() {
+            @Override
+            public void onBeforeContextMenu(CefBrowser browser, CefFrame frame, CefContextMenuParams params, CefMenuModel model) {
+                //disable default JCEF contextmenu but allows user to set own in JS
+                if (model.getCount() == 5
+                    && model.getLabel(model.getCommandIdAt(0)).equals("&Back")
+                    && model.getLabel(model.getCommandIdAt(1)).equals("&Forward")) {
+                    model.clear();
                 }
             }
         });
