@@ -34,7 +34,7 @@ public final class ScilabBrowser {
         if (cefApp_ == null || CefApp.getState() == CefAppState.TERMINATED) {
             CefSettings settings = new CefSettings();
             settings.windowless_rendering_enabled = false;
-            settings.log_severity = CefSettings.LogSeverity.LOGSEVERITY_DEFAULT;
+            settings.log_severity = CefSettings.LogSeverity.LOGSEVERITY_DISABLE;
             List<String> cefArgs = new ArrayList<>();
             if (OS.get() == OS.MAC) {
                 // Development version: JCEF is in SCI/lib/thirdparty/jcef/

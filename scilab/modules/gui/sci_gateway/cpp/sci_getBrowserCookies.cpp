@@ -12,6 +12,9 @@
 #include "graphichandle.hxx"
 #include "gui_gw.hxx"
 #include "string.hxx"
+#include "double.hxx"
+#include "json.hxx"
+
 
 extern "C"
 {
@@ -60,7 +63,13 @@ types::Function::ReturnValue sci_getBrowserCookies(types::typed_list& in, int _i
         return types::Function::Error;
     }
 
-    char* cookies = org_scilab_modules_gui_bridge::CallScilabBridge::getBrowserCookies(getScilabJavaVM(), handle);
-    out.push_back(new types::String(cookies));
+    char* json = org_scilab_modules_gui_bridge::CallScilabBridge::getBrowserCookies(getScilabJavaVM(), handle);
+    if (json == nullptr || strlen(json) == 0)
+    {
+        out.push_back(types::Double::Empty());
+        return types::Function::OK;
+    }
+
+    out.push_back(fromJSON(json));
     return types::Function::OK;
 }
