@@ -120,6 +120,7 @@ make_versions() {
     echo "XZ_VERSION            = $XZ_VERSION"
     echo "JOGL_VERSION          = $JOGL_VERSION"
     echo "JCEF_VERSION          = $JCEF_VERSION"
+    echo "CEF_VERSION           = $CEF_VERSION"
     echo "OPENXLSX_VERSION      = $OPENXLSX_VERSION"
     echo "LIBARCHIVE_VERSION    = $LIBARCHIVE_VERSION"
     echo "RAPIDJSON_VERSION     = $RAPIDJSON_VERSION"
@@ -161,8 +162,8 @@ download_dependencies() {
     [ ! -f jcpp-v$JOGL_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/jcpp-v$JOGL_VERSION.tar.xz
     [ ! -f jogl-v$JOGL_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/jogl-v$JOGL_VERSION.tar.xz
 
-    [ ! -f jcef-$JCEF_VERSION.zip ] && curl -L -o jcef-$JCEF_VERSION.zip https://bitbucket.org/chromiumembedded/java-cef/get/$JCEF_VERSION.zip
-    [ ! -f cef_binary_$CEF_VERSION_linux64.tar.bz2 ] && curl -L -o cef_binary_$CEF_VERSION_linux64.tar.bz2 https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cef_binary_$CEF_VERSION_linux64.tar.bz2
+    [ ! -f jcef-$JCEF_VERSION.zip ] && curl -L -o jcef-$JCEF_VERSION.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/jcef-$JCEF_VERSION.zip
+    [ ! -f cef_binary_${CEF_VERSION}_linux64.tar.bz2 ] && curl -L -o cef_binary_${CEF_VERSION}_linux64.tar.bz2 https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cef_binary_${CEF_VERSION}_linux64.tar.bz2
 
     [ ! -f OpenXLSX-$OPENXLSX_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/OpenXLSX-$OPENXLSX_VERSION.tar.gz
 
@@ -1061,7 +1062,7 @@ build_jcef() {
     cd "$BUILDDIR" || exit 1
 
     unzip "$DOWNLOADDIR/jcef-$JCEF_VERSION.zip"
-    tar -xjf "$DOWNLOADDIR/cef_binary_$CEF_VERSION_linux64.tar.bz2" -C "chromiumembedded-java-cef-$JCEF_VERSION/third_party/cef/"
+    tar -xjf "$DOWNLOADDIR/cef_binary_${CEF_VERSION}_linux64.tar.bz2" -C "chromiumembedded-java-cef-$JCEF_VERSION/third_party/cef/"
     cd chromiumembedded-java-cef-$JCEF_VERSION || exit 1
 
     # compile C JNI
