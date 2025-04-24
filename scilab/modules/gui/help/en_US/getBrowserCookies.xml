@@ -28,7 +28,7 @@
                 <term>cookies</term>
                 <listitem>
                     <para>A matrix of structure containing cookies information.</para>
-                    <para>or <literal>[]</literal> if there are no cookies.
+                    <para>or <literal>[]</literal> if there are no cookies.</para>
                 </listitem>
             </varlistentry>
             <varlistentry>
