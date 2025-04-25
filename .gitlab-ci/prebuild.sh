@@ -1075,8 +1075,8 @@ build_jcef() {
     cd .. || exit 1
 
     # compile Java
-    tools/compile.sh linux64
-    tools/make_jar.sh linux64
+    sh tools/compile.sh linux64
+    sh tools/make_jar.sh linux64
 
     # package to prerequirements
     cp -a build/native/Release/* "$INSTALLROOTDIR/lib/thirdparty/jcef/"
