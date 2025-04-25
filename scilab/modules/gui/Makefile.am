@@ -254,6 +254,7 @@ libscigui_la_CPPFLAGS = \
     -I$(top_srcdir)/modules/string/includes/ \
     -I$(top_srcdir)/modules/commons/src/jni/ \
     -I$(top_srcdir)/modules/dynamic_link/includes \
+    -I$(top_srcdir)/modules/webtools/includes \
     $(JAVA_JNI_INCLUDE) \
     $(AM_CPPFLAGS)
 
