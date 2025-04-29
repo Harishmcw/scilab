@@ -162,7 +162,7 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
             public void onLoadError(CefBrowser browser, CefFrame frame, ErrorCode errorCode, String errorText, String failedUrl) {
                 if (browser == browser_) {
                     //load 404 page from Scilab
-                    browser_.loadURL(ScilabConstants.SCI.getAbsolutePath() + "/modules/gui/etc/404.html");
+                    browser_.loadURL("file:///" + ScilabConstants.SCI.getAbsolutePath() + "/modules/gui/etc/404.html");
                 }
             }
         });
@@ -326,6 +326,7 @@ public class SwingScilabBrowser extends JPanel implements SwingViewObject, Widge
                         if (p.isAbsolute() == false) {
                             url = CommonFileUtils.getCWD() + "/" + url;
                         }
+                        url = "file:///" + url;
                     } else {
                         if (url.startsWith("file://")) {
                             Pattern pattern = Pattern.compile("(file:/+)(.*)");
