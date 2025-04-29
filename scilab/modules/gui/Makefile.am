@@ -28,6 +28,7 @@ libscigui_la_root_DATA =  license.txt
 #### gui : init scripts ####
 libscigui_la_etcdir = $(mydatadir)/etc
 libscigui_la_etc_DATA = \
+	etc/404.html \
 	etc/gui.quit \
 	etc/gui.start \
 	etc/graphics_menubar.xml \
@@ -38,6 +39,7 @@ libscigui_la_etc_DATA = \
 	etc/flexdock-themes.xml \
 	etc/integratedConfiguration.xml \
 	etc/simpleConfiguration.xml \
+	etc/ScilabBrowser.js \
 	etc/XConfiguration-colors.xml \
 	etc/XConfiguration-colors.xsl \
 	etc/XConfiguration-font.xml \
