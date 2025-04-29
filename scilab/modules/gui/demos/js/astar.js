@@ -238,7 +238,6 @@ function drawImage(x, y, name) {
 }
 
 function compute() {
-    console.log("compute")
     let data = $("#main").data();
     let rows = data.grid[0];
     let cols = data.grid[1];
