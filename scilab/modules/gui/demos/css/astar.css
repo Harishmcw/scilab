@@ -103,17 +103,17 @@ span.cost {
     justify-content: center;
 }
 
-.grid-size button {
+button {
     background-color: white;
     border: 1px solid black;
 }
 
-.grid-size button:hover {
+button:hover {
     background-color: #F0F0F0;
 }
 
-.grid-size img {
-    width: 16;
+button img {
+    width: 16px;
     height: 16px;
     display: flex;
 }
@@ -154,4 +154,16 @@ span.cost {
     width: 16px;
     height: 16px;
     margin-right: 5px;
+}
+
+#help {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 30px;
+    border: none!important;
+}
+
+#cellrandom {
+    margin-left: 22px;
 }

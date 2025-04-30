@@ -14,7 +14,7 @@ $(document).ready(() => {
         $("#finishx").val(Math.min($("#finishx").val(), x));
         $("#finishy").val(Math.min($("#finishy").val(), y));
         updateStartAndFinish();
-        createGrid(x, y);
+        createGrid();
     })
 
     $("#startx, #starty, #finishx, #finishy").change(function() {
@@ -49,15 +49,25 @@ $(document).ready(() => {
         e.preventDefault();
     });
 
+    $("#help").click(() => {
+        showHelp();
+    });
+
+    $("#cellrandom").click(() => {
+        createGrid();
+    });
+
     //init
-    let rows = parseInt($("#gridx").val());
-    let cols = parseInt($("#gridy").val());
     $("#main").data("colors", ["#f4e784", "#f4cc85", "#f3b086", "#f39587", "#f37a87", "#f25e88", "#f24389"]);
     $("#main").data("start", [parseInt($("#startx").val()), parseInt($("#starty").val())]);
     $("#main").data("finish", [parseInt($("#finishx").val()), parseInt($("#finishy").val())]);
     updateGUI();
-    createGrid(rows, cols);
+    createGrid();
 });
+
+function showHelp() {
+    toScilab({type: "help"});
+}
 
 function clearGUI() {
     let data = $("#main").data();
@@ -206,14 +216,24 @@ function redraw() {
     $("#main").data("startY", startY);
 }
 
-function createGrid(rows, cols){
+function createGrid() {
+    let rows = parseInt($("#gridx").val());
+    let cols = parseInt($("#gridy").val());
+
     $("#main").data("grid", [rows, cols]);
     $("#startx").attr("max", rows);
     $("#starty").attr("max", cols);
     $("#finishx").attr("max", rows);
     $("#finishy").attr("max", cols);
 
-    let costs = new Array(rows).fill(0).map(() => new Array(cols).fill(0));
+//    let costs = new Array(rows).fill(0).map(() => new Array(cols).fill(0));
+    let costs = createRandom2D(rows, cols);
+    let startX = parseInt($("#startx").val());
+    let startY = parseInt($("#starty").val());
+    let finishX = parseInt($("#finishx").val());
+    let finishY = parseInt($("#finishy").val());
+    costs[startX - 1][startY - 1] = 1;
+    costs[finishX - 1][finishY -1] = 1;
     $("#main").data("costs", costs);
     redraw();
 }
@@ -343,4 +363,12 @@ function drawRect(ctx, x, y, w, h) {
 
 function getContext() {
     return $(".canvas")[0].getContext("2d");
+}
+
+function createRandom2D(rows, cols) {
+    return Array.from({ length: rows }, () =>
+        Array.from({ length: cols }, () =>
+            Math.floor(Math.random() * 8)  // entier aléatoire entre 0 et 7
+        )
+    );
 }

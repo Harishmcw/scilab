@@ -32,7 +32,14 @@ button {
 }
 
 #help {
-    float: left;
+    position: absolute;
+    border: none;
+}
+
+#help img {
+    width: 16px;
+    height: 16px;
+    display: flex;
 }
 
 #refresh {

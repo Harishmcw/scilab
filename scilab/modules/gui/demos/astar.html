@@ -17,7 +17,7 @@
 <body>
     <div id="main">
         <div class="left">
-            <!--button id="refresh">Refresh</button-->
+            <button id="help"><img src="images/help.png"></button>
             <p style="text-align: center;"><u>Grid Size</u></p>
             <div class="grid-size">
                 <input id="gridx" type="number" class="cost" value="5" min="5" max="20" step="1"/>
@@ -35,7 +35,7 @@
                 <input id="finishy" type="number" class="cost" value="5" min="1" max="6"/>
                 <button id="finishrandom"><img src="images/random.png"></button>
             </div>
-            <p style="text-align: center;"><u>Cost of cells</u></p>
+            <p style="text-align: center;"><u>Cost of cells</u><button id="cellrandom"><img src="images/random.png"></button></p>
             <ul class="colors">
                 <li class="color-frame">
                     <div class="color"></div><span class="cost">&infin;</span>
@@ -44,7 +44,7 @@
             <div class="grid-size">
                 <button id="compute"><img src="images/path.png">Find Best Path</button>
                 <button id="clear"><img src="images/clear.png"></button>
-            </div>            
+            </div>
         </div>
         <div class="center">
             <canvas class="canvas" width="600" height="600"></canvas>
