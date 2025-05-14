@@ -90,6 +90,12 @@
 
             <variablelist>
               <varlistentry>
+                  <term>pointer_location</term>
+                  <listitem>
+                      <para>The location of mouse pointer in screen coordinates.</para>
+                  </listitem>
+              </varlistentry>
+              <varlistentry>
                   <term>screensize_px</term>
                   <listitem>
                       <para>The screen size in pixels.</para>

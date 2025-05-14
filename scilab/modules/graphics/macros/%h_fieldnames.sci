@@ -619,6 +619,7 @@ function fields = %h_fieldnames(h)
         case "Root"
             fields=[
             "Children"
+            "pointer_location"
             "screensize_px"
             "screensize_pt"
             "screensize_mm"
