@@ -47,8 +47,9 @@
             <varlistentry>
                 <term>h</term>
                 <listitem>
-                    <para>
-                        Scalar handle of the first found targeted graphical or user Interface object.
+                    <para>handle, the handle of the entity to retrieve a property.
+                        <literal>h</literal> can be a vector of handles, in which case get returns
+                        the property value for all objects contained in h. <literal>h</literal> can also be <emphasis>0</emphasis> to get the Root object properties. Calling <literal>get(0)</literal> will return a "Root" handle with configuration <link linkend="root_properties">properties</link>.
                     </para>
                 </listitem>
             </varlistentry>
