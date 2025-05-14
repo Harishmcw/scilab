@@ -186,6 +186,7 @@ GRAPHICS_C_SOURCES = \
     src/c/getHandleProperty/get_infobar_property.c \
     src/c/getHandleProperty/get_dockable_property.c \
     src/c/getHandleProperty/get_rect_property.c \
+    src/c/getHandleProperty/get_pointer_location_property.c \
     src/c/getHandleProperty/GetHashTable.c \
     src/c/graphicModuleLoad.c \
     src/c/getHandleProperty/set_old_style_property.c \
