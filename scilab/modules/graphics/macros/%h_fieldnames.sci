@@ -616,12 +616,27 @@ function fields = %h_fieldnames(h)
                 fields($ + 1)="VerticalAlignment"
             end
             fields($ + 1)="Visible"
-        case "Console"
+        case "Root"
             fields=[
             "Children"
+            "screensize_px"
+            "screensize_pt"
+            "screensize_mm"
+            "screensize_cm"
+            "screensize_in"
+            "screensize_norm"
+            "screendepth"
             "ShowHiddenHandles"
             "ShowHiddenProperties"
             "UseDeprecatedSkin"
+            "user_data"
+            "tag"
+            ]
+        case "Console"
+            fields=[
+            "parent"
+            "children"
+            "toolbar_visible"
             "user_data"
             "tag"
             ]
