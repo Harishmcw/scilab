@@ -15,7 +15,7 @@
 // <-- Short Description -->
 // The console's properties .tag and .userdata were not displayed
 
-c = get(0);
+c = get(0,"children");
 c.userdata = [1 2 ; 3 4];
 c.tag = "myConsoleName";
 c

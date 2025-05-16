@@ -27,10 +27,10 @@
     <refsynopsisdiv>
         <title>Syntax</title>
         <synopsis>
-            h = get(0)      // console
-            h  = get(tag)
-            h  = get(tagsPath)
-            h  = get(key)
+            h = get(0)      // Root window
+            h = get(tag)
+            h = get(tagsPath)
+            h = get(key)
             fids = get("figures_id")
 
             val = H.prop
@@ -241,7 +241,7 @@
                 [] is returned anyway if no matching object is found.
             </para>
             <para>
-                <emphasis role="bold">h = get(0)</emphasis> returns the handle of Scilab's console.
+                <emphasis role="bold">h = get(0)</emphasis> returns the handle of Scilab's Root window.
             </para>
             <para>
                 <emphasis role="bold">h  = get(tag)</emphasis> returns the handle of the first
@@ -268,7 +268,7 @@
             <title>Value of a property</title>
             <para>
                 <emphasis role="bold">val = get(0, prop)</emphasis> returns the value of the given
-                Root or Console property.
+                Root property.
             </para>
             <para>
                 <emphasis role="bold">val = get(H, prop)</emphasis> or
@@ -421,26 +421,29 @@ Axes
 </screen>
         </para>
         <para>
-            <emphasis role="bold">Console special handle</emphasis>:
+            <emphasis role="bold">Root special handle</emphasis>:
             <programlisting role="example"><![CDATA[
 get(0)
-get(0, "screensize_px")
         ]]></programlisting>
             <screen>
 --> get(0)
- ans  =
-Handle of type "Console" with properties:
-=========================================
-Children: "uimenu"
-ShowHiddenHandles = "off"
-ShowHiddenProperties = "off"
-UseDeprecatedSkin = "off"
-user_data = []
-tag = ""
 
---> get(0, "screensize_px")
- ans  =
-   1.   1.   1920.   1080.
+ ans = [Root] with properties:
+
+  Children: [Console]
+  pointer_location = [785,485]
+  screensize_px = [1,1,2560,1440]
+  screensize_pt = [0,0,1706,960]
+  screensize_mm = [0,0,903.11111,508]
+  screensize_cm = [0,0,90.311111,50.8]
+  screensize_in = [0,0,35.555556,20]
+  screensize_norm = [0,0,1,1]
+  screendepth = 24
+  ShowHiddenHandles = "off"
+  ShowHiddenProperties = "off"
+  UseDeprecatedSkin = "off"
+  user_data = []
+  tag = ""
 </screen>
         </para>
         <para>
