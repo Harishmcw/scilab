@@ -5,6 +5,9 @@
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
 
+// <-- TEST WITH GRAPHIC -->
+// <-- NO CHECK REF -->
+
 // <-- Simple test hidden handles using the MVC implementation -->
 
 c = get(0); // Get console handle
