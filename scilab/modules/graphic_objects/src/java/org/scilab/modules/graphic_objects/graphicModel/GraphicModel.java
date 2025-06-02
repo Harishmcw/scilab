@@ -309,7 +309,6 @@ public final class GraphicModel {
                 /* Create Scilab Root object */
             case ROOT:
                 createdObject = Root.getRoot();
-                ((Root) createdObject).setScilabMode(Root.ScilabMode.STD);             
                 break;
                 /* Create Scilab Console object */
             case CONSOLE:
