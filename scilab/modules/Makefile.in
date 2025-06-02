@@ -143,9 +143,10 @@ am__aclocal_m4_deps = $(top_srcdir)/m4/ax_cxx_compile_stdcxx.m4 \
 	$(top_srcdir)/m4/ltversion.m4 $(top_srcdir)/m4/lt~obsolete.m4 \
 	$(top_srcdir)/m4/mpi.m4 $(top_srcdir)/m4/ocaml.m4 \
 	$(top_srcdir)/m4/pcre.m4 $(top_srcdir)/m4/pkg.m4 \
-	$(top_srcdir)/m4/relocatable.m4 $(top_srcdir)/m4/swig.m4 \
-	$(top_srcdir)/m4/symlinks.m4 $(top_srcdir)/m4/tcltk.m4 \
-	$(top_srcdir)/m4/umfpack.m4 $(top_srcdir)/configure.ac
+	$(top_srcdir)/m4/rapidjson.m4 $(top_srcdir)/m4/relocatable.m4 \
+	$(top_srcdir)/m4/swig.m4 $(top_srcdir)/m4/symlinks.m4 \
+	$(top_srcdir)/m4/tcltk.m4 $(top_srcdir)/m4/umfpack.m4 \
+	$(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 DIST_COMMON = $(srcdir)/Makefile.am $(am__DIST_COMMON)
@@ -211,8 +212,8 @@ libscilab_cli_la_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC \
 	$(AM_CFLAGS) $(CFLAGS) $(libscilab_cli_la_LDFLAGS) $(LDFLAGS) \
 	-o $@
 @GUI_FALSE@am__DEPENDENCIES_3 = $(am__DEPENDENCIES_1)
-libscilab_la_DEPENDENCIES = $(am__append_7) $(am__DEPENDENCIES_3) \
-	libscilab-cli.la $(am__append_9) $(am__DEPENDENCIES_2) \
+libscilab_la_DEPENDENCIES = $(ENGINE_LIBS) $(am__append_7) \
+	$(am__DEPENDENCIES_3) $(am__append_9) $(am__DEPENDENCIES_2) \
 	$(am__DEPENDENCIES_2) $(am__DEPENDENCIES_2)
 am_libscilab_la_OBJECTS =
 libscilab_la_OBJECTS = $(am_libscilab_la_OBJECTS)
@@ -411,6 +412,7 @@ GMSGFMT = @GMSGFMT@
 GMSGFMT_015 = @GMSGFMT_015@
 GRAPHICS_ENABLE = @GRAPHICS_ENABLE@
 GREP = @GREP@
+GSON = @GSON@
 GUAVA = @GUAVA@
 GUI_ENABLE = @GUI_ENABLE@
 HAVE_CXX17 = @HAVE_CXX17@
@@ -448,6 +450,7 @@ JAVA_JNI_LIBS = @JAVA_JNI_LIBS@
 JAXB_API = @JAXB_API@
 JAXB_IMPL = @JAXB_IMPL@
 JAXB_RUNTIME = @JAXB_RUNTIME@
+JCEF = @JCEF@
 JDB = @JDB@
 JEUCLID_CORE = @JEUCLID_CORE@
 JGRAPHX = @JGRAPHX@
@@ -543,6 +546,7 @@ POSUB = @POSUB@
 POW_LIB = @POW_LIB@
 PYTHON = @PYTHON@
 RANLIB = @RANLIB@
+RAPIDJSON_CPPFLAGS = @RAPIDJSON_CPPFLAGS@
 RELOCATABLE = @RELOCATABLE@
 RT_LIB = @RT_LIB@
 SAXON = @SAXON@
@@ -779,7 +783,7 @@ ENGINE_LIBS_DYNAMIC_LOAD = \
 # Core modules
 
 # Core modules
-libscilab_la_LIBADD = $(am__append_7) $(am__append_8) libscilab-cli.la \
+libscilab_la_LIBADD = $(ENGINE_LIBS) $(am__append_7) $(am__append_8) \
 	$(OTHER_LIBS) $(EXTERNAL_LIBS) $(am__append_9) $(FLIBS) \
 	$(LAPACK_LIBS) $(BLAS_LIBS)
 

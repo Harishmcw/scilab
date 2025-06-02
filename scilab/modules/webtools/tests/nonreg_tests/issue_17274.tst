@@ -1,6 +1,6 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2024 - 3DS - Antoine ELIAS
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -16,8 +16,8 @@
 // <-- Short Description -->
 // toJSON creates "\/" string in place of "/"
 
-txt = "{""burn_rate_units"": ""m/s""}";
+txt = "{""burn_rate_units"":""m/s""}";
 st = fromJSON(txt);
 json = toJSON(st);
-assert_checkequal(json, txt)
+assert_checkequal(json, txt);
 

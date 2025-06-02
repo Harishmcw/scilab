@@ -1,6 +1,6 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2024 - 3DS - Cédric Delamarre
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Cédric Delamarre
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -17,4 +17,4 @@
 // http_xxx() timeout
 
 msg = msprintf(_("%s: CURL execution failed.\n%s\n"), "http_get", msprintf(_("Timeout was reached")));
-assert_checkerror("http_get(""https://www.scilab.org"", timeout=0.1)", msg);
+assert_checkerror("http_get(""https://www.scilab.org"", timeout=0.001)", msg);

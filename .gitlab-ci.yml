@@ -1,6 +1,6 @@
 # Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-# Copyright (C) Dassault Systemes - 2022-2024 - Clement DAVID
-# Copyright (C) Dassault Systemes - 2022 - Cedric DELAMARRE
+# Copyright (C) 2022-2024 - Dassault Systémes S.E. - Clément DAVID
+# Copyright (C) 2022 - Dassault Systèmes S.E. - Cédric DELAMARRE
 
 stages:
   # refresh the Docker image
@@ -74,7 +74,7 @@ workflow:
           - .gitlab-ci/linux-images/Dockerfile*
       variables:
         GIT_STRATEGY: "fetch"
-        GIT_CLEAN_FLAGS: "-fX **.bin **/lib"
+        GIT_CLEAN_FLAGS: "-fX **.class **.jar **.bin **/lib"
         BRANCH: "${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}"
         SCI_VERSION_STRING: "scilab-mr${CI_MERGE_REQUEST_IID}-${CI_COMMIT_SHORT_SHA}"
         DOCKER_TAG: "mr${CI_MERGE_REQUEST_IID}"
@@ -82,7 +82,7 @@ workflow:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       variables:
         GIT_STRATEGY: "fetch"
-        GIT_CLEAN_FLAGS: "-fX **.bin **/lib"
+        GIT_CLEAN_FLAGS: "-fX **.class **.jar **.bin **/lib"
         SCI_VERSION_STRING: "scilab-mr${CI_MERGE_REQUEST_IID}-${CI_COMMIT_SHORT_SHA}"
     # update docker images after a MR merge
     - if: $CI_PIPELINE_SOURCE == "push"

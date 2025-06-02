@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2024 - 3DS - Adeline CARNIS
-// Copyright (C) 2024 - 3DS - Antoine ELIAS
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -10,23 +10,5 @@
 // along with this program.
 
 function out = %duration_i_timeseries(i, val, ts)
-    out = ts;
-    select i
-    case "StartTime"
-    case "TimeStep"
-    case "Properties"
-    case "SampleRate"
-    else
-        idx = find(ts.props.variableNames == i);
-        if and(size(val) > [1 1]) then
-            error(msprintf(_("%s: Wrong size for input argument #%d: Must be a vector.\n"), "%datetime_i_timeseries", 2));
-        end
-        val = val(:);
-        if idx == [] then
-            varnames = [out.props.variableNames(1) i];
-            out = [out timeseries(out.vars(1).data, val, "VariableNames", varnames)]
-        else
-            out.vars(idx).data = val;
-        end
-    end
+    out = time_i_timeseries(i, val, ts)
 endfunction

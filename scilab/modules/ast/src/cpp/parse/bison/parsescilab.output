@@ -13,7 +13,7 @@ Grammar
     1 program: expressions
     2        | expressionLineBreak expressions
     3        | expressionLineBreak
-    4        | ε
+    4        | %empty
 
     5 expressions: recursiveExpression
     6            | recursiveExpression expression
@@ -1132,7 +1132,7 @@ State 1
 
 State 2
 
-   16 expressionLineBreak: "end of line" •
+   16 expressionLineBreak: "end of line" .
 
     $default  reduce using rule 16 (expressionLineBreak)
 
@@ -1285,14 +1285,14 @@ State 7
 
 State 8
 
-   15 expressionLineBreak: "," •
+   15 expressionLineBreak: "," .
 
     $default  reduce using rule 15 (expressionLineBreak)
 
 
 State 9
 
-   14 expressionLineBreak: ";" •
+   14 expressionLineBreak: ";" .
 
     $default  reduce using rule 14 (expressionLineBreak)
 
@@ -3059,16 +3059,16 @@ State 38
 
 State 39
 
-    8 expressions: expression •  ["end of file", ")", "else", "elseif", "end", "case", "otherwise", "endfunction", "catch"]
-    9            | expression • "line comment"
-   12 recursiveExpression: expression • "line comment" expressionLineBreak
-   13                    | expression • expressionLineBreak
-   14 expressionLineBreak: • ";"
-   15                    | • ","
-   16                    | • "end of line"
-   17                    | • expressionLineBreak ";"
-   18                    | • expressionLineBreak ","
-   19                    | • expressionLineBreak "end of line"
+    8 expressions: expression .  ["end of file", ")", "else", "elseif", "end", "case", "otherwise", "endfunction", "catch"]
+    9            | expression . "line comment"
+   12 recursiveExpression: expression . "line comment" expressionLineBreak
+   13                    | expression . expressionLineBreak
+   14 expressionLineBreak: . ";"
+   15                    | . ","
+   16                    | . "end of line"
+   17                    | . expressionLineBreak ";"
+   18                    | . expressionLineBreak ","
+   19                    | . expressionLineBreak "end of line"
 
     "end of line"   shift, and go to state 2
     ","             shift, and go to state 8
@@ -7641,16 +7641,16 @@ State 117
 
 State 118
 
-    6 expressions: recursiveExpression expression •  ["end of file", ")", "else", "elseif", "end", "case", "otherwise", "endfunction", "catch"]
-    7            | recursiveExpression expression • "line comment"
-   10 recursiveExpression: recursiveExpression expression • expressionLineBreak
-   11                    | recursiveExpression expression • "line comment" expressionLineBreak
-   14 expressionLineBreak: • ";"
-   15                    | • ","
-   16                    | • "end of line"
-   17                    | • expressionLineBreak ";"
-   18                    | • expressionLineBreak ","
-   19                    | • expressionLineBreak "end of line"
+    6 expressions: recursiveExpression expression .  ["end of file", ")", "else", "elseif", "end", "case", "otherwise", "endfunction", "catch"]
+    7            | recursiveExpression expression . "line comment"
+   10 recursiveExpression: recursiveExpression expression . expressionLineBreak
+   11                    | recursiveExpression expression . "line comment" expressionLineBreak
+   14 expressionLineBreak: . ";"
+   15                    | . ","
+   16                    | . "end of line"
+   17                    | . expressionLineBreak ";"
+   18                    | . expressionLineBreak ","
+   19                    | . expressionLineBreak "end of line"
 
     "end of line"   shift, and go to state 2
     ","             shift, and go to state 8
@@ -7664,42 +7664,42 @@ State 118
 
 State 119
 
-   19 expressionLineBreak: expressionLineBreak "end of line" •
+   19 expressionLineBreak: expressionLineBreak "end of line" .
 
     $default  reduce using rule 19 (expressionLineBreak)
 
 
 State 120
 
-   18 expressionLineBreak: expressionLineBreak "," •
+   18 expressionLineBreak: expressionLineBreak "," .
 
     $default  reduce using rule 18 (expressionLineBreak)
 
 
 State 121
 
-   17 expressionLineBreak: expressionLineBreak ";" •
+   17 expressionLineBreak: expressionLineBreak ";" .
 
     $default  reduce using rule 17 (expressionLineBreak)
 
 
 State 122
 
-    2 program: expressionLineBreak expressions •
+    2 program: expressionLineBreak expressions .
 
     $default  reduce using rule 2 (program)
 
 
 State 123
 
-    9 expressions: expression "line comment" •  ["end of file", ")", "else", "elseif", "end", "case", "otherwise", "endfunction", "catch"]
-   12 recursiveExpression: expression "line comment" • expressionLineBreak
-   14 expressionLineBreak: • ";"
-   15                    | • ","
-   16                    | • "end of line"
-   17                    | • expressionLineBreak ";"
-   18                    | • expressionLineBreak ","
-   19                    | • expressionLineBreak "end of line"
+    9 expressions: expression "line comment" .  ["end of file", ")", "else", "elseif", "end", "case", "otherwise", "endfunction", "catch"]
+   12 recursiveExpression: expression "line comment" . expressionLineBreak
+   14 expressionLineBreak: . ";"
+   15                    | . ","
+   16                    | . "end of line"
+   17                    | . expressionLineBreak ";"
+   18                    | . expressionLineBreak ","
+   19                    | . expressionLineBreak "end of line"
 
     "end of line"  shift, and go to state 2
     ","            shift, and go to state 8
@@ -15624,14 +15624,14 @@ State 261
 
 State 262
 
-    7 expressions: recursiveExpression expression "line comment" •  ["end of file", ")", "else", "elseif", "end", "case", "otherwise", "endfunction", "catch"]
-   11 recursiveExpression: recursiveExpression expression "line comment" • expressionLineBreak
-   14 expressionLineBreak: • ";"
-   15                    | • ","
-   16                    | • "end of line"
-   17                    | • expressionLineBreak ";"
-   18                    | • expressionLineBreak ","
-   19                    | • expressionLineBreak "end of line"
+    7 expressions: recursiveExpression expression "line comment" .  ["end of file", ")", "else", "elseif", "end", "case", "otherwise", "endfunction", "catch"]
+   11 recursiveExpression: recursiveExpression expression "line comment" . expressionLineBreak
+   14 expressionLineBreak: . ";"
+   15                    | . ","
+   16                    | . "end of line"
+   17                    | . expressionLineBreak ";"
+   18                    | . expressionLineBreak ","
+   19                    | . expressionLineBreak "end of line"
 
     "end of line"  shift, and go to state 2
     ","            shift, and go to state 8

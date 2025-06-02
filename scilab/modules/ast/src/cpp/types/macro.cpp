@@ -1,7 +1,7 @@
 /*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2009-2009 - DIGITEO - Bruno JOFRET
- *  Copyright (C) 2023 - Dassault Systèmes - Antoine ELIAS
+ *  Copyright (C) 2023 - Dassault Systèmes S.E. - Antoine ELIAS
  *
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
  *
@@ -59,7 +59,15 @@ Macro::Macro(std::vector<symbol::Variable*>& _inputArgs, ast::SeqExp& _body, con
     m_body->setReturnable();
     m_stPath = L"";
 
-    updateArguments();
+    try
+    {
+        updateArguments();
+    }
+    catch (const ast::InternalError& ie)
+    {
+        cleanup();
+        throw ie;
+    }
 
     // check variables/macros in body
     ast::MacrovarVisitor visit;
@@ -160,7 +168,16 @@ Macro::Macro(const std::wstring& _stName, std::vector<symbol::Variable*>& _input
     // Do not enable debug for Macro called when checking arguments (calling sci2exp)
     bool isDebug = ConfigVariable::getEnableDebug();
     ConfigVariable::setEnableDebug(false);
-    updateArguments();
+    try
+    {
+        updateArguments();
+    }
+    catch (const ast::InternalError& ie)
+    {
+        cleanup();
+        throw ie;
+    }
+
     ConfigVariable::setEnableDebug(isDebug);
 }
 
@@ -190,6 +207,11 @@ Macro::Macro(const std::wstring& _stName, Classdef* def, std::vector<symbol::Var
 }
 
 Macro::~Macro()
+{
+    cleanup();
+}
+
+void Macro::cleanup()
 {
     delete m_body;
     m_pDblArgIn->DecreaseRef();
@@ -222,6 +244,23 @@ Macro::~Macro()
         }
     }
     m_submacro.clear();
+
+    for(auto& a : m_arguments)
+    {
+        for(auto& v : a.second.validators)
+        {
+            for(auto& i : v.inputs)
+            {
+                types::InternalType* val = std::get<1>(i);
+                if(val)
+                {
+                    val->DecreaseRef();
+                    val->killMe();
+                }
+            }
+        }
+    }
+    m_arguments.clear();
 }
 
 void Macro::cleanCall(symbol::Context* pContext, int oldPromptMode)
@@ -495,9 +534,9 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
                 {
                     if (arg.default_value)
                     {
-                        ast::RunVisitor* exec = (ast::RunVisitor*)ConfigVariable::getDefaultVisitor();
+                        std::unique_ptr<ast::ConstVisitor> exec(ConfigVariable::getDefaultVisitor());
                         arg.default_value->accept(*exec);
-                        InternalType* pIT = exec->getResult();
+                        InternalType* pIT = ((ast::RunVisitor*)exec.get())->getResult();
                         if (pIT == nullptr || pIT->isAssignable() == false)
                         {
                             char msg[128];
@@ -508,7 +547,6 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
                         pIT->IncreaseRef();
                         pContext->put(symbol::Symbol(name), pIT);
                         in.push_back(pIT);
-                        delete exec;
                     }
                 }
             }
@@ -581,8 +619,7 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
                             }
                         }
 
-                        int ret = arg.validators[j].validator(args);
-                        if (ret != 0)
+                        if (arg.validators[j].validator(args) == false)
                         {
                             auto error = arg.validators[j].error;
                             auto errorArgs = arg.validators[j].errorArgs;
@@ -594,14 +631,26 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
                                     os_sprintf(msg, _(std::get<0>(error).data()), scilab::UTF8::toUTF8(m_wstName).data(), i + 1);
                                     break;
                                 case 3:
-                                    os_sprintf(msg, _(std::get<0>(error).data()), scilab::UTF8::toUTF8(m_wstName).data(), i + 1, errorArgs[0].data());
+                                {
+                                    std::string s1 = std::get<0>(errorArgs[0]) != -1 ? scilab::UTF8::toUTF8(var2str(in[std::get<0>(errorArgs[0])])) : std::get<1>(errorArgs[0]);
+                                    os_sprintf(msg, _(std::get<0>(error).data()), scilab::UTF8::toUTF8(m_wstName).data(), i + 1, s1.data());
                                     break;
+                                }
                                 case 4:
-                                    os_sprintf(msg, _(std::get<0>(error).data()), scilab::UTF8::toUTF8(m_wstName).data(), i + 1, errorArgs[0].data(), errorArgs[1].data());
+                                {
+                                    std::string s1 = std::get<0>(errorArgs[0]) != -1 ? scilab::UTF8::toUTF8(var2str(in[std::get<0>(errorArgs[0])])) : std::get<1>(errorArgs[0]);
+                                    std::string s2 = std::get<0>(errorArgs[1]) != -1 ? scilab::UTF8::toUTF8(var2str(in[std::get<0>(errorArgs[1])])) : std::get<1>(errorArgs[1]);
+                                    os_sprintf(msg, _(std::get<0>(error).data()), scilab::UTF8::toUTF8(m_wstName).data(), i + 1, s1.data(), s2.data());
                                     break;
+                                }
                                 case 5:
-                                    os_sprintf(msg, _(std::get<0>(error).data()), scilab::UTF8::toUTF8(m_wstName).data(), i + 1, errorArgs[0].data(), errorArgs[1].data(), errorArgs[2].data());
+                                {
+                                    std::string s1 = std::get<0>(errorArgs[0]) != -1 ? scilab::UTF8::toUTF8(var2str(in[std::get<0>(errorArgs[0])])) : std::get<1>(errorArgs[0]);
+                                    std::string s2 = std::get<0>(errorArgs[1]) != -1 ? scilab::UTF8::toUTF8(var2str(in[std::get<0>(errorArgs[1])])) : std::get<1>(errorArgs[1]);
+                                    std::string s3 = std::get<0>(errorArgs[2]) != -1 ? scilab::UTF8::toUTF8(var2str(in[std::get<0>(errorArgs[2])])) : std::get<1>(errorArgs[2]);
+                                    os_sprintf(msg, _(std::get<0>(error).data()), scilab::UTF8::toUTF8(m_wstName).data(), i + 1, s1.data(), s2.data(), s3.data());
                                     break;
+                                }
                             }
 
                             throw ast::InternalError(scilab::UTF8::toWide(msg), 999, arg.loc);
@@ -811,7 +860,7 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
     }
     else
     {
-        InternalType* pOut = pContext->get(m_Varargout);
+        InternalType* pOut = pContext->getCurrentLevel(m_Varargout);
         if (pOut == NULL)
         {
             types::InternalType* result = ((ast::RunVisitor*)exec.get())->getLambdaResult();
@@ -1218,11 +1267,12 @@ void Macro::updateArguments()
                             {
                                 // never occur
                                 sciprint("arg != -1");
-                                argValidator.errorArgs.push_back("arg != -1");
+                                argValidator.errorArgs.push_back({-1, "arg != -1"});
                             }
                             else
                             {
-                                argValidator.errorArgs.push_back(std::get<1>(args[k]));
+                                int pos = std::get<0>(argValidator.inputs[std::get<0>(args[k])]) + 1;
+                                argValidator.errorArgs.push_back({pos, ""});
                             }
                         }
 
@@ -1286,7 +1336,9 @@ void Macro::updateArguments()
                                 }
                                 else
                                 {
-                                    argValidator.inputs.push_back({-1, symbol::Context::getInstance()->get(symbol::Symbol(name))});
+                                    types::InternalType* pIT = symbol::Context::getInstance()->get(symbol::Symbol(name));
+                                    pIT->IncreaseRef();
+                                    argValidator.inputs.push_back({-1, pIT});
                                 }
                             }
                             else // constant
@@ -1298,7 +1350,7 @@ void Macro::updateArguments()
                                     throw ast::InternalError(scilab::UTF8::toWide(msg), 999, dec->getArgumentType()->getLocation());
                                 }
 
-                                ast::RunVisitor* exec = (ast::RunVisitor*)ConfigVariable::getDefaultVisitor();
+                                std::unique_ptr<ast::ConstVisitor> exec(ConfigVariable::getDefaultVisitor());
                                 try
                                 {
                                     inputs[i]->accept(*exec);
@@ -1310,7 +1362,7 @@ void Macro::updateArguments()
                                     throw ast::InternalError(scilab::UTF8::toWide(msg), 999, inputs[i]->getLocation());
                                 }
 
-                                types::InternalType* pIT = exec->getResult();
+                                types::InternalType* pIT = ((ast::RunVisitor*)exec.get())->getResult();
                                 if (pIT == nullptr || pIT->isAssignable() == false)
                                 {
                                     char msg[128];
@@ -1320,7 +1372,6 @@ void Macro::updateArguments()
 
                                 pIT->IncreaseRef();
                                 argValidator.inputs.push_back({-1, pIT});
-                                delete exec;
                             }
                         }
 
@@ -1328,53 +1379,25 @@ void Macro::updateArguments()
                         auto args = getErrorArgs(name);
                         for (int k = 0; k < args.size(); ++k)
                         {
-
-                            if (std::get<0>(args[k]) != -1) // not a constant string
+                            int idx = std::get<0>(args[k]);
+                            if (idx > 0) // #num of variable
                             {
-                                types::InternalType* pIT = std::get<1>(argValidator.inputs[std::get<0>(args[k])]);
+                                int pos = std::get<0>(argValidator.inputs[idx]) + 1;
+                                argValidator.errorArgs.push_back({-1, std::to_string(pos)});
+                            }
+                            else // content of variable
+                            {
+                                types::InternalType* pIT = std::get<1>(argValidator.inputs[std::abs(idx)]);
                                 if (pIT) // data from variable
                                 {
-                                    std::wostringstream ostr;
-                                    std::wstring output;
-                                    types::InternalType* pIT = std::get<1>(argValidator.inputs[std::get<0>(args[k])]);
-                                    typed_list in = {pIT};
-                                    optional_list opt;
-                                    typed_list out;
-                                    types::InternalType* pCall = symbol::Context::getInstance()->get(symbol::Symbol(L"sci2exp"));
-                                    if (pCall && pCall->isCallable())
-                                    {
-                                        if (pCall->getAs<types::Callable>()->call(in, opt, 1, out) == types::Function::OK)
-                                        {
-                                            if (out.size() == 1 && out[0]->isString())
-                                            {
-                                                output = out[0]->getAs<types::String>()->get()[0];
-                                                if (pIT->isGenericType() == false || pIT->getAs<types::GenericType>()->getSize() == 1)
-                                                {
-                                                    // output = L"[" + output + L"]";
-                                                }
-
-                                                pIT = nullptr;
-                                            }
-                                        }
-                                    }
-
-                                    if (pIT)
-                                    {
-                                        pIT->toString(ostr);
-                                        output = ostr.str();
-                                    }
-
-                                    argValidator.errorArgs.push_back(scilab::UTF8::toUTF8(output));
+                                    std::wstring output = var2str(pIT);
+                                    argValidator.errorArgs.push_back({-1, scilab::UTF8::toUTF8(output)});
                                 }
-                                else // use position of variable as message information
+                                else // use var content of variable as message information
                                 {
-                                    int pos = std::get<0>(argValidator.inputs[std::get<0>(args[k])]) + 1;
-                                    argValidator.errorArgs.push_back(std::to_string(pos));
+                                    int pos = std::get<0>(argValidator.inputs[std::abs(idx)]);
+                                    argValidator.errorArgs.push_back({pos, ""});
                                 }
-                            }
-                            else
-                            {
-                                argValidator.errorArgs.push_back(std::get<1>(args[k]));
                             }
                         }
 

@@ -72,7 +72,7 @@
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2008-2010 - DIGITEO - Bruno JOFRET
  *  Copyright (C) 2012 - 2016 - Scilab Enterprises
- *  Copyright (C) 2023 - Dassault Systemes - Bruno JOFRET
+ *  Copyright (C) 2023 - Dassault Systèmes S.E. - Bruno JOFRET
  *
  * This file is hereby licensed under the terms of the GNU GPL v2.0,
  * pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -3989,7 +3989,7 @@ yyreduce:
     break;
 
   case 82: /* classBlockList: methodsDeclaration declarationBreak  */
-                                      { 
+                                      {
                         (yyval.t_tuple_list_exp) = EMPTY_TUPLE_LIST_EXP;
                         std::get<0>(*(yyval.t_tuple_list_exp)) = *EMPTY_LIST_EXP;
                         std::get<1>(*(yyval.t_tuple_list_exp)) = *EMPTY_LIST_EXP;
@@ -5079,7 +5079,7 @@ yyreduce:
 
   case 310: /* argumentsDeclarations: argumentsDeclarations argumentDeclaration lineEnd  */
                                                         {
-        (yyval.t_arguments_exp)->getExps().push_back((yyvsp[-1].t_argument_dec));
+        (yyvsp[-2].t_arguments_exp)->getExps().push_back((yyvsp[-1].t_argument_dec));
         (yyval.t_arguments_exp) = (yyvsp[-2].t_arguments_exp);
         print_rules("argumentsDeclarations", "argumentsDeclarations EOL argumentDeclaration EOL");
     }
@@ -5087,7 +5087,7 @@ yyreduce:
 
   case 311: /* argumentsDeclarations: argumentsDeclarations "line comment" "end of line"  */
                                                         {
-        (yyval.t_arguments_exp)->getExps().push_back(new ast::CommentExp((yylsp[-1]), (yyvsp[-1].comment)));
+        (yyvsp[-2].t_arguments_exp)->getExps().push_back(new ast::CommentExp((yylsp[-1]), (yyvsp[-1].comment)));
         (yyval.t_arguments_exp) = (yyvsp[-2].t_arguments_exp);
         print_rules("argumentsDeclarations", "argumentsDeclarations EOL argumentDeclaration EOL");
     }
@@ -5131,6 +5131,7 @@ yyreduce:
                                 *(yyvsp[-1].t_exp),
                                 *(yyvsp[0].t_exp));
                                 print_rules("argumentDeclaration", "ID LPAREN RPAREN ID");
+    delete (yyvsp[-2].str);
 }
     break;
 

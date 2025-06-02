@@ -490,6 +490,9 @@
 /* PCRE version */
 #undef PCRE_VERSION
 
+/* Using rapidjson master branch */
+#undef RAPIDJSON_MASTER
+
 /* Extension of a shared library */
 #undef SHARED_LIB_EXT
 

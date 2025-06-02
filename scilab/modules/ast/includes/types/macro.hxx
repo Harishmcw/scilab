@@ -156,7 +156,9 @@ class EXTERN_AST Macro : public Callable
     bool m_isLambda;
     std::unordered_map<std::wstring, types::InternalType*> m_captured;
     InternalType* parent;
+
+    void cleanup();
 };
-} // namespace types
+}
 
 #endif /* !__MACRO_HXX__ */

@@ -28,7 +28,7 @@ Xcos trace:   propertyUpdated( 1 , BLOCK , IPAR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , OPAR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , SIM_BLOCKTYPE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , SIM_DEP_UT ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 1 , BLOCK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 1 , BLOCK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , NZCROSS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , NMODE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , EQUATIONS ) : NO_CHANGES
@@ -41,7 +41,7 @@ Xcos trace:   propertyUpdated( 2 , DIAGRAM , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , DIAGRAM , PATH ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , DIAGRAM , PROPERTIES ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , DIAGRAM , PROPERTIES ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 2 , DIAGRAM , CONTEXT ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 2 , DIAGRAM , DIAGRAM_CONTEXT ) : NO_CHANGES
 Xcos trace:   objectUnreferenced( 2 , DIAGRAM ) : 0
 Xcos trace:   objectReferenced( 1 , BLOCK ) : 1
 Xcos debug:   propertyUpdated( 1 , BLOCK , PARENT_DIAGRAM ) : SUCCESS
@@ -57,7 +57,7 @@ Xcos trace:   propertyUpdated( 2 , DIAGRAM , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , DIAGRAM , PATH ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , DIAGRAM , PROPERTIES ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , DIAGRAM , PROPERTIES ) : NO_CHANGES
-Xcos debug:   propertyUpdated( 2 , DIAGRAM , CONTEXT ) : SUCCESS
+Xcos debug:   propertyUpdated( 2 , DIAGRAM , DIAGRAM_CONTEXT ) : SUCCESS
 Xcos trace:   objectUnreferenced( 2 , DIAGRAM ) : 0
 assert_checkequal(scs_m.props.context, ["My context"; "with two lines"]);
 Xcos trace:   objectReferenced( 2 , DIAGRAM ) : 1
@@ -82,7 +82,7 @@ Xcos trace:   propertyUpdated( 3 , BLOCK , IPAR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , OPAR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , SIM_BLOCKTYPE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , SIM_DEP_UT ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 3 , BLOCK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 3 , BLOCK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , NZCROSS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , NMODE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , EQUATIONS ) : NO_CHANGES
@@ -102,36 +102,38 @@ Xcos trace:   objectReferenced( 3 , BLOCK ) : 2
 Xcos trace:   objectReferenced( 1 , BLOCK ) : 1
 Xcos info:    objectCreated( 4 , BLOCK )
 Xcos info:    objectCloned( 1 , 4 , BLOCK )
-Xcos trace:   propertyUpdated( 4 , BLOCK , SIM_FUNCTION_API ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , DEBUG_LEVEL ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , NAME ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , SIM_FUNCTION_API ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , DESCRIPTION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , INTERFACE_FUNCTION ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , SIM_FUNCTION_NAME ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , SIM_BLOCKTYPE ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , UID ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , SIM_FUNCTION_NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , STYLE ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , GEOMETRY ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , EXPRS ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , STATE ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , DSTATE ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , ODSTATE ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , RPAR ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , OPAR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , EQUATIONS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , EXPRS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , GEOMETRY ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , ODSTATE ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , OPAR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , PROPERTIES ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , SIM_DEP_UT ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , NZCROSS ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , NMODE ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , IPAR ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , RPAR ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , STATE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , COLOR ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , PARAMETER_NAME ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , IPAR ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , NMODE ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , NZCROSS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , SIM_DEP_UT ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , DIAGRAM_CONTEXT ) : NO_CHANGES
+Xcos debug:   propertyUpdated( 4 , BLOCK , EXPRS ) : FAIL
 Xcos trace:   propertyUpdated( 4 , BLOCK , PARAMETER_DESCRIPTION ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , PARAMETER_UNIT ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , PARAMETER_TYPE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , PARAMETER_ENCODING ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , PARAMETER_NAME ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , PARAMETER_TYPE ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , PARAMETER_UNIT ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , PARAMETER_VALUE ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 4 , BLOCK , CONTEXT ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , SSP_ANNOTATION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , PARENT_DIAGRAM ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , INPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , BLOCK , OUTPUTS ) : NO_CHANGES
@@ -149,14 +151,14 @@ Xcos trace:   objectReferenced( 2 , DIAGRAM ) : 1
 Xcos trace:   objectUnreferenced( 2 , DIAGRAM ) : 0
 Xcos trace:   objectReferenced( 3 , BLOCK ) : 3
 Xcos debug:   propertyUpdated( 3 , BLOCK , NAME ) : SUCCESS
-Xcos debug:   propertyUpdated( 3 , BLOCK , CONTEXT ) : SUCCESS
+Xcos debug:   propertyUpdated( 3 , BLOCK , DIAGRAM_CONTEXT ) : SUCCESS
 Xcos trace:   objectUnreferenced( 3 , BLOCK ) : 2
 Xcos trace:   objectUnreferenced( 3 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 3 , BLOCK , IPAR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , OPAR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , SIM_BLOCKTYPE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , SIM_DEP_UT ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 3 , BLOCK , DESCRIPTION ) : NO_CHANGES
+Xcos debug:   propertyUpdated( 3 , BLOCK , NAME ) : SUCCESS
 Xcos trace:   propertyUpdated( 3 , BLOCK , NZCROSS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , NMODE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , EQUATIONS ) : NO_CHANGES
@@ -175,8 +177,27 @@ Xcos trace:   objectUnreferenced( 2 , DIAGRAM ) : 0
 // Check that all the model items are freed
 clear
 Xcos debug:   propertyUpdated( 1 , BLOCK , PARENT_DIAGRAM ) : SUCCESS
+Xcos debug:   propertyUpdated( 2 , DIAGRAM , CHILDREN ) : SUCCESS
+Xcos trace:   propertyUpdated( 1 , BLOCK , LABEL ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 1 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 1 , BLOCK , OUTPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 1 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 1 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 1 , BLOCK , CHILDREN ) : NO_CHANGES
 Xcos info:    objectDeleted( 1 , BLOCK )
 Xcos info:    objectDeleted( 2 , DIAGRAM )
+Xcos trace:   propertyUpdated( 3 , BLOCK , LABEL ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 3 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 3 , BLOCK , OUTPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 3 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 3 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 3 , BLOCK , CHILDREN ) : SUCCESS
+Xcos trace:   propertyUpdated( 4 , BLOCK , LABEL ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , OUTPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , BLOCK , CHILDREN ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 3 , BLOCK , CHILDREN ) : NO_CHANGES
 Xcos info:    objectDeleted( 4 , BLOCK )
 Xcos info:    objectDeleted( 3 , BLOCK )

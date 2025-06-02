@@ -117,6 +117,11 @@ public class SciFileFilter extends FileFilter {
             //If the mask description is filled
             //we use those descriptions given by the user
             this.description = maskdescription;
+            // generate a valid extension in case of a simple mask
+            if (fileMask.matches("\\*\\.[a-z]+"))
+            {
+                this.extensions = new String[]{ fileMask.substring(2) };
+            }
         }
 
         // Create a regexp
@@ -180,11 +185,11 @@ public class SciFileFilter extends FileFilter {
             /* bug 4224 */
             /* On Windows, files are not case sensitive */
             if (isWindows()) {
-                Pattern patternExt = Pattern.compile(mask, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+                Pattern patternExt = Pattern.compile(mask + "$", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
                 Matcher matchExt = patternExt.matcher(pathname.getName());
                 return matchExt.find();
             } else {
-                return pathname.getName().matches(mask);
+                return pathname.getName().matches(mask + "$");
             }
         }
     }

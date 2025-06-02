@@ -16,8 +16,7 @@
 <refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"  xml:id="captions" xml:lang="en">
     <refnamediv>
         <refname>captions</refname>
-        <refpurpose>draw graph captions</refpurpose>
-        <refpurpose><emphasis role="bold">This function is obsolete. Please use <link linkend="legend">legend</link> instead.</emphasis></refpurpose>
+        <refpurpose>draw graph captions. <emphasis role="bold">This function is obsolete. Please use <link linkend="legend">legend</link> instead.</emphasis></refpurpose>
     </refnamediv>
     <refsynopsisdiv>
         <title>Syntax</title>
@@ -197,14 +196,14 @@ hl.fill_mode='on';
                 <link linkend="legend_properties">legend_properties</link>
             </member>
         </simplelist>
-        <refsection>
-            <title>History</title>
-            <revhistory>
-                <revision>
-                    <revnumber>2025.0.0</revnumber>
-                    <revremark>Tagged obsolete and will be removed in 2026.0.0.</revremark>
-                </revision>
-            </revhistory>
-        </refsection>
+    </refsection>
+    <refsection role="history">
+        <title>History</title>
+        <revhistory>
+            <revision>
+                <revnumber>2025.0.0</revnumber>
+                <revremark>Tagged obsolete and will be removed in 2026.0.0.</revremark>
+            </revision>
+        </revhistory>
     </refsection>
 </refentry>

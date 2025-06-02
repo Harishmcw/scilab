@@ -6,7 +6,6 @@
 // =============================================================================
 // <-- NO CHECK ERROR OUTPUT -->
 // <-- ENGLISH IMPOSED -->
-warning('off');
 // Test the compilation of a simple toolbox with tbx_make(module, section)
 // Copying the testing toolbox from the test environment
 function reset_test_module(source, destDir)
@@ -51,11 +50,9 @@ Building help...
 Building the manual file [javaHelp] in TMPDIR\testbox\help\en_US.
 Generate image ./csub6_1.png from Scilab code from file csub6.xml
 Generate image ./csub6_en_US_2.png from Scilab code from file csub6.xml
-Building the manual file [inline] in TMPDIR\testbox\inline\en_US.
 Building the manual file [javaHelp] in TMPDIR\testbox\help\fr_FR.
 Generate image ./csub6_1.png from Scilab code from file csub6.xml
 Generate image ./csub6_fr_FR_2.png from Scilab code from file csub6.xml
-Building the manual file [inline] in TMPDIR\testbox\inline\fr_FR.
 Generating loader.sce...
 Generating unloader.sce...
 Generating cleaner.sce...
@@ -77,7 +74,6 @@ Building help...
 Building the manual file [javaHelp] in TMPDIR\testbox\help\en_US.
 Generate image ./csub6_1.png from Scilab code from file csub6.xml
 Generate image ./csub6_en_US_2.png from Scilab code from file csub6.xml
-Building the manual file [inline] in TMPDIR\testbox\inline\en_US.
 Generating loader.sce...
 Generating unloader.sce...
 Generating cleaner.sce...
@@ -90,7 +86,6 @@ Building help...
 Building the manual file [javaHelp] in TMPDIR\testbox\help\fr_FR.
 Generate image ./csub6_1.png from Scilab code from file csub6.xml
 Generate image ./csub6_fr_FR_2.png from Scilab code from file csub6.xml
-Building the manual file [inline] in TMPDIR\testbox\inline\fr_FR.
 Generating loader.sce...
 Generating unloader.sce...
 Generating cleaner.sce...
@@ -101,6 +96,9 @@ assert_checkfalse(isfile(mytb_dir + "/jar/scilab_en_US_help.jar"));
 // ------------------
 reset_test_module(source, mytb_dir);
 tbx_make(mytb_dir, "localization");
+WARNING: tbx_build_localization (testbox\locales\): 
+WARNING:    - The msgid have been updated in '*.po' files.
+WARNING:    - fr_FR.po : 0 untranslated messages.
 Generating localization
 -- Building for "en_US" --
 -- Building for "fr_FR" --
@@ -115,16 +113,56 @@ assert_checkfalse(isdir(mytb_dir + "/jar"));
 subDirs = mytb_dir + "/src/" + ["c" "java" "fortran"];
 assert_checkfalse(or(isfile(subDirs + "/loader.sce")));
 assert_checkfalse(isfile(mytb_dir + "/sci_gateway/loader_gateway.sce"));
-// Build only gateways
-// -------------------
-//reset_test_module(source, mytb_dir);
-//tbx_make(mytb_dir, "sci_gateway");
-//assert_checktrue(isfile(mytb_dir + "/sci_gateway/loader_gateway.sce"));
-//
-//assert_checkfalse(isfile(mytb_dir + "/macros/lib"));
-//assert_checkfalse(isdir(mytb_dir + "/jar"));
-//subDirs = mytb_dir + "/src/" + ["c" "java" "fortran"];
-//assert_checkfalse(or(isfile(subDirs + "/loader.sce")));
-//subDirs = mytb_dir + "/locales/" + ["en_US" "fr_FR"] + "/LC_MESSAGES/";
-//assert_checkfalse(or(isfile(subDirs + "testbox.mo")));
-//assert_checkfalse(or(isfile(subDirs + "testbox.po")));
+// Build sources and gateways
+// --------------------------
+reset_test_module(source, mytb_dir);
+tbx_make(mytb_dir, ["src" "sci_gateway"]);
+Building sources...
+   Generate a loader file
+   Generate a Makefile
+   Running the Makefile
+   Compilation of csub.c
+   Compilation of csum.c
+   Compilation of multiplybypi.c
+   Building shared library (be patient)
+   Generate a cleaner file
+   Generate a loader file
+   Generate a Makefile
+   Running the Makefile
+   Compilation of fsum.f
+   Building shared library (be patient)
+   Generate a cleaner file
+   Building JAR library org.scilab.contrib.testbox.jar
+   Compiling Java sources in TMPDIR\testbox\src\java
+   Creating JAR archive TMPDIR\testbox\jar\org.scilab.contrib.testbox.jar
+   Create loader script for Java loader.sce
+   Create cleaner script for Java cleaner.sce
+Generating cleaner_src.sce...
+Building gateway...
+   Generate a gateway file
+   Generate a loader file
+   Generate a Makefile
+   Running the makefile
+   Compilation of sci_cerror6.c
+   Compilation of sci_csub6.c
+   Compilation of sci_csum6.c
+   Compilation of sci_foo6.c
+   Compilation of sci_multiplybypi6.c
+   Compilation of testbox_c.cpp
+   Compilation of testbox_c.h
+   Compilation of testbox_c.hxx
+   Building shared library (be patient)
+   Generate a cleaner file
+Generating loader_gateway.sce...
+Generating cleaner_gateway.sce...
+Generating loader.sce...
+Generating unloader.sce...
+Generating cleaner.sce...
+assert_checktrue(isfile(mytb_dir + "/sci_gateway/loader_gateway.sce"));
+assert_checkfalse(isfile(mytb_dir + "/macros/lib"));
+assert_checktrue(isdir(mytb_dir + "/jar"));
+subDirs = mytb_dir + "/src/" + ["c" "java" "fortran"];
+assert_checktrue(or(isfile(subDirs + "/loader.sce")));
+subDirs = mytb_dir + "/locales/" + ["en_US" "fr_FR"] + "/LC_MESSAGES/";
+assert_checkfalse(or(isfile(subDirs + "testbox.mo")));
+assert_checkfalse(or(isfile(subDirs + "testbox.po")));

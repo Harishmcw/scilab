@@ -31,6 +31,37 @@ extern "C"
 #include "isdir.h"
 }
 
+std::wstring var2str(types::InternalType* pIT)
+{
+    types::InternalType* pCall = symbol::Context::getInstance()->get(symbol::Symbol(L"sci2exp"));
+    if (pCall && pCall->isCallable())
+    {
+        std::wostringstream ostr;
+        types::typed_list in = {pIT};
+        types::optional_list opt;
+        types::typed_list out;
+
+        pIT->IncreaseRef();
+        if (pCall->getAs<types::Callable>()->call(in, opt, 1, out) == types::Function::OK)
+        {
+            if (out.size() == 1 && out[0]->isString())
+            {
+                std::wstring strOut(out[0]->getAs<types::String>()->get(0));
+                out[0]->killMe();
+                pIT->DecreaseRef();
+                return strOut;
+            }
+        }
+
+        pIT->toString(ostr);
+        pIT->DecreaseRef();
+        return ostr.str();
+    }
+
+    return L"";
+}
+
+
 bool mustBeEmpty(types::InternalType* x) { return x->isDouble() && x->getAs<types::Double>()->isEmpty(); }
 bool mustBeDouble(types::InternalType* x) { return x->isDouble(); }
 bool mustBeString(types::InternalType* x) { return x->isString(); }
@@ -59,37 +90,40 @@ bool mustBeMacro(types::InternalType* x) { return x->isMacro() || x->isMacroFile
 bool mustBeSparse(types::InternalType* x) { return x->isSparse(); }
 bool mustBeBoolSparse(types::InternalType* x) { return x->isSparseBool(); }
 bool mustBeImplicitList(types::InternalType* x) { return x->isImplicitList(); }
-template<int go>
-bool mustBeHandleType(types::InternalType* x) { return x->isHandle() && hasHandleType(x->getAs<types::GraphicHandle>()->get()[0], go); }
-template<int go>
-bool mustBeUIControlStyle(types::InternalType* x) { return mustBeHandleType<__GO_UICONTROL__>(x) && hasUIControlStyle(x->getAs<types::GraphicHandle>()->get()[0], go); }
+template<int go> bool mustBeHandleType(types::InternalType* x) { return x->isHandle() && hasHandleType(x->getAs<types::GraphicHandle>()->get()[0], go); }
+template<int go> bool mustBeUIControlStyle(types::InternalType* x) { return mustBeHandleType<__GO_UICONTROL__>(x) && hasUIControlStyle(x->getAs<types::GraphicHandle>()->get()[0], go); }
 
 std::map<std::wstring, std::function<bool(types::InternalType*)>> typeValidator = {
-    {L"double", mustBeDouble}, {L"constant", mustBeDouble}, {L"bool", mustBeBool}, {L"boolean", mustBeBool}, {L"string", mustBeString}, {L"int", mustBeInt}, {L"int8", mustBeInt8}, {L"uint8", mustBeUInt8}, {L"int16", mustBeInt16}, {L"uint16", mustBeUInt16}, {L"int32", mustBeInt32}, {L"uint32", mustBeUInt32}, {L"int64", mustBeInt64}, {L"uint64", mustBeUInt64}, {L"poly", mustBePoly}, {L"polynomial", mustBePoly}, {L"list", mustBeList}, {L"tlist", mustBeTList}, {L"mlist", mustBeMList}, {L"pointer", mustBePointer}, {L"handle", mustBeHandle}, {L"struct", mustBeStruct}, {L"st", mustBeStruct}, {L"cell", mustBeCell}, {L"library", mustBeLib}, {L"lib", mustBeLib}, {L"function", mustBeFunction}, {L"builtin", mustBeBuiltin}, {L"gateway", mustBeBuiltin}, {L"macro", mustBeMacro}, {L"sparse", mustBeSparse}, {L"booleansparse", mustBeBoolSparse}, {L"boolsparse", mustBeBoolSparse}, {L"implicitlist", mustBeImplicitList}, {L"range", mustBeImplicitList}, {L"axes", mustBeHandleType<__GO_AXES__>}, {L"axis", mustBeHandleType<__GO_AXIS__>}, {L"champ", mustBeHandleType<__GO_CHAMP__>}, {L"compound", mustBeHandleType<__GO_COMPOUND__>}, {L"fac3d", mustBeHandleType<__GO_FAC3D__>}, {L"fec", mustBeHandleType<__GO_FEC__>}, {L"figure", mustBeHandleType<__GO_FIGURE__>}, {L"grayplot", mustBeHandleType<__GO_GRAYPLOT__>}, {L"label", mustBeHandleType<__GO_LABEL__>}, {L"legend", mustBeHandleType<__GO_LEGEND__>}, {L"matplot", mustBeHandleType<__GO_MATPLOT__>}, {L"plot3d", mustBeHandleType<__GO_PLOT3D__>}, {L"polyline", mustBeHandleType<__GO_POLYLINE__>}, {L"rect", mustBeHandleType<__GO_RECTANGLE__>}, {L"segs", mustBeHandleType<__GO_SEGS__>}, /*{L"text", mustBeHandleType<__GO_TEXT__>},*/
-    {L"uicontrol", mustBeHandleType<__GO_UICONTROL__>},
-    {L"uimenu", mustBeHandleType<__GO_UIMENU__>},
-    {L"checkbox", mustBeUIControlStyle<__GO_UI_CHECKBOX__>},
-    {L"edit", mustBeUIControlStyle<__GO_UI_EDIT__>},
-    {L"spinner", mustBeUIControlStyle<__GO_UI_SPINNER__>},
-    {L"frame", mustBeUIControlStyle<__GO_UI_FRAME__>},
-    {L"image", mustBeUIControlStyle<__GO_UI_IMAGE__>},
-    {L"listbox", mustBeUIControlStyle<__GO_UI_LISTBOX__>},
-    {L"popupmenu", mustBeUIControlStyle<__GO_UI_POPUPMENU__>},
-    {L"pushbutton", mustBeUIControlStyle<__GO_UI_PUSHBUTTON__>},
-    {L"radiobutton", mustBeUIControlStyle<__GO_UI_RADIOBUTTON__>},
-    {L"slider", mustBeUIControlStyle<__GO_UI_SLIDER__>},
-    {L"text", mustBeUIControlStyle<__GO_UI_TEXT__>},
-    {L"layer", mustBeUIControlStyle<__GO_UI_LAYER__>},
-    {L"tab", mustBeUIControlStyle<__GO_UI_TAB__>}};
+    {L"empty", mustBeEmpty}, {L"double", mustBeDouble}, {L"constant", mustBeDouble}, {L"bool", mustBeBool}, {L"boolean", mustBeBool}, {L"string", mustBeString}, {L"int", mustBeInt},
+    {L"int8", mustBeInt8}, {L"uint8", mustBeUInt8}, {L"int16", mustBeInt16}, {L"uint16", mustBeUInt16}, {L"int32", mustBeInt32}, {L"uint32", mustBeUInt32},
+    {L"int64", mustBeInt64}, {L"uint64", mustBeUInt64}, {L"poly", mustBePoly}, {L"polynomial", mustBePoly}, {L"list", mustBeList}, {L"tlist", mustBeTList},
+    {L"mlist", mustBeMList}, {L"pointer", mustBePointer}, {L"handle", mustBeHandle}, {L"struct", mustBeStruct}, {L"st", mustBeStruct}, {L"cell", mustBeCell},
+    {L"library", mustBeLib}, {L"lib", mustBeLib}, {L"function", mustBeFunction}, {L"builtin", mustBeBuiltin}, {L"gateway", mustBeBuiltin}, {L"macro", mustBeMacro},
+    {L"sparse", mustBeSparse}, {L"booleansparse", mustBeBoolSparse}, {L"boolsparse", mustBeBoolSparse}, {L"implicitlist", mustBeImplicitList}, {L"range", mustBeImplicitList},
+    {L"axes", mustBeHandleType<__GO_AXES__>}, {L"axis", mustBeHandleType<__GO_AXIS__>}, {L"champ", mustBeHandleType<__GO_CHAMP__>}, {L"compound", mustBeHandleType<__GO_COMPOUND__>},
+    {L"fac3d", mustBeHandleType<__GO_FAC3D__>}, {L"fec", mustBeHandleType<__GO_FEC__>}, {L"figure", mustBeHandleType<__GO_FIGURE__>},  {L"grayplot", mustBeHandleType<__GO_GRAYPLOT__>},
+    {L"label", mustBeHandleType<__GO_LABEL__>}, {L"legend", mustBeHandleType<__GO_LEGEND__>}, {L"matplot", mustBeHandleType<__GO_MATPLOT__>}, {L"plot3d", mustBeHandleType<__GO_PLOT3D__>},
+    {L"polyline", mustBeHandleType<__GO_POLYLINE__>}, {L"rect", mustBeHandleType<__GO_RECTANGLE__>}, {L"segs", mustBeHandleType<__GO_SEGS__>}, /*{L"text", mustBeHandleType<__GO_TEXT__>},*/
+    {L"uicontrol", mustBeHandleType<__GO_UICONTROL__>}, {L"uimenu", mustBeHandleType<__GO_UIMENU__>},
+    {L"checkbox", mustBeUIControlStyle<__GO_UI_CHECKBOX__>}, {L"edit", mustBeUIControlStyle<__GO_UI_EDIT__>}, {L"spinner", mustBeUIControlStyle<__GO_UI_SPINNER__>},
+    {L"frame", mustBeUIControlStyle<__GO_UI_FRAME__>}, {L"image", mustBeUIControlStyle<__GO_UI_IMAGE__>}, {L"listbox", mustBeUIControlStyle<__GO_UI_LISTBOX__>},
+    {L"popupmenu", mustBeUIControlStyle<__GO_UI_POPUPMENU__>}, {L"pushbutton", mustBeUIControlStyle<__GO_UI_PUSHBUTTON__>}, {L"radiobutton", mustBeUIControlStyle<__GO_UI_RADIOBUTTON__>},
+    {L"slider", mustBeUIControlStyle<__GO_UI_SLIDER__>}, {L"text", mustBeUIControlStyle<__GO_UI_TEXT__>}, {L"layer", mustBeUIControlStyle<__GO_UI_LAYER__>},
+    {L"tab", mustBeUIControlStyle<__GO_UI_TAB__>}
+};
 
 static types::InternalType* callComparison(std::function<types::InternalType*(types::InternalType*, types::InternalType*)> cmp, ast::OpExp::Oper oper, types::InternalType* x, types::InternalType* y)
 {
     types::InternalType* pIT = cmp(x, y);
     if (pIT == nullptr)
     {
+        x->IncreaseRef();
+        y->IncreaseRef();
         types::typed_list in = {x, y};
         types::typed_list out;
         types::Function::ReturnValue ret = Overload::generateNameAndCall(Overload::getNameFromOper(oper), in, 1, out, true);
+        x->DecreaseRef();
+        y->DecreaseRef();
         if (ret == types::Function::ReturnValue::OK)
         {
             return out[0];
@@ -104,9 +138,13 @@ static types::InternalType* callComparison(std::function<types::InternalType*(ty
     types::InternalType* pIT = cmp(x, y, operstr);
     if (pIT == nullptr)
     {
+        x->IncreaseRef();
+        y->IncreaseRef();
         types::typed_list in = {x, y};
         types::typed_list out;
         types::Function::ReturnValue ret = Overload::generateNameAndCall(Overload::getNameFromOper(oper), in, 1, out, true);
+        x->DecreaseRef();
+        y->DecreaseRef();
         if (ret == types::Function::ReturnValue::OK)
         {
             return out[0];
@@ -114,6 +152,20 @@ static types::InternalType* callComparison(std::function<types::InternalType*(ty
     }
 
     return pIT;
+}
+
+static bool callIsFunction(const wchar_t* name, types::typed_list& x)
+{
+    types::typed_list in = {x[0]};
+    types::typed_list out;
+    if (Overload::call(name, in, 1, out) != types::Function::OK)
+    {
+        return false;
+    }
+
+    bool bIsTrue = out[0]->getAs<types::Bool>()->isTrue();
+    out[0]->killMe();
+    return bIsTrue;
 }
 
 template<class T_OUT, class T_IN>
@@ -126,21 +178,6 @@ types::InternalType* convertNum(types::InternalType* val)
     for (int i = 0; i < in->getSize(); ++i)
     {
         pout[i] = static_cast<typename T_OUT::type>(pin[i]);
-    }
-
-    return out;
-}
-
-template<class T_IN>
-types::InternalType* convertBool(types::InternalType* val)
-{
-    T_IN* in = val->getAs<T_IN>();
-    types::Bool* out = new types::Bool(in->getDims(), in->getDimsArray());
-    int* pout = out->get();
-    typename T_IN::type* pin = in->get();
-    for (int i = 0; i < in->getSize(); ++i)
-    {
-        pout[i] = pin[i] == 0 ? 0 : 1;
     }
 
     return out;
@@ -274,7 +311,7 @@ types::InternalType* toBool(types::InternalType* val, const std::wstring& name)
     }
 }
 
-template<class T>
+template <class T>
 types::String* toStringNum(T* in)
 {
     types::String* s = new types::String(in->getDims(), in->getDimsArray());
@@ -387,114 +424,102 @@ std::map<std::wstring, std::function<types::InternalType*(types::InternalType*, 
     {L"uint64", toInt<types::UInt64>},
     {L"bool", toBool},
     {L"boolean", toBool},
-    {L"string", toString}};
+    {L"string", toString}
+};
 
-std::function<types::InternalType*(types::InternalType*, const std::wstring& name)> getTypeConvertor(const std::wstring& name)
+
+bool andBool(types::InternalType* pIT)
 {
-    if (typeConvertors.find(name) == typeConvertors.end())
+    if (pIT == nullptr)
     {
-        return nullptr;
+        return false;
     }
 
-    return typeConvertors[name];
-}
-
-bool andBool(types::InternalType* ret)
+    bool iRet = true;
+    if(pIT->isBool())
     {
-    if (ret && ret->isBool())
-    {
-        types::Bool* b = ret->getAs<types::Bool>();
+        types::Bool* b = pIT->getAs<types::Bool>();
         for (int i = 0; i < b->getSize(); ++i)
         {
             if (b->get()[i] == 0)
             {
-                return false;
+                iRet = false;
+                break;
             }
         }
     }
 
-    return true;
+    pIT->killMe();
+    return iRet;
 }
 
-bool orBool(types::InternalType* ret)
+bool orBool(types::InternalType* pIT)
 {
-    if (ret && ret->isBool())
+    if (pIT == nullptr)
     {
-        types::Bool* b = ret->getAs<types::Bool>();
+        return false;
+    }
+
+    int iRet = false;
+    if(pIT->isBool())
+    {
+        types::Bool* b = pIT->getAs<types::Bool>();
         for (int i = 0; i < b->getSize(); ++i)
         {
             if (b->get()[i] == 1)
             {
-                return true;
+                iRet = true;
+                break;
             }
         }
     }
 
-    return false;
+    pIT->killMe();
+    return iRet;
 }
 
-int mustBePositive(types::typed_list& x)
+bool mustBePositive(types::typed_list& x)
 {
-    types::InternalType* tmp2 = callComparison(GenericGreater, ast::OpExp::Oper::gt, x[0], new types::Double(0));
-    if (tmp2)
+    types::Double* pDbl = new types::Double(0);
+    types::InternalType* pComp = callComparison(GenericGreater, ast::OpExp::Oper::gt, x[0], pDbl);
+    pDbl->killMe();
+    return andBool(pComp);
+}
+
+bool mustBeNonpositive(types::typed_list& x)
+{
+    types::Double* pDbl = new types::Double(0);
+    types::InternalType* pComp = callComparison(GenericLessEqual, ast::OpExp::Oper::le, x[0], pDbl);
+    pDbl->killMe();
+    return andBool(pComp);
+}
+
+bool mustBeNonnegative(types::typed_list& x)
+{
+    types::Double* pDbl = new types::Double(0);
+    types::InternalType* pComp = callComparison(GenericGreaterEqual, ast::OpExp::Oper::ge, x[0], pDbl);
+    pDbl->killMe();
+    return andBool(pComp);
+}
+
+bool mustBeNegative(types::typed_list& x)
+{
+    types::Double* pDbl = new types::Double(0);
+    types::InternalType* pComp = callComparison(GenericLess, ast::OpExp::Oper::le, x[0], pDbl);
+    pDbl->killMe();
+    return andBool(pComp);
+}
+
+bool mustBeNumeric(types::typed_list& x)
+{
+    return x[0]->isDouble() || x[0]->isInt();
+}
+
+bool mustBeFinite(types::typed_list& x)
+{
+    if (mustBeNumeric(x) == false)
     {
-        bool res = andBool(tmp2);
-        tmp2->killMe();
-        return res ? 0 : 1;
-    }
-
-    return 1;
-}
-
-int mustBeNonpositive(types::typed_list& x)
-{
-    types::InternalType* tmp2 = callComparison(GenericLessEqual, ast::OpExp::Oper::le, L"<=", x[0], new types::Double(0));
-    if (tmp2)
-    {
-        bool res = andBool(tmp2);
-        tmp2->killMe();
-        return res ? 0 : 1;
-    }
-
-    return 1;
-}
-
-int mustBeNonnegative(types::typed_list& x)
-{
-    types::InternalType* tmp2 = callComparison(GenericGreaterEqual, ast::OpExp::Oper::ge, x[0], new types::Double(0));
-    if (tmp2)
-    {
-        bool res = andBool(tmp2);
-        tmp2->killMe();
-        return res ? 0 : 1;
-    }
-
-    return 1;
-}
-
-int mustBeNegative(types::typed_list& x)
-{
-    types::InternalType* tmp2 = callComparison(GenericLess, ast::OpExp::Oper::le, L"<", x[0], new types::Double(0));
-    if (tmp2)
-    {
-        bool res = andBool(tmp2);
-        tmp2->killMe();
-        return res ? 0 : 1;
-    }
-
-    return 1;
-}
-
-int mustBeNumeric(types::typed_list& x)
-{
-    return x[0]->isDouble() || x[0]->isInt() ? 0 : 1;
-}
-
-int mustBeFinite(types::typed_list& x)
-{
-    if (mustBeNumeric(x) != 0)
-    {
-        return 1;
+        return false;
     }
 
     if (x[0]->isDouble())
@@ -504,18 +529,19 @@ int mustBeFinite(types::typed_list& x)
         {
             if (std::isfinite(p[i]) == false)
             {
-                return 1;
+                return false;
             }
         }
     }
-    return 0;
+
+    return true;
 }
 
-int mustBeNonNan(types::typed_list& x)
+bool mustBeNonNan(types::typed_list& x)
 {
-    if (mustBeNumeric(x) != 0)
+    if (mustBeNumeric(x) == false)
     {
-        return 1;
+        return callIsFunction(L"isnan", x) == false;
     }
 
     if (x[0]->isDouble())
@@ -525,61 +551,55 @@ int mustBeNonNan(types::typed_list& x)
         {
             if (std::isnan(p[i]))
             {
-                return 1;
+                return false;
             }
         }
     }
-    return 0;
+
+    return true;
 }
 
-int mustBeNonzero(types::typed_list& x)
+bool mustBeNonzero(types::typed_list& x)
 {
-    types::Double* tmp = new types::Double(0);
-    types::InternalType* tmp2 = GenericComparisonNonEqual(x[0], tmp);
-    tmp->killMe();
-    if (tmp2)
-    {
-        bool res = andBool(tmp2);
-        tmp2->killMe();
-        return res ? 0 : 1;
-    }
-
-    return 1;
+    types::Double* pDbl = new types::Double(0);
+    types::InternalType* pComp = callComparison(GenericComparisonNonEqual, ast::OpExp::Oper::ne, x[0], pDbl);
+    pDbl->killMe();
+    return andBool(pComp);
 }
 
-int mustBeNonsparse(types::typed_list& x)
+bool mustBeNonsparse(types::typed_list& x)
 {
-    return x[0]->isSparse() ? 1 : 0;
+    return x[0]->isSparse() == false;
 }
 
-static int isComplex(const double* val, size_t size, double eps)
+static bool isReal(const double* val, size_t size, double eps)
 {
     for (size_t i = 0; i < size; ++i)
     {
         if (abs(val[i]) > eps)
         {
-            return 1;
+            return false;
         }
     }
 
-    return 0;
+    return true;
 }
 
-int mustBeReal(types::typed_list& x)
+bool mustBeReal(types::typed_list& x)
 {
     if (x[0]->isDouble() || x[0]->isPoly() || x[0]->isSparse())
     {
         if (x[0]->isDouble() && x[0]->getAs<types::Double>()->isComplex())
         {
             types::Double* d = x[0]->getAs<types::Double>();
-            return isComplex(d->getImg(), d->getSize(), x.size() > 1 ? x[1]->getAs<types::Double>()->get()[0] : 0);
+            return isReal(d->getImg(), d->getSize(), x.size() > 1 ? x[1]->getAs<types::Double>()->get()[0] : 0);
         }
 
         if (x[0]->isPoly() && x[0]->getAs<types::Polynom>()->isComplex())
         {
             types::Polynom* p = x[0]->getAs<types::Polynom>();
             types::Double* d = p->getCoef();
-            int ret = isComplex(d->getImg(), d->getSize(), x.size() > 1 ? x[1]->getAs<types::Double>()->get()[0] : 0);
+            int ret = isReal(d->getImg(), d->getSize(), x.size() > 1 ? x[1]->getAs<types::Double>()->get()[0] : 0);
             d->killMe();
             return ret;
         }
@@ -592,18 +612,18 @@ int mustBeReal(types::typed_list& x)
             std::vector<double> NonZeroI(nonZeros);
             sp->outputValues(NonZeroR.data(), NonZeroI.data());
 
-            return isComplex(NonZeroI.data(), nonZeros, x.size() > 1 ? x[1]->getAs<types::Double>()->get()[0] : 0);
+            return isReal(NonZeroI.data(), nonZeros, x.size() > 1 ? x[1]->getAs<types::Double>()->get()[0] : 0);
         }
     }
 
-    return 0;
+    return true;
 }
 
-int mustBeInteger(types::typed_list& x)
+bool mustBeInteger(types::typed_list& x)
 {
-    if (mustBeNumeric(x) != 0)
+    if (mustBeNumeric(x) == false)
     {
-        return 1;
+        return false;
     }
 
     if (x[0]->isDouble())
@@ -613,15 +633,15 @@ int mustBeInteger(types::typed_list& x)
         {
             if (floor(p[i]) != p[i])
             {
-                return 1;
+                return false;
             }
         }
     }
 
-    return 0;
+    return true;
 }
 
-int mustBeMember(types::typed_list& x)
+bool mustBeMember(types::typed_list& x)
 {
     types::InternalType* tmp = nullptr;
     if (x[1]->isCell())
@@ -630,92 +650,65 @@ int mustBeMember(types::typed_list& x)
         types::Bool* tmp2 = new types::Bool(1, ce->getSize());
         for (int i = 0; i < ce->getSize(); ++i)
         {
-            types::InternalType* tmp3 = GenericComparisonEqual(x[0], ce->get(i));
-            bool res = andBool(tmp3);
-            tmp2->set(i, res);
-            tmp3->killMe();
+            tmp2->set(i, andBool(GenericComparisonEqual(x[0], ce->get(i))) ? 1 : 0);
         }
 
         tmp = tmp2;
     }
     else
     {
-        tmp = GenericComparisonEqual(x[0], x[1]);
+        types::InternalType* x1 = x[1];
+        bool killMe = false;
+        if (x[1]->isImplicitList())
+        {
+            types::ImplicitList* pIL = x[1]->getAs<types::ImplicitList>();
+            if (pIL->isComputable())
+            {
+                x1 = pIL->extractFullMatrix();
+                killMe = true;
+            }
+        }
+        tmp = GenericComparisonEqual(x[0], x1);
+
+        if (killMe)
+        {
+            x1->killMe();
+        }
     }
 
-    if (tmp)
-    {
-        bool res = orBool(tmp);
-        tmp->killMe();
-        return res ? 0 : 1;
-    }
-
-    return 1;
+    return orBool(tmp);
 }
 
-int mustBeGreaterThan(types::typed_list& x)
+bool mustBeGreaterThan(types::typed_list& x)
 {
-    types::InternalType* tmp = callComparison(GenericGreater, ast::OpExp::Oper::gt, x[0], x[1]);
-    if (tmp)
-    {
-        bool res = andBool(tmp);
-        tmp->killMe();
-        return res ? 0 : 1;
-    }
-
-    return 1;
+    return andBool(callComparison(GenericGreater, ast::OpExp::Oper::gt, x[0], x[1]));
 }
 
-int mustBeGreaterThanOrEqual(types::typed_list& x)
+bool mustBeGreaterThanOrEqual(types::typed_list& x)
 {
-    types::InternalType* tmp = callComparison(GenericGreaterEqual, ast::OpExp::Oper::ge, x[0], x[1]);
-    if (tmp)
-    {
-        bool res = andBool(tmp);
-        tmp->killMe();
-        return res ? 0 : 1;
-    }
-
-    return 1;
+    return andBool(callComparison(GenericGreaterEqual, ast::OpExp::Oper::ge, x[0], x[1]));
 }
 
-int mustBeLessThan(types::typed_list& x)
+bool mustBeLessThan(types::typed_list& x)
 {
-    types::InternalType* tmp = callComparison(GenericLess, ast::OpExp::Oper::lt, L"<", x[0], x[1]);
-    if (tmp)
-    {
-        bool res = andBool(tmp);
-        tmp->killMe();
-        return res ? 0 : 1;
-    }
-
-    return 1;
+    return andBool(callComparison(GenericLess, ast::OpExp::Oper::lt, x[0], x[1]));
 }
 
-int mustBeLessThanOrEqual(types::typed_list& x)
+bool mustBeLessThanOrEqual(types::typed_list& x)
 {
-    types::InternalType* tmp = callComparison(GenericLessEqual, ast::OpExp::Oper::le, L"<=", x[0], x[1]);
-    if (tmp)
-    {
-        bool res = andBool(tmp);
-        tmp->killMe();
-        return res ? 0 : 1;
-    }
-
-    return 1;
+    return andBool(callComparison(GenericLessEqual, ast::OpExp::Oper::le, x[0], x[1]));
 }
 
-int mustBeA(types::typed_list& x)
+bool mustBeA(types::typed_list& x)
 {
     types::String* types = x[1]->getAs<types::String>();
-
     for (int i = 0; i < types->getSize(); ++i)
     {
         if (typeValidator.find(types->get()[i]) != typeValidator.end())
         {
             if (typeValidator[types->get()[i]](x[0]))
             {
-                return 0;
+                return true;
             }
         }
         else
@@ -733,95 +726,112 @@ int mustBeA(types::typed_list& x)
 
             if (type == types->get()[i])
             {
-                return 0;
+                return true;
             }
         }
     }
 
-    return 1;
+    return false;
 }
 
-int mustBeNumericOrLogical(types::typed_list& x)
+bool mustBeNumericOrLogical(types::typed_list& x)
 {
-    return (mustBeNumeric(x) == 0 || x[0]->isBool()) ? 0 : 1;
+    return mustBeNumeric(x) || x[0]->isBool();
 }
 
-int mustBeNonempty(types::typed_list& x)
+bool mustBeNonempty(types::typed_list& x)
 {
-    return (x[0]->isDouble() && x[0]->getAs<types::Double>()->isEmpty()) ? 1 : 0;
+    return (x[0]->isDouble() && x[0]->getAs<types::Double>()->isEmpty()) == false;
 }
 
-int mustBeScalarOrEmpty(types::typed_list& x)
+bool mustBeScalar(types::typed_list& x)
 {
-    return (x[0]->isGenericType() && (x[0]->getAs<types::GenericType>()->getSize() == 0 || x[0]->getAs<types::GenericType>()->isScalar())) ? 0 : 1;
+    if(x[0]->isGenericType() && x[0]->getAs<types::GenericType>()->isScalar())
+    {
+        return true;
+    }
+
+    return callIsFunction(L"isscalar", x);
 }
 
-int mustBeVector(types::typed_list& x)
+bool mustBeScalarOrEmpty(types::typed_list& x)
 {
-    return (x[0]->isGenericType() && x[0]->getAs<types::GenericType>()->isVector()) ? 0 : 1;
+    if(x[0]->isGenericType() && (x[0]->getAs<types::GenericType>()->isScalar() || x[0]->getAs<types::GenericType>()->getSize() == 0))
+    {
+        return true;
+    }
+
+    return callIsFunction(L"isscalar", x) || callIsFunction(L"isempty", x);
 }
 
-int mustBeSquare(types::typed_list& x)
+bool mustBeVector(types::typed_list& x)
+{
+    return x[0]->isGenericType() && x[0]->getAs<types::GenericType>()->isVector();
+}
+
+bool mustBeRow(types::typed_list& x)
+{
+    return x[0]->isGenericType() && x[0]->getAs<types::GenericType>()->getDims() == 2 && x[0]->getAs<types::GenericType>()->getDimsArray()[0] == 1;
+}
+
+bool mustBeColumn(types::typed_list& x)
+{
+    return x[0]->isGenericType() && x[0]->getAs<types::GenericType>()->getDims() == 2 && x[0]->getAs<types::GenericType>()->getDimsArray()[1] == 1;
+}
+
+bool mustBeSquare(types::typed_list& x)
 {
     if (x[0]->isGenericType() == false)
     {
-        return 1;
+        return false;
     }
 
     types::GenericType* gt = x[0]->getAs<types::GenericType>();
-
     if (gt->isDouble() && gt->getAs<types::Double>()->isEmpty())
     {
-        return 1;
+        return false;
     }
 
-    if (gt->getDims() != 2)
+    if (gt->getDims() != 2 || gt->getRows() != gt->getCols())
     {
-        return 1;
+        return false;
     }
 
-    int* dims = gt->getDimsArray();
-    int ref = dims[0];
-    for (int i = 1; i < gt->getDims(); ++i)
-    {
-        if (dims[i] < 1 || dims[i] != ref) //-1 0
-        {
-            return 1;
-        }
-    }
-
-    return 0;
+    return true;
 }
 
-int mustBeInRange(types::typed_list& x)
+bool mustBeInRange(types::typed_list& x)
 {
-#define checkFunc(name) [](types::InternalType* x1, types::InternalType* x2) { return name(x1, x2); }
+    #define checkFunc(name, op) [](types::InternalType* x1, types::InternalType* x2) { \
+        return callComparison(name, op, x1, x2); \
+    }
+
     typedef std::function<types::InternalType*(types::InternalType*, types::InternalType*)> checker;
-    checker checkLeft = checkFunc(GenericGreaterEqual);
-    checker checkRight = checkFunc(GenericLessEqual);
+    checker checkLeft = checkFunc(GenericGreaterEqual, ast::OpExp::Oper::ge);
+    checker checkRight = checkFunc(GenericLessEqual, ast::OpExp::Oper::le);
 
     if (x.size() == 4)
     {
         std::wstring bounds = x[3]->getAs<types::String>()->get()[0];
         if (bounds == L"exclusive")
         {
-            checkLeft = checkFunc(GenericGreater);
-            checkRight = checkFunc(GenericLess);
+            checkLeft = checkFunc(GenericGreater, ast::OpExp::Oper::gt);
+            checkRight = checkFunc(GenericLess, ast::OpExp::Oper::lt);
         }
         else if (bounds == L"exclude-lower")
         {
-            checkLeft = checkFunc(GenericGreater);
+            checkLeft = checkFunc(GenericGreater, ast::OpExp::Oper::gt);
         }
         else if (bounds == L"exclude-upper")
         {
-            checkRight = checkFunc(GenericLess);
+            checkRight = checkFunc(GenericLess, ast::OpExp::Oper::lt);
         }
     }
 
-    return andBool(checkLeft(x[0], x[1])) && andBool(checkRight(x[0], x[2])) ? 0 : 1;
+    return andBool(checkLeft(x[0], x[1])) && andBool(checkRight(x[0], x[2]));
 }
 
-int mustBeFile(types::typed_list& x)
+bool mustBeFile(types::typed_list& x)
 {
     if (x[0]->isString())
     {
@@ -829,18 +839,18 @@ int mustBeFile(types::typed_list& x)
         wchar_t* e = expandPathVariableW(f);
         if (e == nullptr)
         {
-            return 1;
+            return false;
         }
 
         std::wstring exp(e);
         FREE(e);
-        return (isdirW(exp.data()) == false && FileExistW(exp.data())) ? 0 : 1;
+        return isdirW(exp.data()) == false && FileExistW(exp.data());
     }
 
-    return 1;
+    return false;
 }
 
-int mustBeFolder(types::typed_list& x)
+bool mustBeFolder(types::typed_list& x)
 {
     if (x[0]->isString())
     {
@@ -848,51 +858,51 @@ int mustBeFolder(types::typed_list& x)
         wchar_t* e = expandPathVariableW(f);
         if (e == nullptr)
         {
-            return 1;
+            return false;
         }
 
         std::wstring exp(e);
         FREE(e);
-        return isdirW(exp.data()) ? 0 : 1;
+        return isdirW(exp.data());
     }
 
-    return 1;
+    return false;
 }
 
-int mustBeNonzeroLengthText(types::typed_list& x)
+bool mustBeNonzeroLengthText(types::typed_list& x)
 {
     if (x[0]->isString() && x[0]->getAs<types::String>()->isScalar())
     {
-        return wcslen(x[0]->getAs<types::String>()->get()[0]) > 0 ? 0 : 1;
+        return wcslen(x[0]->getAs<types::String>()->get()[0]) > 0;
     }
 
-    return 1;
+    return false;
 }
 
-int mustBeValidVariableName(types::typed_list& x)
+bool mustBeValidVariableName(types::typed_list& x)
 {
     if (x[0]->isString() && x[0]->getAs<types::String>()->isScalar())
     {
-        return symbol::Context::getInstance()->isValidVariableName(x[0]->getAs<types::String>()->get()[0]) ? 0 : 1;
+        return symbol::Context::getInstance()->isValidVariableName(x[0]->getAs<types::String>()->get()[0]);
     }
 
-    return 1;
+    return false;
 }
 
-int mustBeEqualDims(types::typed_list& x)
+bool mustBeEqualDims(types::typed_list& x)
 {
     types::typed_list in1 = {x[0]};
     types::typed_list out1;
     if (Overload::call(L"size", in1, 1, out1) != types::Function::OK)
     {
-        return 1;
+        return false;
     }
 
     types::typed_list in2 = {x[1]};
     types::typed_list out2;
     if (Overload::call(L"size", in2, 1, out2) != types::Function::OK)
     {
-        return 1;
+        return false;
     }
 
     types::Double* p1 = out1[0]->getAs<types::Double>();
@@ -921,7 +931,7 @@ int mustBeEqualDims(types::typed_list& x)
         {
             if (dims1.size() < ref[i] || dims2.size() < ref[i])
             {
-                return 1;
+                return false;
             }
         }
     }
@@ -929,7 +939,7 @@ int mustBeEqualDims(types::typed_list& x)
     {
         if (dims1.size() != dims2.size())
         {
-            return 1;
+            return false;
         }
     }
 
@@ -939,7 +949,7 @@ int mustBeEqualDims(types::typed_list& x)
         {
             if (dims1[ref[i] - 1] != dims2[ref[i] - 1])
             {
-                return 1;
+                return false;
             }
         }
     }
@@ -949,53 +959,56 @@ int mustBeEqualDims(types::typed_list& x)
         {
             if (dims1[i] != dims2[i])
             {
-                return 1;
+                return false;
             }
         }
     }
 
-    return 0;
+    return true;
 }
 
-int mustBeSameType(types::typed_list& x)
+bool mustBeSameType(types::typed_list& x)
 {
     if (x[0]->isInt() && x[1]->isInt())
     {
-        return 0;
+        return true;
     }
 
-    return (x[0]->getType() == x[1]->getType()) ? 0 : 1;
+    return x[0]->getType() == x[1]->getType();
 }
 
-int mustBeEqualDimsOrScalar(types::typed_list& x)
+bool mustBeEqualDimsOrEmpty(types::typed_list& x)
 {
-    int size = static_cast<int>(x.size());
-
-    for (int i = 0; i < size - 1; ++i)
+    if(mustBeEqualDims(x))
     {
-        for (int j = i + 1; j < size; ++j)
-        {
-            // if tested is scilar => OK
-            if (x[i]->getAs<types::GenericType>()->isScalar())
-            {
-                continue;
-            }
-
-            // if ref is scalar => OK
-            if (x[j]->getAs<types::GenericType>()->isScalar())
-            {
-                continue;
-            }
-
-            types::typed_list tl = {x[i], x[j]};
-            if (mustBeEqualDims(tl) != 0)
-            {
-                return j + 1;
-            }
-        }
+        return true;
     }
 
-    return 0;
+    types::typed_list in1 = {x[0]};
+    if(callIsFunction(L"isempty", in1))
+    {
+        return true;
+    }
+
+    types::typed_list in2 = {x[1]};
+    return callIsFunction(L"isempty", in2);
+}
+
+bool mustBeEqualDimsOrScalar(types::typed_list& x)
+{
+    if(mustBeEqualDims(x))
+    {
+        return true;
+    }
+
+    types::typed_list in1 = {x[0]};
+    if(callIsFunction(L"isscalar", in1))
+    {
+        return true;
+    }
+
+    types::typed_list in2 = {x[1]};
+    return callIsFunction(L"isscalar", in2);
 }
 
 std::map<std::wstring, std::tuple<std::function<int(types::typed_list&)>, std::vector<int>>> functionValidators = {
@@ -1018,8 +1031,11 @@ std::map<std::wstring, std::tuple<std::function<int(types::typed_list&)>, std::v
     {L"mustBeNumericOrLogical", {mustBeNumericOrLogical, {1}}},
     {L"mustBeNumericOrBoolean", {mustBeNumericOrLogical, {1}}},
     {L"mustBeNonempty", {mustBeNonempty, {1}}},
+    {L"mustBeScalar", {mustBeScalar, {1}}},
     {L"mustBeScalarOrEmpty", {mustBeScalarOrEmpty, {1}}},
     {L"mustBeVector", {mustBeVector, {1}}},
+    {L"mustBeRow", {mustBeRow, {1}}},
+    {L"mustBeColumn", {mustBeColumn, {1}}},
     {L"mustBeSquare", {mustBeSquare, {1}}},
     {L"mustBeMember", {mustBeMember, {2}}},
     {L"mustBeInRange", {mustBeInRange, {3, 4}}},
@@ -1029,17 +1045,9 @@ std::map<std::wstring, std::tuple<std::function<int(types::typed_list&)>, std::v
     {L"mustBeValidVariableName", {mustBeValidVariableName, {1}}},
     {L"mustBeEqualDims", {mustBeEqualDims, {2, 3}}},
     {L"mustBeSameType", {mustBeSameType, {2}}},
-    {L"mustBeEqualDimsOrScalar", {mustBeEqualDimsOrScalar, {-1}}}};
-
-std::tuple<std::function<int(types::typed_list&)>, std::vector<int>> getFunctionValidator(const std::wstring& name)
-{
-    if (functionValidators.find(name) == functionValidators.end())
-    {
-        return {nullptr, {0}};
-    }
-
-    return functionValidators[name];
-}
+    {L"mustBeEqualDimsOrEmpty", {mustBeEqualDimsOrEmpty, {-1}}},
+    {L"mustBeEqualDimsOrScalar", {mustBeEqualDimsOrScalar, {-1}}}
+};
 
 std::map<std::wstring, std::tuple<std::string, int>> errorValidators = {
     {L"mustBePositive", {"%s: Wrong value for input argument #%d: Positive numbers expected.\n", 2}},
@@ -1062,8 +1070,11 @@ std::map<std::wstring, std::tuple<std::string, int>> errorValidators = {
     {L"mustBeNumericOrLogical", {"%s: Wrong type for input argument #%d: Must be numeric values or boolean.\n", 2}},
     {L"mustBeNumericOrBoolean", {"%s: Wrong type for input argument #%d: Must be numeric values or boolean.\n", 2}},
     {L"mustBeNonempty", {"%s: Wrong type for input argument #%d: Must not be empty.\n", 2}},
+    {L"mustBeScalar", {"%s: Wrong type for input argument #%d: Must be a scalar.\n", 2}},
     {L"mustBeScalarOrEmpty", {"%s: Wrong type for input argument #%d: Must be a scalar or empty.\n", 2}},
     {L"mustBeVector", {"%s: Wrong type for input argument #%d: Must be a vector.\n", 2}},
+    {L"mustBeRow", {"%s: Wrong type for input argument #%d: Must be a row vector.\n", 2}},
+    {L"mustBeColumn", {"%s: Wrong type for input argument #%d: Must be a column vector.\n", 2}},
     {L"mustBeSquare", {"%s: Wrong type for input argument #%d: Must be a square matrix.\n", 2}},
     {L"mustBeMember", {"%s: Wrong type for input argument #%d: Must be member of %s.\n", 3}},
     {L"mustBeInRange", {"%s: Wrong value for input argument #%d: Must be in range [%s, %s].\n", 4}},
@@ -1073,31 +1084,25 @@ std::map<std::wstring, std::tuple<std::string, int>> errorValidators = {
     {L"mustBeValidVariableName", {"%s: Wrong type for input argument #%d: Must be a valid variable name.\n", 2}},
     {L"mustBeEqualDims", {"%s: Wrong size for input argument #%d: Must be of the same dimensions of #%s.\n", 3}},
     {L"mustBeSameType", {"%s: Wrong type for input argument #%d: Must be same type of #%s.\n", 3}},
+    {L"mustBeEqualDimsOrEmpty", {"%s: Wrong size for input argument #%d: Must be of the same dimensions of #%s or empty.\n", -3}},
     {L"mustBeEqualDimsOrScalar", {"%s: Wrong size for input argument #%d: Must be of the same dimensions of #%s or scalar.\n", -3}},
 };
 
-std::tuple<std::string, int> getErrorValidator(const std::wstring& name)
-{
-    return errorValidators[name];
-}
-
+// < 0 to print varaible/constant content
+// > 0 to print #num (variable position)
 std::map<std::wstring, std::vector<std::tuple<int, std::string>>> errorArgs = {
-    {L"mustBeMember", {{1, ""}}},
-    {L"mustBeGreaterThan", {{1, ""}}},
-    {L"mustBeGreaterThanOrEqual", {{1, ""}}},
-    {L"mustBeLessThan", {{1, ""}}},
-    {L"mustBeLessThanOrEqual", {{1, ""}}},
-    {L"mustBeA", {{1, ""}}},
-    {L"mustBeInRange", {{1, ""}, {2, ""}}},
+    {L"mustBeMember", {{-1, ""}}},
+    {L"mustBeGreaterThan", {{-1, ""}}},
+    {L"mustBeGreaterThanOrEqual", {{-1, ""}}},
+    {L"mustBeLessThan", {{-1, ""}}},
+    {L"mustBeLessThanOrEqual", {{-1, ""}}},
+    {L"mustBeA", {{-1, ""}}},
+    {L"mustBeInRange", {{-1, ""}, {-2, ""}}},
     {L"mustBeEqualDims", {{1, ""}}},
     {L"mustBeSameType", {{1, ""}}},
+    {L"mustBeEqualDimsOrEmpty", {{1, ""}}},
     {L"mustBeEqualDimsOrScalar", {{1, ""}}},
 };
-
-std::vector<std::tuple<int, std::string>> getErrorArgs(const std::wstring& name)
-{
-    return errorArgs[name];
-}
 
 types::InternalType* transposevar(types::InternalType* x, const std::vector<std::tuple<std::vector<int>, symbol::Variable*>>& dims)
 {
@@ -1223,8 +1228,7 @@ types::InternalType* expandvar(types::InternalType* x, const std::vector<std::tu
         if (convertDims.size() != 0)
         {
             int size = 1;
-            std::for_each(convertDims.begin(), convertDims.end(), [&size](int v)
-                          { size *= v; });
+            std::for_each(convertDims.begin(), convertDims.end(), [&size](int v) { size *= v; });
 
             if (size != 1)
             {

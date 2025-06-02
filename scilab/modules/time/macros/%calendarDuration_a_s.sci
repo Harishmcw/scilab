@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -10,8 +10,9 @@
 // along with this program.
 
 function out = %calendarDuration_a_s(cd1, val)
-    if size(cd1, "*") <> 1 && size(val, "*") <> 1 && or(size(cd1) <> size(val)) then
-        error(msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%calendarDuration_a_s", 1, 2))
+    arguments
+        cd1
+        val {mustBeEqualDimsOrScalar(val, cd1)}
     end
 
     out = cd1 + caldays(val);

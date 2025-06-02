@@ -77,9 +77,11 @@ BWIDGET_VERSION=1.9.16
 ZLIB_VERSION=1.2.11
 XZ_VERSION=5.4.4
 JOGL_VERSION=2.5.0
+JCEF_VERSION=99c2f7a9c74b # jcef-99c2f7a+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100
+CEF_VERSION=127.3.1+g6cbb30e+chromium-127.0.6533.100
 OPENXLSX_VERSION=0.3.2
 LIBARCHIVE_VERSION=3.7.1
-NLOHMANN_JSON_VERSION=3.11.3
+RAPIDJSON_VERSION=24b5e7a
 
 # # CppServer and its deps
 # CPPSERVER_VERSION=1.0.4.1
@@ -117,9 +119,11 @@ make_versions() {
     echo "ZLIB_VERSION          = $ZLIB_VERSION"
     echo "XZ_VERSION            = $XZ_VERSION"
     echo "JOGL_VERSION          = $JOGL_VERSION"
+    echo "JCEF_VERSION          = $JCEF_VERSION"
+    echo "CEF_VERSION           = $CEF_VERSION"
     echo "OPENXLSX_VERSION      = $OPENXLSX_VERSION"
     echo "LIBARCHIVE_VERSION    = $LIBARCHIVE_VERSION"
-    echo "NLOHMANN_JSON_VERSION = $NLOHMANN_JSON_VERSION"
+    echo "RAPIDJSON_VERSION     = $RAPIDJSON_VERSION"
     # echo "CPPSERVER_VERSION     = $CPPSERVER_VERSION"
     # echo "ASIO_VERSION          = $ASIO_VERSION"
     # echo "CPPCOMMON_VERSION     = $CPPCOMMON_VERSION"
@@ -158,6 +162,9 @@ download_dependencies() {
     [ ! -f jcpp-v$JOGL_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/jcpp-v$JOGL_VERSION.tar.xz
     [ ! -f jogl-v$JOGL_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/jogl-v$JOGL_VERSION.tar.xz
 
+    [ ! -f chromiumembedded-java-cef-$JCEF_VERSION.zip ] && curl -L -o chromiumembedded-java-cef-$JCEF_VERSION.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/chromiumembedded-java-cef-$JCEF_VERSION.zip
+    [ ! -f cef_binary_${CEF_VERSION}_linux64.tar.bz2 ] && curl -L -o cef_binary_${CEF_VERSION}_linux64.tar.bz2 https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cef_binary_${CEF_VERSION//\+/%2B}_linux64.tar.bz2
+
     [ ! -f OpenXLSX-$OPENXLSX_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/OpenXLSX-$OPENXLSX_VERSION.tar.gz
 
     # This archive contains .jar and directories that have been copied from Scilab prerequirements
@@ -178,8 +185,9 @@ download_dependencies() {
 
     [ ! -f libarchive-$LIBARCHIVE_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/libarchive-$LIBARCHIVE_VERSION.tar.xz
 
-    # Path in source: single_include/nlohmann/json.hpp
-    [ ! -f nlohmann_json-$NLOHMANN_JSON_VERSION.hpp ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/nlohmann_json-$NLOHMANN_JSON_VERSION.hpp
+    # $RAPIDJSON_VERSION=24b5e7a
+    # curl -o rapidjson-$RAPIDJSON_VERSION.tar.gz https://github.com/Tencent/rapidjson/archive/$RAPIDJSON_VERSION.tar.gz
+    [ ! -f rapidjson-$RAPIDJSON_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/rapidjson-$RAPIDJSON_VERSION.tar.gz
 
     # # CppServer and its deps
     # [ ! -f cppserver-$CPPSERVER_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppserver-$CPPSERVER_VERSION.zip
@@ -196,6 +204,7 @@ make_all() {
     build_ant
     build_gluegen
     build_jogl
+    build_jcef
     build_openblas
     build_eigen
     build_zlib
@@ -214,7 +223,7 @@ make_all() {
     build_ncurses
     build_openxlsx
     build_libarchive
-    build_nlohmann_json
+    build_rapidjson
     # build_cppserver
 }
 
@@ -241,7 +250,7 @@ make_binary_directory() {
     ##### INCLUDES #####
     ####################
     cp -R "$INSTALLUSRDIR/include/Eigen/" "$INSTALLROOTDIR/include/"
-    cp -R "$INSTALLUSRDIR/include/nlohmann/" "$INSTALLROOTDIR/include/"
+    cp -R "$INSTALLUSRDIR/include/rapidjson/" "$INSTALLROOTDIR/include/"
     cp -R "$INSTALLUSRDIR/include/libxml2/" "$INSTALLROOTDIR/include/"
     cp -R "$INSTALLUSRDIR/include/pcre.h" "$INSTALLROOTDIR/include/"
 
@@ -384,7 +393,11 @@ make_binary_directory() {
     # The mandatory libraries are the ones documented in the Linux Standard
     # Base 5.0 .
 
-    # 1. Strip libraries (exporting the debuginfo to another file) to
+    #
+    # use patchelf to cleanup and setup easy way to link against Scilab
+    # 
+
+    # 1. strip libraries (exporting the debuginfo to another file) to
     # reduce file size and thus startup time
     # 2. remove rpath as LD_LIBRARY_PATH is set on the startup script
     find "$LIBTHIRDPARTYDIR" -name '*.so*' -type f -not -name '*.debug'| while read -r file ;
@@ -395,6 +408,21 @@ make_binary_directory() {
 
         patchelf --remove-rpath "$file"
     done
+    # 3. add runpath dependency for thirdparty libs
+    # shellcheck disable=SC2016
+    find lib/thirdparty/*.so* -type f -exec patchelf \
+        --set-rpath '$ORIGIN:$ORIGIN/redist' \
+        {} \;
+    # 3. add runpath dependency for thirdparty/redist libs
+    # shellcheck disable=SC2016
+    find lib/thirdparty/redist/*.so* -type f -exec patchelf \
+        --set-rpath '$ORIGIN' \
+        {} \;
+    # 4. patchelf the JVM libs
+    # shellcheck disable=SC2016
+    patchelf --set-rpath '$ORIGIN:$ORIGIN/server' java/jre/lib/libjava.so
+    # shellcheck disable=SC2016
+    patchelf --set-rpath '$ORIGIN' java/jre/lib/server/libjvm.so
 }
 
 make_jar() {
@@ -412,7 +440,7 @@ make_jar() {
     cd thirdparty || exit 1
     unzip "$DOWNLOADDIR/thirdparty.zip"
     # remove .jar already managed
-    rm gluegen*.jar jogl*.jar
+    rm gluegen*.jar jogl*.jar jcef*.jar
     # Copy all JARs from thirdparty.zip
     # JAR versions are enforced to trigger a prerequirement rebuild on upgrade
     cp -a -t "$JAVATHIRDPARTYDIR"           \
@@ -445,6 +473,7 @@ make_jar() {
         freehep-graphicsio-2.4.jar          \
         freehep-graphicsio-emf-2.4.jar      \
         freehep-io-2.2.2.jar                \
+        gson-2.10.1.jar                     \
         guava-33.2.0-jre.jar                \
         httpclient5-5.1.3.jar               \
         httpcore5-5.1.3.jar                 \
@@ -878,10 +907,9 @@ build_libarchive() {
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
 }
 
-build_nlohmann_json() {
-    rm -rf "$INSTALLUSRDIR/include/nlohmann/"
-    mkdir -p "$INSTALLUSRDIR/include/nlohmann/"
-    cp -a "$DOWNLOADDIR"/nlohmann_json-$NLOHMANN_JSON_VERSION.hpp "$INSTALLUSRDIR/include/nlohmann/json.hpp"
+build_rapidjson() {
+    rm -rf "$INSTALLUSRDIR/include/rapidjson/"
+    tar -xzf "$DOWNLOADDIR"/rapidjson-$RAPIDJSON_VERSION.tar.gz -C "$INSTALLUSRDIR/include/" --strip-components=2 --wildcards rapidjson-$RAPIDJSON_VERSION*/include
 }
 
 build_suitesparse() {
@@ -1043,6 +1071,36 @@ build_jogl() {
     cd "$BUILDDIR/jogl-v$JOGL_VERSION" || exit 1
     cp -a -t "$INSTALLROOTDIR/lib/thirdparty" build/lib/libjogl_desktop.so build/lib/libnativewindow_awt.so build/lib/libnativewindow_drm.so build/lib/libnativewindow_x11.so build/lib/libnewt_drm.so build/lib/libnewt_head.so
     cp -a build/jar/jogl-all.jar "$INSTALLROOTDIR/thirdparty"
+}
+
+build_jcef() {
+    # Java Chromium Embedded Framework
+    #  - ship prebuild CEF libraries
+    #  - build its Java JNI lib and JARs
+
+    cd "$BUILDDIR" || exit 1
+
+    unzip "$DOWNLOADDIR/chromiumembedded-java-cef-$JCEF_VERSION.zip"
+    tar -xjf "$DOWNLOADDIR/cef_binary_${CEF_VERSION}_linux64.tar.bz2" -C "chromiumembedded-java-cef-$JCEF_VERSION/third_party/cef/"
+    cd chromiumembedded-java-cef-$JCEF_VERSION || exit 1
+
+    # compile C JNI
+    mkdir -p build || exit 1
+    cd build || exit 1
+    cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
+        -D CMAKE_BUILD_TYPE=Release \
+        -G "Unix Makefiles"
+    cmake --build . --parallel --config Release
+    cd .. || exit 1
+
+    # compile Java
+    sh tools/compile.sh linux64
+    sh tools/make_jar.sh linux64
+
+    # package to prerequirements
+    mkdir -p "$INSTALLROOTDIR/lib/thirdparty/jcef/"
+    cp -a build/native/Release/* "$INSTALLROOTDIR/lib/thirdparty/jcef/"
+    cp -a out/linux64/jcef.jar "$INSTALLROOTDIR/thirdparty/jcef-$JCEF_VERSION.jar"
 }
 
 build_openxlsx() {

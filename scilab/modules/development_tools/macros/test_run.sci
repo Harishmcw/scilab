@@ -337,6 +337,7 @@ endfunction
 function status = test_module(_params)
     name = splitModule(_params.moduleName);
 
+    _params.copySCIHOME = %f;
     if with_module(name(1)) then
         // It's a scilab internal module
         module.path = pathconvert(SCI + "/modules/" + name(1), %F);
@@ -345,7 +346,10 @@ function status = test_module(_params)
         tmp = atomsGetInstalled();
         tmp = tmp(tmp(:,1)==name(1),:)($,4)
         module.path = pathconvert(tmp, %F, %T);
+        // set flags to load it properly
         Autoloaded = or(name(1)==atomsAutoloadList())
+        // will copy toolbox, its dependency and the auto loaded list 
+        _params.copySCIHOME = strindex(tmp, "SCIHOME") == 1;
     elseif isdir(name(1)) then
         // It's an external module
         module.path = pathconvert(name(1), %F);
@@ -477,7 +481,7 @@ function status = test_module(_params)
     end
 
     if isdef("Autoloaded", "l") & ~Autoloaded
-        atomsAutoloadAdd(name(1))
+        atomsAutoloadAdd(name(1), "user")
     end
     tic();
     for i = 1:test_count
@@ -560,7 +564,7 @@ function status = test_module(_params)
     testsuite.time=status.totalTime;
 
     if isdef("Autoloaded", "l") & ~Autoloaded
-        atomsAutoloadDel(name(1))
+        atomsAutoloadDel(name(1), "user")
     end
 
     clearglobal TICTOC;
@@ -814,6 +818,19 @@ function status = test_single(_module, _testPath, _testName)
         scihome = SCIHOME;
     else
         scihome = TMPDIR + filesep() + "scihome_" + _testName;
+        while isdir(scihome) do
+            scihome = sprintf("%s%s%s_%s_%d", TMPDIR, filesep(), "scihome", _testName, getdate("s"));
+        end
+
+        if _module.copySCIHOME then
+            [st, err] = copyfile("SCIHOME", scihome);
+            if st <> 1 then
+                status.id = 9;
+                status.message = "Error copying SCIHOME directory";
+                status.details = err;
+                return;
+            end
+        end
     end
 
     //build real test file
@@ -903,6 +920,7 @@ function status = test_single(_module, _testPath, _testName)
     "diary(''" + tmp_dia + "'');";
     "printf(''%s\n'',TMPDIR1);";
     "printf(''%s\n'',TMPDIR2);";
+    "printf(''%s\n'',SCIHOME);";
     "// <-- HEADER END -->"
     ];
 
@@ -1014,6 +1032,7 @@ function status = test_single(_module, _testPath, _testName)
         if params.show_error == %T then
             res = mgetl(tmp_res)
             res(res=="") = []
+            res = strsubst(res, "/[^[:print:]]/", "", "regexp");
             if res <> [] then
                 res = [""
                        "----- " + tmp_res + " -----"
@@ -1023,6 +1042,7 @@ function status = test_single(_module, _testPath, _testName)
             end
             err = mgetl(tmp_err)
             err(err=="") = []
+            err = strsubst(err, "/[^[:print:]]/", "", "regexp");
             if err <> [] then
                 err = [""
                        "----- " + tmp_err + " -----"
@@ -1604,24 +1624,24 @@ function exportToXUnitFormat(exportToFile, testsuites)
                     testsuite.children(j).children(1) = xmlElement(doc,"error");
                     testsuite.children(j).children(1).attributes.type = unitTest.error.type;
                     content = unitTest.error.content;
-                    // escaping XML as described in https://www.w3.org/TR/REC-xml/#syntax
-                    // the extra spaces might not be needed but the spec is unclear on that point.
-                    content = strsubst(content, "&", "&amp;");
-                    content = strsubst(content, "<", "&lt;");
-                    content = strsubst(content, "]]>", "]]&gt;");
 
-                    testsuite.children(j).children(1).content = content;
+                    // escape ]]> as ]] > to break the CEND
+                    escaped_cend = strsubst(content, "]]>", "]] >");
+                    // embed lines into a CDATA section - https://www.w3.org/TR/REC-xml/#sec-cdata-sect
+                    escaped_content = ["<![CDATA[" ; escaped_cend ; "]]>"];
+
+                    testsuite.children(j).children(1).content = escaped_content
                 elseif isfield(unitTest,"failure") & size(unitTest.failure,"*") >= 1 then
                     testsuite.children(j).children(1) = xmlElement(doc,"failure");
                     testsuite.children(j).children(1).attributes.type = unitTest.failure.type;
                     content = unitTest.failure.content;
-                    // escaping XML as described in https://www.w3.org/TR/REC-xml/#syntax
-                    // the extra spaces might not be needed but the spec is unclear on that point.
-                    content = strsubst(content, "&", "&amp;");
-                    content = strsubst(content, "<", "&lt;");
-                    content = strsubst(content, "]]>", "]]&gt;");
 
-                    testsuite.children(j).children(1).content = content;
+                    // escape ]]> as ]] > to break the CEND
+                    escaped_cend = strsubst(content, "]]>", "]] >");
+                    // embed lines into a CDATA section - https://www.w3.org/TR/REC-xml/#sec-cdata-sect
+                    escaped_content = ["<![CDATA[" ; escaped_cend ; "]]>"];
+
+                    testsuite.children(j).children(1).content = escaped_content
                 elseif unitTest.skipped then
                     testsuite.children(j).children(1) = xmlElement(doc,"skipped");
                 end

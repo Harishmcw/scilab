@@ -1,6 +1,6 @@
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 //
-// Copyright (C) 2023 - Dassault Systemes - Bruno JOFRET
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Bruno JOFRET
 //
 // This file is released under the 3-clause BSD license. See COPYING-BSD.
 
@@ -21,7 +21,9 @@ function demo_new_colormaps()
     M(:) = 1:size(M, '*');
     M = M'
 
-    f=scf();
+    f=scf(100001);
+    clf(f, "reset");
+    demo_viewCode("additional_colormaps.dem.sce");
     f.figure_name = _("Additional colormaps");
     Matplot(M)
     f.color_map = cmap;

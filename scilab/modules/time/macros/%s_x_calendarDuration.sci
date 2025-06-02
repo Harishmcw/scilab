@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -10,8 +10,9 @@
 // along with this program.
 
 function out = %s_x_calendarDuration(coef, cd1)
-    if size(cd1, "*") <> 1 && size(coef, "*") <> 1 && or(size(coef) <> size(cd1)) then
-        error(msprintf(_("%s: Inconsistent row/column dimensions.\n"), "%s_x_calendarDuration"));
+    arguments
+        coef
+        cd1 {mustBeEqualDimsOrScalar(cd1, coef)}
     end
     
     out = cd1 .* coef;

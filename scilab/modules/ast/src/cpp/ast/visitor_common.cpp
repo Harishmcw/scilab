@@ -37,6 +37,8 @@ extern "C"
 #include "storeCommand.h"
 }
 
+// #define DEBUG_REF
+
 size_t ast::Ast::globalNodeNumber = 0;
 
 /*
@@ -488,6 +490,10 @@ types::InternalType* AddElementToVariable(types::InternalType* _poDest, types::I
             case types::InternalType::ScilabPolynom:
                 if (poResult->getAs<types::Polynom>()->getVariableName() !=  _poSource->getAs<types::Polynom>()->getVariableName())
                 {
+                    if (isNew)
+                    {
+                        poResult->killMe();
+                    }
                     // call overload
                     return NULL;
                 }
@@ -2393,7 +2399,7 @@ types::InternalType* insertionCall(const ast::Exp& e, types::typed_list* _pArgs,
         {
             pIL->killMe();
         }
-        
+
         // set location if the function which thrown this execption was not able to do it
         if(ie.GetErrorLocation().first_line == -1)
         {
@@ -2686,14 +2692,14 @@ std::wstring printVarEqualTypeDimsInfo(types::InternalType *pIT, std::wstring wc
     {
         ostr << std::endl;
     }
+
     ostr << L" " << wcsVarName << L" = ";
-#ifndef NDEBUG
+#ifdef DEBUG_REF
     ostr << L"(" << pIT->getRef() << L")";
 #endif
-
     ostr << printTypeDimsInfo(pIT);
-
     ostr << std::endl;
+
     if (ConfigVariable::isPrintCompact() == false)
     {
         ostr << std::endl;
@@ -2712,22 +2718,11 @@ types::Macro* parseFunctionDec(const ast::FunctionDec& e)
         pVarList->push_back(var->getAs<ast::SimpleVar>()->getStack());
     }
 
-    // get output parameters list
-    std::vector<symbol::Variable*>* pRetList = new std::vector<symbol::Variable*>();
-    if (e.isLambda() == false)
-    {
-        const ast::exps_t& rets = e.getReturns().getVars();
-        for (const auto ret : rets)
-        {
-            pRetList->push_back(ret->getAs<ast::SimpleVar>()->getStack());
-        }
-    }
-
     types::Macro* pMacro = nullptr;
     if (e.isLambda())
     {
         // in case of lambda, recreate the Macro because the input argument at the lambda creation may change.
-        pMacro = new types::Macro(*pVarList, const_cast<ast::SeqExp&>(static_cast<const ast::SeqExp&>(e.getBody())), L"script");
+        pMacro = new types::Macro(*pVarList, const_cast<SeqExp&>(static_cast<const SeqExp&>(e.getBody())), L"script");
     }
     else
     {
@@ -2735,8 +2730,20 @@ types::Macro* parseFunctionDec(const ast::FunctionDec& e)
         pMacro = const_cast<ast::FunctionDec&>(e).getMacro();
         if (pMacro == nullptr)
         {
-            pMacro = new types::Macro(e.getSymbol().getName(), *pVarList, *pRetList, const_cast<ast::SeqExp&>(static_cast<const ast::SeqExp&>(e.getBody())), L"script");
+            //get output parameters list
+            std::vector<symbol::Variable*>* pRetList = new std::vector<symbol::Variable*>();
+            const exps_t& rets = e.getReturns().getVars();
+            for (const auto ret : rets)
+            {
+                pRetList->push_back(ret->getAs<SimpleVar>()->getStack());
+            }
+
+            pMacro = new types::Macro(e.getSymbol().getName(), *pVarList, *pRetList, const_cast<SeqExp&>(static_cast<const SeqExp&>(e.getBody())), L"script");
             const_cast<ast::FunctionDec&>(e).setMacro(pMacro);
+        }
+        else
+        {
+            delete pVarList;
         }
     }
 

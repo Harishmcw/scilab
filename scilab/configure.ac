@@ -5,7 +5,7 @@
 # Copyright (C) DIGITEO - 2009 - Pierre MARECHAL <pierre.marechal@scilab.org>
 # Copyright (C) Scilab Enterprises - 2014 - Clement DAVID <clement.david@scilab-enterprises.com>
 # Copyright (C) ESI Group - 2018 - Clement DAVID <clement.david@scilab-enterprises.com>
-# Copyright (C) Dassault Systèmes - 2023 - Clement DAVID <clement.david@3ds.com>
+# Copyright (C) 2023 - Dassault Systèmes S.E. - Clément DAVID
 #
 # Copyright (C) 2012 - 2016 - Scilab Enterprises
 #
@@ -967,6 +967,16 @@ if test "$with_javasci" != no -o "$with_gui" != no -o "$enable_build_help" != no
 
         if test "$with_gui" != no; then
 
+                # GSON (from https://github.com/google/gson)
+                AC_JAVA_CHECK_JAR([gson],[com.google.gson.JsonObject],[Scilab Embedded browser - A Java serialization/deserialization library to convert Java Objects into JSON and back])
+                GSON=$PACKAGE_JAR_FILE
+                AC_SUBST(GSON)
+
+                # JCEF (from https://github.com/jcefmaven/jcefmaven/releases)
+                AC_JAVA_CHECK_JAR([jcef],[org.cef.CefApp],[Scilab Embedded browser - Java Chromium Embedded Framework])
+                JCEF=$PACKAGE_JAR_FILE
+                AC_SUBST(JCEF)
+                
                 # Jakarta Activation (Run dependency)
                 # Do not look for jakarta.activation.spi.MimeTypeRegistry here since it will detect jakarta.activation-api.jar
                 # Checked before activation.jar to avoid false detection
@@ -1625,6 +1635,13 @@ AM_CONDITIONAL(FFTW, test "$with_fftw" != no)
 #################
 
 AC_EIGEN()
+
+
+#################
+## RAPIDJSON
+#################
+
+AC_RAPIDJSON()
 
 
 #################

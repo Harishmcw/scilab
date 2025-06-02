@@ -1,6 +1,6 @@
 REM Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-REM Copyright (C) Dassault Systemes - 2022 - Clement DAVID
-REM Copyright (C) Dassault Systemes - 2022 - Cedric DELAMARRE
+REM Copyright (C) 2022 - Dassault Systèmes S.E. - Clément DAVID
+REM Copyright (C) 2022 - Dassault Systèmes S.E. - Cédric DELAMARRE
 REM
 REM Builder script for building Scilab on Windows
 REM
@@ -48,6 +48,8 @@ IF NOT EXIST prereq.zip (
     unzip.exe -qt prereq.zip || DEL /q prereq.zip
     set OVERRIDE_THIRDPARTY=1
 )
+git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scilab/thirdparty scilab/tools > nul
+del /f /q /a scilab\svn-info.txt scilab\version.txt
 unzip -o prereq.zip -d scilab > %LOG_PATH%\build_prereq_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 exit 1
 
