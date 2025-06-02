@@ -306,10 +306,12 @@ public final class GraphicModel {
             case UICONTEXTMENU:
                 createdObject = new Uicontextmenu();
                 break;
-                /* Create Scilab console object */
+                /* Create Scilab Root object */
             case ROOT:
                 createdObject = Root.getRoot();
+                ((Root) createdObject).setScilabMode(Root.ScilabMode.STD);             
                 break;
+                /* Create Scilab Console object */
             case CONSOLE:
                 createdObject = Console.getConsole();
                 break;
