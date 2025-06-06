@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2024 - 3DS - Antoine ELIAS
  *
@@ -117,9 +117,6 @@ public:
 
     bool getAccessProperty(const std::wstring& name, AccessModifier& access);
 
-    InternalType* instantiateProperty(const std::wstring& name, const OBJ_ATTR& attr);
-    Callable* Classdef::instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr, bool isStatic = false);
-
     std::vector<std::tuple<std::wstring, Classdef*>> getSuperclass();
 
     bool isInvokable() const
@@ -134,12 +131,17 @@ public:
     std::wstring getPropertyClassdef(const std::wstring& name);
     std::wstring getMethodClassdef(const std::wstring& name);
 
+    //static
+    /*
     void addStaticProperty(const std::wstring& name, const OBJ_ATTR& attr);
     void addStaticMethod(const std::wstring& name, const OBJ_ATTR& attr);
     InternalType* getStatic(const std::wstring& name);
     bool hasStatic(const std::wstring& name);
     bool setStatic(const std::wstring& name, InternalType* pIT);
+    */
 
+    InternalType* instantiateProperty(const std::wstring& name, const OBJ_ATTR& attr);
+    Callable* Classdef::instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr, bool isStatic = false);
   private:
     std::wstring name;
     std::map<std::wstring, OBJ_ATTR> properties;

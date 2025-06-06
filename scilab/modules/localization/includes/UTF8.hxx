@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  * Copyright (C) 2015 - Scilab Enterprises - Calixte DENIZET
  *
@@ -20,25 +20,20 @@
 
 #include "dynlib_localization.h"
 
-#ifndef __SCILAB_UTF8__
-#define  __SCILAB_UTF8__
 namespace scilab
 {
 
 class UTF8
 {
 
-public:
+  public:
+    LOCALIZATION_IMPEXP static std::string toUTF8(const std::wstring& wstr);
+    LOCALIZATION_IMPEXP static std::wstring toWide(const std::string& str);
 
-    LOCALIZATION_IMPEXP static std::string toUTF8(const std::wstring & wstr);
-    LOCALIZATION_IMPEXP static std::wstring toWide(const std::string & str);
-
-private:
-
-    static int ReadUTF8Character(const char * str, int * nBytes);
-    static bool IsValidUTF8(const char*  pStText);
-
+  private:
+    static int ReadUTF8Character(const char* str, int* nBytes);
+    static bool IsValidUTF8(const char* pStText);
 };
 
 } // namespace scilab
-#endif /* !__SCILAB_UTF8__ */
+#endif /* !__SCILAB_UTF8_HXX__ */

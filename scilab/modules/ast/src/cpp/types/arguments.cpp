@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2024 - 3DS - Antoine ELIAS
  *
@@ -427,6 +427,15 @@ std::map<std::wstring, std::function<types::InternalType*(types::InternalType*, 
     {L"string", toString}
 };
 
+std::function<types::InternalType*(types::InternalType*, const std::wstring& name)> getTypeConvertor(const std::wstring& name)
+{
+    if (typeConvertors.find(name) == typeConvertors.end())
+    {
+        return nullptr;
+    }
+
+    return typeConvertors[name];
+}
 
 bool andBool(types::InternalType* pIT)
 {
@@ -1049,6 +1058,16 @@ std::map<std::wstring, std::tuple<std::function<int(types::typed_list&)>, std::v
     {L"mustBeEqualDimsOrScalar", {mustBeEqualDimsOrScalar, {-1}}}
 };
 
+std::tuple<std::function<int(types::typed_list&)>, std::vector<int>> getFunctionValidator(const std::wstring& name)
+{
+    if (functionValidators.find(name) == functionValidators.end())
+    {
+        return {nullptr, {0}};
+    }
+
+    return functionValidators[name];
+}
+
 std::map<std::wstring, std::tuple<std::string, int>> errorValidators = {
     {L"mustBePositive", {"%s: Wrong value for input argument #%d: Positive numbers expected.\n", 2}},
     {L"mustBeNonpositive", {"%s: Wrong value for input argument #%d: Non positive numbers expected.\n", 2}},
@@ -1088,6 +1107,11 @@ std::map<std::wstring, std::tuple<std::string, int>> errorValidators = {
     {L"mustBeEqualDimsOrScalar", {"%s: Wrong size for input argument #%d: Must be of the same dimensions of #%s or scalar.\n", -3}},
 };
 
+std::tuple<std::string, int> getErrorValidator(const std::wstring& name)
+{
+    return errorValidators[name];
+}
+
 // < 0 to print varaible/constant content
 // > 0 to print #num (variable position)
 std::map<std::wstring, std::vector<std::tuple<int, std::string>>> errorArgs = {
@@ -1103,6 +1127,11 @@ std::map<std::wstring, std::vector<std::tuple<int, std::string>>> errorArgs = {
     {L"mustBeEqualDimsOrEmpty", {{1, ""}}},
     {L"mustBeEqualDimsOrScalar", {{1, ""}}},
 };
+
+std::vector<std::tuple<int, std::string>> getErrorArgs(const std::wstring& name)
+{
+    return errorArgs[name];
+}
 
 types::InternalType* transposevar(types::InternalType* x, const std::vector<std::tuple<std::vector<int>, symbol::Variable*>>& dims)
 {

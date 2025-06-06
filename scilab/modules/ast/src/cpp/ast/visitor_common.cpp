@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2010-2010 - DIGITEO - Antoine ELIAS
  *
@@ -2722,7 +2722,7 @@ types::Macro* parseFunctionDec(const ast::FunctionDec& e)
     if (e.isLambda())
     {
         // in case of lambda, recreate the Macro because the input argument at the lambda creation may change.
-        pMacro = new types::Macro(*pVarList, const_cast<SeqExp&>(static_cast<const SeqExp&>(e.getBody())), L"script");
+        pMacro = new types::Macro(*pVarList, const_cast<ast::SeqExp&>(static_cast<const ast::SeqExp&>(e.getBody())), L"script");
     }
     else
     {
@@ -2732,13 +2732,13 @@ types::Macro* parseFunctionDec(const ast::FunctionDec& e)
         {
             //get output parameters list
             std::vector<symbol::Variable*>* pRetList = new std::vector<symbol::Variable*>();
-            const exps_t& rets = e.getReturns().getVars();
+            const ast::exps_t& rets = e.getReturns().getVars();
             for (const auto ret : rets)
             {
-                pRetList->push_back(ret->getAs<SimpleVar>()->getStack());
+                pRetList->push_back(ret->getAs<ast::SimpleVar>()->getStack());
             }
 
-            pMacro = new types::Macro(e.getSymbol().getName(), *pVarList, *pRetList, const_cast<SeqExp&>(static_cast<const SeqExp&>(e.getBody())), L"script");
+            pMacro = new types::Macro(e.getSymbol().getName(), *pVarList, *pRetList, const_cast<ast::SeqExp&>(static_cast<const ast::SeqExp&>(e.getBody())), L"script");
             const_cast<ast::FunctionDec&>(e).setMacro(pMacro);
         }
         else

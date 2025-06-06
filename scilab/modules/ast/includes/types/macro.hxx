@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2009-2010 - DIGITEO - Bruno JOFRET
  *
@@ -136,7 +136,14 @@ class EXTERN_AST Macro : public Callable
         return m_captured;
     }
 
-    void setParent(Object* p) { parent = p; }
+    void setParent(Object* p)
+    {
+        parent = p;
+        if (p)
+        {
+            //mustAsParent = true;
+        }
+    }
 
   private:
     std::vector<symbol::Variable*>* m_inputArgs;
@@ -156,6 +163,7 @@ class EXTERN_AST Macro : public Callable
     bool m_isLambda;
     std::unordered_map<std::wstring, types::InternalType*> m_captured;
     InternalType* parent;
+    //bool mustAsParent;
 
     void cleanup();
 };

@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2008-2008 - DIGITEO - Antoine ELIAS
  *  Copyright (C) 2010-2010 - DIGITEO - Bruno JOFRET
@@ -309,12 +309,12 @@ class EXTERN_AST InternalType
         }
     }
 
-    inline void IncreaseRef()
+    virtual inline void IncreaseRef()
     {
         m_iRef++;
     }
 
-    inline void DecreaseRef()
+    virtual inline void DecreaseRef()
     {
         if (m_iRef > 0)
         {

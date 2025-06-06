@@ -88,12 +88,12 @@ end
                         (Public/Protected/Pritave are exclusive)
                     </para>
                 </listitem>
-                <listitem>
+                <!--listitem>
                     <para>
                         <varname>Static</varname>: elements are common for all instances of this class.
                         In static methods only static elements can be used.
                     </para>
-                </listitem>
+                </listitem-->
             </itemizedlist>
         </para>
     </refsection>
@@ -422,7 +422,7 @@ gray2 = Color("#808080")
 ]]>
             </programlisting>
         </para>
-        <para>
+        <!--para>
             Usage of static:
             <programlisting role='scilab-editor'>
 <![CDATA[
@@ -457,7 +457,7 @@ clear s2;
 s3
 ]]>
             </programlisting>
-        </para>
+        </para-->
     </refsection>
     <refsection role="see also">
         <title>See also</title>

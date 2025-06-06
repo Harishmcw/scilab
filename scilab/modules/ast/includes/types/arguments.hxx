@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2024 - 3DS - Antoine ELIAS
  *
@@ -20,7 +20,7 @@ struct ARG_VALIDATOR
     std::function<int(std::vector<types::InternalType*>&)> validator;
     std::vector<std::tuple<int, types::InternalType*>> inputs;
     std::tuple<std::string, int> error;
-    std::vector<std::string> errorArgs;
+    std::vector<std::tuple<int, std::string>> errorArgs;
 };
 
 struct ARG_CONVERTOR
@@ -37,6 +37,8 @@ struct ARG
     ast::Exp* default_value = nullptr;
     Location loc;
 };
+
+std::wstring var2str(types::InternalType* pIT);
 
 std::function<types::InternalType*(types::InternalType*, const std::wstring& name)> getTypeConvertor(const std::wstring& name);
 std::tuple<std::function<int(types::typed_list&)>, std::vector<int>> getFunctionValidator(const std::wstring& name);

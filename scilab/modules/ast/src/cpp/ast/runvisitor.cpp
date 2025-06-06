@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2014 - Scilab Enterprises - Antoine ELIAS
  *
@@ -1438,20 +1438,28 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
             {
                 std::wstring attr(a->getAs<SimpleVar>()->getSymbol().getName());
                 std::transform(attr.begin(), attr.end(), attr.begin(), std::towlower);
+                /*
                 if (attr == L"static")
                 {
                     staticFlag = true;
+                    continue;
                 }
-
+                */
                 if (attr == L"private")
                 {
                     accessFlag = types::AccessModifier::PRIVATE;
+                    continue;
                 }
 
                 if (attr == L"protected")
                 {
                     accessFlag = types::AccessModifier::PROTECTED;
+                    continue;
                 }
+
+                wchar_t szError[bsiz];
+                os_swprintf(szError, bsiz, _W("%ls: Unknown attribute \'%ls\' for properties.\n").c_str(), L"'classdef'", attr.data());
+                throw InternalError(szError, 999, a->getLocation());
             }
 
             if (a->isAssignExp())
@@ -1505,20 +1513,28 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
             {
                 std::wstring attr(a->getAs<SimpleVar>()->getSymbol().getName());
                 std::transform(attr.begin(), attr.end(), attr.begin(), std::towlower);
+                /*
                 if (attr == L"static")
                 {
                     staticFlag = true;
                 }
+                */
 
                 if (attr == L"private")
                 {
                     accessFlag = types::AccessModifier::PRIVATE;
+                    continue;
                 }
 
                 if (attr == L"protected")
                 {
                     accessFlag = types::AccessModifier::PROTECTED;
+                    continue;
                 }
+
+                wchar_t szError[bsiz];
+                os_swprintf(szError, bsiz, _W("%ls: Unknown attribute \'%ls\' for methods.\n").c_str(), L"'classdef'", attr.data());
+                throw InternalError(szError, 999, a->getLocation());
             }
 
             if (a->isAssignExp())

@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2024 - 3DS - Antoine ELIAS
  *
@@ -69,6 +69,11 @@ namespace types
 
         for (auto&& method : methods)
         {
+            if (method.second->isMacro())
+            {
+                method.second->getAs<Macro>()->setParent(nullptr);
+            }
+
             method.second->DecreaseRef();
             method.second->killMe();
         }
@@ -145,10 +150,13 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
         if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
         {
             out = getProperty(name);
+            //static
+            /* 
             if (out == nullptr)
             {
                 out = def->getStatic(name);
             }
+            */
             return true;
         }
         else
@@ -201,10 +209,13 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
                 }
                 else
                 {
+                    //static
+                    /*
                     if (def->setStatic(field, _pSource))
                     {
                         return this;
                     }
+                    */
                 }
 
                 for (auto&& i : instances)

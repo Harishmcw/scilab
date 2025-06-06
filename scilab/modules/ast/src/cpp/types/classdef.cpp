@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2024 - 3DS - Antoine ELIAS
  *
@@ -41,6 +41,7 @@ Classdef::Classdef(const std::wstring& name,
     }
 
     //static
+    /*
     for (auto&& p : properties)
     {
         if (p.second.isStatic)
@@ -56,6 +57,7 @@ Classdef::Classdef(const std::wstring& name,
             addStaticMethod(m.first, m.second);
         }
     }
+    */
 }
 
 Classdef::~Classdef()
@@ -118,7 +120,7 @@ Classdef* Classdef::insert(typed_list* _pArgs, InternalType* _pSource)
             if (access == AccessModifier::PUBLIC || 
                 (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
             {
-                setStatic(field, _pSource);
+                //setStatic(field, _pSource);
             }
             else
             {
@@ -279,6 +281,7 @@ std::vector<std::wstring> Classdef::getPublicMethods()
     return m;
 }
 
+/*
 void Classdef::addStaticProperty(const std::wstring& name, const OBJ_ATTR& attr)
 {
     instances[name] = instantiateProperty(name, attr);
@@ -320,7 +323,7 @@ bool Classdef::setStatic(const std::wstring& name, InternalType* pIT)
 
     return false;
 }
-
+*/
 InternalType* Classdef::instantiateProperty(const std::wstring& name, const OBJ_ATTR& attr)
 {
     if (attr.arg.default_value == nullptr)
