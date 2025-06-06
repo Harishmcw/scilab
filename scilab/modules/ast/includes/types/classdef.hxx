@@ -141,7 +141,7 @@ public:
     */
 
     InternalType* instantiateProperty(const std::wstring& name, const OBJ_ATTR& attr);
-    Callable* Classdef::instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr, bool isStatic = false);
+    Callable* instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr, bool isStatic = false);
   private:
     std::wstring name;
     std::map<std::wstring, OBJ_ATTR> properties;

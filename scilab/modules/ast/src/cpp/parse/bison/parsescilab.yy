@@ -1248,6 +1248,7 @@ NOT variable                %prec NOT       { $$ = new ast::NotExp(@$, *$2); pri
 | LPAREN variableFields RPAREN              { $$ = new ast::ArrayListExp(@$, *$2); print_rules("variable", "LPAREN variableFields RPAREN");}
 | comparison                                { $$ = $1; print_rules("variable", "comparison");}
 | variable LPAREN functionArgs RPAREN       { $$ = new ast::CallExp(@$, *$1, *$3); print_rules("variable", "variable LPAREN functionArgs RPAREN");}
+| variable LPAREN RPAREN                    { $$ = new ast::CallExp(@$, *$1, *new ast::exps_t); print_rules("variable", "variable LPAREN RPAREN");}
 | functionCall LPAREN functionArgs RPAREN   { $$ = new ast::CallExp(@$, *$1, *$3); print_rules("variable", "functionCall LPAREN functionArgs RPAREN");}
 | functionCall LPAREN RPAREN                { $$ = new ast::CallExp(@$, *$1, *new ast::exps_t); print_rules("variable", "functionCall LPAREN RPAREN");}
 ;
