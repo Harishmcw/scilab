@@ -19,8 +19,7 @@
           xmlns:scilab="http://www.scilab.org" xml:id="startup_options" xml:lang="en">
     <refnamediv>
         <refname>scilab</refname>
-            <refpurpose>runs Scilab in interactive or batch mode with command line options
-        </refpurpose>
+        <refpurpose>runs Scilab in interactive or batch mode with command line options.</refpurpose>
     </refnamediv>
     <refsynopsisdiv>
         <title>Syntax</title>
@@ -43,9 +42,9 @@ Usage: Scilab <options>
       -args arg1 arg2..: Send directly some arg1 arg2 .. data to the session.
                          arg1 arg2 .. values can then be read through sciargs().
       -e Instruction   : Execute the scilab instruction given in Instruction argument.
-                         -e and -f arguments are mutually exclusive.
+                         -e and -f are executed in argument order.
       -f File          : Execute the scilab script given in File argument.
-                         -e and -f arguments are mutually exclusive.
+                         -e and -f are executed in argument order.
       -quit            : force scilab exit after execution of script from -e or -f argument.
                          Flag ignored if it is not used with -e or -f argument and when Scilab is in a pipe.
       -l lang          : Change the language of scilab (default : en_US).
@@ -141,7 +140,7 @@ evstr(a(i+2))*2
 ]]></screen>
                     </para>
                     <para>
-                      Note here that <literal>>scilab -nw</literal> has been translated into
+                      Note here that <literal>scilab -nw</literal> has been translated into
                       <literal>Wscilex-cli.exe</literal> by the <literal>scilab</literal> batch file,
                       in such a way that the "-nw" option is not returned by <literal>sciargs()</literal>
                       (see further below).
@@ -310,13 +309,13 @@ evstr(a(i+2))*2
                         further details.
                     </para>
                     <para>
-                        The actual Scilab binary file executed when using the "-nw" option is
+                        The actual Scilab binary file executed when using the "-nw" option is:
                         <itemizedlist>
                             <listitem>
-                                on Windows: <literal>WScilex-cli.exe</literal>.
+                                on Windows: <literal xml:id="wscilex-cli">WScilex-cli.exe</literal>.
                             </listitem>
                             <listitem>
-                                on Linux and MacOS: <literal>scilab-adv-cli</literal>
+                                on Linux and MacOS: <literal xml:id="scilab-adv-cli">scilab-adv-cli</literal>
                                 (Scilab Advanced Command Line Interpreter).
                             </listitem>
                         </itemizedlist>
@@ -344,10 +343,10 @@ evstr(a(i+2))*2
                         provided:
                         <itemizedlist>
                             <listitem>
-                                Windows: <literal>Scilex.exe</literal>.
+                                Windows: <literal xml:id="scilex">Scilex.exe</literal>.
                             </listitem>
                             <listitem>
-                                Others: <literal>scilab-cli</literal> (Scilab Command Line Interpreter).
+                                Others: <literal xml:id="scilab-cli">scilab-cli</literal> (Scilab Command Line Interpreter).
                             </listitem>
                         </itemizedlist>
                     </para>
@@ -395,6 +394,11 @@ evstr(a(i+2))*2
                 </listitem>
             </varlistentry>
         </variablelist>
+        <para>
+            <note>
+                On Windows, if neither <literal>"-nw"</literal> nor <literal>"-nwni"/"-nogui"</literal> options are given, then the <literal xml:id="wscilex">WScilex.exe</literal> binary is executed.
+            </note>
+        </para>
     </refsection>
     <refsection role="arguments">
         <title>Additional options for Unix/Linux and Mac OS X</title>
@@ -602,7 +606,7 @@ echo $? ]]></screen>
                 <link linkend="preferences">preferences</link>
             </member>
             <member>
-                <ulink url="http://texmacs.org/">TeXmacs</ulink>
+                <link xlink:href="http://texmacs.org/">TeXmacs</link>
             </member>
         </simplelist>
     </refsection>
@@ -670,10 +674,4 @@ echo $? ]]></screen>
             </revision>
         </revhistory>
     </refsection>
-    <!--add some kewywords -->
-    <refnamediv xml:id="wscilex"></refnamediv>
-    <refnamediv xml:id="wscilex-cli"></refnamediv>
-    <refnamediv xml:id="scilex"></refnamediv>
-    <refnamediv xml:id="scilab-cli"></refnamediv>
-    <refnamediv xml:id="scilab-adv-cli"></refnamediv>
 </refentry>

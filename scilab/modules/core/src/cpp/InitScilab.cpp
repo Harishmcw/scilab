@@ -112,7 +112,6 @@ static void Add_All_Variables(void);
 static void Add_Double_Constant(const std::wstring& _szName, double _dblReal, double _dblImg, bool _bComplex);
 static void Add_Poly_Constant(const std::wstring& _szName, const std::wstring& _szPolyVar, int _iRank, types::Double * _pdblReal);
 static void Add_Boolean_Constant(const std::wstring& _szName, bool _bBool);
-static void Add_String_Constant(const std::wstring& _szName, const char *_pstString);
 static void checkForLinkerErrors(void);
 
 static int batchMain(ScilabEngineInfo* _pSEI);
@@ -141,6 +140,12 @@ ScilabEngineInfo* InitScilabEngineInfo()
 #ifdef _MSC_VER
     pSEI->iCodeAction = -1; //default value, no code action ( used on windows by file associations -O -X -P arguments)
 #endif
+
+    pSEI->iWebMode = 0;
+
+    pSEI->iFilePos = -1;
+    pSEI->iExecPos = -1;
+
     return pSEI;
 }
 
@@ -204,7 +209,7 @@ int StartScilabEngine(ScilabEngineInfo* _pSEI)
     }
 #endif
 
-    if (scilabMode == SCILAB_STD || scilabMode == SCILAB_NW || scilabMode == SCILAB_API)
+    if (scilabMode == SCILAB_STD || scilabMode == SCILAB_NW)
     {
         CreateScilabHiddenWndThread();
     }
@@ -242,7 +247,11 @@ int StartScilabEngine(ScilabEngineInfo* _pSEI)
     createInnosetupMutex();
 #endif
 
-    ConfigVariable::setWebMode(_pSEI->iWebMode != 0);
+    if(_pSEI->iWebMode)
+    {
+        ConfigVariable::setStartSwingView(false);
+        ConfigVariable::setFlushStream(false);
+    }
 
     //open scope lvl 0 for gateway from modules and first variables ( SCI, HOME, TMPDIR, ...)
     symbol::Context::getInstance()->scope_begin();
@@ -302,31 +311,31 @@ int StartScilabEngine(ScilabEngineInfo* _pSEI)
     {
         if(bTCLStartupSucceeded == FALSE)
         {
-            std::wcerr << "TCL Initialization failed." << std::endl;
+            std::wcerr << L"TCL Initialization failed." << std::endl;
             std::wcerr << ConfigVariable::getLastErrorMessage() << std::endl;
             // do not exit, this is an acceptable error on some systems
         }
         if(bJVMStartupSucceeded == FALSE)
         {
-            std::wcerr << "JVM Initialization failed." << std::endl;
+            std::wcerr << L"JVM Initialization failed." << std::endl;
             std::wcerr << ConfigVariable::getLastErrorMessage() << std::endl;
             exit(-1);
         }
         if(bGUIStartupSucceeded == FALSE)
         {
-            std::wcerr << "GUI Initialization failed." << std::endl;
+            std::wcerr << L"GUI Initialization failed." << std::endl;
             std::wcerr << ConfigVariable::getLastErrorMessage() << std::endl;
             exit(-1);
         }
         if(bClasspathStartupSucceeded == FALSE)
         {
-            std::wcerr << "Classpath Initialization failed." << std::endl;
+            std::wcerr << L"Classpath Initialization failed." << std::endl;
             std::wcerr << ConfigVariable::getLastErrorMessage() << std::endl;
             exit(-1);
         }
         if(bConsoleStartupSucceeded == FALSE)
         {
-            std::wcerr << "Console Initialization failed." << std::endl;
+            std::wcerr << L"Console Initialization failed." << std::endl;
             std::wcerr << ConfigVariable::getLastErrorMessage() << std::endl;
             exit(-1);
         }
@@ -407,12 +416,26 @@ int StartScilabEngine(ScilabEngineInfo* _pSEI)
     ConfigVariable::setStartProcessing(false);
     ConfigVariable::setPromptMode(0);
 
-    int iUseCurrentWD = 0;
+    std::string commands = "";
+    if (_pSEI->pstFile)
+    {
+        //-f option execute exec('%s',-1)
+        std::string stCMD = "exec(\""+std::string(_pSEI->pstFile)+"\", -1);";
+        commands += stCMD;
+    }
+
     if (_pSEI->pstExec)
     {
         //-e option
-        iUseCurrentWD = 1;
-        StoreConsoleCommand(_pSEI->pstExec, 0);
+        // execute
+        if(_pSEI->iFilePos < _pSEI->iExecPos)
+        {
+            commands = commands + "\n" + _pSEI->pstExec;
+        }
+        else
+        {
+            commands = _pSEI->pstExec + std::string("\n") + commands;
+        }
 
 #ifdef _MSC_VER
         if (_pSEI->iCodeAction != -1)
@@ -423,15 +446,15 @@ int StartScilabEngine(ScilabEngineInfo* _pSEI)
         }
 #endif
     }
-    else if (_pSEI->pstFile)
+
+    int iUseCurrentWD = commands.empty() ? 0 : 1;
+    if(commands.empty() == false)
     {
-        //-f option execute exec('%s',-1)
-        std::string stCMD = "exec(\""+std::string(_pSEI->pstFile)+"\", -1);";
-        StoreConsoleCommand(stCMD.data(), 0);
-        _pSEI->pstExec = NULL;
-        _pSEI->pstFile = NULL;
-        iUseCurrentWD = 1;
+        StoreConsoleCommand(commands.data(), 0);
     }
+
+    _pSEI->pstExec = NULL;
+    _pSEI->pstFile = NULL;
 
     // If -quit argument is passed to Scilab, add a "exit" command to command queue.
     // Setting ConfigVariable::setForceQuit() here avoids Scilab to quit before executing callbacks.
@@ -744,6 +767,9 @@ void* scilabReadAndStore(void*)
             FREE(command);
             command = NULL;
             scilabForcedWriteW(parserErrorMsg);
+            ConfigVariable::setLastErrorNumber(999);
+            ConfigVariable::setLastErrorMessage(parserErrorMsg);
+    
             continue;
         }
 
@@ -783,7 +809,7 @@ static int interactiveMain(ScilabEngineInfo* _pSEI)
 
     InitializeHistoryManager();
 
-    if (getScilabMode() != SCILAB_NWNI && getScilabMode() != SCILAB_API)
+    if (getScilabMode() == SCILAB_STD || getScilabMode() == SCILAB_NW)
     {
 
         char *cwd = NULL;
@@ -948,8 +974,10 @@ static void checkForLinkerErrors(void)
 #define LINKER_ERROR_1 "Scilab startup function detected that the function proposed to the engine is the wrong one. Usually, it comes from a linker problem in your distribution/OS.\n"
 #define LINKER_ERROR_2 "If you do not know what it means, please report a bug on https://gitlab.com/scilab/scilab/-/issues. If you do, you probably know that you should change the link order in SCI/modules/Makefile.am\n"
 
-    if (getScilabMode() != SCILAB_NWNI && getScilabMode() != SCILAB_API)
+
+    if (getScilabMode() != SCILAB_NWNI)
     {
+        /* NW or STD mode*/
         if (isItTheDisabledLib())
         {
             fprintf(stderr, LINKER_ERROR_1);
@@ -1080,12 +1108,6 @@ static void Add_Boolean_Constant(const std::wstring& _szName, bool _bBool)
     symbol::Context::getInstance()->put(symbol::Symbol(_szName), pVal);
 }
 
-static void Add_String_Constant(const std::wstring& _szName, const char *_pstString)
-{
-    types::String * ps = new types::String(_pstString);
-    symbol::Context::getInstance()->put(symbol::Symbol(_szName), ps);
-}
-
 // manage debugger commands
 static void executeDebuggerCommand(std::string _command)
 {
@@ -1121,7 +1143,7 @@ static void executeDebuggerCommand(std::string _command)
         }
 
         // execute a command
-        char* error = manager->execute(_command.erase(0, _command.find(" ")).data());
+        char* error = manager->executeNow(_command.erase(0, _command.find(" ")).data());
         if(error)
         {
             sciprint("Debugger execution failed\n\n%s\n", error);
@@ -1189,7 +1211,7 @@ static void executeDebuggerCommand(std::string _command)
                 int iFileFuncLine = std::stoi(vCommand[2].data());
                 isFile ? bp->setFileLine(iFileFuncLine) : bp->setMacroLine(iFileFuncLine);
             }
-            catch(std::invalid_argument e) // std::stoi
+            catch(const std::invalid_argument& e) // std::stoi
             {
                 sciprint(_("%s: Wrong type for input argument #%d: Integer expected.\n"), "breakpoint", 2);
                 sciprint("use 'h' for more information\n\n");
@@ -1270,7 +1292,7 @@ static void executeDebuggerCommand(std::string _command)
                 }
                 manager->disableBreakPoint(bp);
             }
-            catch(std::invalid_argument e) // std::stoi
+            catch(const std::invalid_argument& e) // std::stoi
             {
                 sciprint(_("%s: Wrong type for input argument #%d: Integer expected.\n"), "disable", 1);
                 sciprint("use 'h' for more information\n\n");
@@ -1299,7 +1321,7 @@ static void executeDebuggerCommand(std::string _command)
                 }
                 manager->enableBreakPoint(bp);
             }
-            catch(std::invalid_argument e) // std::stoi
+            catch(const std::invalid_argument& e) // std::stoi
             {
                 sciprint(_("%s: Wrong type for input argument #%d: Integer expected.\n"), "enable", 1);
                 sciprint("use 'h' for more information\n\n");
@@ -1329,7 +1351,7 @@ static void executeDebuggerCommand(std::string _command)
                 }
                 manager->removeBreakPoint(bp);
             }
-            catch(std::invalid_argument e) // std::stoi
+            catch(const std::invalid_argument& e) // std::stoi
             {
                 sciprint(_("%s: Wrong type for input argument #%d: Integer expected.\n"), "delete", 1);
                 sciprint("use 'h' for more information\n\n");
@@ -1341,8 +1363,9 @@ static void executeDebuggerCommand(std::string _command)
     else if(cmd.compare("h")     == 0 ||
             cmd.compare("help")  == 0)
     {
+        int scilabMode = ConfigVariable::getScilabMode();
         if(cmd.compare("help") == 0 &&
-          (ConfigVariable::getScilabMode() == SCILAB_NW || ConfigVariable::getScilabMode() == SCILAB_STD))
+          (scilabMode == SCILAB_NW || scilabMode == SCILAB_STD))
         {
             StorePrioritaryCommand("help debug");
             vCommand.clear();
@@ -1444,7 +1467,7 @@ static void executeDebuggerCommand(std::string _command)
                 }
                 manager->show(bp);
             }
-            catch(std::invalid_argument e) // std::stoi
+            catch(const std::invalid_argument& e) // std::stoi
             {
                 sciprint(_("%s: Wrong type for input argument #%d: Integer expected.\n"), "show", 1);
                 sciprint("use 'h' for more information\n\n");

@@ -3,8 +3,6 @@
  * Copyright (C) 2014-2016 - Scilab Enterprises - Clement DAVID
  * Copyright (C) 2017-2018 - ESI Group - Clement DAVID
  *
- * Copyright (C) 2012 - 2016 - Scilab Enterprises
- *
  * This file is hereby licensed under the terms of the GNU GPL v2.0,
  * pursuant to article 5.3.4 of the CeCILL v.2.1.
  * This file was originally licensed under the terms of the CeCILL v2.1,
@@ -321,6 +319,7 @@ void Controller::deleteVector(model::BaseObject* initial, object_properties_t ui
 {
     std::vector<ScicosID> children;
     getObjectProperty(initial, uid_prop, children);
+    setObjectProperty(initial, uid_prop, std::vector<ScicosID>());
 
     for (ScicosID id : children)
     {
@@ -332,6 +331,7 @@ void Controller::deleteOwnedReference(model::BaseObject* o, object_properties_t 
 {
     ScicosID ref;
     getObjectProperty(o, uid_prop, ref);
+    setObjectProperty(o, uid_prop, ScicosID());
 
     deleteObject(ref);
 }
@@ -522,8 +522,7 @@ std::vector<ScicosID> Controller::mappedVector(cloned_t &mapped, model::BaseObje
             {
                 if (id != ScicosID())
                 {
-                    model::BaseObject *clone =
-                        cloneBaseObject(mapped, opposite, true, true);
+                    model::BaseObject *clone = cloneBaseObject(mapped, opposite, true, true);
                     cloned.push_back(clone->id());
                 }
                 else

@@ -1,6 +1,6 @@
 /*
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
- * Copyright (C) 2023 - 3DS - Antoine ELIAS
+ * Copyright (C) 2023 - Dassault Systèmes S.E. - Antoine ELIAS
  *
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
  *
@@ -64,8 +64,6 @@ types::Function::ReturnValue sci_idempotence(types::typed_list& in, int _iRetCou
             iErrCount++;
             continue;
         }
-
-        ast::Exp* tree1 = parser.getTree();
 
         std::wostringstream ostr1;
         //--pretty-print 1

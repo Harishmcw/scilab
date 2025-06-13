@@ -1,6 +1,6 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2023 - Dassault Systemes - Cédric Delamarre
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Cédric Delamarre
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -19,7 +19,14 @@
 mode = xmlGetValues("//web/body/cookies", "mode");
 // private mode
 xmlSetValues("//web/body/cookies", ["mode"; "2"]);
-http_get("https://3ds.com", follow=%t);
+try
+    http_get("https://3ds.com", follow=%t);
+catch
+    // reset mode
+    xmlSetValues("//web/body/cookies", ["mode"; mode]);
+    error(lasterror());
+end
+
 // reset mode
 xmlSetValues("//web/body/cookies", ["mode"; mode]);
 // get lines where there is the string "3ds.com"

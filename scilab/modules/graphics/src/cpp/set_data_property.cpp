@@ -27,7 +27,9 @@
 
 #include "types.hxx"
 #include "double.hxx"
+#include "string.hxx"
 #include "int.hxx"
+#include "json.hxx"
 
 extern "C"
 {
@@ -320,8 +322,6 @@ int set_data_property(void* _pvCtx, int iObjUID, void* _pvData, int valueType, i
                 }
                 else
                 {
-                    Scierror(202, _("%s: Wrong size for input argument #%d: The number of rows must be a multiple of 3.\n"), "data", 1);
-                    return 1;
                 }
             }
             else if ((ImageType)imagetype == MATPLOT_RGBA)
@@ -353,7 +353,22 @@ int set_data_property(void* _pvCtx, int iObjUID, void* _pvData, int valueType, i
 
         setGraphicObjectProperty(iObjUID, __GO_DATA_MODEL_MATPLOT_IMAGE_DATA__, pvData, jni_double_vector, iRows * iCols);
     }
-    else  /* F.Leray 02.05.05 : "data" case for others (using sciGetPoint routine inside GetProperty.c) */
+    else if (type == __GO_UICONTROL__)
+    {
+        getGraphicObjectProperty(iObjUID, __GO_STYLE__, jni_int, (void**)&piType);
+        if (type != __GO_UI_BROWSER__)
+        {
+            Scierror(999, _("'%s' property does not exist for this handle.\n"), "Data");
+            return SET_PROPERTY_ERROR;
+        }
+
+        types::InternalType* pIT = (types::InternalType*)_pvData;
+
+        std::string json = toJSON(pIT);
+        setGraphicObjectProperty(iObjUID, __GO_UI_DATA__, json.data(), jni_string, 1);
+        return SET_PROPERTY_SUCCEED;
+    }
+    else /* F.Leray 02.05.05 : "data" case for others (using sciGetPoint routine inside GetProperty.c) */
     {
         if (((types::InternalType*)_pvData)->isDouble() == false)
         {
@@ -508,11 +523,6 @@ int set3ddata(void* _pvCtx, int iObjUID, AssignedList * tlist)
     double* inputColors;
     int nbInputColors;
 
-    // number of specified colors
-    int nc = 0;
-
-    int izcol;
-
     /* no copy now we just perform tests on the matrices */
     pvecx = getCurrentDoubleMatrixFromList(_pvCtx, tlist, &m1, &n1);
     pvecy = getCurrentDoubleMatrixFromList(_pvCtx, tlist, &m2, &n2);
@@ -554,17 +564,8 @@ int set3ddata(void* _pvCtx, int iObjUID, AssignedList * tlist)
     if (getAssignedListNbElement(tlist) == 4)
     {
         getCurrentDoubleMatrixFromList(_pvCtx, tlist, &m3n, &n3n);
-        if (m3n * n3n == m3 * n3)
-        {
-            /* the color is a matrix, with same size as Z */
-            izcol = 2;
-        }
-        else if (m3n * n3n == n3 && (m3n == 1 || n3n == 1))
-        {
-            /* a vector with as many colors as facets */
-            izcol = 1;
-        }
-        else
+        if (m3n * n3n != m3 * n3 && //matrix color
+            ((m3n == 1 || n3n == 1) && m3n * n3n != n3)) //vector color
         {
             Scierror(999, _("Wrong size for %s element: A %d-by-%d matrix or a vector of size %d expected.\n"), "color", m3, n3, n3);
             return SET_PROPERTY_ERROR;
@@ -574,7 +575,6 @@ int set3ddata(void* _pvCtx, int iObjUID, AssignedList * tlist)
     {
         m3n = 0;
         n3n = 0;
-        izcol = 0;
     }
 
     getGraphicObjectProperty(iObjUID, __GO_TYPE__, jni_int, (void **)&piType);

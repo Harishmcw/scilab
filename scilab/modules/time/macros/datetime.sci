@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -70,15 +70,22 @@ function out = datetime(varargin)
         tmp = csvTextScan(t, " ");
         
         if size(tmp, "c") > 3 then
-            // hours, minutes and seconds
-            if size(tmp, "c") == 6 & (or(tmp(:, 4) > 24) | or(tmp(:, 5) > 59) | or(tmp(:,6) > 59)) then
-                error(msprintf(_("%s: Unable to convert the time: hours must be in [0, 24], minutes in [0, 59] and seconds in [0, 59].\n"), "datetime"))
-            elseif size(tmp, "c") == 5 & (or(tmp(:, 4) > 24) | or(tmp(:, 5) > 59)) then
+            select size(tmp, "c")
+            case 6
+                // hours, minutes and seconds
+                if (or(tmp(:, 4) > 23) | or(tmp(:, 5) > 59) | or(tmp(:,6) > 60)) then
+                    error(msprintf(_("%s: Unable to convert the time: hours must be in [0, 23], minutes in [0, 59] and seconds in [0, 59].\n"), "datetime"))
+                end
+            case 5 
                 // hours and minutes only
-                error(msprintf(_("%s: Unable to convert the time: hours must be in [0, 24] and minutes in [0, 59].\n"), "datetime"));
-            elseif or(tmp(:, 4) > 24) then
+                if (or(tmp(:, 4) > 23) | or(tmp(:, 5) > 59)) then
+                    error(msprintf(_("%s: Unable to convert the time: hours must be in [0, 23] and minutes in [0, 59].\n"), "datetime"));
+                end
+            else
                 // hours only
-                error(msprintf(_("%s: Unable to convert the time: hours must be in [0, 24].\n"), "datetime"));
+                if or(tmp(:, 4) > 23) then
+                    error(msprintf(_("%s: Unable to convert the time: hours must be in [0, 23].\n"), "datetime"));
+                end
             end
         end
 
@@ -152,22 +159,6 @@ function out = datetime(varargin)
         condition = and((test1 & test2) | test3)
     
     endfunction
-
-    function val = allCombinations(uniqueVal)
-        val = list();
-        s = []
-        
-        for k = 1:size(uniqueVal)
-            s = [s size(uniqueVal(k), "*")];
-        end
-    
-        for k = 1:size(uniqueVal)
-            tmp = uniqueVal(k)
-            // from ndgrid function
-            ind = (ones(1, prod(s(1:k-1))) .*. (1:size(tmp, "*")) .*. ones(1, prod(s(k+1:$))))';
-            val(k) = tmp(ind);
-        end
-    endfunction
     
     rhs = nargin;
     inputFormat = [];
@@ -184,18 +175,18 @@ function out = datetime(varargin)
     fname = "datetime";
 
     if rhs > 2 then
-        if varargin($-1) == "OutputFormat" && (type(varargin($)) == 10 || isempty(varargin($))) then
-            outputFormat = varargin($);
-            varargin($) = null();
-            varargin($) = null();
-        else
-            if type(varargin($-1)) == 10 then
-                if and(varargin($-1) <> ["OutputFormat", "InputFormat", "ConvertFrom"]) then
-                    error(msprintf(_("%s: Wrong value for input argument #%d: %s, %s or %s expected.\n"), fname, rhs-1, """InputFormat""", """OutputFormat""", """ConvertFrom"""));
-                end
-                if varargin($) <> [] && type(varargin($)) <> 10 then
-                    error(msprintf(_("%s: Wrong type for input argument #%d: A string expected.\n"), fname, rhs));
-                end
+        if type(varargin($-1)) == 10 then
+            fmt = convstr(varargin($-1));
+            if and(fmt <> ["outputformat", "inputformat", "convertfrom"]) then
+                error(msprintf(_("%s: Wrong value for input argument #%d: %s, %s or %s expected.\n"), fname, rhs-1, """InputFormat""", """OutputFormat""", """ConvertFrom"""));
+            end
+            if varargin($) <> [] && type(varargin($)) <> 10 then
+                error(msprintf(_("%s: Wrong type for input argument #%d: A string expected.\n"), fname, rhs));
+            end
+            if fmt == "outputformat" then
+                outputFormat = varargin($);
+                varargin($) = null();
+                varargin($) = null();
             end
         end
     end
@@ -244,7 +235,7 @@ function out = datetime(varargin)
         if and(type(varargin(2)) <> [1 10]) then
             error(msprintf(_("%s: Wrong type for input argument #%d: A real matrix or a string expected.\n"), fname, 2));
         else
-            if type(varargin(2)) == 10 && and(varargin(2) <> ["InputFormat", "ConvertFrom"]) then
+            if type(varargin(2)) == 10 && and(convstr(varargin(2)) <> ["inputformat", "convertfrom"]) then
                 error(msprintf(_("%s: Wrong value for input argument #%d: %s or %s expected.\n"), fname, 2, """InputFormat""", """ConvertFrom"""));
             end
         end
@@ -270,12 +261,12 @@ function out = datetime(varargin)
             input3 = varargin(3);
         end
 
-        if type(varargin(1)) == 10 && type(varargin(2)) == 10 && varargin(2) == "InputFormat" && type(varargin(3)) == 10 then
+        if type(varargin(1)) == 10 && type(varargin(2)) == 10 && convstr(varargin(2)) == "inputformat" && type(varargin(3)) == 10 then
             input1 = varargin(1)
             inputFormat = varargin(3);
         end
 
-        if type(varargin(1)) == 1 && type(varargin(2)) == 10 && varargin(2) == "ConvertFrom" && type(varargin(3)) == 10 then
+        if type(varargin(1)) == 1 && type(varargin(2)) == 10 && convstr(varargin(2)) == "convertfrom" && type(varargin(3)) == 10 then
             input1 = varargin(1)
             convertFrom = varargin(3);
         end
@@ -316,7 +307,6 @@ function out = datetime(varargin)
         end
     end
 
-    noDate = %f;
     if type(input1) == 1 then
         if input1 == [] then
             out = mlist(["datetime", "date", "time", "format"], [], [], outputFormat);
@@ -535,22 +525,22 @@ function out = datetime(varargin)
                 end
             else //with infmt
                 reg_list = list(...
-                    ["yyyy", "yy"], ...
+                    ["[y]{1,}"], ...
                     ["MMMM", "MMM", "MM", "M"], ...
-                    ["dd", "d"], ...
-                    ["HH", "H"], ..
+                    ["[d]{1,}"], ...
+                    ["[H]{1,}"], ..
                     ["mm"], ...
                     ["ss.SSS", "ss"], ...
                     ["[e]{3,4}"], ...
                     ["hh:mm:ss a", "h:mm:ss a", "hh:mm a", "h:mm a"]);
 
                 reg_replace = list(...
-                    ["[0-9]{4}", "[0-9]{2}"], ...
+                    ["[0-9]{1,}"], ...
                     ["[a-zA-Z]{3,}", "[a-zA-Z]{3}", "[0-9]{2}", "[0-9]{1,2}"], ...
-                    ["[0-9]{2}", "[0-9]{1,2}"], ...
-                    ["[0-9]{2}", "[0-9]{1,2}"], ...
-                    ["[0-9]{2}"], ...
-                    ["[0-9]{2}\.[0-9]{3}", "[0-9]{2}"], ...
+                    ["[0-9]{1,2}"], ...
+                    ["[0-9]{1,2}"], ...
+                    ["[0-9]{1,2}"], ...
+                    ["[0-9]{2}\.[0-9]{3}", "[0-9]{1,2}"], ...
                     ["[a-zA-Z]{3,}"], ...
                     ["[0-9]{2}:[0-9]{2}:[0-9]{2} [aApP][mM]", "[0-9]{1,2}:[0-9]{2} [aApP][mM]", "[0-9]{2}:[0-9]{2} [aApP][mM]", "[0-9]{1,2}:[0-9]{2} [aApP][mM]"]);
 
@@ -573,27 +563,26 @@ function out = datetime(varargin)
                 index(idx_remove, :) = [];
                 order(idx_remove) = [];
 
-                
                 Y = ["yy"; "yyyy"];
                 M = ["M"; "MM"; "MMM"];
                 D = ["d"; "dd"];
-                v = allCombinations(list(Y, M, D))
+                v = %_combinations(list(Y, M, D))
                 c = strcat(matrix(list2vec(v), 12, 3), "-", "c");
 
-                v1 = allCombinations(list(D, M(1:2), Y))
+                v1 = %_combinations(list(D, M(1:2), Y))
                 c1 = strcat(matrix(list2vec(v1), 8, 3), "/", "c");
 
-                v2 = allCombinations(list(M(1:2), D, Y))
+                v2 = %_combinations(list(M(1:2), D, Y))
                 c2 = strcat(matrix(list2vec(v2), 8, 3), "/", "c");
 
-                v3 = allCombinations(list(D,M(1:2),Y(2)))
+                v3 = %_combinations(list(D,M(1:2),Y(2)))
                 c3 = strcat(matrix(list2vec(v3), 4, 3), ".", "c");
 
-                v4 = allCombinations(list(D, M(3), Y))
+                v4 = %_combinations(list(D, M(3), Y))
                 c4 = strcat(matrix(list2vec(v4), 4, 3), " ", "c");
                 c5 = strcat(matrix(list2vec(v4), 4, 3), "-", "c");
 
-                v6 = allCombinations(list(M(3), D, Y(2)))
+                v6 = %_combinations(list(M(3), D, Y(2)))
                 comb = matrix(list2vec(v6), 2, 3);
                 comb2 = comb;
                 comb2(:,2) = comb2(:,2) + ",";
@@ -671,7 +660,7 @@ function out = datetime(varargin)
 
                     count = length(find(order <= 6));
 
-                    inputFormat = "/" + inputFormat + "/"
+                    inputFormat = "/" + inputFormat + "/";
                     kk = find(input1 <> "");
                     [_a, _b, _c, size_d] = regexp(input1(kk(1)), inputFormat);
                     d = emptystr(size(input1, "*"), size(size_d, 2));
@@ -679,7 +668,11 @@ function out = datetime(varargin)
                     // d(size(input1, "*"), size(size_d, 2)) = "";
 
                     for i = kk//1:size(input1, "*")
-                        [_a, _b, _c, d(i, :)] = regexp(input1(i), inputFormat);
+                        [_a, _b, _c, _d] = regexp(input1(i), inputFormat);
+                        if size(_d, 1) <> 1 then
+                            _d = "";
+                        end
+                        d(i, :) = _d;
                     end
                     if d == "" then
                         error(msprintf(_("%s: Wrong or missing ""InputFormat"" to be applied.\n"), fname));
@@ -688,7 +681,7 @@ function out = datetime(varargin)
                     mount_val = d(:, order == 2);
                     h = d(:, posAMPM);
                     d = strtod(d);
-                
+
                     if hasAMPM then
                         d2 = emptystr(size(input1, "*"), 4);
                         for i = 1:size(input1, "*")
@@ -711,25 +704,32 @@ function out = datetime(varargin)
                     end
 
                     if isnan(d(:, order == 2)) then
-                        [m_loc, m_idx] = members(mount_val, mount_list1);
-                        if m_idx == 0 then
+                        k = index(:,1) == 2;
+                        select index(k, 2)
+                        case 1
                             [m_loc, m_idx] = members(mount_val, mount_list2);
-                            if m_idx == 0 then
+                        case 2
+                            [m_loc, m_idx] = members(mount_val, mount_list1);
+                        end
+                        if exists("m_idx") then
+                            if and(m_idx ==0) then
                                 error(msprintf(_("%s: Wrong or missing ""InputFormat"" to be applied.\n"), fname));
                             end
+                            input1(m_idx == 0) = "";
+                            d(:, order == 2) = m_idx';
+                        end
+                    end
+
+                    year_val = d(:, order == 1);
+                    if year_val <> [] then
+                        if or(year_val < 50) then
+                            d(year_val < 50, order == 1) = d(year_val < 50, order == 1) + 2000;
                         end
 
-                        d(:, order == 2) = m_idx';
-                    end
-
-                    year_val = d(:, order == 1);
-                    if or(year_val < 50) then
-                        d(year_val < 50, order == 1) = d(year_val < 50, order == 1) + 2000;
-                    end
-
-                    year_val = d(:, order == 1);
-                    if or(year_val < 100) then
-                        d(year_val < 100, order == 1) = d(year_val < 100, order == 1) + 1900;
+                        year_val = d(:, order == 1);
+                        if or(year_val < 100) then
+                            d(year_val < 100, order == 1) = d(year_val < 100, order == 1) + 1900;
+                        end
                     end
 
                     d(:, order == 7) = 0;
@@ -741,23 +741,26 @@ function out = datetime(varargin)
                         error(msprintf(_("%s: Wrong or missing ""InputFormat"" to be applied.\n"), fname));
                     end
 
-                    select count
-                    case 2
-                        dt = datenum(0, 1, 1, d(:, order == 4), d(:, order == 5), 0);
-                        noDate = %t;
-                    case 3
-                        if or(order == 1) then
-                            dt = datenum(d(:, order == 1), d(:, order == 2), d(:, order == 3));
-                        else
-                            dt = datenum(0, 1, 1, d(:, order == 4), d(:, order == 5), d(:, order == 6));
-                            noDate = %t;
-                        end
-                    case 5
-                        dt = datenum(d(:, order == 1), d(:, order == 2), d(:, order == 3), d(:, order == 4), d(:, order == 5), 0);
-                    case 6
-                        dt = datenum(d(:, order == 1), d(:, order == 2), d(:, order == 3), d(:, order == 4), d(:, order == 5), d(:, order == 6));
+                    g = getdate();
+                    g = g([1 2 6]);
+                    v = zeros(size(input1, "*"), 6);
+
+                    if and(order <> 2) && or(order < 2) then
+                        g(2) = 1;
+                    end
+                    if and(order <> 3) && or(order < 3) then
+                        g(3) = 1;
                     end
 
+                    v(:, 1:3) = g .*. ones(size(input1, "*"), 1);
+
+                    for k = 1:6
+                        if or(order == k) then
+                            v(:, k) = d(:, order == k);
+                        end
+                    end
+
+                    dt = datenum(v);
                     dt = matrix(dt, size(input1, 1), size(input1, 2));
                 end
             end
@@ -778,14 +781,8 @@ function out = datetime(varargin)
     end
 
     [d,t] = %datetime_splitter(dt);
-
-    if noDate then
-        d = zeros(d);
-    end
-
     d(input1 == "") = -1;
 
     out = mlist(["datetime", "date", "time", "format"], d, t, outputFormat);
 
-    
 endfunction

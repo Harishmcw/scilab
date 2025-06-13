@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -86,7 +86,7 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                     [uniqueVal(1), km, vindex, count] = unique(d)
                 else
                     // for example: groupbins = ["second", "minute", "hour", "day", "month", "year", "dayname", "monthname"])
-                    [uniqueVal(1), km, vindex, count] = groupBinsCheck(groupbins, d, includeEmpty);
+                    [uniqueVal(1), vindex, count] = groupBinsCheck(groupbins, d, includeEmpty);
                     if includeEmpty then
                         nb = zeros(size(uniqueVal(1), "r"), 1);
                         nb(unique(vindex)) = count;
@@ -97,9 +97,10 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                 val = uniqueVal;
             case {"datetime", "calendarDuration", "duration"}
                 [groupbins, rowtimes, dt] = groupTimeCheck(groupbins, d);
-                
                 if includedEdge == "left" then
-                    dt(2:$-1) = dt(2:$-1)-1d-5;
+                    if size(dt, "*") > 2 then
+                        dt(2:$-1) = dt(2:$-1)-1d-5;
+                    end
                     str = "[ " + string(groupbins(1:$-1))+ ", "+ string(groupbins(2:$)) + " )";
                     str($) = strsubst(str($), " )", " ]");   
                     val = str;
@@ -116,7 +117,7 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                     val(idx) = [];
                     count(idx) = [];
                 else
-                    idx = find(count == 1, 1);
+                    idx = find(count > 0, 1);
                     val(1:idx-1)= [];
                     count(1:idx-1) =[];
                 end
@@ -235,14 +236,15 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
         elseif or(typeof(groupbins) == ["datetime", "duration", "calendarDuration"]) then
             // a groupbins for all groupvars
             V = zeros(size(t, 1), sizeGroupvars);
-            vv = [];
-            kmd = list();
+
             for i = 1:sizeGroupvars
                 d = t.vars(groupvars(i)).data
                 [u, rowtimes, dt] = groupTimeCheck(groupbins, d);
 
                 if includedEdge == "left" then
-                    dt(2:$-1) = dt(2:$-1)-1d-5;
+                    if size(dt, "*") > 2 then
+                        dt(2:$-1) = dt(2:$-1)-1d-5;
+                    end
                     str = "[ " + string(u(1:$-1))+ ", "+ string(u(2:$)) + " )";
                     str($) = strsubst(str($), " )", " ]");   
                     val = str;
@@ -258,21 +260,21 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                 if idx <> [] then
                     str = [str; "<undefined>"];
                     V(idx, i) = size(str, "*");
-                    km(km == 0) = idx(1);
                 end
                 uniqueVal(i) = str;
-                kmd(i) = km;
             end
 
             [rV, km, vindex, nbV] = unique(V, "r");
 
             if includeEmpty then
-                vv = list();
-                kmd = list();
+
+                [val, vind] = %_combinations(uniqueVal);
+                b = [];
                 for i = 1:sizeGroupvars
-                    [tmp, kmd(i), vv(i)] = unique(uniqueVal(i));
+                    v = [1:size(uniqueVal(i), "*")]';
+                    b = [b, v(vind(i))]
                 end
-                [val, b] = %_allCombinations(uniqueVal, vv, kmd)
+
                 count = zeros(size(b, 1), 1);
                 [res, kmres, index, nbres] = unique([b; rV], "r");
                 count(nbres == 2) = nbV;
@@ -286,29 +288,28 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
         else
             if sizeGroupbins == 1 then
                 V = zeros(size(t, 1), sizeGroupvars);
-                kmd = list();
                 if groupbins == "none" || groupbins == {"none"} then
                     for i = 1:sizeGroupvars
                         d = t.vars(groupvars(i)).data
-                        [uniqueVal(i), kmd(i), V(:,i), nb] = unique(d)
+                        [uniqueVal(i), kmd, V(:,i), nb] = unique(d)
                     end
                 else
                     // for example: groupbins = ["second", "minute", "hour", "day", "month", "year", "dayname", "monthname"])
                     for i = 1:sizeGroupvars
                         d = t.vars(groupvars(i)).data;
-                        [uniqueVal(i), kmd(i), V(:, i), nb] = groupBinsCheck(groupbins, d, includeEmpty);
+                        [uniqueVal(i), V(:, i), nb] = groupBinsCheck(groupbins, d, includeEmpty);
                     end
                 end  
                     
                 [rV, km, vindex, nbV] = unique(V, "r");
 
                 if includeEmpty then
-                    vv = list();
-                    kmd = list();
+                    [val, vind] = %_combinations(uniqueVal);
+                    b = [];
                     for i = 1:sizeGroupvars
-                        [tmp, kmd(i), vv(i)] = unique(uniqueVal(i));
+                        v = [1:size(uniqueVal(i), "*")]';
+                        b = [b, v(vind(i))]
                     end
-                    [val, b] = %_allCombinations(uniqueVal, vv, kmd)
                     count = zeros(size(b, 1), 1);
                     [res, kmres, index, nbres] = unique([b; rV], "r");
                     count(nbres == 2) = nbV;
@@ -325,7 +326,6 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                 // groupbins has the same size as groupvars
                 // one groupbins for one groupvars
                 V = zeros(size(t, 1), sizeGroupbins);
-                kmd = list();
                 if type(groupbins) == 10 then
                     // possible cases: ["none", "month"], ["month", "year"], ["year", "none"]
                     for k = 1:sizeGroupbins
@@ -333,9 +333,9 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                         d = t.vars(groupvars(k)).data;
 
                         if bins == "none" then
-                            [uniqueVal(k), kmd(k), V(:, k), nb] = unique(d)
+                            [uniqueVal(k), kmd, V(:, k), nb] = unique(d)
                         else
-                            [uniqueVal(k), kmd(k), V(:, k), nb] = groupBinsCheck(bins, d, includeEmpty);
+                            [uniqueVal(k), V(:, k), nb] = groupBinsCheck(bins, d, includeEmpty);
                         end
                     end
 
@@ -347,7 +347,6 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                         if type(bins) == 1 then
                             minbounds = bins(1:$-1);
                             maxbounds = bins(2:$);
-                            km = [];
                             
                             bins = [minbounds' maxbounds'];
 
@@ -364,7 +363,6 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                                     end
                                     mat(test) = str(i)
                                     V(:,k) = V(:,k) + test * i;
-                                    km(i) = find(test, 1)
                                 end
                             else
                                 str = "(" + string(bins(:,1))+ ", "+ string(bins(:,2)) + "]";
@@ -379,7 +377,6 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                                     end
                                     mat(test) = str(i)
                                     V(:,k) = V(:,k) + test * i;
-                                    km(i) = find(test, 1)
                                 end
                             end
 
@@ -387,17 +384,18 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                             if idx <> [] then
                                 str = [str; "<undefined>"];
                                 V(idx,k) = size(str, "*");
-                                km($+1) = idx(1);
                             end
 
                             uniqueVal(k) = str;
-                            kmd(k) = km;
+
                         elseif or(typeof(bins) == ["datetime", "duration", "calendarDuration"]) then
                             [vecbins, rowtimes, dt] = groupTimeCheck(bins, d);
                             // dt(2:$) = dt(2:$)-1d-10;
 
                             if includedEdge == "left" then
-                                dt(2:$-1) = dt(2:$-1)-1d-5;
+                                if size(dt, "*") > 2 then
+                                    dt(2:$-1) = dt(2:$-1)-1d-5;
+                                end
                                 str = "[ " + string(vecbins(1:$-1))+ ", "+ string(vecbins(2:$)) + " )";
                                 str($) = strsubst(str($), " )", " ]");   
                                 val = str;
@@ -417,15 +415,13 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                             if idx <> [] then
                                 str = [str; "<undefined>"];
                                 V(idx, k) = size(str, "*");
-                                km(km == 0) = idx(1);
                             end
                             uniqueVal(k) = str;
-                            kmd(k) = km;
                         else
                             if bins == "none" then
-                                [uniqueVal(k), kmd(k), V(:,k), nb] = unique(d)
+                                [uniqueVal(k), kmd, V(:,k), nb] = unique(d)
                             else
-                                [uniqueVal(k), kmd(k), V(:, k), nb] = groupBinsCheck(bins, d, includeEmpty);
+                                [uniqueVal(k), V(:, k), nb] = groupBinsCheck(bins, d, includeEmpty);
                             end
                         end
                     end
@@ -434,12 +430,12 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
                 [rV, km, vindex, nbV] = unique(V, "r");
 
                 if includeEmpty then
-                    vv = list();
-                    kmd = list();
+                    [val, vind] = %_combinations(uniqueVal);
+                    b = [];
                     for i = 1:sizeGroupvars
-                        [tmp, kmd(i), vv(i)] = unique(uniqueVal(i));
+                        v = [1:size(uniqueVal(i), "*")]';
+                        b = [b, v(vind(i))]
                     end
-                    [val, b] = %_allCombinations(uniqueVal, vv, kmd)
                     count = zeros(size(b, 1), 1);
                     [res, km, index, nbres] = unique([b; rV], "r", "keepOrder");
                     count(nbres == 2) = nbV;
@@ -456,7 +452,7 @@ function [val, count, vindex, uniqueVal] = %_groupcounts(t, groupvars, groupbins
     end
 endfunction
 
-function [u, km, vindex, count] = groupBinsCheck(bins, d, includeEmpty)
+function [u, vindex, count] = groupBinsCheck(bins, d, includeEmpty)
     select bins
     case "year"
         if isdatetime(d) then
@@ -605,42 +601,33 @@ function [groupbins, rowtimes, dt] = groupTimeCheck(groupbins, d)
             dStart.time = 0;
             dStart.date = datenum(dv);
         elseif step.m <> 0 then
-            dv([3 4 5 6]) = [1 0 0 0];
+            dv([2 3 4 5 6]) = [1 1 0 0 0];
             dStart.time = 0;
             dStart.date = datenum(dv);
         elseif step.d <> 0 then //into days
+            dv([3 4 5 6]) = [1 0 0 0];
             dStart.time = 0;
+            dStart.date = datenum(dv);
         elseif step.t >= hours(1) then
-            //
+            dv([4 5 6]) = [0 0 0];
+            dStart.time = 0;
+            dStart.date = datenum(dv);
         elseif step.t >= minutes(1) then
-            // substract step to first time item
-            t = dStart - step;
-
-            h = floor (t.time / 3600);
-            s = t.time - 3600 * h;
-            mi = floor (s / 60);
-            s = s - 60 * mi;
-
-            //find previous hour
-            t.time = t.time - (mi * 60 + s);
-
-            if t + hours(1) < dStart then
-                t = t + hours(1);
-            end
-
-            steps = t:step:dStart+step;
-            idx = find(steps <= dStart);
-            idx = max(idx);
-            dStart = steps(idx);
+            dv([5 6]) = [0 0];
+            dStart.time = 0;
+            dStart.date = datenum(dv);
         elseif step.t >= seconds(1) then
             dStart.time = floor(dStart.time);
         end
 
         if dEnd.time <> 0 then
-            dEnd = dEnd + step;
+            dEnd.time = 0;
         end
 
         groupbins = (dStart:step:dEnd)';
+        if groupbins($) < dEnd then
+            groupbins($+1) = groupbins($) + step;
+        end
 
         rowtimes = d.date * 24*60*60 + d.time;
         dt = groupbins.date * 24*60*60 + groupbins.time;        
@@ -653,10 +640,10 @@ function [groupbins, rowtimes, dt] = groupTimeCheck(groupbins, d)
 
             step = groupbins;
 
-            if isdatetime(d) then
-                dv = datevec(dStart.date);
-                dv(3) = 1;
-                dStart.date = datenum(dv);
+            if isduration(d) then
+                dStart.duration = 0;
+            elseif isdatetime(d) then
+                dStart.time = 0;
             end
 
             groupbins = (dStart:step:dEnd)';

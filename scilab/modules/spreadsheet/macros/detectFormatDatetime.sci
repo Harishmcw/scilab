@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -57,7 +57,9 @@ function [fmt, typ] = detectFormatDatetime(txt)
                 // d.M.yy, d.M.yyyy, dd.MM.yy
                 fmt = strcat([emptystr(1, length(d(1))) + "d", ".", emptystr(1, length(d(2))) + "M", ".", emptystr(1, length(d(3))) + "y"]);
             case 4
-                fmt = "yyyyMMdd";
+                if max(len) == len then
+                    fmt = "yyyyMMdd";
+                end
             case 5
                 // d-MMM-yy, d-MMM-yyyy, dd-MMM-yy, d MMM yy, ...
                 if d(2) == "-" then
@@ -143,12 +145,9 @@ function [fmt, typ] = detectFormatDatetime(txt)
     end
 
     if fmt == "" then
-        if and(isnum(str)) then
+        typ="string";
+        if and(isnum(txt)) then
             typ = "double";
-        // elseif ...  %T %f ? true false ? 0 1 ?
-        //     typ = "boolean";
-        else
-            typ = "string";
         end
     end
 endfunction

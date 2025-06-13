@@ -2,6 +2,7 @@
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  * Copyright (C) 2014-2016 - Scilab Enterprises - Clement DAVID
  * Copyright (C) 2017 - ESI Group - Clement DAVID
+ * Copyright (C) 2025 - Dassault Systèmes S.E. - Clément DAVID
  *
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
  *
@@ -128,6 +129,11 @@ public:
         updateChildrenRelatedPropertiesAfterClone(mapped);
         return cloned;
     };
+
+    inline Model& getInternalModel()
+    {
+        return m_instance.model;
+    }
 #endif /* !defined SWIG */
 
     /*
@@ -142,7 +148,7 @@ public:
         bool ret = m_instance.model.getObjectProperty(object, p, v);
         unlock(&m_instance.onModelStructuralModification);
         return ret;
-    };
+    }
 
     template<typename K, typename T>
     update_status_t setObjectProperty(K* object, object_properties_t p, T const& v)
@@ -160,7 +166,7 @@ public:
         }
         unlock(&m_instance.onViewsStructuralModification);
         return status;
-    };
+    }
 
     /*
      * SWIG mapped API: getters and setters
@@ -233,10 +239,16 @@ private:
     /*
      * per instance data, for performance reasons
      */
+    
+    // temporary, shared storage with Controller
     std::string _strShared;
+    // temporary, shared storage with Controller
     std::vector<double> _vecDblShared;
+    // temporary, shared storage with Controller
     std::vector<int> _vecIntShared;
+    // temporary, shared storage with Controller
     std::vector<std::string> _vecStrShared;
+    // temporary, shared storage with Controller
     std::vector<ScicosID> _vecIDShared;
 
     /*

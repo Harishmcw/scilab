@@ -17,7 +17,7 @@
 <refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="impl" xml:lang="en">
     <refnamediv>
         <refname>impl</refname>
-        <refpurpose>differential algebraic equation</refpurpose>
+        <refpurpose>differential algebraic equation. <emphasis role="bold">This function is obsolete. Please use <link linkend="dae">dae</link> instead.</emphasis></refpurpose>
     </refnamediv>
     <refsynopsisdiv>
         <title>Syntax</title>
@@ -181,5 +181,16 @@ y = impl([1;0;0], [-0.04;0.04;0], 0, 0.4, 'resid', 'aplusp');
                 <link linkend="external">external</link>
             </member>
         </simplelist>
+    </refsection>
+    <refsection>
+        <title>History</title>
+        <revhistory>
+            <revision>
+                <revnumber>2025.0.0</revnumber>
+                <revremark>
+                    Tagged obsolete and will be removed in Scilab 2026.0.0.
+                </revremark>
+            </revision>
+        </revhistory>
     </refsection>
 </refentry>

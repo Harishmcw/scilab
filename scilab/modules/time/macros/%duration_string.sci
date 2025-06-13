@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -42,8 +42,13 @@ function out = %duration_string(dura)
             end
         else
             hasMS = %f;
+            nbSstr = "%s.%03d";
+            nbS = 1;
             if grep(form, "/\.S+$/", "r") then
                 hasMS = %t;
+                nbS = length(strindex(form, "S"));
+                nbSstr = "%s.%0" + string(nbS) + "d";
+                nbS = 10^(nbS-3);
             end
 
             form = strsubst(form, "/\.S+$/", "", "r");
@@ -80,7 +85,7 @@ function out = %duration_string(dura)
                     end
 
                     if hasMS && form <> "hh:mm" then
-                        out(r, c) = sprintf("%s.%03d", out(r, c), modulo(d(r, c), 1000));
+                        out(r, c) = sprintf(nbSstr, out(r, c), modulo(d(r, c), 1000) * nbS);
                     end
                 end
             end

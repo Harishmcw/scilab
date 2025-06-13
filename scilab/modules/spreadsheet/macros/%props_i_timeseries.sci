@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -50,7 +50,7 @@ function out = %props_i_timeseries(varargin)
         end
 
         if ~isnan(p.sampleRate) && isduration(p.timeStep) then
-            step = duration(0, 0, 1 / p.sampleRate);
+            step = duration(0, 0, 1 / p.sampleRate, "OutputFormat", p.timeStep.format);
             timeStep = step;
             startTime = out.vars(1).data(1);
             r = size(out.vars(1).data, 1);
@@ -60,7 +60,7 @@ function out = %props_i_timeseries(varargin)
             timeStep = p.timeStep;
             startTime = out.vars(1).data(1);
             r = size(out.vars(1).data, 1);
-            out.vars(1).data = (startTime:step:startTime + step * (r - 1))';
+            out.vars(1).data = (startTime:timeStep:startTime + timeStep * (r - 1))';
         end
 
     elseif (~isnan(out.props.timeStep) || ~isnan(p.timeStep)) || (~isnan(out.props.timeStep) && ~isnan(p.timeStep) && out.props.timeStep <> p.timeStep) then

@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -10,8 +10,9 @@
 // along with this program.
 
 function out = %duration_r_s(dura, coef)
-    if size(dura, "*") <> 1 && size(coef, "*") <> 1 && or(size(dura) <> size(coef)) then
-        error(msprintf(gettext("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_r_s", 1, 2))
+    arguments
+        dura
+        coef {mustBeEqualDimsOrScalar(coef, dura)}
     end
 
     out = mlist(["duration", "duration", "format"], dura.duration ./ coef, dura.format);

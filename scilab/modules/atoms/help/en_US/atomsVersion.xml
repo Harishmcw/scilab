@@ -46,14 +46,14 @@
         <title>Examples</title>
         <programlisting role="example"><![CDATA[
 atomsVersion();
-]]></programlisting>
+        ]]></programlisting>
     </refsection>
     <!-- ===================================================================== -->
     <!-- See also -->
     <!-- ===================================================================== -->
-    <refsection role="see also">
+    <!--refsection role="see also">
         <title>See also</title>
-    </refsection>
+    </refsection-->
     <!-- ===================================================================== -->
     <!-- Authors -->
     <!-- ===================================================================== -->

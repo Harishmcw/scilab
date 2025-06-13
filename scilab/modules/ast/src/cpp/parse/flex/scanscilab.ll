@@ -5,7 +5,7 @@
  * Copyright (C) 2008-2012 - Scilab Enterprises - Bruno JOFRET
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
  * Copyright (C) 2018 - Dirk Reusch, Kybernetik Dr. Reusch
- * Copyright (C) 2023 - Dassault Systemes - Bruno JOFRET
+ * Copyright (C) 2023 - Dassault Systèmes S.E. - Bruno JOFRET
  *
  * This file is hereby licensed under the terms of the GNU GPL v2.0,
  * pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -30,13 +30,17 @@ extern "C"
 #include "sci_malloc.h"
 }
 
+#ifdef __GNUC__
+#pragma GCC diagnostic ignored "-Wmisleading-indentation"
+#endif
+
 static std::stack<int> paren_levels;
+static std::stack<int> lambda_levels;
 
 static int comment_level = 0;
 static int last_token = 0;
 static int linebreak_stored_token = 0;
 static bool linebreak_stored_space = FALSE;
-static int exit_status = PARSE_ERROR;
 static int str_opener_column = 0;
 static std::string current_file;
 static std::string program_name;
@@ -85,8 +89,10 @@ number            [0-9]+[\.][0-9]*
 little            \.[0-9]+
 bom               \xEF\xBB\xBF
 
-floating_D        ({little}|{number}|{integer})[dD][+-]?{integer}
-floating_E        ({little}|{number}|{integer})[eE][+-]?{integer}
+floating_D		    ({little}|{number}|{integer})[dD][+-]?{integer}
+floating_E	  	  ({little}|{number}|{integer})[eE][+-]?{integer}
+complexNumber     ({little}|{number}|{integer}|{floating_D}|{floating_E})[ij]
+incorrect_number  ({little}|{integer}|{number}|{floating_D}|{floating_E}){id}
 
 hex               [0]x[0-9a-fA-F]+
 oct               [0]o[0-7]+
@@ -105,9 +111,7 @@ utf3              ({utf31}|{utf32}|{utf33}|{utf34})
 utf4              ({utf41}|{utf42}|{utf43})
 
 utf               ({utf2}|{utf3}|{utf4})
-id                ((([a-zA-Z_%!#?]|{utf})([a-zA-Z_0-9!#?$]|{utf})*)|([$]([a-zA-Z_0-9!#?$]|{utf})+))
-
-incorrect_number  ({integer}|{number}|{floating_D}|{floating_E}){id}
+id                ((([a-zA-Z_%!?]|{utf})([a-zA-Z_0-9!#?$]|{utf})*)|([$#]([a-zA-Z_0-9!#?$]|{utf})+))
 
 newline           ("\r"|"\n"|"\r\n")
 blankline         {spaces}+{newline}
@@ -177,6 +181,9 @@ controlrdivide    ("/."[^0-9])
 controlldivide    ("\\."[^0-9])
 
 assign            "="
+
+arrow             "->"
+sharp             "#"
 
 %%
 <INITIAL>{bom}/.* {
@@ -407,14 +414,34 @@ assign            "="
 
 <INITIAL,MATRIX>{boolnot}        return scan_throw(NOT);
 <INITIAL,MATRIX>{dollar}         return scan_throw(DOLLAR);
+<INITIAL,MATRIX>{arrow} {
+  ParserSingleInstance::pushControlStatus(Parser::WithinLambda);
+  lambda_levels.push(0);
+  return scan_throw(ARROW);
+}
+<INITIAL,MATRIX>{sharp}         return scan_throw(SHARP);
 <INITIAL,MATRIX>{booltrue}       return scan_throw(BOOLTRUE);
 <INITIAL,MATRIX>{boolfalse}      return scan_throw(BOOLFALSE);
 <INITIAL,MATRIX>{booland}        return scan_throw(AND);
 <INITIAL,MATRIX>{boolandand}     return scan_throw(ANDAND);
 <INITIAL,MATRIX>{boolor}         return scan_throw(OR);
 <INITIAL,MATRIX>{booloror}       return scan_throw(OROR);
-<INITIAL>{lparen}                return scan_throw(LPAREN);
-<INITIAL>{rparen}                return scan_throw(RPAREN);
+<INITIAL>{lparen} {
+  if (lambda_levels.size()) {
+    ++lambda_levels.top();
+  }
+  return scan_throw(LPAREN);
+}
+<INITIAL>{rparen} {
+  if (lambda_levels.size()) {
+    --lambda_levels.top();
+    if (lambda_levels.top() == 0) {
+      ParserSingleInstance::popControlStatus();
+      lambda_levels.pop();
+    }
+  }
+  return scan_throw(RPAREN);
+}
 
 <INITIAL,MATRIX>{semicolon}      {
   scan_step();
@@ -435,15 +462,15 @@ assign            "="
   return scan_throw(LBRACE);
 }
 
-{rbrace}                         return scan_throw(RBRACE);
+<INITIAL>{rbrace}                return scan_throw(RBRACE);
 
 <INITIAL,MATRIX>{dotquote}       return scan_throw(DOTQUOTE);
 <INITIAL,MATRIX>{dottimes}       return scan_throw(DOTTIMES);
 <INITIAL,MATRIX>{dotrdivide}     return scan_throw(DOTRDIVIDE);
 <INITIAL,MATRIX>{dotldivide}     return scan_throw(DOTLDIVIDE);
 <INITIAL,MATRIX>{dotpower}       return scan_throw(DOTPOWER);
-{minus}                          return scan_throw(MINUS);
-{plus}                           return scan_throw(PLUS);
+<INITIAL>{minus}                 return scan_throw(MINUS);
+<INITIAL>{plus}                  return scan_throw(PLUS);
 <INITIAL,MATRIX>{times}          return scan_throw(TIMES);
 <INITIAL,MATRIX>{rdivide}        return scan_throw(RDIVIDE);
 <INITIAL,MATRIX>{ldivide}        return scan_throw(LDIVIDE);
@@ -454,16 +481,19 @@ assign            "="
 
 <INITIAL,MATRIX>{controltimes}   {
   unput(yytext[yyleng - 1]);
+  yylloc.last_column--;
   return scan_throw(CONTROLTIMES);
 }
 
 <INITIAL,MATRIX>{controlrdivide} {
   unput(yytext[yyleng - 1]);
+  yylloc.last_column--;
   return scan_throw(CONTROLRDIVIDE);
 }
 
 <INITIAL,MATRIX>{controlldivide} {
   unput(yytext[yyleng - 1]);
+  yylloc.last_column--;
   return scan_throw(CONTROLLDIVIDE);
 }
 
@@ -519,7 +549,17 @@ assign            "="
   return scan_throw(VARFLOAT);
 }
 
-<INITIAL,MATRIX>[0-9]+[\.]/[\*^\\\/]        {
+<INITIAL,MATRIX>{complexNumber}		{
+  scan_complex_convert(yytext);
+  yylval.number = atof(yytext);
+#ifdef TOKENDEV
+  std::cout << "--> [DEBUG] COMPLEXNUM : " << yytext << std::endl;
+#endif
+  //scan_step();
+  return scan_throw(COMPLEXNUM);
+}
+
+<INITIAL,MATRIX>[0-9]+[\.]/[\*^\\\/]		{
   yylval.number = atof(yytext);
 #ifdef TOKENDEV
   std::cout << "--> [DEBUG] NUMBER WITH DOT AS LAST CHARACTER : " << yytext << std::endl;
@@ -569,7 +609,10 @@ assign            "="
 }
 
 <INITIAL,MATRIX>{incorrect_number}   {
-  yyerror("syntax error, unexpected identifier, expecting end of file");
+  std::string str = "Can\'t convert \'";
+  str += yytext;
+  str += "\' to a valid number nor identifier";
+  yyerror(str);
   return scan_throw(FLEX_ERROR);
 }
 
@@ -866,7 +909,7 @@ assign            "="
    * Scilab can perform a line continuation with the ..
    * In matrices as space may be coding extra care must be taken when parsing {next}
    * Some states must be preserved to parse next line and to revert to a proper state
-   * after the ... // comments or ... \/* comments *\/
+   * after the ... /NO_SPACE/ comments or ... /NO_SPACE* comments *NO_SPACE/
    */
 
   {spaces}*{plus}{next} {
@@ -875,7 +918,7 @@ assign            "="
     // Example
     // =======
     // A = [1 +...
-    // 2] 
+    // 2]
     //
     // what is meant by the user [1 +2] ? or [1 + 2]
     // simply ignoring the ... would yield the 1st situation [1, 2]
@@ -1000,10 +1043,10 @@ assign            "="
       yylloc.last_column--;
     }
     // yylloc.first_column is the location of the {newline}
-    // remove the size of the comment to have proper location 
+    // remove the size of the comment to have proper location
     // as for <<EOF>> '//' is not part of the comment location
     yylloc.first_column -= pstBuffer.length();
-    
+
     /*
     ** To forgot comments after lines break
     */
@@ -1365,6 +1408,23 @@ void scan_exponent_convert(char *in)
 {
   for (; *in != 'd' && *in != 'D'; ++in);
   *in = 'e';
+}
+
+/*
+** convert complex floating numbers to C standard
+** 1.2i -> 1.2
+** 1.2D-3i -> 1.2e-3
+*/
+void scan_complex_convert(char *in)
+{
+  for (; *in != 'i' && *in != 'j'; ++in) 
+  {
+    if (*in == 'd' || *in == 'D') 
+    {
+      *in = 'e';
+    }
+  }
+  *in = ' ';
 }
 
 #ifdef _MSC_VER

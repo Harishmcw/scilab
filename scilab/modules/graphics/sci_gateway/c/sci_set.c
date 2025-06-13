@@ -371,6 +371,12 @@ int sci_set(char *fname, void *pvApiCtx)
             iCols3 = -1;   /*unused */
             iType3 = -1;
         }
+        else if (stricmp(pstProperty, "debug") == 0)
+        {
+            Scierror(999, _("%s: Unable to set \'%s\' property after initialization.\n"), fname, pstProperty);
+            freeAllocatedSingleString(pstProperty);
+            return 1;
+        }
         else
         {
             sciErr = getVarType(pvApiCtx, piAddr3, &iType3);
@@ -396,6 +402,7 @@ int sci_set(char *fname, void *pvApiCtx)
                     if (stricmp(pstProperty, "tics_labels") != 0 && stricmp(pstProperty, "auto_ticks") != 0 && stricmp(pstProperty, "tight_limits") != 0 &&
                             stricmp(pstProperty, "axes_visible") != 0 && stricmp(pstProperty, "axes_reverse") != 0 &&
                             stricmp(pstProperty, "text") != 0 && stricmp(pstProperty, "string") != 0 &&
+                            stricmp(pstProperty, "interpreter") != 0 && stricmp(pstProperty, "tics_interpreters") != 0 &&
                             stricmp(pstProperty, "tooltipstring") != 0 && stricmp(pstProperty, "ticks_format") != 0) /* Added for uicontrols */
                     {
                         if (isScalar(pvApiCtx, piAddr3) == 0)

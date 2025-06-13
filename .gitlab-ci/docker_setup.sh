@@ -1,7 +1,7 @@
 #!/bin/sh
-
+#
 # Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-# Copyright (C) Dassault Systemes - 2022-2023 - Clement DAVID
+# Copyright (C) 2022-2024 - Dassault Systèmes S.E. - Clément DAVID
 #
 # Helper script to build all Linux images
 #
@@ -12,13 +12,14 @@ Build and push all Docker images to a specific DOCKER_TAG
 where:
         --help                            show this help text and exit
     -r, --registry CI_REGISTRY_IMAGE      set the GitLab CI_REGISTRY_IMAGE to push images to
-    -b, --builder DOCKER_LINUX_BUILDER    build the DOCKER_LINUX_BUILDER image, like CI_REGISTRY_IMAGE/linux-builder-BRANCH
-    -p, --prebuild DOCKER_LINUX_PREBUILD  build the DOCKER_LINUX_PREBUILD image, like CI_REGISTRY_IMAGE/linux-prebuild-BRANCH
+    -b, --builder DOCKER_LINUX_BUILDER    build the DOCKER_LINUX_BUILDER image, like CI_REGISTRY_IMAGE/linux-builder
+    -p, --prebuild DOCKER_LINUX_PREBUILD  build the DOCKER_LINUX_PREBUILD image, like CI_REGISTRY_IMAGE/linux-prebuild
     -t, --testers                         build the CI_REGISTRY_IMAGE/{fedora, ubuntu, debian} images
-    
+    -r, --retag                           create a new tag with existing images
+
 Example to push images for mr325:
  docker login registry.gitlab.com/scilab/scilab
- .gitlab-ci/$(basename "$0") --registry registry.gitlab.com/scilab/scilab --builder registry.gitlab.com/scilab/scilab/linux-builder-main mr325
+ .gitlab-ci/$(basename "$0") --registry registry.gitlab.com/scilab/scilab --builder registry.gitlab.com/scilab/scilab/linux-builder mr325
 "
 
 set -e
@@ -28,6 +29,7 @@ DOCKER_LINUX_BUILDER=""
 DOCKER_LINUX_PREBUILD=""
 DOCKER_TAG=""
 TESTERS=""
+CI_COMMIT_TAG=""
 while :
 do
   case "$1" in
@@ -65,6 +67,15 @@ do
     -t | --testers)
       TESTERS=testers
       shift 1
+      ;;
+    -r | --retag)
+      if [ $# -ne 0 ]; then
+        if test "$2" = -*; then
+          >&2 echo "Error: $1 expect a value"
+        fi
+        CI_COMMIT_TAG="$2"
+      fi
+      shift 2
       ;;
     --) # End of all options
       shift
@@ -107,27 +118,56 @@ if test -n "${TESTERS}"; then
     exit 1
   fi
 
-  docker build -t "${CI_REGISTRY_IMAGE}/ubuntu-18.04:${DOCKER_TAG}" --build-arg DISTRO=ubuntu:18.04 - <.gitlab-ci/linux-images/Dockerfile.ubuntu
   docker build -t "${CI_REGISTRY_IMAGE}/ubuntu-20.04:${DOCKER_TAG}" --build-arg DISTRO=ubuntu:20.04 - <.gitlab-ci/linux-images/Dockerfile.ubuntu
   docker build -t "${CI_REGISTRY_IMAGE}/ubuntu-22.04:${DOCKER_TAG}" --build-arg DISTRO=ubuntu:22.04 - <.gitlab-ci/linux-images/Dockerfile.ubuntu
-  docker build -t "${CI_REGISTRY_IMAGE}/ubuntu-23.10:${DOCKER_TAG}" --build-arg DISTRO=ubuntu:23.10 - <.gitlab-ci/linux-images/Dockerfile.ubuntu
   docker build -t "${CI_REGISTRY_IMAGE}/ubuntu-24.04:${DOCKER_TAG}" --build-arg DISTRO=ubuntu:24.04 - <.gitlab-ci/linux-images/Dockerfile.ubuntu
-  docker build -t "${CI_REGISTRY_IMAGE}/fedora-38:${DOCKER_TAG}" --build-arg DISTRO=fedora:38 - <.gitlab-ci/linux-images/Dockerfile.fedora
-  docker build -t "${CI_REGISTRY_IMAGE}/fedora-39:${DOCKER_TAG}" --build-arg DISTRO=fedora:39 - <.gitlab-ci/linux-images/Dockerfile.fedora
   docker build -t "${CI_REGISTRY_IMAGE}/fedora-40:${DOCKER_TAG}" --build-arg DISTRO=fedora:40 - <.gitlab-ci/linux-images/Dockerfile.fedora
-  docker build -t "${CI_REGISTRY_IMAGE}/debian-11:${DOCKER_TAG}" --build-arg DISTRO=debian:11 - <.gitlab-ci/linux-images/Dockerfile.ubuntu
+  docker build -t "${CI_REGISTRY_IMAGE}/fedora-41:${DOCKER_TAG}" --build-arg DISTRO=fedora:41 - <.gitlab-ci/linux-images/Dockerfile.fedora
   docker build -t "${CI_REGISTRY_IMAGE}/debian-12:${DOCKER_TAG}" --build-arg DISTRO=debian:12 - <.gitlab-ci/linux-images/Dockerfile.ubuntu
   
-  docker push "${CI_REGISTRY_IMAGE}/ubuntu-18.04:${DOCKER_TAG}"
   docker push "${CI_REGISTRY_IMAGE}/ubuntu-20.04:${DOCKER_TAG}"
   docker push "${CI_REGISTRY_IMAGE}/ubuntu-22.04:${DOCKER_TAG}"
-  docker push "${CI_REGISTRY_IMAGE}/ubuntu-23.10:${DOCKER_TAG}"
   docker push "${CI_REGISTRY_IMAGE}/ubuntu-24.04:${DOCKER_TAG}"
-  docker push "${CI_REGISTRY_IMAGE}/fedora-38:${DOCKER_TAG}"
-  docker push "${CI_REGISTRY_IMAGE}/fedora-39:${DOCKER_TAG}"
   docker push "${CI_REGISTRY_IMAGE}/fedora-40:${DOCKER_TAG}"
-  docker push "${CI_REGISTRY_IMAGE}/debian-11:${DOCKER_TAG}"
+  docker push "${CI_REGISTRY_IMAGE}/fedora-41:${DOCKER_TAG}"
   docker push "${CI_REGISTRY_IMAGE}/debian-12:${DOCKER_TAG}"
+fi
+
+if test -n "${CI_COMMIT_TAG}"; then
+  if test ! -n "${CI_REGISTRY_IMAGE}"; then
+    >&2 echo "Error: --registry argument is not set"
+    exit 1
+  fi
+
+  echo "Pulling images"
+  docker pull "${CI_REGISTRY_IMAGE}/linux-builder:${DOCKER_TAG}"
+  docker pull "${CI_REGISTRY_IMAGE}/linux-prebuild:${DOCKER_TAG}"
+  docker pull "${CI_REGISTRY_IMAGE}/ubuntu-20.04:${DOCKER_TAG}"
+  docker pull "${CI_REGISTRY_IMAGE}/ubuntu-22.04:${DOCKER_TAG}"
+  docker pull "${CI_REGISTRY_IMAGE}/ubuntu-24.04:${DOCKER_TAG}"
+  docker pull "${CI_REGISTRY_IMAGE}/fedora-40:${DOCKER_TAG}"
+  docker pull "${CI_REGISTRY_IMAGE}/fedora-41:${DOCKER_TAG}"
+  docker pull "${CI_REGISTRY_IMAGE}/debian-12:${DOCKER_TAG}"
+
+  echo "Create tag from :${DOCKER_TAG} to :${CI_COMMIT_TAG} in registry ${CI_REGISTRY_IMAGE}"
+  docker image tag "${CI_REGISTRY_IMAGE}/linux-builder:${DOCKER_TAG}" "${CI_REGISTRY_IMAGE}/linux-builder:${CI_COMMIT_TAG}"
+  docker image tag "${CI_REGISTRY_IMAGE}/linux-prebuild:${DOCKER_TAG}" "${CI_REGISTRY_IMAGE}/linux-prebuild:${CI_COMMIT_TAG}"
+  docker image tag "${CI_REGISTRY_IMAGE}/ubuntu-20.04:${DOCKER_TAG}" "${CI_REGISTRY_IMAGE}/ubuntu-20.04:${CI_COMMIT_TAG}"
+  docker image tag "${CI_REGISTRY_IMAGE}/ubuntu-22.04:${DOCKER_TAG}" "${CI_REGISTRY_IMAGE}/ubuntu-22.04:${CI_COMMIT_TAG}"
+  docker image tag "${CI_REGISTRY_IMAGE}/ubuntu-24.04:${DOCKER_TAG}" "${CI_REGISTRY_IMAGE}/ubuntu-24.04:${CI_COMMIT_TAG}"
+  docker image tag "${CI_REGISTRY_IMAGE}/fedora-40:${DOCKER_TAG}" "${CI_REGISTRY_IMAGE}/fedora-40:${CI_COMMIT_TAG}"
+  docker image tag "${CI_REGISTRY_IMAGE}/fedora-41:${DOCKER_TAG}" "${CI_REGISTRY_IMAGE}/fedora-41:${CI_COMMIT_TAG}"
+  docker image tag "${CI_REGISTRY_IMAGE}/debian-12:${DOCKER_TAG}" "${CI_REGISTRY_IMAGE}/debian-12:${CI_COMMIT_TAG}"
+
+  echo "Pusing images"
+  docker push "${CI_REGISTRY_IMAGE}/linux-builder:${CI_COMMIT_TAG}"
+  docker push "${CI_REGISTRY_IMAGE}/linux-prebuild:${CI_COMMIT_TAG}"
+  docker push "${CI_REGISTRY_IMAGE}/ubuntu-20.04:${CI_COMMIT_TAG}"
+  docker push "${CI_REGISTRY_IMAGE}/ubuntu-22.04:${CI_COMMIT_TAG}"
+  docker push "${CI_REGISTRY_IMAGE}/ubuntu-24.04:${CI_COMMIT_TAG}"
+  docker push "${CI_REGISTRY_IMAGE}/fedora-40:${CI_COMMIT_TAG}"
+  docker push "${CI_REGISTRY_IMAGE}/fedora-41:${CI_COMMIT_TAG}"
+  docker push "${CI_REGISTRY_IMAGE}/debian-12:${CI_COMMIT_TAG}"
 fi
 
 exit 0

@@ -11,7 +11,7 @@
 // along with this program.
 
 
-function  barh(varargin)
+function  varargout = barh(varargin)
 
     // barh(x,y,width,style,color)
     // Input :
@@ -22,6 +22,11 @@ function  barh(varargin)
 
     if and(size(varargin)<>[1:5]) then
         error(msprintf(gettext("%s: Wrong number of input argument(s): %d to %d expected.\n"), "barh", 1, 5));
+    end
+
+    if argn(1) > 1 then
+        msg = gettext("%s: Wrong number of output argument(s): at most %d expected.\n")
+        error(msprintf(msg, fname, 1));
     end
 
     styletab=["grouped","stacked"]
@@ -174,9 +179,9 @@ function  barh(varargin)
     immediate_drawing = curFig.immediate_drawing;
 
     if COLORBOOL
-        plot(X,Y,COLOR); // plot manages immediate_drawing property itself to avoid flickering
+        hdl = plot(X,Y,COLOR); // plot manages immediate_drawing property itself to avoid flickering
     else
-        plot(X,Y); // plot manages immediate_drawing property itself to avoid flickering
+        hdl = plot(X,Y); // plot manages immediate_drawing property itself to avoid flickering
     end
 
     curFig.immediate_drawing = "off";
@@ -282,4 +287,7 @@ function  barh(varargin)
     //drawnow
     curFig.immediate_drawing = immediate_drawing;
 
+    if argn(1) == 1 then
+       varargout(1) = hdl;
+    end
 endfunction

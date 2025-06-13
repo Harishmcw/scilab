@@ -65,9 +65,13 @@ ELEMENTARY_FUNCTIONS_IMPEXP int nint(double _iVal);
 ELEMENTARY_FUNCTIONS_IMPEXP void ddmsums(int _iMode, double *_pdblIn, int _iRows, int _iCols, double *_pdblOut);
 ELEMENTARY_FUNCTIONS_IMPEXP void zdmsums(int _iMode, double *_pdblRealIn, double *_pdblImgIn, int _iRows, int _iCols, double *_pdblRealOut, double *_pdblImgOut);
 
-ELEMENTARY_FUNCTIONS_IMPEXP void franck_matrix(int _iSize, double *_pData);
+ELEMENTARY_FUNCTIONS_IMPEXP void frank_matrix(int _iSize, double *_pData);
+ELEMENTARY_FUNCTIONS_IMPEXP void invhilb_matrix(int _iSize, double *_pData);
 ELEMENTARY_FUNCTIONS_IMPEXP void hilb_matrix(int _iSize, double *_pData);
 ELEMENTARY_FUNCTIONS_IMPEXP void magic_matrix(int _iSize, double *_pData);
+ELEMENTARY_FUNCTIONS_IMPEXP void wilkinson_matrix(int _iSize, double *_pData);
+ELEMENTARY_FUNCTIONS_IMPEXP void pascal_matrix(int _iSize, int k, double *_pData);
+ELEMENTARY_FUNCTIONS_IMPEXP void hankel_matrix(int _iSizeC, int _iSizeR, double *_C, double *_R,  double *_pData);
 
 ELEMENTARY_FUNCTIONS_IMPEXP void deyes(double *_pdblOut, int _iRows, int _iCols);
 

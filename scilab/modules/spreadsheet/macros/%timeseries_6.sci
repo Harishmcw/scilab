@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -18,8 +18,12 @@ function out = %timeseries_6(varargin)
         out = props;
     else
         ts = varargin($);
-        idx = find(ts.props.variableNames == varargin(1));
-        out = ts.vars(idx).data;
+        if typeof(varargin(1)) == "string" then
+            idx = find(ts.props.variableNames == varargin(1));
+            out = ts.vars(idx).data;
+        else
+            out = ts(varargin(1), varargin(2));
+        end   
     end
 
 endfunction

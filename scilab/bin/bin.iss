@@ -22,8 +22,13 @@ Source: bin\iconv.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\msvcr71.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 #endif
 
-;Visual C++ 2017 redist libraries
 Source: bin\msvcp140.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
+Source: bin\msvcp140_1.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
+Source: bin\msvcp140_2.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
+Source: bin\msvcp140_atomic_wait.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
+Source: bin\msvcp140_clr0400.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
+Source: bin\msvcp140_codecvt_ids.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
+
 Source: bin\vcruntime140.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\vcruntime140_1.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\vccorlib140.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
@@ -97,9 +102,12 @@ Source: bin\liblzma.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\lz4.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\zstd.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\libcrypto-3-x64.dll; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
-
+;
+; JCEF
+Source: bin\jcef\*.*; DestDir: {app}\bin\jcef; Flags: recursesubdirs; Components: {#COMPN_SCILAB}
 ;
 ; batch files
 Source: bin\scinotes.bat; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\xcos.bat; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
 Source: bin\scilab.bat; DestDir: {app}\bin; Components: {#COMPN_SCILAB}
+

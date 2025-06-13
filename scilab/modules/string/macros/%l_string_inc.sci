@@ -19,7 +19,7 @@ function t = %l_string_inc(x, level)
 
     fmt = "%s";
 
-    if type(x) == 15 || (isstruct(x) == %f && (isempty(fieldnames(x)) && length(x)>0))
+    if type(x) == 15 || (isstruct(x) == %f && (fieldnames(x) == [] && length(x)>0))
         fields = 1:length(x);
     else
         fields = fieldnames(x)(:)';        
@@ -52,7 +52,10 @@ function [head,str]=%l_field_format(x,i,level,maxlevel)
     try
         value = x(i);
     catch
-        value = getfield(i,x);
+        try
+            value = getfield(i,x);
+        catch
+        end
     end
     if ~exists("value","local")    
         head = "void";
@@ -68,15 +71,15 @@ function [head,str]=%l_field_format(x,i,level,maxlevel)
         end
     elseif or(type(value) == [16,17]) & ~isdef("%"+typeof(value)+"_outline")
         head = %tlist_outline(value, verb);
-        if level > 0 & ~isempty(fieldnames(value))
+        if level > 0 & fieldnames(value) <> []
             str = blanks(4) + %l_string_inc(value, level-1);
         end        
     elseif or(type(value) == [1,2,4,5,6,8,10]) || iscell(value)
         // almost-native arrayOf types
-        temphead = sci2exp(value);
-        if (ismatrix(value) & size(value,1) == 1) || (value == []) || size(temphead,"*") == 1
-            head = temphead;
-            if size(head, "*") > 1 || length(head) > lines()/2 then
+        L = lines()(1)/2;
+        if (value == []) || (size(value, "*") < L)
+            head = sci2exp(value);
+            if size(head, "*") > 1 || length(head) > L then
                 head = emptystr();
             else
                 char = " = ";

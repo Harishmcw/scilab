@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -10,20 +10,5 @@
 // along with this program.
 
 function out = %datetime_i_timeseries(i, val, ts)
-    //disp("_i_4", i, val, ts);
-    out = ts;
-    select i
-    case "StartTime"
-    case "TimeStep"
-    case "Properties"
-    case "SampleRate"
-    else
-        idx = find(ts.props.variableNames == i);
-        if idx == [] then
-            varnames = [out.props.variableNames(1) i];
-            out = [out timeseries(out.vars(1).data, val, "VariableNames", varnames)]
-        else
-            out.vars(idx).data = val;
-        end
-    end
+    out = time_i_timeseries(i, val, ts)
 endfunction

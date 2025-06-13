@@ -134,7 +134,7 @@ function test_run_result = test_run(varargin)
             params.show_error = %t;
 
             // set test_run results file in the xml dir
-            params.output_dir = fileparts(params.exportFile);
+            params.output_dir = fullpath(fileparts(params.exportFile));
         end
     end
 
@@ -337,6 +337,7 @@ endfunction
 function status = test_module(_params)
     name = splitModule(_params.moduleName);
 
+    _params.copySCIHOME = %f;
     if with_module(name(1)) then
         // It's a scilab internal module
         module.path = pathconvert(SCI + "/modules/" + name(1), %F);
@@ -345,7 +346,10 @@ function status = test_module(_params)
         tmp = atomsGetInstalled();
         tmp = tmp(tmp(:,1)==name(1),:)($,4)
         module.path = pathconvert(tmp, %F, %T);
+        // set flags to load it properly
         Autoloaded = or(name(1)==atomsAutoloadList())
+        // will copy toolbox, its dependency and the auto loaded list 
+        _params.copySCIHOME = strindex(tmp, "SCIHOME") == 1;
     elseif isdir(name(1)) then
         // It's an external module
         module.path = pathconvert(name(1), %F);
@@ -441,6 +445,23 @@ function status = test_module(_params)
     testsuite.errors=0 // unexpected errors / exception on execution
     testsuite.failures=0 // when a test failed
 
+    // For the XML export, temporary files will be preserved on specific directory
+    if ~isfield(_params, "output_dir") then
+        // on TMPDIR when unspecified
+        result_path = TMPDIR + filesep();
+    elseif _params.output_dir == "" then
+        // on current directory
+        result_path = pwd() + filesep();
+    else
+        // named after the module
+        [_, d] = fileparts(fullpath(_params.moduleName));
+        d = strsubst(d, "|", filesep()); // Manage case of subdirectory such as "development_tools|assert"
+        result_path = params.output_dir + filesep() + d + filesep();
+    end
+    _params.output_dir = result_path;
+    remove_output_dir_if_empty = ~isdir(_params.output_dir);
+    mkdir(_params.output_dir)
+
     //don't test only return list of tests.
     if _params.reference == "list" then
         for i = 1:test_count
@@ -460,7 +481,7 @@ function status = test_module(_params)
     end
 
     if isdef("Autoloaded", "l") & ~Autoloaded
-        atomsAutoloadAdd(name(1))
+        atomsAutoloadAdd(name(1), "user")
     end
     tic();
     for i = 1:test_count
@@ -543,7 +564,7 @@ function status = test_module(_params)
     testsuite.time=status.totalTime;
 
     if isdef("Autoloaded", "l") & ~Autoloaded
-        atomsAutoloadDel(name(1))
+        atomsAutoloadDel(name(1), "user")
     end
 
     clearglobal TICTOC;
@@ -555,6 +576,10 @@ function status = test_module(_params)
     status.test_count     = test_count;
     status.detailled_failures   = detailled_failures;
     status.testsuite   = testsuite;
+
+    if remove_output_dir_if_empty then
+        rmdir(_params.output_dir);
+    end
 endfunction
 
 function status = test_single(_module, _testPath, _testName)
@@ -577,11 +602,13 @@ function status = test_single(_module, _testPath, _testName)
     error_output  = "check";
     reference     = "check";
     xcosNeeded    = %F;
+    atomsNeeded   = %F;
 
     //some paths
-    result_path = TMPDIR + filesep();
-    if isfield(params, "output_dir") then
-        result_path = params.output_dir;
+    if isfield(_module, "output_dir") then
+        result_path = _module.output_dir;
+    else
+        result_path = TMPDIR + filesep();
     end
 
     tmp_tst     = pathconvert( result_path + _testName + ".tst", %F);
@@ -702,6 +729,11 @@ function status = test_single(_module, _testPath, _testName)
         status.message = "skipped: Long time duration";
         return;
     end
+    if ~_module.longtime then
+        timeout = "15m"
+    else
+        timeout = "0"
+    end
 
     if ~isempty(grep(sciFile, "<-- TEST WITH GRAPHIC -->")) then
         if or(_module.wanted_mode == "NWNI") | without_gui_build then
@@ -749,6 +781,10 @@ function status = test_single(_module, _testPath, _testName)
         jvm = %T;
     end
 
+    if ~isempty(grep(sciFile, "<-- TEST WITH ATOMS -->")) then
+        atomsNeeded = %T;
+    end
+
     // Language
     if ~isempty(grep(sciFile, "<-- FRENCH IMPOSED -->")) then
         language = "fr_FR";
@@ -776,6 +812,25 @@ function status = test_single(_module, _testPath, _testName)
 
     if ~isempty(grep(sciFile, "<-- NO CHECK REF -->")) then
         reference = "skip";
+    end
+
+    if ~isempty(grep(sciFile, "<-- SHARED SCIHOME -->")) then
+        scihome = SCIHOME;
+    else
+        scihome = TMPDIR + filesep() + "scihome_" + _testName;
+        while isdir(scihome) do
+            scihome = sprintf("%s%s%s_%s_%d", TMPDIR, filesep(), "scihome", _testName, getdate("s"));
+        end
+
+        if _module.copySCIHOME then
+            [st, err] = copyfile("SCIHOME", scihome);
+            if st <> 1 then
+                status.id = 9;
+                status.message = "Error copying SCIHOME directory";
+                status.details = err;
+                return;
+            end
+        end
     end
 
     //build real test file
@@ -830,6 +885,22 @@ function status = test_single(_module, _testPath, _testName)
         ];
     end
 
+    if atomsNeeded then
+        head = [ head
+        "exec(""SCI/modules/atoms/tests/unit_tests/atomsTestUtils.sce"")"
+        ""
+        "// remove previously installed toolboxes"
+        "for tbx=atomsGetInstalled()(:,1)'', atomsRemove(tbx); end"
+        ""
+        "// If previous test did not end properly, restore, else backup config file"
+        "atomsRestoreConfig(%T);"
+        "atomsSaveConfig();"
+        ""
+        "atomsSetConfig(""autoloadAddAfterInstall"",""False"");"
+        "atomsSetConfig(""Verbose"" ,""False"");"
+        ""];
+    end
+
     assert_generror_def = "function assert_generror(errmsg, errnb), printf(''%s\nassert failed on test\n'',errmsg);quit; endfunction";
     if assert then
         head = [ head ;
@@ -849,6 +920,7 @@ function status = test_single(_module, _testPath, _testName)
     "diary(''" + tmp_dia + "'');";
     "printf(''%s\n'',TMPDIR1);";
     "printf(''%s\n'',TMPDIR2);";
+    "printf(''%s\n'',SCIHOME);";
     "// <-- HEADER END -->"
     ];
 
@@ -872,6 +944,15 @@ function status = test_single(_module, _testPath, _testName)
 
     if graphic then
         tail = [ tail; "close(winsid());sleep(1000);" ];
+    end
+
+    if atomsNeeded then
+        tail = [ tail
+        "if ~isempty( atomsGetInstalled() ) then printf(""atoms test failed, there is installed toolboxes\n""), end;"
+        ""
+        "atomsRestoreConfig(%T);"
+        "atomsRepositorySetOfl(mgetl(SCI+""/modules/atoms/tests/unit_tests/repositories.orig""), %f);"
+        ""]
     end
 
     tail = [ tail; "exit(0);" ; "// <-- FOOTER END -->" ];
@@ -916,10 +997,7 @@ function status = test_single(_module, _testPath, _testName)
 
     loader_path = pathconvert(fullfile(_module.moduleName, "loader.sce"), %f);
 
-    SCI_ARGS = " -nb -quit "
-    if ~_module.longtime then
-        SCI_ARGS = SCI_ARGS + "--timeout 15m "
-    end
+    SCI_ARGS = msprintf(" -nb -quit -scihome ""%s"" --timeout %s ", scihome, timeout);
 
     // Build final command
     if getos() == "Windows" then
@@ -954,6 +1032,7 @@ function status = test_single(_module, _testPath, _testName)
         if params.show_error == %T then
             res = mgetl(tmp_res)
             res(res=="") = []
+            res = strsubst(res, "/[^[:print:]]/", "", "regexp");
             if res <> [] then
                 res = [""
                        "----- " + tmp_res + " -----"
@@ -963,6 +1042,7 @@ function status = test_single(_module, _testPath, _testName)
             end
             err = mgetl(tmp_err)
             err(err=="") = []
+            err = strsubst(err, "/[^[:print:]]/", "", "regexp");
             if err <> [] then
                 err = [""
                        "----- " + tmp_err + " -----"
@@ -1037,6 +1117,14 @@ function status = test_single(_module, _testPath, _testName)
                     // Remove SELinux context change warnings
                     toRemove = grep(txt, "/usr/bin/chcon:");
                     txt(toRemove) = [];
+                end
+
+                if ~isempty(txt) then
+                    // Unsupported look & feel
+                    toRemove = grep(txt, "Cannot find this look and feel:");
+                    if ~isempty(toRemove) then
+                        txt(toRemove:(toRemove+1)) = [];
+                    end
                 end
             end
 
@@ -1536,24 +1624,24 @@ function exportToXUnitFormat(exportToFile, testsuites)
                     testsuite.children(j).children(1) = xmlElement(doc,"error");
                     testsuite.children(j).children(1).attributes.type = unitTest.error.type;
                     content = unitTest.error.content;
-                    // escaping XML as described in https://www.w3.org/TR/REC-xml/#syntax
-                    // the extra spaces might not be needed but the spec is unclear on that point.
-                    content = strsubst(content, "&", "&amp;");
-                    content = strsubst(content, "<", "&lt;");
-                    content = strsubst(content, "]]>", "]]&gt;");
 
-                    testsuite.children(j).children(1).content = content;
+                    // escape ]]> as ]] > to break the CEND
+                    escaped_cend = strsubst(content, "]]>", "]] >");
+                    // embed lines into a CDATA section - https://www.w3.org/TR/REC-xml/#sec-cdata-sect
+                    escaped_content = ["<![CDATA[" ; escaped_cend ; "]]>"];
+
+                    testsuite.children(j).children(1).content = escaped_content
                 elseif isfield(unitTest,"failure") & size(unitTest.failure,"*") >= 1 then
                     testsuite.children(j).children(1) = xmlElement(doc,"failure");
                     testsuite.children(j).children(1).attributes.type = unitTest.failure.type;
                     content = unitTest.failure.content;
-                    // escaping XML as described in https://www.w3.org/TR/REC-xml/#syntax
-                    // the extra spaces might not be needed but the spec is unclear on that point.
-                    content = strsubst(content, "&", "&amp;");
-                    content = strsubst(content, "<", "&lt;");
-                    content = strsubst(content, "]]>", "]]&gt;");
 
-                    testsuite.children(j).children(1).content = content;
+                    // escape ]]> as ]] > to break the CEND
+                    escaped_cend = strsubst(content, "]]>", "]] >");
+                    // embed lines into a CDATA section - https://www.w3.org/TR/REC-xml/#sec-cdata-sect
+                    escaped_content = ["<![CDATA[" ; escaped_cend ; "]]>"];
+
+                    testsuite.children(j).children(1).content = escaped_content
                 elseif unitTest.skipped then
                     testsuite.children(j).children(1) = xmlElement(doc,"skipped");
                 end

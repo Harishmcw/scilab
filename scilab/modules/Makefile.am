@@ -207,7 +207,8 @@ ENGINE_LIBS =	$(top_builddir)/modules/fileio/libscifileio.la \
 	$(top_builddir)/modules/xml/libscixml.la \
 	$(top_builddir)/modules/external_objects/libsciexternal_objects.la \
 	$(top_builddir)/modules/slint/libscislint.la \
-	$(top_builddir)/modules/coverage/libscicoverage.la
+	$(top_builddir)/modules/coverage/libscicoverage.la \
+    $(top_builddir)/modules/webtools/libsciwebtools.la
 
 # These libraries are loaded dynamically from Scilab.
 ENGINE_LIBS_DYNAMIC_LOAD = \
@@ -222,16 +223,14 @@ ENGINE_LIBS_DYNAMIC_LOAD = \
 	$(top_builddir)/modules/spreadsheet/libscispreadsheet.la \
 	$(top_builddir)/modules/umfpack/libsciumfpack.la \
 	$(top_builddir)/modules/matio/libscimatio.la \
-	$(top_builddir)/modules/parallel/libsciparallel.la \
-    $(top_builddir)/modules/webtools/libsciwebtools.la
-
+	$(top_builddir)/modules/parallel/libsciparallel.la
 if MPI
 ENGINE_LIBS += $(top_builddir)/modules/mpi/libscimpi.la
 endif
 
 # Core modules
 
-libscilab_la_LIBADD =
+libscilab_la_LIBADD = $(ENGINE_LIBS)
 
 if GUI
 # Force the libscijvm to be linked first. Under Debian, this avoid some reordering issues during the link
@@ -239,8 +238,6 @@ libscilab_la_LIBADD += $(top_builddir)/modules/jvm/libscijvm.la $(GUI_LIBS)
 else
 libscilab_la_LIBADD += $(NO_GUI_LIBS)
 endif
-
-libscilab_la_LIBADD += libscilab-cli.la
 
 # Core modules
 libscilab_la_LIBADD += $(OTHER_LIBS) $(EXTERNAL_LIBS)

@@ -27,10 +27,13 @@
         <refpurpose>alias de host()</refpurpose>
     </refnamediv>
     <refsynopsisdiv>
-        <title>Séquence d'appel</title>
         <synopsis>status = host(commands)</synopsis>
+        <synopsis>[status, stdout] = host(commands)</synopsis>
+        <synopsis>[status, stdout, stderr] = host(commands)</synopsis>
         <para/>
         <synopsis>status = unix(commands)</synopsis>
+        <synopsis>[status, stdout] = unix(commands)</synopsis>
+        <synopsis>[status, stdout, stderr] = unix(commands)</synopsis>
     </refsynopsisdiv>
     <refsection>
         <title>Arguments</title>
@@ -60,6 +63,22 @@
                     <note>
                        Sous Windows, 0 est le plus souvent retourné en cas d'exécution sans erreur.
                     </note>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>stdout</term>
+                <listitem>
+                    <para>
+                        Chaîne de caractère qui contient la sortie standard de la commande exécutée.
+                    </para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>stderr</term>
+                <listitem>
+                    <para>
+                        Chaîne de caractère qui contient la sortie d'erreur de la commande exécutée.
+                    </para>
                 </listitem>
             </varlistentry>
         </variablelist>
@@ -108,6 +127,9 @@
                     session Scilab, ni sur les variables d'environnement du terminal OS dans
                     lequel la session Scilab fonctionne.
                 </listitem>
+                <listitem>
+                    Quand la fonction est appelée avec 3 sorties elle attend la fin de l'exécution de la commande.
+                </listitem>
             </itemizedlist>
         </important>
         <para>
@@ -117,9 +139,6 @@
         </para>
         <note>
             host() doit être préférée à son alias unix(), dont le nom prête à confusion.
-        </note>
-        <note>
-            <literal>host cls;</literal> efface le contenu de la consolebox (MS Windows).
         </note>
     </refsection>
     <refsection>
@@ -252,5 +271,16 @@ getenv TEST
                 <ulink url="https://msdn.microsoft.com/en-us/library/windows/desktop/ms681382.aspx">Liste de codes de sortie des commandes MS Windows</ulink>
             </member>
         </simplelist>
+    </refsection>
+    <refsection>
+        <title>History</title>
+        <revhistory>
+            <revision>
+                <revnumber>2025.1.0</revnumber>
+                <revdescription>
+                    Retourne la sortie standard et la sortie d'erreur.
+                </revdescription>
+            </revision>
+        </revhistory>
     </refsection>
 </refentry>

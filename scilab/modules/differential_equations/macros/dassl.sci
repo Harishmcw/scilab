@@ -1,5 +1,5 @@
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2024- 3DS - Adeline CARNIS
+// Copyright (C) 2024- Dassault Systèmes S.E. - Adeline CARNIS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -11,6 +11,9 @@
 
 function [varargout] = dassl(varargin)
     warnobsolete("dae", "2026.0.0");
+    if nargout == 0 then
+        nargout = 1;
+    end
     c = "[" + strcat("varargout(" + string(1:nargout) + ")", ", ") + "] = %_dassl(varargin(:))";
     execstr(c);
 endfunction

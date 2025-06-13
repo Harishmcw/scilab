@@ -21,17 +21,17 @@ genlib: Processing file: scilab_sum.sci
 Building sources...
    Generate a loader file
    Generate a Makefile
+   ilib_gen_Make: configure : Generate Makefile.
    ilib_gen_Make: Copy compilation files (Makefile*, libtool...) to TMPDIR
    ilib_gen_Make: Copy fsum.f to TMPDIR
-   ilib_gen_Make: configure : Generate Makefile.
    ilib_gen_Make: Modification of the Makefile in TMPDIR.
    Running the Makefile
    Generate a cleaner file
    Generate a loader file
    Generate a Makefile
    ilib_gen_Make: Copy compilation files (Makefile*, libtool...) to TMPDIR
-   ilib_gen_Make: Copy csum.c to TMPDIR
    ilib_gen_Make: Copy csub.c to TMPDIR
+   ilib_gen_Make: Copy csum.c to TMPDIR
    ilib_gen_Make: Copy multiplybypi.c to TMPDIR
    ilib_gen_Make: configure : Generate Makefile.
    ilib_gen_Make: Modification of the Makefile in TMPDIR.
@@ -73,7 +73,6 @@ Building gateway...
    ilib_gen_Make: Copy libskeleton_fortran.h to TMPDIR
    ilib_gen_Make: Copy libskeleton_fortran.hxx to TMPDIR
    ilib_gen_Make: Copy sci_fsum.c to TMPDIR
-   ilib_gen_Make: configure : Generate Makefile.
    ilib_gen_Make: Modification of the Makefile in TMPDIR.
    Running the makefile
    Generate a cleaner file
@@ -109,8 +108,6 @@ Start Toolbox Skeleton
 	Load Java libraries
 	Load help
 	Load demos
-Building the master document:
-	TMPDIR/toolbox_skeleton/help/en_US
 Building the manual file [javaHelp] in TMPDIR/toolbox_skeleton/help/en_US.
 Generate image ./c_multiplybypi_en_US_1.png from Scilab code from file c_multiplybypi.xml
 Generate image ./c_sub_1.png from Scilab code from file c_sub.xml
@@ -121,8 +118,6 @@ Start Toolbox Skeleton
 	Load Java libraries
 	Load help
 	Load demos
-Building the master document:
-	TMPDIR/toolbox_skeleton/help/fr_FR
 Building the manual file [javaHelp] in TMPDIR/toolbox_skeleton/help/fr_FR.
 Generate image ./c_sub_1.png from Scilab code from file c_sub.xml
 Generate image ./c_sub_fr_FR_2.png from Scilab code from file c_sub.xml

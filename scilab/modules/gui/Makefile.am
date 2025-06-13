@@ -28,6 +28,7 @@ libscigui_la_root_DATA =  license.txt
 #### gui : init scripts ####
 libscigui_la_etcdir = $(mydatadir)/etc
 libscigui_la_etc_DATA = \
+	etc/error.html \
 	etc/gui.quit \
 	etc/gui.start \
 	etc/graphics_menubar.xml \
@@ -38,6 +39,7 @@ libscigui_la_etc_DATA = \
 	etc/flexdock-themes.xml \
 	etc/integratedConfiguration.xml \
 	etc/simpleConfiguration.xml \
+	etc/ScilabBrowser.js \
 	etc/XConfiguration-colors.xml \
 	etc/XConfiguration-colors.xsl \
 	etc/XConfiguration-font.xml \
@@ -128,6 +130,8 @@ GUI_CXX_SOURCES = \
     src/cpp/GetUicontrolSnapToTicks.cpp \
     src/cpp/SetUicontrolIcon.cpp \
     src/cpp/GetUicontrolIcon.cpp \
+    src/cpp/SetUicontrolDebug.cpp \
+    src/cpp/GetUicontrolDebug.cpp \
     src/cpp/SetConsoleShowHiddenHandles.cpp \
     src/cpp/GetConsoleShowHiddenHandles.cpp \
     src/cpp/UnitsConversion.cpp \
@@ -224,7 +228,8 @@ GATEWAY_CXX_SOURCES = \
     sci_gateway/cpp/sci_uigetcolor.cpp \
     sci_gateway/cpp/sci_ClipBoard.cpp \
     sci_gateway/cpp/sci_x_mdialog.cpp \
-    sci_gateway/cpp/sci_x_dialog.cpp
+    sci_gateway/cpp/sci_x_dialog.cpp \
+    sci_gateway/cpp/sci_getBrowserCookies.cpp
 
 libscigui_la_CPPFLAGS = \
     -I$(srcdir)/includes/ \
@@ -251,6 +256,7 @@ libscigui_la_CPPFLAGS = \
     -I$(top_srcdir)/modules/string/includes/ \
     -I$(top_srcdir)/modules/commons/src/jni/ \
     -I$(top_srcdir)/modules/dynamic_link/includes \
+    -I$(top_srcdir)/modules/webtools/includes \
     $(JAVA_JNI_INCLUDE) \
     $(AM_CPPFLAGS)
 
@@ -305,6 +311,8 @@ libscigui_la_sci_gateway_DATA = sci_gateway/gui_gateway.xml
 libscigui_la_iconsdir=$(mydatadir)/
 
 nobase_libscigui_la_icons_DATA = \
+images/icons/16x16/actions/case-sensitive.png \
+images/icons/16x16/actions/clear.png \
 images/icons/16x16/actions/code-navigator.png \
 images/icons/16x16/actions/color-fill.png \
 images/icons/16x16/actions/deselect_all.png \
@@ -341,6 +349,7 @@ images/icons/16x16/actions/long.png \
 images/icons/16x16/actions/media-playback-start.png \
 images/icons/16x16/actions/media-playback-stop.png \
 images/icons/16x16/actions/plot.png \
+images/icons/16x16/actions/regex.png \
 images/icons/16x16/actions/save-and-execute.png \
 images/icons/16x16/actions/scilab_search.png \
 images/icons/16x16/actions/select_all.png \

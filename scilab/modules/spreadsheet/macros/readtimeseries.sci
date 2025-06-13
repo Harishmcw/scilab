@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -112,7 +112,11 @@ function tt = readtimeseries(varargin)
     hasvarnames = %t;
 
     if variableNames == [] then
-        variableNames = ["Time", "Var" + string(1:size(variableTypes, "*")-1)];
+        if names <> "" then
+            variableNames = names;
+        else
+            variableNames = ["Time", "Var" + string(1:size(variableTypes, "*")-1)];
+        end
         hasvarnames = %f;
     end
     
@@ -135,7 +139,7 @@ function tt = readtimeseries(varargin)
     if rowTimes == "" then
         idx = grep(variableTypes, "/^"+["datetime", "duration"]+"$/", "r");
     elseif type(rowTimes) == 10 then
-        idx = grep(variableNames, "/^"+rowTimes+"$/", "r")
+        idx = find(variableNames == rowTimes)
     end
 
     if idx == [] && ~nodate then

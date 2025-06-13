@@ -1,12 +1,8 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2024 - Dassault Systèmes - Clément DAVID
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Clément DAVID
 // This file is distributed under the same license as the Scilab package.
 // =============================================================================
-//
-// <-- CLI SHELL MODE -->
-//
-// <-- INTERACTIVE TEST -->
 //
 // <-- Non-regression test for bug 11394 -->
 //
@@ -20,17 +16,15 @@
 
 #ifdef _MSC_VER
 #pragma comment(lib, "call_scilab.lib")
-#pragma comment(lib, "libscilab.lib")
 #endif
 /*--------------------------------------------------------------------------*/
 #include <stdio.h>
 #include <stdlib.h>
 #include "call_scilab.h"
-#include "configvariable_interface.h"
 /*--------------------------------------------------------------------------*/
 int main(void)
 {
-    BOOL status; 
+    BOOL status;
 #ifdef _MSC_VER
     status = StartScilab(NULL, NULL, 0);
 #else
@@ -42,12 +36,6 @@ int main(void)
         return 1;
     }
 
-    if (getScilabMode() != SCILAB_API && getScilabMode() != SCILAB_NW)
-    {
-        fprintf(stderr, "BUG 11394 NOT FIXED. (2)\n");
-        return 1;
-    }
-    
     if (SendScilabJob("a = 1"))
     {
         fprintf(stderr, "BUG 11394 NOT FIXED. (3)\n");
@@ -71,7 +59,7 @@ int main(void)
         fprintf(stderr, "BUG 11394 NOT FIXED. (5)\n");
         return 1;
     }
-    
+
     if (SendScilabJob("b = 1"))
     {
         fprintf(stderr, "BUG 11394 NOT FIXED. (6)\n");
