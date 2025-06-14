@@ -1,5 +1,6 @@
 CS    REAL FUNCTION ALGAMA(X)
       DOUBLE PRECISION FUNCTION DLGAMA(X)
+      use, intrinsic :: ieee_arithmetic
 C----------------------------------------------------------------------
 C
 C This routine calculates the LOG(GAMMA) function for a positive real
@@ -283,9 +284,7 @@ C----------------------------------------------------------------------
             if (X .le. 0.d0) then
               CALL returnananfortran(RES)
             else  
-C this means that X > XBIG and so that log(gamma) overflows 
-C bad trick to get Inf
-               RES = 2*XINF  
+                RES = ieee_value(0d0, ieee_positive_inf)
             endif
 *           end modif
       END IF

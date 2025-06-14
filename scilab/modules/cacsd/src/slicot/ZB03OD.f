@@ -174,8 +174,6 @@ C
       INTEGER            ILAENV
       EXTERNAL           ILAENV, LSAME
 *     ..
-*     .. Intrinsic Functions ..
-      INTRINSIC          ABS, DBLE, DCMPLX, MAX, MIN
 *     ..
 *     .. Executable Statements ..
 *
@@ -191,7 +189,7 @@ C
       NB2 = ILAENV( 1, 'ZUNMQR', ' ', M, N, NRHS, -1 )
       NB = MAX( NB1, NB2 )
       LWKOPT = MAX( 1, 2*N+NB*( N+1 ) )
-      WORK( 1 ) = DCMPLX( LWKOPT )
+      WORK( 1 ) = CMPLX( LWKOPT )
       LQUERY = ( LWORK.EQ.-1 )
 C
       IF( .NOT.LJOBQR .AND. .NOT.LSAME( JOBQR, 'N' ) ) THEN
@@ -282,7 +280,7 @@ C
          SVAL( 2 ) = SMIN
          SVAL( 3 ) = SMINPR
       END IF
-      WORK( 1 ) = DCMPLX( LWKOPT )
+      WORK( 1 ) = CMPLX( LWKOPT )
 C
       RETURN
 C *** Last line of ZB03OD ***

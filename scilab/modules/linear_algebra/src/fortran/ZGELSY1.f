@@ -184,8 +184,6 @@ ccccc
       EXTERNAL           DLABAD, XERBLA, ZCOPY, ZGEQP3, ZLAIC1, ZLASCL,
      $                   ZLASET, ZTRSM, ZTZRZF, ZUNMQR, ZUNMRZ
 *     ..
-*     .. Intrinsic Functions ..
-      INTRINSIC          ABS, DBLE, DCMPLX, MAX, MIN
 *     ..
 *     .. Data statements ..
       DATA               GELSY / 1 / , GEQP3 / 2 / , TRSM / 5 / ,
@@ -209,7 +207,7 @@ ccccc
       NB4 = ILAENV( 1, 'ZUNMRQ', ' ', M, N, NRHS, -1 )
       NB = MAX( NB1, NB2, NB3, NB4 )
       LWKOPT = MAX( 1, MN+2*N+NB*( N+1 ), 2*MN+NB*NRHS )
-      WORK( 1 ) = DCMPLX( LWKOPT )
+      WORK( 1 ) = CMPLX( LWKOPT )
       LQUERY = ( LWORK.EQ.-1 )
       IF( M.LT.0 ) THEN
          INFO = -1
@@ -438,7 +436,7 @@ c         OPCNT( GELSY ) = OPCNT( GELSY ) + DBLE( N*NRHS*6 )
       END IF
 *
    70 CONTINUE
-      WORK( 1 ) = DCMPLX( LWKOPT )
+      WORK( 1 ) = CMPLX( LWKOPT )
 *
       RETURN
 *

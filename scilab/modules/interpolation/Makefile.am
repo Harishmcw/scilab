@@ -57,6 +57,7 @@ libsciinterpolation_algo_la_SOURCES = $(INTERPOLATION_C_SOURCES) $(INTERPOLATION
 
 libsciinterpolation_la_SOURCES = $(GATEWAY_CPP_SOURCES)
 libsciinterpolation_algo_la_CPPFLAGS = $(libsciinterpolation_la_CPPFLAGS)
+libsciinterpolation_algo_la_FFLAGS = -I$(srcdir)/includes/
 
 # For the code check (splint)
 CHECK_SRC= $(INTERPOLATION_C_SOURCES) $(GATEWAY_CPP_SOURCES)
