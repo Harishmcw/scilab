@@ -217,6 +217,8 @@ void NgonGridMatplotDataDecomposer::fillColors(int id, float* buffer, int buffer
     int parent = 0;
     int parentFigure = 0;
     int* pparentFigure = &parentFigure;
+    int parentAxes = 0;
+    int* pparentAxes = &parentAxes;
 
     void * data = NULL;
     double* colormap = NULL;
@@ -243,6 +245,7 @@ void NgonGridMatplotDataDecomposer::fillColors(int id, float* buffer, int buffer
     }
 
     getGraphicObjectProperty(id, __GO_PARENT_FIGURE__, jni_int, (void**) &pparentFigure);
+    getGraphicObjectProperty(id, __GO_PARENT_AXES__, jni_int, (void**)&pparentAxes);
     getGraphicObjectProperty(id, __GO_DATA_MODEL_NUM_X__, jni_int, (void**) &piNumX);
     getGraphicObjectProperty(id, __GO_DATA_MODEL_NUM_Y__, jni_int, (void**) &piNumY);
     getGraphicObjectProperty(id, __GO_DATA_MODEL_MATPLOT_IMAGE_DATA__, jni_double_vector, &data);
@@ -255,9 +258,20 @@ void NgonGridMatplotDataDecomposer::fillColors(int id, float* buffer, int buffer
     {
         return;
     }
+    getGraphicObjectProperty(parentAxes, __GO_COLORMAP_SIZE__, jni_int, (void**)&piColormapSize);
+    if (colormapSize != 0)
+    {
+        // Use axes colormap
+        getGraphicObjectProperty(parentAxes, __GO_COLORMAP__, jni_double_vector, (void**)&colormap);
+    }
+    else
+    {
+        // use figure colormap
+        getGraphicObjectProperty(parentFigure, __GO_COLORMAP__, jni_double_vector, (void**)&colormap);
+        getGraphicObjectProperty(parentFigure, __GO_COLORMAP_SIZE__, jni_int, (void**)&piColormapSize);
+    }
 
-    getGraphicObjectProperty(parentFigure, __GO_COLORMAP__, jni_double_vector, (void**) &colormap);
-    getGraphicObjectProperty(parentFigure, __GO_COLORMAP_SIZE__, jni_int, (void**) &piColormapSize);
+ 
 
 #if PER_VERTEX_VALUES
     for (int j = 0; j < numY - 1; j++)

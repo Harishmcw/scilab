@@ -54,7 +54,9 @@ int MatPlotDecomposer::fillTextureData(int id, unsigned char* buffer, int buffer
     void * data = NULL;
     int parentFigure = 0;
     int * piParentFigure = &parentFigure;
-    double * colormap = NULL;
+    int parentAxes = 0;
+    int* piparentAxes = &parentAxes;
+    double* colormap = NULL;
     int colormapSize = 0;
     int * piColormapSize = &colormapSize;
     int datatype = -1;
@@ -65,8 +67,20 @@ int MatPlotDecomposer::fillTextureData(int id, unsigned char* buffer, int buffer
     getGraphicObjectProperty(id, __GO_DATA_MODEL_Z__, jni_double_vector, &data);
     getGraphicObjectProperty(id, __GO_DATA_MODEL_MATPLOT_DATA_TYPE__, jni_int, (void**) &pidataType);
     getGraphicObjectProperty(id, __GO_PARENT_FIGURE__, jni_int, (void**) &piParentFigure);
-    getGraphicObjectProperty(parentFigure, __GO_COLORMAP__, jni_double_vector, (void**) &colormap);
-    getGraphicObjectProperty(parentFigure, __GO_COLORMAP_SIZE__, jni_int, (void**) &piColormapSize);
+    getGraphicObjectProperty(id, __GO_PARENT_AXES__, jni_int, (void**)&piparentAxes);
+    
+    getGraphicObjectProperty(parentAxes, __GO_COLORMAP_SIZE__, jni_int, (void**)&piColormapSize);
+    if (colormapSize != 0)
+    {
+        // Use axes colormap
+        getGraphicObjectProperty(parentAxes, __GO_COLORMAP__, jni_double_vector, (void**)&colormap);
+    }
+    else
+    {
+        // use figure colormap
+        getGraphicObjectProperty(parentFigure, __GO_COLORMAP__, jni_double_vector, (void**)&colormap);
+        getGraphicObjectProperty(parentFigure, __GO_COLORMAP_SIZE__, jni_int, (void**)&piColormapSize);
+    }
 
     switch ((DataType)datatype)
     {
