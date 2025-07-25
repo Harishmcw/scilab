@@ -1,10 +1,8 @@
       SUBROUTINE MA02AD( JOB, M, N, A, LDA, B, LDB )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
-C     To transpose all or part of a two-dimensional matrix A into 
+C     To transpose all or part of a two-dimensional matrix A into
 C     another matrix B.
 C
 C     ARGUMENTS
@@ -17,7 +15,7 @@ C             as follows:
 C             = 'U': Upper triangular part;
 C             = 'L': Lower triangular part;
 C             Otherwise:  All of the matrix A.
-C      
+C
 C     Input/Output Parameters
 C
 C     M      (input) INTEGER
@@ -27,8 +25,8 @@ C     N      (input) INTEGER
 C            The number of columns of the matrix A.  N >= 0.
 C
 C     A      (input) DOUBLE PRECISION array, dimension (LDA,N)
-C            The m-by-n matrix A.  If JOB = 'U', only the upper 
-C            triangle or trapezoid is accessed; if JOB = 'L', only the 
+C            The m-by-n matrix A.  If JOB = 'U', only the upper
+C            triangle or trapezoid is accessed; if JOB = 'L', only the
 C            lower triangle or trapezoid is accessed.
 C
 C     LDA    INTEGER
@@ -48,7 +46,7 @@ C     Based on the RASP routine DMTRA.
 C
 C     REVISIONS
 C
-C     -   
+C     -
 C
 C     ******************************************************************
 C

@@ -1,0 +1,51 @@
+--- SLICOT-Reference-5.9/src/SB02MW.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/ZB02MW.f	2025-07-25 10:49:40.811273924 +0200
+@@ -1,23 +1,20 @@
+-      LOGICAL FUNCTION SB02MW( REIG, IEIG )
++      LOGICAL FUNCTION ZB02MW( ZEIG )
+ C
+ C     PURPOSE
+ C
+ C     To select the stable eigenvalues for solving the discrete-time
+-C     algebraic Riccati equation.
++C     algebraic Riccati equation (complex version of SB02MW).
+ C
+ C     ARGUMENTS
+ C
+ C     Input/Output Parameters
+ C
+-C     REIG    (input) DOUBLE PRECISION
+-C             The real part of the current eigenvalue considered.
+-C
+-C     IEIG    (input) DOUBLE PRECISION
+-C             The imaginary part of the current eigenvalue considered.
++C     ZEIG    (input) COMPLEX*16
++C             The current eigenvalue considered.
+ C
+ C     METHOD
+ C
+-C     The function value SB02MW is set to .TRUE. for a stable
++C     The function value ZB02MW is set to .TRUE. for a stable
+ C     eigenvalue (i.e., with modulus less than one) and to .FALSE.,
+ C     otherwise.
+ C
+@@ -48,14 +45,13 @@
+       DOUBLE PRECISION  ONE
+       PARAMETER         ( ONE = 1.0D0 )
+ C     .. Scalar Arguments ..
+-      DOUBLE PRECISION  IEIG, REIG
+-C     .. External Functions ..
+-      DOUBLE PRECISION   DLAPY2
+-      EXTERNAL           DLAPY2
++      COMPLEX*16        EIG
++C     .. Intrinsic Functions ..
++      INTRINSIC ABS
+ C     .. Executable Statements ..
+ C
+-      SB02MW = DLAPY2( REIG, IEIG ).LT.ONE
++      ZB02MW = ABS( ZEIG ).LT.ONE
+ C
+       RETURN
+-C *** Last line of SB02MW ***
++C *** Last line of ZB02MW ***
+       END

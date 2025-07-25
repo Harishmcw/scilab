@@ -1,8 +1,6 @@
       SUBROUTINE SB04PX( LTRANL, LTRANR, ISGN, N1, N2, TL, LDTL, TR,
      $                   LDTR, B, LDB, SCALE, X, LDX, XNORM, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To solve for the N1-by-N2 matrix X, 1 <= N1,N2 <= 2, in
@@ -12,7 +10,7 @@ C
 C     where TL is N1-by-N1, TR is N2-by-N2, B is N1-by-N2, and ISGN = 1
 C     or -1.  op(T) = T or T', where T' denotes the transpose of T.
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Mode Parameters
 C
@@ -80,7 +78,7 @@ C
 C     INFO    INTEGER
 C             = 0:  successful exit;
 C             = 1:  if TL and -ISGN*TR have almost reciprocal
-C                   eigenvalues, so TL or TR is perturbed to get a 
+C                   eigenvalues, so TL or TR is perturbed to get a
 C                   nonsingular equation.
 C
 C             NOTE: In the interests of speed, this routine does not
@@ -107,12 +105,12 @@ C
 C     CONTRIBUTOR
 C
 C     V. Sima, Katholieke Univ. Leuven, Belgium, May 2000.
-C     This is a modification and slightly more efficient version of 
+C     This is a modification and slightly more efficient version of
 C     SLICOT Library routine SB03MU.
 C
 C     REVISIONS
 C
-C     -  
+C     -
 C
 C     KEYWORDS
 C
@@ -356,8 +354,8 @@ C
           T16( 1, 4 ) = TL( 1, 2 )*TR( 2, 1 )
           T16( 2, 3 ) = TL( 2, 1 )*TR( 2, 1 )
           T16( 3, 2 ) = TL( 1, 2 )*TR( 1, 2 )
-          T16( 4, 1 ) = TL( 2, 1 )*TR( 1, 2 ) 
-      END IF        
+          T16( 4, 1 ) = TL( 2, 1 )*TR( 1, 2 )
+      END IF
       BTMP( 1 ) = B( 1, 1 )
       BTMP( 2 ) = B( 2, 1 )
       BTMP( 3 ) = B( 1, 2 )

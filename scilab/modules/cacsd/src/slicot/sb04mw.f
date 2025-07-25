@@ -1,11 +1,9 @@
       SUBROUTINE SB04MW( M, D, IPR, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve a linear algebraic system of order M whose coefficient
-C     matrix is in upper Hessenberg form, stored compactly, row-wise. 
+C     matrix is in upper Hessenberg form, stored compactly, row-wise.
 C
 C     ARGUMENTS
 C
@@ -14,7 +12,7 @@ C
 C     M       (input) INTEGER
 C             The order of the system.  M >= 0.
 C
-C     D       (input/output) DOUBLE PRECISION array, dimension 
+C     D       (input/output) DOUBLE PRECISION array, dimension
 C             (M*(M+1)/2+2*M)
 C             On entry, the first M*(M+1)/2 + M elements of this array
 C             must contain an upper Hessenberg matrix, stored compactly,
@@ -22,8 +20,8 @@ C             row-wise, and the next M elements must contain the right
 C             hand side of the linear system, as set by SLICOT Library
 C             routine SB04MY.
 C             On exit, the content of this array is updated, the last M
-C             elements containing the solution with components 
-C             interchanged (see IPR). 
+C             elements containing the solution with components
+C             interchanged (see IPR).
 C
 C     IPR     (output) INTEGER array, dimension (2*M)
 C             The leading M elements contain information about the
@@ -105,7 +103,7 @@ C
    20 CONTINUE
 C
       M1  = M - 1
-      MPI = M 
+      MPI = M
 C
 C     Reduce to upper triangular form.
 C
@@ -140,7 +138,7 @@ C
          MULT  = -D(IPRM1)/D1
          IPRM1 = IPRM1 + 1
          IPR(MPI+1) = IPRM1
-C 
+C
 C        Annihilate the subdiagonal elements of the matrix.
 C
          D(IPR(I1)) = D(IPR(I1)) + MULT*D(IPR(I))

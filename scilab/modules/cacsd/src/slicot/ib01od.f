@@ -1,7 +1,5 @@
       SUBROUTINE IB01OD( CTRL, NOBR, L, SV, N, TOL, IWARN, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To estimate the system order, based on the singular values of the
@@ -85,7 +83,7 @@ C     August 2000.
 C
 C     KEYWORDS
 C
-C     Identification methods, multivariable systems, singular value 
+C     Identification methods, multivariable systems, singular value
 C     decomposition.
 C
 C     ******************************************************************
@@ -126,7 +124,7 @@ C
          INFO = -2
       ELSE IF( L.LE.0 ) THEN
          INFO = -3
-      END IF       
+      END IF
 C
       IF( INFO.NE.0 ) THEN
          CALL XERBLA( 'IB01OD', -INFO )

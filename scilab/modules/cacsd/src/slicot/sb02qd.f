@@ -2,8 +2,6 @@
      $                   LDT, U, LDU, G, LDG, Q, LDQ, X, LDX, SEP,
      $                   RCOND, FERR, IWORK, DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To estimate the conditioning and compute an error bound on the
@@ -24,7 +22,7 @@ C     JOB     CHARACTER*1
 C             Specifies the computation to be performed, as follows:
 C             = 'C':  Compute the reciprocal condition number only;
 C             = 'E':  Compute the error bound only;
-C             = 'B':  Compute both the reciprocal condition number and 
+C             = 'B':  Compute both the reciprocal condition number and
 C                     the error bound.
 C
 C     FACT    CHARACTER*1
@@ -51,8 +49,8 @@ C             = 'U':  Upper triangular part;
 C             = 'L':  Lower triangular part.
 C
 C     LYAPUN  CHARACTER*1
-C             Specifies whether or not the original Lyapunov equations 
-C             should be solved in the iterative estimation process, 
+C             Specifies whether or not the original Lyapunov equations
+C             should be solved in the iterative estimation process,
 C             as follows:
 C             = 'O':  Solve the original Lyapunov equations, updating
 C                     the right-hand sides and solutions with the
@@ -71,7 +69,7 @@ C             this array must contain the matrix A.
 C             If FACT = 'F' and LYAPUN = 'R', A is not referenced.
 C
 C     LDA     INTEGER
-C             The leading dimension of the array A.  
+C             The leading dimension of the array A.
 C             LDA >= max(1,N), if FACT = 'N' or  LYAPUN = 'O';
 C             LDA >= 1,        if FACT = 'F' and LYAPUN = 'R'.
 C
@@ -105,7 +103,7 @@ C             If LYAPUN = 'R', the array U is not referenced.
 C
 C     LDU     INTEGER
 C             The leading dimension of the array U.
-C             LDU >= 1,        if LYAPUN = 'R'; 
+C             LDU >= 1,        if LYAPUN = 'R';
 C             LDU >= MAX(1,N), if LYAPUN = 'O'.
 C
 C     G       (input) DOUBLE PRECISION array, dimension (LDG,N)
@@ -147,7 +145,7 @@ C     LDX     INTEGER
 C             The leading dimension of the array X.  LDX >= max(1,N).
 C
 C     SEP     (output) DOUBLE PRECISION
-C             If JOB = 'C' or JOB = 'B', the estimated quantity 
+C             If JOB = 'C' or JOB = 'B', the estimated quantity
 C             sep(op(Ac),-op(Ac)').
 C             If N = 0, or X = 0, or JOB = 'E', SEP is not referenced.
 C
@@ -186,11 +184,17 @@ C                LDWORK  = MAX(1, 2*N*N),  if JOB = 'C';
 C                LDWORK  = MAX(1, 4*N*N ), if JOB = 'E' or 'B'.
 C             For good performance, LDWORK must generally be larger.
 C
+C             If LDWORK = -1, then a workspace query is assumed;
+C             the routine only calculates the optimal size of the
+C             DWORK array, returns this value as the first entry of
+C             the DWORK array, and no error message related to LDWORK
+C             is issued by XERBLA.
+C
 C     Error indicator
 C
 C     INFO    INTEGER
 C             = 0:  successful exit;
-C             < 0:  if INFO = -i, the i-th argument had an illegal 
+C             < 0:  if INFO = -i, the i-th argument had an illegal
 C                   value;
 C             > 0:  if INFO = i, i <= N, the QR algorithm failed to
 C                   complete the reduction of the matrix Ac to Schur
@@ -252,7 +256,7 @@ C         DGRSVX and DMSRIC: Fortran 77 subroutines for solving
 C         continuous-time matrix algebraic Riccati equations with
 C         condition and accuracy estimates.
 C         Preprint SFB393/98-16, Fak. f. Mathematik, Tech. Univ.
-C         Chemnitz, May 1998. 
+C         Chemnitz, May 1998.
 C
 C     NUMERICAL ASPECTS
 C                               3
@@ -271,23 +275,24 @@ C
 C     CONTRIBUTOR
 C
 C     P.Hr. Petkov, Technical University of Sofia, December 1998.
-C     V. Sima, Katholieke Univ. Leuven, Belgium, February 1999. 
+C     V. Sima, Katholieke Univ. Leuven, Belgium, February 1999.
 C
 C     REVISIONS
 C
-C     -   
+C     V. Sima, Research Institute for Informatics, Bucharest, Oct. 2004,
+C     Apr. 2011, May 2020.
 C
 C     KEYWORDS
 C
 C     Conditioning, error estimates, orthogonal transformation,
 C     real Schur form, Riccati equation.
-C 
+C
 C     ******************************************************************
 C
 C     .. Parameters ..
-      DOUBLE PRECISION   ZERO, ONE, TWO, FOUR
-      PARAMETER          ( ZERO = 0.0D+0, ONE = 1.0D+0, TWO = 2.0D+0, 
-     $                     FOUR = 4.0D+0 )
+      DOUBLE PRECISION   ZERO, ONE, FOUR, HALF
+      PARAMETER          ( ZERO = 0.0D+0, ONE = 1.0D+0, FOUR = 4.0D+0,
+     $                     HALF = 0.5D+0 )
 C     ..
 C     .. Scalar Arguments ..
       CHARACTER          FACT, JOB, LYAPUN, TRANA, UPLO
@@ -301,8 +306,8 @@ C     .. Array Arguments ..
      $                   X( LDX, * )
 C     ..
 C     .. Local Scalars ..
-      LOGICAL            JOBB, JOBC, JOBE, LOWER, NEEDAC, NOFACT,
-     $                   NOTRNA, UPDATE
+      LOGICAL            JOBB, JOBC, JOBE, LOWER, LQUERY, NEEDAC,
+     $                   NOFACT, NOTRNA, UPDATE
       CHARACTER          LOUP, SJOB, TRANAT
       INTEGER            I, IABS, INFO2, IRES, ITMP, IXBS, J, JJ, JX,
      $                   KASE, LDW, LWA, NN, SDIM, WRKOPT
@@ -312,6 +317,7 @@ C     .. Local Scalars ..
 C     ..
 C     .. Local Arrays ..
       LOGICAL            BWORK( 1 )
+      INTEGER            ISAVE( 3 )
 C     ..
 C     .. External Functions ..
       LOGICAL            LSAME, SELECT1
@@ -319,14 +325,14 @@ C     .. External Functions ..
       EXTERNAL           DLAMCH, DLANGE, DLANHS, DLANSY, LSAME, SELECT1
 C     ..
 C     .. External Subroutines ..
-      EXTERNAL           DAXPY, DCOPY, DGEES, DLACON, DLACPY, DSYMM,
-     $                   DSYR2K, MA02ED, MB01RU, MB01UD, SB03MY, SB03QX,
-     $                   SB03QY, XERBLA
+      EXTERNAL           DAXPY, DCOPY, DGEES, DLACN2, DLACPY, DSCAL,
+     $                   DSYMM, DSYR2K, MA02ED, MB01RU, MB01UD, SB03MY,
+     $                   SB03QX, SB03QY, XERBLA
 C     ..
 C     .. Intrinsic Functions ..
       INTRINSIC          ABS, DBLE, INT, MAX, MIN
 C     ..
-C     .. Executable Statements ..      
+C     .. Executable Statements ..
 C
 C     Decode and Test input parameters.
 C
@@ -363,19 +369,19 @@ C
 C
       INFO = 0
       IF( .NOT.( JOBB .OR. JOBC .OR. JOBE ) ) THEN
-         INFO = -1           
+         INFO = -1
       ELSE IF( .NOT.( NOFACT .OR. LSAME( FACT,   'F' ) ) ) THEN
-         INFO = -2           
+         INFO = -2
       ELSE IF( .NOT.( NOTRNA .OR. LSAME( TRANA,  'T' ) .OR.
      $                            LSAME( TRANA,  'C' ) ) ) THEN
          INFO = -3
       ELSE IF( .NOT.( LOWER  .OR. LSAME( UPLO,   'U' ) ) ) THEN
          INFO = -4
       ELSE IF( .NOT.( UPDATE .OR. LSAME( LYAPUN, 'R' ) ) ) THEN
-         INFO = -5          
+         INFO = -5
       ELSE IF( N.LT.0 ) THEN
          INFO = -6
-      ELSE IF( LDA.LT.1 .OR.  
+      ELSE IF( LDA.LT.1 .OR.
      $       ( LDA.LT.N .AND. ( UPDATE .OR. NOFACT ) ) ) THEN
          INFO = -8
       ELSE IF( LDT.LT.MAX( 1, N ) ) THEN
@@ -386,14 +392,29 @@ C
          INFO = -14
       ELSE IF( LDQ.LT.MAX( 1, N ) ) THEN
          INFO = -16
-      ELSE IF( LDX.LT.MAX( 1, N ) ) THEN 
+      ELSE IF( LDX.LT.MAX( 1, N ) ) THEN
          INFO = -18
-      ELSE IF( LDWORK.LT.MAX( 1, LDW ) ) THEN
-         INFO = -24
+      ELSE
+         LQUERY = LDWORK.EQ.-1
+         IF( UPDATE ) THEN
+            SJOB = 'V'
+         ELSE
+            SJOB = 'N'
+         END IF
+         IF( LQUERY .AND. NOFACT ) THEN
+            CALL DGEES( SJOB, 'Not ordered', SELECT1, N, T, LDT, SDIM,
+     $                  DWORK, DWORK, U, LDU, DWORK, -1, BWORK, INFO )
+            WRKOPT = MAX( 1, LDW, INT( DWORK( 1 ) ) + LWA + 2*N )
+         END IF
+         IF( LDWORK.LT.MAX( 1, LDW ) .AND. .NOT. LQUERY )
+     $      INFO = -24
       END IF
 C
       IF( INFO.NE.0 ) THEN
          CALL XERBLA( 'SB02QD', -INFO )
+         RETURN
+      ELSE IF( LQUERY ) THEN
+         DWORK( 1 ) = WRKOPT
          RETURN
       END IF
 C
@@ -470,11 +491,6 @@ C        (Note: Comments in the code beginning "Workspace:" describe the
 C        minimal amount of real workspace needed at that point in the
 C        code, as well as the preferred amount for good performance.)
 C
-         IF( UPDATE ) THEN
-            SJOB = 'V'
-         ELSE
-            SJOB = 'N'
-         END IF
          CALL DGEES( SJOB, 'Not ordered', SELECT1, N, T, LDT, SDIM,
      $               DWORK( LWA+1 ), DWORK( LWA+N+1 ), U, LDU,
      $               DWORK( LWA+2*N+1 ), LDWORK-LWA-2*N, BWORK, INFO )
@@ -500,17 +516,17 @@ C
 C        Estimate sep(op(Ac),-op(Ac)') = sep(op(T),-op(T)') and
 C        norm(Theta).
 C        Workspace LWA + 2*N*N.
-C        
+C
          CALL SB03QY( 'Both', TRANA, LYAPUN, N, T, LDT, U, LDU, X, LDX,
      $                SEP, THNORM, IWORK, DWORK, LDWORK, INFO )
 C
          WRKOPT = MAX( WRKOPT, LWA + 2*NN )
-C        
+C
 C        Return if the equation is singular.
-C        
+C
          IF( SEP.EQ.ZERO ) THEN
             RCOND = ZERO
-            IF( JOBB ) 
+            IF( JOBB )
      $         FERR = ONE
             DWORK( 1 ) = DBLE( WRKOPT )
             RETURN
@@ -523,7 +539,8 @@ C
 C
 C        REPEAT
    10    CONTINUE
-         CALL DLACON( NN, DWORK( ITMP+1 ), DWORK, IWORK, EST, KASE )
+         CALL DLACN2( NN, DWORK( ITMP+1 ), DWORK, IWORK, EST, KASE,
+     $                ISAVE )
          IF( KASE.NE.0 ) THEN
 C
 C           Select the triangular part of symmetric matrix to be used.
@@ -542,18 +559,20 @@ C
             CALL MB01RU( LOUP, 'No Transpose', N, N, ZERO, ONE, DWORK,
      $                   N, X, LDX, DWORK, N, DWORK( ITMP+1 ), NN,
      $                   INFO2 )
+            CALL DSCAL( N, HALF, DWORK, N+1 )
 C
             IF( UPDATE ) THEN
 C
 C              Transform the right-hand side: RHS := U'*RHS*U.
-C              
+C
                CALL MB01RU( LOUP, 'Transpose', N, N, ZERO, ONE, DWORK,
      $                      N, U, LDU, DWORK, N, DWORK( ITMP+1 ), NN,
      $                      INFO2 )
+               CALL DSCAL( N, HALF, DWORK, N+1 )
             END IF
 C
 C           Fill in the remaining triangle of the symmetric matrix.
-C           
+C
             CALL MA02ED( LOUP, N, DWORK, N )
 C
             IF( KASE.EQ.1 ) THEN
@@ -572,10 +591,11 @@ C
 C
 C              Transform back to obtain the solution: Z := U*Z*U', with
 C              Z = Y or Z = W.
-C              
+C
                CALL MB01RU( LOUP, 'No transpose', N, N, ZERO, ONE,
      $                      DWORK, N, U, LDU, DWORK, N, DWORK( ITMP+1 ),
      $                      NN, INFO2 )
+               CALL DSCAL( N, HALF, DWORK, N+1 )
 C
 C              Fill in the remaining triangle of the symmetric matrix.
 C
@@ -608,7 +628,7 @@ C        Compute the 1-norms of the matrices Q and G.
 C
          QNORM = DLANSY( '1-norm', UPLO, N, Q, LDQ, DWORK )
          GNORM = DLANSY( '1-norm', UPLO, N, G, LDG, DWORK )
-C        
+C
 C        Estimate the reciprocal condition number.
 C
          TMAX = MAX( SEP, XNORM, ANORM, GNORM )
@@ -666,9 +686,9 @@ C
          END IF
          CALL MB01RU( UPLO, TRANAT, N, N, ONE, SIG, DWORK( IRES+1 ),
      $                N, X, LDX, G, LDG, DWORK( ITMP+1 ), NN, INFO2 )
-C        
+C
 C        Get the machine precision.
-C        
+C
          EPS  = DLAMCH( 'Epsilon' )
          EPSN = EPS*DBLE( N + 4 )
          TEMP = EPS*FOUR
@@ -772,7 +792,7 @@ C        Compute forward error bound, using matrix norm estimator.
 C        Workspace 4*N*N.
 C
          XANORM = DLANSY( 'Max', UPLO, N, X, LDX, DWORK )
-C        
+C
          CALL SB03QX( TRANA, UPLO, LYAPUN, N, XANORM, T, LDT, U, LDU,
      $                DWORK( IRES+1 ), N, FERR, IWORK, DWORK, IRES,
      $                INFO )

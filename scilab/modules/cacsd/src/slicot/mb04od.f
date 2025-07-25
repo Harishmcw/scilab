@@ -1,8 +1,6 @@
       SUBROUTINE MB04OD( UPLO, N, M, P, R, LDR, A, LDA, B, LDB, C, LDC,
      $                   TAU, DWORK )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To calculate a QR factorization of the first block column and
@@ -49,11 +47,11 @@ C     LDR     INTEGER
 C             The leading dimension of array R.  LDR >= MAX(1,N).
 C
 C     A       (input/output) DOUBLE PRECISION array, dimension (LDA,N)
-C             On entry, if UPLO = 'F', the leading P-by-N part of this 
-C             array must contain the matrix A. If UPLO = 'U', the 
+C             On entry, if UPLO = 'F', the leading P-by-N part of this
+C             array must contain the matrix A. If UPLO = 'U', the
 C             leading MIN(P,N)-by-N part of this array must contain the
 C             upper trapezoidal (upper triangular if P >= N) matrix A,
-C             and the elements below the diagonal are not referenced. 
+C             and the elements below the diagonal are not referenced.
 C             On exit, the leading P-by-N part (upper trapezoidal or
 C             triangular, if UPLO = 'U') of this array contains the
 C             trailing components (the vectors v, see Method) of the
@@ -64,7 +62,7 @@ C             The leading dimension of array A.  LDA >= MAX(1,P).
 C
 C     B       (input/output) DOUBLE PRECISION array, dimension (LDB,M)
 C             On entry, the leading N-by-M part of this array must
-C             contain the matrix B. 
+C             contain the matrix B.
 C             On exit, the leading N-by-M part of this array contains
 C                                 _
 C             the computed matrix B.
@@ -73,7 +71,7 @@ C     LDB     INTEGER
 C             The leading dimension of array B.  LDB >= MAX(1,N).
 C
 C     C       (input/output) DOUBLE PRECISION array, dimension (LDC,M)
-C             On entry, the leading P-by-M part of this array must 
+C             On entry, the leading P-by-M part of this array must
 C             contain the matrix C.
 C             On exit, the leading P-by-M part of this array contains
 C                                 _
@@ -96,9 +94,9 @@ C     pattern of the block matrix.  A Householder matrix has the form
 C
 C                                     ( 1 )
 C        H  = I - tau *u *u',    u  = ( v ),
-C         i          i  i  i      i   (  i)  
-C                                     
-C     where v  is a P-vector, if UPLO = 'F', or a min(i,P)-vector, if 
+C         i          i  i  i      i   (  i)
+C
+C     where v  is a P-vector, if UPLO = 'F', or a min(i,P)-vector, if
 C            i
 C     UPLO = 'U'.  The components of v  are stored in the i-th column
 C                                     i
@@ -106,7 +104,7 @@ C     of A, and tau  is stored in TAU(i).
 C                  i
 C     In-line code for applying Householder transformations is used
 C     whenever possible (see MB04OY routine).
-C  
+C
 C     NUMERICAL ASPECTS
 C
 C     The algorithm is backward stable.
@@ -125,11 +123,8 @@ C     Elementary reflector, QR factorization, orthogonal transformation.
 C
 C     ******************************************************************
 C
-C     .. Parameters ..
-      DOUBLE PRECISION  ZERO, ONE
-      PARAMETER         ( ZERO = 0.0D0, ONE = 1.0D0 )
 C     .. Scalar Arguments ..
-      CHARACTER*1       UPLO
+      CHARACTER         UPLO
       INTEGER           LDA, LDB, LDC, LDR, M, N, P
 C     .. Array Arguments ..
       DOUBLE PRECISION  A(LDA,*), B(LDB,*), C(LDC,*), DWORK(*),
@@ -151,7 +146,7 @@ C
       IF( MIN( N, P ).EQ.0 )
      $   RETURN
 C
-      LUPLO = LSAME( UPLO, 'U' ) 
+      LUPLO = LSAME( UPLO, 'U' )
       IF ( LUPLO ) THEN
 C
          DO 10 I = 1, N

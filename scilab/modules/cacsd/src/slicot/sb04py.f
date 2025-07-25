@@ -1,8 +1,6 @@
       SUBROUTINE SB04PY( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB, C,
      $                   LDC, SCALE, DWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To solve for X the discrete-time Sylvester equation
@@ -10,7 +8,7 @@ C
 C        op(A)*X*op(B) + ISGN*X = scale*C,
 C
 C     where op(A) = A or A**T, A and B are both upper quasi-triangular,
-C     and ISGN = 1 or -1. A is M-by-M and B is N-by-N; the right hand 
+C     and ISGN = 1 or -1. A is M-by-M and B is N-by-N; the right hand
 C     side C and the solution X are M-by-N; and scale is an output scale
 C     factor, set less than or equal to 1 to avoid overflow in X. The
 C     solution matrix X is overwritten onto C.
@@ -70,7 +68,7 @@ C     LDB     (input) INTEGER
 C             The leading dimension of the array B.  LDB >= max(1,N).
 C
 C     C       (input/output) DOUBLE PRECISION array, dimension (LDC,N)
-C             On entry, the leading M-by-N part of this array must  
+C             On entry, the leading M-by-N part of this array must
 C             contain the right hand side matrix C.
 C             On exit, if INFO >= 0, the leading M-by-N part of this
 C             array contains the solution matrix X.
@@ -101,8 +99,8 @@ C
 C     The solution matrix X is computed column-wise via a back
 C     substitution scheme, an extension and refinement of the algorithm
 C     in [1], similar to that used in [2] for continuous-time Sylvester
-C     equations. A set of equivalent linear algebraic systems of 
-C     equations of order at most four are formed and solved using 
+C     equations. A set of equivalent linear algebraic systems of
+C     equations of order at most four are formed and solved using
 C     Gaussian elimination with complete pivoting.
 C
 C     REFERENCES
@@ -154,7 +152,7 @@ C     .. Array Arguments ..
 C     ..
 C     .. Local Scalars ..
       LOGICAL            NOTRNA, NOTRNB
-      INTEGER            IERR, J, K, K1, K2, KNEXT, L, L1, L2, LNEXT, 
+      INTEGER            IERR, J, K, K1, K2, KNEXT, L, L1, L2, LNEXT,
      $                   MNK1, MNK2, MNL1, MNL2
       DOUBLE PRECISION   A11, BIGNUM, DA11, DB, EPS, P11, P12, P21, P22,
      $                   SCALOC, SGN, SMIN, SMLNUM, SUMR, XNORM
@@ -509,7 +507,7 @@ C
                DWORK( K1 ) = DDOT( L1-1, C( K1, 1 ), LDC, B( 1, L1),
      $                             1 )
 C
-               IF( L1.EQ.L2 .AND. K1.EQ.K2 ) THEN                  
+               IF( L1.EQ.L2 .AND. K1.EQ.K2 ) THEN
 C
                   SUMR = DDOT( K1, A( 1, K1 ), 1, DWORK, 1 )
                   VEC( 1, 1 ) = C( K1, L1 ) - ( SUMR + P11*B( L1, L1 ) )
@@ -718,7 +716,7 @@ C
                DWORK( K1 ) = DDOT( N-L2, C( K1, MNL2 ), LDC,
      $                             B( L1, MNL2 ), LDB )
 C
-               IF( L1.EQ.L2 .AND. K1.EQ.K2 ) THEN                  
+               IF( L1.EQ.L2 .AND. K1.EQ.K2 ) THEN
                   SUMR = DDOT( K1, A( 1, K1 ), 1, DWORK, 1 )
                   VEC( 1, 1 ) = C( K1, L1 ) - ( SUMR + P11*B( L1, L1 ) )
                   SCALOC = ONE

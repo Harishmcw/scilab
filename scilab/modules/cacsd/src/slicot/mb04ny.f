@@ -1,7 +1,5 @@
       SUBROUTINE MB04NY( M, N, V, INCV, TAU, A, LDA, B, LDB, DWORK )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To apply a real elementary reflector H to a real m-by-(n+1)
@@ -47,7 +45,7 @@ C             The leading dimension of array A.  LDA >= MAX(1,M).
 C
 C     B       (input/output) DOUBLE PRECISION array, dimension (LDB,N)
 C             On entry, the leading M-by-N part of this array must
-C             contain the matrix B. 
+C             contain the matrix B.
 C             On exit, the leading M-by-N part of this array contains
 C             the updated matrix B (the last n columns of C * H).
 C
@@ -63,7 +61,7 @@ C     METHOD
 C
 C     The routine applies the elementary reflector H, taking the special
 C     structure of C into account.
-C  
+C
 C     NUMERICAL ASPECTS
 C
 C     The algorithm is backward stable.

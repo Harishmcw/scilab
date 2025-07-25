@@ -1,8 +1,6 @@
       SUBROUTINE SB04RD( ABSCHU, ULA, ULB, N, M, A, LDA, B, LDB, C,
      $                   LDC, TOL, IWORK, DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To solve for X the discrete-time Sylvester equation
@@ -84,13 +82,13 @@ C             nonsingular. If the user sets TOL <= 0, then a default
 C             tolerance, defined by TOLDEF = EPS, is used instead, where
 C             EPS is the machine precision (see LAPACK Library routine
 C             DLAMCH).
-C             This parameter is not referenced if ABSCHU = 'S', 
+C             This parameter is not referenced if ABSCHU = 'S',
 C             ULA = 'U', and ULB = 'U'.
 C
 C     Workspace
 C
 C     IWORK   INTEGER array, dimension (2*MAX(M,N))
-C             This parameter is not referenced if ABSCHU = 'S', 
+C             This parameter is not referenced if ABSCHU = 'S',
 C             ULA = 'U', and ULB = 'U'.
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDWORK)
@@ -210,8 +208,8 @@ C
          INFO = -9
       ELSE IF( LDC.LT.MAX( 1, N ) ) THEN
          INFO = -11
-      ELSE IF( LDWORK.LT.2*N .OR. 
-     $       ( LDWORK.LT.2*MAXMN*( 4 + 2*MAXMN ) .AND. 
+      ELSE IF( LDWORK.LT.2*N .OR.
+     $       ( LDWORK.LT.2*MAXMN*( 4 + 2*MAXMN ) .AND.
      $         .NOT.( LABSCS .AND. LULA .AND. LULB ) ) ) THEN
          INFO = -15
       END IF
@@ -233,10 +231,10 @@ C
 C
 C        If both matrices are in a real Schur form, use SB04PY.
 C
-         CALL SB04PY( 'NoTranspose', 'NoTranspose', 1, N, M, A, LDA, 
+         CALL SB04PY( 'NoTranspose', 'NoTranspose', 1, N, M, A, LDA,
      $                B, LDB, C, LDC, SCALE, DWORK, INFO )
-         IF ( SCALE.NE.ONE ) 
-     $      INFO = 1 
+         IF ( SCALE.NE.ONE )
+     $      INFO = 1
          RETURN
       END IF
 C
@@ -359,7 +357,7 @@ C
             END IF
 C
             IF ( ISTEP.EQ.1 ) THEN
-               CALL SB04RW( ABSCHR, ULA, N, M, C, LDC, I, A, LDA, 
+               CALL SB04RW( ABSCHR, ULA, N, M, C, LDC, I, A, LDA,
      $                      B, LDB, DWORK(JWORK), DWORK )
                CALL SB04RY( 'C', ULB, M, B, LDB, A(I,I), DWORK(JWORK),
      $                      TOL1, IWORK, DWORK, LDW, INFO )

@@ -1,8 +1,6 @@
       SUBROUTINE SB03OR( DISCR, LTRANS, N, M, S, LDS, A, LDA, C, LDC,
      $                   SCALE, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To compute the solution of the Sylvester equations
@@ -20,7 +18,7 @@ C     The solution X is overwritten on C.
 C
 C     SB03OR  is a service routine for the Lyapunov solver  SB03OT.
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Mode Parameters
 C
@@ -164,7 +162,7 @@ C
          INFO = -10
       END IF
 C
-      IF ( INFO.NE.0 ) THEN      
+      IF ( INFO.NE.0 ) THEN
 C
 C        Error return.
 C

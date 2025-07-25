@@ -1,8 +1,6 @@
       SUBROUTINE MB04IY( SIDE, TRANS, N, M, K, P, A, LDA, TAU, C, LDC,
      $                   DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To overwrite the real n-by-m matrix  C  with  Q' * C,  Q * C,
@@ -50,7 +48,7 @@ C             N >= K >= 0,  if  SIDE = 'L';
 C             M >= K >= 0,  if  SIDE = 'R'.
 C
 C     P       (input) INTEGER
-C             The order of the zero triagle (or the number of rows of 
+C             The order of the zero triagle (or the number of rows of
 C             the zero trapezoid) in the matrix triangularized by SLICOT
 C             Library routine MB04ID.  P >= 0.
 C
@@ -70,7 +68,7 @@ C     TAU     (input) DOUBLE PRECISION array, dimension (K)
 C             The scalar factors of the elementary reflectors.
 C
 C     C       (input/output) DOUBLE PRECISION array, dimension (LDC,M)
-C             On entry, the leading N-by-M part of this array must 
+C             On entry, the leading N-by-M part of this array must
 C             contain the matrix  C.
 C             On exit, the leading N-by-M part of this array contains
 C             the updated matrix C.
@@ -101,10 +99,10 @@ C                   value.
 C
 C     METHOD
 C
-C     If  SIDE = 'L',  each elementary reflector  H(i)  modifies  
+C     If  SIDE = 'L',  each elementary reflector  H(i)  modifies
 C     n-p  elements of each column of  C,  for  i = 1:p+1,  and
 C     n-i+1  elements, for  i = p+2:k.
-C     If  SIDE = 'R',  each elementary reflector  H(i)  modifies  
+C     If  SIDE = 'R',  each elementary reflector  H(i)  modifies
 C     m-p  elements of each row of  C,  for  i = 1:p+1,  and
 C     m-i+1  elements, for  i = p+2:k.
 C
@@ -166,12 +164,12 @@ C
          INFO = -5
       ELSE IF( P.LT.0 ) THEN
          INFO = -6
-      ELSE IF( ( LEFT .AND. LDA.LT.MAX( 1, N ) ) .OR. 
+      ELSE IF( ( LEFT .AND. LDA.LT.MAX( 1, N ) ) .OR.
      $    ( .NOT.LEFT .AND. LDA.LT.MAX( 1, M ) ) ) THEN
          INFO = -8
       ELSE IF( LDC.LT.MAX( 1, N ) ) THEN
          INFO = -11
-      ELSE IF( ( LEFT .AND. LDWORK.LT.MAX( 1, M ) ) .OR. 
+      ELSE IF( ( LEFT .AND. LDWORK.LT.MAX( 1, M ) ) .OR.
      $    ( .NOT.LEFT .AND. LDWORK.LT.MAX( 1, N ) ) ) THEN
          INFO = -13
       END IF
@@ -194,7 +192,7 @@ C     minimal amount of real workspace needed at that point in the
 C     code, as well as the preferred amount for good performance.
 C     NB refers to the optimal block size for the immediately
 C     following subroutine, as returned by ILAENV.)
-C     
+C
       IF( LEFT ) THEN
          WRKOPT = DBLE( M )
          IF( TRAN ) THEN
@@ -202,7 +200,7 @@ C
             DO 10 I = 1, MIN( K, P )
 C
 C              Apply H(i) to C(i:i+n-p-1,1:m), from the left.
-C              Workspace: need M. 
+C              Workspace: need M.
 C
                AII = A( I, I )
                A( I, I ) = ONE
@@ -214,7 +212,7 @@ C
             IF ( P.LE.MIN( N, K ) ) THEN
 C
 C              Apply H(i) to C, i = p+1:k, from the left.
-C              Workspace: need M;  prefer M*NB. 
+C              Workspace: need M;  prefer M*NB.
 C
                CALL DORMQR( SIDE, TRANS, N-P, M, K-P, A( P+1, P+1 ),
      $                      LDA, TAU( P+1 ), C( P+1, 1 ), LDC, DWORK,
@@ -227,7 +225,7 @@ C
             IF ( P.LE.MIN( N, K ) ) THEN
 C
 C              Apply H(i) to C, i = k:p+1:-1, from the left.
-C              Workspace: need M;  prefer M*NB. 
+C              Workspace: need M;  prefer M*NB.
 C
                CALL DORMQR( SIDE, TRANS, N-P, M, K-P, A( P+1, P+1 ),
      $                      LDA, TAU( P+1 ), C( P+1, 1 ), LDC, DWORK,
@@ -238,7 +236,7 @@ C
             DO 20 I = MIN( K, P ), 1, -1
 C
 C              Apply H(i) to C(i:i+n-p-1,1:m), from the left.
-C              Workspace: need M. 
+C              Workspace: need M.
 C
                AII = A( I, I )
                A( I, I ) = ONE
@@ -256,7 +254,7 @@ C
             IF ( P.LE.MIN( M, K ) ) THEN
 C
 C              Apply H(i) to C, i = k:p+1:-1, from the right.
-C              Workspace: need N;  prefer N*NB. 
+C              Workspace: need N;  prefer N*NB.
 C
                CALL DORMQR( SIDE, TRANS, N, M-P, K-P, A( P+1, P+1 ),
      $                      LDA, TAU( P+1 ), C( 1, P+1 ), LDC, DWORK,
@@ -267,7 +265,7 @@ C
             DO 30 I = MIN( K, P ), 1, -1
 C
 C              Apply H(i) to C(1:n,i:i+m-p-1), from the right.
-C              Workspace: need N. 
+C              Workspace: need N.
 C
                AII = A( I, I )
                A( I, I ) = ONE
@@ -281,7 +279,7 @@ C
             DO 40 I = 1, MIN( K, P )
 C
 C              Apply H(i) to C(1:n,i:i+m-p-1), from the right.
-C              Workspace: need N. 
+C              Workspace: need N.
 C
                AII = A( I, I )
                A( I, I ) = ONE
@@ -293,7 +291,7 @@ C
             IF ( P.LE.MIN( M, K ) ) THEN
 C
 C              Apply H(i) to C, i = p+1:k, from the right.
-C              Workspace: need N;  prefer N*NB. 
+C              Workspace: need N;  prefer N*NB.
 C
                CALL DORMQR( SIDE, TRANS, N, M-P, K-P, A( P+1, P+1 ),
      $                      LDA, TAU( P+1 ), C( 1, P+1 ), LDC, DWORK,
@@ -304,7 +302,7 @@ C
          END IF
       END IF
 C
-      DWORK( 1 ) = WRKOPT 
+      DWORK( 1 ) = WRKOPT
       RETURN
 C
 C *** Last line of MB04IY ***

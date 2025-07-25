@@ -1,13 +1,11 @@
       SUBROUTINE SB04QY( N, M, IND, A, LDA, B, LDB, C, LDC, D, IPR,
      $                   INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To construct and solve a linear algebraic system of order M whose
 C     coefficient matrix is in upper Hessenberg form. Such systems
-C     appear when solving discrete-time Sylvester equations using the 
+C     appear when solving discrete-time Sylvester equations using the
 C     Hessenberg-Schur method.
 C
 C     ARGUMENTS
@@ -75,7 +73,7 @@ C         Algorithms for Linear-quadratic Optimization.
 C         Marcel Dekker, Inc., New York, 1996.
 C
 C     NUMERICAL ASPECTS
-C     
+C
 C     None.
 C
 C     CONTRIBUTORS
@@ -95,7 +93,7 @@ C     ******************************************************************
 C
 C     .. Parameters ..
       DOUBLE PRECISION  ONE, ZERO
-      PARAMETER         ( ONE = 1.0D0, ZERO = 0.0D0 ) 
+      PARAMETER         ( ONE = 1.0D0, ZERO = 0.0D0 )
 C     .. Scalar Arguments ..
       INTEGER           INFO, IND, LDA, LDB, LDC, M, N
 C     .. Array Arguments ..
@@ -111,18 +109,18 @@ C     .. Executable Statements ..
 C
       IF ( IND.LT.N ) THEN
          DUM(1) = ZERO
-         CALL DCOPY ( M, DUM, 0, D, 1 ) 
+         CALL DCOPY ( M, DUM, 0, D, 1 )
          DO 10 I = IND + 1, N
             CALL DAXPY ( M, B(IND,I), C(1,I), 1, D, 1 )
    10    CONTINUE
          DO 20 I = 2, M
-            C(I,IND) = C(I,IND) - A(I,I-1)*D(I-1) 
-   20    CONTINUE  
+            C(I,IND) = C(I,IND) - A(I,I-1)*D(I-1)
+   20    CONTINUE
          CALL DTRMV ( 'Upper', 'No Transpose', 'Non Unit', M, A, LDA,
      $                D, 1 )
          DO 30 I = 1, M
-            C(I,IND) = C(I,IND) - D(I) 
-   30    CONTINUE  
+            C(I,IND) = C(I,IND) - D(I)
+   30    CONTINUE
       END IF
 C
       M1 = M + 1

@@ -1,0 +1,22 @@
+--- SLICOT-Reference-5.9/src/TB01WD.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/tb01wd.f	2025-07-25 10:39:31.822398684 +0200
+@@ -138,8 +138,8 @@
+ C     .. Local Arrays ..
+       LOGICAL          BWORK( 1 )
+ C     .. External Functions ..
+-      LOGICAL          LSAME, SELECT
+-      EXTERNAL         LSAME, SELECT
++      LOGICAL          LSAME, SELECT1
++      EXTERNAL         LSAME, SELECT1
+ C     .. External Subroutines ..
+       EXTERNAL         DCOPY, DGEES, DGEMM, DGEMV, DLACPY, XERBLA
+ C     .. Intrinsic Functions ..
+@@ -189,7 +189,7 @@
+ C     Workspace:  need   3*N;
+ C                 prefer larger.
+ C
+-      CALL DGEES( 'Vectors', 'Not ordered', SELECT, N, A, LDA, SDIM,
++      CALL DGEES( 'Vectors', 'Not ordered', SELECT1, N, A, LDA, SDIM,
+      $            WR, WI, U, LDU, DWORK, LDWORK, BWORK, INFO )
+       WRKOPT = DWORK( 1 )
+       IF( INFO.NE.0 )

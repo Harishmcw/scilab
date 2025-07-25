@@ -1,7 +1,5 @@
       SUBROUTINE SB03MX( TRANA, N, A, LDA, C, LDC, SCALE, DWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve the real discrete Lyapunov matrix equation
@@ -12,7 +10,7 @@ C     where op(A) = A or A' (A**T), A is upper quasi-triangular and C is
 C     symmetric (C = C'). (A' denotes the transpose of the matrix A.)
 C     A is N-by-N, the right hand side C and the solution X are N-by-N,
 C     and scale is an output scale factor, set less than or equal to 1
-C     to avoid overflow in X. The solution matrix X is overwritten 
+C     to avoid overflow in X. The solution matrix X is overwritten
 C     onto C.
 C
 C     A must be in Schur canonical form (as returned by LAPACK routines
@@ -21,7 +19,7 @@ C     2-by-2 diagonal blocks; each 2-by-2 diagonal block has its
 C     diagonal elements equal and its off-diagonal elements of opposite
 C     sign.
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Mode Parameters
 C
@@ -46,7 +44,7 @@ C     LDA     INTEGER
 C             The leading dimension of array A.  LDA >= MAX(1,N).
 C
 C     C       (input/output) DOUBLE PRECISION array, dimension (LDC,N)
-C             On entry, the leading N-by-N part of this array must  
+C             On entry, the leading N-by-N part of this array must
 C             contain the symmetric matrix C.
 C             On exit, if INFO >= 0, the leading N-by-N part of this
 C             array contains the symmetric solution matrix X.
@@ -105,6 +103,7 @@ C     REVISIONS
 C
 C     V. Sima, Katholieke Univ. Leuven, Belgium, May 1999.
 C     V. Sima, Research Institute for Informatics, Bucharest, Apr. 2000.
+C     A. Varga, DLR Oberpfaffenhofen, March 2002.
 C
 C     KEYWORDS
 C
@@ -282,7 +281,7 @@ C
                   C( K1, L1 ) = X( 1, 1 )
                   IF( K1.NE.L1 ) THEN
                      C( L1, K1 ) = X( 1, 1 )
-                  END IF  
+                  END IF
 C
                ELSE IF( L1.EQ.L2 .AND. K1.NE.K2 ) THEN
 C
@@ -294,7 +293,7 @@ C
                   VEC( 1, 1 ) = C( K1, L1 ) -
      $               ( DDOT( K2, A( 1, K1 ), 1, DWORK, 1 ) + A( L1, L1 )
      $                *DDOT( K1-1, A( 1, K1 ), 1, C( 1, L1 ), 1 ) )
-C                 
+C
                   VEC( 2, 1 ) = C( K2, L1 ) -
      $               ( DDOT( K2, A( 1, K2 ), 1, DWORK, 1 ) + A( L1, L1 )
      $                *DDOT( K1-1, A( 1, K2 ), 1, C( 1, L1 ), 1 ) )
@@ -317,7 +316,7 @@ C
                   C( K1, L1 ) = X( 1, 1 )
                   C( K2, L1 ) = X( 2, 1 )
                   C( L1, K1 ) = X( 1, 1 )
-                  C( L1, K2 ) = X( 2, 1 )  
+                  C( L1, K2 ) = X( 2, 1 )
 C
                ELSE IF( L1.NE.L2 .AND. K1.EQ.K2 ) THEN
 C
@@ -379,7 +378,7 @@ C
                   VEC( 1, 2 ) = C( K1, L2 ) -
      $               ( DDOT( K2, A( 1, K1 ), 1, DWORK( NP1 ), 1 ) +
      $                 P11*A( L1, L2 ) + P12*A( L2, L2 ) )
-C                 
+C
                   VEC( 2, 1 ) = C( K2, L1 ) -
      $               ( DDOT( K2, A( 1, K2 ), 1, DWORK, 1 ) +
      $                 P21*A( L1, L1 ) + P22*A( L2, L1 ) )
@@ -392,15 +391,15 @@ C
                      CALL SB03MV( .FALSE., LUPPER, A( K1, K1 ), LDA,
      $                            VEC, 2, SCALOC, X, 2, XNORM, IERR )
                      IF( LUPPER ) THEN
-                        X( 2, 1 ) = X( 1, 2 ) 
+                        X( 2, 1 ) = X( 1, 2 )
                      ELSE
-                        X( 1, 2 ) = X( 2, 1 ) 
+                        X( 1, 2 ) = X( 2, 1 )
                      END IF
-                  ELSE 
+                  ELSE
                      CALL SB04PX( .TRUE., .FALSE., -1, 2, 2,
      $                            A( K1, K1 ), LDA, A( L1, L1 ), LDA,
      $                            VEC, 2, SCALOC, X, 2, XNORM, IERR )
-                  END IF 
+                  END IF
                   IF( IERR.NE.0 )
      $               INFO = 1
 C
@@ -423,7 +422,7 @@ C
                      C( L2, K1 ) = X( 1, 2 )
                      C( L1, K2 ) = X( 2, 1 )
                      C( L2, K2 ) = X( 2, 2 )
-                  END IF   
+                  END IF
                END IF
 C
    50       CONTINUE
@@ -473,10 +472,12 @@ C
 C           Start row loop (index = K)
 C           K1 (K2): row index of the first (last) row of X(K,L)
 C
-            CALL DSYMV( 'Upper', N-L2, ONE, C( L2+1, L2+1 ), LDC,
-     $                  A( L1, L2+1 ), LDA, ZERO, DWORK( L2+1 ), 1 )
-            CALL DSYMV( 'Upper', N-L2, ONE, C( L2+1, L2+1 ), LDC,
-     $                  A( L2, L2+1 ), LDA, ZERO, DWORK( NP1+L2 ), 1 )
+            IF( L2.LT.N ) THEN
+               CALL DSYMV( 'Upper', N-L2, ONE, C( L2+1, L2+1 ), LDC,
+     $                     A( L1, L2+1 ), LDA, ZERO, DWORK( L2+1 ), 1 )
+               CALL DSYMV( 'Upper', N-L2, ONE, C( L2+1, L2+1 ), LDC,
+     $                     A( L2, L2+1 ), LDA, ZERO, DWORK( NP1+L2 ), 1)
+            END IF
 C
             KNEXT = L
 C
@@ -529,7 +530,7 @@ C
                   C( K1, L1 ) = X( 1, 1 )
                   IF( K1.NE.L1 ) THEN
                      C( L1, K1 ) = X( 1, 1 )
-                  END IF   
+                  END IF
 C
                ELSE IF( L1.EQ.L2 .AND. K1.NE.K2 ) THEN
 C
@@ -634,7 +635,7 @@ C
                   VEC( 1, 2 ) = C( K1, L2 ) -
      $               ( DDOT( NP1-K1, A( K1, K1 ), LDA, DWORK( N+K1 ),
      $                       1) + P11*A( L2, L1 ) + P12*A( L2, L2 ) )
-C                 
+C
                   VEC( 2, 1 ) = C( K2, L1 ) -
      $               ( DDOT( NP1-K1, A( K2, K1 ), LDA, DWORK( K1 ),
      $                       1) + P21*A( L1, L1 ) + P22*A( L1, L2 ) )
@@ -647,15 +648,15 @@ C
                      CALL SB03MV( .TRUE., LUPPER, A( K1, K1 ), LDA, VEC,
      $                            2, SCALOC, X, 2, XNORM, IERR )
                      IF( LUPPER ) THEN
-                        X( 2, 1 ) = X( 1, 2 ) 
+                        X( 2, 1 ) = X( 1, 2 )
                      ELSE
-                        X( 1, 2 ) = X( 2, 1 ) 
+                        X( 1, 2 ) = X( 2, 1 )
                      END IF
-                  ELSE 
+                  ELSE
                      CALL SB04PX( .FALSE., .TRUE., -1, 2, 2,
      $                            A( K1, K1 ), LDA, A( L1, L1 ), LDA,
      $                            VEC, 2, SCALOC, X, 2, XNORM, IERR )
-                  END IF 
+                  END IF
                   IF( IERR.NE.0 )
      $               INFO = 1
 C
@@ -678,8 +679,8 @@ C
                      C( L2, K1 ) = X( 1, 2 )
                      C( L1, K2 ) = X( 2, 1 )
                      C( L2, K2 ) = X( 2, 2 )
-                  END IF  
-               END IF  
+                  END IF
+               END IF
 C
   110       CONTINUE
 C

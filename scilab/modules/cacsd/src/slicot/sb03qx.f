@@ -1,8 +1,6 @@
       SUBROUTINE SB03QX( TRANA, UPLO, LYAPUN, N, XANORM, T, LDT, U, LDU,
      $                   R, LDR, FERR, IWORK, DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To estimate a forward error bound for the solution X of a real
@@ -15,7 +13,7 @@ C     matrix A, the right hand side C, and the solution X are N-by-N.
 C     An absolute residual matrix, which takes into account the rounding
 C     errors in forming it, is given in the array R.
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Mode Parameters
 C
@@ -32,7 +30,7 @@ C             = 'U':  Upper triangular part;
 C             = 'L':  Lower triangular part.
 C
 C     LYAPUN  CHARACTER*1
-C             Specifies whether or not the original Lyapunov equations 
+C             Specifies whether or not the original Lyapunov equations
 C             should be solved, as follows:
 C             = 'O':  Solve the original Lyapunov equations, updating
 C                     the right-hand sides and solutions with the
@@ -63,7 +61,7 @@ C             orthogonal matrix U from a real Schur factorization of A.
 C             If LYAPUN = 'R', the array U is not referenced.
 C
 C     LDU     INTEGER
-C             The leading dimension of array U.  
+C             The leading dimension of array U.
 C             LDU >= 1,        if LYAPUN = 'R';
 C             LDU >= MAX(1,N), if LYAPUN = 'O'.
 C
@@ -78,7 +76,7 @@ C             triangular part of the absolute residual matrix R, with
 C             bounds on rounding errors added.
 C             On exit, the leading N-by-N part of this array contains
 C             the symmetric absolute residual matrix R (with bounds on
-C             rounding errors added), fully stored. 
+C             rounding errors added), fully stored.
 C
 C     LDR     INTEGER
 C             The leading dimension of array R.  LDR >= MAX(1,N).
@@ -104,7 +102,7 @@ C     Error Indicator
 C
 C     INFO    INTEGER
 C             = 0:  successful exit;
-C             < 0:  if INFO = -i, the i-th argument had an illegal 
+C             < 0:  if INFO = -i, the i-th argument had an illegal
 C                   value;
 C             = N+1:  if the matrices T and -T' have common or very
 C                   close eigenvalues; perturbed values were used to
@@ -148,7 +146,9 @@ C     Tech. University of Sofia, March 1998 (and December 1998).
 C
 C     REVISIONS
 C
-C     February 6, 1999, V. Sima, Katholieke Univ. Leuven, Belgium.   
+C     February 6, 1999, V. Sima, Katholieke Univ. Leuven, Belgium.
+C     V. Sima, Research Institute for Informatics, Bucharest, Oct. 2004,
+C     May 2020
 C
 C     KEYWORDS
 C
@@ -157,8 +157,8 @@ C
 C     ******************************************************************
 C
 C     .. Parameters ..
-      DOUBLE PRECISION   ZERO, ONE
-      PARAMETER          ( ZERO = 0.0D+0, ONE = 1.0D+0 )
+      DOUBLE PRECISION   ZERO, ONE, HALF
+      PARAMETER          ( ZERO = 0.0D+0, ONE = 1.0D+0, HALF = 0.5D+0 )
 C     ..
 C     .. Scalar Arguments ..
       CHARACTER          LYAPUN, TRANA, UPLO
@@ -176,13 +176,16 @@ C     .. Local Scalars ..
       INTEGER            I, IJ, INFO2, ITMP, J, KASE, NN
       DOUBLE PRECISION   EST, SCALE, TEMP
 C     ..
+C     .. Local Arrays ..
+      INTEGER            ISAVE( 3 )
+C     ..
 C     .. External Functions ..
       LOGICAL            LSAME
-      DOUBLE PRECISION   DLANSY  
+      DOUBLE PRECISION   DLANSY
       EXTERNAL           DLANSY, LSAME
 C     ..
 C     .. External Subroutines ..
-      EXTERNAL           DLACON, MA02ED, MB01RU, SB03MY, XERBLA
+      EXTERNAL           DLACN2, DSCAL, MA02ED, MB01RU, SB03MY, XERBLA
 C     ..
 C     .. Intrinsic Functions ..
       INTRINSIC          MAX
@@ -198,12 +201,12 @@ C
       INFO = 0
       IF( .NOT.( NOTRNA .OR. LSAME( TRANA, 'T' ) .OR.
      $                       LSAME( TRANA, 'C' ) ) ) THEN
-         INFO = -1           
-      ELSE IF( .NOT.( LSAME( UPLO, 'L' ) .OR. LSAME( UPLO, 'U' ) ) ) 
+         INFO = -1
+      ELSE IF( .NOT.( LSAME( UPLO, 'L' ) .OR. LSAME( UPLO, 'U' ) ) )
      $   THEN
-         INFO = -2           
+         INFO = -2
       ELSE IF( .NOT.( UPDATE .OR. LSAME( LYAPUN, 'R' ) ) ) THEN
-         INFO = -3           
+         INFO = -3
       ELSE IF( N.LT.0 ) THEN
          INFO = -4
       ELSE IF( XANORM.LT.ZERO ) THEN
@@ -238,19 +241,19 @@ C
       END IF
 C
 C     Fill in the remaining triangle of the symmetric residual matrix.
-C        
+C
       CALL MA02ED( UPLO, N, R, LDR )
 C
       KASE = 0
 C
 C     REPEAT
    10 CONTINUE
-      CALL DLACON( NN, DWORK( ITMP ), DWORK, IWORK, EST, KASE )
+      CALL DLACN2( NN, DWORK( ITMP ), DWORK, IWORK, EST, KASE, ISAVE )
       IF( KASE.NE.0 ) THEN
 C
 C        Select the triangular part of symmetric matrix to be used.
-C        
-         IF( DLANSY( '1-norm', 'Upper', N, DWORK, N, DWORK( ITMP ) ) 
+C
+         IF( DLANSY( '1-norm', 'Upper', N, DWORK, N, DWORK( ITMP ) )
      $       .GE.
      $       DLANSY( '1-norm', 'Lower', N, DWORK, N, DWORK( ITMP ) )
      $     ) THEN
@@ -260,7 +263,7 @@ C
             UPLOW = 'L'
             LOWER = .TRUE.
          END IF
-C        
+C
          IF( KASE.EQ.2 ) THEN
             IJ = 0
             IF( LOWER ) THEN
@@ -293,9 +296,10 @@ C
          IF( UPDATE ) THEN
 C
 C           Transform the right-hand side: RHS := U'*RHS*U.
-C           
+C
             CALL MB01RU( UPLOW, 'Transpose', N, N, ZERO, ONE, DWORK, N,
      $                   U, LDU, DWORK, N, DWORK( ITMP ), NN, INFO2 )
+            CALL DSCAL( N, HALF, DWORK, N+1 )
          END IF
          CALL MA02ED( UPLOW, N, DWORK, N )
 C
@@ -318,9 +322,10 @@ C
 C
 C           Transform back to obtain the solution: Z := U*Z*U', with
 C           Z = Y or Z = W.
-C           
+C
             CALL MB01RU( UPLOW, 'No transpose', N, N, ZERO, ONE, DWORK,
      $                   N, U, LDU, DWORK, N, DWORK( ITMP ), NN, INFO2 )
+            CALL DSCAL( N, HALF, DWORK, N+1 )
          END IF
 C
          IF( KASE.EQ.1 ) THEN
@@ -353,7 +358,7 @@ C
          END IF
 C
 C        Fill in the remaining triangle of the symmetric matrix.
-C        
+C
          CALL MA02ED( UPLOW, N, DWORK, N )
          GO TO 10
       END IF

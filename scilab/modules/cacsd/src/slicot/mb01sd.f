@@ -1,7 +1,5 @@
       SUBROUTINE MB01SD( JOBS, M, N, A, LDA, R, C )
 C
-C     RELEASE 3.0, WGS COPYRIGHT 1998.
-C
 C     PURPOSE
 C
 C     To scale a general M-by-N matrix A using the row and column
@@ -13,7 +11,7 @@ C     Mode Parameters
 C
 C     JOBS    CHARACTER*1
 C             Specifies the scaling operation to be done, as follows:
-C             = 'R':  row scaling, i.e., A will be premultiplied  
+C             = 'R':  row scaling, i.e., A will be premultiplied
 C                     by diag(R);
 C             = 'C':  column scaling, i.e., A will be postmultiplied
 C                     by diag(C);
@@ -29,7 +27,7 @@ C     N       (input) INTEGER
 C             The number of columns of the matrix A.  N >= 0.
 C
 C     A       (input/output) DOUBLE PRECISION array, dimension (LDA,N)
-C             On entry, the M-by-N matrix A. 
+C             On entry, the M-by-N matrix A.
 C             On exit, the scaled matrix.  See JOBS for the form of the
 C             scaled matrix.
 C
@@ -37,7 +35,7 @@ C     LDA     INTEGER
 C             The leading dimension of the array A.  LDA >= max(1,M).
 C
 C     R       (input) DOUBLE PRECISION array, dimension (M)
-C             The row scale factors for A. 
+C             The row scale factors for A.
 C             R is not referenced if JOBS = 'C'.
 C
 C     C       (input) DOUBLE PRECISION array, dimension (N)

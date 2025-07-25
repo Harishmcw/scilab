@@ -1,8 +1,6 @@
       SUBROUTINE TB01WD( N, M, P, A, LDA, B, LDB, C, LDC, U, LDU,
      $                   WR, WI, DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To reduce the system state matrix A to an upper real Schur form
@@ -20,42 +18,42 @@ C             i.e. the order of the matrix A.  N >= 0.
 C
 C     M       (input) INTEGER
 C             The number of system inputs, or of columns of B.  M >= 0.
-C             
+C
 C     P       (input) INTEGER
 C             The number of system outputs, or of rows of C.  P >= 0.
-C             
+C
 C     A       (input/output) DOUBLE PRECISION array, dimension (LDA,N)
-C             On entry, the leading N-by-N part of this array must  
+C             On entry, the leading N-by-N part of this array must
 C             contain the original state dynamics matrix A.
 C             On exit, the leading N-by-N part of this array contains
 C             the matrix U' * A * U in real Schur form. The elements
 C             below the first subdiagonal are set to zero.
 C             Note:  A matrix is in real Schur form if it is upper
-C                    quasi-triangular with 1-by-1 and 2-by-2 blocks. 
+C                    quasi-triangular with 1-by-1 and 2-by-2 blocks.
 C                    2-by-2 blocks are standardized in the form
 C                             [  a  b  ]
 C                             [  c  a  ]
-C                    where b*c < 0. The eigenvalues of such a block 
+C                    where b*c < 0. The eigenvalues of such a block
 C                    are a +- sqrt(bc).
-C     
+C
 C     LDA     INTEGER
 C             The leading dimension of array A.  LDA >= MAX(1,N).
 C
 C     B       (input/output) DOUBLE PRECISION array, dimension (LDB,M)
-C             On entry, the leading N-by-M part of this array must 
+C             On entry, the leading N-by-M part of this array must
 C             contain the input matrix B.
-C             On exit, the leading N-by-M part of this array contains 
+C             On exit, the leading N-by-M part of this array contains
 C             the transformed input matrix U' * B.
-C              
+C
 C     LDB     INTEGER
 C             The leading dimension of array B.  LDB >= MAX(1,N).
 C
 C     C       (input/output) DOUBLE PRECISION array, dimension (LDC,N)
-C             On entry, the leading P-by-N part of this array must 
+C             On entry, the leading P-by-N part of this array must
 C             contain the output matrix C.
-C             On exit, the leading P-by-N part of this array contains 
+C             On exit, the leading P-by-N part of this array contains
 C             the transformed output matrix C * U.
-C              
+C
 C     LDC     INTEGER
 C             The leading dimension of array C.  LDC >= MAX(1,P).
 C
@@ -91,18 +89,18 @@ C     Error Indicator
 C
 C     INFO    INTEGER
 C             = 0:  successful exit;
-C             < 0:  if INFO = -i, the i-th argument had an illegal 
+C             < 0:  if INFO = -i, the i-th argument had an illegal
 C                   value;
-C             > 0:  if INFO = i, the QR algorithm failed to compute 
+C             > 0:  if INFO = i, the QR algorithm failed to compute
 C                   all the eigenvalues; elements i+1:N of WR and WI
-C                   contain those eigenvalues which have converged; 
+C                   contain those eigenvalues which have converged;
 C                   U contains the matrix which reduces A to its
 C                   partially converged Schur form.
 C
 C     METHOD
 C
 C     Matrix A is reduced to a real Schur form using an orthogonal
-C     similarity transformation A <- U'*A*U. Then, the transformation 
+C     similarity transformation A <- U'*A*U. Then, the transformation
 C     is applied to the matrices B and C: B <-- U'*B and C <-- C*U.
 C
 C     NUMERICAL ASPECTS
@@ -117,7 +115,7 @@ C     Based on the RASP routine SRSFDC.
 C
 C     REVISIONS
 C
-C     -   
+C     -
 C
 C     KEYWORDS
 C
@@ -140,13 +138,13 @@ C     .. Local Scalars ..
 C     .. Local Arrays ..
       LOGICAL          BWORK( 1 )
 C     .. External Functions ..
-      LOGICAL          SELECT1
-      EXTERNAL         SELECT1
+      LOGICAL          LSAME, SELECT1
+      EXTERNAL         LSAME, SELECT1
 C     .. External Subroutines ..
       EXTERNAL         DCOPY, DGEES, DGEMM, DGEMV, DLACPY, XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC        DBLE, MAX
-C     
+C
 C     .. Executable Statements ..
 C
       INFO = 0
@@ -202,7 +200,7 @@ C
       IF( LDWORK.LT.N*M ) THEN
 C
 C        Not enough working space for using DGEMM.
-C     
+C
          DO 10 I = 1, M
             CALL DCOPY( N, B(1,I), 1, DWORK, 1 )
             CALL DGEMV( 'Transpose', N, N, ONE, U, LDU, DWORK, 1, ZERO,
@@ -221,7 +219,7 @@ C
       IF( LDWORK.LT.N*P ) THEN
 C
 C        Not enough working space for using DGEMM.
-C     
+C
          DO 20 I = 1, P
             CALL DCOPY( N, C(I,1), LDC, DWORK, 1 )
             CALL DGEMV( 'Transpose', N, N, ONE, U, LDU, DWORK, 1, ZERO,

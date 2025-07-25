@@ -1,7 +1,5 @@
       SUBROUTINE SB03MY( TRANA, N, A, LDA, C, LDC, SCALE, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve the real Lyapunov matrix equation
@@ -21,7 +19,7 @@ C     2-by-2 diagonal blocks; each 2-by-2 diagonal block has its
 C     diagonal elements equal and its off-diagonal elements of opposite
 C     sign.
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Mode Parameters
 C
@@ -46,7 +44,7 @@ C     LDA     INTEGER
 C             The leading dimension of array A.  LDA >= MAX(1,N).
 C
 C     C       (input/output) DOUBLE PRECISION array, dimension (LDC,N)
-C             On entry, the leading N-by-N part of this array must  
+C             On entry, the leading N-by-N part of this array must
 C             contain the symmetric matrix C.
 C             On exit, if INFO >= 0, the leading N-by-N part of this
 C             array contains the symmetric solution matrix X.
@@ -255,7 +253,7 @@ C
                   C( K1, L1 ) = X( 1, 1 )
                   IF( K1.NE.L1 ) THEN
                      C( L1, K1 ) = X( 1, 1 )
-                  END IF  
+                  END IF
 C
                ELSE IF( L1.EQ.L2 .AND. K1.NE.K2 ) THEN
 C
@@ -284,7 +282,7 @@ C
                   C( K1, L1 ) = X( 1, 1 )
                   C( K2, L1 ) = X( 2, 1 )
                   C( L1, K1 ) = X( 1, 1 )
-                  C( L1, K2 ) = X( 2, 1 )  
+                  C( L1, K2 ) = X( 2, 1 )
 C
                ELSE IF( L1.NE.L2 .AND. K1.EQ.K2 ) THEN
 C
@@ -324,7 +322,7 @@ C
                   VEC( 1, 2 ) = C( K1, L2 ) -
      $               ( DDOT( K1-1, A( 1, K1 ), 1, C( 1, L2 ), 1 ) +
      $                 DDOT( L1-1, C( K1, 1 ), LDC, A( 1, L2 ), 1 ) )
-C                 
+C
                   VEC( 2, 1 ) = C( K2, L1 ) -
      $               ( DDOT( K1-1, A( 1, K2 ), 1, C( 1, L1 ), 1 ) +
      $                 DDOT( L1-1, C( K2, 1 ), LDC, A( 1, L1 ), 1 ) )
@@ -337,15 +335,15 @@ C
                      CALL SB03MW( .FALSE., LUPPER, A( K1, K1 ), LDA,
      $                            VEC, 2, SCALOC, X, 2, XNORM, IERR )
                      IF( LUPPER ) THEN
-                        X( 2, 1 ) = X( 1, 2 ) 
+                        X( 2, 1 ) = X( 1, 2 )
                      ELSE
-                        X( 1, 2 ) = X( 2, 1 ) 
+                        X( 1, 2 ) = X( 2, 1 )
                      END IF
-                  ELSE    
+                  ELSE
                      CALL DLASY2( .TRUE., .FALSE., 1, 2, 2, A( K1, K1 ),
      $                            LDA, A( L1, L1 ), LDA, VEC, 2, SCALOC,
      $                            X, 2, XNORM, IERR )
-                  END IF 
+                  END IF
                   IF( IERR.NE.0 )
      $               INFO = 1
 C
@@ -366,7 +364,7 @@ C
                      C( L2, K1 ) = X( 1, 2 )
                      C( L1, K2 ) = X( 2, 1 )
                      C( L2, K2 ) = X( 2, 2 )
-                  END IF   
+                  END IF
                END IF
 C
    50       CONTINUE
@@ -456,7 +454,7 @@ C
                   C( K1, L1 ) = X( 1, 1 )
                   IF( K1.NE.L1 ) THEN
                      C( L1, K1 ) = X( 1, 1 )
-                  END IF   
+                  END IF
 C
                ELSE IF( L1.EQ.L2 .AND. K1.NE.K2 ) THEN
 C
@@ -489,7 +487,7 @@ C
                   C( K1, L1 ) = X( 1, 1 )
                   C( K2, L1 ) = X( 2, 1 )
                   C( L1, K1 ) = X( 1, 1 )
-                  C( L1, K2 ) = X( 2, 1 ) 
+                  C( L1, K2 ) = X( 2, 1 )
 C
                ELSE IF( L1.NE.L2 .AND. K1.EQ.K2 ) THEN
 C
@@ -537,7 +535,7 @@ C
      $                       C( MINK2N, L2 ), 1 ) +
      $                 DDOT( N-L2, C( K1, MINL2N ), LDC,
      $                       A( L2, MINL2N ), LDA ) )
-C                 
+C
                   VEC( 2, 1 ) = C( K2, L1 ) -
      $               ( DDOT( N-K2, A( K2, MINK2N ), LDA,
      $                       C( MINK2N, L1 ), 1 ) +
@@ -554,15 +552,15 @@ C
                      CALL SB03MW( .TRUE., LUPPER, A( K1, K1 ), LDA, VEC,
      $                            2, SCALOC, X, 2, XNORM, IERR )
                      IF( LUPPER ) THEN
-                        X( 2, 1 ) = X( 1, 2 ) 
+                        X( 2, 1 ) = X( 1, 2 )
                      ELSE
-                        X( 1, 2 ) = X( 2, 1 ) 
+                        X( 1, 2 ) = X( 2, 1 )
                      END IF
-                  ELSE  
+                  ELSE
                      CALL DLASY2( .FALSE., .TRUE., 1, 2, 2, A( K1, K1 ),
      $                            LDA, A( L1, L1 ), LDA, VEC, 2, SCALOC,
      $                            X, 2, XNORM, IERR )
-                  END IF 
+                  END IF
                   IF( IERR.NE.0 )
      $               INFO = 1
 C
@@ -583,7 +581,7 @@ C
                      C( L2, K1 ) = X( 1, 2 )
                      C( L1, K2 ) = X( 2, 1 )
                      C( L2, K2 ) = X( 2, 2 )
-                  END IF  
+                  END IF
                END IF
 C
   110       CONTINUE

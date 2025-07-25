@@ -1,8 +1,6 @@
       SUBROUTINE SB04MD( N, M, A, LDA, B, LDB, C, LDC, Z, LDZ, IWORK,
      $                   DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve for X the continuous-time Sylvester equation
@@ -68,13 +66,19 @@ C     DWORK   DOUBLE PRECISION array, dimension (LDWORK)
 C             On exit, if INFO = 0, DWORK(1) returns the optimal value
 C             of LDWORK, and DWORK(2), DWORK(3),..., DWORK(N) contain
 C             the scalar factors of the elementary reflectors used to
-C             reduce A to upper Hessenberg form, as returned by LAPACK 
-C             Library routine DGEHRD. 
+C             reduce A to upper Hessenberg form, as returned by LAPACK
+C             Library routine DGEHRD.
 C
 C     LDWORK  INTEGER
 C             The length of the array DWORK.
 C             LDWORK = MAX(1, 2*N*N + 8*N, 5*M, N + M).
 C             For optimum performance LDWORK should be larger.
+C
+C             If LDWORK = -1, then a workspace query is assumed; the
+C             routine only calculates the optimal size of the DWORK
+C             array, returns this value as the first entry of the DWORK
+C             array, and no error message related to LDWORK is issued by
+C             XERBLA.
 C
 C     Error Indicator
 C
@@ -124,6 +128,7 @@ C
 C     REVISIONS
 C
 C     V. Sima, Katholieke Univ. Leuven, Belgium, June 2000, Aug. 2000.
+C     V. Sima, Research Institute for Informatics, Bucharest, July 2011.
 C
 C     KEYWORDS
 C
@@ -141,12 +146,14 @@ C     .. Array Arguments ..
       INTEGER           IWORK(*)
       DOUBLE PRECISION  A(LDA,*), B(LDB,*), C(LDC,*), DWORK(*), Z(LDZ,*)
 C     .. Local Scalars ..
+      LOGICAL           LQUERY
       INTEGER           I, IEIG, IFAIL, IHI, ILO, IND, ITAU, JWORK,
-     $                  SDIM, WRKOPT
-C     .. Local Scalars ..
-      LOGICAL           SELECT
+     $                  MINDW, SDIM, WRKOPT
 C     .. Local Arrays ..
       LOGICAL           BWORK(1)
+C     .. External Functions ..
+      LOGICAL           SELECT1
+      EXTERNAL          SELECT1
 C     .. External Subroutines ..
       EXTERNAL          DCOPY, DGEES, DGEHRD, DGEMM, DGEMV, DLACPY,
      $                  DORMHR, DSWAP, SB04MU, SB04MY, XERBLA
@@ -154,7 +161,8 @@ C     .. Intrinsic Functions ..
       INTRINSIC         INT, MAX
 C     .. Executable Statements ..
 C
-      INFO = 0
+      INFO   = 0
+      LQUERY = LDWORK.EQ.-1
 C
 C     Test the input scalar arguments.
 C
@@ -170,8 +178,26 @@ C
          INFO = -8
       ELSE IF( LDZ.LT.MAX( 1, M ) ) THEN
          INFO = -10
-      ELSE IF( LDWORK.LT.MAX( 1, 2*N*N + 8*N, 5*M, N + M ) ) THEN
-         INFO = -13
+      ELSE
+         ILO = 1
+         IHI = N
+         MINDW = MAX( 1, 2*N*N + 8*N, 5*M, N + M )
+         IF( LQUERY ) THEN
+            CALL DGEES( 'Vectors', 'Not ordered', SELECT1, M, B, LDB,
+     $                  SDIM, DWORK, DWORK, Z, LDZ, DWORK, -1, BWORK,
+     $                  IFAIL )
+            WRKOPT = MAX( MINDW, 2*M + INT( DWORK(1) ) )
+            CALL DGEHRD( N, ILO, IHI, A, LDA, DWORK, DWORK, -1, IFAIL )
+            WRKOPT = MAX( WRKOPT, N + INT( DWORK(1) ) )
+            CALL DORMHR( 'Left', 'Transpose', N, M, ILO, IHI, A, LDA,
+     $                   DWORK, C, LDC, DWORK, -1, IFAIL )
+            WRKOPT = MAX( WRKOPT, N + INT( DWORK(1) ) )
+            CALL DORMHR( 'Left', 'No transpose', N, M, ILO, IHI, A, LDA,
+     $                   DWORK, C, LDC, DWORK, -1, IFAIL )
+            WRKOPT = MAX( WRKOPT, N + INT( DWORK(1) ) )
+         ELSE IF( LDWORK.LT.MINDW ) THEN
+            INFO = -13
+         END IF
       END IF
 C
       IF ( INFO.NE.0 ) THEN
@@ -179,6 +205,9 @@ C
 C        Error return.
 C
          CALL XERBLA( 'SB04MD', -INFO )
+         RETURN
+      ELSE IF( LQUERY ) THEN
+         DWORK(1) = WRKOPT
          RETURN
       END IF
 C
@@ -189,8 +218,6 @@ C
          RETURN
       END IF
 C
-      ILO = 1
-      IHI = N
       WRKOPT = 1
 C
 C     Step 1 : Reduce A to upper Hessenberg and B' to quasi-upper
@@ -202,7 +229,7 @@ C     minimal amount of real workspace needed at that point in the
 C     code, as well as the preferred amount for good performance.
 C     NB refers to the optimal block size for the immediately
 C     following subroutine, as returned by ILAENV.)
-C     
+C
       DO 20 I = 2, M
          CALL DSWAP( I-1, B(1,I), 1, B(I,1), LDB )
    20 CONTINUE
@@ -212,7 +239,7 @@ C                 prefer larger.
 C
       IEIG  = M + 1
       JWORK = IEIG + M
-      CALL DGEES( 'Vectors', 'Not ordered', SELECT, M, B, LDB,
+      CALL DGEES( 'Vectors', 'Not ordered', SELECT1, M, B, LDB,
      $            SDIM, DWORK, DWORK(IEIG), Z, LDZ, DWORK(JWORK),
      $            LDWORK-JWORK+1, BWORK, INFO )
       IF ( INFO.NE.0 )
@@ -272,7 +299,7 @@ C
                RETURN
             END IF
             WRKOPT = MAX( WRKOPT, JWORK + N*( N + 1 )/2 + 2*N - 1 )
-            IND = IND - 1 
+            IND = IND - 1
          ELSE
 C
 C           Solve a special linear algebraic system of order 2*N.
@@ -286,7 +313,7 @@ C
                RETURN
             END IF
             WRKOPT = MAX( WRKOPT, JWORK + 2*N*N + 7*N - 1 )
-            IND = IND - 2 
+            IND = IND - 2
          END IF
          GO TO 60
       ELSE IF ( IND.EQ.1 ) THEN
@@ -326,6 +353,7 @@ C
    80    CONTINUE
       END IF
 C
+      DWORK(1) = WRKOPT
       RETURN
 C *** Last line of SB04MD ***
       END

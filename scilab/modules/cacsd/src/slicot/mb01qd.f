@@ -1,8 +1,6 @@
       SUBROUTINE MB01QD( TYPE, M, N, KL, KU, CFROM, CTO, NBL, NROWS, A,
      $                   LDA, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To multiply the M by N real matrix A by the real scalar CTO/CFROM.
@@ -11,7 +9,7 @@ C     CTO*A(I,J)/CFROM does not over/underflow. TYPE specifies that
 C     A may be full, (block) upper triangular, (block) lower triangular,
 C     (block) upper Hessenberg, or banded.
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Mode Parameters
 C
@@ -59,11 +57,11 @@ C             block structure.  To specify that matrix A has no block
 C             structure, set NBL = 0.  NBL >= 0.
 C
 C     NROWS   (input) INTEGER array, dimension max(1,NBL)
-C             NROWS(i) contains the number of rows and columns of the 
+C             NROWS(i) contains the number of rows and columns of the
 C             i-th diagonal block of matrix A.  The sum of the values
 C             NROWS(i),  for  i = 1: NBL,  should be equal to min(M,N).
 C             The array  NROWS  is not referenced if NBL = 0.
-C            
+C
 C     A       (input/output) DOUBLE PRECISION array, dimension (LDA,N)
 C             The matrix to be multiplied by CTO/CFROM.  See TYPE for
 C             the storage type.
@@ -84,7 +82,7 @@ C     MB01QD is a version of the LAPACK routine DLASCL, modified for
 C     dealing with block triangular, or block Hessenberg matrices.
 C     For efficiency, no tests of the input scalar parameters are
 C     performed.
-C      
+C
 C     CONTRIBUTOR
 C
 C     V. Sima, Katholieke Univ. Leuven, Belgium, Nov. 1996.
@@ -106,7 +104,7 @@ C     .. Array Arguments ..
 C     ..
 C     .. Local Scalars ..
       LOGICAL            DONE, NOBLC
-      INTEGER            I, IFIN, ITYPE, J, JFIN, JINI, K, K1, K2, K3, 
+      INTEGER            I, IFIN, ITYPE, J, JFIN, JINI, K, K1, K2, K3,
      $                   K4
       DOUBLE PRECISION   BIGNUM, CFROM1, CFROMC, CTO1, CTOC, MUL, SMLNUM
 C     ..
@@ -132,7 +130,7 @@ C
          ITYPE = 4
       ELSE IF( LSAME( TYPE, 'Q' ) ) THEN
          ITYPE = 5
-      ELSE 
+      ELSE
          ITYPE = 6
       END IF
 C
@@ -239,7 +237,7 @@ C
          IF ( NOBLC ) THEN
 C
 C           Upper Hessenberg matrix
-C 
+C
             DO 150 J = 1, N
                DO 140 I = 1, MIN( J+1, M )
                   A( I, J ) = A( I, J )*MUL
@@ -260,7 +258,7 @@ C
                   IFIN = N
                ELSE
                   IFIN = JFIN + NROWS( K+1 )
-               END IF 
+               END IF
 C
                DO 170 J = JINI, JFIN
                   DO 160 I = 1, MIN( IFIN, M )

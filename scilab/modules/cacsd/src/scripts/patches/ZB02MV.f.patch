@@ -1,0 +1,48 @@
+--- SLICOT-Reference-5.9/src/SB02MV.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/ZB02MV.f	2025-07-25 10:48:16.539146704 +0200
+@@ -1,23 +1,20 @@
+-      LOGICAL FUNCTION SB02MV( REIG, IEIG )
++      LOGICAL FUNCTION ZB02MV( ZEIG )
+ C
+ C     PURPOSE
+ C
+ C     To select the stable eigenvalues for solving the continuous-time
+-C     algebraic Riccati equation.
++C     algebraic Riccati equation (complex version of SB02MV).
+ C
+ C     ARGUMENTS
+ C
+ C     Input/Output Parameters
+ C
+-C     REIG    (input) DOUBLE PRECISION
+-C             The real part of the current eigenvalue considered.
+-C
+-C     IEIG    (input) DOUBLE PRECISION
+-C             The imaginary part of the current eigenvalue considered.
++C     ZEIG    (input) COMPLEX*16
++C             The current eigenvalue considered.
+ C
+ C     METHOD
+ C
+-C     The function value SB02MV is set to .TRUE. for a stable eigenvalue
++C     The function value ZB02MV is set to .TRUE. for a stable eigenvalue
+ C     and to .FALSE., otherwise.
+ C
+ C     REFERENCES
+@@ -47,11 +44,13 @@
+       DOUBLE PRECISION  ZERO
+       PARAMETER         ( ZERO = 0.0D0 )
+ C     .. Scalar Arguments ..
+-      DOUBLE PRECISION  IEIG, REIG
++      COMPLEX*16        ZEIG
++C     .. Intrinsic Functions ..
++      INTRINSIC         DREAL
+ C     .. Executable Statements ..
+ C
+-      SB02MV = REIG.LT.ZERO
++      ZB02MV = DREAL( ZEIG ).LT.ZERO
+ C
+       RETURN
+-C *** Last line of SB02MV ***
++C *** Last line of ZB02MV ***
+       END

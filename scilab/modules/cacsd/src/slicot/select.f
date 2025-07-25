@@ -1,6 +1,6 @@
       LOGICAL FUNCTION  SELECT1( PAR1, PAR2 )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
+C     PURPOSE
 C
 C     Void logical function for DGEES.
 C

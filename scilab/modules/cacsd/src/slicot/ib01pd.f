@@ -1,9 +1,7 @@
       SUBROUTINE IB01PD( METH, JOB, JOBCV, NOBR, N, M, L, NSMPL, R,
-     $                   LDR, A, LDA, C, LDC, B, LDB, D, LDD, Q, LDQ, 
-     $                   RY, LDRY, S, LDS, O, LDO, TOL, IWORK, DWORK, 
+     $                   LDR, A, LDA, C, LDC, B, LDB, D, LDD, Q, LDQ,
+     $                   RY, LDRY, S, LDS, O, LDO, TOL, IWORK, DWORK,
      $                   LDWORK, IWARN, INFO )
-C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
 C
 C     PURPOSE
 C
@@ -66,20 +64,20 @@ C             routines IB01AD or IB01ND. Let  R_ij,  i,j = 1:4,  be the
 C             ij submatrix of  R  (denoted  S  in IB01AD and IB01ND),
 C             partitioned by  M*NOBR,  L*NOBR,  M*NOBR,  and  L*NOBR
 C             rows and columns. The submatrix  R_22  contains the matrix
-C             of left singular vectors used. Also needed, for  
-C             METH = 'N'  or  JOBCV = 'C',  are the submatrices  R_11, 
-C             R_14 : R_44,  and, for  METH = 'M'  and  JOB <> 'C',  the 
+C             of left singular vectors used. Also needed, for
+C             METH = 'N'  or  JOBCV = 'C',  are the submatrices  R_11,
+C             R_14 : R_44,  and, for  METH = 'M'  and  JOB <> 'C',  the
 C             submatrices  R_31  and  R_12,  containing the processed
 C             matrices  R_1c  and  R_2c,  respectively, as returned by
 C             SLICOT Library routines IB01AD or IB01ND.
-C             Moreover, if  METH = 'N'  and  JOB = 'A' or 'C',  the 
+C             Moreover, if  METH = 'N'  and  JOB = 'A' or 'C',  the
 C             block-row  R_41 : R_43  must contain the transpose of the
 C             block-column  R_14 : R_34  as returned by SLICOT Library
-C             routines IB01AD or IB01ND. 
+C             routines IB01AD or IB01ND.
 C             The remaining part of  R  is used as workspace.
 C             On exit, part of this array is overwritten. Specifically,
 C             if  METH = 'M',  R_22  and  R_31  are overwritten if
-C                 JOB = 'B' or 'D',  and  R_12,  R_22,  R_14 : R_34,  
+C                 JOB = 'B' or 'D',  and  R_12,  R_22,  R_14 : R_34,
 C                 and possibly  R_11  are overwritten if  JOBCV = 'C';
 C             if  METH = 'N',  all needed submatrices are overwritten.
 C
@@ -87,45 +85,45 @@ C     LDR     INTEGER
 C             The leading dimension of the array  R.
 C             LDR >= 2*(M+L)*NOBR.
 C
-C     A       (input or output) DOUBLE PRECISION array, dimension 
+C     A       (input or output) DOUBLE PRECISION array, dimension
 C             (LDA,N)
 C             On entry, if  METH = 'N'  and  JOB = 'B' or 'D',  the
 C             leading N-by-N part of this array must contain the system
 C             state matrix.
-C             If  METH = 'M'  or  (METH = 'N'  and JOB = 'A' or 'C'), 
+C             If  METH = 'M'  or  (METH = 'N'  and JOB = 'A' or 'C'),
 C             this array need not be set on input.
 C             On exit, if  JOB = 'A' or 'C'  and  INFO = 0,  the
-C             leading N-by-N part of this array contains the system 
+C             leading N-by-N part of this array contains the system
 C             state matrix.
 C
 C     LDA     INTEGER
-C             The leading dimension of the array A.  
-C             LDA >= N,  if  JOB = 'A' or 'C',  or  METH = 'N'  and  
+C             The leading dimension of the array A.
+C             LDA >= N,  if  JOB = 'A' or 'C',  or  METH = 'N'  and
 C                            JOB = 'B' or 'D';
 C             LDA >= 1,  otherwise.
 C
-C     C       (input or output) DOUBLE PRECISION array, dimension 
+C     C       (input or output) DOUBLE PRECISION array, dimension
 C             (LDC,N)
 C             On entry, if  METH = 'N'  and  JOB = 'B' or 'D',  the
 C             leading L-by-N part of this array must contain the system
 C             output matrix.
-C             If  METH = 'M'  or  (METH = 'N'  and JOB = 'A' or 'C'), 
+C             If  METH = 'M'  or  (METH = 'N'  and JOB = 'A' or 'C'),
 C             this array need not be set on input.
-C             On exit, if  JOB = 'A' or 'C'  and  INFO = 0,  or 
-C             INFO = 3  (or  INFO >= 0,  for  METH = 'M'),  the leading 
+C             On exit, if  JOB = 'A' or 'C'  and  INFO = 0,  or
+C             INFO = 3  (or  INFO >= 0,  for  METH = 'M'),  the leading
 C             L-by-N part of this array contains the system output
 C             matrix.
 C
 C     LDC     INTEGER
 C             The leading dimension of the array C.
-C             LDC >= L,  if  JOB = 'A' or 'C',  or  METH = 'N'  and  
+C             LDC >= L,  if  JOB = 'A' or 'C',  or  METH = 'N'  and
 C                            JOB = 'B' or 'D';
 C             LDC >= 1,  otherwise.
 C
 C     B       (output) DOUBLE PRECISION array, dimension (LDB,M)
-C             If  M > 0,  JOB = 'A', 'B', or 'D'  and  INFO = 0,  the 
-C             leading N-by-M part of this array contains the system 
-C             input matrix. If  M = 0  or  JOB = 'C',  this array is 
+C             If  M > 0,  JOB = 'A', 'B', or 'D'  and  INFO = 0,  the
+C             leading N-by-M part of this array contains the system
+C             input matrix. If  M = 0  or  JOB = 'C',  this array is
 C             not referenced.
 C
 C     LDB     INTEGER
@@ -137,7 +135,7 @@ C     D       (output) DOUBLE PRECISION array, dimension (LDD,M)
 C             If  M > 0,  JOB = 'A' or 'D'  and  INFO = 0,  the leading
 C             L-by-M part of this array contains the system input-output
 C             matrix. If  M = 0  or  JOB = 'C' or 'B',  this array is
-C             not referenced.  
+C             not referenced.
 C
 C     LDD     INTEGER
 C             The leading dimension of the array D.
@@ -180,10 +178,10 @@ C             The leading dimension of the array S.
 C             LDS >= N,  if JOBCV = 'C';
 C             LDS >= 1,  if JOBCV = 'N'.
 C
-C     O       (output) DOUBLE PRECISION array, dimension ( LDO,N ) 
-C             If  METH = 'M'  and  JOBCV = 'C',  or  METH = 'N',  
+C     O       (output) DOUBLE PRECISION array, dimension ( LDO,N )
+C             If  METH = 'M'  and  JOBCV = 'C',  or  METH = 'N',
 C             the leading  L*NOBR-by-N  part of this array contains
-C             the estimated extended observability matrix, i.e., the  
+C             the estimated extended observability matrix, i.e., the
 C             first  N  columns of the relevant singular vectors.
 C             If  METH = 'M'  and  JOBCV = 'N',  this array is not
 C             referenced.
@@ -200,11 +198,11 @@ C             The tolerance to be used for estimating the rank of
 C             matrices. If the user sets  TOL > 0,  then the given value
 C             of  TOL  is used as a lower bound for the reciprocal
 C             condition number;  an m-by-n matrix whose estimated
-C             condition number is less than  1/TOL  is considered to  
-C             be of full rank.  If the user sets  TOL <= 0,  then an 
-C             implicitly computed, default tolerance, defined by 
-C             TOLDEF = m*n*EPS,  is used instead, where  EPS  is the 
-C             relative machine precision (see LAPACK Library routine 
+C             condition number is less than  1/TOL  is considered to
+C             be of full rank.  If the user sets  TOL <= 0,  then an
+C             implicitly computed, default tolerance, defined by
+C             TOLDEF = m*n*EPS,  is used instead, where  EPS  is the
+C             relative machine precision (see LAPACK Library routine
 C             DLAMCH).
 C
 C     Workspace
@@ -212,9 +210,9 @@ C
 C     IWORK   INTEGER array, dimension (LIWORK)
 C             LIWORK = N,                   if METH = 'M' and M = 0
 C                                        or JOB = 'C' and JOBCV = 'N';
-C             LIWORK = M*NOBR+N,            if METH = 'M', JOB = 'C', 
+C             LIWORK = M*NOBR+N,            if METH = 'M', JOB = 'C',
 C                                           and JOBCV = 'C';
-C             LIWORK = max(L*NOBR,M*NOBR),  if METH = 'M', JOB <> 'C', 
+C             LIWORK = max(L*NOBR,M*NOBR),  if METH = 'M', JOB <> 'C',
 C                                           and JOBCV = 'N';
 C             LIWORK = max(L*NOBR,M*NOBR+N),  if METH = 'M', JOB <> 'C',
 C                                             and JOBCV = 'C';
@@ -222,10 +220,10 @@ C             LIWORK = max(M*NOBR+N,M*(N+L)), if METH = 'N'.
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDWORK)
 C             On exit, if  INFO = 0,  DWORK(1) returns the optimal value
-C             of LDWORK,  and  DWORK(2),  DWORK(3),  DWORK(4),  and  
+C             of LDWORK,  and  DWORK(2),  DWORK(3),  DWORK(4),  and
 C             DWORK(5)  contain the reciprocal condition numbers of the
 C             triangular factors of the matrices, defined in the code,
-C             GaL  (GaL = Un(1:(s-1)*L,1:n)),  R_1c  (if  METH = 'M'), 
+C             GaL  (GaL = Un(1:(s-1)*L,1:n)),  R_1c  (if  METH = 'M'),
 C             M  (if  JOBCV = 'C'  or  METH = 'N'),  and  Q  or  T  (see
 C             SLICOT Library routines IB01PY or IB01PX),  respectively.
 C             If  METH = 'N',  DWORK(3)  is set to one without any
@@ -237,21 +235,23 @@ C             value of LDWORK.
 C
 C     LDWORK  INTEGER
 C             The length of the array DWORK.
-C             LDWORK >= max( LDW1,LDW2 ), where, if METH = 'M',  
-C             LDW1 >= max( 2*(L*NOBR-L)*N+2*N, (L*NOBR-L)*N+N*N+7*N ), 
+C             LDWORK >= max( LDW1,LDW2 ), where, if METH = 'M',
+C             LDW1 >= max( 2*(L*NOBR-L)*N+2*N, (L*NOBR-L)*N+N*N+7*N ),
 C                     if JOB = 'C' or JOB = 'A' and M = 0;
 C             LDW1 >= max( 2*(L*NOBR-L)*N+N*N+7*N,
-C                          (L*NOBR-L)*N+N+6*M*NOBR, (L*NOBR-L)*N+N+ 
-C                          max( L+M*NOBR, L*NOBR + max( 3*L*NOBR, M )))
-C                     if M > 0 and JOB = 'A', 'B', or 'D'; 
+C                          (L*NOBR-L)*N+N+6*M*NOBR, (L*NOBR-L)*N+N+
+C                          max( L+M*NOBR, L*NOBR +
+C                                         max( 3*L*NOBR+1, M ) ) )
+C                     if M > 0 and JOB = 'A', 'B', or 'D';
 C             LDW2 >= 0,                                 if JOBCV = 'N';
 C             LDW2 >= max( (L*NOBR-L)*N+Aw+2*N+max(5*N,(2*M+L)*NOBR+L),
-C                          4*(M*NOBR+N), M*NOBR+2*N+L ), if JOBCV = 'C',
+C                          4*(M*NOBR+N)+1, M*NOBR+2*N+L ),
+C                                                        if JOBCV = 'C',
 C             where Aw = N+N*N, if M = 0 or JOB = 'C';
 C                   Aw = 0,     otherwise;
-C             and, if METH = 'N',  
+C             and, if METH = 'N',
 C             LDW1 >= max( (L*NOBR-L)*N+2*N+(2*M+L)*NOBR+L,
-C                          2*(L*NOBR-L)*N+N*N+8*N, N+4*(M*NOBR+N),
+C                          2*(L*NOBR-L)*N+N*N+8*N, N+4*(M*NOBR+N)+1,
 C                          M*NOBR+3*N+L );
 C             LDW2 >= 0, if M = 0 or JOB = 'C';
 C             LDW2 >= M*NOBR*(N+L)*(M*(N+L)+1)+
@@ -284,7 +284,7 @@ C     In the MOESP approach, the matrices  A  and  C  are first
 C     computed from an estimated extended observability matrix [1],
 C     and then, the matrices  B  and  D  are obtained by solving an
 C     extended linear system in a least squares sense.
-C     In the N4SID approach, besides the estimated extended 
+C     In the N4SID approach, besides the estimated extended
 C     observability matrix, the solutions of two least squares problems
 C     are used to build another least squares problem, whose solution
 C     is needed to compute the system matrices  A,  C,  B,  and  D.  The
@@ -310,7 +310,7 @@ C         Ph. D. Thesis, Department of Electrical Engineering,
 C         Katholieke Universiteit Leuven, Belgium, Feb. 1995.
 C
 C     [4] Sima, V.
-C         Subspace-based Algorithms for Multivariable System 
+C         Subspace-based Algorithms for Multivariable System
 C         Identification.
 C         Studies in Informatics and Control, 5, pp. 335-344, 1996.
 C
@@ -321,18 +321,18 @@ C
 C     FURTHER COMMENTS
 C
 C     In some applications, it is useful to compute the system matrices
-C     using two calls to this routine, the first one with  JOB = 'C', 
+C     using two calls to this routine, the first one with  JOB = 'C',
 C     and the second one with  JOB = 'B' or 'D'.  This is slightly less
 C     efficient than using a single call with  JOB = 'A',  because some
-C     calculations are repeated. If  METH = 'N',  all the calculations 
-C     at the first call are performed again at the second call; 
-C     moreover, it is required to save the needed submatrices of  R 
+C     calculations are repeated. If  METH = 'N',  all the calculations
+C     at the first call are performed again at the second call;
+C     moreover, it is required to save the needed submatrices of  R
 C     before the first call and restore them before the second call.
-C     If the covariance matrices are desired,  JOBCV  should be set 
+C     If the covariance matrices are desired,  JOBCV  should be set
 C     to  'C'  at the second call. If  B  and  D  are both needed, they
 C     should be computed at once.
-C     It is possible to compute the matrices A and C using the MOESP  
-C     algorithm (METH = 'M'), and the matrices B and D using the N4SID 
+C     It is possible to compute the matrices A and C using the MOESP
+C     algorithm (METH = 'M'), and the matrices B and D using the N4SID
 C     algorithm (METH = 'N'). This combination could be slightly more
 C     efficient than N4SID algorithm alone and it could be more accurate
 C     than MOESP algorithm. No saving/restoring is needed in such a
@@ -349,7 +349,7 @@ C     V. Sima, Research Institute for Informatics, Bucharest, Dec. 1999.
 C
 C     REVISIONS
 C
-C     March 2000, Feb. 2001.
+C     March 2000, Feb. 2001, Sep. 2001, March 2005.
 C
 C     KEYWORDS
 C
@@ -360,7 +360,7 @@ C     ******************************************************************
 C
 C     .. Parameters ..
       DOUBLE PRECISION   ZERO, ONE, TWO, THREE
-      PARAMETER          ( ZERO  = 0.0D0, ONE = 1.0D0, TWO = 2.0D0, 
+      PARAMETER          ( ZERO  = 0.0D0, ONE = 1.0D0, TWO = 2.0D0,
      $                     THREE = 3.0D0 )
 C     .. Scalar Arguments ..
       DOUBLE PRECISION   TOL
@@ -369,11 +369,11 @@ C     .. Scalar Arguments ..
       CHARACTER          JOB, JOBCV, METH
 C     .. Array Arguments ..
       DOUBLE PRECISION   A(LDA, *), B(LDB, *), C(LDC, *), D(LDD, *),
-     $                   DWORK(*),  O(LDO, *), Q(LDQ, *), R(LDR, *), 
+     $                   DWORK(*),  O(LDO, *), Q(LDQ, *), R(LDR, *),
      $                   RY(LDRY, *), S(LDS, *)
       INTEGER            IWORK( * )
 C     .. Local Scalars ..
-      DOUBLE PRECISION   EPS, RCOND1, RCOND2, RCOND3, RCOND4, RNRM, 
+      DOUBLE PRECISION   EPS, RCOND1, RCOND2, RCOND3, RCOND4, RNRM,
      $                   SVLMAX, THRESH, TOLL, TOLL1
       INTEGER            I, IAW, ID, IERR, IGAL, IHOUS, ISV, ITAU,
      $                   ITAU1, ITAU2, IU, IUN2, IWARNL, IX, JWORK,
@@ -463,10 +463,10 @@ C
          INFO = -22
       ELSE IF( LDS.LT.1  .OR. ( WITHCO .AND. LDS.LT.N ) )  THEN
          INFO = -24
-      ELSE IF( LDO.LT.1  .OR. ( ( WITHCO .OR. N4SID ) .AND. 
+      ELSE IF( LDO.LT.1  .OR. ( ( WITHCO .OR. N4SID ) .AND.
      $         LDO.LT.LNOBR ) )  THEN
          INFO = -26
-      ELSE IF( LDWORK.GE.1 ) THEN
+      ELSE
 C
 C        Compute workspace.
 C        (Note: Comments in the code beginning "Workspace:" describe the
@@ -477,46 +477,46 @@ C         following subroutine, as returned by ILAENV.)
 C
          IAW    = 0
          MINWRK = LDUNN + 4*N
-         MAXWRK = LDUNN + N + N*ILAENV( 1, 'DGEQRF', ' ', LDUN2, N, -1, 
+         MAXWRK = LDUNN + N + N*ILAENV( 1, 'DGEQRF', ' ', LDUN2, N, -1,
      $                                  -1 )
-         IF( MOESP ) THEN 
+         IF( MOESP ) THEN
             ID = 0
-            IF( WITHC ) THEN 
+            IF( WITHC ) THEN
                MINWRK = MAX( MINWRK, 2*LDUNN + N2, LDUNN + NN + 7*N )
-               MAXWRK = MAX( MAXWRK, 2*LDUNN + N + N*ILAENV( 1, 
+               MAXWRK = MAX( MAXWRK, 2*LDUNN + N + N*ILAENV( 1,
      $                               'DORMQR', 'LT', LDUN2, N, N, -1 ) )
             END IF
          ELSE
             ID = N
          END IF
 C
-         IF( ( M.GT.0 .AND. WITHB ) .OR. N4SID ) THEN 
+         IF( ( M.GT.0 .AND. WITHB ) .OR. N4SID ) THEN
             MINWRK = MAX( MINWRK, 2*LDUNN + NN + ID + 7*N )
-            IF ( MOESP ) 
-     $         MINWRK = MAX( MINWRK, LDUNN + N + 6*MNOBR, LDUNN + N + 
-     $                       MAX( L + MNOBR, LNOBR + MAX( 3*LNOBR, M ) )
-     $                     )
-         ELSE 
-            IF( MOESP ) 
+            IF ( MOESP )
+     $         MINWRK = MAX( MINWRK, LDUNN + N + 6*MNOBR, LDUNN + N +
+     $                       MAX( L + MNOBR, LNOBR +
+     $                                       MAX( 3*LNOBR + 1, M ) ) )
+         ELSE
+            IF( MOESP )
      $         IAW = N + NN
          END IF
 C
-         IF( N4SID .OR. WITHCO ) THEN 
+         IF( N4SID .OR. WITHCO ) THEN
             MINWRK = MAX( MINWRK, LDUNN + IAW + N2 + MAX( 5*N, LMMNOL ),
-     $                    ID + 4*MNOBRN, ID + MNOBRN + NPL ) 
-            MAXWRK = MAX( MAXWRK, LDUNN + IAW + N2 + 
+     $                    ID + 4*MNOBRN+1, ID + MNOBRN + NPL )
+            MAXWRK = MAX( MAXWRK, LDUNN + IAW + N2 +
      $                    MAX( N*ILAENV( 1, 'DGEQRF', ' ', LNOBR, N, -1,
      $                                   -1 ), LMMNOB*
-     $                           ILAENV( 1, 'DORMQR', 'LT', LNOBR, 
+     $                           ILAENV( 1, 'DORMQR', 'LT', LNOBR,
      $                                   LMMNOB, N, -1 ), LMMNOL*
-     $                           ILAENV( 1, 'DORMQR', 'LT', LDUN2, 
+     $                           ILAENV( 1, 'DORMQR', 'LT', LDUN2,
      $                                   LMMNOL, N, -1 ) ),
-     $                    ID + N + N*ILAENV( 1, 'DGEQRF', ' ', LMNOBR, 
-     $                                       N, -1, -1 ), 
-     $                    ID + N + NPL*ILAENV( 1, 'DORMQR', 'LT', 
+     $                    ID + N + N*ILAENV( 1, 'DGEQRF', ' ', LMNOBR,
+     $                                       N, -1, -1 ),
+     $                    ID + N + NPL*ILAENV( 1, 'DORMQR', 'LT',
      $                                         LMNOBR, NPL, N, -1 ) )
-            IF( N4SID .AND. ( M.GT.0 .AND. WITHB ) ) 
-     $         MINWRK = MAX( MINWRK, MNOBR*NPL*( M*NPL + 1 ) + 
+            IF( N4SID .AND. ( M.GT.0 .AND. WITHB ) )
+     $         MINWRK = MAX( MINWRK, MNOBR*NPL*( M*NPL + 1 ) +
      $                       MAX( NPL**2, 4*M*NPL + 1 ) )
          END IF
          MAXWRK = MAX( MINWRK, MAXWRK )
@@ -539,7 +539,7 @@ C
       NR4 = LMMNOB + 1
 C
 C     Set the precision parameters. A threshold value  EPS**(2/3)  is
-C     used for deciding to use pivoting or not, where  EPS  is the 
+C     used for deciding to use pivoting or not, where  EPS  is the
 C     relative machine precision (see LAPACK Library routine DLAMCH).
 C
       EPS    = DLAMCH( 'Precision' )
@@ -551,11 +551,11 @@ C     Let  Un  be the matrix of left singular vectors (stored in  R_22).
 C     Copy  un1 = GaL = Un(1:(s-1)*L,1:n)  in the workspace.
 C
       IGAL = 1
-      CALL DLACPY( 'Full', LDUN2, N, R(NR2,NR2), LDR, DWORK(IGAL), 
+      CALL DLACPY( 'Full', LDUN2, N, R(NR2,NR2), LDR, DWORK(IGAL),
      $             LDUN2 )
 C
 C     Factor un1 = Q1*[r1'  0]' (' means transposition).
-C     Workspace: need   L*(NOBR-1)*N+2*N, 
+C     Workspace: need   L*(NOBR-1)*N+2*N,
 C                prefer L*(NOBR-1)*N+N+N*NB.
 C
       ITAU1 = IGAL  + LDUNN
@@ -571,7 +571,7 @@ C
      $             RCOND1, DWORK(JWORK), IWORK, INFO )
 C
       TOLL1 = TOL
-      IF( TOLL1.LE.ZERO ) 
+      IF( TOLL1.LE.ZERO )
      $   TOLL1 = NN*EPS
 C
       IF ( ( M.GT.0 .AND. WITHB ) .OR. N4SID ) THEN
@@ -584,7 +584,7 @@ C
       ELSE
          JOBP = 'N'
       END IF
-C  
+C
       IF ( MOESP ) THEN
          NCOL = 0
          IUN2 = JWORK
@@ -596,7 +596,7 @@ C           Set  un2 = Un(L+1:L*s,1:n)  in  DWORK(IUN2).
 C           Workspace: need   2*L*(NOBR-1)*N+N.
 C
             CALL DLACPY( 'Full', L, N, R(NR2,NR2), LDR, C, LDC )
-            CALL DLACPY( 'Full', LDUN2, N, R(NR2+L,NR2), LDR, 
+            CALL DLACPY( 'Full', LDUN2, N, R(NR2+L,NR2), LDR,
      $                   DWORK(IUN2), LDUN2 )
 C
 C           Note that un1 has already been factored as
@@ -633,17 +633,17 @@ C
          ELSE
 C
 C           Rank-deficient triangular factor r1.  Use SVD of r1,
-C           r1 = U*S*V',  also for computing  A  (if requested) from  
+C           r1 = U*S*V',  also for computing  A  (if requested) from
 C           r1*A = un2(1:n,:).  Matrix  U  is computed in  DWORK(IU),
 C           and  V' overwrites  r1.  If  B  is requested, the
 C           pseudoinverse of  r1  and then of  GaL  are also computed
 C           in  R(NR3,NR2).
-C           Workspace: need   c*L*(NOBR-1)*N+N*N+7*N, 
+C           Workspace: need   c*L*(NOBR-1)*N+N*N+7*N,
 C                             where  c = 1  if  B and D  are not needed,
 C                                    c = 2  if  B and D  are needed;
 C                      prefer larger.
 C
-            IU    = IUN2  
+            IU    = IUN2
             ISV   = IU  + NN
             JWORK = ISV + N
             IF ( M.GT.0 .AND. WITHB ) THEN
@@ -661,12 +661,12 @@ C
             END IF
 C
             CALL MB02UD( 'Not factored', 'Left', 'NoTranspose', JOBP, N,
-     $                   NCOL, ONE, TOLL1, RANK, DWORK(IGAL), LDUN2, 
+     $                   NCOL, ONE, TOLL1, RANK, DWORK(IGAL), LDUN2,
      $                   DWORK(IU), N, DWORK(ISV), A, LDA, R(NR3,NR2),
-     $                   LDR, DWORK(JWORK), LDWORK-JWORK+1, IERR ) 
+     $                   LDR, DWORK(JWORK), LDWORK-JWORK+1, IERR )
             IF ( IERR.NE.0 ) THEN
-               INFO = 2 
-               RETURN 
+               INFO = 2
+               RETURN
             END IF
             MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
 C
@@ -678,7 +678,7 @@ C              Compute  pinv(GaL)  in  R(NR3,NR2)  if  B, D  are needed.
 C              Workspace: need   2*L*(NOBR-1)*N+N*N+3*N;
 C                         prefer 2*L*(NOBR-1)*N+N*N+2*N+N*NB.
 C
-               CALL DLASET( 'Full', N, LDUN2-N, ZERO, ZERO, 
+               CALL DLASET( 'Full', N, LDUN2-N, ZERO, ZERO,
      $                      R(NR3,NR2+N), LDR )
                CALL DORMQR( 'Right', 'Transpose', N, LDUN2, N,
      $                      DWORK(IHOUS), LDUN2, DWORK(ITAU1),
@@ -689,7 +689,7 @@ C
 C
 C                 Save  pinv(GaL)  in  DWORK(IGAL).
 C
-                  CALL DLACPY( 'Full', N, LDUN2, R(NR3,NR2), LDR, 
+                  CALL DLACPY( 'Full', N, LDUN2, R(NR3,NR2), LDR,
      $                         DWORK(IGAL), N )
                END IF
                JWORK = IUN2
@@ -708,10 +708,10 @@ C
      $                   LDR, RCOND2, DWORK(JWORK), IWORK, IERR )
 C
             TOLL = TOL
-            IF( TOLL.LE.ZERO ) 
+            IF( TOLL.LE.ZERO )
      $         TOLL = MNOBR*MNOBR*EPS
 C
-C           Compute the right hand side and solve for  K  (in  R_23), 
+C           Compute the right hand side and solve for  K  (in  R_23),
 C              K*R_1c' = u2'*R_2c',
 C           where  u2 = Un(:,n+1:L*s),  and  K  is  (Ls-n) x ms.
 C
@@ -725,12 +725,12 @@ C              The triangular factor R_1c is considered to be of full
 C              rank. Solve for  K,  K*R_1c' = u2'*R_2c'.
 C
                CALL DTRSM( 'Right', 'Upper', 'Transpose', 'Non-unit',
-     $                     LNOBRN, MNOBR, ONE, R(NR3,1), LDR, 
+     $                     LNOBRN, MNOBR, ONE, R(NR3,1), LDR,
      $                     R(NR2,NR3), LDR )
             ELSE
 C
 C              Rank-deficient triangular factor  R_1c.  Use SVD of  R_1c
-C              for computing  K  from  K*R_1c' = u2'*R_2c',  where 
+C              for computing  K  from  K*R_1c' = u2'*R_2c',  where
 C              R_1c = U1*S1*V1'.  Matrix  U1  is computed in  R_33,
 C              and  V1'  overwrites  R_1c.
 C              Workspace: need   L*(NOBR-1)*N+N+6*M*NOBR;
@@ -738,37 +738,37 @@ C                         prefer larger.
 C
                ISV   = LDW
                JWORK = ISV + MNOBR
-               CALL MB02UD( 'Not factored', 'Right', 'Transpose', 
+               CALL MB02UD( 'Not factored', 'Right', 'Transpose',
      $                      'No pinv', LNOBRN, MNOBR, ONE, TOLL, RANK11,
      $                      R(NR3,1), LDR, R(NR3,NR3), LDR, DWORK(ISV),
      $                      R(NR2,NR3), LDR, DWORK(JWORK), 1,
-     $                      DWORK(JWORK), LDWORK-JWORK+1, IERR ) 
+     $                      DWORK(JWORK), LDWORK-JWORK+1, IERR )
                IF ( IERR.NE.0 ) THEN
-                  INFO = 2 
-                  RETURN 
+                  INFO = 2
+                  RETURN
                END IF
                MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
                JWORK  = LDW
             END IF
 C
-C           Compute the triangular factor of the structured matrix  Q 
+C           Compute the triangular factor of the structured matrix  Q
 C           and apply the transformations to the matrix  Kexpand,  where
 C           Q  and  Kexpand  are defined in SLICOT Library routine
 C           IB01PY.  Compute also the matrices  B,  D.
 C           Workspace: need   L*(NOBR-1)*N+N+max(L+M*NOBR,L*NOBR+
-C                                                max(3*L*NOBR,M));
+C                                                max(3*L*NOBR+1,M));
 C                      prefer larger.
 C
             IF ( WITHCO )
      $         CALL DLACPY( 'Full', LNOBR, N, R(NR2,NR2), LDR, O, LDO )
             CALL IB01PY( METH, JOBPY, NOBR, N, M, L, RANK, R(NR2,NR2),
-     $                   LDR, DWORK(IGAL), LDUN2, DWORK(ITAU1), 
+     $                   LDR, DWORK(IGAL), LDUN2, DWORK(ITAU1),
      $                   R(NR3,NR2), LDR, R(NR2,NR3), LDR, R(NR4,NR2),
      $                   LDR, R(NR4,NR3), LDR, B, LDB, D, LDD, TOL,
-     $                   IWORK, DWORK(JWORK), LDWORK-JWORK+1, IWARN, 
+     $                   IWORK, DWORK(JWORK), LDWORK-JWORK+1, IWARN,
      $                   INFO )
             IF ( INFO.NE.0 )
-     $         RETURN 
+     $         RETURN
             MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
             RCOND4 = DWORK(JWORK+1)
             IF ( WITHCO )
@@ -794,7 +794,7 @@ C     matrix of left singular vectors,  Un,  in  R_21  and in  O.
 C
       IF ( N4SID .OR. ( WITHC .AND. .NOT.WITHAL ) ) THEN
          IF ( M.GT.0 )
-     $      CALL DLACPY( 'Full', LNOBR, N, R(NR2,NR2), LDR, R(NR2,1), 
+     $      CALL DLACPY( 'Full', LNOBR, N, R(NR2,NR2), LDR, R(NR2,1),
      $                   LDR )
          CALL DLACPY( 'Full', LNOBR, N, R(NR2,NR2), LDR, O, LDO )
       END IF
@@ -817,16 +817,16 @@ C
       CALL DGEQRF( LNOBR, N, R(NR2,1), LDR, DWORK(ITAU2),
      $             DWORK(JWORK), LDWORK-JWORK+1, IERR )
 C
-C     For METH = 'M' or when JOB = 'B' or 'D', transpose  
+C     For METH = 'M' or when JOB = 'B' or 'D', transpose
 C     [ R_14' R_24' R_34' ]'  in the last block-row of  R, obtaining  Z,
-C     and for METH = 'N' and JOB = 'A' or 'C', use the matrix  Z 
+C     and for METH = 'N' and JOB = 'A' or 'C', use the matrix  Z
 C     already available in the last block-row of  R,  and then apply
 C     the transformations, Z <-- Q'*Z.
 C     Workspace: need   L*(NOBR-1)*N+Aw+2*N+(2*M+L)*NOBR;
 C                prefer L*(NOBR-1)*N+Aw+2*N+(2*M+L)*NOBR*NB.
 C
       IF ( MOESP .OR. ( WITHB .AND. .NOT. WITHAL ) )
-     $   CALL MA02AD( 'Full', LMMNOB, LNOBR, R(1,NR4), LDR, R(NR4,1), 
+     $   CALL MA02AD( 'Full', LMMNOB, LNOBR, R(1,NR4), LDR, R(NR4,1),
      $                LDR )
       CALL DORMQR( 'Left', 'Transpose', LNOBR, LMMNOB, N, R(NR2,1), LDR,
      $             DWORK(ITAU2), R(NR4,1), LDR, DWORK(JWORK),
@@ -846,12 +846,12 @@ C
       NR4PL = NR4 + L
       NROW  = LMMNOL
 C
-C     SHIFT is .TRUE. if some columns of  R_14 : R_44L  should be 
+C     SHIFT is .TRUE. if some columns of  R_14 : R_44L  should be
 C     shifted to the right, to avoid overwriting useful information.
 C
       SHIFT = M.EQ.0 .AND. LNOBR.LT.N2
 C
-      IF ( RCOND1.GT.MAX( TOLL, THRESH ) ) THEN
+      IF ( RCOND1.GT.MAX( TOLL1, THRESH ) ) THEN
 C
 C        The triangular factor  r1  of  GaL  (GaL = Q1*r1)  is
 C        considered to be of full rank.
@@ -887,7 +887,7 @@ C
    10       CONTINUE
 C
          END IF
-         CALL MA02AD( 'Full', N, LMMNOL, R(NR4PL,1), LDR, R(1,NR4MN), 
+         CALL MA02AD( 'Full', N, LMMNOL, R(NR4PL,1), LDR, R(1,NR4MN),
      $                LDR )
          NROW = 0
       END IF
@@ -901,14 +901,14 @@ C        computed in  DWORK(IU)  and  V'  overwrites  r1.  Then, the
 C        pseudoinverse of  GaL  is determined in  R(NR4+L,NR2).
 C        For METH = 'M', the pseudoinverse of  GaL  is already available
 C        if  M > 0  and  B  is requested;  otherwise, the SVD of  r1  is
-C        available in  DWORK(IU),  DWORK(ISV),  and  DWORK(IGAL).    
+C        available in  DWORK(IU),  DWORK(ISV),  and  DWORK(IGAL).
 C        Workspace for N4SID: need   2*L*(NOBR-1)*N+N*N+8*N;
 C                             prefer larger.
 C
          IF ( MOESP ) THEN
             FACT = 'F'
-            IF ( M.GT.0 .AND. WITHB ) 
-     $         CALL DLACPY( 'Full', N, LDUN2, DWORK(IGAL), N, 
+            IF ( M.GT.0 .AND. WITHB )
+     $         CALL DLACPY( 'Full', N, LDUN2, DWORK(IGAL), N,
      $                      R(NR4PL,NR2), LDR )
          ELSE
 C
@@ -922,11 +922,11 @@ C
             ISV   = IU  + NN
             JWORK = ISV + N
          END IF
-C  
+C
          CALL MB02UD( FACT, 'Right', 'Transpose', JOBP, NROW, N, ONE,
      $                TOLL1, RANK, DWORK(IGAL), LDUN2, DWORK(IU), N,
      $                DWORK(ISV), R(1,NR4PL), LDR, R(NR4PL,NR2), LDR,
-     $                DWORK(JWORK), LDWORK-JWORK+1, IERR ) 
+     $                DWORK(JWORK), LDWORK-JWORK+1, IERR )
          IF ( NROW.GT.0 ) THEN
             IF ( SHIFT ) THEN
                NR4MN = NR4
@@ -944,8 +944,8 @@ C
 C
          IF ( N4SID ) THEN
             IF ( IERR.NE.0 ) THEN
-               INFO = 2 
-               RETURN 
+               INFO = 2
+               RETURN
             END IF
             MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
 C
@@ -958,14 +958,14 @@ C
      $                   LDR )
             CALL DORMQR( 'Right', 'Transpose', N, LDUN2, N,
      $                   DWORK(IHOUS), LDUN2, DWORK(ITAU1),
-     $                   R(NR4PL,NR2), LDR, DWORK(JWORK), 
+     $                   R(NR4PL,NR2), LDR, DWORK(JWORK),
      $                   LDWORK-JWORK+1, IERR )
             MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
          END IF
       END IF
 C
-C     For METH = 'N', find part of the solution (corresponding to A 
-C     and C) and, optionally, for both  METH = 'M',  or  METH = 'N', 
+C     For METH = 'N', find part of the solution (corresponding to A
+C     and C) and, optionally, for both  METH = 'M',  or  METH = 'N',
 C     find the residual of the least squares problem that gives the
 C     covariances,  M*V = N,  where
 C         (     R_11 )
@@ -977,16 +977,16 @@ C     are not explicitly considered. Note that, for efficiency, the
 C     last  m*s  columns of  M  are in the first positions of arrray  R.
 C     This permutation does not affect the residual, only the
 C     solution.  (The solution is not needed for METH = 'M'.)
-C     Note that R_11 corresponds to the future outputs for both  
+C     Note that R_11 corresponds to the future outputs for both
 C     METH = 'M', or METH = 'N' approaches.  (For  METH = 'N',  the
-C     first two block-columns have been interchanged.)  
-C     For  METH = 'N',  A and C are obtained as follows:  
+C     first two block-columns have been interchanged.)
+C     For  METH = 'N',  A and C are obtained as follows:
 C     [ A'  C' ] = V(m*s+1:m*s+n,:).
 C
 C     First, find the  QR  factorization of  Y'(m*s+1:(2*m+L)*s,:)
 C     and apply the transformations to the corresponding part of N.
 C     Compress the workspace for N4SID by moving the scalar reflectors
-C     corresponding to  Q. 
+C     corresponding to  Q.
 C     Workspace: need   d*N+2*N;
 C                prefer d*N+N+N*NB;
 C     where  d = 0,  for  MOESP,  and  d = 1,  for  N4SID.
@@ -1011,7 +1011,7 @@ C
 C
       CALL DLASET( 'Lower', L-1, L-1, ZERO, ZERO, R(NR4+1,NR4), LDR )
 C
-C     Now, matrix  M  with permuted block-columns has been 
+C     Now, matrix  M  with permuted block-columns has been
 C     triangularized.
 C     Compute the reciprocal of the condition number of its
 C     triangular factor in  R(1:m*s+n,1:m*s+n).
@@ -1022,7 +1022,7 @@ C
      $             DWORK(JWORK), IWORK, INFO )
 C
       TOLL = TOL
-      IF( TOLL.LE.ZERO )  
+      IF( TOLL.LE.ZERO )
      $   TOLL = MNOBRN*MNOBRN*EPS
       IF ( RCOND3.GT.MAX( TOLL, THRESH ) ) THEN
 C
@@ -1042,7 +1042,8 @@ C        (and then restore) information about the QR factorization of
 C        Gam,  for later use. Note that  R_11  could be modified by
 C        MB03OD, but the corresponding part of  N  is also modified
 C        accordingly.
-C        Workspace: need d*N+4*(M*NOBR+N).
+C        Workspace: need   d*N+4*(M*NOBR+N)+1;
+C                   prefer d*N+3*(M*NOBR+N)+(M*NOBR+N+1)*NB.
 C
          DO 20 I = 1, MNOBRN
             IWORK(I) = 0
@@ -1052,17 +1053,18 @@ C
      $      CALL DLACPY( 'Full', LNOBR, N, R(NR2,1), LDR, R(NR4,1),
      $                   LDR )
          JWORK = ITAU + MNOBRN
-         CALL DLASET( 'Lower', MNOBRN-1, MNOBRN, ZERO, ZERO, R(2,1), 
+         CALL DLASET( 'Lower', MNOBRN-1, MNOBRN, ZERO, ZERO, R(2,1),
      $                LDR )
-         CALL MB03OD( 'QR', MNOBRN, MNOBRN, R, LDR, IWORK, TOLL, 
+         CALL MB03OD( 'QR', MNOBRN, MNOBRN, R, LDR, IWORK, TOLL,
      $                SVLMAX, DWORK(ITAU), RANKM, SVAL, DWORK(JWORK),
-     $                IERR )
+     $                LDWORK-JWORK+1, IERR )
+         MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
 C
 C        Workspace: need   d*N+M*NOBR+N+N+L;
 C                   prefer d*N+M*NOBR+N+(N+L)*NB.
 C
-         CALL DORMQR( 'Left', 'Transpose', MNOBRN, NPL, MNOBRN, 
-     $                R, LDR, DWORK(ITAU), R(1,NR4MN), LDR, 
+         CALL DORMQR( 'Left', 'Transpose', MNOBRN, NPL, MNOBRN,
+     $                R, LDR, DWORK(ITAU), R(1,NR4MN), LDR,
      $                DWORK(JWORK), LDWORK-JWORK+1, IERR )
          MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
       END IF
@@ -1072,7 +1074,7 @@ C
 C        The residual (transposed) of the least squares solution
 C        (multiplied by a matrix with orthogonal columns) is stored
 C        in the rows  RANKM+1:(2*m+L)*s+L  of V,  and it should be
-C        squared-up for getting the covariance matrices. (Generically,  
+C        squared-up for getting the covariance matrices. (Generically,
 C        RANKM = m*s+n.)
 C
          RNRM = ONE/DBLE( NSMPL )
@@ -1086,11 +1088,11 @@ C
             CALL DSYRK( 'Upper', 'Transpose', NPL, LMMNOL-RANKM, RNRM,
      $                  R(RANKM+1,NR4MN), LDR, ZERO, DWORK(JWORK), NPL )
             CALL DLACPY( 'Upper', N, N, DWORK(JWORK), NPL, Q, LDQ )
-            CALL DLACPY( 'Full',  N, L, DWORK(JWORK+N*NPL), NPL, S, 
+            CALL DLACPY( 'Full',  N, L, DWORK(JWORK+N*NPL), NPL, S,
      $                   LDS )
             CALL DLACPY( 'Upper', L, L, DWORK(JWORK+N*(NPL+1)), NPL, RY,
      $                   LDRY )
-         END IF 
+         END IF
          CALL MA02ED( 'Upper', N, Q, LDQ )
          CALL MA02ED( 'Upper', L, RY, LDRY )
 C
@@ -1113,11 +1115,11 @@ C           symmetric updating operation above.
 C           Workspace: need   M*NOBR+3*N+L;
 C                      prefer larger.
 C
-            CALL MB03OD( 'No QR', N, N, R(NR2,NR2), LDR, IWORK, TOLL,
+            CALL MB03OD( 'No QR', N, N, R(NR2,NR2), LDR, IWORK, TOLL1,
      $                   SVLMAX, DWORK(ITAU), RANKM, SVAL, DWORK(JWORK),
-     $                   IERR )
+     $                   LDWORK-JWORK+1, IERR )
             CALL MB02QY( N, N, NPL, RANKM, R(NR2,NR2), LDR, IWORK,
-     $                   R(NR2,NR4MN), LDR, DWORK(ITAU+MNOBR), 
+     $                   R(NR2,NR4MN), LDR, DWORK(ITAU+MNOBR),
      $                   DWORK(JWORK), LDWORK-JWORK+1, INFO )
             MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
             JWORK  = ITAU
@@ -1129,13 +1131,13 @@ C
          IF ( WITHC ) THEN
 C
 C           Obtain  A  and  C,  noting that block-permutations have been
-C           implicitly used.  
+C           implicitly used.
 C
             CALL MA02AD( 'Full', N, N, R(NR2,NR4MN), LDR, A, LDA )
             CALL MA02AD( 'Full', N, L, R(NR2,NR4MN+N), LDR, C, LDC )
          ELSE
 C
-C           Use the given  A  and  C.  
+C           Use the given  A  and  C.
 C
             CALL MA02AD( 'Full', N, N, A, LDA, R(NR2,NR4MN), LDR )
             CALL MA02AD( 'Full', L, N, C, LDC, R(NR2,NR4MN+N), LDR )
@@ -1143,13 +1145,13 @@ C
 C
          IF ( M.GT.0 .AND. WITHB ) THEN
 C
-C           Obtain  B  and  D.  
+C           Obtain  B  and  D.
 C           First, compute the transpose of the matrix K as
 C           N(1:m*s,:) - M(1:m*s,m*s+1:m*s+n)*[A'  C'],  in the first
 C           m*s  rows of  R(1,NR4MN).
 C
-            CALL DGEMM ( 'NoTranspose', 'NoTranspose', MNOBR, NPL, N, 
-     $                   -ONE, R(1,NR2), LDR, R(NR2,NR4MN), LDR, ONE, 
+            CALL DGEMM ( 'NoTranspose', 'NoTranspose', MNOBR, NPL, N,
+     $                   -ONE, R(1,NR2), LDR, R(NR2,NR4MN), LDR, ONE,
      $                   R(1,NR4MN), LDR )
 C
 C           Denote   M = pinv(GaL)  and construct
@@ -1170,7 +1172,7 @@ C
 C           Workspace: need 2*N+L; prefer N + (N+L)*NB.
 C
             CALL DORMQR( 'Right', 'Transpose', NPL, LNOBR, N, R(NR2,1),
-     $                   LDR, DWORK, R(NR2,NR4), LDR, DWORK(JWORK), 
+     $                   LDR, DWORK, R(NR2,NR4), LDR, DWORK(JWORK),
      $                   LDWORK-JWORK+1, IERR )
 C
 C           Obtain the matrix  K  by transposition, and find  B  and  D.
@@ -1184,19 +1186,19 @@ C
             JWORK = IX + MNOBR*NPL
             CALL IB01PX( JOBPY, NOBR, N, M, L, R, LDR, O, LDO,
      $                   R(NR2,NR4), LDR, R(NR4PL,NR2), LDR, R(NR2,NR3),
-     $                   LDR, DWORK, MNOBR*NPL, DWORK(IX), B, LDB, D, 
+     $                   LDR, DWORK, MNOBR*NPL, DWORK(IX), B, LDB, D,
      $                   LDD, TOL, IWORK, DWORK(JWORK), LDWORK-JWORK+1,
      $                   IWARNL, INFO )
             IF ( INFO.NE.0 )
-     $         RETURN 
-            IWARN  = MAX( IWARN, IWARNL )  
+     $         RETURN
+            IWARN  = MAX( IWARN, IWARNL )
             MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
             RCOND4 = DWORK(JWORK+1)
 C
          END IF
       END IF
 C
-   30 CONTINUE  
+   30 CONTINUE
 C
 C     Return optimal workspace in  DWORK(1)  and reciprocal condition
 C     numbers in the next locations.

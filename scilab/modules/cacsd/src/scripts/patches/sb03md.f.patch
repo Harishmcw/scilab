@@ -1,0 +1,32 @@
+--- SLICOT-Reference-5.9/src/SB03MD.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/sb03md.f	2025-07-25 10:33:44.629897047 +0200
+@@ -343,9 +343,9 @@
+       LOGICAL           BWORK( 1 )
+       INTEGER           ISAVE( 3 )
+ C     .. External Functions ..
+-      LOGICAL           LSAME, SELECT
++      LOGICAL           LSAME, SELECT1
+       DOUBLE PRECISION  DLAMCH, DLANHS
+-      EXTERNAL          DLAMCH, DLANHS, LSAME, SELECT
++      EXTERNAL          DLAMCH, DLANHS, LSAME, SELECT1
+ C     .. External Subroutines ..
+       EXTERNAL          DCOPY, DGEES, DLACN2, MB01RD, SB03MX, SB03MY,
+      $                  XERBLA
+@@ -407,7 +407,7 @@
+          MINWRK = MAX( 1, MINWRK )
+          IF( LQUERY ) THEN
+             IF( NOFACT ) THEN
+-               CALL DGEES( 'Vectors', 'Not ordered', SELECT, N, A, LDA,
++               CALL DGEES( 'Vectors', 'Not ordered', SELECT1, N, A, LDA,
+      $                     SDIM, WR, WI, U, LDU, DWORK, -1, BWORK,
+      $                     INFO )
+                LWA = MAX( MINWRK, INT( DWORK( 1 ) ) )
+@@ -455,7 +455,7 @@
+ C        NB refers to the optimal block size for the immediately
+ C        following subroutine, as returned by ILAENV.)
+ C
+-         CALL DGEES( 'Vectors', 'Not ordered', SELECT, N, A, LDA, SDIM,
++         CALL DGEES( 'Vectors', 'Not ordered', SELECT1, N, A, LDA, SDIM,
+      $               WR, WI, U, LDU, DWORK, LDWORK, BWORK, INFO )
+          IF( INFO.GT.0 )
+      $      RETURN

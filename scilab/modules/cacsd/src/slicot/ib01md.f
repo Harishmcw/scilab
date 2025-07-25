@@ -2,8 +2,6 @@
      $                   LDU, Y, LDY, R, LDR, IWORK, DWORK, LDWORK,
      $                   IWARN, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To construct an upper triangular factor  R  of the concatenated
@@ -122,7 +120,7 @@ C             array contains the current upper triangular part of the
 C             correlation matrix in sequential data processing.
 C             If ALG = 'F' and BATCH = 'F' or 'I', the array R is not
 C             referenced.
-C             On entry, if ALG = 'C', or ALG = 'Q', and BATCH = 'I' or 
+C             On entry, if ALG = 'C', or ALG = 'Q', and BATCH = 'I' or
 C             'L', the leading  2*(M+L)*NOBR-by-2*(M+L)*NOBR  upper
 C             triangular part of this array must contain the upper
 C             triangular matrix R computed at the previous call of this
@@ -136,8 +134,20 @@ C
 C     Workspace
 C
 C     IWORK   INTEGER array, dimension (LIWORK)
-C             LIWORK >= M+L, if ALG = 'F';
-C             LIWORK >= 0,   if ALG = 'C' or 'Q'.
+C             LIWORK >= MAX(3,M+L), if ALG = 'F';
+C             LIWORK >= 3,          if ALG = 'C' or 'Q'.
+C             On entry with  BATCH = 'I'  or  BATCH = 'L',  IWORK(1:3)
+C             must contain the values of ICYCLE, MAXWRK, and NSMPSM
+C             set by the previous call of this routine.
+C             On exit with  BATCH = 'F'  or  BATCH = 'I',  IWORK(1:3)
+C             contains the values of ICYCLE, MAXWRK, and NSMPSM to be
+C             used by the next call of the routine.
+C             ICYCLE  counts the cycles for  BATCH = 'I'.
+C             MAXWRK  stores the current optimal workspace.
+C             NSMPSM  sums up the  NSMP  values for  BATCH <> 'O'.
+C             The first three elements of  IWORK  should be preserved
+C             during successive calls of the routine with  BATCH = 'F'
+C             or  BATCH = 'I',  till the final call with   BATCH = 'L'.
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDWORK)
 C             On exit, if  INFO = 0,  DWORK(1)  returns the optimal
@@ -169,15 +179,21 @@ C                                     BATCH = 'O';
 C             LDWORK >= 4*(M+L)*NOBR, if ALG = 'Q', BATCH = 'F' or 'O',
 C                                     and LDR >= NS = NSMP - 2*NOBR + 1;
 C             LDWORK >= 6*(M+L)*NOBR, if ALG = 'Q', BATCH = 'F' or 'O',
-C                                     and LDR < NS, or BATCH = 'I' or 
+C                                     and LDR < NS, or BATCH = 'I' or
 C                                     'L' and CONCT = 'N';
 C             LDWORK >= 4*(NOBR+1)*(M+L)*NOBR, if ALG = 'Q', BATCH = 'I'
 C                                     or 'L' and CONCT = 'C'.
-C             The workspace used for ALG = 'Q' is 
-C                       LDRWRK*2*(M+L)*NOBR + 4*(M+L)*NOBR, 
-C             where LDRWRK = LDWORK/(2*(M+L)*NOBR) - 2; recommended 
+C             The workspace used for ALG = 'Q' is
+C                       LDRWRK*2*(M+L)*NOBR + 4*(M+L)*NOBR,
+C             where LDRWRK = LDWORK/(2*(M+L)*NOBR) - 2; recommended
 C             value LDRWRK = NS, assuming a large enough cache size.
 C             For good performance,  LDWORK  should be larger.
+C
+C             If LDWORK = -1, then a workspace query is assumed;
+C             the routine only calculates the optimal size of the
+C             DWORK array, returns this value as the first entry of
+C             the DWORK array, and no error message related to LDWORK
+C             is issued by XERBLA.
 C
 C     Warning Indicator
 C
@@ -205,7 +221,7 @@ C
 C     METHOD
 C
 C     1) For non-sequential data processing using QR algorithm, a
-C     t x 2(m+l)s  matrix H is constructed, where  
+C     t x 2(m+l)s  matrix H is constructed, where
 C
 C          H = [ Uf'         Up'      Y'      ],  for METH = 'M',
 C                  s+1,2s,t    1,s,t   1,2s,t
@@ -217,7 +233,7 @@ C     and  Up     , Uf        , U      , and  Y        are block Hankel
 C            1,s,t    s+1,2s,t   1,2s,t        1,2s,t
 C     matrices defined in terms of the input and output data [3].
 C     A QR factorization is used to compress the data.
-C     The fast QR algorithm uses a QR factorization which exploits 
+C     The fast QR algorithm uses a QR factorization which exploits
 C     the block-Hankel structure. Actually, the Cholesky factor of H'*H
 C     is computed.
 C
@@ -235,7 +251,7 @@ C
 C     REFERENCES
 C
 C     [1] Verhaegen M., and Dewilde, P.
-C         Subspace Model Identification. Part 1: The output-error 
+C         Subspace Model Identification. Part 1: The output-error
 C         state-space model identification class of algorithms.
 C         Int. J. Control, 56, pp. 1187-1210, 1992.
 C
@@ -260,15 +276,15 @@ C         Statistical Analysis of Novel Subspace Identification Methods.
 C         Signal Processing, 52, pp. 161-177, 1996.
 C
 C     [6] Sima, V.
-C         Subspace-based Algorithms for Multivariable System 
+C         Subspace-based Algorithms for Multivariable System
 C         Identification.
 C         Studies in Informatics and Control, 5, pp. 335-344, 1996.
 C
 C     [7] Sima, V.
-C         Cholesky or QR Factorization for Data Compression in 
+C         Cholesky or QR Factorization for Data Compression in
 C         Subspace-based Identification ?
-C         Proceedings of the Second NICONET Workshop on ``Numerical 
-C         Control Software: SLICOT, a Useful Tool in Industry'', 
+C         Proceedings of the Second NICONET Workshop on ``Numerical
+C         Control Software: SLICOT, a Useful Tool in Industry'',
 C         December 3, 1999, INRIA Rocquencourt, France, pp. 75-80, 1999.
 C
 C     NUMERICAL ASPECTS
@@ -277,22 +293,22 @@ C     The implemented method is numerically stable (when QR algorithm is
 C     used), reliable and efficient. The fast Cholesky or QR algorithms
 C     are more efficient, but the accuracy could diminish by forming the
 C     correlation matrix.
-C                                        2 
+C                                        2
 C     The QR algorithm needs 0(t(2(m+l)s) ) floating point operations.
 C                                           2              3
-C     The Cholesky algorithm needs 0(2t(m+l) s)+0((2(m+l)s) ) floating 
+C     The Cholesky algorithm needs 0(2t(m+l) s)+0((2(m+l)s) ) floating
 C     point operations.
-C                                          2           3 2 
-C     The fast QR algorithm needs 0(2t(m+l) s)+0(4(m+l) s ) floating 
+C                                          2           3 2
+C     The fast QR algorithm needs 0(2t(m+l) s)+0(4(m+l) s ) floating
 C     point operations.
 C
 C     FURTHER COMMENTS
 C
-C     For ALG = 'Q', BATCH = 'O' and LDR < NS, or BATCH <> 'O', the  
+C     For ALG = 'Q', BATCH = 'O' and LDR < NS, or BATCH <> 'O', the
 C     calculations could be rather inefficient if only minimal workspace
 C     (see argument LDWORK) is provided. It is advisable to provide as
-C     much workspace as possible. Almost optimal efficiency can be 
-C     obtained for  LDWORK = (NS+2)*(2*(M+L)*NOBR),  assuming that the 
+C     much workspace as possible. Almost optimal efficiency can be
+C     obtained for  LDWORK = (NS+2)*(2*(M+L)*NOBR),  assuming that the
 C     cache size is large enough to accommodate R, U, Y, and DWORK.
 C
 C     CONTRIBUTOR
@@ -301,11 +317,11 @@ C     V. Sima, Research Institute for Informatics, Bucharest, Aug. 1999.
 C
 C     REVISIONS
 C
-C     Feb. 2000, Aug. 2000.
+C     Feb. 2000, Aug. 2000, Feb. 2004, Apr. 2011, June 2012, May 2020.
 C
 C     KEYWORDS
 C
-C     Cholesky decomposition, Hankel matrix, identification methods, 
+C     Cholesky decomposition, Hankel matrix, identification methods,
 C     multivariable systems, QR decomposition.
 C
 C     ******************************************************************
@@ -331,25 +347,18 @@ C     .. Local Scalars ..
      $                   MNOBR, NCYCLE, NICYCL, NOBR2, NOBR21, NOBRM1,
      $                   NR, NS, NSF, NSL, NSLAST, NSMPSM
       LOGICAL            CHALG, CONNEC, FIRST, FQRALG, INTERM, LAST,
-     $                   LINR, MOESP, N4SID, ONEBCH, QRALG
+     $                   LINR, LQUERY, MOESP, N4SID, ONEBCH, QRALG
 C     .. Local Arrays ..
       DOUBLE PRECISION   DUM( 1 )
 C     .. External Functions ..
-      LOGICAL            LSAME 
-      INTEGER            ILAENV
-      EXTERNAL           ILAENV, LSAME
+      LOGICAL            LSAME
+      EXTERNAL           LSAME
 C     .. External Subroutines ..
       EXTERNAL           DAXPY, DCOPY, DGEMM, DGEQRF, DGER, DLACPY,
-     $                   DLASET, DPOTRF, DSWAP, DSYRK, IB01MY, MB04OD, 
+     $                   DLASET, DPOTRF, DSWAP, DSYRK, IB01MY, MB04OD,
      $                   XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC          INT, MAX, MIN
-C     .. Save Statement ..
-C        ICYCLE  is used to count the cycles for  BATCH = 'I'. It is
-C                reinitialized at each MAXCYC cycles.
-C        MAXWRK  is used to store the optimal workspace.
-C        NSMPSM  is used to sum up the  NSMP  values for  BATCH <> 'O'.
-      SAVE               ICYCLE, MAXWRK, NSMPSM
 C     ..
 C     .. Executable Statements ..
 C
@@ -384,6 +393,10 @@ C
          ICYCLE = 1
          MAXWRK = 1
          NSMPSM = 0
+      ELSE IF( .NOT.ONEBCH ) THEN
+         ICYCLE = IWORK(1)
+         MAXWRK = IWORK(2)
+         NSMPSM = IWORK(3)
       END IF
       NSMPSM = NSMPSM + NSMP
       NR = LMNOBR + LMNOBR
@@ -417,6 +430,7 @@ C
          ELSE IF( LDR.LT.NR ) THEN
             INFO = -14
          ELSE
+            LQUERY = LDWORK.EQ.-1
 C
 C           Compute workspace.
 C           (Note: Comments in the code beginning "Workspace:" describe
@@ -437,17 +451,23 @@ C
                   MINWRK = NR*( M + L + 3 )
                ELSE IF ( FIRST .OR. INTERM ) THEN
                   MINWRK = NR*( M + L + 1 )
-               ELSE 
+               ELSE
                   MINWRK = 2*NR*( M + L + 1 ) + NR
                END IF
-            ELSE 
+               IF ( LQUERY ) THEN
+                  CALL IB01MY( METH, BATCH, CONCT, NOBR, M, L, NSMP, U,
+     $                         LDU, Y, LDY, R, LDR, IWORK, DWORK, -1,
+     $                         IWARN, IERR )
+                  MAXWRK = INT( DWORK(1) )
+               END IF
+            ELSE
                MINWRK = 2*NR
-               MAXWRK = NR + NR*ILAENV( 1, 'DGEQRF', ' ', NS, NR, -1,
-     $                                  -1 )
+               CALL DGEQRF( NS, NR, DWORK, NS, DWORK, DWORK, -1, IERR )
+               MAXWRK = NR + INT( DWORK(1) )
                IF ( FIRST ) THEN
                   IF ( LDR.LT.NS ) THEN
                      MINWRK = MINWRK + NR
-                     MAXWRK = NS*NR + MAXWRK
+                     MAXWRK = NS*NR  + MAXWRK
                   END IF
                ELSE
                   IF ( CONNEC ) THEN
@@ -460,17 +480,27 @@ C
             END IF
             MAXWRK = MAX( MINWRK, MAXWRK )
 C
-            IF( LDWORK.LT.MINWRK ) THEN
+            IF( LDWORK.LT.MINWRK .AND. .NOT.LQUERY ) THEN
                INFO = -17
                DWORK( 1 ) = MINWRK
             END IF
          END IF
-      END IF       
+      END IF
 C
 C     Return if there are illegal arguments.
 C
       IF( INFO.NE.0 ) THEN
+         IF( .NOT.ONEBCH ) THEN
+            IWORK(1) = 1
+            IWORK(2) = MAXWRK
+            IWORK(3) = 0
+         END IF
+         IF ( INFO.EQ.-17 )
+     $      DWORK(1) = MINWRK
          CALL XERBLA( 'IB01MD', -INFO )
+         RETURN
+      ELSE IF( LQUERY ) THEN
+         DWORK(1) = MAXWRK
          RETURN
       END IF
 C
@@ -479,7 +509,7 @@ C
 C        Compute the  R  factor from a Cholesky factorization of the
 C        input-output data correlation matrix.
 C
-C        Set the parameters for constructing the correlations of the 
+C        Set the parameters for constructing the correlations of the
 C        current block.
 C
          LDRWRK = 2*NOBR2 - 2
@@ -500,16 +530,18 @@ C
             IREV =     NR - M - L   - NOBR21 + 1
             ICOL = 2*( NR - M - L ) - LDRWRK + 1
 C
-            DO 10 I = 1, M + L
-               CALL DCOPY( NOBR21, DWORK(IREV), -1, DWORK(ICOL), -1 )
+            DO 10 J = 2, M + L
+               DO 5 I = NOBR21 - 1, 0, -1
+                  DWORK(ICOL+I) = DWORK(IREV+I)
+    5          CONTINUE
                IREV = IREV - NOBR21
                ICOL = ICOL - LDRWRK
    10       CONTINUE
 C
-            IF ( M.GT.0 ) 
-     $         CALL DLACPY( 'Full', NOBR21, M, U, LDU, DWORK(NOBR2), 
+            IF ( M.GT.0 )
+     $         CALL DLACPY( 'Full', NOBR21, M, U, LDU, DWORK(NOBR2),
      $                      LDRWRK )
-            CALL DLACPY( 'Full', NOBR21, L, Y, LDY, 
+            CALL DLACPY( 'Full', NOBR21, L, Y, LDY,
      $                   DWORK(LDRWRK*M+NOBR2), LDRWRK )
          END IF
 C
@@ -518,19 +550,19 @@ C
 C           Let  Guu(i,j) = Guu0(i,j) + u_i*u_j' + u_(i+1)*u_(j+1)' +
 C                                 ... + u_(i+NS-1)*u_(j+NS-1)',
 C           where  u_i'  is the i-th row of  U,  j = 1 : 2s,  i = 1 : j,
-C           NS = NSMP - 2s + 1,  and  Guu0(i,j)  is a zero matrix for 
+C           NS = NSMP - 2s + 1,  and  Guu0(i,j)  is a zero matrix for
 C           BATCH = 'O' or 'F', and it is the matrix Guu(i,j) computed
 C           till the current block for BATCH = 'I' or 'L'. The matrix
 C           Guu(i,j)  is  m-by-m,  and  Guu(j,j)  is symmetric. The
 C           upper triangle of the U-U correlations,  Guu,  is computed
 C           (or updated) column-wise in the array  R,  that is, in the
-C           order  Guu(1,1),  Guu(1,2),  Guu(2,2),  ...,  Guu(2s,2s). 
+C           order  Guu(1,1),  Guu(1,2),  Guu(2,2),  ...,  Guu(2s,2s).
 C           Only the submatrices of the first block-row are fully
 C           computed (or updated). The remaining ones are determined
 C           exploiting the block-Hankel structure, using the updating
 C           formula
 C
-C           Guu(i+1,j+1) = Guu0(i+1,j+1) - Guu0(i,j) + Guu(i,j) + 
+C           Guu(i+1,j+1) = Guu0(i+1,j+1) - Guu0(i,j) + Guu(i,j) +
 C                                 u_(i+NS)*u_(j+NS)' - u_i*u_j'.
 C
             IF( .NOT.FIRST ) THEN
@@ -545,7 +577,7 @@ C
 C
             END IF
 C
-C           Compute/update  Guu(1,1). 
+C           Compute/update  Guu(1,1).
 C
             IF( .NOT.FIRST .AND. CONNEC )
      $         CALL DSYRK( 'Upper', 'Transpose', M, NOBR21, ONE, DWORK,
@@ -561,13 +593,13 @@ C
                   JD = JD + M
                   ID = M  + 1
 C
-C                 Compute/update  Guu(1,j). 
+C                 Compute/update  Guu(1,j).
 C
                   CALL DGEMM( 'Transpose', 'NoTranspose', M, M, NS, ONE,
      $                        U, LDU, U(J,1), LDU, UPD, R(1,JD), LDR )
 C
 C                 Compute/update  Guu(2:j,j), exploiting the
-C                 block-Hankel structure. 
+C                 block-Hankel structure.
 C
                   IF( FIRST ) THEN
 C
@@ -592,7 +624,7 @@ C
    50             CONTINUE
 C
                   DO 60 I = 1, M
-                     CALL DAXPY( I, U(NS+J-1,I), U(NS+J-1,1), LDU, 
+                     CALL DAXPY( I, U(NS+J-1,I), U(NS+J-1,1), LDU,
      $                           R(JD,JD+I-1), 1 )
                      CALL DAXPY( I, -U(J-1,I), U(J-1,1), LDU,
      $                           R(JD,JD+I-1), 1 )
@@ -607,7 +639,7 @@ C
                   ID = M  + 1
 C
 C                 Compute/update  Guu(1,j)  for sequential processing
-C                 with connected blocks. 
+C                 with connected blocks.
 C
                   CALL DGEMM( 'Transpose', 'NoTranspose', M, M, NOBR21,
      $                        ONE, DWORK, LDRWRK, DWORK(J), LDRWRK, UPD,
@@ -617,7 +649,7 @@ C
 C
 C                 Compute/update  Guu(2:j,j)  for sequential processing
 C                 with connected blocks, exploiting the block-Hankel
-C                 structure. 
+C                 structure.
 C
                   IF( FIRST ) THEN
 C
@@ -642,7 +674,7 @@ C
   100             CONTINUE
 C
                   DO 110 I = 1, M
-                     CALL DAXPY( I, U(NS+J-1,I), U(NS+J-1,1), LDU, 
+                     CALL DAXPY( I, U(NS+J-1,I), U(NS+J-1,1), LDU,
      $                           R(JD,JD+I-1), 1 )
                      CALL DAXPY( I, -DWORK((I-1)*LDRWRK+J-1),
      $                           DWORK(J-1), LDRWRK, R(JD,JD+I-1), 1 )
@@ -655,7 +687,7 @@ C
             IF ( LAST .AND. MOESP ) THEN
 C
 C              Interchange past and future parts for MOESP algorithm.
-C              (Only the upper triangular parts are interchanged, and 
+C              (Only the upper triangular parts are interchanged, and
 C              the (1,2) part is transposed in-situ.)
 C
                TEMP = R(1,1)
@@ -671,18 +703,18 @@ C
 C
 C           Let  Guy(i,j) = Guy0(i,j) + u_i*y_j' + u_(i+1)*y_(j+1)' +
 C                                 ... + u_(i+NS-1)*y_(j+NS-1)',
-C           where  u_i'  is the i-th row of  U,  y_j'  is the j-th row 
+C           where  u_i'  is the i-th row of  U,  y_j'  is the j-th row
 C           of  Y,  j = 1 : 2s,  i = 1 : 2s,  NS = NSMP - 2s + 1,  and
 C           Guy0(i,j)  is a zero matrix for  BATCH = 'O' or 'F', and it
-C           is the matrix Guy(i,j) computed till the current block for 
+C           is the matrix Guy(i,j) computed till the current block for
 C           BATCH = 'I' or 'L'.  Guy(i,j) is m-by-L. The U-Y
 C           correlations,  Guy,  are computed (or updated) column-wise
 C           in the array  R. Only the submatrices of the first block-
-C           column and block-row are fully computed (or updated). The 
+C           column and block-row are fully computed (or updated). The
 C           remaining ones are determined exploiting the block-Hankel
 C           structure, using the updating formula
 C
-C           Guy(i+1,j+1) = Guy0(i+1,j+1) - Guy0(i,j) + Guy(i,j) + 
+C           Guy(i+1,j+1) = Guy0(i+1,j+1) - Guy0(i,j) + Guy(i,j) +
 C                                 u_(i+NS)*y(j+NS)' - u_i*y_j'.
 C
             II = MMNOBR - M
@@ -690,7 +722,7 @@ C
 C
 C              Subtract the contribution of the previous block of data
 C              in sequential processing. The columns must be processed
-C              in backward order. 
+C              in backward order.
 C
                DO 140 I = NR - L, MMNOBR + 1, -1
                   CALL DAXPY( II, -ONE, R(1,I), 1, R(M+1,L+I), 1 )
@@ -698,13 +730,13 @@ C
 C
             END IF
 C
-C           Compute/update the first block-column of  Guy,  Guy(i,1). 
+C           Compute/update the first block-column of  Guy,  Guy(i,1).
 C
             IF( FIRST .OR. .NOT.CONNEC ) THEN
 C
                DO 150 I = 1, NOBR2
                   CALL DGEMM( 'Transpose', 'NoTranspose', M, L, NS, ONE,
-     $                        U(I,1), LDU, Y, LDY, UPD, 
+     $                        U(I,1), LDU, Y, LDY, UPD,
      $                        R((I-1)*M+1,MMNOBR+1), LDR )
   150          CONTINUE
 C
@@ -712,7 +744,7 @@ C
 C
                DO 160 I = 1, NOBR2
                   CALL DGEMM( 'Transpose', 'NoTranspose', M, L, NOBR21,
-     $                        ONE, DWORK(I), LDRWRK, DWORK(LDRWRK*M+1), 
+     $                        ONE, DWORK(I), LDRWRK, DWORK(LDRWRK*M+1),
      $                        LDRWRK, UPD, R((I-1)*M+1,MMNOBR+1), LDR )
                   CALL DGEMM( 'Transpose', 'NoTranspose', M, L, NS, ONE,
      $                        U(I,1), LDU, Y, LDY, ONE,
@@ -729,13 +761,13 @@ C
                   JD = JD + L
                   ID = M  + 1
 C
-C                 Compute/update  Guy(1,j). 
+C                 Compute/update  Guy(1,j).
 C
                   CALL DGEMM( 'Transpose', 'NoTranspose', M, L, NS, ONE,
      $                        U, LDU, Y(J,1), LDY, UPD, R(1,JD), LDR )
 C
 C                 Compute/update  Guy(2:2*s,j), exploiting the
-C                 block-Hankel structure. 
+C                 block-Hankel structure.
 C
                   IF( FIRST ) THEN
 C
@@ -768,17 +800,17 @@ C
                   ID = M  + 1
 C
 C                 Compute/update  Guy(1,j)  for sequential processing
-C                 with connected blocks. 
+C                 with connected blocks.
 C
                   CALL DGEMM( 'Transpose', 'NoTranspose', M, L, NOBR21,
-     $                        ONE, DWORK, LDRWRK, DWORK(LDRWRK*M+J), 
+     $                        ONE, DWORK, LDRWRK, DWORK(LDRWRK*M+J),
      $                        LDRWRK, UPD, R(1,JD), LDR )
                   CALL DGEMM( 'Transpose', 'NoTranspose', M, L, NS, ONE,
      $                        U, LDU, Y(J,1), LDY, ONE, R(1,JD), LDR )
 C
 C                 Compute/update  Guy(2:2*s,j)  for sequential
-C                 processing with connected blocks, exploiting the 
-C                 block-Hankel structure. 
+C                 processing with connected blocks, exploiting the
+C                 block-Hankel structure.
 C
                   IF( FIRST ) THEN
 C
@@ -798,7 +830,7 @@ C
                      CALL DGER( M, L, ONE, U(NS+I-1,1), LDU,
      $                          Y(NS+J-1,1), LDY, R(ID,JD), LDR )
                      CALL DGER( M, L, -ONE, DWORK(I-1), LDRWRK,
-     $                          DWORK(LDRWRK*M+J-1), LDRWRK, R(ID,JD), 
+     $                          DWORK(LDRWRK*M+J-1), LDRWRK, R(ID,JD),
      $                          LDR )
                      ID = ID + M
   230             CONTINUE
@@ -821,19 +853,19 @@ C
 C
 C        Let  Gyy(i,j) = Gyy0(i,j) + y_i*y_i' + y_(i+1)*y_(i+1)' + ... +
 C                                    y_(i+NS-1)*y_(i+NS-1)',
-C        where  y_i'  is the i-th row of  Y,  j = 1 : 2s,  i = 1 : j,  
-C        NS = NSMP - 2s + 1,  and  Gyy0(i,j)  is a zero matrix for 
+C        where  y_i'  is the i-th row of  Y,  j = 1 : 2s,  i = 1 : j,
+C        NS = NSMP - 2s + 1,  and  Gyy0(i,j)  is a zero matrix for
 C        BATCH = 'O' or 'F', and it is the matrix Gyy(i,j) computed till
-C        the current block for BATCH = 'I' or 'L'.  Gyy(i,j) is L-by-L, 
+C        the current block for BATCH = 'I' or 'L'.  Gyy(i,j) is L-by-L,
 C        and  Gyy(j,j)  is symmetric. The upper triangle of the Y-Y
 C        correlations,  Gyy,  is computed (or updated) column-wise in
-C        the corresponding part of the array  R,  that is, in the order 
+C        the corresponding part of the array  R,  that is, in the order
 C        Gyy(1,1),  Gyy(1,2),  Gyy(2,2),  ...,  Gyy(2s,2s).  Only the
 C        submatrices of the first block-row are fully computed (or
 C        updated). The remaining ones are determined exploiting the
 C        block-Hankel structure, using the updating formula
 C
-C        Gyy(i+1,j+1) = Gyy0(i+1,j+1) - Gyy0(i,j) + Gyy(i,j) + 
+C        Gyy(i+1,j+1) = Gyy0(i+1,j+1) - Gyy0(i,j) + Gyy(i,j) +
 C                              y_(i+NS)*y_(j+NS)' - y_i*y_j'.
 C
          JD = MMNOBR + 1
@@ -842,7 +874,7 @@ C
 C
 C           Subtract the contribution of the previous block of data
 C           in sequential processing. The columns must be processed in
-C           backward order.  
+C           backward order.
 C
             DO 260 I = NR - L, MMNOBR + 1, -1
                CALL DAXPY( I-MMNOBR, -ONE, R(JD,I), 1, R(JD+L,L+I), 1 )
@@ -850,11 +882,11 @@ C
 C
          END IF
 C
-C        Compute/update  Gyy(1,1). 
+C        Compute/update  Gyy(1,1).
 C
          IF( .NOT.FIRST .AND. CONNEC )
      $      CALL DSYRK( 'Upper', 'Transpose', L, NOBR21, ONE,
-     $                  DWORK(LDRWRK*M+1), LDRWRK, UPD, R(JD,JD), LDR ) 
+     $                  DWORK(LDRWRK*M+1), LDRWRK, UPD, R(JD,JD), LDR )
          CALL DSYRK( 'Upper', 'Transpose', L, NS, ONE, Y, LDY, UPD,
      $               R(JD,JD), LDR )
 C
@@ -864,13 +896,13 @@ C
                JD = JD + L
                ID = MMNOBR + L + 1
 C
-C              Compute/update  Gyy(1,j). 
+C              Compute/update  Gyy(1,j).
 C
                CALL DGEMM( 'Transpose', 'NoTranspose', L, L, NS, ONE, Y,
      $                     LDY, Y(J,1), LDY, UPD, R(MMNOBR+1,JD), LDR )
 C
 C              Compute/update  Gyy(2:j,j), exploiting the block-Hankel
-C              structure. 
+C              structure.
 C
                IF( FIRST ) THEN
 C
@@ -897,7 +929,7 @@ C
   290          CONTINUE
 C
                DO 300 I = 1, L
-                  CALL DAXPY( I, Y(NS+J-1,I), Y(NS+J-1,1), LDY, 
+                  CALL DAXPY( I, Y(NS+J-1,I), Y(NS+J-1,1), LDY,
      $                        R(JD,JD+I-1), 1 )
                   CALL DAXPY( I, -Y(J-1,I), Y(J-1,1), LDY, R(JD,JD+I-1),
      $                        1 )
@@ -912,7 +944,7 @@ C
                ID = MMNOBR + L + 1
 C
 C              Compute/update  Gyy(1,j)  for sequential processing with
-C              connected blocks. 
+C              connected blocks.
 C
                CALL DGEMM( 'Transpose', 'NoTranspose', L, L, NOBR21,
      $                     ONE, DWORK(LDRWRK*M+1), LDRWRK,
@@ -923,7 +955,7 @@ C
 C
 C              Compute/update  Gyy(2:j,j)  for sequential processing
 C              with connected blocks, exploiting the block-Hankel
-C              structure. 
+C              structure.
 C
                IF( FIRST ) THEN
 C
@@ -945,15 +977,15 @@ C
                   CALL DGER( L, L, ONE, Y(NS+I-1,1), LDY, Y(NS+J-1,1),
      $                       LDY, R(ID,JD), LDR )
                   CALL DGER( L, L, -ONE, DWORK(LDRWRK*M+I-1), LDRWRK,
-     $                       DWORK(LDRWRK*M+J-1), LDRWRK, R(ID,JD), 
+     $                       DWORK(LDRWRK*M+J-1), LDRWRK, R(ID,JD),
      $                       LDR )
                   ID = ID + L
   340          CONTINUE
 C
                DO 350 I = 1, L
-                  CALL DAXPY( I, Y(NS+J-1,I), Y(NS+J-1,1), LDY, 
+                  CALL DAXPY( I, Y(NS+J-1,I), Y(NS+J-1,1), LDY,
      $                        R(JD,JD+I-1), 1 )
-                  CALL DAXPY( I, -DWORK(LDRWRK*(M+I-1)+J-1), 
+                  CALL DAXPY( I, -DWORK(LDRWRK*(M+I-1)+J-1),
      $                        DWORK(LDRWRK*M+J-1), LDRWRK, R(JD,JD+I-1),
      $                        1 )
   350          CONTINUE
@@ -965,7 +997,7 @@ C
          IF ( .NOT.LAST ) THEN
             IF ( CONNEC ) THEN
 C
-C              For sequential processing with connected data blocks, 
+C              For sequential processing with connected data blocks,
 C              save the remaining ("connection") elements of  U  and  Y
 C              in the first  (M+L)*(2*NOBR-1)  locations of  DWORK.
 C
@@ -979,6 +1011,9 @@ C
 C           Return to get new data.
 C
             ICYCLE = ICYCLE + 1
+            IWORK(1) = ICYCLE
+            IWORK(2) = MAXWRK
+            IWORK(3) = NSMPSM
             IF ( ICYCLE.GT.MAXCYC )
      $         IWARN = 1
             RETURN
@@ -986,7 +1021,7 @@ C
          ELSE
 C
 C           Try to compute the Cholesky factor of the correlation
-C           matrix. 
+C           matrix.
 C
             CALL DPOTRF( 'Upper', NR, R, LDR, IERR )
             GO TO 370
@@ -997,11 +1032,14 @@ C        Compute the  R  factor from a fast QR factorization of the
 C        input-output data correlation matrix.
 C
          CALL IB01MY( METH, BATCH, CONCT, NOBR, M, L, NSMP, U, LDU,
-     $                Y, LDY, R, LDR, IWORK, DWORK, LDWORK, IWARN, 
+     $                Y, LDY, R, LDR, IWORK, DWORK, LDWORK, IWARN,
      $                IERR )
-         IF( .NOT.LAST ) 
-     $      RETURN
          MAXWRK = MAX( MAXWRK, INT( DWORK(1) ) )
+         IWORK(1) = ICYCLE
+         IWORK(2) = MAXWRK
+         IWORK(3) = NSMPSM
+         IF( .NOT.LAST )
+     $      RETURN
       END IF
 C
   370 CONTINUE
@@ -1015,19 +1053,19 @@ C
             QRALG  = .TRUE.
             IWARN  = 2
             MINWRK = 2*NR
-            MAXWRK = NR + NR*ILAENV( 1, 'DGEQRF', ' ', NS, NR, -1,
-     $                               -1 )
+            CALL DGEQRF( NS, NR, DWORK, NS, DWORK, DWORK, -1, IERR )
+            MAXWRK = NR + INT( DWORK(1) )
             IF ( LDR.LT.NS ) THEN
                MINWRK = MINWRK + NR
                MAXWRK = NS*NR + MAXWRK
             END IF
             MAXWRK = MAX( MINWRK, MAXWRK )
-C     
+C
             IF( LDWORK.LT.MINWRK ) THEN
                INFO = -17
-C     
+C
 C              Return: Not enough workspace.
-C     
+C
                DWORK( 1 ) = MINWRK
                CALL XERBLA( 'IB01MD', -INFO )
                RETURN
@@ -1106,8 +1144,10 @@ C
             IREV = NR - M - L - NOBR21 + 1
             ICOL = INY + LLDRW - LDRWRK
 C
-            DO 380 I = 1, L
-               CALL DCOPY( NOBR21, DWORK(IREV), -1, DWORK(ICOL), -1 )
+            DO 380 J = 1, L
+               DO 375 I = NOBR21 - 1, 0, -1
+                  DWORK(ICOL+I) = DWORK(IREV+I)
+  375          CONTINUE
                IREV = IREV - NOBR21
                ICOL = ICOL - LDRWRK
   380       CONTINUE
@@ -1118,8 +1158,10 @@ C
                ICOL = MLDRW - LDRWRK + 1
             END IF
 C
-            DO 390 I = 1, M
-               CALL DCOPY( NOBR21, DWORK(IREV), -1, DWORK(ICOL), -1 )
+            DO 390 J = 1, M
+               DO 385 I = NOBR21 - 1, 0, -1
+                  DWORK(ICOL+I) = DWORK(IREV+I)
+  385          CONTINUE
                IREV = IREV - NOBR21
                ICOL = ICOL - LDRWRK
   390       CONTINUE
@@ -1326,14 +1368,14 @@ C
 C
                         DO 520 I = 1, NOBRM1
                            CALL DLACPY( 'Full', NOBR21, M,
-     $                                  DWORK(ISHFTU-MLDRW+1), LDRWRK, 
+     $                                  DWORK(ISHFTU-MLDRW+1), LDRWRK,
      $                                  DWORK(ISHFTU), LDRWRK )
                            ISHFTU = ISHFTU + MLDRW
   520                  CONTINUE
 C
                         DO 530 I = 1, NOBRM1
                            CALL DLACPY( 'Full', NOBR21, M,
-     $                                  DWORK(ISHFT2-MLDRW+1), LDRWRK, 
+     $                                  DWORK(ISHFT2-MLDRW+1), LDRWRK,
      $                                  DWORK(ISHFT2), LDRWRK )
                           ISHFT2 = ISHFT2 + MLDRW
   530                  CONTINUE
@@ -1342,7 +1384,7 @@ C
 C
                         DO 540 I = 1, NOBR21
                            CALL DLACPY( 'Full', NOBR21, M,
-     $                                  DWORK(ISHFTU-MLDRW+1), LDRWRK, 
+     $                                  DWORK(ISHFTU-MLDRW+1), LDRWRK,
      $                                  DWORK(ISHFTU), LDRWRK )
                            ISHFTU = ISHFTU + MLDRW
   540                   CONTINUE
@@ -1353,7 +1395,7 @@ C
                   ISHFTY = LLDRW + INY
 C
                   DO 550 I = 1, NOBR21
-                     CALL DLACPY( 'Full', NOBR21, L, 
+                     CALL DLACPY( 'Full', NOBR21, L,
      $                            DWORK(ISHFTY-LLDRW+1), LDRWRK,
      $                            DWORK(ISHFTY), LDRWRK )
                      ISHFTY = ISHFTY + LLDRW
@@ -1378,7 +1420,7 @@ C              For sequential processing with connected data blocks,
 C              save the remaining ("connection") elements of  U  and  Y
 C              in the first  (M+L)*(2*NOBR-1)  locations of  DWORK.
 C
-               IF ( M.GT.0 ) 
+               IF ( M.GT.0 )
      $            CALL DLACPY( 'Full', NOBR21, M, U(INITI+1,1), LDU,
      $                         DWORK, NOBR21 )
                CALL DLACPY( 'Full', NOBR21, L, Y(INITI+1,1), LDY,
@@ -1387,8 +1429,11 @@ C
 C
 C           Return to get new data.
 C
-            ICYCLE = ICYCLE + 1
-            IF ( ICYCLE.LE.MAXCYC ) 
+            ICYCLE   = ICYCLE + 1
+            IWORK(1) = ICYCLE
+            IWORK(2) = MAXWRK
+            IWORK(3) = NSMPSM
+            IF ( ICYCLE.LE.MAXCYC )
      $         RETURN
             IWARN  = 1
             ICYCLE = 1
@@ -1400,10 +1445,10 @@ C
 C     Return optimal workspace in  DWORK(1).
 C
       DWORK( 1 ) = MAXWRK
-      IF ( LAST ) THEN
-         ICYCLE = 1
-         MAXWRK = 1
-         NSMPSM = 0
+      IF( .NOT.ONEBCH ) THEN
+         IWORK(1) = ICYCLE
+         IWORK(2) = MAXWRK
+         IWORK(3) = NSMPSM
       END IF
       RETURN
 C

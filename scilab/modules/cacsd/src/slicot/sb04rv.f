@@ -1,7 +1,5 @@
-      SUBROUTINE SB04RV( ABSCHR, UL, N, M, C, LDC, INDX, AB, LDAB, BA, 
+      SUBROUTINE SB04RV( ABSCHR, UL, N, M, C, LDC, INDX, AB, LDAB, BA,
      $                   LDBA, D, DWORK )
-C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
 C
 C     PURPOSE
 C
@@ -33,7 +31,7 @@ C     M       (input) INTEGER
 C             The order of the matrix B.  M >= 0.
 C
 C     C       (input) DOUBLE PRECISION array, dimension (LDC,M)
-C             The leading N-by-M part of this array must contain both 
+C             The leading N-by-M part of this array must contain both
 C             the not yet modified part of the coefficient matrix C of
 C             the Sylvester equation X + AXB = C, and both the currently
 C             computed part of the solution of the Sylvester equation.
@@ -128,7 +126,7 @@ C
      $                     ZERO, DWORK, 1 )
                CALL DGEMV( 'N', N, INDX-1, ONE, C, LDC, AB(1,INDX+1),
      $                     1, ZERO, DWORK(N+1), 1 )
-               CALL DGEMV( 'N', N, N, -ONE, BA, LDBA, DWORK, 1, ONE, 
+               CALL DGEMV( 'N', N, N, -ONE, BA, LDBA, DWORK, 1, ONE,
      $                     D(1), 2 )
                CALL DGEMV( 'N', N, N, -ONE, BA, LDBA, DWORK(N+1), 1,
      $                     ONE, D(2), 2 )
@@ -139,7 +137,7 @@ C
      $                     AB(INDX+2,INDX), 1, ZERO, DWORK, 1 )
                CALL DGEMV( 'N', N, M-INDX-1, ONE, C(1,INDX+2), LDC,
      $                     AB(INDX+2,INDX+1), 1, ZERO, DWORK(N+1), 1 )
-               CALL DGEMV( 'N', N, N, -ONE, BA, LDBA, DWORK, 1, ONE, 
+               CALL DGEMV( 'N', N, N, -ONE, BA, LDBA, DWORK, 1, ONE,
      $                     D(1), 2 )
                CALL DGEMV( 'N', N, N, -ONE, BA, LDBA, DWORK(N+1), 1,
      $                     ONE, D(2), 2 )
@@ -156,7 +154,7 @@ C
                CALL DGEMV( 'T', N-INDX-1, M, ONE, C(INDX+2,1), LDC,
      $                     AB(INDX,INDX+2), LDAB, ZERO, DWORK, 1 )
                CALL DGEMV( 'T', N-INDX-1, M, ONE, C(INDX+2,1), LDC,
-     $                     AB(INDX+1,INDX+2), LDAB, ZERO, DWORK(M+1), 
+     $                     AB(INDX+1,INDX+2), LDAB, ZERO, DWORK(M+1),
      $                     1 )
                CALL DGEMV( 'T', M, M, -ONE, BA, LDBA, DWORK, 1, ONE,
      $                     D(1), 2 )

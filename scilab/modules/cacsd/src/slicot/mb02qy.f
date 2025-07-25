@@ -1,8 +1,6 @@
       SUBROUTINE MB02QY( M, N, NRHS, RANK, A, LDA, JPVT, B, LDB, TAU,
      $                   DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To determine the minimum-norm solution to a real linear least
@@ -27,24 +25,24 @@ C     NRHS    (input) INTEGER
 C             The number of columns of the matrix B.  NRHS >= 0.
 C
 C     RANK    (input) INTEGER
-C             The effective rank of  A,  as returned by SLICOT Library   
+C             The effective rank of  A,  as returned by SLICOT Library
 C             routine  MB03OD.  min(M,N) >= RANK >= 0.
 C
-C     A       (input/output) DOUBLE PRECISION array, dimension 
+C     A       (input/output) DOUBLE PRECISION array, dimension
 C             ( LDA, N )
 C             On entry, the leading min(M,N)-by-N upper trapezoidal
 C             part of this array contains the triangular factor  R,  as
 C             returned by SLICOT Library routine  MB03OD.  The strict
 C             lower trapezoidal part of  A  is not referenced.
-C             On exit, if  RANK < N,  the leading  RANK-by-RANK  upper 
+C             On exit, if  RANK < N,  the leading  RANK-by-RANK  upper
 C             triangular part of this array contains the upper
-C             triangular matrix  R  of the complete orthogonal 
+C             triangular matrix  R  of the complete orthogonal
 C             factorization of  A,  and the submatrix  (1:RANK,RANK+1:N)
 C             of this array, with the array  TAU,  represent the
-C             orthogonal matrix  Z  (of the complete orthogonal 
-C             factorization of  A),  as a product of  RANK  elementary 
-C             reflectors. 
-C             On exit, if  RANK = N,  this array is unchanged. 
+C             orthogonal matrix  Z  (of the complete orthogonal
+C             factorization of  A),  as a product of  RANK  elementary
+C             reflectors.
+C             On exit, if  RANK = N,  this array is unchanged.
 C
 C     LDA     INTEGER
 C             The leading dimension of the array A.  LDA >= max(1,M).
@@ -54,11 +52,11 @@ C             The recorded permutations performed by SLICOT Library
 C             routine  MB03OD;  if  JPVT(i) = k,  then the i-th column
 C             of  A*P  was the k-th column of the original matrix  A.
 C
-C     B       (input/output) DOUBLE PRECISION array, dimension 
+C     B       (input/output) DOUBLE PRECISION array, dimension
 C             ( LDB, NRHS )
 C             On entry, if  NRHS > 0,  the leading M-by-NRHS part of
 C             this array must contain the matrix  B  (corresponding to
-C             the transformed matrix  A,  returned by SLICOT Library 
+C             the transformed matrix  A,  returned by SLICOT Library
 C             routine  MB03OD).
 C             On exit, if  NRHS > 0,  the leading N-by-NRHS part of this
 C             array contains the solution matrix X.
@@ -74,7 +72,7 @@ C             LDB >= 1,           if  NRHS = 0.
 C
 C     TAU     (output) DOUBLE PRECISION array, dimension ( min(M,N) )
 C             The scalar factors of the elementary reflectors.
-C             If  RANK = N,  the array  TAU  is not referenced. 
+C             If  RANK = N,  the array  TAU  is not referenced.
 C
 C     Workspace
 C
@@ -86,6 +84,12 @@ C     LDWORK  INTEGER
 C             The length of the array DWORK.
 C             LDWORK >= max( 1, N, NRHS ).
 C             For good performance,  LDWORK  should sometimes be larger.
+C
+C             If LDWORK = -1, then a workspace query is assumed;
+C             the routine only calculates the optimal size of the
+C             DWORK array, returns this value as the first entry of
+C             the DWORK array, and no error message related to LDWORK
+C             is issued by XERBLA.
 C
 C     Error Indicator
 C
@@ -120,7 +124,7 @@ C
 C     where Q1 consists of the first  RANK  columns of Q.
 C
 C     The input data for  MB02QY  are the transformed matrices  Q' * A
-C     (returned by SLICOT Library routine  MB03OD)  and  Q' * B.  
+C     (returned by SLICOT Library routine  MB03OD)  and  Q' * B.
 C     Matrix  Q  is not needed.
 C
 C     NUMERICAL ASPECTS
@@ -133,7 +137,7 @@ C     V. Sima, Research Institute for Informatics, Bucharest, Aug. 1999.
 C
 C     REVISIONS
 C
-C     -
+C     V. Sima, Research Institute for Informatics, Bucharest, Aug. 2011.
 C
 C     KEYWORDS
 C
@@ -150,6 +154,7 @@ C     .. Array Arguments ..
       INTEGER            JPVT( * )
       DOUBLE PRECISION   A( LDA, * ), B( LDB, * ), DWORK( * ), TAU( * )
 C     .. Local Scalars ..
+      LOGICAL            LQUERY
       INTEGER            I, IASCL, IBSCL, J, MN
       DOUBLE PRECISION   ANRM, BIGNUM, BNRM, MAXWRK, SMLNUM
 C     .. External Functions ..
@@ -181,12 +186,26 @@ C
       ELSE IF( LDB.LT.1 .OR. ( NRHS.GT.0 .AND. LDB.LT.MAX( M, N ) ) )
      $      THEN
          INFO = -9
-      ELSE IF( LDWORK.LT.MAX( 1, N, NRHS ) ) THEN
-         INFO = -12
+      ELSE
+         I      = MAX( 1, N, NRHS )
+         LQUERY = LDWORK.EQ.-1
+         IF ( LQUERY ) THEN
+            RANK = MAX( 0, N-1 )
+            CALL DTZRZF( RANK, N, A, LDA, TAU, DWORK, -1, INFO )
+            MAXWRK = MAX( DBLE( I ), DWORK( 1 ) )
+            CALL DORMRZ( 'Left', 'Transpose', N, NRHS, RANK, N-RANK, A,
+     $                   LDA, TAU, B, LDB, DWORK, -1, INFO )
+            MAXWRK = MAX( MAXWRK, DWORK( 1 ) )
+         END IF
+         IF( LDWORK.LT.I .AND. .NOT.LQUERY )
+     $      INFO = -12
       END IF
 C
       IF( INFO.NE.0 ) THEN
          CALL XERBLA( 'MB02QY', -INFO )
+         RETURN
+      ELSE IF( LQUERY ) THEN
+         DWORK(1) = MAXWRK
          RETURN
       END IF
 C

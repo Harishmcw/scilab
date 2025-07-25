@@ -1,7 +1,5 @@
       LOGICAL FUNCTION SB02MS( REIG, IEIG )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To select the unstable eigenvalues for solving the discrete-time

@@ -1,8 +1,6 @@
       SUBROUTINE SB04NX( RC, UL, M, A, LDA, LAMBD1, LAMBD2, LAMBD3,
      $                   LAMBD4, D, TOL, IWORK, DWORK, LDDWOR, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve a system of equations in Hessenberg form with two
@@ -60,7 +58,7 @@ C     IWORK   INTEGER array, dimension (2*M)
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDDWOR,2*M+3)
 C             The leading 2*M-by-2*M part of this array is used for
-C             computing the triangular factor of the QR decomposition 
+C             computing the triangular factor of the QR decomposition
 C             of the Hessenberg matrix. The remaining 6*M elements are
 C             used as workspace for the computation of the reciprocal
 C             condition estimate.

@@ -2,22 +2,20 @@
      $                   EQUED, R, C, B, LDB, X, LDX, RCOND, FERR, BERR,
      $                   IWORK, DWORK, INFO )
 C
-C     RELEASE 3.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve (if well-conditioned) the matrix equations
-C     
+C
 C        op( A )*X = B,
-C     
+C
 C     where X and B are N-by-NRHS matrices, A is an N-by-N matrix and
 C     op( A ) is one of
-C     
+C
 C        op( A ) = A   or   op( A ) = A'.
-C     
+C
 C     Error bounds on the solution and a condition estimate are also
 C     provided.
-C     
+C
 C     ARGUMENTS
 C
 C     Mode Parameters
@@ -39,13 +37,13 @@ C             Specifies the form of the system of equations as follows:
 C             = 'N':  A * X = B     (No transpose);
 C             = 'T':  A**T * X = B  (Transpose);
 C             = 'C':  A**H * X = B  (Transpose).
-C            
+C
 C     Input/Output Parameters
 C
 C     N       (input) INTEGER
 C             The number of linear equations, i.e., the order of the
 C             matrix A.  N >= 0.
-C            
+C
 C     NRHS    (input) INTEGER
 C             The number of right hand sides, i.e., the number of
 C             columns of the matrices B and X.  NRHS >= 0.
@@ -61,10 +59,10 @@ C             this array contains the matrix A scaled as follows:
 C             EQUED = 'R':  A := diag(R) * A;
 C             EQUED = 'C':  A := A * diag(C);
 C             EQUED = 'B':  A := diag(R) * A * diag(C).
-C            
+C
 C     LDA     INTEGER
 C             The leading dimension of the array A.  LDA >= max(1,N).
-C            
+C
 C     AF      (input or output) DOUBLE PRECISION array, dimension
 C             (LDAF,N)
 C             If FACT = 'F', then AF is an input argument and on entry
@@ -138,7 +136,7 @@ C             N-by-NRHS part of this array contains diag(C)*B.
 C
 C     LDB     INTEGER
 C             The leading dimension of the array B.  LDB >= max(1,N).
-C     
+C
 C     X       (output) DOUBLE PRECISION array, dimension (LDX,NRHS)
 C             If INFO = 0 or INFO = N+1, the leading N-by-NRHS part of
 C             this array contains the solution matrix X to the original
@@ -182,6 +180,9 @@ C
 C     IWORK   INTEGER array, dimension (N)
 C
 C     DWORK   DOUBLE PRECISION array, dimension (4*N)
+C             On entry, if FACT = 'F', DWORK(1) contains the reciprocal
+C             pivot growth factor norm(A)/norm(U), computed previously
+C             by this routine, with FACT <> 'N', for the same matrix A.
 C             On exit, DWORK(1) contains the reciprocal pivot growth
 C             factor norm(A)/norm(U). The "max absolute element" norm is
 C             used. If DWORK(1) is much less than 1, then the stability
@@ -279,7 +280,7 @@ C     V. Sima, Research Institute for Informatics, Bucharest, Apr. 1999.
 C
 C     REVISIONS
 C
-C     -
+C     V. Sima, Research Institute for Informatics, Bucharest, May 2020.
 C
 C     KEYWORDS
 C
@@ -319,9 +320,6 @@ C     .. External Subroutines ..
 C     ..
 C     .. Intrinsic Functions ..
       INTRINSIC         MAX, MIN
-C     ..
-C     .. Save Statement ..
-      SAVE              RPVGRW
 C     ..
 C     .. Executable Statements ..
 C
@@ -492,6 +490,8 @@ C        Set INFO = N+1 if the matrix is singular to working precision.
 C
          IF( RCOND.LT.DLAMCH( 'Epsilon' ) )
      $      INFO = N + 1
+      ELSE
+         RPVGRW = DWORK( 1 )
       END IF
 C
 C     Compute the solution matrix X.

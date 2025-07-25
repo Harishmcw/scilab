@@ -1,0 +1,59 @@
+--- SLICOT-Reference-5.9/src/SB02OX.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/ZB02OX.f	2025-07-25 11:38:38.456154626 +0200
+@@ -1,29 +1,25 @@
+-      LOGICAL FUNCTION SB02OX( ALPHAR, ALPHAI, BETA )
++      LOGICAL FUNCTION ZB02OX( ZALPHA, ZBETA )
+ C
+ C     PURPOSE
+ C
+ C     To select the stable generalized eigenvalues for solving the
+-C     discrete-time algebraic Riccati equation.
++C     discrete-time algebraic Riccati equation (complex version of SB02OX).
+ C
+ C     ARGUMENTS
+ C
+ C     Input/Output Parameters
+ C
+-C     ALPHAR  (input) DOUBLE PRECISION
+-C             The real part of the numerator of the current eigenvalue
++C     ZALPHA  (input) COMPLEX*16
++C             The numerator of the current eigenvalue
+ C             considered.
+ C
+-C     ALPHAI  (input) DOUBLE PRECISION
+-C             The imaginary part of the numerator of the current
+-C             eigenvalue considered.
+-C
+-C     BETA    (input) DOUBLE PRECISION
+-C             The (real) denominator of the current eigenvalue
++C     ZBETA   (input) COMPLEX*16
++C             The denominator of the current eigenvalue
+ C             considered.
+ C
+ C     METHOD
+ C
+-C     The function value SB02OX is set to .TRUE. for a stable eigenvalue
++C     The function value ZB02OX is set to .TRUE. for a stable eigenvalue
+ C     (i.e., with modulus less than one) and to .FALSE., otherwise.
+ C
+ C     REFERENCES
+@@ -52,16 +48,13 @@
+ C     ******************************************************************
+ C
+ C     .. Scalar Arguments ..
+-      DOUBLE PRECISION   ALPHAR, ALPHAI, BETA
+-C     .. External Functions ..
+-      DOUBLE PRECISION   DLAPY2
+-      EXTERNAL           DLAPY2
++      COMPLEX*16         ZALPHA, ZBETA
+ C     .. Intrinsic Functions ..
+       INTRINSIC          ABS
+ C     .. Executable Statements ..
+ C
+-      SB02OX = DLAPY2( ALPHAR, ALPHAI ).LT.ABS( BETA )
++      ZB02OX = ABS( ZALPHA ).LT.ABS( ZBETA )
+ C
+       RETURN
+-C *** Last line of SB02OX ***
++C *** Last line of ZB02OX ***
+       END

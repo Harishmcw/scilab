@@ -1,0 +1,31 @@
+--- SLICOT-Reference-5.9/src/SB04MD.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/sb04md.f	2025-07-25 11:32:26.560496655 +0200
+@@ -152,8 +152,8 @@
+ C     .. Local Arrays ..
+       LOGICAL           BWORK(1)
+ C     .. External Functions ..
+-      LOGICAL           SELECT
+-      EXTERNAL          SELECT
++      LOGICAL           SELECT1
++      EXTERNAL          SELECT1
+ C     .. External Subroutines ..
+       EXTERNAL          DCOPY, DGEES, DGEHRD, DGEMM, DGEMV, DLACPY,
+      $                  DORMHR, DSWAP, SB04MU, SB04MY, XERBLA
+@@ -183,7 +183,7 @@
+          IHI = N
+          MINDW = MAX( 1, 2*N*N + 8*N, 5*M, N + M )
+          IF( LQUERY ) THEN
+-            CALL DGEES( 'Vectors', 'Not ordered', SELECT, M, B, LDB,
++            CALL DGEES( 'Vectors', 'Not ordered', SELECT1, M, B, LDB,
+      $                  SDIM, DWORK, DWORK, Z, LDZ, DWORK, -1, BWORK,
+      $                  IFAIL )
+             WRKOPT = MAX( MINDW, 2*M + INT( DWORK(1) ) )
+@@ -239,7 +239,7 @@
+ C
+       IEIG  = M + 1
+       JWORK = IEIG + M
+-      CALL DGEES( 'Vectors', 'Not ordered', SELECT, M, B, LDB,
++      CALL DGEES( 'Vectors', 'Not ordered', SELECT1, M, B, LDB,
+      $            SDIM, DWORK, DWORK(IEIG), Z, LDZ, DWORK(JWORK),
+      $            LDWORK-JWORK+1, BWORK, INFO )
+       IF ( INFO.NE.0 )

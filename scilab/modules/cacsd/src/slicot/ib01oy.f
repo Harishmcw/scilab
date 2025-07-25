@@ -1,10 +1,8 @@
       SUBROUTINE IB01OY( NS, NMAX, N, SV, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
-C     To ask for user's confirmation of the system order found by 
+C     To ask for user's confirmation of the system order found by
 C     SLICOT Library routine IB01OD. This routine may be modified,
 C     but its interface must be preserved.
 C
@@ -49,7 +47,7 @@ C     KEYWORDS
 C
 C     Identification, parameter estimation, singular values, structure
 C     identification.
-C 
+C
 C  *********************************************************************
 C
 C     .. Parameters ..
@@ -87,7 +85,7 @@ C
          INFO = -2
       ELSE IF( N.LT.0 .OR. N.GT.NS ) THEN
          INFO = -3
-      END IF       
+      END IF
 C
       IF( INFO.NE.0 ) THEN
          CALL XERBLA( 'IB01OY', -INFO )
@@ -133,7 +131,7 @@ C
          END IF
 C
 C     Enter the desired value of n.
-C     
+C
    20 CONTINUE
          WRITE( OUTRMN,'(/'' Enter the desired value of n (n <= '', I5,
      $                    '');  n = '' )' ) NMAX

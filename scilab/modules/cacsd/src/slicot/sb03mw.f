@@ -1,8 +1,6 @@
       SUBROUTINE SB03MW( LTRAN, LUPPER, T, LDT, B, LDB, SCALE, X, LDX,
      $                   XNORM, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve for the 2-by-2 symmetric matrix X in
@@ -12,7 +10,7 @@ C
 C     where T is 2-by-2, B is symmetric 2-by-2, and op(T) = T or T',
 C     where T' denotes the transpose of T.
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Mode Parameters
 C
@@ -26,7 +24,7 @@ C             Specifies which triangle of the matrix B is used, and
 C             which triangle of the matrix X is computed, as follows:
 C             = .TRUE. :  The upper triangular part;
 C             = .FALSE.:  The lower triangular part.
-C            
+C
 C     Input/Output Parameters
 C
 C     T       (input) DOUBLE PRECISION array, dimension (LDT,2)
@@ -107,7 +105,7 @@ C     1993.
 C
 C     REVISIONS
 C
-C     -   
+C     -
 C
 C     KEYWORDS
 C

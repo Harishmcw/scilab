@@ -1,8 +1,6 @@
       SUBROUTINE SB04NY( RC, UL, M, A, LDA, LAMBDA, D, TOL, IWORK,
      $                   DWORK, LDDWOR, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve a system of equations in Hessenberg form with one
@@ -36,7 +34,7 @@ C     LDA     INTEGER
 C             The leading dimension of array A.  LDA >= MAX(1,M).
 C
 C     LAMBDA  (input) DOUBLE PRECISION
-C             This variable must contain the value to be added to the 
+C             This variable must contain the value to be added to the
 C             diagonal elements of A.
 C
 C     D       (input/output) DOUBLE PRECISION array, dimension (M)
@@ -59,7 +57,7 @@ C     IWORK   INTEGER array, dimension (M)
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDDWOR,M+3)
 C             The leading M-by-M part of this array is used for
-C             computing the triangular factor of the QR decomposition 
+C             computing the triangular factor of the QR decomposition
 C             of the Hessenberg matrix. The remaining 3*M elements are
 C             used as workspace for the computation of the reciprocal
 C             condition estimate.

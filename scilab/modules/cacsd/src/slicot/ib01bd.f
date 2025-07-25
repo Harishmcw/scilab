@@ -1,15 +1,13 @@
       SUBROUTINE IB01BD( METH, JOB, JOBCK, NOBR, N, M, L, NSMPL, R,
-     $                   LDR, A, LDA, C, LDC, B, LDB, D, LDD, Q, LDQ, 
-     $                   RY, LDRY, S, LDS, K, LDK, TOL, IWORK, DWORK, 
+     $                   LDR, A, LDA, C, LDC, B, LDB, D, LDD, Q, LDQ,
+     $                   RY, LDRY, S, LDS, K, LDK, TOL, IWORK, DWORK,
      $                   LDWORK, BWORK, IWARN, INFO )
-C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
 C
 C     PURPOSE
 C
 C     To estimate the system matrices A, C, B, and D, the noise
 C     covariance matrices Q, Ry, and S, and the Kalman gain matrix K
-C     of a linear time-invariant state space model, using the 
+C     of a linear time-invariant state space model, using the
 C     processed triangular factor R of the concatenated block Hankel
 C     matrices, provided by SLICOT Library routine IB01AD.
 C
@@ -23,7 +21,7 @@ C             as follows:
 C             = 'M':  MOESP  algorithm with past inputs and outputs;
 C             = 'N':  N4SID  algorithm;
 C             = 'C':  combined method:  MOESP  algorithm for finding the
-C                     matrices A and C, and  N4SID  algorithm for 
+C                     matrices A and C, and  N4SID  algorithm for
 C                     finding the matrices B and D.
 C
 C     JOB     CHARACTER*1
@@ -37,7 +35,7 @@ C     JOBCK   CHARACTER*1
 C             Specifies whether or not the covariance matrices and the
 C             Kalman gain matrix are to be computed, as follows:
 C             = 'C':  the covariance matrices only should be computed;
-C             = 'K':  the covariance matrices and the Kalman gain 
+C             = 'K':  the covariance matrices and the Kalman gain
 C                     matrix should be computed;
 C             = 'N':  the covariance matrices and the Kalman gain matrix
 C                     should not be computed.
@@ -69,23 +67,23 @@ C             On entry, the leading  2*(M+L)*NOBR-by-2*(M+L)*NOBR  part
 C             of this array must contain the relevant data for the MOESP
 C             or N4SID algorithms, as constructed by SLICOT Library
 C             routine IB01AD. Let  R_ij,  i,j = 1:4,  be the
-C             ij submatrix of  R  (denoted  S  in IB01AD),  partitioned 
-C             by  M*NOBR,  L*NOBR,  M*NOBR,  and  L*NOBR  rows and 
+C             ij submatrix of  R  (denoted  S  in IB01AD),  partitioned
+C             by  M*NOBR,  L*NOBR,  M*NOBR,  and  L*NOBR  rows and
 C             columns. The submatrix  R_22  contains the matrix of left
 C             singular vectors used. Also needed, for  METH = 'N'  or
 C             JOBCK <> 'N',  are the submatrices  R_11,  R_14 : R_44,
-C             and, for  METH = 'M' or 'C'  and  JOB <> 'C', the 
+C             and, for  METH = 'M' or 'C'  and  JOB <> 'C', the
 C             submatrices  R_31  and  R_12,  containing the processed
 C             matrices  R_1c  and  R_2c,  respectively, as returned by
 C             SLICOT Library routine IB01AD.
-C             Moreover, if  METH = 'N'  and  JOB = 'A' or 'C',  the 
+C             Moreover, if  METH = 'N'  and  JOB = 'A' or 'C',  the
 C             block-row  R_41 : R_43  must contain the transpose of the
 C             block-column  R_14 : R_34  as returned by SLICOT Library
-C             routine IB01AD. 
+C             routine IB01AD.
 C             The remaining part of  R  is used as workspace.
 C             On exit, part of this array is overwritten. Specifically,
 C             if  METH = 'M',  R_22  and  R_31  are overwritten if
-C                 JOB = 'B' or 'D',  and  R_12,  R_22,  R_14 : R_34,  
+C                 JOB = 'B' or 'D',  and  R_12,  R_22,  R_14 : R_34,
 C                 and possibly  R_11  are overwritten if  JOBCK <> 'N';
 C             if  METH = 'N',  all needed submatrices are overwritten.
 C             The details of the contents of  R  need not be known if
@@ -96,45 +94,45 @@ C     LDR     INTEGER
 C             The leading dimension of the array  R.
 C             LDR >= 2*(M+L)*NOBR.
 C
-C     A       (input or output) DOUBLE PRECISION array, dimension 
+C     A       (input or output) DOUBLE PRECISION array, dimension
 C             (LDA,N)
-C             On entry, if  METH = 'N' or 'C'  and  JOB = 'B' or 'D', 
+C             On entry, if  METH = 'N' or 'C'  and  JOB = 'B' or 'D',
 C             the leading N-by-N part of this array must contain the
 C             system state matrix.
-C             If  METH = 'M'  or  (METH = 'N' or 'C'  and JOB = 'A' 
+C             If  METH = 'M'  or  (METH = 'N' or 'C'  and JOB = 'A'
 C             or 'C'),  this array need not be set on input.
 C             On exit, if  JOB = 'A' or 'C'  and  INFO = 0,  the
-C             leading N-by-N part of this array contains the system 
+C             leading N-by-N part of this array contains the system
 C             state matrix.
 C
 C     LDA     INTEGER
-C             The leading dimension of the array A.  
-C             LDA >= N,  if  JOB = 'A' or 'C',  or  METH = 'N' or 'C'  
+C             The leading dimension of the array A.
+C             LDA >= N,  if  JOB = 'A' or 'C',  or  METH = 'N' or 'C'
 C                            and  JOB = 'B' or 'D';
 C             LDA >= 1,  otherwise.
 C
-C     C       (input or output) DOUBLE PRECISION array, dimension 
+C     C       (input or output) DOUBLE PRECISION array, dimension
 C             (LDC,N)
 C             On entry, if  METH = 'N' or 'C'  and  JOB = 'B' or 'D',
 C             the leading L-by-N part of this array must contain the
 C             system output matrix.
 C             If  METH = 'M'  or  (METH = 'N' or 'C'  and JOB = 'A'
 C             or 'C'),  this array need not be set on input.
-C             On exit, if  JOB = 'A' or 'C'  and  INFO = 0,  or 
-C             INFO = 3  (or  INFO >= 0,  for  METH = 'M'),  the leading 
+C             On exit, if  JOB = 'A' or 'C'  and  INFO = 0,  or
+C             INFO = 3  (or  INFO >= 0,  for  METH = 'M'),  the leading
 C             L-by-N part of this array contains the system output
 C             matrix.
 C
 C     LDC     INTEGER
 C             The leading dimension of the array C.
-C             LDC >= L,  if  JOB = 'A' or 'C',  or  METH = 'N' or 'C'  
+C             LDC >= L,  if  JOB = 'A' or 'C',  or  METH = 'N' or 'C'
 C                            and  JOB = 'B' or 'D';
 C             LDC >= 1,  otherwise.
 C
 C     B       (output) DOUBLE PRECISION array, dimension (LDB,M)
-C             If  M > 0,  JOB = 'A', 'B', or 'D'  and  INFO = 0,  the 
-C             leading N-by-M part of this array contains the system 
-C             input matrix. If  M = 0  or  JOB = 'C',  this array is 
+C             If  M > 0,  JOB = 'A', 'B', or 'D'  and  INFO = 0,  the
+C             leading N-by-M part of this array contains the system
+C             input matrix. If  M = 0  or  JOB = 'C',  this array is
 C             not referenced.
 C
 C     LDB     INTEGER
@@ -146,7 +144,7 @@ C     D       (output) DOUBLE PRECISION array, dimension (LDD,M)
 C             If  M > 0,  JOB = 'A' or 'D'  and  INFO = 0,  the leading
 C             L-by-M part of this array contains the system input-output
 C             matrix. If  M = 0  or  JOB = 'C' or 'B',  this array is
-C             not referenced.  
+C             not referenced.
 C
 C     LDD     INTEGER
 C             The leading dimension of the array D.
@@ -190,7 +188,7 @@ C             The leading dimension of the array S.
 C             LDS >= N,  if JOBCK = 'C' or 'K';
 C             LDS >= 1,  if JOBCK = 'N'.
 C
-C     K       (output) DOUBLE PRECISION array, dimension ( LDK,L ) 
+C     K       (output) DOUBLE PRECISION array, dimension ( LDK,L )
 C             If  JOBCK = 'K',  the leading  N-by-L  part of this array
 C             contains the estimated Kalman gain matrix.
 C             If  JOBCK = 'C' or 'N',  this array is not referenced.
@@ -207,11 +205,11 @@ C             The tolerance to be used for estimating the rank of
 C             matrices. If the user sets  TOL > 0,  then the given value
 C             of  TOL  is used as a lower bound for the reciprocal
 C             condition number;  an m-by-n matrix whose estimated
-C             condition number is less than  1/TOL  is considered to  
-C             be of full rank.  If the user sets  TOL <= 0,  then an 
-C             implicitly computed, default tolerance, defined by 
-C             TOLDEF = m*n*EPS,  is used instead, where  EPS  is the 
-C             relative machine precision (see LAPACK Library routine 
+C             condition number is less than  1/TOL  is considered to
+C             be of full rank.  If the user sets  TOL <= 0,  then an
+C             implicitly computed, default tolerance, defined by
+C             TOLDEF = m*n*EPS,  is used instead, where  EPS  is the
+C             relative machine precision (see LAPACK Library routine
 C             DLAMCH).
 C
 C     Workspace
@@ -220,9 +218,9 @@ C     IWORK   INTEGER array, dimension (LIWORK)
 C             LIWORK >= max(LIW1,LIW2), where
 C             LIW1 = N,                     if METH <> 'N' and M = 0
 C                                        or JOB = 'C' and JOBCK = 'N';
-C             LIW1 = M*NOBR+N,              if METH <> 'N', JOB = 'C', 
+C             LIW1 = M*NOBR+N,              if METH <> 'N', JOB = 'C',
 C                                           and JOBCK <> 'N';
-C             LIW1 = max(L*NOBR,M*NOBR),    if METH = 'M', JOB <> 'C', 
+C             LIW1 = max(L*NOBR,M*NOBR),    if METH = 'M', JOB <> 'C',
 C                                           and JOBCK = 'N';
 C             LIW1 = max(L*NOBR,M*NOBR+N),  if METH = 'M', JOB <> 'C',
 C                                           and JOBCK = 'C' or 'K';
@@ -233,14 +231,14 @@ C             LIW2 = N*N,                   if JOBCK =  'K'.
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDWORK)
 C             On exit, if  INFO = 0,  DWORK(1) returns the optimal value
-C             of LDWORK,  and  DWORK(2),  DWORK(3),  DWORK(4),  and  
+C             of LDWORK,  and  DWORK(2),  DWORK(3),  DWORK(4),  and
 C             DWORK(5)  contain the reciprocal condition numbers of the
 C             triangular factors of the following matrices (defined in
 C             SLICOT Library routine IB01PD and in the lower level
 C             routines):
 C                GaL  (GaL = Un(1:(s-1)*L,1:n)),
 C                R_1c (if  METH = 'M' or 'C'),
-C                M    (if  JOBCK = 'C' or 'K'  or  METH = 'N'),  and  
+C                M    (if  JOBCK = 'C' or 'K'  or  METH = 'N'),  and
 C                Q or T  (see SLICOT Library routine IB01PY or IB01PX),
 C             respectively.
 C             If  METH = 'N',  DWORK(3)  is set to one without any
@@ -274,29 +272,30 @@ C             value of LDWORK.
 C
 C     LDWORK  INTEGER
 C             The length of the array DWORK.
-C             LDWORK >= max( LDW1,LDW2,LDW3 ), where, if METH = 'M',  
-C             LDW1 >= max( 2*(L*NOBR-L)*N+2*N, (L*NOBR-L)*N+N*N+7*N ), 
+C             LDWORK >= max( LDW1,LDW2,LDW3 ), where, if METH = 'M',
+C             LDW1 >= max( 2*(L*NOBR-L)*N+2*N, (L*NOBR-L)*N+N*N+7*N ),
 C                     if JOB = 'C' or JOB = 'A' and M = 0;
 C             LDW1 >= max( 2*(L*NOBR-L)*N+N*N+7*N,
-C                          (L*NOBR-L)*N+N+6*M*NOBR, (L*NOBR-L)*N+N+ 
-C                          max( L+M*NOBR, L*NOBR + max( 3*L*NOBR, M ))),
-C                     if M > 0 and JOB = 'A', 'B', or 'D'; 
+C                          (L*NOBR-L)*N+N+6*M*NOBR, (L*NOBR-L)*N+N+
+C                          max( L+M*NOBR, L*NOBR +
+C                                         max( 3*L*NOBR+1, M ) ) ),
+C                     if M > 0 and JOB = 'A', 'B', or 'D';
 C             LDW2 >= 0,                          if JOBCK = 'N';
 C             LDW2 >= L*NOBR*N+
 C                     max( (L*NOBR-L)*N+Aw+2*N+max(5*N,(2*M+L)*NOBR+L),
-C                          4*(M*NOBR+N), M*NOBR+2*N+L ),
+C                          4*(M*NOBR+N)+1, M*NOBR+2*N+L ),
 C                                                 if JOBCK = 'C' or 'K',
 C             where Aw = N+N*N, if M = 0 or JOB = 'C';
 C                   Aw = 0,     otherwise;
-C             if METH = 'N',  
+C             if METH = 'N',
 C             LDW1 >= L*NOBR*N+max( (L*NOBR-L)*N+2*N+(2*M+L)*NOBR+L,
 C                                   2*(L*NOBR-L)*N+N*N+8*N,
-C                                   N+4*(M*NOBR+N), M*NOBR+3*N+L );
+C                                   N+4*(M*NOBR+N)+1, M*NOBR+3*N+L );
 C             LDW2 >= 0, if M = 0 or JOB = 'C';
 C             LDW2 >= L*NOBR*N+M*NOBR*(N+L)*(M*(N+L)+1)+
 C                                max( (N+L)**2, 4*M*(N+L)+1 ),
-C                     if M > 0 and JOB = 'A', 'B', or 'D'; 
-C             and, if METH = 'C', LDW1 as 
+C                     if M > 0 and JOB = 'A', 'B', or 'D';
+C             and, if METH = 'C', LDW1 as
 C             max( LDW1 for METH = 'M', JOB = 'C', LDW1 for METH = 'N'),
 C             and LDW2 for METH = 'N' are used;
 C             LDW3 >= 0,                     if JOBCK <> 'K';
@@ -340,19 +339,19 @@ C     In the MOESP approach, the matrices  A  and  C  are first
 C     computed from an estimated extended observability matrix [1],
 C     and then, the matrices  B  and  D  are obtained by solving an
 C     extended linear system in a least squares sense.
-C     In the N4SID approach, besides the estimated extended 
+C     In the N4SID approach, besides the estimated extended
 C     observability matrix, the solutions of two least squares problems
 C     are used to build another least squares problem, whose solution
 C     is needed to compute the system matrices  A,  C,  B,  and  D.  The
 C     solutions of the two least squares problems are also optionally
 C     used by both approaches to find the covariance matrices.
-C     The Kalman gain matrix is obtained by solving a discrete-time 
+C     The Kalman gain matrix is obtained by solving a discrete-time
 C     algebraic Riccati equation.
 C
 C     REFERENCES
 C
 C     [1] Verhaegen M., and Dewilde, P.
-C         Subspace Model Identification. Part 1: The output-error 
+C         Subspace Model Identification. Part 1: The output-error
 C         state-space model identification class of algorithms.
 C         Int. J. Control, 56, pp. 1187-1210, 1992.
 C
@@ -368,7 +367,7 @@ C         Ph. D. Thesis, Department of Electrical Engineering,
 C         Katholieke Universiteit Leuven, Belgium, Feb. 1995.
 C
 C     [4] Sima, V.
-C         Subspace-based Algorithms for Multivariable System 
+C         Subspace-based Algorithms for Multivariable System
 C         Identification.
 C         Studies in Informatics and Control, 5, pp. 335-344, 1996.
 C
@@ -379,21 +378,21 @@ C
 C     FURTHER COMMENTS
 C
 C     The covariance matrices are computed using the N4SID approach.
-C     Therefore, for efficiency reasons, it is advisable to set 
-C     METH = 'N',  if the Kalman gain matrix or covariance matrices 
-C     are needed  (JOBCK = 'K', or 'C').  When  JOBCK = 'N',  it could 
-C     be more efficient to use the combined method,  METH = 'C'. 
+C     Therefore, for efficiency reasons, it is advisable to set
+C     METH = 'N',  if the Kalman gain matrix or covariance matrices
+C     are needed  (JOBCK = 'K', or 'C').  When  JOBCK = 'N',  it could
+C     be more efficient to use the combined method,  METH = 'C'.
 C     Often, this combination will also provide better accuracy than
 C     MOESP algorithm.
 C     In some applications, it is useful to compute the system matrices
-C     using two calls to this routine, the first one with  JOB = 'C', 
+C     using two calls to this routine, the first one with  JOB = 'C',
 C     and the second one with  JOB = 'B' or 'D'.  This is slightly less
 C     efficient than using a single call with  JOB = 'A',  because some
-C     calculations are repeated. If  METH = 'N',  all the calculations 
-C     at the first call are performed again at the second call; 
-C     moreover, it is required to save the needed submatrices of  R 
+C     calculations are repeated. If  METH = 'N',  all the calculations
+C     at the first call are performed again at the second call;
+C     moreover, it is required to save the needed submatrices of  R
 C     before the first call and restore them before the second call.
-C     If the covariance matrices and/or the Kalman gain are desired,  
+C     If the covariance matrices and/or the Kalman gain are desired,
 C     JOBCK  should be set to  'C'  or  'K'  at the second call.
 C     If  B  and  D  are both needed, they should be computed at once.
 C
@@ -403,7 +402,7 @@ C     V. Sima, Research Institute for Informatics, Bucharest, Dec. 1999.
 C
 C     REVISIONS
 C
-C     March 2000, August 2000.
+C     March 2000, August 2000, Sept. 2001, March 2005.
 C
 C     KEYWORDS
 C
@@ -422,13 +421,13 @@ C     .. Scalar Arguments ..
       CHARACTER          JOB, JOBCK, METH
 C     .. Array Arguments ..
       DOUBLE PRECISION   A(LDA, *), B(LDB, *), C(LDC, *), D(LDD, *),
-     $                   DWORK(*),  K(LDK, *), Q(LDQ, *), R(LDR, *), 
+     $                   DWORK(*),  K(LDK, *), Q(LDQ, *), R(LDR, *),
      $                   RY(LDRY, *), S(LDS, *)
       INTEGER            IWORK( * )
       LOGICAL            BWORK( * )
 C     .. Local Scalars ..
       DOUBLE PRECISION   FERR, RCOND, RCONDR, RNORM, SEP
-      INTEGER            I, IA, IAW, IC, ID, IERR, IFACT, IG, IK, IO, 
+      INTEGER            I, IA, IAW, IC, ID, IERR, IFACT, IG, IK, IO,
      $                   IQ, IR, IS, IT, IV, IWARNL, IWI, IWR, IX,
      $                   JWORK, LDUNN, LL, LMMNOL, LMNOBR, LNOBR,
      $                   MAXWRK, MINWRK, MNOBR, MNOBRN, N2, NL, NN, NPL,
@@ -516,7 +515,7 @@ C
          INFO = -24
       ELSE IF( LDK.LT.1  .OR. ( WITHK  .AND. LDK.LT.N ) )  THEN
          INFO = -26
-      ELSE IF( LDWORK.GE.1 ) THEN
+      ELSE
 C
 C        Compute workspace.
 C        (Note: Comments in the code beginning "Workspace:" describe the
@@ -525,40 +524,40 @@ C         as well as the preferred amount for good performance.)
 C
          IAW    = 0
          MINWRK = LDUNN + 4*N
-         IF( .NOT.N4SID ) THEN 
+         IF( .NOT.N4SID ) THEN
             ID = 0
-            IF( WITHC ) THEN 
+            IF( WITHC ) THEN
                MINWRK = MAX( MINWRK, 2*LDUNN + N2, LDUNN + NN + 7*N )
             END IF
          ELSE
             ID = N
          END IF
 C
-         IF( ( M.GT.0 .AND. WITHB ) .OR. .NOT.MOESP ) THEN 
+         IF( ( M.GT.0 .AND. WITHB ) .OR. .NOT.MOESP ) THEN
             MINWRK = MAX( MINWRK, 2*LDUNN + NN + ID + 7*N )
-            IF ( MOESP ) 
-     $         MINWRK = MAX( MINWRK, LDUNN + N + 6*MNOBR, LDUNN + N + 
-     $                       MAX( L + MNOBR, LNOBR + MAX( 3*LNOBR, M ) )
-     $                     )
-         ELSE 
-            IF( .NOT.N4SID ) 
+            IF ( MOESP )
+     $         MINWRK = MAX( MINWRK, LDUNN + N + 6*MNOBR, LDUNN + N +
+     $                       MAX( L + MNOBR, LNOBR +
+     $                                       MAX( 3*LNOBR + 1, M ) ) )
+         ELSE
+            IF( .NOT.N4SID )
      $         IAW = N + NN
          END IF
 C
-         IF( .NOT.MOESP .OR. WITHCO ) THEN 
+         IF( .NOT.MOESP .OR. WITHCO ) THEN
             MINWRK = MAX( MINWRK, LDUNN + IAW + N2 + MAX( 5*N, LMMNOL ),
-     $                    ID + 4*MNOBRN, ID + MNOBRN + NPL ) 
-            IF( .NOT.MOESP .AND. M.GT.0 .AND. WITHB ) 
-     $         MINWRK = MAX( MINWRK, MNOBR*NPL*( M*NPL + 1 ) + 
+     $                    ID + 4*MNOBRN + 1, ID + MNOBRN + NPL )
+            IF( .NOT.MOESP .AND. M.GT.0 .AND. WITHB )
+     $         MINWRK = MAX( MINWRK, MNOBR*NPL*( M*NPL + 1 ) +
      $                       MAX( NPL**2, 4*M*NPL + 1 ) )
             MINWRK = LNOBR*N + MINWRK
          END IF
 C
-         IF( WITHK ) THEN 
+         IF( WITHK ) THEN
             MINWRK = MAX( MINWRK, 4*NN + 2*NL + LL + MAX( 3*L, NL ),
-     $                    14*NN + 12*N + 5 ) 
+     $                    14*NN + 12*N + 5 )
          END IF
-C          
+C
          IF ( LDWORK.LT.MINWRK ) THEN
             INFO = -30
             DWORK( 1 ) = MINWRK
@@ -603,13 +602,13 @@ C
                JOBCOV = JOBCV
             END IF
             CALL IB01PD( 'MOESP', 'C and A', JOBCOV, NOBR, N, M, L,
-     $                   NSMPL, R, LDR, A, LDA, C, LDC, B, LDB, D, LDD, 
+     $                   NSMPL, R, LDR, A, LDA, C, LDC, B, LDB, D, LDD,
      $                   Q, LDQ, RY, LDRY, S, LDS, DWORK(IO), LNOBR,
-     $                   TOL, IWORK, DWORK(JWORK), LDWORK-JWORK+1, 
+     $                   TOL, IWORK, DWORK(JWORK), LDWORK-JWORK+1,
      $                   IWARNL, INFO )
-            IF ( INFO.NE.0 ) 
-     $         RETURN 
-            IWARN  = MAX( IWARN, IWARNL )  
+            IF ( INFO.NE.0 )
+     $         RETURN
+            IWARN  = MAX( IWARN, IWARNL )
             MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
          END IF
 C
@@ -620,15 +619,15 @@ C
                JOBBD = 'D'
             END IF
             CALL IB01PD( 'N4SID', JOBBD, JOBCV, NOBR, N, M, L, NSMPL, R,
-     $                LDR, A, LDA, C, LDC, B, LDB, D, LDD, Q, LDQ, 
+     $                LDR, A, LDA, C, LDC, B, LDB, D, LDD, Q, LDQ,
      $                RY, LDRY, S, LDS, DWORK(IO), LNOBR, TOL, IWORK,
      $                DWORK(JWORK), LDWORK-JWORK+1, IWARNL, INFO )
-            IWARN  = MAX( IWARN, IWARNL )  
+            IWARN  = MAX( IWARN, IWARNL )
          END IF
       END IF
 C
-      IF ( INFO.NE.0 ) 
-     $   RETURN 
+      IF ( INFO.NE.0 )
+     $   RETURN
       MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
 C
       DO 10 I = 1, 4
@@ -652,7 +651,7 @@ C
 C
 C           Compute the Kalman gain matrix.
 C
-C           Convert the optimal problem with coupling weighting terms 
+C           Convert the optimal problem with coupling weighting terms
 C           to a standard problem.
 C           Workspace:  need   4*N*N+2*N*L+L*L+max( 3*L,N*L );
 C                       prefer larger.
@@ -666,25 +665,25 @@ C
             IS    = IR + LL
             JWORK = IS + NL
 C
-            CALL MA02AD( 'Full',  N, N, A,  LDA,  DWORK(IA), N ) 
-            CALL MA02AD( 'Full',  L, N, C,  LDC,  DWORK(IC), N ) 
-            CALL DLACPY( 'Upper', N, N, Q,  LDQ,  DWORK(IQ), N ) 
-            CALL DLACPY( 'Upper', L, L, RY, LDRY, DWORK(IR), L ) 
-            CALL DLACPY( 'Full',  N, L, S,  LDS,  DWORK(IS), N ) 
+            CALL MA02AD( 'Full',  N, N, A,  LDA,  DWORK(IA), N )
+            CALL MA02AD( 'Full',  L, N, C,  LDC,  DWORK(IC), N )
+            CALL DLACPY( 'Upper', N, N, Q,  LDQ,  DWORK(IQ), N )
+            CALL DLACPY( 'Upper', L, L, RY, LDRY, DWORK(IR), L )
+            CALL DLACPY( 'Full',  N, L, S,  LDS,  DWORK(IS), N )
 C
             CALL SB02MT( 'G needed', 'Nonzero S', 'Not factored',
-     $                   'Upper', N, L, DWORK(IA), N, DWORK(IC), N, 
+     $                   'Upper', N, L, DWORK(IA), N, DWORK(IC), N,
      $                   DWORK(IQ), N, DWORK(IR), L, DWORK(IS), N,
-     $                   IWORK, IFACT, DWORK(IG), N, IWORK(L+1), 
+     $                   IWORK, IFACT, DWORK(IG), N, IWORK(L+1),
      $                   DWORK(JWORK), LDWORK-JWORK+1, IERR )
             IF ( IERR.NE.0 ) THEN
-               INFO = 3 
-               RETURN 
+               INFO = 3
+               RETURN
             END IF
             MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
             RCONDR = DWORK(JWORK+1)
 C
-C           Solve the Riccati equation. 
+C           Solve the Riccati equation.
 C           Workspace:  need   14*N*N+12*N+5;
 C                       prefer larger.
 C
@@ -696,16 +695,16 @@ C
             JWORK = IS  + N2*N2
 C
             CALL SB02RD( 'All', 'Discrete', 'Direct', 'NoTranspose',
-     $                   'Upper', 'General scaling', 'Unstable first', 
+     $                   'Upper', 'General scaling', 'Unstable first',
      $                   'Not factored', 'Reduced', N, DWORK(IA), N,
      $                   DWORK(IT), N, DWORK(IV), N, DWORK(IG), N,
-     $                   DWORK(IQ), N, DWORK(IX), N, SEP, RCOND, FERR, 
-     $                   DWORK(IWR), DWORK(IWI), DWORK(IS), N2, IWORK, 
+     $                   DWORK(IQ), N, DWORK(IX), N, SEP, RCOND, FERR,
+     $                   DWORK(IWR), DWORK(IWI), DWORK(IS), N2, IWORK,
      $                   DWORK(JWORK), LDWORK-JWORK+1, BWORK, IERR )
 C
             IF ( IERR.NE.0 .AND. IERR.LT.7 ) THEN
-               INFO = IERR + 3 
-               RETURN 
+               INFO = IERR + 3
+               RETURN
             END IF
             MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
 C
@@ -713,7 +712,7 @@ C
                RCND(I+4) = DWORK(JWORK+I)
    30       CONTINUE
 C
-C           Compute the gain matrix. 
+C           Compute the gain matrix.
 C           Workspace:  need   2*N*N+2*N*L+L*L+3*L;
 C                       prefer larger.
 C
@@ -723,27 +722,27 @@ C
             IK    = IR + LL
             JWORK = IK + NL
 C
-            CALL MA02AD( 'Full',  N, N, A,  LDA,  DWORK(IA), N ) 
-            CALL MA02AD( 'Full',  L, N, C,  LDC,  DWORK(IC), N ) 
-            CALL DLACPY( 'Upper', L, L, RY, LDRY, DWORK(IR), L ) 
+            CALL MA02AD( 'Full',  N, N, A,  LDA,  DWORK(IA), N )
+            CALL MA02AD( 'Full',  L, N, C,  LDC,  DWORK(IC), N )
+            CALL DLACPY( 'Upper', L, L, RY, LDRY, DWORK(IR), L )
 C
             CALL SB02ND( 'Discrete', 'NotFactored', 'Upper',
      $                   'Nonzero S', N, L, 0, DWORK(IA), N, DWORK(IC),
      $                   N, DWORK(IR), L, IWORK, S, LDS, DWORK(IX), N,
      $                   RNORM, DWORK(IK), L, OUFACT, IWORK(L+1),
-     $                   DWORK(JWORK), LDWORK-JWORK+1, IERR )   
+     $                   DWORK(JWORK), LDWORK-JWORK+1, IERR )
 C
             IF ( IERR.NE.0 ) THEN
                IF ( IERR.LE.L+1 ) THEN
-                  INFO = 3 
+                  INFO = 3
                ELSE IF ( IERR.EQ.L+2 ) THEN
-                  INFO = 10 
+                  INFO = 10
                END IF
-               RETURN 
+               RETURN
             END IF
             MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
 C
-            CALL MA02AD( 'Full', L, N, DWORK(IK), L, K, LDK ) 
+            CALL MA02AD( 'Full', L, N, DWORK(IK), L, K, LDK )
 C
 C           Set the accuracy parameters.
 C

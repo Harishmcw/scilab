@@ -1,14 +1,12 @@
       SUBROUTINE SB04QU( N, M, IND, A, LDA, B, LDB, C, LDC, D, IPR,
      $                   INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To construct and solve a linear algebraic system of order 2*M
 C     whose coefficient matrix has zeros below the third subdiagonal,
-C     and zero elements on the third subdiagonal with even column 
-C     indices. Such systems appear when solving discrete-time Sylvester 
+C     and zero elements on the third subdiagonal with even column
+C     indices. Such systems appear when solving discrete-time Sylvester
 C     equations using the Hessenberg-Schur method.
 C
 C     ARGUMENTS
@@ -63,7 +61,7 @@ C
 C     METHOD
 C
 C     A special linear algebraic system of order 2*M, whose coefficient
-C     matrix has zeros below the third subdiagonal and zero elements on 
+C     matrix has zeros below the third subdiagonal and zero elements on
 C     the third subdiagonal with even column indices, is constructed and
 C     solved. The coefficient matrix is stored compactly, row-wise.
 C
@@ -78,7 +76,7 @@ C         Algorithms for Linear-quadratic Optimization.
 C         Marcel Dekker, Inc., New York, 1996.
 C
 C     NUMERICAL ASPECTS
-C     
+C
 C     None.
 C
 C     CONTRIBUTORS
@@ -115,36 +113,36 @@ C     .. Intrinsic Functions ..
 C     .. Executable Statements ..
 C
       IND1 = IND - 1
-C  
-      IF ( IND.LT.N ) THEN   	
+C
+      IF ( IND.LT.N ) THEN
          DUM(1) = ZERO
-         CALL DCOPY ( M, DUM, 0, D, 1 ) 
+         CALL DCOPY ( M, DUM, 0, D, 1 )
          DO 10 I = IND + 1, N
             CALL DAXPY ( M, B(IND1,I), C(1,I), 1, D, 1 )
    10    CONTINUE
-C      
+C
          DO 20 I = 2, M
-            C(I,IND1) = C(I,IND1) - A(I,I-1)*D(I-1) 
-   20    CONTINUE  
+            C(I,IND1) = C(I,IND1) - A(I,I-1)*D(I-1)
+   20    CONTINUE
          CALL DTRMV ( 'Upper', 'No Transpose', 'Non Unit', M, A, LDA,
      $                D, 1 )
          DO 30 I = 1, M
-            C(I,IND1) = C(I,IND1) - D(I) 
-   30    CONTINUE  
-C 
-         CALL DCOPY ( M, DUM, 0, D, 1 ) 
+            C(I,IND1) = C(I,IND1) - D(I)
+   30    CONTINUE
+C
+         CALL DCOPY ( M, DUM, 0, D, 1 )
          DO 40 I = IND + 1, N
             CALL DAXPY ( M, B(IND,I), C(1,I), 1, D, 1 )
    40    CONTINUE
 C
          DO 50 I = 2, M
-            C(I,IND) = C(I,IND) - A(I,I-1)*D(I-1) 
-   50    CONTINUE  
+            C(I,IND) = C(I,IND) - A(I,I-1)*D(I-1)
+   50    CONTINUE
          CALL DTRMV ( 'Upper', 'No Transpose', 'Non Unit', M, A, LDA,
      $                D, 1 )
          DO 60 I = 1, M
             C(I,IND) = C(I,IND) - D(I)
-   60    CONTINUE  
+   60    CONTINUE
       END IF
 C
 C     Construct the linear algebraic system of order 2*M.
@@ -191,7 +189,7 @@ C
 C
          DO 90 I = 1, M
             I2 = I2 + 2
-            C(I,IND1) = D(IPR(I2-1))    
+            C(I,IND1) = D(IPR(I2-1))
             C(I,IND)  = D(IPR(I2))
    90    CONTINUE
 C

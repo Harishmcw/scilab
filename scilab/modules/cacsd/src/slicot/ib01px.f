@@ -3,26 +3,24 @@
      $                   D, LDD, TOL, IWORK, DWORK, LDWORK, IWARN,
      $                   INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
-C     To build and solve the least squares problem  T*X = Kv,  and 
+C     To build and solve the least squares problem  T*X = Kv,  and
 C     estimate the matrices B and D of a linear time-invariant (LTI)
 C     state space model, using the solution  X,  and the singular
 C     value decomposition information and other intermediate results,
-C     provided by other routines. 
+C     provided by other routines.
 C
 C     The matrix  T  is computed as a sum of Kronecker products,
 C
 C        T = T + kron(Uf(:,(i-1)*m+1:i*m),N_i),  for i = 1 : s,
 C
 C     (with  T  initialized by zero), where  Uf  is the triangular
-C     factor of the QR factorization of the future input part (see 
+C     factor of the QR factorization of the future input part (see
 C     SLICOT Library routine IB01ND),  N_i  is given by the i-th block
 C     row of the matrix
 C
-C            [ Q_11  Q_12  ...  Q_1,s-2  Q_1,s-1  Q_1s ]   [ I_L  0  ] 
+C            [ Q_11  Q_12  ...  Q_1,s-2  Q_1,s-1  Q_1s ]   [ I_L  0  ]
 C            [ Q_12  Q_13  ...  Q_1,s-1    Q_1s    0   ]   [         ]
 C        N = [ Q_13  Q_14  ...    Q_1s      0      0   ] * [         ],
 C            [  :     :            :        :      :   ]   [         ]
@@ -34,8 +32,8 @@ C               [   -L_1|1    ]          [ M_i-1 - L_1|i ]
 C        Q_11 = [             ],  Q_1i = [               ],  i = 2:s,
 C               [ I_L - L_2|1 ]          [     -L_2|i    ]
 C
-C     are  (n+L)-by-L  matrices, and  GaL  is built from the first  n  
-C     relevant singular vectors,  GaL = Un(1:L(s-1),1:n),  computed 
+C     are  (n+L)-by-L  matrices, and  GaL  is built from the first  n
+C     relevant singular vectors,  GaL = Un(1:L(s-1),1:n),  computed
 C     by IB01ND.
 C
 C     The vector  Kv  is vec(K), with the matrix  K  defined by
@@ -43,7 +41,7 @@ C
 C        K = [ K_1  K_2  K_3  ...  K_s ],
 C
 C     where  K_i = K(:,(i-1)*m+1:i*m),  i = 1:s,  is  (n+L)-by-m.
-C     The given matrices are  Uf,  GaL,  and  
+C     The given matrices are  Uf,  GaL,  and
 C
 C            [ L_1|1  ...  L_1|s ]
 C        L = [                   ],   (n+L)-by-L*s,
@@ -80,22 +78,22 @@ C
 C     L       (input) INTEGER
 C             The number of system outputs.  L > 0.
 C
-C     UF      (input/output) DOUBLE PRECISION array, dimension 
-C             ( LDUF,M*NOBR ) 
+C     UF      (input/output) DOUBLE PRECISION array, dimension
+C             ( LDUF,M*NOBR )
 C             On entry, the leading  M*NOBR-by-M*NOBR  upper triangular
-C             part of this array must contain the upper triangular 
+C             part of this array must contain the upper triangular
 C             factor of the QR factorization of the future input part,
 C             as computed by SLICOT Library routine IB01ND.
-C             The strict lower triangle need not be set to zero. 
+C             The strict lower triangle need not be set to zero.
 C             On exit, the leading  M*NOBR-by-M*NOBR  upper triangular
-C             part of this array is unchanged, and the strict lower 
+C             part of this array is unchanged, and the strict lower
 C             triangle is set to zero.
 C
 C     LDUF    INTEGER
 C             The leading dimension of the array  UF.
 C             LDUF >= MAX( 1, M*NOBR ).
 C
-C     UN      (input) DOUBLE PRECISION array, dimension ( LDUN,N ) 
+C     UN      (input) DOUBLE PRECISION array, dimension ( LDUN,N )
 C             The leading  L*(NOBR-1)-by-N  part of this array must
 C             contain the matrix  GaL,  i.e., the leading part of the
 C             first  N  columns of the matrix  Un  of relevant singular
@@ -105,18 +103,18 @@ C     LDUN    INTEGER
 C             The leading dimension of the array  UN.
 C             LDUN >= L*(NOBR-1).
 C
-C     UL      (input/output) DOUBLE PRECISION array, dimension 
+C     UL      (input/output) DOUBLE PRECISION array, dimension
 C             ( LDUL,L*NOBR )
 C             On entry, the leading  (N+L)-by-L*NOBR  part of this array
 C             must contain the given matrix  L.
 C             On exit, if  M > 0,  the leading  (N+L)-by-L*NOBR  part of
-C             this array is overwritten by the matrix  
-C             [ Q_11  Q_12  ...  Q_1,s-2  Q_1,s-1  Q_1s ]. 
+C             this array is overwritten by the matrix
+C             [ Q_11  Q_12  ...  Q_1,s-2  Q_1,s-1  Q_1s ].
 C
 C     LDUL    INTEGER
 C             The leading dimension of the array  UL.  LDUL >= N+L.
 C
-C     PGAL    (input) DOUBLE PRECISION array, dimension 
+C     PGAL    (input) DOUBLE PRECISION array, dimension
 C             ( LDPGAL,L*(NOBR-1) )
 C             The leading  N-by-L*(NOBR-1)  part of this array must
 C             contain the pseudoinverse of the matrix  GaL,  computed by
@@ -128,7 +126,7 @@ C
 C     K       (input) DOUBLE PRECISION array, dimension ( LDK,M*NOBR )
 C             The leading  (N+L)-by-M*NOBR  part of this array must
 C             contain the given matrix  K.
-C            
+C
 C     LDK     INTEGER
 C             The leading dimension of the array  K.  LDK >= N+L.
 C
@@ -137,29 +135,29 @@ C             The leading  (N+L)*M*NOBR-by-M*(N+L)  part of this array
 C             contains details of the complete orthogonal factorization
 C             of the coefficient matrix  T  of the least squares problem
 C             which is solved for getting the system matrices B and D.
-C            
+C
 C     LDR     INTEGER
 C             The leading dimension of the array  R.
 C             LDR >= MAX( 1, (N+L)*M*NOBR ).
-C            
-C     X       (output) DOUBLE PRECISION array, dimension 
-C             ( (N+L)*M*NOBR ) 
+C
+C     X       (output) DOUBLE PRECISION array, dimension
+C             ( (N+L)*M*NOBR )
 C             The leading  M*(N+L)  elements of this array contain the
 C             least squares solution of the system  T*X = Kv.
 C             The remaining elements are used as workspace (to store the
 C             corresponding part of the vector Kv = vec(K)).
-C            
+C
 C     B       (output) DOUBLE PRECISION array, dimension ( LDB,M )
 C             The leading N-by-M part of this array contains the system
-C             input matrix.  
+C             input matrix.
 C
 C     LDB     INTEGER
 C             The leading dimension of the array B.  LDB >= N.
 C
 C     D       (output) DOUBLE PRECISION array, dimension ( LDD,M )
-C             If  JOB = 'D',  the leading L-by-M part of this array 
-C             contains the system input-output matrix.  
-C             If  JOB = 'B',  this array is not referenced.  
+C             If  JOB = 'D',  the leading L-by-M part of this array
+C             contains the system input-output matrix.
+C             If  JOB = 'B',  this array is not referenced.
 C
 C     LDD     INTEGER
 C             The leading dimension of the array D.
@@ -173,11 +171,11 @@ C             The tolerance to be used for estimating the rank of
 C             matrices. If the user sets  TOL > 0,  then the given value
 C             of  TOL  is used as a lower bound for the reciprocal
 C             condition number;  an m-by-n matrix whose estimated
-C             condition number is less than  1/TOL  is considered to  
-C             be of full rank.  If the user sets  TOL <= 0,  then an 
-C             implicitly computed, default tolerance, defined by 
-C             TOLDEF = m*n*EPS,  is used instead, where  EPS  is the 
-C             relative machine precision (see LAPACK Library routine 
+C             condition number is less than  1/TOL  is considered to
+C             be of full rank.  If the user sets  TOL <= 0,  then an
+C             implicitly computed, default tolerance, defined by
+C             TOLDEF = m*n*EPS,  is used instead, where  EPS  is the
+C             relative machine precision (see LAPACK Library routine
 C             DLAMCH).
 C
 C     Workspace
@@ -186,7 +184,7 @@ C     IWORK   INTEGER array, dimension ( M*(N+L) )
 C
 C     DWORK   DOUBLE PRECISION array, dimension ( LDWORK )
 C             On exit, if  INFO = 0,  DWORK(1) returns the optimal value
-C             of LDWORK,  and, if  M > 0,  DWORK(2)  contains the  
+C             of LDWORK,  and, if  M > 0,  DWORK(2)  contains the
 C             reciprocal condition number of the triangular factor of
 C             the matrix  T.
 C             On exit, if  INFO = -26,  DWORK(1)  returns the minimum
@@ -202,7 +200,7 @@ C
 C     IWARN   INTEGER
 C             = 0:  no warning;
 C             = 4:  the least squares problem to be solved has a
-C                   rank-deficient coefficient matrix. 
+C                   rank-deficient coefficient matrix.
 C
 C     Error Indicator
 C
@@ -221,7 +219,7 @@ C
 C     REFERENCES
 C
 C     [1] Verhaegen M., and Dewilde, P.
-C         Subspace Model Identification. Part 1: The output-error 
+C         Subspace Model Identification. Part 1: The output-error
 C         state-space model identification class of algorithms.
 C         Int. J. Control, 56, pp. 1187-1210, 1992.
 C
@@ -246,7 +244,7 @@ C     V. Sima, Katholieke Universiteit Leuven, Feb. 2000.
 C
 C     REVISIONS
 C
-C     -
+C     V. Sima, Katholieke Universiteit Leuven, Sep. 2001.
 C
 C     KEYWORDS
 C
@@ -264,8 +262,8 @@ C     .. Scalar Arguments ..
      $                   LDUF, LDUL, LDUN, LDWORK, M, N, NOBR
       CHARACTER          JOB
 C     .. Array Arguments ..
-      DOUBLE PRECISION   B(LDB, *), D(LDD, *), DWORK(*), K(LDK, *),  
-     $                   PGAL(LDPGAL, *), R(LDR, *), UF(LDUF, *), 
+      DOUBLE PRECISION   B(LDB, *), D(LDD, *), DWORK(*), K(LDK, *),
+     $                   PGAL(LDPGAL, *), R(LDR, *), UF(LDUF, *),
      $                   UL(LDUL, *), UN(LDUN, *), X(*)
       INTEGER            IWORK( * )
 C     .. Local Scalars ..
@@ -325,7 +323,7 @@ C
          INFO = -20
       ELSE IF( LDD.LT.1 .OR. ( WITHD .AND. LDD.LT.L ) ) THEN
          INFO = -22
-      ELSE IF( LDWORK.GE.1 ) THEN
+      ELSE
 C
 C        Compute workspace.
 C        (Note: Comments in the code beginning "Workspace:" describe the
@@ -384,7 +382,7 @@ C     Workspace: (N+L)*(N+L).
 C     In the same loop, vectorize K in X.
 C
       CALL DLASET( 'Full', MNOBR*NPL, M*NPL, ZERO, ZERO, R, LDR )
-      CALL DLASET( 'Lower', MNOBR-1, MNOBR-1, ZERO, ZERO, UF(2,1), 
+      CALL DLASET( 'Lower', MNOBR-1, MNOBR-1, ZERO, ZERO, UF(2,1),
      $             LDUF )
       JWORK = NPL*L + 1
 C
@@ -398,22 +396,22 @@ C
          ELSE
             CALL DLASET( 'Full', NPL, N, ZERO, ZERO, DWORK(JWORK), NPL )
          END IF
-         CALL MB01VD( 'NoTranspose', 'NoTranspose', MNOBR, M, NPL, 
-     $                NPL, ONE, ONE, UF(1,(I-1)*M+1), LDUF, DWORK, 
+         CALL MB01VD( 'NoTranspose', 'NoTranspose', MNOBR, M, NPL,
+     $                NPL, ONE, ONE, UF(1,(I-1)*M+1), LDUF, DWORK,
      $                NPL, R, LDR, MKRON, NKRON, IERR )
-         CALL DLACPY( 'Full', NPL, M, K(1,(I-1)*M+1), LDK, 
+         CALL DLACPY( 'Full', NPL, M, K(1,(I-1)*M+1), LDK,
      $                X((I-1)*NKRON+1), NPL )
    60 CONTINUE
 C
 C     Compute the tolerance.
 C
       TOLL = TOL
-      IF( TOLL.LE.ZERO ) 
+      IF( TOLL.LE.ZERO )
      $   TOLL = MKRON*NKRON*DLAMCH( 'Precision' )
 C
 C     Solve the least square problem  T*X = vec(K).
 C     Workspace:  need   4*M*(N+L)+1;
-C                 prefer 3*M*(N+L)+(M*(N+L)+1)*NB. 
+C                 prefer 3*M*(N+L)+(M*(N+L)+1)*NB.
 C
       DO 70 I = 1, NKRON
          IWORK(I) = 0
@@ -423,7 +421,7 @@ C
      $             DWORK, LDWORK, IERR )
       MAXWRK = DWORK(1)
 C
-C     Compute the reciprocal of the condition number of the triangular 
+C     Compute the reciprocal of the condition number of the triangular
 C     factor  R  of  T.
 C     Workspace: need 3*M*(N+L).
 C
@@ -431,15 +429,15 @@ C
      $             DWORK, IWORK, IERR )
 C
       IF ( RANK.LT.NKRON ) THEN
-C     
+C
 C        The least squares problem is rank-deficient.
-C     
+C
          IWARN = 4
       END IF
 C
 C     Construct the matrix  D,  if needed.
 C
-      IF ( WITHD ) 
+      IF ( WITHD )
      $   CALL DLACPY( 'Full', L, M, X, NPL, D, LDD )
 C
 C     Construct the matrix  B.

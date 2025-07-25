@@ -1,17 +1,15 @@
       SUBROUTINE MB01UD( SIDE, TRANS, M, N, ALPHA, H, LDH, A, LDA, B,
      $                   LDB, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To compute one of the matrix products
-C 
-C        B = alpha*op( H ) * A, or B = alpha*A * op( H ), 
 C
-C     where alpha is a scalar, A and B are m-by-n matrices, H is an 
+C        B = alpha*op( H ) * A, or B = alpha*A * op( H ),
+C
+C     where alpha is a scalar, A and B are m-by-n matrices, H is an
 C     upper Hessenberg matrix, and op( H ) is one of
-C     
+C
 C        op( H ) = H   or   op( H ) = H',  the transpose of H.
 C
 C     ARGUMENTS
@@ -19,18 +17,18 @@ C
 C     Mode Parameters
 C
 C     SIDE    CHARACTER*1
-C             Specifies whether the Hessenberg matrix H appears on the 
+C             Specifies whether the Hessenberg matrix H appears on the
 C             left or right in the matrix product as follows:
 C             = 'L':  B = alpha*op( H ) * A;
 C             = 'R':  B = alpha*A * op( H ).
-C            
+C
 C     TRANS   CHARACTER*1
 C             Specifies the form of op( H ) to be used in the matrix
 C             multiplication as follows:
 C             = 'N':  op( H ) = H;
 C             = 'T':  op( H ) = H';
 C             = 'C':  op( H ) = H'.
-C            
+C
 C     Input/Output Parameters
 C
 C     M       (input) INTEGER
@@ -40,25 +38,25 @@ C     N       (input) INTEGER
 C             The number of columns of the matrices A and B.  N >= 0.
 C
 C     ALPHA   (input) DOUBLE PRECISION
-C             The scalar alpha. When alpha is zero then H is not   
+C             The scalar alpha. When alpha is zero then H is not
 C             referenced and A need not be set before entry.
-C            
+C
 C     H       (input) DOUBLE PRECISION array, dimension (LDH,k)
 C             where k is M when SIDE = 'L' and is N when SIDE = 'R'.
 C             On entry with SIDE = 'L', the leading M-by-M upper
-C             Hessenberg part of this array must contain the upper 
+C             Hessenberg part of this array must contain the upper
 C             Hessenberg matrix H.
 C             On entry with SIDE = 'R', the leading N-by-N upper
-C             Hessenberg part of this array must contain the upper 
+C             Hessenberg part of this array must contain the upper
 C             Hessenberg matrix H.
 C             The elements below the subdiagonal are not referenced,
 C             except possibly for those in the first column, which
 C             could be overwritten, but are restored on exit.
 C
 C     LDH     INTEGER
-C             The leading dimension of the array H.  LDH >= max(1,k),  
+C             The leading dimension of the array H.  LDH >= max(1,k),
 C             where k is M when SIDE = 'L' and is N when SIDE = 'R'.
-C             
+C
 C     A       (input) DOUBLE PRECISION array, dimension (LDA,N)
 C             The leading M-by-N part of this array must contain the
 C             matrix A.
@@ -85,7 +83,7 @@ C
 C     The required matrix product is computed in two steps. In the first
 C     step, the upper triangle of H is used; in the second step, the
 C     contribution of the subdiagonal is added. A fast BLAS 3 DTRMM
-C     operation is used in the first step. 
+C     operation is used in the first step.
 C
 C     CONTRIBUTOR
 C
@@ -93,7 +91,7 @@ C     V. Sima, Katholieke Univ. Leuven, Belgium, January 1999.
 C
 C     REVISIONS
 C
-C     -   
+C     -
 C
 C     KEYWORDS
 C
@@ -102,8 +100,8 @@ C
 C     ******************************************************************
 C
 C     .. Parameters ..
-      DOUBLE PRECISION  ZERO, ONE
-      PARAMETER         ( ZERO = 0.0D0, ONE = 1.0D0 )
+      DOUBLE PRECISION  ZERO
+      PARAMETER         ( ZERO = 0.0D0 )
 C     .. Scalar Arguments ..
       CHARACTER         SIDE, TRANS
       INTEGER           INFO, LDA, LDB, LDH, M, N
@@ -160,57 +158,57 @@ C
      $   RETURN
 C
       IF( ALPHA.EQ.ZERO ) THEN
-C           
+C
 C        Set B to zero and return.
-C           
+C
          CALL DLASET( 'Full', M, N, ZERO, ZERO, B, LDB )
          RETURN
       END IF
 C
-C     Copy A in B and compute one of the matrix products 
-C       B = alpha*op( triu( H ) ) * A, or 
+C     Copy A in B and compute one of the matrix products
+C       B = alpha*op( triu( H ) ) * A, or
 C       B = alpha*A * op( triu( H ) ),
 C     involving the upper triangle of H.
-C     
+C
       CALL DLACPY( 'Full', M, N, A, LDA, B, LDB )
       CALL DTRMM( SIDE, 'Upper', TRANS, 'Non-unit', M, N, ALPHA, H,
      $            LDH, B, LDB )
-C     
+C
 C     Add the contribution of the subdiagonal of H.
-C     If SIDE = 'L', the subdiagonal of H is swapped with the 
+C     If SIDE = 'L', the subdiagonal of H is swapped with the
 C     corresponding elements in the first column of H, and the
 C     calculations are organized for column operations.
-C     
+C
       IF( LSIDE ) THEN
-         IF( M.GT.2 ) 
-     $      CALL DSWAP( M-2, H( 3, 2 ), LDH+1, H( 3, 1 ), 1 ) 
+         IF( M.GT.2 )
+     $      CALL DSWAP( M-2, H( 3, 2 ), LDH+1, H( 3, 1 ), 1 )
          IF( LTRANS ) THEN
             DO 20 J = 1, N
                DO 10 I = 1, M - 1
-                  B( I, J ) = B( I, J ) + ALPHA*H( I+1, 1 )*A( I+1, J ) 
+                  B( I, J ) = B( I, J ) + ALPHA*H( I+1, 1 )*A( I+1, J )
    10          CONTINUE
    20       CONTINUE
          ELSE
             DO 40 J = 1, N
                DO 30 I = 2, M
-                  B( I, J ) = B( I, J ) + ALPHA*H( I, 1 )*A( I-1, J ) 
+                  B( I, J ) = B( I, J ) + ALPHA*H( I, 1 )*A( I-1, J )
    30          CONTINUE
    40       CONTINUE
          END IF
-         IF( M.GT.2 ) 
-     $      CALL DSWAP( M-2, H( 3, 2 ), LDH+1, H( 3, 1 ), 1 ) 
-C     
+         IF( M.GT.2 )
+     $      CALL DSWAP( M-2, H( 3, 2 ), LDH+1, H( 3, 1 ), 1 )
+C
       ELSE
-C     
+C
          IF( LTRANS ) THEN
             DO 50 J = 1, N - 1
-               IF ( H( J+1, J ).NE.ZERO ) 
-     $            CALL DAXPY( M, ALPHA*H( J+1, J ), A( 1, J ), 1, 
+               IF ( H( J+1, J ).NE.ZERO )
+     $            CALL DAXPY( M, ALPHA*H( J+1, J ), A( 1, J ), 1,
      $                        B( 1, J+1 ), 1 )
    50       CONTINUE
          ELSE
             DO 60 J = 1, N - 1
-               IF ( H( J+1, J ).NE.ZERO ) 
+               IF ( H( J+1, J ).NE.ZERO )
      $            CALL DAXPY( M, ALPHA*H( J+1, J ), A( 1, J+1 ), 1,
      $                        B( 1, J ), 1 )
    60       CONTINUE

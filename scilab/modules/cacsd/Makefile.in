@@ -225,8 +225,10 @@ am__objects_2 = src/slicot/sb04pd.lo src/slicot/ib01ad.lo \
 	src/slicot/mb01rd.lo src/slicot/mb01vd.lo src/slicot/sb10qd.lo \
 	src/slicot/ereduc.lo src/slicot/fstair.lo src/slicot/inva.lo \
 	src/slicot/polmc.lo src/slicot/ssxmc.lo src/slicot/ZB03OD.lo \
-	src/slicot/riccpack.lo src/slicot/Ex-schur.lo \
-	src/fortran/voiddummy.lo
+	src/slicot/riccpack.lo src/slicot/sb02mv.lo \
+	src/slicot/sb02mw.lo src/slicot/sb02ox.lo src/slicot/sb02ow.lo \
+	src/slicot/ZB02MV.lo src/slicot/ZB02MW.lo src/slicot/ZB02OX.lo \
+	src/slicot/ZB02OW.lo src/fortran/voiddummy.lo
 am__objects_3 = src/c/libscicacsd_algo_la-dmp2pm.lo
 am_libscicacsd_algo_la_OBJECTS = $(am__objects_1) $(am__objects_2) \
 	$(am__objects_3)
@@ -829,7 +831,14 @@ SLICOT_FORTRAN_SOURCES = \
     src/slicot/ssxmc.f \
     src/slicot/ZB03OD.f \
     src/slicot/riccpack.f \
-    src/slicot/Ex-schur.f \
+    src/slicot/sb02mv.f \
+    src/slicot/sb02mw.f \
+    src/slicot/sb02ox.f \
+    src/slicot/sb02ow.f \
+    src/slicot/ZB02MV.f \
+    src/slicot/ZB02MW.f \
+    src/slicot/ZB02OX.f \
+    src/slicot/ZB02OW.f \
     src/fortran/voiddummy.f
 
 CACSD_FORTRAN_SOURCES = \
@@ -1401,7 +1410,21 @@ src/slicot/ZB03OD.lo: src/slicot/$(am__dirstamp) \
 	src/slicot/$(DEPDIR)/$(am__dirstamp)
 src/slicot/riccpack.lo: src/slicot/$(am__dirstamp) \
 	src/slicot/$(DEPDIR)/$(am__dirstamp)
-src/slicot/Ex-schur.lo: src/slicot/$(am__dirstamp) \
+src/slicot/sb02mv.lo: src/slicot/$(am__dirstamp) \
+	src/slicot/$(DEPDIR)/$(am__dirstamp)
+src/slicot/sb02mw.lo: src/slicot/$(am__dirstamp) \
+	src/slicot/$(DEPDIR)/$(am__dirstamp)
+src/slicot/sb02ox.lo: src/slicot/$(am__dirstamp) \
+	src/slicot/$(DEPDIR)/$(am__dirstamp)
+src/slicot/sb02ow.lo: src/slicot/$(am__dirstamp) \
+	src/slicot/$(DEPDIR)/$(am__dirstamp)
+src/slicot/ZB02MV.lo: src/slicot/$(am__dirstamp) \
+	src/slicot/$(DEPDIR)/$(am__dirstamp)
+src/slicot/ZB02MW.lo: src/slicot/$(am__dirstamp) \
+	src/slicot/$(DEPDIR)/$(am__dirstamp)
+src/slicot/ZB02OX.lo: src/slicot/$(am__dirstamp) \
+	src/slicot/$(DEPDIR)/$(am__dirstamp)
+src/slicot/ZB02OW.lo: src/slicot/$(am__dirstamp) \
 	src/slicot/$(DEPDIR)/$(am__dirstamp)
 src/fortran/voiddummy.lo: src/fortran/$(am__dirstamp) \
 	src/fortran/$(DEPDIR)/$(am__dirstamp)
@@ -2144,6 +2167,9 @@ uninstall-am: uninstall-libscicacsd_la_etcDATA \
 # enforce -O0 for some files
 @IS_MACOSX_TRUE@src/fortran/sszer.lo: src/fortran/sszer.f
 @IS_MACOSX_TRUE@	$(LIBTOOL) $(AM_V_lt)  --tag=F77 $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(F77) $(AM_FFLAGS) $(FFLAGS) -O0 -c -o src/fortran/sszer.lo src/fortran/sszer.f
+
+src/slicot/sb02sd.lo: src/slicot/sb02sd.f
+	$(LIBTOOL) $(AM_V_lt)  --tag=F77 $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(F77) $(AM_FFLAGS) $(FFLAGS) -fallow-argument-mismatch -c -o src/slicot/sb02sd.lo src/slicot/sb02sd.f
 
 # This target enables tests for Scilab
 check-local: $(top_builddir)/scilab-bin test

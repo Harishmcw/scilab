@@ -2,19 +2,17 @@
      $                   RANK, R, LDR, Q, LDQ, SV, B, LDB, RP, LDRP,
      $                   DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
-C     To compute the minimum norm least squares solution of one of the 
+C     To compute the minimum norm least squares solution of one of the
 C     following linear systems
 C
 C        op(R)*X = alpha*B,                                          (1)
 C        X*op(R) = alpha*B,                                          (2)
 C
 C     where alpha is a real scalar, op(R) is either R or its transpose,
-C     R', R is an L-by-L real upper triangular matrix, B is an M-by-N 
-C     real matrix, and L = M for (1), or L = N for (2). Singular value 
+C     R', R is an L-by-L real upper triangular matrix, B is an M-by-N
+C     real matrix, and L = M for (1), or L = N for (2). Singular value
 C     decomposition, R = Q*S*P', is used, assuming that R is rank
 C     deficient.
 C
@@ -25,9 +23,9 @@ C
 C     FACT    CHARACTER*1
 C             Specifies whether R has been previously factored or not,
 C             as follows:
-C             = 'F':  R has been factored and its rank and singular 
+C             = 'F':  R has been factored and its rank and singular
 C                     value decomposition, R = Q*S*P', are available;
-C             = 'N':  R has not been factored and its singular value 
+C             = 'N':  R has not been factored and its singular value
 C                     decomposition, R = Q*S*P', should be computed.
 C
 C     SIDE    CHARACTER*1
@@ -41,11 +39,11 @@ C             Specifies the form of op(R) to be used as follows:
 C             = 'N':  op(R) = R;
 C             = 'T':  op(R) = R';
 C             = 'C':  op(R) = R'.
-C            
+C
 C     JOBP    CHARACTER*1
-C             Specifies whether or not the pseudoinverse of R is to be 
+C             Specifies whether or not the pseudoinverse of R is to be
 C             computed or it is available as follows:
-C             = 'P':  Compute pinv(R), if FACT = 'N', or 
+C             = 'P':  Compute pinv(R), if FACT = 'N', or
 C                     use pinv(R),     if FACT = 'F';
 C             = 'N':  Do not compute or use pinv(R).
 C
@@ -60,7 +58,7 @@ C
 C     ALPHA   (input) DOUBLE PRECISION
 C             The scalar alpha. When alpha is zero then B need not be
 C             set before entry.
-C            
+C
 C     RCOND   (input) DOUBLE PRECISION
 C             RCOND is used to determine the effective rank of R.
 C             Singular values of R satisfying Sv(i) <= RCOND*Sv(1) are
@@ -71,32 +69,32 @@ C             RCOND is not used if FACT = 'F'.
 C
 C     RANK    (input or output) INTEGER
 C             The rank of matrix R.
-C             RANK is an input parameter when FACT = 'F', and an output 
+C             RANK is an input parameter when FACT = 'F', and an output
 C             parameter when FACT = 'N'.  L >= RANK >= 0.
 C
 C     R       (input/output) DOUBLE PRECISION array, dimension (LDR,L)
 C             On entry, if FACT = 'F', the leading L-by-L part of this
-C             array must contain the L-by-L orthogonal matrix P' from 
+C             array must contain the L-by-L orthogonal matrix P' from
 C             singular value decomposition, R = Q*S*P', of the matrix R;
-C             if JOBP = 'P', the first RANK rows of P' are assumed to be 
-C             scaled by inv(S(1:RANK,1:RANK)). 
+C             if JOBP = 'P', the first RANK rows of P' are assumed to be
+C             scaled by inv(S(1:RANK,1:RANK)).
 C             On entry, if FACT = 'N', the leading L-by-L upper
-C             triangular part of this array must contain the upper 
+C             triangular part of this array must contain the upper
 C             triangular matrix R.
 C             On exit, if INFO = 0, the leading L-by-L part of this
 C             array contains the L-by-L orthogonal matrix P', with its
 C             first RANK rows scaled by inv(S(1:RANK,1:RANK)), when
-C             JOBP = 'P'. 
+C             JOBP = 'P'.
 C
 C     LDR     INTEGER
 C             The leading dimension of array R.  LDR >= MAX(1,L).
 C
-C     Q       (input or output) DOUBLE PRECISION array, dimension 
+C     Q       (input or output) DOUBLE PRECISION array, dimension
 C             (LDQ,L)
 C             On entry, if FACT = 'F', the leading L-by-L part of this
-C             array must contain the L-by-L orthogonal matrix Q from 
+C             array must contain the L-by-L orthogonal matrix Q from
 C             singular value decomposition, R = Q*S*P', of the matrix R.
-C             If FACT = 'N', this array need not be set on entry, and 
+C             If FACT = 'N', this array need not be set on entry, and
 C             on exit, if INFO = 0, the leading L-by-L part of this
 C             array contains the orthogonal matrix Q.
 C
@@ -109,7 +107,7 @@ C             array must contain the reciprocal of the largest RANK
 C             singular values of the matrix R, and the last L-RANK
 C             entries of this array must contain the remaining singular
 C             values of R sorted in descending order.
-C             If FACT = 'N', this array need not be set on input, and 
+C             If FACT = 'N', this array need not be set on input, and
 C             on exit, if INFO = 0, the first RANK entries of this array
 C             contain the reciprocal of the largest RANK singular values
 C             of the matrix R, and the last L-RANK entries of this array
@@ -125,7 +123,7 @@ C
 C     LDB     INTEGER
 C             The leading dimension of array B.  LDB >= MAX(1,M).
 C
-C     RP      (input or output) DOUBLE PRECISION array, dimension 
+C     RP      (input or output) DOUBLE PRECISION array, dimension
 C             (LDRP,L)
 C             On entry, if FACT = 'F', JOBP = 'P', and RANK > 0, the
 C             leading L-by-L part of this array must contain the L-by-L
@@ -151,12 +149,18 @@ C             D satisfies R = Q*D*P', so it has the same singular
 C             values as R, and singular vectors related by Q and P'.
 C
 C     LDWORK  INTEGER
-C             The length of the array DWORK. 
+C             The length of the array DWORK.
 C             LDWORK >= MAX(1,L),   if FACT = 'F';
 C             LDWORK >= MAX(1,5*L), if FACT = 'N'.
 C             For optimum performance LDWORK should be larger than
 C             MAX(1,L,M*N),   if FACT = 'F';
 C             MAX(1,5*L,M*N), if FACT = 'N'.
+C
+C             If LDWORK = -1, then a workspace query is assumed;
+C             the routine only calculates the optimal size of the
+C             DWORK array, returns this value as the first entry of
+C             the DWORK array, and no error message related to LDWORK
+C             is issued by XERBLA.
 C
 C     Error Indicator
 C
@@ -164,8 +168,8 @@ C     INFO    INTEGER
 C             = 0:  successful exit;
 C             < 0:  if INFO = -i, the i-th argument had an illegal
 C                   value;
-C             > 0:  if INFO = i, i = 1:L, the SVD algorithm has failed 
-C                   to converge. In this case INFO specifies how many 
+C             > 0:  if INFO = i, i = 1:L, the SVD algorithm has failed
+C                   to converge. In this case INFO specifies how many
 C                   superdiagonals did not converge (see the description
 C                   of DWORK); this failure is not likely to occur.
 C
@@ -176,7 +180,7 @@ C     if FACT = 'N', using SLICOT Library routine MB03UD, where Q and P
 C     are L-by-L orthogonal matrices and S is an L-by-L diagonal matrix
 C     with non-negative diagonal elements, SV(1), SV(2), ..., SV(L),
 C     ordered decreasingly. Then, the effective rank of R is estimated,
-C     and matrix (or matrix-vector) products and scalings are used to 
+C     and matrix (or matrix-vector) products and scalings are used to
 C     compute X. If FACT = 'F', only matrix (or matrix-vector) products
 C     and scalings are performed.
 C
@@ -185,7 +189,7 @@ C
 C     Option JOBP = 'P' should be used only if the pseudoinverse is
 C     really needed. Usually, it is possible to avoid the use of
 C     pseudoinverse, by computing least squares solutions.
-C     The routine uses BLAS 3 calculations if LDWORK >= M*N, and BLAS 2 
+C     The routine uses BLAS 3 calculations if LDWORK >= M*N, and BLAS 2
 C     calculations, otherwise. No advantage of any additional workspace
 C     larger than L is taken for matrix products, but the routine can
 C     be called repeatedly for chunks of columns of B, if LDWORK < M*N.
@@ -196,7 +200,7 @@ C     V. Sima, Research Institute of Informatics, Bucharest, Oct. 1999.
 C
 C     REVISIONS
 C
-C     V. Sima, Feb. 2000.   
+C     V. Sima, Feb. 2000, Aug. 2011.
 C
 C     KEYWORDS
 C
@@ -213,20 +217,19 @@ C     .. Scalar Arguments ..
       INTEGER           INFO, LDB, LDQ, LDR, LDRP, LDWORK, M, N, RANK
       DOUBLE PRECISION  ALPHA, RCOND
 C     .. Array Arguments ..
-      DOUBLE PRECISION  B(LDB,*), DWORK(*), Q(LDQ,*), R(LDR,*), 
+      DOUBLE PRECISION  B(LDB,*), DWORK(*), Q(LDQ,*), R(LDR,*),
      $                  RP(LDRP,*), SV(*)
 C     .. Local Scalars ..
-      LOGICAL           LEFT, NFCT, PINV, TRAN
+      LOGICAL           LEFT, LQUERY, NFCT, PINV, TRAN
       CHARACTER*1       NTRAN
       INTEGER           I, L, MAXWRK, MINWRK, MN
       DOUBLE PRECISION  TOLL
 C     .. External Functions ..
       LOGICAL           LSAME
-      INTEGER           ILAENV
       DOUBLE PRECISION  DLAMCH
-      EXTERNAL          DLAMCH, ILAENV, LSAME
+      EXTERNAL          DLAMCH, LSAME
 C     .. External Subroutines ..
-      EXTERNAL          DCOPY, DGEMM, DGEMV, DLACPY, DLASET, MB01SD, 
+      EXTERNAL          DCOPY, DGEMM, DGEMV, DLACPY, DLASET, MB01SD,
      $                  MB03UD, XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC         MAX, MIN
@@ -269,36 +272,31 @@ C
          INFO = -16
       ELSE IF( LDRP.LT.1 .OR. ( PINV .AND. LDRP.LT.L ) ) THEN
          INFO = -18
-      END IF
+      ELSE
 C
-C     Compute workspace
-C     (Note: Comments in the code beginning "Workspace:" describe the
-C     minimal amount of workspace needed at that point in the code,
-C     as well as the preferred amount for good performance.
-C     NB refers to the optimal block size for the immediately following 
-C     subroutine, as returned by ILAENV.)
+C        Compute workspace
+C        (Note: Comments in the code beginning "Workspace:" describe the
+C        minimal amount of workspace needed at that point in the code,
+C        as well as the preferred amount for good performance.)
 C
-      MINWRK = 1
-      IF( INFO.EQ.0 .AND. LDWORK.GE.1 .AND. L.GT.0 ) THEN
+         LQUERY = LDWORK.EQ.-1
          MINWRK = MAX( 1, L )
          MAXWRK = MAX( MINWRK, MN )
          IF( NFCT ) THEN
-            MAXWRK = MAX( MAXWRK, 3*L+2*L*
-     $                    ILAENV( 1, 'DGEBRD', ' ', L, L, -1, -1 ) )
-            MAXWRK = MAX( MAXWRK, 3*L+L*
-     $                    ILAENV( 1, 'DORGBR', 'Q', L, L, L, -1 ) )
-            MAXWRK = MAX( MAXWRK, 3*L+L*
-     $                    ILAENV( 1, 'DORGBR', 'P', L, L, L, -1 ) )
+            CALL MB03UD( 'Vectors', 'Vectors', L, R, LDR, Q, LDQ, SV,
+     $                   DWORK, -1, INFO )
             MINWRK = MAX( 1, 5*L )
-            MAXWRK = MAX( MAXWRK, MINWRK )
+            MAXWRK = MAX( MAXWRK, INT( DWORK( 1 ) ), MINWRK )
          END IF
+         IF( LDWORK.LT.MINWRK .AND. .NOT.LQUERY )
+     $      INFO = -20
       END IF
 C
-      IF( LDWORK.LT.MINWRK ) THEN
-         INFO = -20
-      END IF
       IF( INFO.NE.0 ) THEN
          CALL XERBLA( 'MB02UD', -INFO )
+         RETURN
+      ELSE IF( LQUERY ) THEN
+         DWORK(1) = MAXWRK
          RETURN
       END IF
 C
@@ -326,7 +324,7 @@ C
 C        Use the default tolerance, if required.
 C
          TOLL = RCOND
-         IF( TOLL.LE.ZERO ) 
+         IF( TOLL.LE.ZERO )
      $      TOLL = DLAMCH( 'Precision' )
          TOLL = MAX( TOLL*SV(1), DLAMCH( 'Safe minimum' ) )
 C
@@ -368,7 +366,7 @@ C
 C     Set X = 0 if alpha = 0.
 C
       IF( ALPHA.EQ.ZERO ) THEN
-         CALL DLASET( 'Full', M, N, ZERO, ZERO, B, LDB )            
+         CALL DLASET( 'Full', M, N, ZERO, ZERO, B, LDB )
          DWORK(1) = MAXWRK
          RETURN
       END IF
@@ -378,8 +376,8 @@ C
          IF( LEFT ) THEN
 C
 C           Compute  alpha*op(pinv(R))*B  in workspace and save it in B.
-C           Workspace:  need   M   (BLAS 2); 
-C                       prefer M*N (BLAS 3). 
+C           Workspace:  need   M   (BLAS 2);
+C                       prefer M*N (BLAS 3).
 C
             IF( LDWORK.GE.MN ) THEN
                CALL DGEMM( TRANS, 'NoTranspose', M, N, M, ALPHA,
@@ -397,8 +395,8 @@ C
          ELSE
 C
 C           Compute  alpha*B*op(pinv(R))  in workspace and save it in B.
-C           Workspace:  need   N   (BLAS 2); 
-C                       prefer M*N (BLAS 3). 
+C           Workspace:  need   N   (BLAS 2);
+C                       prefer M*N (BLAS 3).
 C
             IF( LDWORK.GE.MN ) THEN
                CALL DGEMM( 'NoTranspose', TRANS, M, N, N, ALPHA, B, LDB,
@@ -426,20 +424,20 @@ C
          IF( LEFT ) THEN
 C
 C           Compute  alpha*P*pinv(S)*Q'*B  or  alpha*Q*pinv(S)'*P'*B.
-C           Workspace:  need   M   (BLAS 2); 
-C                       prefer M*N (BLAS 3). 
+C           Workspace:  need   M   (BLAS 2);
+C                       prefer M*N (BLAS 3).
 C
             IF( LDWORK.GE.MN ) THEN
                IF( TRAN ) THEN
 C
 C                 Compute  alpha*P'*B  in workspace.
 C
-                  CALL DGEMM( 'NoTranspose', 'NoTranspose', M, N, M, 
+                  CALL DGEMM( 'NoTranspose', 'NoTranspose', M, N, M,
      $                        ALPHA, R, LDR, B, LDB, ZERO, DWORK, M )
 C
 C                 Compute  alpha*pinv(S)'*P'*B.
 C
-                  CALL MB01SD( 'Row scaling', RANK, N, DWORK, M, SV, 
+                  CALL MB01SD( 'Row scaling', RANK, N, DWORK, M, SV,
      $                         SV )
 C
 C                 Compute  alpha*Q*pinv(S)'*P'*B.
@@ -455,7 +453,7 @@ C
 C
 C                 Compute  alpha*pinv(S)*Q'*B.
 C
-                  CALL MB01SD( 'Row scaling', RANK, N, DWORK, M, SV, 
+                  CALL MB01SD( 'Row scaling', RANK, N, DWORK, M, SV,
      $                         SV )
 C
 C                 Compute  alpha*P*pinv(S)*Q'*B.
@@ -511,8 +509,8 @@ C
          ELSE
 C
 C           Compute  alpha*B*P*pinv(S)*Q'  or  alpha*B*Q*pinv(S)'*P'.
-C           Workspace:  need   N   (BLAS 2); 
-C                       prefer M*N (BLAS 3). 
+C           Workspace:  need   N   (BLAS 2);
+C                       prefer M*N (BLAS 3).
 C
             IF( LDWORK.GE.MN ) THEN
                IF( TRAN ) THEN

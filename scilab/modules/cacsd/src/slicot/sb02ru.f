@@ -1,8 +1,6 @@
       SUBROUTINE SB02RU( DICO, HINV, TRANA, UPLO, N, A, LDA, G, LDG, Q,
      $                   LDQ, S, LDS, IWORK, DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To construct the 2n-by-2n Hamiltonian or symplectic matrix S
@@ -152,7 +150,7 @@ C     NUMERICAL ASPECTS
 C
 C     The discrete-time case needs the inverse of the matrix A, hence
 C     the routine should not be used when A is ill-conditioned.
-C                               3  
+C                               3
 C     The algorithm requires 0(n ) floating point operations in the
 C     discrete-time case.
 C
@@ -268,14 +266,14 @@ C        Continuous-time case: Construct Hamiltonian matrix column-wise.
 C
 C        Copy op(A) in S(1:N,1:N), and construct full Q
 C        in S(N+1:2*N,1:N) and change the sign.
-C        
+C
          DO 100 J = 1, N
             IF ( NOTRNA ) THEN
                CALL DCOPY( N, A(1,J), 1, S(1,J), 1 )
             ELSE
                CALL DCOPY( N, A(J,1), LDA, S(1,J), 1 )
             END IF
-C        
+C
             IF ( LUPLO ) THEN
 C
                DO 20 I = 1, J
@@ -301,7 +299,7 @@ C
 C
 C        Construct full G in S(1:N,N+1:2*N) and change the sign, and
 C        construct -op(A)' in S(N+1:2*N,N+1:2*N).
-C        
+C
          DO 240 J = 1, N
             NJ = N + J
             IF ( LUPLO ) THEN

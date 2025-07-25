@@ -1,13 +1,11 @@
-      SUBROUTINE MB03OY( M, N, A, LDA, RCOND, SVLMAX, RANK, SVAL, JPVT, 
+      SUBROUTINE MB03OY( M, N, A, LDA, RCOND, SVLMAX, RANK, SVAL, JPVT,
      $                   TAU, DWORK, INFO )
-C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
 C
 C     PURPOSE
 C
-C     To compute a rank-revealing QR factorization of a real general 
+C     To compute a rank-revealing QR factorization of a real general
 C     M-by-N matrix  A,  which may be rank-deficient, and estimate its
-C     effective rank using incremental condition estimation.  
+C     effective rank using incremental condition estimation.
 C
 C     The routine uses a truncated QR factorization with column pivoting
 C                                   [ R11 R12 ]
@@ -21,17 +19,17 @@ C     (but of small norm), or empty.
 C
 C     MB03OY  does not perform any scaling of the matrix A.
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Input/Output Parameters
 C
 C     M       (input) INTEGER
 C             The number of rows of the matrix A.  M >= 0.
-C            
+C
 C     N       (input) INTEGER
 C             The number of columns of the matrix A.  N >= 0.
-C            
-C     A       (input/output) DOUBLE PRECISION array, dimension 
+C
+C     A       (input/output) DOUBLE PRECISION array, dimension
 C             ( LDA, N )
 C             On entry, the leading M-by-N part of this array must
 C             contain the given matrix A.
@@ -39,13 +37,13 @@ C             On exit, the leading RANK-by-RANK upper triangular part
 C             of A contains the triangular factor R11, and the elements
 C             below the diagonal in the first  RANK  columns, with the
 C             array TAU, represent the orthogonal matrix Q as a product
-C             of  RANK  elementary reflectors. 
-C             The remaining  N-RANK  columns contain the result of the 
-C             QR factorization process used. 
-C            
+C             of  RANK  elementary reflectors.
+C             The remaining  N-RANK  columns contain the result of the
+C             QR factorization process used.
+C
 C     LDA     INTEGER
 C             The leading dimension of the array A.  LDA >= max(1,M).
-C            
+C
 C     RCOND   (input) DOUBLE PRECISION
 C             RCOND is used to determine the effective rank of A, which
 C             is defined as the order of the largest leading triangular
@@ -54,21 +52,21 @@ C             whose estimated condition number is less than 1/RCOND.
 C             0 <= RCOND <= 1.
 C             NOTE that when SVLMAX > 0, the estimated rank could be
 C             less than that defined above (see SVLMAX).
-C            
+C
 C     SVLMAX  (input) DOUBLE PRECISION
-C             If A is a submatrix of another matrix B, and the rank 
+C             If A is a submatrix of another matrix B, and the rank
 C             decision should be related to that matrix, then SVLMAX
-C             should be an estimate of the largest singular value of B 
-C             (for instance, the Frobenius norm of B).  If this is not 
+C             should be an estimate of the largest singular value of B
+C             (for instance, the Frobenius norm of B).  If this is not
 C             the case, the input value SVLMAX = 0 should work.
 C             SVLMAX >= 0.
-C            
+C
 C     RANK    (output) INTEGER
-C             The effective (estimated) rank of A, i.e. the order of 
+C             The effective (estimated) rank of A, i.e., the order of
 C             the submatrix R11.
-C            
+C
 C     SVAL    (output) DOUBLE PRECISION array, dimension ( 3 )
-C             The estimates of some of the singular values of the 
+C             The estimates of some of the singular values of the
 C             triangular factor R:
 C             SVAL(1): largest singular value of R(1:RANK,1:RANK);
 C             SVAL(2): smallest singular value of R(1:RANK,1:RANK);
@@ -85,36 +83,35 @@ C             By examining these values, one can confirm that the rank
 C             is well defined with respect to the chosen value of RCOND.
 C             The ratio SVAL(1)/SVAL(2) is an estimate of the condition
 C             number of R(1:RANK,1:RANK).
-C            
+C
 C     JPVT    (output) INTEGER array, dimension ( N )
 C             If JPVT(i) = k, then the i-th column of A*P was the k-th
 C             column of A.
-C            
+C
 C     TAU     (output) DOUBLE PRECISION array, dimension ( MIN( M, N ) )
 C             The leading  RANK  elements of TAU contain the scalar
 C             factors of the elementary reflectors.
-C            
+C
 C     Workspace
 C
-C     DWORK   DOUBLE PRECISION array, dimension ( LDWORK )
-C             where LDWORK = max( 1, 3*N ).
-C            
+C     DWORK   DOUBLE PRECISION array, dimension ( 3*N-1 )
+C
 C     Error Indicator
 C
 C     INFO    INTEGER
-C             = 0:  successful exit
-C             < 0:  if INFO = -i, the i-th argument had an illegal 
+C             = 0:  successful exit;
+C             < 0:  if INFO = -i, the i-th argument had an illegal
 C                   value.
 C
 C     METHOD
 C
 C     The routine computes a truncated QR factorization with column
-C     pivoting of A,  A * P = Q * R,  with  R  defined above, and, 
+C     pivoting of A,  A * P = Q * R,  with  R  defined above, and,
 C     during this process, finds the largest leading submatrix whose
 C     estimated condition number is less than 1/RCOND, taking the
 C     possible positive value of SVLMAX into account.  This is performed
 C     using the LAPACK incremental condition estimation scheme and a
-C     slightly modified rank decision test.  The factorization process 
+C     slightly modified rank decision test.  The factorization process
 C     stops when  RANK  has been determined.
 C
 C     The matrix Q is represented as a product of elementary reflectors
@@ -151,13 +148,20 @@ C     NUMERICAL ASPECTS
 C
 C     The algorithm is backward stable.
 C
+C     FURTHER COMMENTS
+C
+C     For a matrix with a small norm, the rank is set to zero if the
+C     largest column Euclidean norm is smaller than or equal to RCOND.
+C
 C     CONTRIBUTOR
 C
 C     V. Sima, Katholieke Univ. Leuven, Belgium, Feb. 1998.
 C
 C     REVISIONS
 C
-C     -
+C     V. Sima, Research Institute for Informatics, Bucharest, Jan. 2009.
+C     V. Sima, Jan. 2010, following Bujanovic and Drmac's suggestion.
+C     V. Sima, Apr. 2017, Mar. 2019.
 C
 C     KEYWORDS
 C
@@ -181,12 +185,12 @@ C     ..
 C     .. Local Scalars ..
       INTEGER            I, ISMAX, ISMIN, ITEMP, J, MN, PVT
       DOUBLE PRECISION   AII, C1, C2, S1, S2, SMAX, SMAXPR, SMIN,
-     $                   SMINPR, TEMP, TEMP2
+     $                   SMINPR, TEMP, TEMP2, TOLZ
 C     ..
 C     .. External Functions ..
       INTEGER            IDAMAX
-      DOUBLE PRECISION   DNRM2
-      EXTERNAL           DNRM2, IDAMAX
+      DOUBLE PRECISION   DLAMCH, DNRM2
+      EXTERNAL           DLAMCH, DNRM2, IDAMAX
 C     .. External Subroutines ..
       EXTERNAL           DLAIC1, DLARF, DLARFG, DSCAL, DSWAP, XERBLA
 C     .. Intrinsic Functions ..
@@ -225,32 +229,33 @@ C
          RETURN
       END IF
 C
+      TOLZ  = SQRT( DLAMCH( 'Epsilon' ) )
       ISMIN = 1
       ISMAX = ISMIN + N
 C
 C     Initialize partial column norms and pivoting vector. The first n
 C     elements of DWORK store the exact column norms. The already used
 C     leading part is then overwritten by the condition estimator.
-C     
+C
       DO 10 I = 1, N
          DWORK( I ) = DNRM2( M, A( 1, I ), 1 )
          DWORK( N+I ) = DWORK( I )
          JPVT( I ) = I
    10 CONTINUE
-C     
+C
 C     Compute factorization and determine RANK using incremental
 C     condition estimation.
-C     
+C
       RANK = 0
 C
    20 CONTINUE
       IF( RANK.LT.MN ) THEN
          I = RANK + 1
-C     
+C
 C        Determine ith pivot column and swap if necessary.
-C       
+C
          PVT = ( I-1 ) + IDAMAX( N-I+1, DWORK( I ), 1 )
-C       
+C
          IF( PVT.NE.I ) THEN
             CALL DSWAP( M, A( 1, PVT ), 1, A( 1, I ), 1 )
             ITEMP = JPVT( PVT )
@@ -259,26 +264,25 @@ C
             DWORK( PVT )   = DWORK( I )
             DWORK( N+PVT ) = DWORK( N+I )
          END IF
-C       
+C
 C        Save A(I,I) and generate elementary reflector H(i).
-C       
+C
          IF( I.LT.M ) THEN
             AII = A( I, I )
             CALL DLARFG( M-I+1, A( I, I ), A( I+1, I ), 1, TAU( I ) )
          ELSE
             TAU( M ) = ZERO
          END IF
-C       
+C
          IF( RANK.EQ.0 ) THEN
-C     
-C           Initialize; exit if matrix is zero (RANK = 0).
-C           
+C
+C           Initialize; exit if the matrix is negligible (RANK = 0).
+C
             SMAX = ABS( A( 1, 1 ) )
-            IF ( SMAX.EQ.ZERO ) THEN
+            IF ( SMAX.LE.RCOND ) THEN
                SVAL( 1 ) = ZERO
                SVAL( 2 ) = ZERO
                SVAL( 3 ) = ZERO
-               RETURN
             END IF
             SMIN = SMAX
             SMAXPR = SMAX
@@ -286,43 +290,41 @@ C
             C1 = ONE
             C2 = ONE
          ELSE
-C     
+C
 C           One step of incremental condition estimation.
-C           
+C
             CALL DLAIC1( IMIN, RANK, DWORK( ISMIN ), SMIN, A( 1, I ),
      $                   A( I, I ), SMINPR, S1, C1 )
             CALL DLAIC1( IMAX, RANK, DWORK( ISMAX ), SMAX, A( 1, I ),
      $                   A( I, I ), SMAXPR, S2, C2 )
          END IF
-C           
+C
          IF( SVLMAX*RCOND.LE.SMAXPR ) THEN
             IF( SVLMAX*RCOND.LE.SMINPR ) THEN
-               IF( SMAXPR*RCOND.LE.SMINPR ) THEN
-C           
+               IF( SMAXPR*RCOND.LT.SMINPR ) THEN
+C
 C                 Continue factorization, as rank is at least RANK.
-C                 
+C
                   IF( I.LT.N ) THEN
-C                 
+C
 C                    Apply H(i) to A(i:m,i+1:n) from the left.
-C                 
+C
                      AII = A( I, I )
                      A( I, I ) = ONE
                      CALL DLARF( 'Left', M-I+1, N-I, A( I, I ), 1,
-     $                           TAU( I ), A( I, I+1 ), LDA, 
+     $                           TAU( I ), A( I, I+1 ), LDA,
      $                           DWORK( 2*N+1 ) )
                      A( I, I ) = AII
                   END IF
-C                 
+C
 C                 Update partial column norms.
-C                 
+C
                   DO 30 J = I + 1, N
                      IF( DWORK( J ).NE.ZERO ) THEN
-                        TEMP = ONE - 
-     $                            ( ABS( A( I, J ) ) / DWORK( J ) )**2
-                        TEMP = MAX( TEMP, ZERO )
-                        TEMP2 = ONE + 0.05D0*TEMP*
-     $                            ( DWORK( J ) / DWORK( N+J ) )**2
-                        IF( TEMP2.EQ.ONE ) THEN
+                        TEMP = ABS( A( I, J ) ) / DWORK( J )
+                        TEMP = MAX( ( ONE + TEMP )*( ONE - TEMP ), ZERO)
+                        TEMP2 = TEMP*( DWORK( J ) / DWORK( N+J ) )**2
+                        IF( TEMP2.LE.TOLZ ) THEN
                            IF( M-I.GT.0 ) THEN
                               DWORK( J ) = DNRM2( M-I, A( I+1, J ), 1 )
                               DWORK( N+J ) = DWORK( J )
@@ -335,12 +337,12 @@ C
                         END IF
                      END IF
    30             CONTINUE
-C              
+C
                   DO 40 I = 1, RANK
                      DWORK( ISMIN+I-1 ) = S1*DWORK( ISMIN+I-1 )
                      DWORK( ISMAX+I-1 ) = S2*DWORK( ISMAX+I-1 )
    40             CONTINUE
-C                 
+C
                   DWORK( ISMIN+RANK ) = C1
                   DWORK( ISMAX+RANK ) = C2
                   SMIN = SMINPR
@@ -351,9 +353,9 @@ C
             END IF
          END IF
       END IF
-C                 
+C
 C     Restore the changed part of the (RANK+1)-th column and set SVAL.
-C     
+C
       IF ( RANK.LT.N ) THEN
          IF ( I.LT.M ) THEN
             CALL DSCAL( M-I, -A( I, I )*TAU( I ), A( I+1, I ), 1 )

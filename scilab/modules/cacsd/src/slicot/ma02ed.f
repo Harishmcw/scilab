@@ -1,7 +1,5 @@
       SUBROUTINE MA02ED( UPLO, N, A, LDA )
 C
-C     RELEASE 3.0, WGS COPYRIGHT 1998.
-C
 C     PURPOSE
 C
 C     To store by symmetry the upper or lower triangle of a symmetric
@@ -16,12 +14,12 @@ C             Specifies which part of the matrix is given as follows:
 C             = 'U':  Upper triangular part;
 C             = 'L':  Lower triangular part.
 C             For all other values, the array A is not referenced.
-C      
+C
 C     Input/Output Parameters
 C
 C     N       (input) INTEGER
 C             The order of the matrix A.  N >= 0.
-C             
+C
 C     A       (input/output) DOUBLE PRECISION array, dimension (LDA,N)
 C             On entry, the leading N-by-N upper triangular part
 C             (if UPLO = 'U'), or lower triangular part (if UPLO = 'L'),
@@ -29,7 +27,7 @@ C             of this array must contain the corresponding upper or
 C             lower triangle of the symmetric matrix A.
 C             On exit, the leading N-by-N part of this array contains
 C             the symmetric matrix A with all elements stored.
-C             
+C
 C     LDA     INTEGER
 C             The leading dimension of the array A.  LDA >= max(1,N).
 C
@@ -40,7 +38,7 @@ C     Oct. 1998.
 C
 C     REVISIONS
 C
-C     -   
+C     -
 C
 C     ******************************************************************
 C

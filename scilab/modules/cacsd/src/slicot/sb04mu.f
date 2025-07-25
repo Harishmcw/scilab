@@ -1,13 +1,11 @@
       SUBROUTINE SB04MU( N, M, IND, A, LDA, B, LDB, C, LDC, D, IPR,
      $                   INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To construct and solve a linear algebraic system of order 2*M
 C     whose coefficient matrix has zeros below the second subdiagonal.
-C     Such systems appear when solving continuous-time Sylvester 
+C     Such systems appear when solving continuous-time Sylvester
 C     equations using the Hessenberg-Schur method.
 C
 C     ARGUMENTS
@@ -72,7 +70,7 @@ C         A Hessenberg-Schur method for the problem AX + XB = C.
 C         IEEE Trans. Auto. Contr., AC-24, pp. 909-913, 1979.
 C
 C     NUMERICAL ASPECTS
-C     
+C
 C     None.
 C
 C     CONTRIBUTORS
@@ -110,7 +108,7 @@ C     .. Intrinsic Functions ..
 C     .. Executable Statements ..
 C
       IND1 = IND - 1
-C     
+C
       DO 20 I = IND + 1, N
          CALL DAXPY( M, -B(IND1,I), C(1,I), 1, C(1,IND1), 1 )
          CALL DAXPY( M, -B(IND,I),  C(1,I), 1, C(1,IND),  1 )
@@ -163,7 +161,7 @@ C
 C
          DO 80 I = 1, M
             I2 = I2 + 2
-            C(I,IND1) = D(IPR(I2-1))    
+            C(I,IND1) = D(IPR(I2-1))
             C(I,IND)  = D(IPR(I2))
    80    CONTINUE
 C
