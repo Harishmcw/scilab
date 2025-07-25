@@ -26,7 +26,7 @@ s = rmdir(TMPDIR+"/foo/bar");
 if getos() == "Windows" then
     // Working directory cannot be removed
     assert_checkequal(s, 0);
-    assert_checkequal(pwd(), TMPDIR+"/foo/bar");
+    assert_checkequal(pwd(), fullfile(TMPDIR, "foo", "bar"));
 else
     // Working directory can me removed, then pwd() is set to home()
     assert_checkequal(s, 1);
