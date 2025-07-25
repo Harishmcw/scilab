@@ -45,6 +45,11 @@ do
     fi
 done
 
+# New dependencies
+cp ${NEWSLICOTDIR}/MA02HD.f ${SCILABSLICOTDIR}/ma02hd.f
+cp ${NEWSLICOTDIR}/MB01RB.f ${SCILABSLICOTDIR}/mb01rb.f
+cp ${NEWSLICOTDIR}/MB01UY.f ${SCILABSLICOTDIR}/mb01uy.f
+
 SCILABFILES=`ls ${SCILABSLICOTDIR}/*.f`
 
 # Convert to UPPERCASE

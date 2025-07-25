@@ -225,7 +225,8 @@ am__objects_2 = src/slicot/sb04pd.lo src/slicot/ib01ad.lo \
 	src/slicot/mb01rd.lo src/slicot/mb01vd.lo src/slicot/sb10qd.lo \
 	src/slicot/ereduc.lo src/slicot/fstair.lo src/slicot/inva.lo \
 	src/slicot/polmc.lo src/slicot/ssxmc.lo src/slicot/ZB03OD.lo \
-	src/slicot/riccpack.lo src/slicot/sb02mv.lo \
+	src/slicot/riccpack.lo src/slicot/ma02hd.lo \
+	src/slicot/mb01rb.lo src/slicot/mb01uy.lo src/slicot/sb02mv.lo \
 	src/slicot/sb02mw.lo src/slicot/sb02ox.lo src/slicot/sb02ow.lo \
 	src/slicot/ZB02MV.lo src/slicot/ZB02MW.lo src/slicot/ZB02OX.lo \
 	src/slicot/ZB02OW.lo src/fortran/voiddummy.lo
@@ -831,6 +832,9 @@ SLICOT_FORTRAN_SOURCES = \
     src/slicot/ssxmc.f \
     src/slicot/ZB03OD.f \
     src/slicot/riccpack.f \
+    src/slicot/ma02hd.f \
+    src/slicot/mb01rb.f \
+    src/slicot/mb01uy.f \
     src/slicot/sb02mv.f \
     src/slicot/sb02mw.f \
     src/slicot/sb02ox.f \
@@ -1409,6 +1413,12 @@ src/slicot/ssxmc.lo: src/slicot/$(am__dirstamp) \
 src/slicot/ZB03OD.lo: src/slicot/$(am__dirstamp) \
 	src/slicot/$(DEPDIR)/$(am__dirstamp)
 src/slicot/riccpack.lo: src/slicot/$(am__dirstamp) \
+	src/slicot/$(DEPDIR)/$(am__dirstamp)
+src/slicot/ma02hd.lo: src/slicot/$(am__dirstamp) \
+	src/slicot/$(DEPDIR)/$(am__dirstamp)
+src/slicot/mb01rb.lo: src/slicot/$(am__dirstamp) \
+	src/slicot/$(DEPDIR)/$(am__dirstamp)
+src/slicot/mb01uy.lo: src/slicot/$(am__dirstamp) \
 	src/slicot/$(DEPDIR)/$(am__dirstamp)
 src/slicot/sb02mv.lo: src/slicot/$(am__dirstamp) \
 	src/slicot/$(DEPDIR)/$(am__dirstamp)

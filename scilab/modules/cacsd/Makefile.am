@@ -110,6 +110,9 @@ SLICOT_FORTRAN_SOURCES= \
     src/slicot/ssxmc.f \
     src/slicot/ZB03OD.f \
     src/slicot/riccpack.f \
+    src/slicot/ma02hd.f \
+    src/slicot/mb01rb.f \
+    src/slicot/mb01uy.f \
     src/slicot/sb02mv.f \
     src/slicot/sb02mw.f \
     src/slicot/sb02ox.f \
