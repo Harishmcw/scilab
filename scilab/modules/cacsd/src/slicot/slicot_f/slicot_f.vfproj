@@ -56,7 +56,6 @@
 		<File RelativePath="..\ab01od.f"/>
 		<File RelativePath="..\ab13md.f"/>
 		<File RelativePath="..\ereduc.f"/>
-		<File RelativePath="..\Ex-schur.f"/>
 		<File RelativePath="..\fstair.f"/>
 		<File RelativePath="..\ib01ad.f"/>
 		<File RelativePath="..\ib01bd.f"/>
@@ -75,8 +74,10 @@
 		<File RelativePath="..\ma02ad.f"/>
 		<File RelativePath="..\ma02ed.f"/>
 		<File RelativePath="..\ma02fd.f"/>
+		<File RelativePath="..\ma02hd.f"/>
 		<File RelativePath="..\mb01pd.f"/>
 		<File RelativePath="..\mb01qd.f"/>
+		<File RelativePath="..\mb01rb.f"/>
 		<File RelativePath="..\mb01rd.f"/>
 		<File RelativePath="..\mb01ru.f"/>
 		<File RelativePath="..\mb01rx.f"/>
@@ -84,6 +85,7 @@
 		<File RelativePath="..\mb01sd.f"/>
 		<File RelativePath="..\mb01td.f"/>
 		<File RelativePath="..\mb01ud.f"/>
+		<File RelativePath="..\mb01uy.f"/>
 		<File RelativePath="..\mb01vd.f"/>
 		<File RelativePath="..\mb02pd.f"/>
 		<File RelativePath="..\mb02qy.f"/>
@@ -103,10 +105,14 @@
 		<File RelativePath="..\sb02mr.f"/>
 		<File RelativePath="..\sb02ms.f"/>
 		<File RelativePath="..\sb02mt.f"/>
+		<File RelativePath="..\sb02mv.f"/>
+		<File RelativePath="..\sb02mw.f"/>
 		<File RelativePath="..\sb02nd.f"/>
 		<File RelativePath="..\sb02od.f"/>
 		<File RelativePath="..\sb02ou.f"/>
 		<File RelativePath="..\sb02ov.f"/>
+		<File RelativePath="..\sb02ow.f"/>
+		<File RelativePath="..\sb02ox.f"/>
 		<File RelativePath="..\sb02oy.f"/>
 		<File RelativePath="..\sb02qd.f"/>
 		<File RelativePath="..\sb02rd.f"/>
@@ -158,5 +164,9 @@
 		<File RelativePath="..\ssxmc.f"/>
 		<File RelativePath="..\tb01wd.f"/>
 		<File RelativePath="..\..\fortran\voiddummy.f"/>
+		<File RelativePath="..\ZB02MV.f"/>
+		<File RelativePath="..\ZB02MW.f"/>
+		<File RelativePath="..\ZB02OW.f"/>
+		<File RelativePath="..\ZB02OX.f"/>
 		<File RelativePath="..\ZB03OD.f"/></Filter></Files>
 	<Globals/></VisualStudioProject>
