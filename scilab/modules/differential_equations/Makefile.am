@@ -180,6 +180,7 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/cvodes/cvodes_impl.h \
     src/patched_sundials/src/cvodes/cvodes_ls_impl.h \
     src/patched_sundials/src/cvodes/cvodes_proj_impl.h \
+    src/patched_sundials/src/cvodes/cvodes_resize.c \
     src/patched_sundials/src/idas/ida_bbdpre_impl.h \
     src/patched_sundials/src/idas/ida_impl.h \
     src/patched_sundials/src/idas/ida_ls_impl.h \
@@ -194,6 +195,7 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/sundials/sundials_lapack_defs.h \
     src/patched_sundials/src/sundials/sundials_logger_impl.h \
     src/patched_sundials/src/sundials/sundials_sycl.h \
+    src/patched_sundials/src/sundials/sundials_stepper_impl.h \
     src/patched_sundials/src/sundials/sundials_utils.h \
     src/patched_sundials/src/arkode/arkode.c \
     src/patched_sundials/src/arkode/arkode_adapt.c \
@@ -219,6 +221,7 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/arkode/arkode_sprk.c \
     src/patched_sundials/src/arkode/arkode_sprkstep.c \
     src/patched_sundials/src/arkode/arkode_sprkstep_io.c \
+    src/patched_sundials/src/arkode/arkode_sunstepper.c \
     src/patched_sundials/src/cvodes/cvodea.c \
     src/patched_sundials/src/cvodes/cvodea_io.c \
     src/patched_sundials/src/cvodes/cvodes.c \
@@ -233,7 +236,6 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/cvodes/cvodes_nls_stg.c \
     src/patched_sundials/src/cvodes/cvodes_nls_stg1.c \
     src/patched_sundials/src/cvodes/cvodes_proj.c \
-    src/patched_sundials/src/cvodes/cvodes_spils.c \
     src/patched_sundials/src/idas/idaa.c \
     src/patched_sundials/src/idas/idaa_io.c \
     src/patched_sundials/src/idas/idas.c \
@@ -245,19 +247,19 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/idas/idas_nls.c \
     src/patched_sundials/src/idas/idas_nls_sim.c \
     src/patched_sundials/src/idas/idas_nls_stg.c \
-    src/patched_sundials/src/idas/idas_spils.c \
     src/patched_sundials/src/kinsol/kinsol.c \
     src/patched_sundials/src/kinsol/kinsol_bbdpre.c \
     src/patched_sundials/src/kinsol/kinsol_direct.c \
     src/patched_sundials/src/kinsol/kinsol_io.c \
     src/patched_sundials/src/kinsol/kinsol_ls.c \
-    src/patched_sundials/src/kinsol/kinsol_spils.c \
     src/patched_sundials/src/nvector/openmp/nvector_openmp.c \
     src/patched_sundials/src/nvector/serial/nvector_serial.c \
+    src/patched_sundials/src/sundials/sundials_adaptcontroller.c \
     src/patched_sundials/src/sundials/sundials_band.c \
     src/patched_sundials/src/sundials/sundials_context.c \
     src/patched_sundials/src/sundials/sundials_dense.c \
     src/patched_sundials/src/sundials/sundials_direct.c \
+    src/patched_sundials/src/sundials/sundials_errors.c \
     src/patched_sundials/src/sundials/sundials_extension.c \
     src/patched_sundials/src/sundials/sundials_futils.c \
     src/patched_sundials/src/sundials/sundials_iterative.c \
@@ -269,6 +271,7 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/sundials/sundials_nonlinearsolver.c \
     src/patched_sundials/src/sundials/sundials_nvector.c \
     src/patched_sundials/src/sundials/sundials_nvector_senswrapper.c \
+    src/patched_sundials/src/sundials/sundials_stepper.c \
     src/patched_sundials/src/sundials/sundials_version.c \
     src/patched_sundials/src/sunlinsol/band/sunlinsol_band.c \
     src/patched_sundials/src/sunlinsol/dense/sunlinsol_dense.c \

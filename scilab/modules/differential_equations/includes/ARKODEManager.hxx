@@ -24,7 +24,7 @@
 
 extern "C"
 {
-    int ARKStepSetMaxOrd(void *, int);
+    int ARKodeSetMaxOrd(void *, int);
 }
 
 typedef void(*dynlibFunPtr)();
@@ -42,22 +42,21 @@ public :
         {
             ARKODEMethods[it.first]=it.second;
         }
-        setUserData = ARKStepSetUserData;
-        setInitStep = ARKStepSetInitStep;
-        setMinStep = ARKStepSetMinStep;
-        setMaxStep = ARKStepSetMaxStep;
-        setMaxNumSteps = ARKStepSetMaxNumSteps;
-        setStopTime = ARKStepSetStopTime;
-        setMaxOrd = ARKStepSetMaxOrd;
-        getCurrentTime = ARKStepGetCurrentTime;
-        getCurrentStep = ARKStepGetCurrentStep;
-        getLastStep = ARKStepGetLastStep;
-        getRootInfo = ARKStepGetRootInfo;
-        setConstraints = ARKStepSetConstraints;
-        setVTolerances = ARKStepSVtolerances;
-        setErrHandlerFn = ARKStepSetErrHandlerFn;
-        getReturnFlagName = ARKStepGetReturnFlagName;
-        getDky = ARKStepGetDky;
+        setUserData = ARKodeSetUserData;
+        setInitStep = ARKodeSetInitStep;
+        setMinStep = ARKodeSetMinStep;
+        setMaxStep = ARKodeSetMaxStep;
+        setMaxNumSteps = ARKodeSetMaxNumSteps;
+        setStopTime = ARKodeSetStopTime;
+        setMaxOrd = ARKodeSetMaxOrd;
+        getCurrentTime = ARKodeGetCurrentTime;
+        getCurrentStep = ARKodeGetCurrentStep;
+        getLastStep = ARKodeGetLastStep;
+        getRootInfo = ARKodeGetRootInfo;
+        setConstraints = ARKodeSetConstraints;
+        setVTolerances = ARKodeSVtolerances;
+        getReturnFlagName = ARKodeGetReturnFlagName;
+        getDky = ARKodeGetDky;
 
         toODEReturn.emplace(ARK_SUCCESS, ODE_SUCCESS);
         toODEReturn.emplace(ARK_TSTOP_RETURN, ODE_TSTOP_RETURN);
@@ -80,7 +79,7 @@ public :
     {
         if (m_prob_mem != NULL)
         {
-            ARKStepFree(&m_prob_mem);
+            ARKodeFree(&m_prob_mem);
         }
         m_prob_mem = NULL;
     };
@@ -125,8 +124,8 @@ public :
     void getInterpVectors(double *pdblNS, int iOrderPlusOne, int iIndex, double dblt0, double dblTUser, double dblStep, double *pdblVect, double *pdblVectd);
     void getButcherTabInPlist(types::optional_list &opt, const wchar_t * _pwstLabel, ARKodeButcherTable &ButcherTab);
 
-    int DQJtimes(realtype tt, N_Vector yy, N_Vector yp, N_Vector rr,
-                      N_Vector v, N_Vector Jv, realtype c_j,
+    int DQJtimes(sunrealtype tt, N_Vector yy, N_Vector yp, N_Vector rr,
+                      N_Vector v, N_Vector Jv, sunrealtype c_j,
                       N_Vector work2, N_Vector work3) final;
 
     types::Struct *getStats();

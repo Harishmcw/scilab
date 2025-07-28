@@ -225,7 +225,7 @@ bool KINSOLManager::create()
     return m_prob_mem == NULL;
 }
 
-int KINSOLManager::DQJtimes(realtype tt, N_Vector yy, N_Vector yp, N_Vector rr, N_Vector v, N_Vector Jv, realtype c_j, N_Vector work1, N_Vector work2)
+int KINSOLManager::DQJtimes(sunrealtype tt, N_Vector yy, N_Vector yp, N_Vector rr, N_Vector v, N_Vector Jv, sunrealtype c_j, N_Vector work1, N_Vector work2)
 {
     KINMem kin_mem = (KINMem) m_prob_mem;
     KINLsMem kinls_mem = (KINLsMem) kin_mem->kin_lmem;
@@ -431,23 +431,23 @@ void KINSOLManager::init()
         KINSetMaxSubSetupCalls(m_prob_mem, m_iResMonFreq);        
     }
     
-    // Error handling and intermediate callback
-    
-    if (KINSetErrHandlerFn(m_prob_mem, errHandler, (void *)this) < 0)
+    // Error handling 
+    if (SUNContext_PushErrHandler(m_sunctx, errHandler, (void *)this) < 0)
     {
-        sprintf(errorMsg,"setHandlerFunction error\n");
+        sprintf(errorMsg,"SUNContext_PushErrHandler error\n");
         throw ast::InternalError(errorMsg);
     }
 
-    if (m_bHas[INTCB] || m_wstrDisplay != L"none")
-    {
-        if (KINSetInfoHandlerFn(m_prob_mem, intermediateCallback,  (void *)this) < 0)
-        {
-            sprintf(errorMsg,"KINSetInfoHandlerFn error\n");
-            throw ast::InternalError(errorMsg);
-        }
-        KINSetPrintLevel(m_prob_mem, 1);
-    }
+    // // Intermediate callback
+    // if (m_bHas[INTCB] || m_wstrDisplay != L"none")
+    // {
+    //     if (KINSetInfoHandlerFn(m_prob_mem, intermediateCallback,  (void *)this) < 0)
+    //     {
+    //         sprintf(errorMsg,"KINSetInfoHandlerFn error\n");
+    //         throw ast::InternalError(errorMsg);
+    //     }
+    //     KINSetPrintLevel(m_prob_mem, 1);
+    // }
 }
 
 int KINSOLManager::colPackJac(N_Vector N_VectorY, N_Vector N_VectorF, SUNMatrix SUNMat_J, void *pManager, N_Vector tmp1, N_Vector tmp2)
@@ -599,7 +599,7 @@ int KINSOLManager::jacFunction(N_Vector N_VectorY, N_Vector N_VectorF, SUNMatrix
     return 0;
 }
 
-void KINSOLManager::errHandler(int error_code, const char *module, const char *function, char *msg, void *pManager)
+void KINSOLManager::errHandler(int line, const char *func, const char *file, const char *msg, SUNErrCode err_code, void *pManager, SUNContext sunctx)
 {
     KINSOLManager *manager = static_cast<KINSOLManager *>(pManager);
     if (manager->getDisplay() != L"none")
