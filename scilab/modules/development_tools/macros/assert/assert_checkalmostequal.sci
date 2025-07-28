@@ -67,7 +67,6 @@ function [flag,errmsg] = assert_checkalmostequal ( varargin )
                 // Compute the global condition from the entries conditions
                 areclose = and(entries)
                 k = find(~entries, 1)
-                disp(k)
             end
         end
         // The regular values must be almost equal and
