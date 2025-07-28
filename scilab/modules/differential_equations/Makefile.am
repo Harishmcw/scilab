@@ -160,43 +160,6 @@ libscidifferential_equations_la_CPPFLAGS= \
 
 #### scicos : SUNDIALS STUFF ####
 libscisundials_la_SOURCES = \
-    src/patched_sundials/src/arkode/arkode_adapt_impl.h \
-    src/patched_sundials/src/arkode/arkode_arkstep_impl.h \
-    src/patched_sundials/src/arkode/arkode_bandpre_impl.h \
-    src/patched_sundials/src/arkode/arkode_bbdpre_impl.h \
-    src/patched_sundials/src/arkode/arkode_erkstep_impl.h \
-    src/patched_sundials/src/arkode/arkode_impl.h \
-    src/patched_sundials/src/arkode/arkode_interp_impl.h \
-    src/patched_sundials/src/arkode/arkode_ls_impl.h \
-    src/patched_sundials/src/arkode/arkode_mristep_impl.h \
-    src/patched_sundials/src/arkode/arkode_mri_tables_impl.h \
-    src/patched_sundials/src/arkode/arkode_relaxation_impl.h \
-    src/patched_sundials/src/arkode/arkode_root_impl.h \
-    src/patched_sundials/src/arkode/arkode_sprkstep_impl.h \
-    src/patched_sundials/src/arkode/arkode_types_impl.h \
-    src/patched_sundials/src/cvodes/cvodes_bandpre_impl.h \
-    src/patched_sundials/src/cvodes/cvodes_bbdpre_impl.h \
-    src/patched_sundials/src/cvodes/cvodes_diag_impl.h \
-    src/patched_sundials/src/cvodes/cvodes_impl.h \
-    src/patched_sundials/src/cvodes/cvodes_ls_impl.h \
-    src/patched_sundials/src/cvodes/cvodes_proj_impl.h \
-    src/patched_sundials/src/cvodes/cvodes_resize.c \
-    src/patched_sundials/src/idas/ida_bbdpre_impl.h \
-    src/patched_sundials/src/idas/ida_impl.h \
-    src/patched_sundials/src/idas/ida_ls_impl.h \
-    src/patched_sundials/src/kinsol/kinsol_bbdpre_impl.h \
-    src/patched_sundials/src/kinsol/kinsol_impl.h \
-    src/patched_sundials/src/kinsol/kinsol_ls_impl.h \
-    src/patched_sundials/src/sundials/sundials_context_impl.h \
-    src/patched_sundials/src/sundials/sundials_debug.h \
-    src/patched_sundials/src/sundials/sundials_hashmap.h \
-    src/patched_sundials/src/sundials/sundials_hip.h \
-    src/patched_sundials/src/sundials/sundials_iterative_impl.h \
-    src/patched_sundials/src/sundials/sundials_lapack_defs.h \
-    src/patched_sundials/src/sundials/sundials_logger_impl.h \
-    src/patched_sundials/src/sundials/sundials_sycl.h \
-    src/patched_sundials/src/sundials/sundials_stepper_impl.h \
-    src/patched_sundials/src/sundials/sundials_utils.h \
     src/patched_sundials/src/arkode/arkode.c \
     src/patched_sundials/src/arkode/arkode_adapt.c \
     src/patched_sundials/src/arkode/arkode_arkstep.c \
@@ -262,9 +225,11 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/sundials/sundials_errors.c \
     src/patched_sundials/src/sundials/sundials_extension.c \
     src/patched_sundials/src/sundials/sundials_futils.c \
+    src/patched_sundials/src/sundials/sundials_hashmap.c \
     src/patched_sundials/src/sundials/sundials_iterative.c \
     src/patched_sundials/src/sundials/sundials_linearsolver.c \
     src/patched_sundials/src/sundials/sundials_logger.c \
+    src/patched_sundials/src/sundials/sundials_profiler.c \
     src/patched_sundials/src/sundials/sundials_math.c \
     src/patched_sundials/src/sundials/sundials_matrix.c \
     src/patched_sundials/src/sundials/sundials_memory.c \
