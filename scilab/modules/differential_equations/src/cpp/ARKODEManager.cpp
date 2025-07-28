@@ -188,6 +188,7 @@ void ARKODEManager::parseMethodAndOrder(types::optional_list &opt)
         // parse eventual "method" option
         std::wstring wStrDefaultMethod = m_odeIsExtension ? m_prevManager->m_wstrMethod : (m_odeIsImEx ? L"ARK" : hasJacobian() ? L"DIRK" : L"ERK");
         getStringInPlist(getSolverName().c_str(), opt, L"method", m_wstrMethod, wStrDefaultMethod, getAvailableMethods());        
+        
         m_iMethodOrder = ARKODEMethods[m_wstrMethod].order;
         m_iEmbeddedMethodOrder = ARKODEMethods[m_wstrMethod].embeddedOrder;
         // get standard SUNDIALS tableaux

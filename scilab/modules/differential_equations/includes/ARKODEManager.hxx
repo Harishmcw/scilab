@@ -142,7 +142,7 @@ public :
     std::vector<std::pair<std::wstring, methodInfo>> vectARKODEMethods =
     {
         // explicit methods
-        {L"ERK",{ARKODE_ZONNEVELD_5_3_4,ARKODE_DIRK_NONE,4,3}},
+        {L"ERK",{ARKODE_SOFRONIOU_SPALETTA_5_3_4,ARKODE_DIRK_NONE,4,3}},
         {L"ERK_2",{ARKODE_RALSTON_3_1_2,ARKODE_DIRK_NONE,2,1}},
         {L"ERK_3",{ARKODE_BOGACKI_SHAMPINE_4_2_3,ARKODE_DIRK_NONE,3,2}},
         {L"ERK_4",{ARKODE_SOFRONIOU_SPALETTA_5_3_4,ARKODE_DIRK_NONE,4,3}},
@@ -150,6 +150,7 @@ public :
         {L"ERK_6",{ARKODE_VERNER_9_5_6,ARKODE_DIRK_NONE,6,5}},
         {L"ERK_7",{ARKODE_VERNER_10_6_7,ARKODE_DIRK_NONE,7,6}},
         {L"ERK_8",{ARKODE_VERNER_13_7_8,ARKODE_DIRK_NONE,8,7}},
+        {L"ERK_9",{ARKODE_VERNER_16_8_9,ARKODE_DIRK_NONE,9,8}},
         {L"FORWARD_EULER_1_1",{ARKODE_FORWARD_EULER_1_1,ARKODE_DIRK_NONE,1,1}},
         {L"RALSTON_EULER_2_1_2",{ARKODE_RALSTON_EULER_2_1_2,ARKODE_DIRK_NONE,2,1}},
         {L"RALSTON_3_1_2",{ARKODE_RALSTON_3_1_2,ARKODE_DIRK_NONE,2,1}},
@@ -256,7 +257,7 @@ public :
 
     int getMaxMethodOrder(std::wstring wstrMethod)
     {
-        return m_odeIsImEx ? 5 : 8;
+        return m_odeIsImEx ? 5 : 9;
     }
 
     bool hasBandPrec()
