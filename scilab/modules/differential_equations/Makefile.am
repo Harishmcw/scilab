@@ -161,30 +161,37 @@ libscidifferential_equations_la_CPPFLAGS= \
 #### scicos : SUNDIALS STUFF ####
 libscisundials_la_SOURCES = \
     src/patched_sundials/src/arkode/arkode.c \
-    src/patched_sundials/src/arkode/arkode_adapt.c \
-    src/patched_sundials/src/arkode/arkode_arkstep.c \
-    src/patched_sundials/src/arkode/arkode_arkstep_io.c \
-    src/patched_sundials/src/arkode/arkode_arkstep_nls.c \
-    src/patched_sundials/src/arkode/arkode_bandpre.c \
-    src/patched_sundials/src/arkode/arkode_bbdpre.c \
-    src/patched_sundials/src/arkode/arkode_butcher.c \
-    src/patched_sundials/src/arkode/arkode_butcher_dirk.c \
-    src/patched_sundials/src/arkode/arkode_butcher_erk.c \
-    src/patched_sundials/src/arkode/arkode_erkstep.c \
-    src/patched_sundials/src/arkode/arkode_erkstep_io.c \
-    src/patched_sundials/src/arkode/arkode_interp.c \
-    src/patched_sundials/src/arkode/arkode_io.c \
-    src/patched_sundials/src/arkode/arkode_ls.c \
-    src/patched_sundials/src/arkode/arkode_mristep.c \
-    src/patched_sundials/src/arkode/arkode_mristep_io.c \
-    src/patched_sundials/src/arkode/arkode_mristep_nls.c \
-    src/patched_sundials/src/arkode/arkode_mri_tables.c \
-    src/patched_sundials/src/arkode/arkode_relaxation.c \
-    src/patched_sundials/src/arkode/arkode_root.c \
-    src/patched_sundials/src/arkode/arkode_sprk.c \
+    src/patched_sundials/src/arkode/arkode_user_controller.c \
+    src/patched_sundials/src/arkode/arkode_sunstepper.c \
     src/patched_sundials/src/arkode/arkode_sprkstep.c \
     src/patched_sundials/src/arkode/arkode_sprkstep_io.c \
-    src/patched_sundials/src/arkode/arkode_sunstepper.c \
+    src/patched_sundials/src/arkode/arkode_sprk.c \
+    src/patched_sundials/src/arkode/arkode_splittingstep.c \
+    src/patched_sundials/src/arkode/arkode_splittingstep_coefficients.c \
+    src/patched_sundials/src/arkode/arkode_root.c \
+    src/patched_sundials/src/arkode/arkode_relaxation.c \
+    src/patched_sundials/src/arkode/arkode_mristep.c \
+    src/patched_sundials/src/arkode/arkode_mristep_nls.c \
+    src/patched_sundials/src/arkode/arkode_mristep_io.c \
+    src/patched_sundials/src/arkode/arkode_mristep_controller.c \
+    src/patched_sundials/src/arkode/arkode_mri_tables.c \
+    src/patched_sundials/src/arkode/arkode_lsrkstep.c \
+    src/patched_sundials/src/arkode/arkode_lsrkstep_io.c \
+    src/patched_sundials/src/arkode/arkode_ls.c \
+    src/patched_sundials/src/arkode/arkode_io.c \
+    src/patched_sundials/src/arkode/arkode_interp.c \
+    src/patched_sundials/src/arkode/arkode_forcingstep.c \
+    src/patched_sundials/src/arkode/arkode_erkstep.c \
+    src/patched_sundials/src/arkode/arkode_erkstep_io.c \
+    src/patched_sundials/src/arkode/arkode_butcher.c \
+    src/patched_sundials/src/arkode/arkode_butcher_erk.c \
+    src/patched_sundials/src/arkode/arkode_butcher_dirk.c \
+    src/patched_sundials/src/arkode/arkode_bbdpre.c \
+    src/patched_sundials/src/arkode/arkode_bandpre.c \
+    src/patched_sundials/src/arkode/arkode_arkstep.c \
+    src/patched_sundials/src/arkode/arkode_arkstep_nls.c \
+    src/patched_sundials/src/arkode/arkode_arkstep_io.c \
+    src/patched_sundials/src/arkode/arkode_adapt.c \
     src/patched_sundials/src/cvodes/cvodea.c \
     src/patched_sundials/src/cvodes/cvodea_io.c \
     src/patched_sundials/src/cvodes/cvodes.c \
@@ -217,6 +224,9 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/kinsol/kinsol_ls.c \
     src/patched_sundials/src/nvector/openmp/nvector_openmp.c \
     src/patched_sundials/src/nvector/serial/nvector_serial.c \
+    src/patched_sundials/src/sunadaptcontroller/imexgus/sunadaptcontroller_imexgus.c \
+    src/patched_sundials/src/sunadaptcontroller/mrihtol/sunadaptcontroller_mrihtol.c \
+    src/patched_sundials/src/sunadaptcontroller/soderlind/sunadaptcontroller_soderlind.c \
     src/patched_sundials/src/sundials/sundials_adaptcontroller.c \
     src/patched_sundials/src/sundials/sundials_band.c \
     src/patched_sundials/src/sundials/sundials_context.c \
