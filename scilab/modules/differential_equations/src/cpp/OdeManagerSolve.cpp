@@ -152,7 +152,7 @@ void OdeManager::solve()
                 saveInterpBasisVectors();
             }
             if (bTerminalEvent == true
-                || iFlag == ODE_TSTOP_RETURN
+                || (iFlag == ODE_TSTOP_RETURN && m_bHas[PROJ] == false) 
                 || (m_bHas[INTCB] && intermediateCallback(dblTime, iFlag == ODE_ROOT_RETURN ? 1 : 0, m_N_VectorY, m_N_VectorYp))
                 || (ODE_MODE == ODE_NORMAL && dblNextTime == dblFinalTime))
             {
