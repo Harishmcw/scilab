@@ -356,6 +356,12 @@ src/patched_sundials/include/sundials/sundials_profiler.h \
 src/patched_sundials/include/sundials/sundials_types.h \
 src/patched_sundials/include/sundials/sundials_version.h
 
+libscidifferential_equations_sundialspriv_la_includedir=$(includedir)/sundials/priv/
+libscidifferential_equations_sundialspriv_la_include_HEADERS = \
+src/patched_sundials/include/sundials/priv/sundials_context_impl.h \
+src/patched_sundials/include/sundials/priv/sundials_errors_impl.h
+
+
 libscidifferential_equations_sunmatrix_la_includedir=$(includedir)/sunmatrix/
 libscidifferential_equations_sunmatrix_la_include_HEADERS = \
 src/patched_sundials/include/sunmatrix/sunmatrix_band.h \
