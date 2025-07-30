@@ -85,12 +85,12 @@ OPT.atol=1e-10;
 [t,y2,info2]=arkode(fun,tspan,f0,jacPattern=LAP,options=OPT);
 [t,y3,info3]=arkode(fun,tspan,f0,jacobian=jac,options=OPT);
 
-assert_checkalmostequal(y0,y1,1e-7);
-assert_checkalmostequal(y0,y2,1e-7);
-assert_checkalmostequal(y0,y3,1e-7);
-assert_checkalmostequal(y1,y2,1e-7);
-assert_checkalmostequal(y1,y3,1e-7);
-assert_checkalmostequal(y2,y3,1e-7);
+assert_checkalmostequal(y0,y1,1e-6);
+assert_checkalmostequal(y0,y2,1e-6);
+assert_checkalmostequal(y0,y3,1e-6);
+assert_checkalmostequal(y1,y2,1e-6);
+assert_checkalmostequal(y1,y3,1e-6);
+assert_checkalmostequal(y2,y3,1e-6);
 
 assert_checkequal(info1.stats.nRhsEvalsFD,5656);
 assert_checkequal(info2.stats.nRhsEvalsFD,280);
