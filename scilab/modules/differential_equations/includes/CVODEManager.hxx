@@ -17,7 +17,6 @@
 #include <cvodes/cvodes_impl.h>
 #include <cvodes/cvodes_ls_impl.h>
 #include <cvodes/cvodes.h>            /* prototypes for CVODE fcts. and consts. */
-#include <cvodes/cvodes_direct.h>    /* prototypes for various DlsMat operations */
 #include <cvodes/cvodes_proj.h>
 #include <cvodes/cvodes_bandpre.h>
 

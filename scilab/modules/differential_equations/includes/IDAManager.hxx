@@ -17,7 +17,6 @@
 #include <idas/idas_impl.h>
 #include <idas/idas_ls_impl.h>
 #include <idas/idas.h>            /* prototypes for IDA fcts. and consts. */
-#include <idas/idas_direct.h>    /* prototypes for various DlsMat operations */
 
 extern "C"
 {
