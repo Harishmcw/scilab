@@ -83,12 +83,6 @@ execstr("arkode(cos,[0 1],1,method="""")","errcatch");
 mess = lasterror();
 [_v,_v,_v,methods]=regexp(mess,"/\{(.*?)\}/");
 methods=evstr(methods);
-methods(methods==[
-"FORWARD_EULER_1_1"
-"BACKWARD_EULER_1_1"
-"IMPLICIT_MIDPOINT_1_2"
-"IMPLICIT_TRAPEZOIDAL_2_2"
-])=[];
 for m=methods
     if and(m<>["FORWARD_EULER_1_1"
 "BACKWARD_EULER_1_1"
