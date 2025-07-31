@@ -16,370 +16,358 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_bandpre_impl.h">
+    <ClInclude Include="src\arkode\arkode_bandpre_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_bbdpre_impl.h">
+    <ClInclude Include="src\arkode\arkode_bbdpre_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_erkstep_impl.h">
+    <ClInclude Include="src\arkode\arkode_erkstep_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_forcingstep_impl.h">
+    <ClInclude Include="src\arkode\arkode_forcingstep_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_impl.h">
+    <ClInclude Include="src\arkode\arkode_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_interp_impl.h">
+    <ClInclude Include="src\arkode\arkode_interp_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_ls_impl.h">
+    <ClInclude Include="src\arkode\arkode_ls_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_lsrkstep_impl.h">
+    <ClInclude Include="src\arkode\arkode_lsrkstep_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_mri_tables_impl.h">
+    <ClInclude Include="src\arkode\arkode_mri_tables_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_mristep_impl.h">
+    <ClInclude Include="src\arkode\arkode_mristep_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_relaxation_impl.h">
+    <ClInclude Include="src\arkode\arkode_relaxation_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_root_impl.h">
+    <ClInclude Include="src\arkode\arkode_root_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_splittingstep_impl.h">
+    <ClInclude Include="src\arkode\arkode_splittingstep_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_sprkstep_impl.h">
+    <ClInclude Include="src\arkode\arkode_sprkstep_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_types_impl.h">
+    <ClInclude Include="src\arkode\arkode_types_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_user_controller.h">
+    <ClInclude Include="src\arkode\arkode_user_controller.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_adapt_impl.h">
+    <ClInclude Include="src\arkode\arkode_adapt_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\arkode\arkode_arkstep_impl.h">
+    <ClInclude Include="src\arkode\arkode_arkstep_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\cvodes\cvodes_proj_impl.h">
+    <ClInclude Include="src\cvodes\cvodes_proj_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\cvodes\cvodes_bandpre_impl.h">
+    <ClInclude Include="src\cvodes\cvodes_bandpre_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\cvodes\cvodes_bbdpre_impl.h">
+    <ClInclude Include="src\cvodes\cvodes_bbdpre_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\cvodes\cvodes_diag_impl.h">
+    <ClInclude Include="src\cvodes\cvodes_diag_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\cvodes\cvodes_impl.h">
+    <ClInclude Include="src\cvodes\cvodes_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\cvodes\cvodes_ls_impl.h">
+    <ClInclude Include="src\cvodes\cvodes_ls_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\idas\idas_impl.h">
+    <ClInclude Include="src\idas\idas_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\idas\idas_ls_impl.h">
+    <ClInclude Include="src\idas\idas_ls_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\idas\idas_bbdpre_impl.h">
+    <ClInclude Include="src\idas\idas_bbdpre_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\kinsol\kinsol_bbdpre_impl.h">
+    <ClInclude Include="src\kinsol\kinsol_bbdpre_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\kinsol\kinsol_impl.h">
+    <ClInclude Include="src\kinsol\kinsol_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\kinsol\kinsol_ls_impl.h">
+    <ClInclude Include="src\kinsol\kinsol_ls_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_logger_impl.h">
+    <ClInclude Include="src\sundials\sundials_logger_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_macros.h">
+    <ClInclude Include="src\sundials\sundials_macros.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_reductions.hpp">
+    <ClInclude Include="src\sundials\sundials_reductions.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_stepper_impl.h">
+    <ClInclude Include="src\sundials\sundials_stepper_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_sycl.h">
+    <ClInclude Include="src\sundials\sundials_sycl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_utils.h">
+    <ClInclude Include="src\sundials\sundials_utils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_adiak_metadata.h">
+    <ClInclude Include="src\sundials\sundials_adiak_metadata.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_adjointcheckpointscheme_impl.h">
+    <ClInclude Include="src\sundials\sundials_adjointcheckpointscheme_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_adjointstepper_impl.h">
+    <ClInclude Include="src\sundials\sundials_adjointstepper_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_cuda.h">
+    <ClInclude Include="src\sundials\sundials_debug.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_cusolver.h">
+    <ClInclude Include="src\sundials\sundials_hashmap_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_cusparse.h">
+    <ClInclude Include="src\sundials\sundials_hip.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_datanode.h">
+    <ClInclude Include="src\sundials\sundials_iterative_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_debug.h">
+    <ClInclude Include="src\sundials\sundials_lapack_defs.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_hashmap_impl.h">
+    <ClInclude Include="include\arkode\arkode_mristep.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_hip.h">
+    <ClInclude Include="include\arkode\arkode_splittingstep.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_iterative_impl.h">
+    <ClInclude Include="include\arkode\arkode_sprk.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\src\sundials\sundials_lapack_defs.h">
+    <ClInclude Include="include\arkode\arkode_sprkstep.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_mristep.h">
+    <ClInclude Include="include\arkode\arkode.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_splittingstep.h">
+    <ClInclude Include="include\arkode\arkode_arkstep.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_sprk.h">
+    <ClInclude Include="include\arkode\arkode_bandpre.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_sprkstep.h">
+    <ClInclude Include="include\arkode\arkode_bbdpre.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode.h">
+    <ClInclude Include="include\arkode\arkode_butcher.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_arkstep.h">
+    <ClInclude Include="include\arkode\arkode_butcher_dirk.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_bandpre.h">
+    <ClInclude Include="include\arkode\arkode_butcher_erk.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_bbdpre.h">
+    <ClInclude Include="include\arkode\arkode_erkstep.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_butcher.h">
+    <ClInclude Include="include\arkode\arkode_forcingstep.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_butcher_dirk.h">
+    <ClInclude Include="include\arkode\arkode_ls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_butcher_erk.h">
+    <ClInclude Include="include\arkode\arkode_lsrkstep.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_erkstep.h">
+    <ClInclude Include="include\cvodes\cvodes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_forcingstep.h">
+    <ClInclude Include="include\cvodes\cvodes_bandpre.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_ls.h">
+    <ClInclude Include="include\cvodes\cvodes_bbdpre.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\arkode\arkode_lsrkstep.h">
+    <ClInclude Include="include\cvodes\cvodes_diag.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\cvodes\cvodes.h">
+    <ClInclude Include="include\cvodes\cvodes_ls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\cvodes\cvodes_bandpre.h">
+    <ClInclude Include="include\cvodes\cvodes_proj.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\cvodes\cvodes_bbdpre.h">
+    <ClInclude Include="include\kinsol\kinsol_bbdpre.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\cvodes\cvodes_diag.h">
+    <ClInclude Include="include\kinsol\kinsol_ls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\cvodes\cvodes_ls.h">
+    <ClInclude Include="include\kinsol\kinsol.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\cvodes\cvodes_proj.h">
+    <ClInclude Include="include\nvector\nvector_openmp.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\kinsol\kinsol_bbdpre.h">
+    <ClInclude Include="include\nvector\nvector_serial.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\kinsol\kinsol_ls.h">
+    <ClInclude Include="include\sunadaptcontroller\sunadaptcontroller_mrihtol.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\kinsol\kinsol.h">
+    <ClInclude Include="include\sunadaptcontroller\sunadaptcontroller_soderlind.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\nvector\nvector_openmp.h">
+    <ClInclude Include="include\sunadaptcontroller\sunadaptcontroller_imexgus.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\nvector\nvector_serial.h">
+    <ClInclude Include="include\sundials\priv\sundials_context_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunadaptcontroller\sunadaptcontroller_mrihtol.h">
+    <ClInclude Include="include\sundials\priv\sundials_errors_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunadaptcontroller\sunadaptcontroller_soderlind.h">
+    <ClInclude Include="include\sundials\priv\sundials_mpi_errors_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunadaptcontroller\sunadaptcontroller_imexgus.h">
+    <ClInclude Include="include\sundials\sundials_matrix.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\priv\sundials_context_impl.h">
+    <ClInclude Include="include\sundials\sundials_memory.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\priv\sundials_errors_impl.h">
+    <ClInclude Include="include\sundials\sundials_nonlinearsolver.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\priv\sundials_mpi_errors_impl.h">
+    <ClInclude Include="include\sundials\sundials_nvector.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_matrix.h">
+    <ClInclude Include="include\sundials\sundials_nvector_senswrapper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_memory.h">
+    <ClInclude Include="include\sundials\sundials_profiler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_nonlinearsolver.h">
+    <ClInclude Include="include\sundials\sundials_stepper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_nvector.h">
+    <ClInclude Include="include\sundials\sundials_types.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_nvector_senswrapper.h">
+    <ClInclude Include="include\sundials\sundials_version.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_profiler.h">
+    <ClInclude Include="include\sundials\sundials_adaptcontroller.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_stepper.h">
+    <ClInclude Include="include\sundials\sundials_adjointcheckpointscheme.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_types.h">
+    <ClInclude Include="include\sundials\sundials_adjointstepper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_version.h">
+    <ClInclude Include="include\sundials\sundials_band.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_adaptcontroller.h">
+    <ClInclude Include="include\sundials\sundials_config.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_adjointcheckpointscheme.h">
+    <ClInclude Include="include\sundials\sundials_context.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_adjointstepper.h">
+    <ClInclude Include="include\sundials\sundials_core.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_band.h">
+    <ClInclude Include="include\sundials\sundials_dense.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_config.h">
+    <ClInclude Include="include\sundials\sundials_direct.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_context.h">
+    <ClInclude Include="include\sundials\sundials_errors.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_core.h">
+    <ClInclude Include="include\sundials\sundials_export.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_dense.h">
+    <ClInclude Include="include\sundials\sundials_extension.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_direct.h">
+    <ClInclude Include="include\sundials\sundials_futils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_errors.h">
+    <ClInclude Include="include\sundials\sundials_iterative.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_export.h">
+    <ClInclude Include="include\sundials\sundials_linearsolver.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_extension.h">
+    <ClInclude Include="include\sundials\sundials_logger.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_futils.h">
+    <ClInclude Include="include\sundials\sundials_math.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_iterative.h">
+    <ClInclude Include="include\sunlinsol\sunlinsol_pcg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_linearsolver.h">
+    <ClInclude Include="include\sunlinsol\sunlinsol_spbcgs.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_logger.h">
+    <ClInclude Include="include\sunlinsol\sunlinsol_spfgmr.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sundials\sundials_math.h">
+    <ClInclude Include="include\sunlinsol\sunlinsol_spgmr.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunlinsol\sunlinsol_pcg.h">
+    <ClInclude Include="include\sunlinsol\sunlinsol_sptfqmr.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunlinsol\sunlinsol_spbcgs.h">
+    <ClInclude Include="include\sunlinsol\sunlinsol_band.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunlinsol\sunlinsol_spfgmr.h">
+    <ClInclude Include="include\sunlinsol\sunlinsol_dense.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunlinsol\sunlinsol_spgmr.h">
+    <ClInclude Include="include\sunlinsol\sunlinsol_klu.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunlinsol\sunlinsol_sptfqmr.h">
+    <ClInclude Include="include\sunlinsol\sunlinsol_lapackband.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunlinsol\sunlinsol_band.h">
+    <ClInclude Include="include\sunlinsol\sunlinsol_lapackdense.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunlinsol\sunlinsol_dense.h">
+    <ClInclude Include="include\sunmatrix\sunmatrix_sparse.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunlinsol\sunlinsol_klu.h">
+    <ClInclude Include="include\sunmatrix\sunmatrix_band.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunlinsol\sunlinsol_lapackband.h">
+    <ClInclude Include="include\sunmatrix\sunmatrix_dense.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunlinsol\sunlinsol_lapackdense.h">
+    <ClInclude Include="include\sunmemory\sunmemory_system.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunmatrix\sunmatrix_sparse.h">
+    <ClInclude Include="include\sunnonlinsol\sunnonlinsol_newton.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunmatrix\sunmatrix_band.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunmatrix\sunmatrix_dense.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunmemory\sunmemory_system.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunnonlinsol\sunnonlinsol_newton.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\patched_sundials\include\sunnonlinsol\sunnonlinsol_fixedpoint.h">
+    <ClInclude Include="include\sunnonlinsol\sunnonlinsol_fixedpoint.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -412,327 +400,327 @@
     </Library>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_arkstep_nls.c">
+    <ClCompile Include="src\arkode\arkode_arkstep_nls.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_bandpre.c">
+    <ClCompile Include="src\arkode\arkode_bandpre.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_bbdpre.c">
+    <ClCompile Include="src\arkode\arkode_bbdpre.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_butcher.c">
+    <ClCompile Include="src\arkode\arkode_butcher.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_butcher_dirk.c">
+    <ClCompile Include="src\arkode\arkode_butcher_dirk.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_butcher_erk.c">
+    <ClCompile Include="src\arkode\arkode_butcher_erk.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_erkstep.c">
+    <ClCompile Include="src\arkode\arkode_erkstep.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_erkstep_io.c">
+    <ClCompile Include="src\arkode\arkode_erkstep_io.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_forcingstep.c">
+    <ClCompile Include="src\arkode\arkode_forcingstep.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_interp.c">
+    <ClCompile Include="src\arkode\arkode_interp.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_io.c">
+    <ClCompile Include="src\arkode\arkode_io.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_ls.c">
+    <ClCompile Include="src\arkode\arkode_ls.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_lsrkstep.c">
+    <ClCompile Include="src\arkode\arkode_lsrkstep.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_lsrkstep_io.c">
+    <ClCompile Include="src\arkode\arkode_lsrkstep_io.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_mri_tables.c">
+    <ClCompile Include="src\arkode\arkode_mri_tables.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_mristep.c">
+    <ClCompile Include="src\arkode\arkode_mristep.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_mristep_controller.c">
+    <ClCompile Include="src\arkode\arkode_mristep_controller.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_mristep_io.c">
+    <ClCompile Include="src\arkode\arkode_mristep_io.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_mristep_nls.c">
+    <ClCompile Include="src\arkode\arkode_mristep_nls.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_relaxation.c">
+    <ClCompile Include="src\arkode\arkode_relaxation.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_root.c">
+    <ClCompile Include="src\arkode\arkode_root.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_splittingstep.c">
+    <ClCompile Include="src\arkode\arkode_splittingstep.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_splittingstep_coefficients.c">
+    <ClCompile Include="src\arkode\arkode_splittingstep_coefficients.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_sprk.c">
+    <ClCompile Include="src\arkode\arkode_sprk.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_sprkstep.c">
+    <ClCompile Include="src\arkode\arkode_sprkstep.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_sprkstep_io.c">
+    <ClCompile Include="src\arkode\arkode_sprkstep_io.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_sunstepper.c">
+    <ClCompile Include="src\arkode\arkode_sunstepper.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_user_controller.c">
+    <ClCompile Include="src\arkode\arkode_user_controller.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode.c">
+    <ClCompile Include="src\arkode\arkode.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_adapt.c">
+    <ClCompile Include="src\arkode\arkode_adapt.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_arkstep.c">
+    <ClCompile Include="src\arkode\arkode_arkstep.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\arkode\arkode_arkstep_io.c">
+    <ClCompile Include="src\arkode\arkode_arkstep_io.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes_nls_stg1.c">
+    <ClCompile Include="src\cvodes\cvodes_nls_stg1.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes_proj.c">
+    <ClCompile Include="src\cvodes\cvodes_proj.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes_resize.c">
+    <ClCompile Include="src\cvodes\cvodes_resize.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodea.c">
+    <ClCompile Include="src\cvodes\cvodea.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodea_io.c">
+    <ClCompile Include="src\cvodes\cvodea_io.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes.c">
+    <ClCompile Include="src\cvodes\cvodes.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes_bandpre.c">
+    <ClCompile Include="src\cvodes\cvodes_bandpre.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes_bbdpre.c">
+    <ClCompile Include="src\cvodes\cvodes_bbdpre.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes_diag.c">
+    <ClCompile Include="src\cvodes\cvodes_diag.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes_io.c">
+    <ClCompile Include="src\cvodes\cvodes_io.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes_ls.c">
+    <ClCompile Include="src\cvodes\cvodes_ls.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes_nls.c">
+    <ClCompile Include="src\cvodes\cvodes_nls.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes_nls_sim.c">
+    <ClCompile Include="src\cvodes\cvodes_nls_sim.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\cvodes\cvodes_nls_stg.c">
+    <ClCompile Include="src\cvodes\cvodes_nls_stg.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\idas\idas_ic.c">
+    <ClCompile Include="src\idas\idas_ic.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\idas\idas_io.c">
+    <ClCompile Include="src\idas\idas_io.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\idas\idas_ls.c">
+    <ClCompile Include="src\idas\idas_ls.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\idas\idas_nls.c">
+    <ClCompile Include="src\idas\idas_nls.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\idas\idas_nls_sim.c">
+    <ClCompile Include="src\idas\idas_nls_sim.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\idas\idas_nls_stg.c">
+    <ClCompile Include="src\idas\idas_nls_stg.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\idas\idaa.c">
+    <ClCompile Include="src\idas\idaa.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\idas\idaa_io.c">
+    <ClCompile Include="src\idas\idaa_io.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\idas\idas.c">
+    <ClCompile Include="src\idas\idas.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\idas\idas_bbdpre.c">
+    <ClCompile Include="src\idas\idas_bbdpre.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\kinsol\kinsol_io.c">
+    <ClCompile Include="src\kinsol\kinsol_io.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\kinsol\kinsol_ls.c">
+    <ClCompile Include="src\kinsol\kinsol_ls.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\kinsol\kinsol.c">
+    <ClCompile Include="src\kinsol\kinsol.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\kinsol\kinsol_bbdpre.c">
+    <ClCompile Include="src\kinsol\kinsol_bbdpre.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\nvector\openmp\nvector_openmp.c">
+    <ClCompile Include="src\nvector\openmp\nvector_openmp.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\nvector\serial\nvector_serial.c">
+    <ClCompile Include="src\nvector\serial\nvector_serial.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_math.c">
+    <ClCompile Include="src\sundials\sundials_math.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_matrix.c">
+    <ClCompile Include="src\sundials\sundials_matrix.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_memory.c">
+    <ClCompile Include="src\sundials\sundials_memory.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_mpi_errors.c">
+    <ClCompile Include="src\sundials\sundials_mpi_errors.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_nonlinearsolver.c">
+    <ClCompile Include="src\sundials\sundials_nonlinearsolver.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_nvector.c">
+    <ClCompile Include="src\sundials\sundials_nvector.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_nvector_senswrapper.c">
+    <ClCompile Include="src\sundials\sundials_nvector_senswrapper.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_profiler.c">
+    <ClCompile Include="src\sundials\sundials_profiler.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_stepper.c">
+    <ClCompile Include="src\sundials\sundials_stepper.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_version.c">
+    <ClCompile Include="src\sundials\sundials_version.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_adaptcontroller.c">
+    <ClCompile Include="src\sundials\sundials_adaptcontroller.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_adjointcheckpointscheme.c">
+    <ClCompile Include="src\sundials\sundials_adjointcheckpointscheme.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_adjointstepper.c">
+    <ClCompile Include="src\sundials\sundials_adjointstepper.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_band.c">
+    <ClCompile Include="src\sundials\sundials_band.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_context.c">
+    <ClCompile Include="src\sundials\sundials_context.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_datanode.c">
+    <ClCompile Include="src\sundials\sundials_datanode.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_dense.c">
+    <ClCompile Include="src\sundials\sundials_dense.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_direct.c">
+    <ClCompile Include="src\sundials\sundials_direct.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_errors.c">
+    <ClCompile Include="src\sundials\sundials_errors.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_extension.c">
+    <ClCompile Include="src\sundials\sundials_extension.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_futils.c">
+    <ClCompile Include="src\sundials\sundials_futils.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_hashmap.c">
+    <ClCompile Include="src\sundials\sundials_hashmap.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_iterative.c">
+    <ClCompile Include="src\sundials\sundials_iterative.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_linearsolver.c">
+    <ClCompile Include="src\sundials\sundials_linearsolver.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sundials\sundials_logger.c">
+    <ClCompile Include="src\sundials\sundials_logger.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunlinsol\sptfqmr\sunlinsol_sptfqmr.c">
+    <ClCompile Include="src\sunlinsol\sptfqmr\sunlinsol_sptfqmr.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunlinsol\spgmr\sunlinsol_spgmr.c">
+    <ClCompile Include="src\sunlinsol\spgmr\sunlinsol_spgmr.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunlinsol\spfgmr\sunlinsol_spfgmr.c">
+    <ClCompile Include="src\sunlinsol\spfgmr\sunlinsol_spfgmr.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunlinsol\spbcgs\sunlinsol_spbcgs.c">
+    <ClCompile Include="src\sunlinsol\spbcgs\sunlinsol_spbcgs.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunlinsol\pcg\sunlinsol_pcg.c">
+    <ClCompile Include="src\sunlinsol\pcg\sunlinsol_pcg.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunlinsol\lapackdense\sunlinsol_lapackdense.c">
+    <ClCompile Include="src\sunlinsol\lapackdense\sunlinsol_lapackdense.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunlinsol\lapackband\sunlinsol_lapackband.c">
+    <ClCompile Include="src\sunlinsol\lapackband\sunlinsol_lapackband.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunlinsol\klu\sunlinsol_klu.c">
+    <ClCompile Include="src\sunlinsol\klu\sunlinsol_klu.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunlinsol\dense\sunlinsol_dense.c">
+    <ClCompile Include="src\sunlinsol\dense\sunlinsol_dense.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunlinsol\band\sunlinsol_band.c">
+    <ClCompile Include="src\sunlinsol\band\sunlinsol_band.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunmatrix\band\sunmatrix_band.c">
+    <ClCompile Include="src\sunmatrix\band\sunmatrix_band.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunmatrix\dense\sunmatrix_dense.c">
+    <ClCompile Include="src\sunmatrix\dense\sunmatrix_dense.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunmatrix\sparse\sunmatrix_sparse.c">
+    <ClCompile Include="src\sunmatrix\sparse\sunmatrix_sparse.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunmemory\system\sundials_system_memory.c">
+    <ClCompile Include="src\sunmemory\system\sundials_system_memory.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunnonlinsol\fixedpoint\sunnonlinsol_fixedpoint.c">
+    <ClCompile Include="src\sunnonlinsol\fixedpoint\sunnonlinsol_fixedpoint.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\patched_sundials\src\sunnonlinsol\newton\sunnonlinsol_newton.c">
+    <ClCompile Include="src\sunnonlinsol\newton\sunnonlinsol_newton.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="src\patched_sundials\src\arkode\arkode_butcher_dirk.def">
+    <None Include="src\arkode\arkode_butcher_dirk.def">
       <Filter>Source Files</Filter>
     </None>
-    <None Include="src\patched_sundials\src\arkode\arkode_butcher_erk.def">
+    <None Include="src\arkode\arkode_butcher_erk.def">
       <Filter>Source Files</Filter>
     </None>
-    <None Include="src\patched_sundials\src\arkode\arkode_mri_tables.def">
+    <None Include="src\arkode\arkode_mri_tables.def">
       <Filter>Source Files</Filter>
     </None>
-    <None Include="src\patched_sundials\src\arkode\arkode_splittingstep_coefficients.def">
+    <None Include="src\arkode\arkode_splittingstep_coefficients.def">
       <Filter>Source Files</Filter>
     </None>
   </ItemGroup>
