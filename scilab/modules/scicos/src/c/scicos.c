@@ -42,9 +42,7 @@
 
 /* Sundials includes */
 #include <cvodes/cvodes.h>            /* prototypes for CVODE fcts. and consts. */
-#include <cvodes/cvodes_direct.h>    /* prototypes for various SUNDlsMat operations */
 #include <idas/idas.h>
-#include <idas/idas_direct.h>
 #include <nvector/nvector_serial.h>   /* serial N_Vector types, fcts., and macros */
 #include <sundials/sundials_context.h>  /* prototypes for SUNDIALS context */
 #include <sundials/sundials_dense.h>  /* prototypes for various SUNDlsMat operations */
@@ -54,7 +52,6 @@
 #include <sunlinsol/sunlinsol_dense.h> /* access to dense SUNLinearSolver */
 #include <sunnonlinsol/sunnonlinsol_fixedpoint.h>
 #include <kinsol/kinsol.h>
-#include <kinsol/kinsol_direct.h>
 #include <sundials/sundials_extension.h> /* uses extension for scicos */
 
 #include "machine.h" /* C2F */
