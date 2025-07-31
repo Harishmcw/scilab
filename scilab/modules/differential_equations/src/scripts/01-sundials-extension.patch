@@ -1,6 +1,104 @@
-diff -Naur sundials-7.4.0/include/cvodes/cvodes.h sundials-7.4.0-patched/include/cvodes/cvodes.h
+diff -Naur sundials-7.4.0/include/sundials/sundials_extension.h patched_sundials/include/sundials/sundials_extension.h
+--- sundials-7.4.0/include/sundials/sundials_extension.h	1970-01-01 01:00:00
++++ patched_sundials/include/sundials/sundials_extension.h	2025-07-31 10:47:49
+@@ -0,0 +1,38 @@
++/*
++ * -----------------------------------------------------------------
++ * Allan CORNET - 2009
++ * For details, see sundials/shared/LICENSE.
++ * -----------------------------------------------------------------
++ */
++#ifndef __SUNDIALS_EXTENSION_H__
++#define __SUNDIALS_EXTENSION_H__
++
++#include "sundials/sundials_config.h" /* SUNDIALS_EXPORT definition */
++#include "sundials/sundials_types.h"
++
++#define BOOL int
++#define TRUE 1
++#define FALSE 0
++
++/**
++* checks if sundials extension is enabled
++* @return TRUE or FALSE
++*/
++SUNDIALS_EXPORT BOOL is_sundials_with_extension(void);
++
++/**
++* set extension mode for sundials
++* @param[in] _mode TRUE is enabled , FALSE use default mode of sundials
++* @return new mode
++*/
++SUNDIALS_EXPORT BOOL set_sundials_with_extension(BOOL _mode);
++
++/*
++* Reset IDA / BDF internal order
++*/
++SUNDIALS_EXPORT int IDAResetCurrentBDFMethodOrder(void *ida_mem);
++
++SUNDIALS_EXPORT sunrealtype FLOOR(sunrealtype x);
++
++
++#endif /* __SUNDIALS_EXTENSION_H__ */
+
+diff -Naur sundials-7.4.0/src/sundials/sundials_extension.c patched_sundials/src/sundials/sundials_extension.c
+--- sundials-7.4.0/src/sundials/sundials_extension.c	1970-01-01 01:00:00
++++ patched_sundials/src/sundials/sundials_extension.c	2025-07-31 10:53:45
+@@ -0,0 +1,50 @@
++/*
++* -----------------------------------------------------------------
++* Allan CORNET - 2009
++* For details, see sundials/shared/LICENSE.
++* -----------------------------------------------------------------
++*/
++
++#include "sundials/sundials_extension.h"
++#include "../src/idas/idas_impl.h" /* to access ida_kk */
++
++BOOL bsundialsExtended = FALSE;
++
++BOOL is_sundials_with_extension(void)
++{
++    return bsundialsExtended;
++}
++
++BOOL set_sundials_with_extension(BOOL _mode)
++{
++    bsundialsExtended = _mode;
++    return bsundialsExtended;
++}
++
++int IDAResetCurrentBDFMethodOrder(void *ida_mem)
++{
++  IDAMem IDA_mem;
++
++  if (ida_mem==NULL) {
++    return(IDA_MEM_NULL);
++  }
++
++  IDA_mem = (IDAMem) ida_mem;
++
++  IDA_mem->ida_kk = 1;
++
++  return(IDA_SUCCESS);
++}
++
++sunrealtype FLOOR(sunrealtype x)
++{
++#if defined(SUNDIALS_USE_GENERIC_MATH)
++    return(floor((double) x));
++#elif defined(SUNDIALS_DOUBLE_PRECISION)
++    return(floor(x));
++#elif defined(SUNDIALS_SINGLE_PRECISION)
++    return(floor(x));
++#elif defined(SUNDIALS_EXTENDED_PRECISION)
++    return(floor(x));
++#endif
++}
+
+diff -Naur sundials-7.4.0/include/cvodes/cvodes.h patched_sundials/include/cvodes/cvodes.h
 --- sundials-7.4.0/include/cvodes/cvodes.h	2025-06-23 18:57:55
-+++ sundials-7.4.0-patched/include/cvodes/cvodes.h	2025-07-10 14:47:13
++++ patched_sundials/include/cvodes/cvodes.h	2025-07-10 16:06:30
 @@ -33,6 +33,11 @@
  /* lmm */
  #define CV_ADAMS 1
@@ -22,9 +120,9 @@ diff -Naur sundials-7.4.0/include/cvodes/cvodes.h sundials-7.4.0-patched/include
  
  #define CV_WARNING 99
  
-diff -Naur sundials-7.4.0/include/idas/idas.h sundials-7.4.0-patched/include/idas/idas.h
+diff -Naur sundials-7.4.0/include/idas/idas.h patched_sundials/include/idas/idas.h
 --- sundials-7.4.0/include/idas/idas.h	2025-06-23 19:01:27
-+++ sundials-7.4.0-patched/include/idas/idas.h	2025-07-10 14:48:03
++++ patched_sundials/include/idas/idas.h	2025-07-10 16:06:30
 @@ -54,7 +54,9 @@
  #define IDA_SUCCESS      0
  #define IDA_TSTOP_RETURN 1
@@ -36,23 +134,10 @@ diff -Naur sundials-7.4.0/include/idas/idas.h sundials-7.4.0-patched/include/ida
  #define IDA_WARNING 99
  
  #define IDA_TOO_MUCH_WORK -1
-diff -Naur sundials-7.4.0/include/sundials/sundials_math.h sundials-7.4.0-patched/include/sundials/sundials_math.h
---- sundials-7.4.0/include/sundials/sundials_math.h	2025-06-23 18:49:58
-+++ sundials-7.4.0-patched/include/sundials/sundials_math.h	2025-07-10 14:49:46
-@@ -311,6 +311,10 @@
- 
- SUNDIALS_EXPORT sunrealtype SUNStrToReal(const char* str);
- 
-+/* SUNDIALS EXTENSION */
-+SUNDIALS_EXPORT realtype FLOOR(realtype x);
-+
-+
- #ifdef __cplusplus
- }
- #endif
-diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/cvodes.c
+
+diff -Naur sundials-7.4.0/src/cvodes/cvodes.c patched_sundials/src/cvodes/cvodes.c
 --- sundials-7.4.0/src/cvodes/cvodes.c	2025-06-23 18:57:55
-+++ sundials-7.4.0-patched/src/cvodes/cvodes.c	2025-07-10 15:12:32
++++ patched_sundials/src/cvodes/cvodes.c	2025-07-25 13:42:52
 @@ -196,6 +196,9 @@
  #include "sundials/priv/sundials_errors_impl.h"
  #include "sundials/sundials_context.h"
@@ -79,7 +164,7 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
  
  static int cvHin(CVodeMem cv_mem, sunrealtype tout);
 +/* SUNDIALS EXTENSION */
-+static int cvHinFixed(CVodeMem cv_mem, realtype tout, realtype *tret);
++static int cvHinFixed(CVodeMem cv_mem, sunrealtype tout, sunrealtype *tret);
  static sunrealtype cvUpperBoundH0(CVodeMem cv_mem, sunrealtype tdist);
  static int cvYddNorm(CVodeMem cv_mem, sunrealtype hg, sunrealtype* yddnrm);
  
@@ -104,7 +189,7 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
 -  if ((lmm != CV_ADAMS) && (lmm != CV_BDF))
 +  /* Integration mode: ADAMS, BDF or RK-based */
 +  /* SUNDIALS EXTENSION */
-+  if ((lmm != CV_ADAMS) && (lmm != CV_BDF) && (lmm != CV_DOPRI) && (lmm != CV_ExpRK) && (lmm != CV_ImpRK) && (lmm != CV_CRANI)) {
++  if ((lmm != CV_ADAMS) && (lmm != CV_BDF) && (lmm != CV_DOPRI) && (lmm != CV_ExpRK) && (lmm != CV_ImpRK) && (lmm != CV_CRANI))
    {
      cvProcessError(NULL, 0, __LINE__, __func__, __FILE__, MSGCV_BAD_LMM);
      return (NULL);
@@ -290,10 +375,10 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
 + * This procedure returns that number (minus 2 because nstloc starts at 0).
 + */
 +
-+static int cvHinFixed(CVodeMem cv_mem, realtype tout, realtype *tret)
++static int cvHinFixed(CVodeMem cv_mem, sunrealtype tout, sunrealtype *tret)
 +{
 +  long int n_points;
-+  realtype interval_size, hmax, test_div, floor_test;
++  sunrealtype interval_size, hmax, test_div, floor_test;
 +
 +  hmax = 1. / cv_mem->cv_hmax_inv;
 +  interval_size = tout - *tret;
@@ -345,8 +430,8 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
 +    int retval;
 +         
 +    /* Constant coefficients */
-+    realtype c2, c3, c4, c5, b1, b3, b4, b5, b6, d1, d3, d4, d5, d6, d7;
-+    realtype a21, a31, a32, a41, a42, a43, a51, a52, a53, a54, a61, a62, a63, a64, a65, a71, a73, a74, a75, a76;
++    sunrealtype c2, c3, c4, c5, b1, b3, b4, b5, b6, d1, d3, d4, d5, d6, d7;
++    sunrealtype a21, a31, a32, a41, a42, a43, a51, a52, a53, a54, a61, a62, a63, a64, a65, a71, a73, a74, a75, a76;
 +    a21 =  1. / 5.;
 +    a31 =  3. / 40.;
 +    a32 =  9. / 40.;
@@ -439,12 +524,12 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
 +    /* Check for errors in the evaluations of f thanks to retval */
 +    if (retval < 0)
 +    {
-+        cvProcessError(cv_mem, CV_RHSFUNC_FAIL, "Dormand-Prince", "cvStepDoPri", MSGCV_RHSFUNC_FAILED, cv_mem->cv_tn);
++        cvProcessError(cv_mem, CV_RHSFUNC_FAIL, __LINE__,"Dormand-Prince", "cvStepDoPri", MSGCV_RHSFUNC_FAILED, cv_mem->cv_tn);
 +        return(CV_RHSFUNC_FAIL);
 +    }
 +    if (retval > 0)
 +    {
-+        cvProcessError(cv_mem, CV_FIRST_RHSFUNC_ERR, "Dormand-Prince", "cvStepDoPri", MSGCV_RHSFUNC_FIRST);
++        cvProcessError(cv_mem, CV_FIRST_RHSFUNC_ERR, __LINE__,"Dormand-Prince", "cvStepDoPri", MSGCV_RHSFUNC_FIRST);
 +        return(CV_FIRST_RHSFUNC_ERR);
 +    }
 +
@@ -496,12 +581,12 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
 +    /* Check for errors in the evaluations of f thanks to retval */
 +    if (retval < 0)
 +    {
-+        cvProcessError(cv_mem, CV_RHSFUNC_FAIL, "Runge-Kutta", "cvStepExpRK", MSGCV_RHSFUNC_FAILED, cv_mem->cv_tn);
++        cvProcessError(cv_mem, CV_RHSFUNC_FAIL, __LINE__, "Runge-Kutta", "cvStepExpRK", MSGCV_RHSFUNC_FAILED, cv_mem->cv_tn);
 +        return(CV_RHSFUNC_FAIL);
 +    }
 +    if (retval > 0)
 +    {
-+        cvProcessError(cv_mem, CV_FIRST_RHSFUNC_ERR, "Runge-Kutta", "cvStepExpRK", MSGCV_RHSFUNC_FIRST);
++        cvProcessError(cv_mem, CV_FIRST_RHSFUNC_ERR, __LINE__, "Runge-Kutta", "cvStepExpRK", MSGCV_RHSFUNC_FIRST);
 +        return(CV_FIRST_RHSFUNC_ERR);
 +    }
 +
@@ -526,10 +611,10 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
 +static int cvStepImpRK(CVodeMem cv_mem)
 +{
 +    int retval, nb_iter, maxcor;
-+    realtype difference;
++    sunrealtype difference;
 +
 +    /* Coefficients */
-+    realtype a11, a21, a22, a31, a32, a33, b1, b2, b3, c1, c2, c3;
++    sunrealtype a11, a21, a22, a31, a32, a33, b1, b2, b3, c1, c2, c3;
 +    a11 =  0.377847764031163;
 +    a21 =  0.385232756462588;
 +    a22 =  0.461548399939329;
@@ -590,12 +675,12 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
 +        /* Check for errors in the evaluations of f thanks to retval */
 +        if (retval < 0)
 +        {
-+            cvProcessError(cv_mem, CV_RHSFUNC_FAIL, "Runge-Kutta", "cvStepImpRK", MSGCV_RHSFUNC_FAILED, cv_mem->cv_tn);
++            cvProcessError(cv_mem, CV_RHSFUNC_FAIL, __LINE__, "Runge-Kutta", "cvStepImpRK", MSGCV_RHSFUNC_FAILED, cv_mem->cv_tn);
 +            return(CV_RHSFUNC_FAIL);
 +        }
 +        if (retval > 0)
 +        {
-+            cvProcessError(cv_mem, CV_FIRST_RHSFUNC_ERR, "Runge-Kutta", "cvStepImpRK", MSGCV_RHSFUNC_FIRST);
++            cvProcessError(cv_mem, CV_FIRST_RHSFUNC_ERR, __LINE__, "Runge-Kutta", "cvStepImpRK", MSGCV_RHSFUNC_FIRST);
 +            return(CV_FIRST_RHSFUNC_ERR);
 +        }
 +
@@ -632,10 +717,10 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
 +static int cvStepCRANI(CVodeMem cv_mem)
 +{
 +    int retval, nb_iter, maxcor;
-+    realtype difference;
++    sunrealtype difference;
 +
 +    /* Coefficients */
-+    realtype a11, a12, b1, b2, c1;
++    sunrealtype a11, a12, b1, b2, c1;
 +    a11 = 0.5;
 +    a12 = 0.5;
 +    b1  = 0.5;
@@ -675,12 +760,12 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
 +        /* Check for errors in the evaluations of f thanks to retval */
 +        if (retval < 0)
 +        {
-+            cvProcessError(cv_mem, CV_RHSFUNC_FAIL, "Runge-Kutta", "cvStepCRANI", MSGCV_RHSFUNC_FAILED, cv_mem->cv_tn);
++            cvProcessError(cv_mem, CV_RHSFUNC_FAIL, __LINE__, "Runge-Kutta", "cvStepCRANI", MSGCV_RHSFUNC_FAILED, cv_mem->cv_tn);
 +            return(CV_RHSFUNC_FAIL);
 +        }
 +        if (retval > 0)
 +        {
-+            cvProcessError(cv_mem, CV_FIRST_RHSFUNC_ERR, "Runge-Kutta", "cvStepCRANI", MSGCV_RHSFUNC_FIRST);
++            cvProcessError(cv_mem, CV_FIRST_RHSFUNC_ERR, __LINE__, "Runge-Kutta", "cvStepCRANI", MSGCV_RHSFUNC_FIRST);
 +            return(CV_FIRST_RHSFUNC_ERR);
 +        }
 +
@@ -992,11 +1077,11 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
 +
 +static int cvRootfindExt(CVodeMem cv_mem)
 +{
-+    realtype alpha, tmid, gfrac, maxfrac, fracint, fracsub;
++    sunrealtype alpha, tmid, gfrac, maxfrac, fracint, fracsub;
 +    int i, retval, imax, side, sideprev;
 +    int istuck, iunstuck, imaxold;
 +
-+    booleantype zroot, umroot, sgnchg;
++    sunbooleantype zroot, umroot, sgnchg;
 +
 +    imax = -1;
 +    istuck = -1;
@@ -1318,9 +1403,9 @@ diff -Naur sundials-7.4.0/src/cvodes/cvodes.c sundials-7.4.0-patched/src/cvodes/
 +
 +  return cvRootfindStd(cv_mem);
  }
-diff -Naur sundials-7.4.0/src/idas/idas.c sundials-7.4.0-patched/src/idas/idas.c
+diff -Naur sundials-7.4.0/src/idas/idas.c patched_sundials/src/idas/idas.c
 --- sundials-7.4.0/src/idas/idas.c	2025-06-23 19:01:27
-+++ sundials-7.4.0-patched/src/idas/idas.c	2025-07-10 15:22:41
++++ patched_sundials/src/idas/idas.c	2025-07-25 13:50:58
 @@ -149,6 +149,8 @@
  #include "idas_impl.h"
  #include "sundials/priv/sundials_errors_impl.h"
@@ -1545,11 +1630,11 @@ diff -Naur sundials-7.4.0/src/idas/idas.c sundials-7.4.0-patched/src/idas/idas.c
 +
 +static int IDARootfindExt(IDAMem IDA_mem)
 +{
-+    realtype alph, tmid, gfrac, maxfrac, fracint, fracsub;
++    sunrealtype alph, tmid, gfrac, maxfrac, fracint, fracsub;
 +    int i, retval, imax, side, sideprev;
 +    int istuck, iunstuck, imaxold;
 +
-+    booleantype zroot, umroot, sgnchg;
++    sunbooleantype zroot, umroot, sgnchg;
 +
 +    imax = -1;
 +    istuck = -1;
@@ -1877,13 +1962,24 @@ diff -Naur sundials-7.4.0/src/idas/idas.c sundials-7.4.0-patched/src/idas/idas.c
 +        return IDARootfindStd(IDA_mem);
 +    }
  }
-diff -Naur sundials-7.4.0/src/idas/idas_ic.c sundials-7.4.0-patched/src/idas/idas_ic.c
+diff -Naur sundials-7.4.0/src/idas/idas_ic.c patched_sundials/src/idas/idas_ic.c
 --- sundials-7.4.0/src/idas/idas_ic.c	2025-06-23 19:01:27
-+++ sundials-7.4.0-patched/src/idas/idas_ic.c	2025-07-10 15:25:27
-@@ -339,6 +339,14 @@
++++ patched_sundials/src/idas/idas_ic.c	2025-07-25 13:51:51
+@@ -22,6 +22,9 @@
+ 
+ #include "idas_impl.h"
+ 
++/* SUNDIALS EXTENSION */
++#include "sundials/sundials_extension.h"
++
+ /*
+  * =================================================================
+  * IDA Constants
+@@ -338,6 +341,14 @@
+     }
  
    } /* End of nwt loop */
- 
++
 + /* SUNDIALS EXTENSION */
 + if (is_sundials_with_extension())
 + {
@@ -1891,27 +1987,6 @@ diff -Naur sundials-7.4.0/src/idas/idas_ic.c sundials-7.4.0-patched/src/idas/ida
 +     N_VScale(ONE, IDA_mem->ida_yy0, IDA_mem->ida_phi[0]);
 +     N_VScale(ONE, IDA_mem->ida_yp0, IDA_mem->ida_phi[1]);
 + }
-+
+ 
    /* Load the optional outputs. */
  
-   if (icopt == IDA_YA_YDP_INIT) { IDA_mem->ida_hused = hic; }
-diff -Naur sundials-7.4.0/src/sundials/sundials_math.c sundials-7.4.0-patched/src/sundials/sundials_math.c
---- sundials-7.4.0/src/sundials/sundials_math.c	2025-06-23 18:49:58
-+++ sundials-7.4.0-patched/src/sundials/sundials_math.c	2025-07-10 15:24:13
-@@ -90,3 +90,16 @@
-   "SUNDIALS precision not defined, report to github.com/LLNL/sundials/issues"
- #endif
- }
-+
-+realtype FLOOR(realtype x)
-+{
-+#if defined(SUNDIALS_USE_GENERIC_MATH)
-+    return(floor((double) x));
-+#elif defined(SUNDIALS_DOUBLE_PRECISION)
-+    return(floor(x));
-+#elif defined(SUNDIALS_SINGLE_PRECISION)
-+    return(floor(x));
-+#elif defined(SUNDIALS_EXTENDED_PRECISION)
-+    return(floor(x));
-+#endif
-+}

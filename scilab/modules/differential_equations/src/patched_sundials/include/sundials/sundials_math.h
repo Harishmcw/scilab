@@ -311,10 +311,6 @@ SUNDIALS_EXPORT sunbooleantype SUNRCompareTol(sunrealtype a, sunrealtype b,
 
 SUNDIALS_EXPORT sunrealtype SUNStrToReal(const char* str);
 
-/* SUNDIALS EXTENSION */
-SUNDIALS_EXPORT sunrealtype FLOOR(sunrealtype x);
-
-
 #ifdef __cplusplus
 }
 #endif

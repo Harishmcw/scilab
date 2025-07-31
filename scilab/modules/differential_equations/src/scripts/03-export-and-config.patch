@@ -1,6 +1,6 @@
-diff -Naur sundials-7.4.0/include/sundials/sundials_config.h sundials-7.4.0-patched/include/sundials/sundials_config.h
+diff -Naur sundials-7.4.0/include/sundials/sundials_config.h patched_sundials/include/sundials/sundials_config.h
 --- sundials-7.4.0/include/sundials/sundials_config.h	1970-01-01 01:00:00
-+++ sundials-7.4.0-patched/include/sundials/sundials_config.h	2025-07-10 15:56:04
++++ patched_sundials/include/sundials/sundials_config.h	2025-07-10 16:06:30
 @@ -0,0 +1,310 @@
 +/* -----------------------------------------------------------------
 + * Programmer(s): Cody J. Balos, Aaron Collier and Radu Serban @ LLNL
@@ -312,9 +312,9 @@ diff -Naur sundials-7.4.0/include/sundials/sundials_config.h sundials-7.4.0-patc
 +
 +
 +#endif /* _SUNDIALS_CONFIG_H */
-diff -Naur sundials-7.4.0/include/sundials/sundials_export.h sundials-7.4.0-patched/include/sundials/sundials_export.h
+diff -Naur sundials-7.4.0/include/sundials/sundials_export.h patched_sundials/include/sundials/sundials_export.h
 --- sundials-7.4.0/include/sundials/sundials_export.h	1970-01-01 01:00:00
-+++ sundials-7.4.0-patched/include/sundials/sundials_export.h	2025-07-10 15:59:10
++++ patched_sundials/include/sundials/sundials_export.h	2025-07-10 16:06:30
 @@ -0,0 +1,37 @@
 +
 +#ifndef SUNDIALS_EXPORT_H

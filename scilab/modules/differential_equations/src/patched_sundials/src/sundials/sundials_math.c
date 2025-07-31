@@ -90,16 +90,3 @@ sunrealtype SUNStrToReal(const char* str)
   "SUNDIALS precision not defined, report to github.com/LLNL/sundials/issues"
 #endif
 }
-
-sunrealtype FLOOR(sunrealtype x)
-{
-#if defined(SUNDIALS_USE_GENERIC_MATH)
-    return(floor((double) x));
-#elif defined(SUNDIALS_DOUBLE_PRECISION)
-    return(floor(x));
-#elif defined(SUNDIALS_SINGLE_PRECISION)
-    return(floor(x));
-#elif defined(SUNDIALS_EXTENDED_PRECISION)
-    return(floor(x));
-#endif
-}
