@@ -329,7 +329,6 @@ am_libscisundials_la_OBJECTS =  \
 	src/patched_sundials/src/cvodes/libscisundials_la-cvodes_bandpre.lo \
 	src/patched_sundials/src/cvodes/libscisundials_la-cvodes_bbdpre.lo \
 	src/patched_sundials/src/cvodes/libscisundials_la-cvodes_diag.lo \
-	src/patched_sundials/src/cvodes/libscisundials_la-cvodes_direct.lo \
 	src/patched_sundials/src/cvodes/libscisundials_la-cvodes_io.lo \
 	src/patched_sundials/src/cvodes/libscisundials_la-cvodes_ls.lo \
 	src/patched_sundials/src/cvodes/libscisundials_la-cvodes_nls.lo \
@@ -341,7 +340,6 @@ am_libscisundials_la_OBJECTS =  \
 	src/patched_sundials/src/idas/libscisundials_la-idaa_io.lo \
 	src/patched_sundials/src/idas/libscisundials_la-idas.lo \
 	src/patched_sundials/src/idas/libscisundials_la-idas_bbdpre.lo \
-	src/patched_sundials/src/idas/libscisundials_la-idas_direct.lo \
 	src/patched_sundials/src/idas/libscisundials_la-idas_ic.lo \
 	src/patched_sundials/src/idas/libscisundials_la-idas_io.lo \
 	src/patched_sundials/src/idas/libscisundials_la-idas_ls.lo \
@@ -350,7 +348,6 @@ am_libscisundials_la_OBJECTS =  \
 	src/patched_sundials/src/idas/libscisundials_la-idas_nls_stg.lo \
 	src/patched_sundials/src/kinsol/libscisundials_la-kinsol.lo \
 	src/patched_sundials/src/kinsol/libscisundials_la-kinsol_bbdpre.lo \
-	src/patched_sundials/src/kinsol/libscisundials_la-kinsol_direct.lo \
 	src/patched_sundials/src/kinsol/libscisundials_la-kinsol_io.lo \
 	src/patched_sundials/src/kinsol/libscisundials_la-kinsol_ls.lo \
 	src/patched_sundials/src/nvector/openmp/libscisundials_la-nvector_openmp.lo \
@@ -491,7 +488,6 @@ am__depfiles_remade = sci_gateway/cpp/$(DEPDIR)/libscidifferential_equations_la-
 	src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_bandpre.Plo \
 	src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_bbdpre.Plo \
 	src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_diag.Plo \
-	src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_direct.Plo \
 	src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_io.Plo \
 	src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_ls.Plo \
 	src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_nls.Plo \
@@ -503,7 +499,6 @@ am__depfiles_remade = sci_gateway/cpp/$(DEPDIR)/libscidifferential_equations_la-
 	src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idaa_io.Plo \
 	src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas.Plo \
 	src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_bbdpre.Plo \
-	src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_direct.Plo \
 	src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_ic.Plo \
 	src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_io.Plo \
 	src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_ls.Plo \
@@ -512,7 +507,6 @@ am__depfiles_remade = sci_gateway/cpp/$(DEPDIR)/libscidifferential_equations_la-
 	src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_nls_stg.Plo \
 	src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol.Plo \
 	src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_bbdpre.Plo \
-	src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_direct.Plo \
 	src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_io.Plo \
 	src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_ls.Plo \
 	src/patched_sundials/src/nvector/openmp/$(DEPDIR)/libscisundials_la-nvector_openmp.Plo \
@@ -1170,7 +1164,6 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/cvodes/cvodes_bandpre.c \
     src/patched_sundials/src/cvodes/cvodes_bbdpre.c \
     src/patched_sundials/src/cvodes/cvodes_diag.c \
-    src/patched_sundials/src/cvodes/cvodes_direct.c \
     src/patched_sundials/src/cvodes/cvodes_io.c \
     src/patched_sundials/src/cvodes/cvodes_ls.c \
     src/patched_sundials/src/cvodes/cvodes_nls.c \
@@ -1182,7 +1175,6 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/idas/idaa_io.c \
     src/patched_sundials/src/idas/idas.c \
     src/patched_sundials/src/idas/idas_bbdpre.c \
-    src/patched_sundials/src/idas/idas_direct.c \
     src/patched_sundials/src/idas/idas_ic.c \
     src/patched_sundials/src/idas/idas_io.c \
     src/patched_sundials/src/idas/idas_ls.c \
@@ -1191,7 +1183,6 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/idas/idas_nls_stg.c \
     src/patched_sundials/src/kinsol/kinsol.c \
     src/patched_sundials/src/kinsol/kinsol_bbdpre.c \
-    src/patched_sundials/src/kinsol/kinsol_direct.c \
     src/patched_sundials/src/kinsol/kinsol_io.c \
     src/patched_sundials/src/kinsol/kinsol_ls.c \
     src/patched_sundials/src/nvector/openmp/nvector_openmp.c \
@@ -1875,9 +1866,6 @@ src/patched_sundials/src/cvodes/libscisundials_la-cvodes_bbdpre.lo:  \
 src/patched_sundials/src/cvodes/libscisundials_la-cvodes_diag.lo:  \
 	src/patched_sundials/src/cvodes/$(am__dirstamp) \
 	src/patched_sundials/src/cvodes/$(DEPDIR)/$(am__dirstamp)
-src/patched_sundials/src/cvodes/libscisundials_la-cvodes_direct.lo:  \
-	src/patched_sundials/src/cvodes/$(am__dirstamp) \
-	src/patched_sundials/src/cvodes/$(DEPDIR)/$(am__dirstamp)
 src/patched_sundials/src/cvodes/libscisundials_la-cvodes_io.lo:  \
 	src/patched_sundials/src/cvodes/$(am__dirstamp) \
 	src/patched_sundials/src/cvodes/$(DEPDIR)/$(am__dirstamp)
@@ -1917,9 +1905,6 @@ src/patched_sundials/src/idas/libscisundials_la-idas.lo:  \
 src/patched_sundials/src/idas/libscisundials_la-idas_bbdpre.lo:  \
 	src/patched_sundials/src/idas/$(am__dirstamp) \
 	src/patched_sundials/src/idas/$(DEPDIR)/$(am__dirstamp)
-src/patched_sundials/src/idas/libscisundials_la-idas_direct.lo:  \
-	src/patched_sundials/src/idas/$(am__dirstamp) \
-	src/patched_sundials/src/idas/$(DEPDIR)/$(am__dirstamp)
 src/patched_sundials/src/idas/libscisundials_la-idas_ic.lo:  \
 	src/patched_sundials/src/idas/$(am__dirstamp) \
 	src/patched_sundials/src/idas/$(DEPDIR)/$(am__dirstamp)
@@ -1948,9 +1933,6 @@ src/patched_sundials/src/kinsol/libscisundials_la-kinsol.lo:  \
 	src/patched_sundials/src/kinsol/$(am__dirstamp) \
 	src/patched_sundials/src/kinsol/$(DEPDIR)/$(am__dirstamp)
 src/patched_sundials/src/kinsol/libscisundials_la-kinsol_bbdpre.lo:  \
-	src/patched_sundials/src/kinsol/$(am__dirstamp) \
-	src/patched_sundials/src/kinsol/$(DEPDIR)/$(am__dirstamp)
-src/patched_sundials/src/kinsol/libscisundials_la-kinsol_direct.lo:  \
 	src/patched_sundials/src/kinsol/$(am__dirstamp) \
 	src/patched_sundials/src/kinsol/$(DEPDIR)/$(am__dirstamp)
 src/patched_sundials/src/kinsol/libscisundials_la-kinsol_io.lo:  \
@@ -2364,7 +2346,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_bandpre.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_bbdpre.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_diag.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_direct.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_io.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_ls.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_nls.Plo@am__quote@ # am--include-marker
@@ -2376,7 +2357,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idaa_io.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_bbdpre.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_direct.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_ic.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_io.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_ls.Plo@am__quote@ # am--include-marker
@@ -2385,7 +2365,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_nls_stg.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_bbdpre.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_direct.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_io.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_ls.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/nvector/openmp/$(DEPDIR)/libscisundials_la-nvector_openmp.Plo@am__quote@ # am--include-marker
@@ -2797,13 +2776,6 @@ src/patched_sundials/src/cvodes/libscisundials_la-cvodes_diag.lo: src/patched_su
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/patched_sundials/src/cvodes/libscisundials_la-cvodes_diag.lo `test -f 'src/patched_sundials/src/cvodes/cvodes_diag.c' || echo '$(srcdir)/'`src/patched_sundials/src/cvodes/cvodes_diag.c
 
-src/patched_sundials/src/cvodes/libscisundials_la-cvodes_direct.lo: src/patched_sundials/src/cvodes/cvodes_direct.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/patched_sundials/src/cvodes/libscisundials_la-cvodes_direct.lo -MD -MP -MF src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_direct.Tpo -c -o src/patched_sundials/src/cvodes/libscisundials_la-cvodes_direct.lo `test -f 'src/patched_sundials/src/cvodes/cvodes_direct.c' || echo '$(srcdir)/'`src/patched_sundials/src/cvodes/cvodes_direct.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_direct.Tpo src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_direct.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='src/patched_sundials/src/cvodes/cvodes_direct.c' object='src/patched_sundials/src/cvodes/libscisundials_la-cvodes_direct.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/patched_sundials/src/cvodes/libscisundials_la-cvodes_direct.lo `test -f 'src/patched_sundials/src/cvodes/cvodes_direct.c' || echo '$(srcdir)/'`src/patched_sundials/src/cvodes/cvodes_direct.c
-
 src/patched_sundials/src/cvodes/libscisundials_la-cvodes_io.lo: src/patched_sundials/src/cvodes/cvodes_io.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/patched_sundials/src/cvodes/libscisundials_la-cvodes_io.lo -MD -MP -MF src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_io.Tpo -c -o src/patched_sundials/src/cvodes/libscisundials_la-cvodes_io.lo `test -f 'src/patched_sundials/src/cvodes/cvodes_io.c' || echo '$(srcdir)/'`src/patched_sundials/src/cvodes/cvodes_io.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_io.Tpo src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_io.Plo
@@ -2881,13 +2853,6 @@ src/patched_sundials/src/idas/libscisundials_la-idas_bbdpre.lo: src/patched_sund
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/patched_sundials/src/idas/libscisundials_la-idas_bbdpre.lo `test -f 'src/patched_sundials/src/idas/idas_bbdpre.c' || echo '$(srcdir)/'`src/patched_sundials/src/idas/idas_bbdpre.c
 
-src/patched_sundials/src/idas/libscisundials_la-idas_direct.lo: src/patched_sundials/src/idas/idas_direct.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/patched_sundials/src/idas/libscisundials_la-idas_direct.lo -MD -MP -MF src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_direct.Tpo -c -o src/patched_sundials/src/idas/libscisundials_la-idas_direct.lo `test -f 'src/patched_sundials/src/idas/idas_direct.c' || echo '$(srcdir)/'`src/patched_sundials/src/idas/idas_direct.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_direct.Tpo src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_direct.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='src/patched_sundials/src/idas/idas_direct.c' object='src/patched_sundials/src/idas/libscisundials_la-idas_direct.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/patched_sundials/src/idas/libscisundials_la-idas_direct.lo `test -f 'src/patched_sundials/src/idas/idas_direct.c' || echo '$(srcdir)/'`src/patched_sundials/src/idas/idas_direct.c
-
 src/patched_sundials/src/idas/libscisundials_la-idas_ic.lo: src/patched_sundials/src/idas/idas_ic.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/patched_sundials/src/idas/libscisundials_la-idas_ic.lo -MD -MP -MF src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_ic.Tpo -c -o src/patched_sundials/src/idas/libscisundials_la-idas_ic.lo `test -f 'src/patched_sundials/src/idas/idas_ic.c' || echo '$(srcdir)/'`src/patched_sundials/src/idas/idas_ic.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_ic.Tpo src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_ic.Plo
@@ -2943,13 +2908,6 @@ src/patched_sundials/src/kinsol/libscisundials_la-kinsol_bbdpre.lo: src/patched_
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='src/patched_sundials/src/kinsol/kinsol_bbdpre.c' object='src/patched_sundials/src/kinsol/libscisundials_la-kinsol_bbdpre.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/patched_sundials/src/kinsol/libscisundials_la-kinsol_bbdpre.lo `test -f 'src/patched_sundials/src/kinsol/kinsol_bbdpre.c' || echo '$(srcdir)/'`src/patched_sundials/src/kinsol/kinsol_bbdpre.c
-
-src/patched_sundials/src/kinsol/libscisundials_la-kinsol_direct.lo: src/patched_sundials/src/kinsol/kinsol_direct.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/patched_sundials/src/kinsol/libscisundials_la-kinsol_direct.lo -MD -MP -MF src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_direct.Tpo -c -o src/patched_sundials/src/kinsol/libscisundials_la-kinsol_direct.lo `test -f 'src/patched_sundials/src/kinsol/kinsol_direct.c' || echo '$(srcdir)/'`src/patched_sundials/src/kinsol/kinsol_direct.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_direct.Tpo src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_direct.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='src/patched_sundials/src/kinsol/kinsol_direct.c' object='src/patched_sundials/src/kinsol/libscisundials_la-kinsol_direct.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/patched_sundials/src/kinsol/libscisundials_la-kinsol_direct.lo `test -f 'src/patched_sundials/src/kinsol/kinsol_direct.c' || echo '$(srcdir)/'`src/patched_sundials/src/kinsol/kinsol_direct.c
 
 src/patched_sundials/src/kinsol/libscisundials_la-kinsol_io.lo: src/patched_sundials/src/kinsol/kinsol_io.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/patched_sundials/src/kinsol/libscisundials_la-kinsol_io.lo -MD -MP -MF src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_io.Tpo -c -o src/patched_sundials/src/kinsol/libscisundials_la-kinsol_io.lo `test -f 'src/patched_sundials/src/kinsol/kinsol_io.c' || echo '$(srcdir)/'`src/patched_sundials/src/kinsol/kinsol_io.c
@@ -3991,7 +3949,6 @@ distclean: distclean-am
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_bandpre.Plo
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_bbdpre.Plo
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_diag.Plo
-	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_direct.Plo
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_io.Plo
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_ls.Plo
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_nls.Plo
@@ -4003,7 +3960,6 @@ distclean: distclean-am
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idaa_io.Plo
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas.Plo
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_bbdpre.Plo
-	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_direct.Plo
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_ic.Plo
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_io.Plo
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_ls.Plo
@@ -4012,7 +3968,6 @@ distclean: distclean-am
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_nls_stg.Plo
 	-rm -f src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol.Plo
 	-rm -f src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_bbdpre.Plo
-	-rm -f src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_direct.Plo
 	-rm -f src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_io.Plo
 	-rm -f src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_ls.Plo
 	-rm -f src/patched_sundials/src/nvector/openmp/$(DEPDIR)/libscisundials_la-nvector_openmp.Plo
@@ -4190,7 +4145,6 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_bandpre.Plo
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_bbdpre.Plo
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_diag.Plo
-	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_direct.Plo
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_io.Plo
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_ls.Plo
 	-rm -f src/patched_sundials/src/cvodes/$(DEPDIR)/libscisundials_la-cvodes_nls.Plo
@@ -4202,7 +4156,6 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idaa_io.Plo
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas.Plo
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_bbdpre.Plo
-	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_direct.Plo
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_ic.Plo
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_io.Plo
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_ls.Plo
@@ -4211,7 +4164,6 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/patched_sundials/src/idas/$(DEPDIR)/libscisundials_la-idas_nls_stg.Plo
 	-rm -f src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol.Plo
 	-rm -f src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_bbdpre.Plo
-	-rm -f src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_direct.Plo
 	-rm -f src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_io.Plo
 	-rm -f src/patched_sundials/src/kinsol/$(DEPDIR)/libscisundials_la-kinsol_ls.Plo
 	-rm -f src/patched_sundials/src/nvector/openmp/$(DEPDIR)/libscisundials_la-nvector_openmp.Plo

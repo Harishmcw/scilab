@@ -198,7 +198,6 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/cvodes/cvodes_bandpre.c \
     src/patched_sundials/src/cvodes/cvodes_bbdpre.c \
     src/patched_sundials/src/cvodes/cvodes_diag.c \
-    src/patched_sundials/src/cvodes/cvodes_direct.c \
     src/patched_sundials/src/cvodes/cvodes_io.c \
     src/patched_sundials/src/cvodes/cvodes_ls.c \
     src/patched_sundials/src/cvodes/cvodes_nls.c \
@@ -210,7 +209,6 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/idas/idaa_io.c \
     src/patched_sundials/src/idas/idas.c \
     src/patched_sundials/src/idas/idas_bbdpre.c \
-    src/patched_sundials/src/idas/idas_direct.c \
     src/patched_sundials/src/idas/idas_ic.c \
     src/patched_sundials/src/idas/idas_io.c \
     src/patched_sundials/src/idas/idas_ls.c \
@@ -219,7 +217,6 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/idas/idas_nls_stg.c \
     src/patched_sundials/src/kinsol/kinsol.c \
     src/patched_sundials/src/kinsol/kinsol_bbdpre.c \
-    src/patched_sundials/src/kinsol/kinsol_direct.c \
     src/patched_sundials/src/kinsol/kinsol_io.c \
     src/patched_sundials/src/kinsol/kinsol_ls.c \
     src/patched_sundials/src/nvector/openmp/nvector_openmp.c \
