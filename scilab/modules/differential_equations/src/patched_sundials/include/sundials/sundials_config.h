@@ -114,7 +114,7 @@
 /* #undef SUNDIALS_ENABLE_ERROR_CHECKS */
 
 /* BUILD SUNDIALS with logging functionalities */
-#define SUNDIALS_LOGGING_LEVEL 2
+#define SUNDIALS_LOGGING_LEVEL 3
 
 /* Build metadata */
 #define SUN_C_COMPILER "Clang"

@@ -87,7 +87,7 @@ public:
         m_pEntryPointFunction.fill(NULL);
         m_functionAPI.fill(NONE);
         m_bHas.fill(false);
-        SUNContext_Create(NULL, &m_sunctx); /* Create the SUNDIALS context */
+        SUNContext_Create(SUN_COMM_NULL, &m_sunctx); /* Create the SUNDIALS context */
     }
 
     virtual ~SUNDIALSManager()
