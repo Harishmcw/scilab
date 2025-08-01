@@ -672,6 +672,7 @@ void KINSOLManager::solve()
     m_wstrState = L"done";
 
     intermediateCallback(logger, SUN_LOGLEVEL_INFO, NULL, NULL, "KINSol",NULL);
+    SUNLogger_Destroy(&logger);
 
     if (m_wstrDisplay != L"none" && m_liExitCode >= 0)
     {
