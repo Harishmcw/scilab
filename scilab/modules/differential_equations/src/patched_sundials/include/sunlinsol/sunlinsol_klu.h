@@ -37,7 +37,6 @@
 #else
 #include <klu.h>
 #endif
-#include <suitesparse/klu.h>
 #endif
 
 #ifdef __cplusplus /* wrapper to enable C++ usage */
