@@ -30,6 +30,7 @@
 #include <sundials/sundials_matrix.h>
 #include <sundials/sundials_nvector.h>
 #include <sunmatrix/sunmatrix_sparse.h>
+#include "machine.h"
 #ifndef _KLU_H
 #ifdef KLU_SUITESPARSE
 #include <suitesparse/klu.h>
