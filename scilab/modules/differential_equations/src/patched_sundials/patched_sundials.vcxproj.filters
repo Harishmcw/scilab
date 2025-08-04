@@ -241,9 +241,6 @@
     <ClInclude Include="include\sundials\priv\sundials_errors_impl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="include\sundials\priv\sundials_mpi_errors_impl.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="include\sundials\sundials_matrix.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -257,9 +254,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="include\sundials\sundials_nvector_senswrapper.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="include\sundials\sundials_profiler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="include\sundials\sundials_stepper.h">
@@ -595,9 +589,6 @@
     <ClCompile Include="src\sundials\sundials_memory.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\sundials\sundials_mpi_errors.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="src\sundials\sundials_nonlinearsolver.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -605,9 +596,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\sundials\sundials_nvector_senswrapper.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\sundials\sundials_profiler.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\sundials\sundials_stepper.c">

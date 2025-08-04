@@ -218,7 +218,6 @@
     <ClInclude Include="include\sunadaptcontroller\sunadaptcontroller_soderlind.h" />
     <ClInclude Include="include\sundials\priv\sundials_context_impl.h" />
     <ClInclude Include="include\sundials\priv\sundials_errors_impl.h" />
-    <ClInclude Include="include\sundials\priv\sundials_mpi_errors_impl.h" />
     <ClInclude Include="include\sundials\sundials_adaptcontroller.h" />
     <ClInclude Include="include\sundials\sundials_adjointcheckpointscheme.h" />
     <ClInclude Include="include\sundials\sundials_adjointstepper.h" />
@@ -244,8 +243,6 @@
     <ClInclude Include="include\sundials\sundials_nonlinearsolver.h" />
     <ClInclude Include="include\sundials\sundials_nvector.h" />
     <ClInclude Include="include\sundials\sundials_nvector_senswrapper.h" />
-    <ClInclude Include="include\sundials\sundials_profiler.h" />
-    <ClInclude Include="include\sundials\sundials_profiler.hpp" />
     <ClInclude Include="include\sundials\sundials_stepper.h" />
     <ClInclude Include="include\sundials\sundials_types.h" />
     <ClInclude Include="include\sundials\sundials_version.h" />
@@ -414,14 +411,12 @@
     <ClCompile Include="src\sundials\sundials_math.c" />
     <ClCompile Include="src\sundials\sundials_matrix.c" />
     <ClCompile Include="src\sundials\sundials_memory.c" />
-    <ClCompile Include="src\sundials\sundials_mpi_errors.c" />
     <ClCompile Include="src\sundials\sundials_nonlinearsolver.c" />
     <ClCompile Include="src\sundials\sundials_nvector.c" />
     <ClCompile Include="src\sundials\sundials_nvector_senswrapper.c" />
     <ClCompile Include="src\sundials\sundials_profiler.c" />
     <ClCompile Include="src\sundials\sundials_stepper.c" />
     <ClCompile Include="src\sundials\sundials_version.c" />
-    <ClCompile Include="src\sundials\sundials_xbraid.c" />
     <ClCompile Include="src\sunlinsol\band\sunlinsol_band.c" />
     <ClCompile Include="src\sunlinsol\dense\sunlinsol_dense.c" />
     <ClCompile Include="src\sunlinsol\klu\sunlinsol_klu.c" />
