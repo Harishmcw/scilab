@@ -353,3 +353,21 @@ diff -Naur sundials-7.4.0/include/sundials/sundials_export.h patched_sundials/in
 +#endif
 +
 +#endif /* SUNDIALS_EXPORT_H */
+diff -Naur sundials-7.4.0/include/sunlinsol/sunlinsol_klu.h patched_sundials/include/sunlinsol/sunlinsol_klu.h
+--- sundials-7.4.0/include/sunlinsol/sunlinsol_klu.h    2025-06-23 18:49:58
++++ patched_sundials/include/sunlinsol/sunlinsol_klu.h  2025-08-04 11:12:24
+@@ -30,8 +30,14 @@
+ #include <sundials/sundials_matrix.h>
+ #include <sundials/sundials_nvector.h>
+ #include <sunmatrix/sunmatrix_sparse.h>
++#include "machine.h"
+ #ifndef _KLU_H
++#ifdef KLU_SUITESPARSE
++#include <suitesparse/klu.h>
++#else
+ #include <klu.h>
++#endif
++#include <suitesparse/klu.h>
+ #endif
+ 
+ #ifdef __cplusplus /* wrapper to enable C++ usage */
