@@ -42,15 +42,9 @@ extern "C"
 /*--------------------------------------------------------------------------*/
 inline double evaluate_poly(int dollar, types::SinglePoly* pSP)
 {
-    double* coefs = pSP->get();
-    const int size = pSP->getSize();
-    double acc = coefs[0];
-    for (int i = 1; i < size; i++)
-    {
-        acc += coefs[i] * dollar;
-    }
-
-    return acc;
+    double oR, oC;
+    pSP->evaluate(dollar, 0, &oR, &oC);
+    return oR;
 };
 inline double evaluate_poly(types::String* pS, types::Polynom* pP)
 {
