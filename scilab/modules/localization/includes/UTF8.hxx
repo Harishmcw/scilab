@@ -26,13 +26,11 @@ namespace scilab
 class UTF8
 {
 
-  public:
-    LOCALIZATION_IMPEXP static std::string toUTF8(const std::wstring& wstr);
-    LOCALIZATION_IMPEXP static std::wstring toWide(const std::string& str);
+public:
 
-  private:
-    static int ReadUTF8Character(const char* str, int* nBytes);
-    static bool IsValidUTF8(const char* pStText);
+    LOCALIZATION_IMPEXP static std::string toUTF8(const std::wstring & wstr);
+    LOCALIZATION_IMPEXP static std::wstring toWide(const std::string & str);
+
 };
 
 } // namespace scilab

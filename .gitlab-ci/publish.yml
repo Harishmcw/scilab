@@ -35,24 +35,25 @@ create_linux_runner:
   needs: []
   variables:
     GIT_CLEAN_FLAGS: "none"
-    DISTRO: "ubuntu-20.04"
+    DISTRO: "ubuntu-22.04"
   script:
     - |
-      if [[ "$DOCKER_TAG" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+      if echo "$DOCKER_TAG" | grep -vqEo '[0-9]{1,}.[0-9]{1,}.[0-9]{1,}'; then
         echo "invalid DOCKER_TAG variable: expecting a Scilab X.Y.Z version"
         exit 1
       fi
     - docker login -u "${CI_REGISTRY_USER}" -p "${CI_JOB_TOKEN}" "${CI_REGISTRY}"
     - |
-      docker build -t ${SCI_REGISTRY_IMAGE}/linux_runner:${DOCKER_TAG} - <<EOF
+      docker build -t ${SCI_REGISTRY_IMAGE}/linux-runner:${DOCKER_TAG} - <<EOF
       FROM ${SCI_REGISTRY_IMAGE}/${DISTRO}:${DOCKER_TAG}
       USER root
       RUN curl -L https://www.scilab.org/download/${DOCKER_TAG}/scilab-${DOCKER_TAG}.bin.x86_64-linux-gnu.tar.xz | tar xJf - -C /opt/
       USER scilab
       ENV PATH="${PATH}:/opt/scilab-${DOCKER_TAG}/bin"
       EOF
-    - docker image tag ${SCI_REGISTRY_IMAGE}/linux_runner:${DOCKER_TAG} ${SCI_REGISTRY_IMAGE}/linux_runner:latest
-    - docker push ${SCI_REGISTRY_IMAGE}/linux_runner:${DOCKER_TAG}
+    - docker image tag ${SCI_REGISTRY_IMAGE}/linux-runner:${DOCKER_TAG} ${SCI_REGISTRY_IMAGE}/linux-runner:latest
+    - docker push ${SCI_REGISTRY_IMAGE}/linux-runner:${DOCKER_TAG}
+    - docker push ${SCI_REGISTRY_IMAGE}/linux-runner:latest
     - docker logout "${CI_REGISTRY}"
   when: manual
 

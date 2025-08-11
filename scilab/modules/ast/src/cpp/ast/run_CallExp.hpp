@@ -332,16 +332,8 @@ void RunVisitorT<T>::visitprivate(const CallExp& e)
                 }
                 else
                 {
-                    bool ret2 = pIT->invoke(in, opt, iRetCount, out, e);
-                    if (ret2 == false && pIT->isUserType())
-                    {
-                        // call overload
-                        ret = Overload::call(L"%" + pIT->getShortTypeStr() + L"_e", in, iRetCount, out, true, true, e.getLocation());
-                    }
-                    else
-                    {
-                        ret = ret2 ? types::Function::OK : types::Function::Error;
-                    }
+                    bool ret2 = pIT->invoke(in, opt, iRetCount, out, e);               
+                    ret = ret2 ? types::Function::OK : types::Function::Error;
                 }
             }
 
