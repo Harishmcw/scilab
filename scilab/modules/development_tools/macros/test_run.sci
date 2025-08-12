@@ -203,7 +203,11 @@ function test_run_result = test_run(varargin)
         test_count = size(module_mat,"*");
         for i = 1:test_count
             if params.reference <> "list" then
-                printf(" Module  %03d/%03d - [%s] : \n\n", i, test_count, module_mat(i));
+                if part(module_mat(i),1:length(TMPDIR)) == TMPDIR then // when called from example_run()
+                    printf(" Module  %03d/%03d - [%s] : \n\n", i, test_count, "TMPDIR" + part(module_mat(i),length(TMPDIR)+1:length(module_mat(i))));
+                else
+                    printf(" Module  %03d/%03d - [%s] : \n\n", i, test_count, module_mat(i));
+                end
             end
 
             params.tests_mat    = [];
@@ -296,34 +300,34 @@ function test_run_result = test_run(varargin)
 
     if params.full_summary then
         printf("\n");
-        printf("   --------------------------------------------------------------------------\n");
+        printf("   -----------------------------------------------------------------------------\n");
         printf("   Summary\n\n");
         printf("   tests           %4d - 100 %%\n", status.test_count);
         printf("   passed          %4d - %3d %%\n", status.test_passed_count, test_passed_percent);
         printf("   failed          %4d - %3d %%\n", status.test_failed_count, test_failed_percent);
         printf("   skipped         %4d\n", status.test_skipped_count);
         printf("   length             %4.2f sec\n", status.totalTime);
-        printf("   --------------------------------------------------------------------------\n");
+        printf("   -----------------------------------------------------------------------------\n");
 
         if isfield(params, "exportFile") then
             printf("   Export to          %s\n", params.exportFile);
-            printf("   --------------------------------------------------------------------------\n");
+            printf("   -----------------------------------------------------------------------------\n");
         end
 
         if status.test_failed_count > 0 then
             printf("   Details\n\n");
             printf("%s\n",status.detailled_failures);
             printf("\n");
-            printf("   --------------------------------------------------------------------------\n");
+            printf("   -----------------------------------------------------------------------------\n");
         end
     else
         printf("\n");
-        printf("   --------------------------------------------------------------------------\n");
+        printf("   -----------------------------------------------------------------------------\n");
         printf("   Tests: %4d, ", status.test_count);
         printf("   Passed: %4d, ", status.test_passed_count);
         printf("   Failed: %4d, ", status.test_failed_count);
         printf("   Skipped: %4d\n", status.test_skipped_count);
-        printf("   --------------------------------------------------------------------------\n");
+        printf("   -----------------------------------------------------------------------------\n");
     end
 
     //   Returns %t if no error has been detected
@@ -433,6 +437,8 @@ function status = test_module(_params)
             moduleName = "SCI" + part(moduleName,length(SCI)+1:length(moduleName));
         elseif part(moduleName,1:length(SCIHOME)) == SCIHOME then
             moduleName = "SCIHOME" + part(moduleName,length(SCIHOME)+1:length(moduleName));
+        elseif part(moduleName,1:length(TMPDIR)) == TMPDIR then // when called from example_run()
+            moduleName = "TMPDIR" + part(moduleName,length(TMPDIR)+1:length(moduleName));
         end
     end
 
@@ -488,18 +494,26 @@ function status = test_module(_params)
         printf("   %03d/%03d - ",i, test_count);
 
         if size(name, "*") > 1 then
-            displayModuleName = sprintf("[%s", name(1));
+            if part(name(1),1:length(TMPDIR)) == TMPDIR then // when called from example_run()
+                displayModuleName = sprintf("[%s", "TMPDIR" + part(name(1),length(TMPDIR)+1:length(name(1))));
+            else
+                displayModuleName = sprintf("[%s", name(1));
+            end
             for j=2:size(name, "*")
                 displayModuleName = displayModuleName + sprintf("|%s", name(j));
             end
             displayModuleName = displayModuleName + sprintf("] %s", tests(i,2));
         else
-            displayModuleName = sprintf("[%s] %s", name(1), tests(i,2));
+            if part(name(1),1:length(TMPDIR)) == TMPDIR then // when called from example_run()
+                displayModuleName = sprintf("[%s] %s", "TMPDIR" + part(name(1),length(TMPDIR)+1:length(name(1))), tests(i,2));
+            else
+                displayModuleName = sprintf("[%s] %s", name(1), tests(i,2));
+            end
         end
 
         printf("%s ", displayModuleName);
-        if length(displayModuleName) < 49 then
-            for j = length(displayModuleName):48
+        if length(displayModuleName) < 59 then
+            for j = length(displayModuleName):58
                 printf(".");
             end
             printf(" ");
@@ -970,7 +984,7 @@ function status = test_single(_module, _testPath, _testName)
         mode_arg = "-nwni";
     elseif _module.wanted_mode == ["NWNI" "PROFILING"] && getos() == "Linux" then
         mode_arg = "-nwni -profiling";
-        valgrind_opt = "SCILAB_VALGRIND_OPT=""--log-file=" + tmp_prof + " """;
+        valgrind_opt = "SCILAB_VALGRIND_OPT=""--log-file=" + tmp_prof + """";
     else
         if execMode == "NWNI" then
             mode_arg = "-nwni";
@@ -982,11 +996,10 @@ function status = test_single(_module, _testPath, _testName)
     end
 
     if mpi == %t then
-        prefix_bin="mpirun -c " + string(mpi_node) + "  -bynode"
+        prefix_bin="mpirun -c " + string(mpi_node) + " -bynode"
     else
         prefix_bin=""
     end
-
 
     //language
     if language == "any" then
@@ -997,22 +1010,16 @@ function status = test_single(_module, _testPath, _testName)
 
     loader_path = pathconvert(fullfile(_module.moduleName, "loader.sce"), %f);
 
-    SCI_ARGS = msprintf(" -nb -quit -scihome ""%s"" --timeout %s ", scihome, timeout);
+    SCI_ARGS = msprintf("-nb -quit -scihome ""%s"" --timeout %s", scihome, timeout);
 
     // Build final command
-    if getos() == "Windows" then
-        if (isdir(_module.moduleName) & isfile(loader_path)) // external module not in Scilab
-            test_cmd = "( """ + SCI_BIN + "\bin\scilab"" " + mode_arg + " " + language_arg + SCI_ARGS + "-e ""exec(""""" + loader_path + """"");exec(""""" + tmp_tst + """"", -1);"" > """ + tmp_res + """ ) 2> """ + tmp_err + """";
-        else // standard module
-            test_cmd = "( """ + SCI_BIN + "\bin\scilab"" " + mode_arg + " " + language_arg + SCI_ARGS + "-e ""exec(""""" + tmp_tst + """"", -1);"" > """ + tmp_res + """ ) 2> """ + tmp_err + """";
-        end
-    else
-        if (isdir(_module.moduleName) & isfile(loader_path))
-            test_cmd = "( " + valgrind_opt + " " + SCI_BIN + "/bin/scilab " + mode_arg + " " + language_arg + SCI_ARGS + "-e ""exec(''" + loader_path + "'');exec(''" + tmp_tst +"'');""" + " > " + tmp_res + " ) 2> " + tmp_err;
-        else
-            test_cmd = "( " + valgrind_opt + " " + prefix_bin + " " + SCI_BIN + "/bin/scilab " + mode_arg + " " + language_arg + SCI_ARGS + " -f " + tmp_tst + " > " + tmp_res + " ) 2> " + tmp_err;
-        end
+    SCI_BIN_STR = """" + fullfile(SCI_BIN, "bin", "scilab")+ """";
+    EXEC_CMD = "exec(''" + tmp_tst + "'', -1);";
+    if (isdir(_module.moduleName) & isfile(loader_path)) // external module not in Scilab
+        EXEC_CMD = "exec(''" + loader_path + "'', -1);" + EXEC_CMD;
     end
+    EXEC_CMD = """" + EXEC_CMD +""""
+    CMD_ARRAY = [valgrind_opt, prefix_bin, SCI_BIN_STR, mode_arg, language_arg, SCI_ARGS, "-e", EXEC_CMD];
 
     // cleanup previously generated files
     deletetmpfiles(tmp_tst, tmp_dia, tmp_res, tmp_err, path_dia);
@@ -1021,16 +1028,20 @@ function status = test_single(_module, _testPath, _testName)
     mputl(sciFile, tmp_tst);
 
     //execute test
-    returnStatus = host(test_cmd);
+    [returnStatus, res, err] = host(strcat(CMD_ARRAY, " "));
+
     //Check return status
     if (returnStatus <> 0)
+        // In case of failure, save res & err to file
+        mputl(res, tmp_res);
+        mputl(err, tmp_err);
+
         details = [ launchthecommand(testFile); ..
         checkthefile(tmp_dia)];
         status.id = 5;
         status.message = "failed: tested Scilab exited with error code " + string(returnStatus);
         status.details = details;
         if params.show_error == %T then
-            res = mgetl(tmp_res)
             res(res=="") = []
             res = strsubst(res, "/[^[:print:]]/", "", "regexp");
             if res <> [] then
@@ -1040,7 +1051,6 @@ function status = test_single(_module, _testPath, _testName)
             else
                 res = ""
             end
-            err = mgetl(tmp_err)
             err(err=="") = []
             err = strsubst(err, "/[^[:print:]]/", "", "regexp");
             if err <> [] then
@@ -1507,10 +1517,8 @@ function msg = comparethefiles ( filename1 , filename2 )
             diffTool = "diff";
         end
         targetFile=TMPDIR + filesep() + "tempdiff.diff";
-        unix(diffTool + " -u " + filename1 + " " + filename2 + " > " + targetFile);
-        // unix_g is failing to return the output into a variable
-        msg=[msg; mgetl(targetFile)]
-        deletefile(targetFile);
+        [_,out]=host(diffTool + " -u " + filename1 + " " + filename2);
+        msg=[msg; out]
     end
 endfunction
 
