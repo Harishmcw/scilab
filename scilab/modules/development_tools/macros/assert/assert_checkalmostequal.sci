@@ -186,7 +186,6 @@ function [flag,errmsg] = assert_checkalmostequal ( varargin )
     else
         areequal = %f
     end
-    pause,
     //
     if ( areequal ) then
         flag = %t
