@@ -63,8 +63,7 @@ function tbx_builder_src(module)
         else
             // Default mode look in directories to find builder files and execute them
             tbx_builder_src_lang(languages, builder_src_dir);
+            tbx_build_src_clean(languages, builder_src_dir);
         end
-        
-        tbx_build_src_clean(languages, builder_src_dir);
     end
 endfunction
