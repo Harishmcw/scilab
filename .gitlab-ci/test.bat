@@ -2,8 +2,6 @@ REM Execute module test for a module named %TEST%, download and install latest b
 
 @echo on
 set INSTALL_DIR=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\install
-set INSTALL_LOCK=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\install.lock
-set INSTALL_FAIL=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\install.failed
 set SCIHOME=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\scihome\%SCI_VERSION_STRING%-%TEST%-%CI_CONCURRENT_ID%
 set LOG_PATH=%SCI_VERSION_STRING%\%ARCH%-windows
 
@@ -20,8 +18,6 @@ if errorlevel 1 (
   echo "Scilab Installation failed"
   exit 1
 )
-
-del "%INSTALL_LOCK%"
 
 :installed
 
@@ -48,7 +44,3 @@ if errorlevel 1 (
 
 rem fail without xml report
 if not exist "%LOG_PATH%\%TEST%.xml" exit 1
-
-rem copy the logs
-if exist "%LOG_PATH%\test_iss_install_%CI_COMMIT_SHORT_SHA%.log" copy "%LOG_PATH%\test_iss_install_%CI_COMMIT_SHORT_SHA%.log" "%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\log\"
-if errorlevel 1 exit 1
