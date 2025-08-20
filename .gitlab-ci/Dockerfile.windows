@@ -58,10 +58,10 @@ WORKDIR C:\builds
 
 ENV SCILAB_JDK64="%JAVA_HOME%"
 
-ENV PATH="$PATH;C:\unxutils"
-ENV PATH="$PATH;C:\Program Files\git\bin"
-ENV PATH="$PATH;C:\Program Files (x86)\GnuWin32\bin"
-ENV PATH="$PATH;C:\Program Files\Git\mingw64\bin"
+RUN setx path "C:\unxutils;%PATH%"
+RUN setx path "C:\Program Files\git\bin;%PATH%"
+RUN setx path "C:\Program Files (x86)\GnuWin32\bin;%PATH%"
+RUN setx path "C:\Program Files\Git\mingw64\bin;%PATH%"
 
 ENV VS2022INSTALLDIR="C:\Program Files\Microsoft Visual Studio\2022\Community\"
 
