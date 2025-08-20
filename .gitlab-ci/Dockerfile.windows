@@ -56,21 +56,11 @@ USER scilab
 
 WORKDIR C:\builds
 
-ENV SCILAB_JDK64="%JAVA_HOME%"
-
+RUN setx SCILAB_JDK64 ~JAVA_HOME~
 RUN setx path "C:\unxutils;%PATH%"
 RUN setx path "C:\Program Files\git\bin;%PATH%"
 RUN setx path "C:\Program Files (x86)\GnuWin32\bin;%PATH%"
 RUN setx path "C:\Program Files\Git\mingw64\bin;%PATH%"
+RUN setx VS2022INSTALLDIR "C:\Program Files\Microsoft Visual Studio\2022\Community"
 
-ENV VS2022INSTALLDIR="C:\Program Files\Microsoft Visual Studio\2022\Community\"
-
-# debug without gitlab runner
-# ENV SCI_VERSION_STRING="scilab-mr1234-e9ed419f"
-# ENV CI_COMMIT_SHORT_SHA="e9ed419f"
-# ENV CI_COMMIT_SHA="e9ed419fae98209b581e19b03b965b6b679e52cc"
-# ENV SCI_VERSION_TIMESTAMP="1755605945"
-# ENV CI_PIPELINE_SOURCE="empty"
-# ENV ARCH="x64"
-
-ENTRYPOINT ["cmd"]
+ENTRYPOINT ["powershell"]
