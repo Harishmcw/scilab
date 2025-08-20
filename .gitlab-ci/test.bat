@@ -47,8 +47,7 @@ if errorlevel 1 (
 )
 
 rem fail without xml report
-copy "%LOG_PATH%\%TEST%.xml" "%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\test\"
-if errorlevel 1 exit 1
+if not exist "%LOG_PATH%\%TEST%.xml" exit 1
 
 rem copy the logs
 if exist "%LOG_PATH%\test_iss_install_%CI_COMMIT_SHORT_SHA%.log" copy "%LOG_PATH%\test_iss_install_%CI_COMMIT_SHORT_SHA%.log" "%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\log\"
