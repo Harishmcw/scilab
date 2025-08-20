@@ -21,9 +21,6 @@
 
     # $null is used to reset the command status $?
     - echo "cleaning $CI_PROJECT_DIR"
-    # kill all Scilab older than 4 hours (CI job fails before)
-    - $scilab_to_kill=(Get-Process *scilex* | Where StartTime -lt (Get-Date).AddHours(-4))
-    - if($scilab_to_kill.length) { $scilab_to_kill.kill() }
     # Uninstall Scilab older than 2 day
     - >
       $ErrorActionPreference = 'Continue';
