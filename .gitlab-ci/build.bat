@@ -7,7 +7,6 @@ REM
 REM NOTE: log all commands to log files to avoid hitting Gitlab log limit
 
 REM set Visual Studio environment
-echo "%VS2022INSTALLDIR%
 call "%VS2022INSTALLDIR%\Common7\Tools\VsDevCmd.bat"
 echo on
 
