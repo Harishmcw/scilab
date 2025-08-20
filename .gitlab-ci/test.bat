@@ -1,7 +1,6 @@
 REM Execute module test for a module named %TEST%, download and install latest build if needed
 
 @echo on
-set INSTALLER_DIR=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%
 set INSTALL_DIR=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\install
 set INSTALL_LOCK=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\install.lock
 set INSTALL_FAIL=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\install.failed
@@ -11,35 +10,7 @@ set LOG_PATH=%SCI_VERSION_STRING%\%ARCH%-windows
 REM Create log folder
 if not exist %LOG_PATH% mkdir %LOG_PATH%
 
-REM check if installation is running
-:wait_install
-if exist "%INSTALL_LOCK%" (
-  echo "Wait installation"
-  sleep 30
-  goto :wait_install
-)
-
-if exist "%INSTALL_FAIL%" (
-  echo "Skip test - Installation failed - check the test job of "
-  rem display the module name that fails the install
-  cat %INSTALL_FAIL%
-  rem return job success to ease finding the one that failed the installation
-  exit 1
-)
-
-REM already Installed
-if exist "%INSTALL_DIR%" (
-  echo "Installation step skipped: Scilab version already installed."
-  goto :installed
-)
-
-REM create lock file
-type nul > "%INSTALL_LOCK%"
-if errorlevel 1 (
-  goto :wait_install
-)
-
-call "%INSTALLER_DIR%\%SCI_VERSION_STRING%.bin.%ARCH%.exe" ^
+call "%SCI_VERSION_STRING%.bin.%ARCH%.exe" ^
   /TASKS=!desktopicon,!AssociateSCESCI,!AssociateTSTDEM,!AssociateSCICOS,!AssociateSOD ^
   /NOICONS /SUPPRESSMSGBOXES /SILENT /SP- ^
   /LOG="%LOG_PATH%\test_iss_install_%CI_COMMIT_SHORT_SHA%.log" ^
@@ -47,8 +18,6 @@ call "%INSTALLER_DIR%\%SCI_VERSION_STRING%.bin.%ARCH%.exe" ^
 
 if errorlevel 1 (
   echo "Scilab Installation failed"
-  echo "%TEST%" > "%INSTALL_FAIL%"
-  del "%INSTALL_LOCK%"
   exit 1
 )
 

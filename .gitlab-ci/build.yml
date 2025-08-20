@@ -11,10 +11,9 @@
 # build scilab using a windows runner
 .windows_build:
   stage: build
-  tags: [x64_windows, scilab, shell, build]
+  tags: [x64_windows, scilab, docker, build]
   before_script:
     # The first time create base folders
-    - New-Item -ItemType Directory -Force -Path "$SCILAB_COMMON_PATH"
     - New-Item -ItemType Directory -Force -Path "$SCILAB_COMMON_PATH\$SCI_VERSION_STRING\"
     - New-Item -ItemType Directory -Force -Path "$SCILAB_COMMON_PATH\$SCI_VERSION_STRING\scihome\"
     - New-Item -ItemType Directory -Force -Path "$SCILAB_COMMON_PATH\$SCI_VERSION_STRING\log\"
