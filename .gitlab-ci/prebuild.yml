@@ -42,7 +42,6 @@ linux_set_env:
 windows_set_env:
   stage: prebuild
   tags: [x64_windows, docker, scilab]
-  image: ${SCI_REGISTRY_IMAGE}/windows-builder:${DOCKER_TAG}
   needs: []
   variables:
     GIT_STRATEGY: none
