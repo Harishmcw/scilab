@@ -58,7 +58,7 @@ windows_set_env:
       cat build.env
     - echo SCI_VERSION_STRING=$env:SCI_VERSION_STRING
     # display configured variables
-    - where.exe devenv cl javac
+    # where.exe devenv cl javac
     - echo VS2022INSTALLDIR=$env:VS2022INSTALLDIR
     - echo SCILAB_JDK64=$env:SCILAB_JDK64
     - if ($env:SCILAB_JDK64) { &"$env:SCILAB_JDK64\bin\javac" -version }
