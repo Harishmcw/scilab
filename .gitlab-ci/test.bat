@@ -3,17 +3,19 @@ REM Execute module test for a module named %TEST%, download and install latest b
 @echo on
 
 REM set variable only when executed in shell mode (not in docker)
-if exist "%INSTALLER_DIR%\%SCI_VERSION_STRING%.bin.%ARCH%.exe" (
+if exist "%SCILAB_COMMON_PATH%" (
   set RUNNER_KIND="shell"
-  set INSTALLER="%INSTALLER_DIR%\%SCI_VERSION_STRING%.bin.%ARCH%.exe"
+  set INSTALLER="%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\%SCI_VERSION_STRING%.bin.%ARCH%.exe"
   set INSTALL_DIR=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\install
   set INSTALL_LOCK=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\install.lock
   set INSTALL_FAIL=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\install.failed
+  set SCIHOME=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\scihome\%SCI_VERSION_STRING%-%TEST%-%CI_CONCURRENT_ID%
 ) else (
   set RUNNER_KIND="docker"
   set INSTALLER="%SCI_VERSION_STRING%.bin.%ARCH%.exe"
+  set SCIHOME="C:\scihome"
 )
-set SCIHOME=%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\scihome\%SCI_VERSION_STRING%-%TEST%-%CI_CONCURRENT_ID%
+
 set LOG_PATH=%SCI_VERSION_STRING%\%ARCH%-windows
 
 REM Create log folder
