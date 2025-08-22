@@ -46,13 +46,17 @@ ADD https://github.com/git-for-windows/git/releases/download/v2.50.1.windows.1/G
 RUN start /w Git-2.50.1-64-bit.exe /SILENT
 RUN del /q Git-2.50.1-64-bit.exe
 
+# fortran
+ADD https://registrationcenter-download.intel.com/akdlm/IRC_NAS/410e660d-02c0-4832-b584-6ef786cfed70/intel-fortran-essentials-2025.2.1.6_offline.exe intel-fortran-essentials-2025.2.1.6_offline.exe
+RUN start /w intel-fortran-essentials-2025.2.1.6_offline.exe -a --silent --eula accept
+RUN del /q intel-fortran-essentials-2025.2.1.6_offline.exe
+
 # Create Windows user in the container
 RUN net user /add scilab
 # Set it for subsequent commands
 USER scilab
 
-# This entry point starts the developer command prompt and launches the PowerShell shell.
-# ENTRYPOINT ["C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\Tools\\VsDevCmd.bat", "&&", "cmd"]
+RUN mkdir C:\scilab
 
 WORKDIR C:\builds
 

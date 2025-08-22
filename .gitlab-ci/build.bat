@@ -12,7 +12,7 @@ echo on
 
 REM setup build path in RAM
 set ARTIFACT_PATH=%cd%
-xcopy /E /H "." "C:\scilab"
+xcopy /Q /E /H "." "C:\scilab"
 cd C:\scilab
 
 REM Create log folder
