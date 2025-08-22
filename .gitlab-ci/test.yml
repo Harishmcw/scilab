@@ -122,6 +122,9 @@ windows_intermediate:
           - time
           - ui_data
           - umfpack
+          - dynamic_link
+          - differential_equations
+          - optimization
 
 windows_advanced:
   extends: .windows_test
@@ -155,30 +158,6 @@ windows_advanced:
           - scinotes
           - tclsci
           - xcos
-
-windows_fortran:
-  extends: .windows_test
-  tags: [x64_windows, scilab, docker]
-  needs: *WINDOWS_NEEDS
-  rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
-      changes:
-        - scilab/modules/$TEST/**/*
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        paths:
-          - scilab/modules/$TEST/**/*
-        compare_to: ${CI_DEFAULT_BRANCH}
-  parallel:
-    matrix: &FORTRAN_TEST_ANCHOR
-      - TEST:
-          - dynamic_link
-          - differential_equations
-          - optimization
 
 windows_only:
   extends: .windows_test
@@ -277,25 +256,6 @@ linux_intermediate:
         compare_to: ${CI_DEFAULT_BRANCH}
   parallel:
     matrix: *INTERMEDIATE_TEST_ANCHOR
-
-linux_fortran:
-  extends: .linux_test
-  needs: *LINUX_NEEDS
-  rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_linux/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
-      changes:
-        - scilab/modules/$TEST/**/*
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        paths:
-          - scilab/modules/$TEST/**/*
-        compare_to: ${CI_DEFAULT_BRANCH}
-  parallel:
-    matrix: *FORTRAN_TEST_ANCHOR
 
 linux_advanced:
   extends: .linux_test
