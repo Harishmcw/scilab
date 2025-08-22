@@ -10,6 +10,10 @@ REM set Visual Studio environment
 call "%VS2022INSTALLDIR%\Common7\Tools\VsDevCmd.bat"
 echo on
 
+REM setup build path in RAM
+set ARTIFACT_PATH=%cd%
+xcopy /E /H "." "C:\scilab"
+cd C:\scilab
 
 REM Create log folder
 set LOG_PATH=%SCI_VERSION_STRING%
@@ -111,7 +115,7 @@ if "%CI_PIPELINE_SOURCE%" == "merge_request_event" set ISS_MR=1
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 ..\%LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log 1>&2 & exit 1
 
 REM artifact and persistant files
-move ".\Output\%SCI_VERSION_STRING%_%ARCH%.exe" "..\%SCI_VERSION_STRING%.bin.%ARCH%.exe"
+move ".\Output\%SCI_VERSION_STRING%_%ARCH%.exe" "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.exe"
 IF %ERRORLEVEL% NEQ 0 exit 1
 
 exit 0
