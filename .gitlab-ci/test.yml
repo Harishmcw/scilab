@@ -100,6 +100,8 @@ windows_intermediate:
           - console
           - coverage
           - demo_tools
+          - differential_equations
+          - dynamic_link
           - helptools
           - interpolation
           - io
@@ -110,6 +112,7 @@ windows_intermediate:
           - matio
           - mexlib
           - modules_manager
+          - optimization
           - output_stream
           - overloading
           - randlib

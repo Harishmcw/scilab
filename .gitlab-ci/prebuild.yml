@@ -123,7 +123,7 @@ windows_build_prereq:
       when: never
     # rebuild on demand
     - changes: &PREBUILD_WINDOWS_CHANGED
-        #- .gitlab-ci/prebuild.yml
+        - .gitlab-ci/prebuild.yml
         - .gitlab-ci/prebuild.bat
     # rebuild on a dedicated branch without MR
     - if: $CI_PIPELINE_SOURCE == "push"
