@@ -117,7 +117,7 @@ IF %ERRORLEVEL% NEQ 0 tail --lines=20 ..\%LOG_PATH%\build_iss_%CI_COMMIT_SHORT_S
 REM artifact and persistant files
 move ".\Output\%SCI_VERSION_STRING%_%ARCH%.exe" "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.exe"
 IF %ERRORLEVEL% NEQ 0 exit 1
-copy "..\%SCI_VERSION_STRING%\" "%ARTIFACT_PATH%\%SCI_VERSION_STRING%\log\"
+xcopy /E /H "..\%SCI_VERSION_STRING%\" "%ARTIFACT_PATH%\%SCI_VERSION_STRING%\log\"
 IF %ERRORLEVEL% NEQ 0 exit 1
 
 exit 0
