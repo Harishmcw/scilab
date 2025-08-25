@@ -10,14 +10,14 @@ REM set Visual Studio environment
 call "%VS2022INSTALLDIR%\Common7\Tools\VsDevCmd.bat"
 echo on
 
-REM setup build path in RAM
-set ARTIFACT_PATH=%cd%
-xcopy /Q /E /H "." "C:\scilab"
-cd C:\scilab
-
 REM Create log folder
 set LOG_PATH=%SCI_VERSION_STRING%
 if not exist %LOG_PATH% mkdir %LOG_PATH%
+
+REM setup build path in RAM
+set ARTIFACT_PATH=%cd%
+xcopy /Q /E /H "." "C:\tmpfs"
+cd C:\tmpfs
 
 REM checkout pre-requirements
 DEL /q prereq.zip
