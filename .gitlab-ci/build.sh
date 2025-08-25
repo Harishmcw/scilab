@@ -22,6 +22,10 @@ echo ""
 LOG_PATH=$SCI_VERSION_STRING
 [ ! -d "$LOG_PATH" ] && mkdir "$LOG_PATH"
 
+# setup build path in RAM
+cp -r . /tmpfs
+cd /tmpfs
+
 # checkout pre-requirements
 echo -e "\e[0Ksection_start:$(date +%s):prerequirements[collapsed=true]\r\e[0KGetting prerequirements"
 
@@ -94,7 +98,7 @@ export LD_LIBRARY_PATH
 
 # configure (with reconfigure for up to date info)
 echo -e "\e[0Ksection_start:$(date +%s):configure[collapsed=true]\r\e[0KConfigure"
-cd scilab ||exit 1
+cd scilab || exit 1
 ./configure --prefix='' | tee -a "../${LOG_PATH}/build_configure_${CI_COMMIT_SHORT_SHA}.log"
 CONFIGURE_STATUS="${PIPESTATUS[0]}"
 cp -a config.log "../${LOG_PATH}/build_config.log_${CI_COMMIT_SHORT_SHA}.log"
@@ -136,7 +140,7 @@ cp -a /usr/local/lib/libsci*  "/tmp/${SCI_VERSION_STRING}/lib/thirdparty/redist"
 sed -i "s#$(pwd)#\$SCILAB/../../#g" "/tmp/${SCI_VERSION_STRING}/share/scilab/etc/classpath.xml"
 
 # Update the rpath and ELF NEEDED
-cd "/tmp/${SCI_VERSION_STRING}/" ||exit
+cd "/tmp/${SCI_VERSION_STRING}/" || exit
 export PATH="${CI_PROJECT_DIR}/scilab/usr/bin/:$PATH"
 
 # shellcheck disable=SC2016
@@ -147,7 +151,7 @@ find lib/scilab/*.so* -type f -exec patchelf \
 	--set-rpath '$ORIGIN:$ORIGIN/../thirdparty:$ORIGIN/../thirdparty/redist' \
 	{} \;
 
-cd "${CI_PROJECT_DIR}" ||exit
+cd "${CI_PROJECT_DIR}" || exit
 
 echo -e "\e[0Ksection_end:$(date +%s):patch\r\e[0K"
 
