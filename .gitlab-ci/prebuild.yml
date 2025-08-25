@@ -104,7 +104,7 @@ linux_build_prereq:
 # update windows dependencies
 windows_build_prereq:
   stage: prebuild
-  tags: [x64_windows, shell, scilab]
+  tags: [x64_windows, scilab]
   needs:
     - windows_set_env
   before_script: cmd /C "call .gitlab-ci/prebuild.bat version"
