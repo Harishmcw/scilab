@@ -56,7 +56,8 @@ RUN net user /add scilab
 # Set it for subsequent commands
 USER scilab
 
-RUN mkdir C:\scilab
+# create directory mounted in RAM
+RUN mkdir C:\tmpfs
 
 WORKDIR C:\builds
 

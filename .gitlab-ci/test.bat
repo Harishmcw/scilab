@@ -2,7 +2,7 @@ REM Execute module test for a module named %TEST%, download and install latest b
 
 @echo on
 
-set INSTALL_DIR="C:\scilab"
+set INSTALL_DIR="C:\tmpfs"
 set LOG_PATH=%SCI_VERSION_STRING%\%ARCH%-windows
 
 REM Create log folder
