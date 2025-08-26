@@ -44,9 +44,8 @@ fi
 
 echo "Scilab prerequirements for $ARCH in branch $BRANCH"
 
-echo "Running in the CI: $CI"
+ARTIFACT_PATH=$(pwd)
 if [ "$CI" ]; then
-    ARTIFACT_PATH=$(pwd)
     # When run in a CI job, use the directory mount in ram
     echo "Use tmpfs ram directory"
     cd /tmpfs
@@ -1177,7 +1176,9 @@ build_jcef() {
     #  - ship prebuild CEF libraries
     #  - build its Java JNI lib and JARs
 
-    cd "$BUILDDIR" || return 1
+    # too big to be build in tmpfs
+    mkdir -p "$ARTIFACT_PATH/builds"
+    cd "$ARTIFACT_PATH/builds" || return 1
 
     unzip -o "$DOWNLOADDIR/chromiumembedded-java-cef-$JCEF_VERSION.zip"
     tar -xjf "$DOWNLOADDIR/cef_binary_${CEF_VERSION}_linux64.tar.bz2" -C "chromiumembedded-java-cef-$JCEF_VERSION/third_party/cef/"
