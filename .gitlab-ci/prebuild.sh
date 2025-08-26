@@ -1241,8 +1241,7 @@ export LDFLAGS="-O2 -g"
 ##### ARGUMENT MANAGEMENT #####
 ###############################
 EXIT_STATUS=0
-while [ $# -gt 0 && $EXIT_STATUS -eq 0]
-do
+while [ $# -gt 0 ] && [ $EXIT_STATUS -eq 0 ]; do
     case "$1" in
         "versions")
             make_versions
