@@ -32,4 +32,9 @@ RUN locale-gen  en_US en_US.UTF-8 \
 ENV LANG=en_US.UTF-8
 
 RUN useradd --create-home scilab
+
+# create folder mount in RAM at docker run
+RUN mkdir /tmpfs
+RUN chown scilab:scilab /tmpfs
+
 USER scilab
