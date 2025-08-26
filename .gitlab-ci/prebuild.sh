@@ -49,7 +49,7 @@ if [ "$CI" ]; then
     # When run in a CI job, use the directory mount in ram
     echo "Use tmpfs ram directory"
     cd /tmpfs
-    ls -l /tmpfs
+    ls -l /
 fi
 
 INSTALLROOTDIR=$(pwd)/install
