@@ -44,6 +44,7 @@ fi
 
 echo "Scilab prerequirements for $ARCH in branch $BRANCH"
 
+echo "is it run in CI ??? $$CI"
 if [ -z "$$CI" ]; then
     # When run in a CI job, use the directory mount in ram
     echo "Use tmpfs ram directory"
