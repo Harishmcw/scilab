@@ -46,6 +46,7 @@ echo "Scilab prerequirements for $ARCH in branch $BRANCH"
 
 echo "Running in the CI: $CI"
 if [ "$CI" ]; then
+    ARTIFACT_PATH=$(pwd)
     # When run in a CI job, use the directory mount in ram
     echo "Use tmpfs ram directory"
     cd /tmpfs
@@ -1241,69 +1242,78 @@ export LDFLAGS="-O2 -g"
 ###############################
 while [ $# -gt 0 ]
 do
-  case "$1" in
-    "versions")
-        make_versions
-        shift
-        ;;
+    EXIT_STATUS=0
+    case "$1" in
+        "versions")
+            make_versions
+            shift
+            ;;
 
-    "fromscratch")
-        echo "Create prerequirement folder tree"
-        rm -rf "$INSTALLROOTDIR"
-        create_folders
-        echo "Download prerequirements sources"
-        download_dependencies > "$LOGDIR/prebuild_downloads.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_downloads.log"; exit 1)
-        echo "Build prerequirements"
-        make_all > "$LOGDIR/prebuild_build_all.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_build_all.log"; exit 1)
-        echo "Create binary"
-        make_binary_directory > "$LOGDIR/prebuild_binary.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_binary.log"; exit 1)
-        echo "Make jar"
-        make_jar > "$LOGDIR/prebuild_jar.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_jar.log"; exit 1)
-        make_archive
-        shift
-        ;;
+        "fromscratch")
+            echo "Create prerequirement folder tree"
+            rm -rf "$INSTALLROOTDIR"
+            create_folders
+            echo "Download prerequirements sources"
+            download_dependencies > "$LOGDIR/prebuild_downloads.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_downloads.log"; EXIT_STATUS=1; shift)
+            echo "Build prerequirements"
+            make_all > "$LOGDIR/prebuild_build_all.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_build_all.log"; EXIT_STATUS=1; shift)
+            echo "Create binary"
+            make_binary_directory > "$LOGDIR/prebuild_binary.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_binary.log"; EXIT_STATUS=1; shift)
+            echo "Make jar"
+            make_jar > "$LOGDIR/prebuild_jar.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_jar.log"; EXIT_STATUS=1; shift)
+            make_archive
+            shift
+            ;;
 
-    "download")
-        create_folders
-        download_dependencies
-        shift
-        ;;
+        "download")
+            create_folders
+            download_dependencies
+            shift
+            ;;
 
-    "binary")
-        create_folders
-        make_all
-        make_binary_directory
-        shift
-        ;;
+        "binary")
+            create_folders
+            make_all
+            make_binary_directory
+            shift
+            ;;
 
-    "jar")
-        create_folders
-        make_jar
-        shift
-        ;;
+        "jar")
+            create_folders
+            make_jar
+            shift
+            ;;
 
-    "all")
-        create_folders
-        make_all
-        shift
-        ;;
+        "all")
+            create_folders
+            make_all
+            shift
+            ;;
 
-    "archive")
-        create_folders
-        make_archive
-        shift
-        ;;
-    *)
-        if declare -F "build_$1" > /dev/null; then
-            echo "Building $1"
-        else
-            echo "Unknown function: build_$1"
-            usage
-            exit 1
-        fi
-        create_folders
-        eval "build_$1"
-        shift
-        ;;
-  esac
+        "archive")
+            create_folders
+            make_archive
+            shift
+            ;;
+        *)
+            if declare -F "build_$1" > /dev/null; then
+                echo "Building $1"
+            else
+                echo "Unknown function: build_$1"
+                usage
+                exit 1
+            fi
+            create_folders
+            eval "build_$1"
+            shift
+            ;;
+    esac
+
+    if [ "$CI" ]; then
+        # copy files to be upload as artifact
+        cp prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz $ARTIFACT_PATH
+        cp -r $LOGDIR $ARTIFACT_PATH
+    fi
+
+    exit $EXIT_STATUS
 done

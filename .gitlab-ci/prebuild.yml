@@ -79,8 +79,8 @@ linux_build_prereq:
   script: bash -x -e .gitlab-ci/prebuild.sh fromscratch
   artifacts:
     paths:
-      - /tmpfs/prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz
-      - /tmpfs/$SCI_VERSION_STRING
+      - prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz
+      - $SCI_VERSION_STRING
     when: always
   rules:
     # do not rebuild on scheduled
