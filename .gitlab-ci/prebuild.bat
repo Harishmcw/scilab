@@ -25,7 +25,7 @@ if exist "%LOGDIR%" (
 rem ################################
 rem ##### DEPENDENCIES VERSION #####
 rem ################################
-set SVN_REVISION=30134
+set SVN_REVISION=30140
 
 rem ###############################
 rem ##### ARGUMENT MANAGEMENT #####
