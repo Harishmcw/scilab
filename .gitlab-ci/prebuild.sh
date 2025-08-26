@@ -44,6 +44,11 @@ fi
 
 echo "Scilab prerequirements for $ARCH in branch $BRANCH"
 
+if [ -z "$GIT_STRATEGY" ]; then
+    # When run in a CI job, use the directory mount in ram
+    cd /tmpfs
+fi
+
 INSTALLROOTDIR=$(pwd)/install
 INSTALLUSRDIR=$(pwd)/install/usr
 DOWNLOADDIR=$(pwd)/downloads
