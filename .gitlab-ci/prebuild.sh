@@ -560,7 +560,7 @@ cleanup_build_dir() {
     if [ "$CI" ]; then
         cd "$BUILDDIR"
         ls
-        rm -rf "$BUILDDIR/*"
+        rm -rvf "$BUILDDIR/*"
         ls
     fi
     exit 1
