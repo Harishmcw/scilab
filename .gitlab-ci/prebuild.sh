@@ -560,10 +560,9 @@ cleanup_build_dir() {
     if [ "$CI" ]; then
         cd "$BUILDDIR"
         ls
-        rm -rvf "$BUILDDIR/*"
+        rm -vfr "$BUILDDIR/*"
         ls
     fi
-    exit 1
 }
 
 build_openblas() {
