@@ -45,6 +45,8 @@ fi
 echo "Scilab prerequirements for $ARCH in branch $BRANCH"
 
 ARTIFACT_PATH=$(pwd)
+LOGDIR=$(pwd)/$SCI_VERSION_STRING
+
 if [ "$CI" ]; then
     # When run in a CI job, use the directory mount in ram
     echo "Use tmpfs ram directory"
@@ -55,7 +57,6 @@ INSTALLROOTDIR=$(pwd)/install
 INSTALLUSRDIR=$(pwd)/install/usr
 DOWNLOADDIR=$(pwd)/downloads
 BUILDDIR=$(pwd)/builds
-LOGDIR=$(pwd)/$SCI_VERSION_STRING
 
 echo
 echo "INSTALLROOTDIR = $INSTALLROOTDIR"
@@ -563,7 +564,6 @@ cleanup_build_dir() {
         ls $BUILDDIR/*
         rm -rf "$BUILDDIR/*"
     fi
-    exit 1
 }
 
 build_openblas() {
