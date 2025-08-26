@@ -563,6 +563,7 @@ cleanup_build_dir() {
         ls $BUILDDIR/*
         rm -rf "$BUILDDIR/*"
     fi
+    exit 1
 }
 
 build_openblas() {
