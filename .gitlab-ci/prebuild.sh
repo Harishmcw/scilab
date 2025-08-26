@@ -1335,7 +1335,8 @@ while [ $# -gt 0 ] && [ $EXIT_STATUS -eq 0 ]; do
             echo "Download prerequirements sources"
             download_dependencies > "$LOGDIR/prebuild_downloads.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_downloads.log"; EXIT_STATUS=1; shift)
             echo "Build prerequirements"
-            make_all > "$LOGDIR/prebuild_build_all.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_build_all.log"; EXIT_STATUS=1; shift)
+            make_all  || (tail --lines=100 "$LOGDIR/prebuild_build_all.log"; EXIT_STATUS=1; shift)
+            # make_all > "$LOGDIR/prebuild_build_all.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_build_all.log"; EXIT_STATUS=1; shift)
             echo "Create binary"
             make_binary_directory > "$LOGDIR/prebuild_binary.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_binary.log"; EXIT_STATUS=1; shift)
             echo "Make jar"
