@@ -557,6 +557,7 @@ make_archive() {
 ####################
 cleanup_build_dir() {
     if [ "$CI" ]; then
+        cd "$BUILDDIR"
         rm -rf "$BUILDDIR/*"
     fi
 }
