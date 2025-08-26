@@ -556,6 +556,11 @@ make_archive() {
 ####################
 ##### BUILDERS #####
 ####################
+cleanup_build_dir() {
+    if [ "$CI" ]; then
+        rm -rf "$BUILDDIR/*"
+    fi
+}
 
 build_openblas() {
     cd "$BUILDDIR" || return 1
@@ -576,6 +581,9 @@ build_openblas() {
     cp "$INSTALLUSRDIR/lib/libopenblas.so.$OPENBLAS_VERSION" "$INSTALLUSRDIR/lib/liblapack.so.3"
     patchelf --set-soname liblapack.so.3 "$INSTALLUSRDIR/lib/liblapack.so.3"
     ln -fs liblapack.so.3 "$INSTALLUSRDIR/lib/liblapack.so"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_openjdk() {
@@ -590,6 +598,9 @@ build_openjdk() {
     
     cp -a "jdk-$JDK_VERSION-jre" "$INSTALLROOTDIR/java/jdk-$JRE_VERSION-jre"
     ln -s "jdk-$JRE_VERSION-jre" "$INSTALLROOTDIR/java/jre"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_ant() {
@@ -605,6 +616,9 @@ build_ant() {
     # cleanup folder
     rm -rf "$INSTALLROOTDIR/java/ant/manual"
     rm "$INSTALLROOTDIR"/java/ant/lib/*.pom
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_arpack() {
@@ -625,6 +639,9 @@ build_arpack() {
         -G "Unix Makefiles"
     cmake --build . --parallel --config Release
     cp -a lib/libarpack.so* "$INSTALLUSRDIR/lib/"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_eigen() {
@@ -635,6 +652,9 @@ build_eigen() {
     cd eigen-$EIGEN_VERSION || return 1
     rm -fr "$INSTALLUSRDIR/include/Eigen"
     cp -a Eigen "$INSTALLUSRDIR/include/"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_hdf5() {
@@ -656,6 +676,9 @@ build_hdf5() {
 
     cp -a "$INSTALL_DIR"/lib/*.so* "$INSTALLUSRDIR/lib/"
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_fftw() {
@@ -671,6 +694,9 @@ build_fftw() {
 
     cp -a "$INSTALL_DIR"/lib/*.so* "$INSTALLUSRDIR/lib/"
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_zlib() {
@@ -693,6 +719,9 @@ build_zlib() {
     ln -sf libsciz.so.$ZLIB_VERSION libsciz.so.1
     ln -sf libsciz.so.1 libsciz.so
     patchelf --set-soname libsciz.so.1 libsciz.so.$ZLIB_VERSION
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_lzma() {
@@ -715,6 +744,9 @@ build_lzma() {
     ln -sf "libscilzma.so.$XZ_VERSION" libscilzma.so.1
     ln -sf libscilzma.so.1 libscilzma.so
     patchelf --set-soname libscilzma.so.1 "libscilzma.so.$XZ_VERSION"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_openssl() {
@@ -732,6 +764,9 @@ build_openssl() {
     cp -a "$INSTALL_DIR"/lib/libssl.so* "$INSTALLUSRDIR/lib/"
     cp -a "$INSTALL_DIR"/lib/libcrypto.so* "$INSTALLUSRDIR/lib/"
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 
@@ -761,6 +796,9 @@ build_tcl() {
     cp -a "$INSTALL_DIR"/lib/tcl* "$INSTALLUSRDIR/lib/"
     rm "$INSTALLUSRDIR/lib/tclConfig.sh"
     rm -rf "$INSTALLUSRDIR/tcl*/tzdata"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_tk() {
@@ -789,6 +827,9 @@ build_tk() {
     cp -a "$INSTALL_DIR"/lib/tk* "$INSTALLUSRDIR/lib/"
     rm "$INSTALLUSRDIR/lib/tkConfig.sh"
     rm -rf "$INSTALLUSRDIR/tk8.5/demos/"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_matio() {
@@ -807,6 +848,9 @@ build_matio() {
 
     cp -a "$INSTALL_DIR"/lib/*.so* "$INSTALLUSRDIR/lib/"
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_ncurses() {
@@ -829,6 +873,9 @@ build_ncurses() {
     ln -sf libscincurses.so.$NCURSES_VERSION libscincurses.so.6
     ln -sf libscincurses.so.6 libscincurses.so
     patchelf --set-soname libscincurses.so.6 "$INSTALLUSRDIR/lib/libscincurses.so.$NCURSES_VERSION"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_pcre2() {
@@ -849,6 +896,9 @@ build_pcre2() {
 
     cp -a build/*.so* "$INSTALLUSRDIR/lib/"
     cp -a build/pcre2.h "$INSTALLUSRDIR/include/"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_libxml2() {
@@ -876,6 +926,9 @@ build_libxml2() {
     ln -sf libscixml2.so.2 libscixml2.so
     ln -sf libscixml2.so.2 libxml2.so
     patchelf --set-soname libscixml2.so.2 libscixml2.so.$LIBXML2_VERSION
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_curl() {
@@ -910,6 +963,9 @@ build_curl() {
     ln -sf "libscicurl.so.4.8.0" libscicurl.so.4
     ln -sf libscicurl.so.4 libscicurl.so
     patchelf --set-soname libscicurl.so.4 "libscicurl.so.4.8.0"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_libarchive() {
@@ -936,6 +992,9 @@ build_libarchive() {
 
     cp -a "$INSTALL_DIR"/lib/*.so* "$INSTALLUSRDIR/lib/"
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_rapidjson() {
@@ -1071,6 +1130,9 @@ build_suitesparse() {
     ln -fs "libklu.so.${KLU_VERSION}" "libklu.so.${KLU_MAJOR_VERSION}"
     ln -fs "libumfpack.so.${UMFPACK_VERSION}" libumfpack.so
     ln -fs "libumfpack.so.${UMFPACK_VERSION}" "libumfpack.so.${UMFPACK_MAJOR_VERSION}"
+    
+    # cleanup
+    cleanup_build_dir
 }
 
 build_gluegen() {
@@ -1087,6 +1149,9 @@ build_gluegen() {
     cd "$BUILDDIR/gluegen-v$JOGL_VERSION" || return 1
     cp -a build/obj/libgluegen_rt.so "$INSTALLROOTDIR/lib/thirdparty"
     cp -a build/gluegen-rt.jar "$INSTALLROOTDIR/thirdparty"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_jogl() {
@@ -1102,6 +1167,9 @@ build_jogl() {
     cd "$BUILDDIR/jogl-v$JOGL_VERSION" || return 1
     cp -a -t "$INSTALLROOTDIR/lib/thirdparty" build/lib/libjogl_desktop.so build/lib/libnativewindow_awt.so build/lib/libnativewindow_drm.so build/lib/libnativewindow_x11.so build/lib/libnewt_drm.so build/lib/libnewt_head.so
     cp -a build/jar/jogl-all.jar "$INSTALLROOTDIR/thirdparty"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_jcef() {
@@ -1132,6 +1200,9 @@ build_jcef() {
     mkdir -p "$INSTALLROOTDIR/lib/thirdparty/jcef/"
     cp -a build/native/Release/* "$INSTALLROOTDIR/lib/thirdparty/jcef/"
     cp -a out/linux64/jcef.jar "$INSTALLROOTDIR/thirdparty/jcef-$JCEF_VERSION.jar"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 build_openxlsx() {
@@ -1159,6 +1230,9 @@ build_openxlsx() {
         -Wl,--no-whole-archive
 
     cp -a libOpenXLSX.so "$INSTALLUSRDIR/lib/"
+
+    # cleanup
+    cleanup_build_dir
 }
 
 # build_cppserver() {
