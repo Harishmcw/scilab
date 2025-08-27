@@ -16,14 +16,17 @@ REM Create log folder
 set LOG_PATH=%SCI_VERSION_STRING%
 if not exist %LOG_PATH% mkdir %LOG_PATH%
 
-REM setup build path in RAM
-set ARTIFACT_PATH=%cd%
-xcopy /Q /E /H "." "C:\tmpfs"
-cd C:\tmpfs
-
-REM checkout pre-requirements
+REM cleanup pre-requirements
 DEL /q prereq.zip
 set OVERRIDE_THIRDPARTY=0
+git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scilab/thirdparty scilab/tools > nul
+del /f /q /a scilab\svn-info.txt scilab\version.txt
+
+REM setup build path in RAM
+set ARTIFACT_PATH=%cd%
+mkdir C:\tmpfs\scilab
+xcopy /Q /E /H "scilab" "C:\tmpfs\scilab"
+cd C:\tmpfs
 
 REM custom build for this commit or tag
 move /Y prerequirements-%SCI_VERSION_STRING%-windows_x64.zip prereq.zip
@@ -54,8 +57,7 @@ IF NOT EXIST prereq.zip (
     unzip.exe -qt prereq.zip || DEL /q prereq.zip
     set OVERRIDE_THIRDPARTY=1
 )
-git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scilab/thirdparty scilab/tools > nul
-del /f /q /a scilab\svn-info.txt scilab\version.txt
+
 unzip -o prereq.zip -d scilab > %LOG_PATH%\build_prereq_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 goto end
 
@@ -122,8 +124,7 @@ IF %ERRORLEVEL% NEQ 0 goto end
 
 set EXIT_STATUS=0
 
+REM write here specific stuff to do before quit
 :end
-xcopy /E /H "..\%SCI_VERSION_STRING%\" "%ARTIFACT_PATH%\%SCI_VERSION_STRING%\log\"
-IF %ERRORLEVEL% NEQ 0 exit 1
 
 exit %EXIT_STATUS%

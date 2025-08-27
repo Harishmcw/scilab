@@ -22,15 +22,19 @@ echo ""
 LOG_PATH=$SCI_VERSION_STRING
 [ ! -d "$LOG_PATH" ] && mkdir "$LOG_PATH"
 
-# setup build path in RAM
-cp -r . /tmpfs
-cd /tmpfs
+# cleanup prereq
+git clean -fxd scilab/java scilab/lib scilab/thirdparty scilab/usr scilab/modules/tclsci/tcl
+rm -f scilab/svn-info.txt scilab/version.txt
 
 # checkout pre-requirements
 echo -e "\e[0Ksection_start:$(date +%s):prerequirements[collapsed=true]\r\e[0KGetting prerequirements"
 
 rm -f prereq.tar.xz
 OVERRIDE_THIRDPARTY=0
+
+# setup build path in RAM
+cp -r scilab /tmpfs
+cd /tmpfs/scilab
 
 # custom build for this commit or tag
 mv -f "prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" "prereq.tar.xz" || true
@@ -62,9 +66,7 @@ if [ ! -f "prereq.tar.xz" ]; then
 	OVERRIDE_THIRDPARTY=1
 fi
 
-# cleanup and extract
-git clean -fxd scilab/java scilab/lib scilab/thirdparty scilab/usr scilab/modules/tclsci/tcl
-rm -f scilab/svn-info.txt scilab/version.txt
+# extract prereq
 tar -xvf prereq.tar.xz -C scilab >"${LOG_PATH}/build_prereq_${CI_COMMIT_SHORT_SHA}.log" || exit 1
 # display svn revision
 cat scilab/svn-info.txt || cat scilab/version.txt || exit 1
@@ -88,7 +90,7 @@ sed -i \
  -e "s/SCI_VERSION_REVISION .*/SCI_VERSION_REVISION \"${CI_COMMIT_SHA}\"/" \
  -e "s/SCI_VERSION_TIMESTAMP .*/SCI_VERSION_TIMESTAMP ${SCI_VERSION_TIMESTAMP}/" \
  scilab/modules/core/includes/version.h.in
-echo SCIVERSION="${SCI_VERSION_STRING}" >scilab/Version.incl
+echo SCIVERSION="${SCI_VERSION_STRING}" > scilab/Version.incl
 
 # predefined env
 CCACHE_DIR="${CI_PROJECT_DIR}/ccache"
@@ -140,7 +142,7 @@ cp -a /usr/local/lib/libsci*  "/tmp/${SCI_VERSION_STRING}/lib/thirdparty/redist"
 sed -i "s#$(pwd)#\$SCILAB/../../#g" "/tmp/${SCI_VERSION_STRING}/share/scilab/etc/classpath.xml"
 
 # Update the rpath and ELF NEEDED
-cd "/tmp/${SCI_VERSION_STRING}/" || exit
+cd "/tmp/${SCI_VERSION_STRING}/" || exit 1
 export PATH="${CI_PROJECT_DIR}/scilab/usr/bin/:$PATH"
 
 # shellcheck disable=SC2016
@@ -151,7 +153,7 @@ find lib/scilab/*.so* -type f -exec patchelf \
 	--set-rpath '$ORIGIN:$ORIGIN/../thirdparty:$ORIGIN/../thirdparty/redist' \
 	{} \;
 
-cd "${CI_PROJECT_DIR}" || exit
+cd "${CI_PROJECT_DIR}" || exit 1
 
 echo -e "\e[0Ksection_end:$(date +%s):patch\r\e[0K"
 

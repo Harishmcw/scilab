@@ -1389,7 +1389,6 @@ done
 if [ "$CI" ]; then
     # copy files to be upload as artifact
     cp prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz $ARTIFACT_PATH
-    # cp -r $LOGDIR $ARTIFACT_PATH
 fi
 
 exit $EXIT_STATUS

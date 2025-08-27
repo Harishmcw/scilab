@@ -125,9 +125,6 @@ windows_intermediate:
           - time
           - ui_data
           - umfpack
-          - dynamic_link
-          - differential_equations
-          - optimization
 
 windows_advanced:
   extends: .windows_test
