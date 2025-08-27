@@ -239,8 +239,11 @@ make_all() {
     build_gluegen
     build_jogl
     build_jcef
-    # cleanup build dir here to keep the jdk
-    # available between java builds
+    cleanup_build_dir
+
+    # TCL/TK
+    build_tcl
+    build_tk
     cleanup_build_dir
 
     build_openblas && cleanup_build_dir
@@ -253,8 +256,6 @@ make_all() {
     build_libxml2 && cleanup_build_dir
     build_arpack && cleanup_build_dir
     build_suitesparse && cleanup_build_dir
-    build_tcl && cleanup_build_dir
-    build_tk && cleanup_build_dir
     build_matio && cleanup_build_dir
     build_openssl && cleanup_build_dir
     build_curl && cleanup_build_dir
