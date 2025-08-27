@@ -41,8 +41,9 @@ if [ "$CI" ]; then
 	# setup build path in RAM
 	cp -r scilab /tmpfs
 	cd /tmpfs
-	TMP_DIR=/tmpfs/tmp
-	mkdir ${TMP_DIR}
+	# need more RAM
+	# TMP_DIR=/tmpfs/tmp
+	# mkdir ${TMP_DIR}
 	echo -e "\e[0Ksection_end:$(date +%s):tmpfs\r\e[0K"
 fi
 
