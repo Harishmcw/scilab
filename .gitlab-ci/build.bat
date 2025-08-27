@@ -14,7 +14,7 @@ set EXIT_STATUS=1
 set ARTIFACT_PATH=%cd%
 
 REM Create log folder
-set LOG_PATH="%ARTIFACT_PATH%\%SCI_VERSION_STRING%"
+set LOG_PATH=%ARTIFACT_PATH%\%SCI_VERSION_STRING%
 if not exist %LOG_PATH% mkdir %LOG_PATH%
 
 REM cleanup pre-requirements
@@ -24,6 +24,12 @@ git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scil
 del /f /q /a scilab\svn-info.txt scilab\version.txt
 
 if "%CI%" NEQ "" (
+    REM remove installer and logs older than 3 days
+    forfiles /p "%CI_PROJECT_DIR%" /m scilab-.* /d -3 /c "cmd /c if @isdir==TRUE (rmdir /s /q  @path) else (del /q @path)"
+
+    REM removes pre-requirements archive older than 3 days
+    forfiles /p "%CI_PROJECT_DIR%" /m prerequirements-.* /d -3 /c "cmd /c del /q @path"
+
     REM setup build path in RAM
     mkdir C:\tmpfs\scilab
     xcopy /Q /E /H "scilab" "C:\tmpfs\scilab"

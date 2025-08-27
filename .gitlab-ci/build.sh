@@ -23,21 +23,27 @@ ARTIFACT_PATH=$(pwd)
 LOG_PATH=$ARTIFACT_PATH/$SCI_VERSION_STRING
 [ ! -d "$LOG_PATH" ] && mkdir "$LOG_PATH"
 
-# cleanup prereq
+# remove already installed prerequirement
 git clean -fxd scilab/java scilab/lib scilab/thirdparty scilab/usr scilab/modules/tclsci/tcl
 rm -f scilab/svn-info.txt scilab/version.txt
-
-# checkout pre-requirements
-echo -e "\e[0Ksection_start:$(date +%s):prerequirements[collapsed=true]\r\e[0KGetting prerequirements"
-
 rm -f prereq.tar.xz
 OVERRIDE_THIRDPARTY=0
 
 if [ "$CI" ]; then
+	echo -e "\e[0Ksection_start:$(date +%s):cleanup[collapsed=true]\r\e[0KCleaning $CI_PROJECT_DIR"
+	# Remove logs folder and scilab archive older than 3 days
+	find . -name "scilab-*" -mtime +3 -exec rm -rf {} + || true
+	# Remove prerequirements archive older than 3 days
+	find . -name "prerequirements-*" -mtime +3 -delete || true
+
+	echo -e "\e[0Ksection_start:$(date +%s):tmpfs[collapsed=true]\r\e[0KSetup tmpfs"
 	# setup build path in RAM
 	cp -r scilab /tmpfs
-	cd /tmpfs/scilab
+	cd /tmpfs
 fi
+
+# checkout pre-requirements
+echo -e "\e[0Ksection_start:$(date +%s):prerequirements[collapsed=true]\r\e[0KGetting prerequirements"
 
 # custom build for this commit or tag
 mv -f "${ARTIFACT_PATH}/prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" "prereq.tar.xz" || true
