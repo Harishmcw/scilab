@@ -19,7 +19,8 @@ echo "    SCI_VERSION_TIMESTAMP: $SCI_VERSION_TIMESTAMP"
 echo "    BRANCH:                $BRANCH"
 echo ""
 
-LOG_PATH=$SCI_VERSION_STRING
+ARTIFACT_PATH=$(pwd)
+LOG_PATH=$ARTIFACT_PATH/$SCI_VERSION_STRING
 [ ! -d "$LOG_PATH" ] && mkdir "$LOG_PATH"
 
 # cleanup prereq
@@ -32,15 +33,17 @@ echo -e "\e[0Ksection_start:$(date +%s):prerequirements[collapsed=true]\r\e[0KGe
 rm -f prereq.tar.xz
 OVERRIDE_THIRDPARTY=0
 
-# setup build path in RAM
-cp -r scilab /tmpfs
-cd /tmpfs/scilab
+if [ "$CI" ]; then
+	# setup build path in RAM
+	cp -r scilab /tmpfs
+	cd /tmpfs/scilab
+fi
 
 # custom build for this commit or tag
-mv -f "prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" "prereq.tar.xz" || true
+mv -f "${ARTIFACT_PATH}/prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" "prereq.tar.xz" || true
 if [ ! -f "prereq.tar.xz" ]; then
 	# custom build for this branch
-	cp -a "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" "prereq.tar.xz" || true
+	cp -a "${ARTIFACT_PATH}/prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" "prereq.tar.xz" || true
 fi
 if [ ! -f "prereq.tar.xz" ]; then
 	# download prebuild for the MR branch
@@ -163,6 +166,11 @@ XZ_OPT="-9T0" && [ "${CI_PIPELINE_SOURCE}" = "merge_request_event" ] && XZ_OPT="
 export XZ_OPT
 tar -cJf "${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" -C "/tmp" "${SCI_VERSION_STRING}"
 echo -e "\e[0Ksection_end:$(date +%s):package\r\e[0K"
+
+if [ "$CI" ]; then
+    # copy files to be upload as artifact
+    cp "${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" $ARTIFACT_PATH
+fi
 
 # error if artifact does not exist
 du -h "${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz"

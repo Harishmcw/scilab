@@ -11,9 +11,10 @@ call "%VS2022INSTALLDIR%\Common7\Tools\VsDevCmd.bat"
 echo on
 
 set EXIT_STATUS=1
+set ARTIFACT_PATH=%cd%
 
 REM Create log folder
-set LOG_PATH=%SCI_VERSION_STRING%
+set LOG_PATH="%ARTIFACT_PATH%\%SCI_VERSION_STRING%"
 if not exist %LOG_PATH% mkdir %LOG_PATH%
 
 REM cleanup pre-requirements
@@ -22,17 +23,18 @@ set OVERRIDE_THIRDPARTY=0
 git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scilab/thirdparty scilab/tools > nul
 del /f /q /a scilab\svn-info.txt scilab\version.txt
 
-REM setup build path in RAM
-set ARTIFACT_PATH=%cd%
-mkdir C:\tmpfs\scilab
-xcopy /Q /E /H "scilab" "C:\tmpfs\scilab"
-cd C:\tmpfs
+if "%CI%" NEQ "" (
+    REM setup build path in RAM
+    mkdir C:\tmpfs\scilab
+    xcopy /Q /E /H "scilab" "C:\tmpfs\scilab"
+    cd C:\tmpfs
+)
 
 REM custom build for this commit or tag
-move /Y prerequirements-%SCI_VERSION_STRING%-windows_x64.zip prereq.zip
+move /Y "%ARTIFACT_PATH%\prerequirements-%SCI_VERSION_STRING%-windows_x64.zip" prereq.zip
 IF NOT EXIST prereq.zip (
     REM custom build for this branch
-    copy -a "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" "prereq.tar.xz"
+    copy -a "%ARTIFACT_PATH%\prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" "prereq.tar.xz"
 )
 IF NOT EXIST prereq.zip (
     REM download prebuild for the MR branch
