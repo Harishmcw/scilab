@@ -8,7 +8,7 @@ set LOG_PATH=%SCI_VERSION_STRING%\%ARCH%-windows
 REM Create log folder
 if not exist %LOG_PATH% mkdir %LOG_PATH%
 
-tar -xf "%SCI_VERSION_STRING%.bin.%ARCH%.zip" -C "%INSTALL_DIR%"
+7z.exe x "%SCI_VERSION_STRING%.bin.%ARCH%.zip" -o "%INSTALL_DIR%" -y
 @REM call "%SCI_VERSION_STRING%.bin.%ARCH%.exe" ^
 @REM   /TASKS=!desktopicon,!AssociateSCESCI,!AssociateTSTDEM,!AssociateSCICOS,!AssociateSOD ^
 @REM   /NOICONS /SUPPRESSMSGBOXES /SILENT /SP- ^
