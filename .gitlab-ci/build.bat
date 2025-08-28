@@ -139,7 +139,7 @@ if errorlevel 1 (
   goto end
 )
 
-tar -a -c -f "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.zip" "%INSTALL_DIR%"
+7z.exe a -tzip -mx=5 "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.zip" "%INSTALL_DIR%\*"
 
 REM artifact and persistant files
 move ".\Output\%SCI_VERSION_STRING%_%ARCH%.exe" "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.exe"

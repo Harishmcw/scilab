@@ -16,7 +16,7 @@ RUN tar -C C:\unxutils\ -xf C:\unxutils\UnxUpdates.zip
 RUN del /q C:\unxutils\UnxUpdates.zip
 
 # Download and install OpenJDK
-RUN curl -SL --output OpenJDK.msi https://github.com/AdoptOpenJDK/semeru17-binaries/releases/download/jdk-17.0.4.1%2B1_openj9-0.33.1/ibm-semeru-open-jdk_x64_windows_17.0.4.1_1_openj9-0.33.1.msi & `
+RUN curl -SL --output OpenJDK.msi https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.16%2B8/OpenJDK17U-jdk_x64_windows_hotspot_17.0.16_8.msi & `
     msiexec /i OpenJDK.msi /q ADDLOCAL=FeatureMain,FeatureEnvironment,FeatureJavaHome & `
     del /q OpenJDK.msi
 
@@ -51,6 +51,11 @@ ADD https://registrationcenter-download.intel.com/akdlm/IRC_NAS/410e660d-02c0-48
 RUN start /w intel-fortran-essentials-2025.2.1.6_offline.exe -a --silent --eula accept
 RUN del /q intel-fortran-essentials-2025.2.1.6_offline.exe
 
+# Install 7-Zip
+ADD https://www.7-zip.org/a/7z2301-x64.exe 7z-installer.exe
+RUN start /w 7z-installer.exe /S & `
+    del /q 7z-installer.exe
+
 # Create Windows user in the container
 RUN net user /add scilab
 # Set it for subsequent commands
@@ -66,6 +71,7 @@ RUN setx path "C:\unxutils;%PATH%"
 RUN setx path "C:\Program Files\git\bin;%PATH%"
 RUN setx path "C:\Program Files (x86)\GnuWin32\bin;%PATH%"
 RUN setx path "C:\Program Files\Git\mingw64\bin;%PATH%"
+RUN setx path "C:\Program Files\7-Zip;%PATH%"
 RUN setx VS2022INSTALLDIR "C:\Program Files\Microsoft Visual Studio\2022\Community"
 
 ENTRYPOINT ["powershell"]
