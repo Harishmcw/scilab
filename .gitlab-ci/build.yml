@@ -18,6 +18,7 @@
     paths:
       - $SCI_VERSION_STRING
       - $SCI_VERSION_STRING.bin.$ARCH.exe
+      - $SCI_VERSION_STRING.bin.$ARCH.zip
     when: always
 # build an MR version
 windows_build_mr:

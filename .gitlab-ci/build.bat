@@ -20,7 +20,7 @@ if not exist %LOG_PATH% mkdir %LOG_PATH%
 REM cleanup pre-requirements
 DEL /q prereq.zip
 set OVERRIDE_THIRDPARTY=0
-git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scilab/thirdparty scilab/tools > nul
+REM git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scilab/thirdparty scilab/tools > nul
 del /f /q /a scilab\svn-info.txt scilab\version.txt
 
 if "%CI%" NEQ "" (
@@ -125,6 +125,21 @@ set ISS_MR=0
 if "%CI_PIPELINE_SOURCE%" == "merge_request_event" set ISS_MR=1
 "C:\Program Files (x86)\Inno Setup 6\iscc.exe" Scilab.iss /DMR=%ISS_MR% >> %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
+
+REM install and zip
+set INSTALL_DIR="C:\tmpfs\scilab"
+call ".\Output\%SCI_VERSION_STRING%.bin.%ARCH%.exe" ^
+  /TASKS=!desktopicon,!AssociateSCESCI,!AssociateTSTDEM,!AssociateSCICOS,!AssociateSOD ^
+  /NOICONS /SUPPRESSMSGBOXES /SILENT /SP- ^
+  /LOG="%LOG_PATH%\test_iss_install_%CI_COMMIT_SHORT_SHA%.log" ^
+  /DIR="%INSTALL_DIR%"
+
+if errorlevel 1 (
+  echo "Scilab Installation failed"
+  goto end
+)
+
+tar -a -c -f "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.zip" "%INSTALL_DIR%"
 
 REM artifact and persistant files
 move ".\Output\%SCI_VERSION_STRING%_%ARCH%.exe" "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.exe"

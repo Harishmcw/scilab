@@ -8,17 +8,17 @@ set LOG_PATH=%SCI_VERSION_STRING%\%ARCH%-windows
 REM Create log folder
 if not exist %LOG_PATH% mkdir %LOG_PATH%
 
-call "%SCI_VERSION_STRING%.bin.%ARCH%.exe" ^
-  /TASKS=!desktopicon,!AssociateSCESCI,!AssociateTSTDEM,!AssociateSCICOS,!AssociateSOD ^
-  /NOICONS /SUPPRESSMSGBOXES /SILENT /SP- ^
-  /LOG="%LOG_PATH%\test_iss_install_%CI_COMMIT_SHORT_SHA%.log" ^
-  /DIR="%INSTALL_DIR%"
+tar -xf "%SCI_VERSION_STRING%.bin.%ARCH%.zip" -C "%INSTALL_DIR%"
+@REM call "%SCI_VERSION_STRING%.bin.%ARCH%.exe" ^
+@REM   /TASKS=!desktopicon,!AssociateSCESCI,!AssociateTSTDEM,!AssociateSCICOS,!AssociateSOD ^
+@REM   /NOICONS /SUPPRESSMSGBOXES /SILENT /SP- ^
+@REM   /LOG="%LOG_PATH%\test_iss_install_%CI_COMMIT_SHORT_SHA%.log" ^
+@REM   /DIR="%INSTALL_DIR%"
 
-if errorlevel 1 (
-  echo "Scilab Installation failed"
-  exit 1
-)
-:installed
+@REM if errorlevel 1 (
+@REM   echo "Scilab Installation failed"
+@REM   exit 1
+@REM )
 
 
 @echo on
