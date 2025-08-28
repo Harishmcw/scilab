@@ -20,7 +20,7 @@ if not exist %LOG_PATH% mkdir %LOG_PATH%
 REM cleanup pre-requirements
 DEL /q prereq.zip
 set OVERRIDE_THIRDPARTY=0
-REM git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scilab/thirdparty scilab/tools > nul
+git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scilab/thirdparty scilab/tools > nul
 del /f /q /a scilab\svn-info.txt scilab\version.txt
 
 if "%CI%" NEQ "" (
@@ -138,8 +138,6 @@ if errorlevel 1 (
   echo "Scilab Installation failed"
   goto end
 )
-
-7z.exe a -tzip -mx=5 "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.zip" "%INSTALL_DIR%\*"
 
 REM artifact and persistant files
 move ".\Output\%SCI_VERSION_STRING%_%ARCH%.exe" "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.exe"
