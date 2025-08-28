@@ -28,12 +28,12 @@ builder_linux:
     # rebuild on demand
     - changes:
         paths: &DOCKER_CHANGES
-          #- .gitlab-ci.yml
-          #- .gitlab-ci/docker_setup.yml
+          - .gitlab-ci.yml
+          - .gitlab-ci/docker_setup.yml
           - .gitlab-ci/docker_setup.sh
-          #- .gitlab-ci/Dockerfile.linux
-          #- .gitlab-ci/Dockerfile.linux.prebuild
-          #- .gitlab-ci/linux-images/Dockerfile*
+          - .gitlab-ci/Dockerfile.linux
+          - .gitlab-ci/Dockerfile.linux.prebuild
+          - .gitlab-ci/linux-images/Dockerfile*
       allow_failure: true
 
 prebuild_linux:

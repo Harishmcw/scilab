@@ -234,35 +234,36 @@ download_dependencies() {
 
 make_all() {
     # build java
-    build_openjdk
-    build_ant
-    build_gluegen
-    build_jogl
-    build_jcef
-    cleanup_build_dir
+    build_openjdk && \
+    build_ant && \
+    build_gluegen && \
+    build_jogl && \
+    build_jcef && \
+    cleanup_build_dir && \
 
     # TCL/TK
-    build_tcl
-    build_tk
-    cleanup_build_dir
+    build_tcl && \
+    build_tk && \
+    cleanup_build_dir && \
 
-    build_openblas && cleanup_build_dir
-    build_eigen && cleanup_build_dir
-    build_zlib && cleanup_build_dir
-    build_lzma && cleanup_build_dir
-    build_hdf5 && cleanup_build_dir
-    build_pcre2 && cleanup_build_dir
-    build_fftw && cleanup_build_dir
-    build_libxml2 && cleanup_build_dir
-    build_arpack && cleanup_build_dir
-    build_suitesparse && cleanup_build_dir
-    build_matio && cleanup_build_dir
-    build_openssl && cleanup_build_dir
-    build_curl && cleanup_build_dir
-    build_ncurses && cleanup_build_dir
-    build_openxlsx && cleanup_build_dir
-    build_libarchive && cleanup_build_dir
-    build_rapidjson && cleanup_build_dir
+    build_openblas && cleanup_build_dir && \
+    build_eigen && cleanup_build_dir && \
+    build_zlib && cleanup_build_dir && \
+    build_lzma && cleanup_build_dir && \
+    build_hdf5 && cleanup_build_dir && \
+    build_pcre2 && cleanup_build_dir && \
+    build_fftw && cleanup_build_dir && \
+    build_libxml2 && cleanup_build_dir && \
+    build_arpack && cleanup_build_dir && \
+    build_suitesparse && cleanup_build_dir && \
+    build_matio && cleanup_build_dir && \
+    build_openssl && cleanup_build_dir && \
+    build_curl && cleanup_build_dir && \
+    build_ncurses && cleanup_build_dir && \
+    build_openxlsx && cleanup_build_dir && \
+    build_libarchive && cleanup_build_dir && \
+    build_rapidjson && cleanup_build_dir \
+    || return 1
     # build_cppserver
 }
 
