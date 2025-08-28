@@ -128,7 +128,7 @@ IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%
 
 REM install and zip
 set INSTALL_DIR="C:\tmpfs\scilab"
-call Output\%SCI_VERSION_STRING%.bin.%ARCH%.exe ^
+call Output\%SCI_VERSION_STRING%_%ARCH%.exe ^
   /TASKS=!desktopicon,!AssociateSCESCI,!AssociateTSTDEM,!AssociateSCICOS,!AssociateSOD ^
   /NOICONS /SUPPRESSMSGBOXES /SILENT /SP- ^
   /LOG="%LOG_PATH%\test_iss_install_%CI_COMMIT_SHORT_SHA%.log" ^
