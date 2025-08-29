@@ -167,8 +167,8 @@ REM Function used to display section in gitlab logs
     set "COLLAPSED=%~3"
     if /i "!COLLAPSED!"=="true" (set "COL=true") else (set "COL=false")
     call :Epoch
-    echo [0Ksection_start:!TS!:!NAME![collapsed=!COL!]
-    echo [0K!TITLE!
+    echo [0Ksection_start:!TS!:!NAME![collapsed=!COL!]
+    echo [0K!TITLE!
     @echo on
     @exit /b
 
@@ -176,7 +176,7 @@ REM Function used to display section in gitlab logs
     @echo off
     set "NAME=%~1"
     call :Epoch
-    echo [0Ksection_end:!TS!:!NAME!
-    echo [0K
+    echo [0Ksection_end:!TS!:!NAME!
+    echo [0K
     @echo on
     @exit /b

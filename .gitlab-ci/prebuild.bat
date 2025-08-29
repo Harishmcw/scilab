@@ -1,6 +1,34 @@
-﻿echo section_start:1756461381:testing_gitlab
-echo [0K[0K[36;1mtesting gitlab section[0;m[0;m
-echo section_end:1756461392:testing_gitlab
+﻿StartSection test_section "testing section" true
+EndSection test_section
+
+REM Function used to display section in gitlab logs
+:Epoch
+  set "tmp=%TEMP%\_epoch%RANDOM%.js"
+  > "%tmp%" echo WScript.Echo(Math.floor(new Date().getTime()/1000));
+  for /f %%T in ('cscript //nologo "%tmp%"') do set "TS=%%T"
+  del "%tmp%"
+  exit /b
+
+:StartSection
+    @echo off
+    set "NAME=%~1"
+    set "TITLE=%~2"
+    set "COLLAPSED=%~3"
+    if /i "!COLLAPSED!"=="true" (set "COL=true") else (set "COL=false")
+    call :Epoch
+    echo [0Ksection_start:!TS!:!NAME![collapsed=!COL!]
+    echo [0K!TITLE!
+    @echo on
+    @exit /b
+
+:EndSection
+    @echo off
+    set "NAME=%~1"
+    call :Epoch
+    echo [0Ksection_end:!TS!:!NAME!
+    echo [0K
+    @echo on
+    @exit /b
 
 exit 1
 
