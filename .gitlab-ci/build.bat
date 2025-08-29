@@ -5,8 +5,6 @@ REM
 REM Builder script for building Scilab on Windows
 REM
 REM NOTE: log all commands to log files to avoid hitting Gitlab log limit
-@echo off
-setlocal EnableExtensions EnableDelayedExpansion
 
 REM set Visual Studio environment
 call "%VS2022INSTALLDIR%\Common7\Tools\VsDevCmd.bat"
@@ -26,24 +24,18 @@ git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scil
 del /f /q /a scilab\svn-info.txt scilab\version.txt
 
 if "%CI%" NEQ "" (
-    call :StartSection "cleanup" "Cleanup git repository" true
     REM remove installer and logs older than 3 days
     forfiles /p "%CI_PROJECT_DIR%" /m scilab-.* /d -3 /c "cmd /c if @isdir==TRUE (rmdir /s /q  @path) else (del /q @path)"
 
     REM removes pre-requirements archive older than 3 days
     forfiles /p "%CI_PROJECT_DIR%" /m prerequirements-.* /d -3 /c "cmd /c del /q @path"
-    call :EndSection "cleanup"
 
     REM setup build path in RAM
-    call :StartSection "tmpfs" "Setup tmpfs" true
     mkdir C:\tmpfs\scilab
     xcopy /Q /E /H "scilab" "C:\tmpfs\scilab"
     cd C:\tmpfs
-    call :EndSection "tmpfs"
 )
 
-
-call :StartSection "prerequirements" "Get prerequirements" true
 REM custom build for this commit or tag
 move /Y "%ARTIFACT_PATH%\prerequirements-%SCI_VERSION_STRING%-windows_x64.zip" prereq.zip
 IF NOT EXIST prereq.zip (
@@ -91,7 +83,6 @@ IF EXIST thirdparty.zip (
     mkdir scilab\thirdparty\
     unzip.exe -o thirdparty.zip -d scilab\thirdparty\
 )
-call :EndSection "prerequirements"
 
 REM Define environment variables if not defined
 IF "%SCILAB_JDK64%"=="" set SCILAB_JDK64=%JAVA_HOME%
@@ -114,23 +105,18 @@ if exist modules\core\includes\version.h sed -i ^
 echo SCIVERSION=%SCI_VERSION_STRING% >Version.incl
 
 REM build with Visual Studio and Intel compilers
-call :StartSection "build" "Build Scilab" true
 devenv Scilab.sln /build "Release|x64" /project dumpexts > %LOG_PATH%\build_dumpexts_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_dumpexts_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
 devenv Scilab.sln /build "Release|x64" > %LOG_PATH%\build_sln_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_sln_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
-call :EndSection "build"
-call :StartSection "help" "Build help" true
 devenv Scilab.sln /build "Release|x64" /project buildhelp > %LOG_PATH%\build_help_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_help_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
 devenv Scilab.sln /build "Release|x64" /project buildDoc > %LOG_PATH%\build_doc_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_doc_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
 devenv Scilab.sln /build "Release|x64" /project buildjavadoc > %LOG_PATH%\build_javadoc_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_javadoc_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
-call :EndSection "help"
 
 REM Package with Inno Setup 6
-call :StartSection "installer" "build installer" true
 if exist "Scilab.iss" del /f "Scilab.iss"
 bin\WScilex-cli.exe -nb -f "tools\innosetup\Create_ISS.sce" > %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
@@ -139,7 +125,6 @@ set ISS_MR=0
 if "%CI_PIPELINE_SOURCE%" == "merge_request_event" set ISS_MR=1
 "C:\Program Files (x86)\Inno Setup 6\iscc.exe" Scilab.iss /DMR=%ISS_MR% >> %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
-call :EndSection "installer"
 
 REM artifact and persistant files
 move ".\Output\%SCI_VERSION_STRING%_%ARCH%.exe" "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.exe"
@@ -151,32 +136,3 @@ REM write here specific stuff to do before quit
 :end
 
 exit %EXIT_STATUS%
-
-REM Function used to display section in gitlab logs
-:Epoch
-  set "tmp=%TEMP%\_epoch%RANDOM%.js"
-  > "%tmp%" echo WScript.Echo(Math.floor(new Date().getTime()/1000));
-  for /f %%T in ('cscript //nologo "%tmp%"') do set "TS=%%T"
-  del "%tmp%"
-  exit /b
-
-:StartSection
-    @echo off
-    set "NAME=%~1"
-    set "TITLE=%~2"
-    set "COLLAPSED=%~3"
-    if /i "!COLLAPSED!"=="true" (set "COL=true") else (set "COL=false")
-    call :Epoch
-    echo [0Ksection_start:!TS!:!NAME![collapsed=!COL!]
-    echo [0K!TITLE!
-    @echo on
-    @exit /b
-
-:EndSection
-    @echo off
-    set "NAME=%~1"
-    call :Epoch
-    echo [0Ksection_end:!TS!:!NAME!
-    echo [0K
-    @echo on
-    @exit /b
