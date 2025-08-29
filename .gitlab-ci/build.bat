@@ -8,9 +8,6 @@ REM NOTE: log all commands to log files to avoid hitting Gitlab log limit
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 
-REM ESC ANSI sequences
-for /F "delims=" %%A in ('"prompt $E & for %%B in (1) do rem"') do set "ESC=%%A"
-
 REM set Visual Studio environment
 call "%VS2022INSTALLDIR%\Common7\Tools\VsDevCmd.bat"
 @echo on
@@ -164,18 +161,22 @@ REM Function used to display section in gitlab logs
   exit /b
 
 :StartSection
-  set "NAME=%~1"
-  set "TITLE=%~2"
-  set "COLLAPSED=%~3"
-  if /i "!COLLAPSED!"=="true" (set "COL=true") else (set "COL=false")
-  call :Epoch
-  echo !ESC![0Ksection_start:!TS!:!NAME![collapsed=!COL!]
-  echo !ESC![0K!TITLE!
-  exit /b
+    @echo off
+    set "NAME=%~1"
+    set "TITLE=%~2"
+    set "COLLAPSED=%~3"
+    if /i "!COLLAPSED!"=="true" (set "COL=true") else (set "COL=false")
+    call :Epoch
+    echo [0Ksection_start:!TS!:!NAME![collapsed=!COL!]
+    echo [0K!TITLE!
+    @echo on
+    @exit /b
 
 :EndSection
-  set "NAME=%~1"
-  call :Epoch
-  echo !ESC![0Ksection_end:!TS!:!NAME!
-  echo !ESC![0K
-  exit /b
+    @echo off
+    set "NAME=%~1"
+    call :Epoch
+    echo [0Ksection_end:!TS!:!NAME!
+    echo [0K
+    @echo on
+    @exit /b
