@@ -1,4 +1,11 @@
-﻿@echo off
+﻿section_start:1756461381:testing_gitlab
+echo [0K[0K[36;1mtesting gitlab section[0;m[0;m
+echo section_end:1756461392:testing_gitlab
+
+exit 1
+
+
+@echo off
 
 set ARCH=x64
 set LOGDIR="%SCI_VERSION_STRING%"
