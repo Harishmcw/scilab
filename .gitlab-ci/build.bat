@@ -6,6 +6,7 @@ REM Builder script for building Scilab on Windows
 REM
 REM NOTE: log all commands to log files to avoid hitting Gitlab log limit
 
+@echo off
 REM Function used to display section in gitlab logs
 :GitLabSection
 setlocal
@@ -14,7 +15,7 @@ set "SECTION_TITLE=%~2"
 set "COLLAPSED=%~3"
 powershell -Command "$esc = [char]27; $timestamp = (Get-Date -UFormat '%%s'); Write-Host -NoNewline ($esc + '[0Ksection_%SECTION_NAME%:' + $timestamp + ':%SECTION_TITLE%[collapsed=%COLLAPSED%]' + \"`r\" + $esc + '[0K%SECTION_TITLE%')"
 endlocal
-goto :eof
+exit /b
 
 REM set Visual Studio environment
 call "%VS2022INSTALLDIR%\Common7\Tools\VsDevCmd.bat"
