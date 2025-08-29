@@ -6,20 +6,9 @@ REM Builder script for building Scilab on Windows
 REM
 REM NOTE: log all commands to log files to avoid hitting Gitlab log limit
 
-@echo off
-REM Function used to display section in gitlab logs
-:GitLabSection
-setlocal
-set "SECTION_NAME=%~1"
-set "SECTION_TITLE=%~2"
-set "COLLAPSED=%~3"
-powershell -Command "$esc = [char]27; $timestamp = (Get-Date -UFormat '%%s'); Write-Host -NoNewline ($esc + '[0Ksection_%SECTION_NAME%:' + $timestamp + ':%SECTION_TITLE%[collapsed=%COLLAPSED%]' + \"`r\" + $esc + '[0K%SECTION_TITLE%')"
-endlocal
-exit /b
-
 REM set Visual Studio environment
 call "%VS2022INSTALLDIR%\Common7\Tools\VsDevCmd.bat"
-echo on
+@echo on
 
 set EXIT_STATUS=1
 set ARTIFACT_PATH=%cd%
@@ -160,3 +149,15 @@ REM write here specific stuff to do before quit
 :end
 
 exit %EXIT_STATUS%
+
+REM Function used to display section in gitlab logs
+:GitLabSection
+@echo off
+@setlocal
+set "SECTION_NAME=%~1"
+set "SECTION_TITLE=%~2"
+set "COLLAPSED=%~3"
+@powershell -Command "$esc = [char]27; $timestamp = (Get-Date -UFormat '%%s'); Write-Host -NoNewline ($esc + '[0Ksection_%SECTION_NAME%:' + $timestamp + ':%SECTION_TITLE%[collapsed=%COLLAPSED%]' + \"`r\" + $esc + '[0K%SECTION_TITLE%')"
+@endlocal
+@echo on
+@exit /b 0
