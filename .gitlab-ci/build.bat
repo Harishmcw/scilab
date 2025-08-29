@@ -158,5 +158,6 @@ set "SECTION_NAME=%~1"
 set "SECTION_TITLE=%~2"
 set "COLLAPSED=%~3"
 powershell -Command "$esc = [char]27; $timestamp = (Get-Date -UFormat '%%s'); Write-Host -NoNewline ($esc + '[0Ksection_%SECTION_NAME%:' + $timestamp + ':%SECTION_TITLE%[collapsed=%COLLAPSED%]' + \"`r\" + $esc + '[0K%SECTION_TITLE%')"
+@echo on
 @endlocal
 exit /b 0

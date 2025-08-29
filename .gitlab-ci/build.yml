@@ -13,7 +13,7 @@
   stage: build
   tags: [x64_windows, scilab, docker, build]
   script:
-    - cmd /C "call .gitlab-ci\build.bat"
+    - .gitlab-ci\build.bat
   artifacts:
     paths:
       - $SCI_VERSION_STRING
