@@ -24,19 +24,30 @@ git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scil
 del /f /q /a scilab\svn-info.txt scilab\version.txt
 
 if "%CI%" NEQ "" (
+    REM CI log section cleanup
+    powershell -Command "Write-Host (`e[0Ksection_start:$((Get-Date -UFormat %%s)):cleanup[collapsed=true]`r`e[0K0KCleaning %CI_PROJECT_DIR%)"
+
     REM remove installer and logs older than 3 days
     forfiles /p "%CI_PROJECT_DIR%" /m scilab-.* /d -3 /c "cmd /c if @isdir==TRUE (rmdir /s /q  @path) else (del /q @path)"
 
     REM removes pre-requirements archive older than 3 days
     forfiles /p "%CI_PROJECT_DIR%" /m prerequirements-.* /d -3 /c "cmd /c del /q @path"
+    powershell -Command "Write-Host (`e[0Ksection_stop:$((Get-Date -UFormat %%s)):cleanup[collapsed=true]`r`e[0K0K)"
+
+    REM CI log section tmpfs
+    powershell -Command "Write-Host (`e[0Ksection_start:$((Get-Date -UFormat %%s)):tmpfs[collapsed=true]`r`e[0K0KSetup tmpfs)"
 
     REM setup build path in RAM
     mkdir C:\tmpfs\scilab
     xcopy /Q /E /H "scilab" "C:\tmpfs\scilab"
     cd C:\tmpfs
+    powershell -Command "Write-Host (`e[0Ksection_stop:$((Get-Date -UFormat %%s)):tmpfs[collapsed=true]`r`e[0K0K)"
+
 )
 
 REM custom build for this commit or tag
+powershell -Command "Write-Host (`e[0Ksection_start:$((Get-Date -UFormat %%s)):prerequirements[collapsed=true]`r`e[0K0KGetting prerequirements)"
+
 move /Y "%ARTIFACT_PATH%\prerequirements-%SCI_VERSION_STRING%-windows_x64.zip" prereq.zip
 IF NOT EXIST prereq.zip (
     REM custom build for this branch
@@ -83,6 +94,7 @@ IF EXIST thirdparty.zip (
     mkdir scilab\thirdparty\
     unzip.exe -o thirdparty.zip -d scilab\thirdparty\
 )
+powershell -Command "Write-Host (`e[0Ksection_stop:$((Get-Date -UFormat %%s)):prerequirements[collapsed=true]`r`e[0K0K)"
 
 REM Define environment variables if not defined
 IF "%SCILAB_JDK64%"=="" set SCILAB_JDK64=%JAVA_HOME%
@@ -105,18 +117,23 @@ if exist modules\core\includes\version.h sed -i ^
 echo SCIVERSION=%SCI_VERSION_STRING% >Version.incl
 
 REM build with Visual Studio and Intel compilers
+powershell -Command "Write-Host (`e[0Ksection_start:$((Get-Date -UFormat %%s)):build[collapsed=true]`r`e[0K0KBuild Scilab)"
 devenv Scilab.sln /build "Release|x64" /project dumpexts > %LOG_PATH%\build_dumpexts_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_dumpexts_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
 devenv Scilab.sln /build "Release|x64" > %LOG_PATH%\build_sln_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_sln_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
+powershell -Command "Write-Host (`e[0Ksection_stop:$((Get-Date -UFormat %%s)):build[collapsed=true]`r`e[0K0K)"
+powershell -Command "Write-Host (`e[0Ksection_start:$((Get-Date -UFormat %%s)):help[collapsed=true]`r`e[0K0KBuild Help)"
 devenv Scilab.sln /build "Release|x64" /project buildhelp > %LOG_PATH%\build_help_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_help_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
 devenv Scilab.sln /build "Release|x64" /project buildDoc > %LOG_PATH%\build_doc_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_doc_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
 devenv Scilab.sln /build "Release|x64" /project buildjavadoc > %LOG_PATH%\build_javadoc_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_javadoc_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
+powershell -Command "Write-Host (`e[0Ksection_stop:$((Get-Date -UFormat %%s)):help[collapsed=true]`r`e[0K0K)"
 
 REM Package with Inno Setup 6
+powershell -Command "Write-Host (`e[0Ksection_start:$((Get-Date -UFormat %%s)):installer[collapsed=true]`r`e[0K0KInstaller)"
 if exist "Scilab.iss" del /f "Scilab.iss"
 bin\WScilex-cli.exe -nb -f "tools\innosetup\Create_ISS.sce" > %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
@@ -125,19 +142,7 @@ set ISS_MR=0
 if "%CI_PIPELINE_SOURCE%" == "merge_request_event" set ISS_MR=1
 "C:\Program Files (x86)\Inno Setup 6\iscc.exe" Scilab.iss /DMR=%ISS_MR% >> %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log
 IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
-
-REM install and zip
-set INSTALL_DIR="C:\tmpfs\scilab"
-call Output\%SCI_VERSION_STRING%_%ARCH%.exe ^
-  /TASKS=!desktopicon,!AssociateSCESCI,!AssociateTSTDEM,!AssociateSCICOS,!AssociateSOD ^
-  /NOICONS /SUPPRESSMSGBOXES /SILENT /SP- ^
-  /LOG="%LOG_PATH%\test_iss_install_%CI_COMMIT_SHORT_SHA%.log" ^
-  /DIR="%INSTALL_DIR%"
-
-if errorlevel 1 (
-  echo "Scilab Installation failed"
-  goto end
-)
+powershell -Command "Write-Host (`e[0Ksection_stop:$((Get-Date -UFormat %%s)):build[collapsed=true]`r`e[0K0K)"
 
 REM artifact and persistant files
 move ".\Output\%SCI_VERSION_STRING%_%ARCH%.exe" "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.exe"
