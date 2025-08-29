@@ -1,5 +1,6 @@
-﻿StartSection test_section "testing section" true
-EndSection test_section
+﻿call :StartSection test_section "testing section" true
+echo testing blablabla
+call :EndSection test_section
 
 REM Function used to display section in gitlab logs
 :Epoch
