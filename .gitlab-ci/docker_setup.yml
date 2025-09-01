@@ -31,7 +31,8 @@ builder_linux:
           - .gitlab-ci.yml
           - .gitlab-ci/docker_setup.yml
           - .gitlab-ci/docker_setup.sh
-          - .gitlab-ci/Dockerfile*
+          - .gitlab-ci/Dockerfile.linux
+          - .gitlab-ci/Dockerfile.linux.prebuild
           - .gitlab-ci/linux-images/Dockerfile*
       allow_failure: true
 
@@ -111,17 +112,3 @@ docker_display_env:
   tags: [x86_64-linux-gnu, docker, scilab, build]
   script:
     - env
-
-# on problem, the user can kill all running Scilab manually
-# /!\ This will also kill other pipeline jobs, use with care.
-windows_cleanup_kill_all:
-  stage: docker_setup
-  tags: [x64_windows, shell, scilab]
-  variables:
-    GIT_STRATEGY: none
-  script:
-    - echo "/!\ This will also kill other pipeline jobs, use with care."
-    - taskkill.exe /f /im Scilex.exe; taskkill.exe /f /im WScilex-cli.exe; taskkill.exe /f /im WScilex.exe; echo done
-    - taskkill.exe /f /im cl.exe; echo done
-    - taskkill.exe /f /im javac.exe; echo done
-  when: manual

@@ -155,6 +155,10 @@ ENV LD_LIBRARY_PATH /usr/local/lib
 # Add a scilab build user with default home directory
 RUN useradd --create-home scilab
 
+# create folder mount in RAM at docker run
+RUN mkdir /tmpfs
+RUN chown scilab:scilab /tmpfs
+
 # start docker using scilab user
 USER scilab
 

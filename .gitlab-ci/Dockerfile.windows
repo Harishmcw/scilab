@@ -6,49 +6,72 @@
 #  PowerShell commands (where backtick is the escape character).
 
 # Use the Windows Server Core 2019 image.
-FROM mcr.microsoft.com/windows/servercore:ltsc2019
+FROM mcr.microsoft.com/windows/servercore:ltsc2022
 
-# Restore the default Windows shell for correct batch processing.
 SHELL ["cmd", "/S", "/C"]
 
 # Download and install UnxUtils for tools like: sed, tail, ect...
 ADD https://unxutils.sourceforge.net/UnxUpdates.zip C:\unxutils\
 RUN tar -C C:\unxutils\ -xf C:\unxutils\UnxUpdates.zip
-RUN setx path "C:\unxutils\;%PATH%"
 RUN del /q C:\unxutils\UnxUpdates.zip
 
-# Download and install svn
-RUN curl -SL --output TortoiseSVN.msi https://ftp.halifax.rwth-aachen.de/osdn/storage/g/t/to/tortoisesvn/1.14.1/Application/TortoiseSVN-1.14.1.29085-x64-svn-1.14.1.msi
-RUN msiexec /i TortoiseSVN.msi ADDLOCAL=CLI
-RUN del /q TortoiseSVN.msi
-
 # Download and install OpenJDK
-RUN curl -SL --output OpenJDK.msi https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u292-b10/OpenJDK8U-jdk_x64_windows_hotspot_8u292b10.msi
-RUN msiexec /i OpenJDK.msi /q ADDLOCAL=FeatureMain,FeatureEnvironment,FeatureJavaHome
-RUN del /q OpenJDK.msi
+RUN curl -SL --output OpenJDK.msi https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.16%2B8/OpenJDK17U-jdk_x64_windows_hotspot_17.0.16_8.msi & `
+    msiexec /i OpenJDK.msi /q ADDLOCAL=FeatureMain,FeatureEnvironment,FeatureJavaHome & `
+    del /q OpenJDK.msi
 
 # Download and install Innosetup
-RUN curl -SL --output Innosetup.exe https://files.jrsoftware.org/is/5/innosetup-5.5.9-unicode.exe
-RUN del /q Innosetup.exe
+ADD https://files.jrsoftware.org/is/6/innosetup-6.5.1.exe Innosetup.exe
+RUN	Innosetup.exe /VERYSILENT `
+    del /q Innosetup.exe
 
-# Download and Install Intel oneAPI HPC
-RUN curl -SL --output w_HPCKit.exe https://registrationcenter-download.intel.com/akdlm/irc_nas/18857/w_HPCKit_p_2022.3.0.9564_offline.exe
-RUN start /b /w w_HPCKit.exe -s -x -f oneapi_extracted --log extract.log
+# Download visual studio
+ADD https://aka.ms/vs/17/release/vs_community.exe vs_community.exe
+COPY scilab.vsconfig C:\scilab.vsconfig
+# Install visual studio
+RUN start /w vs_community.exe --quiet --wait --norestart --nocache `
+    --config "C:\scilab.vsconfig"
 
-# Download  and install visual studio
-RUN curl -SL --output vs.exe https://aka.ms/vs/15/release/vs_professional.exe
-RUN start /b /wait vs.exe --quiet --wait --nocache --norestart --installPath "c:\VS" --add Microsoft.VisualStudio.Workload.NativeDesktop  --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64  --add Microsoft.VisualStudio.Component.Windows81SDK  --add Microsoft.Component.VC.Runtime.UCRTSDK
-RUN setx VS2017INSTALLDIR "C:\VS"
+# Clean installer
+RUN del /q vs_community.exe
+RUN del /q C:\scilab.vsconfig
 
-# Install Intel oneAPI HPC with VS Integration
-RUN start /b /w oneapi_extracted\bootstrapper.exe -s --action install --components=intel.oneapi.win.ifort-compiler:intel.oneapi.win.cpp-compiler -p=NEED_VS2017_INTEGRATION=1 --eula=accept
-RUN del /q w_HPCKit.exe
-RUN rd /s/q oneapi_extracted
+# Install zip
+ADD https://netcologne.dl.sourceforge.net/project/gnuwin32/unzip/5.51-1/unzip-5.51-1.exe unzip-5.51-1.exe
+RUN start /w unzip-5.51-1.exe /SILENT
+RUN del /q unzip-5.51-1.exe
+
+# install git
+ADD https://github.com/git-for-windows/git/releases/download/v2.50.1.windows.1/Git-2.50.1-64-bit.exe Git-2.50.1-64-bit.exe
+RUN start /w Git-2.50.1-64-bit.exe /SILENT
+RUN del /q Git-2.50.1-64-bit.exe
+
+# fortran
+ADD https://registrationcenter-download.intel.com/akdlm/IRC_NAS/410e660d-02c0-4832-b584-6ef786cfed70/intel-fortran-essentials-2025.2.1.6_offline.exe intel-fortran-essentials-2025.2.1.6_offline.exe
+RUN start /w intel-fortran-essentials-2025.2.1.6_offline.exe -a --silent --eula accept
+RUN del /q intel-fortran-essentials-2025.2.1.6_offline.exe
+
+# Install 7-Zip
+ADD https://www.7-zip.org/a/7z2301-x64.exe 7z-installer.exe
+RUN start /w 7z-installer.exe /S & `
+    del /q 7z-installer.exe
 
 # Create Windows user in the container
-# RUN net user /add scilab
+RUN net user /add scilab
 # Set it for subsequent commands
-# USER scilab
+USER scilab
 
-# This entry point starts the developer command prompt and launches the PowerShell shell.
-ENTRYPOINT ["powershell.exe", "-NoLogo", "-ExecutionPolicy", "Bypass"]
+# create directory mounted in RAM
+RUN mkdir C:\tmpfs
+
+WORKDIR C:\builds
+
+RUN setx SCILAB_JDK64 ~JAVA_HOME~
+RUN setx path "C:\unxutils;%PATH%"
+RUN setx path "C:\Program Files\git\bin;%PATH%"
+RUN setx path "C:\Program Files (x86)\GnuWin32\bin;%PATH%"
+RUN setx path "C:\Program Files\Git\mingw64\bin;%PATH%"
+RUN setx path "C:\Program Files\7-Zip;%PATH%"
+RUN setx VS2022INSTALLDIR "C:\Program Files\Microsoft Visual Studio\2022\Community"
+
+ENTRYPOINT ["powershell"]

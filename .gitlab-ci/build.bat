@@ -8,22 +8,39 @@ REM NOTE: log all commands to log files to avoid hitting Gitlab log limit
 
 REM set Visual Studio environment
 call "%VS2022INSTALLDIR%\Common7\Tools\VsDevCmd.bat"
-echo on
+@echo on
 
+set EXIT_STATUS=1
+set ARTIFACT_PATH=%cd%
 
 REM Create log folder
-set LOG_PATH=%SCI_VERSION_STRING%
+set LOG_PATH=%ARTIFACT_PATH%\%SCI_VERSION_STRING%
 if not exist %LOG_PATH% mkdir %LOG_PATH%
 
-REM checkout pre-requirements
+REM cleanup pre-requirements
 DEL /q prereq.zip
 set OVERRIDE_THIRDPARTY=0
+git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scilab/thirdparty scilab/tools > nul
+del /f /q /a scilab\svn-info.txt scilab\version.txt
+
+if "%CI%" NEQ "" (
+    REM remove installer and logs older than 3 days
+    forfiles /p "%CI_PROJECT_DIR%" /m scilab-.* /d -3 /c "cmd /c if @isdir==TRUE (rmdir /s /q  @path) else (del /q @path)"
+
+    REM removes pre-requirements archive older than 3 days
+    forfiles /p "%CI_PROJECT_DIR%" /m prerequirements-.* /d -3 /c "cmd /c del /q @path"
+
+    REM setup build path in RAM
+    mkdir C:\tmpfs\scilab
+    xcopy /Q /E /H "scilab" "C:\tmpfs\scilab"
+    cd C:\tmpfs
+)
 
 REM custom build for this commit or tag
-move /Y prerequirements-%SCI_VERSION_STRING%-windows_x64.zip prereq.zip
+move /Y "%ARTIFACT_PATH%\prerequirements-%SCI_VERSION_STRING%-windows_x64.zip" prereq.zip
 IF NOT EXIST prereq.zip (
     REM custom build for this branch
-    copy -a "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" "prereq.tar.xz"
+    copy -a "%ARTIFACT_PATH%\prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" "prereq.tar.xz"
 )
 IF NOT EXIST prereq.zip (
     REM download prebuild for the MR branch
@@ -48,14 +65,13 @@ IF NOT EXIST prereq.zip (
     unzip.exe -qt prereq.zip || DEL /q prereq.zip
     set OVERRIDE_THIRDPARTY=1
 )
-git clean -fxd scilab/bin scilab/java scilab/libs scilab/modules/tclsci/tcl scilab/thirdparty scilab/tools > nul
-del /f /q /a scilab\svn-info.txt scilab\version.txt
+
 unzip -o prereq.zip -d scilab > %LOG_PATH%\build_prereq_%CI_COMMIT_SHORT_SHA%.log
-IF %ERRORLEVEL% NEQ 0 exit 1
+IF %ERRORLEVEL% NEQ 0 goto end
 
 REM display svn revision
 type scilab\svn-info.txt
-IF %ERRORLEVEL% NEQ 0 exit 1
+IF %ERRORLEVEL% NEQ 0 goto end
 
 REM patch thirdparty JARs on WIP Merge-Request
 if %OVERRIDE_THIRDPARTY% NEQ 0 (
@@ -89,33 +105,34 @@ if exist modules\core\includes\version.h sed -i ^
 echo SCIVERSION=%SCI_VERSION_STRING% >Version.incl
 
 REM build with Visual Studio and Intel compilers
-devenv Scilab.sln /build "Release|x64" /project dumpexts > ..\%LOG_PATH%\build_dumpexts_%CI_COMMIT_SHORT_SHA%.log
-IF %ERRORLEVEL% NEQ 0 tail --lines=20 ..\%LOG_PATH%\build_dumpexts_%CI_COMMIT_SHORT_SHA%.log 1>&2 & exit 1
-devenv Scilab.sln /build "Release|x64" > ..\%LOG_PATH%\build_sln_%CI_COMMIT_SHORT_SHA%.log
-IF %ERRORLEVEL% NEQ 0 tail --lines=20 ..\%LOG_PATH%\build_sln_%CI_COMMIT_SHORT_SHA%.log 1>&2 & exit 1
-devenv Scilab.sln /build "Release|x64" /project buildhelp > ..\%LOG_PATH%\build_help_%CI_COMMIT_SHORT_SHA%.log
-IF %ERRORLEVEL% NEQ 0 tail --lines=20 ..\%LOG_PATH%\build_help_%CI_COMMIT_SHORT_SHA%.log 1>&2 & exit 1
-devenv Scilab.sln /build "Release|x64" /project buildDoc > ..\%LOG_PATH%\build_doc_%CI_COMMIT_SHORT_SHA%.log
-IF %ERRORLEVEL% NEQ 0 tail --lines=20 ..\%LOG_PATH%\build_doc_%CI_COMMIT_SHORT_SHA%.log 1>&2 & exit 1
-devenv Scilab.sln /build "Release|x64" /project buildjavadoc > ..\%LOG_PATH%\build_javadoc_%CI_COMMIT_SHORT_SHA%.log
-IF %ERRORLEVEL% NEQ 0 tail --lines=20 ..\%LOG_PATH%\build_javadoc_%CI_COMMIT_SHORT_SHA%.log 1>&2 & exit 1
+devenv Scilab.sln /build "Release|x64" /project dumpexts > %LOG_PATH%\build_dumpexts_%CI_COMMIT_SHORT_SHA%.log
+IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_dumpexts_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
+devenv Scilab.sln /build "Release|x64" > %LOG_PATH%\build_sln_%CI_COMMIT_SHORT_SHA%.log
+IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_sln_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
+devenv Scilab.sln /build "Release|x64" /project buildhelp > %LOG_PATH%\build_help_%CI_COMMIT_SHORT_SHA%.log
+IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_help_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
+devenv Scilab.sln /build "Release|x64" /project buildDoc > %LOG_PATH%\build_doc_%CI_COMMIT_SHORT_SHA%.log
+IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_doc_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
+devenv Scilab.sln /build "Release|x64" /project buildjavadoc > %LOG_PATH%\build_javadoc_%CI_COMMIT_SHORT_SHA%.log
+IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_javadoc_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
 
 REM Package with Inno Setup 6
 if exist "Scilab.iss" del /f "Scilab.iss"
-bin\WScilex-cli.exe -nb -f "tools\innosetup\Create_ISS.sce" > ..\%LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log
-IF %ERRORLEVEL% NEQ 0 tail --lines=20 ..\%LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log 1>&2 & exit 1
-if not exist "Scilab.iss" exit 1
+bin\WScilex-cli.exe -nb -f "tools\innosetup\Create_ISS.sce" > %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log
+IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
+if not exist "Scilab.iss" goto end
 set ISS_MR=0
 if "%CI_PIPELINE_SOURCE%" == "merge_request_event" set ISS_MR=1
-"C:\Program Files (x86)\Inno Setup 6\iscc.exe" Scilab.iss /DMR=%ISS_MR% >> ..\%LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log
-IF %ERRORLEVEL% NEQ 0 tail --lines=20 ..\%LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log 1>&2 & exit 1
-
-copy "..\%SCI_VERSION_STRING%\" "%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\log\"
-IF %ERRORLEVEL% NEQ 0 exit 1
+"C:\Program Files (x86)\Inno Setup 6\iscc.exe" Scilab.iss /DMR=%ISS_MR% >> %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log
+IF %ERRORLEVEL% NEQ 0 tail --lines=20 %LOG_PATH%\build_iss_%CI_COMMIT_SHORT_SHA%.log 1>&2 & goto end
 
 REM artifact and persistant files
-move ".\Output\%SCI_VERSION_STRING%_%ARCH%.exe" "..\%SCI_VERSION_STRING%.bin.%ARCH%.exe"
-copy "..\%SCI_VERSION_STRING%.bin.%ARCH%.exe" "%SCILAB_COMMON_PATH%\%SCI_VERSION_STRING%\%SCI_VERSION_STRING%.bin.%ARCH%.exe"
-IF %ERRORLEVEL% NEQ 0 exit 1
+move ".\Output\%SCI_VERSION_STRING%_%ARCH%.exe" "%ARTIFACT_PATH%\%SCI_VERSION_STRING%.bin.%ARCH%.exe"
+IF %ERRORLEVEL% NEQ 0 goto end
 
-exit 0
+set EXIT_STATUS=0
+
+REM write here specific stuff to do before quit
+:end
+
+exit %EXIT_STATUS%

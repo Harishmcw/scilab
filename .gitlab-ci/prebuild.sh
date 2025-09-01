@@ -44,11 +44,19 @@ fi
 
 echo "Scilab prerequirements for $ARCH in branch $BRANCH"
 
+ARTIFACT_PATH=$(pwd)
+LOGDIR=$(pwd)/$SCI_VERSION_STRING
+
+if [ "$CI" ]; then
+    # When run in a CI job, use the directory mount in ram
+    echo "Use tmpfs ram directory"
+    cd /tmpfs
+fi
+
 INSTALLROOTDIR=$(pwd)/install
 INSTALLUSRDIR=$(pwd)/install/usr
 DOWNLOADDIR=$(pwd)/downloads
 BUILDDIR=$(pwd)/builds
-LOGDIR=$(pwd)/$SCI_VERSION_STRING
 
 echo
 echo "INSTALLROOTDIR = $INSTALLROOTDIR"
@@ -159,7 +167,7 @@ make_versions() {
 ##### DOWNLOAD #####
 ####################
 download_dependencies() {
-    cd "$DOWNLOADDIR" || exit 1
+    cd "$DOWNLOADDIR" || return 1
 
     [ ! -f jre-$JRE_VERSION.tar.gz ] && curl -L -o jre-$JRE_VERSION.tar.gz "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/OpenJDK17U-jre_x64_linux_hotspot_$(echo ${JRE_VERSION} |sed 's/-//g').tar.gz"
     [ ! -f jdk-$JDK_VERSION.tar.gz ] && curl -L -o jdk-$JDK_VERSION.tar.gz "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/ibm-semeru-open-jdk_x64_linux_$(echo ${JDK_VERSION} |sed 's/+/_/g')_openj9-0.38.0.tar.gz"
@@ -205,7 +213,7 @@ download_dependencies() {
     fi
     if ! unzip -qt "thirdparty.zip"; then
         echo "Unable to retrieve thirdparty.zip"
-        exit 1
+        return 1
     fi
 
     [ ! -f libarchive-$LIBARCHIVE_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/libarchive-$LIBARCHIVE_VERSION.tar.xz
@@ -225,35 +233,42 @@ download_dependencies() {
 }
 
 make_all() {
-    build_openjdk
-    build_ant
-    build_gluegen
-    build_jogl
-    build_jcef
-    build_openblas
-    build_eigen
-    build_zlib
-    build_lzma
-    build_hdf5
-    build_pcre2
-    build_fftw
-    build_libxml2
-    build_arpack
-    build_suitesparse
-    build_tcl
-    build_tk
-    build_matio
-    build_openssl
-    build_curl
-    build_ncurses
-    build_openxlsx
-    build_libarchive
-    build_rapidjson
+    # build java
+    build_openjdk && \
+    build_ant && \
+    build_gluegen && \
+    build_jogl && \
+    build_jcef && \
+    cleanup_build_dir && \
+
+    # TCL/TK
+    build_tcl && \
+    build_tk && \
+    cleanup_build_dir && \
+
+    build_openblas && cleanup_build_dir && \
+    build_eigen && cleanup_build_dir && \
+    build_zlib && cleanup_build_dir && \
+    build_lzma && cleanup_build_dir && \
+    build_hdf5 && cleanup_build_dir && \
+    build_pcre2 && cleanup_build_dir && \
+    build_fftw && cleanup_build_dir && \
+    build_libxml2 && cleanup_build_dir && \
+    build_arpack && cleanup_build_dir && \
+    build_suitesparse && cleanup_build_dir && \
+    build_matio && cleanup_build_dir && \
+    build_openssl && cleanup_build_dir && \
+    build_curl && cleanup_build_dir && \
+    build_ncurses && cleanup_build_dir && \
+    build_openxlsx && cleanup_build_dir && \
+    build_libarchive && cleanup_build_dir && \
+    build_rapidjson && cleanup_build_dir \
+    || return 1
     # build_cppserver
 }
 
 make_binary_directory() {
-    cd "$INSTALLROOTDIR" || exit 1
+    cd "$INSTALLROOTDIR" || return 1
 
     ########################
     ##### TCL/TK stuff #####
@@ -456,10 +471,10 @@ make_jar() {
     mkdir -p "$JAVATHIRDPARTYDIR"
 
     # copy .jar from scilab prerequirements
-    cd "$DOWNLOADDIR" || exit 1
+    cd "$DOWNLOADDIR" || return 1
     rm -rf thirdparty
     mkdir thirdparty
-    cd thirdparty || exit 1
+    cd thirdparty || return 1
     unzip -o "$DOWNLOADDIR/thirdparty.zip"
     # remove .jar already managed
     rm gluegen*.jar jogl*.jar jcef*.jar
@@ -531,13 +546,13 @@ make_jar() {
         xml-apis-ext-1.3.04.jar             \
         xmlgraphics-commons-2.9.jar         \
         xmlresolver-6.0.4.jar               \
-        || exit 1
+        || return 1
 }
 
 make_archive() {
     make_versions > "$INSTALLROOTDIR/version.txt"
 
-    cd "$INSTALLROOTDIR/.." || exit 1
+    cd "$INSTALLROOTDIR/.." || return 1
     echo "Creating archive..."
 
     export XZ_OPT="-9T0"
@@ -548,12 +563,18 @@ make_archive() {
 ####################
 ##### BUILDERS #####
 ####################
+cleanup_build_dir() {
+    if [ "$CI" ]; then
+        cd "$BUILDDIR"
+        rm -rf $BUILDDIR/*
+    fi
+}
 
 build_openblas() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     tar -xzf "$DOWNLOADDIR/OpenBLAS-$OPENBLAS_VERSION.tar.gz"
-    cd OpenBLAS-$OPENBLAS_VERSION || exit 1
+    cd OpenBLAS-$OPENBLAS_VERSION || return 1
     make -j"$(nproc)" TARGET=NEHALEM DYNAMIC_ARCH=1 NO_AVX2=1 NO_STATIC=1 NO_LAPACKE=1
 
     # install openblas for runtime usage
@@ -576,7 +597,7 @@ build_openjdk() {
     [ -e "$INSTALLROOTDIR/java/jre" ] && rm -fr "$INSTALLROOTDIR/java/jre"
 
     mkdir -p "$BUILDDIR/java/"
-    cd "$BUILDDIR/java/" || exit 1
+    cd "$BUILDDIR/java/" || return 1
     tar -xzf "$DOWNLOADDIR/jdk-$JDK_VERSION.tar.gz" # Needed to build other dependencies such as JoGL
     tar -xzf "$DOWNLOADDIR/jre-$JRE_VERSION.tar.gz"
     
@@ -588,7 +609,7 @@ build_ant() {
     [ -d "$INSTALLROOTDIR/java/ant" ] && rm -fr "$INSTALLROOTDIR/java/ant"
     [ -d "$INSTALLROOTDIR/java/apache-ant-$ANT_VERSION" ] && rm -fr "$INSTALLROOTDIR/java/apache-ant-$ANT_VERSION"
 
-    cd "$INSTALLROOTDIR/java/" || exit 1
+    cd "$INSTALLROOTDIR/java/" || return 1
     tar -xzf "$DOWNLOADDIR/apache-ant-$ANT_VERSION-bin.tar.gz"
     ln -s apache-ant-$ANT_VERSION ant
 
@@ -600,16 +621,16 @@ build_ant() {
 }
 
 build_arpack() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/arpack-ng-$ARPACK_VERSION/install_dir
 
     rm -rf arpack-ng-$ARPACK_VERSION
     tar -xzf "$DOWNLOADDIR/arpack-ng-$ARPACK_VERSION.tar.gz"
-    cd arpack-ng-$ARPACK_VERSION || exit 1
+    cd arpack-ng-$ARPACK_VERSION || return 1
 
-    mkdir -p build || exit 1
-    cd build || exit 1
+    mkdir -p build || return 1
+    cd build || return 1
     cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
         -DBUILD_SHARED_LIBS=ON \
         -DBLAS_LIBRARIES="$INSTALLUSRDIR/lib/libblas.so" \
@@ -620,25 +641,25 @@ build_arpack() {
 }
 
 build_eigen() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     mkdir -p eigen-$EIGEN_VERSION
     tar -zxf "$DOWNLOADDIR/eigen-$EIGEN_VERSION.tar.gz" --strip-components=1 -C eigen-$EIGEN_VERSION
-    cd eigen-$EIGEN_VERSION || exit 1
+    cd eigen-$EIGEN_VERSION || return 1
     rm -fr "$INSTALLUSRDIR/include/Eigen"
     cp -a Eigen "$INSTALLUSRDIR/include/"
 }
 
 build_hdf5() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/hdf5-$HDF5_VERSION/install_dir
 
     unzip -o "$DOWNLOADDIR/hdf5-$HDF5_VERSION.zip"
-    cd hdf5-hdf5_$HDF5_VERSION || exit 1
+    cd hdf5-hdf5_$HDF5_VERSION || return 1
 
     mkdir -p build
-    cd build || exit 1
+    cd build || return 1
     cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
         -DBUILD_SHARED_LIBS=ON \
         -DHDF5_BUILD_CPP_LIB=ON \
@@ -651,12 +672,12 @@ build_hdf5() {
 }
 
 build_fftw() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/fftw-$FFTW_VERSION/install_dir
 
     tar -xzf "$DOWNLOADDIR/fftw-$FFTW_VERSION.tar.gz"
-    cd fftw-$FFTW_VERSION || exit 1
+    cd fftw-$FFTW_VERSION || return 1
     ./configure --enable-shared --prefix=
     make "-j$(nproc)"
     make install DESTDIR="$INSTALL_DIR"
@@ -666,12 +687,12 @@ build_fftw() {
 }
 
 build_zlib() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/zlib-$ZLIB_VERSION/install_dir
 
     tar -xzf "$DOWNLOADDIR/zlib-$ZLIB_VERSION.tar.gz"
-    cd zlib-$ZLIB_VERSION || exit 1
+    cd zlib-$ZLIB_VERSION || return 1
     ./configure --prefix=
     make "-j$(nproc)"
     make install DESTDIR="$INSTALL_DIR"
@@ -680,7 +701,7 @@ build_zlib() {
 
     # Rename libz to libsciz
     cp "$INSTALL_DIR/lib/libz.so.$ZLIB_VERSION" "$INSTALLUSRDIR/lib/libsciz.so.$ZLIB_VERSION"
-    cd "$INSTALLUSRDIR/lib" || exit 1
+    cd "$INSTALLUSRDIR/lib" || return 1
     ln -sf libsciz.so.$ZLIB_VERSION libz.so
     ln -sf libsciz.so.$ZLIB_VERSION libsciz.so.1
     ln -sf libsciz.so.1 libsciz.so
@@ -688,12 +709,12 @@ build_zlib() {
 }
 
 build_lzma() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/xz-$XZ_VERSION/install_dir
 
     tar -xzf "$DOWNLOADDIR/xz-$XZ_VERSION.tar.gz"
-    cd "xz-$XZ_VERSION" || exit 1
+    cd "xz-$XZ_VERSION" || return 1
     ./configure --prefix=
     make "-j$(nproc)"
     make install DESTDIR="$INSTALL_DIR"
@@ -702,7 +723,7 @@ build_lzma() {
 
     # Rename liblzma to libscilzma
     cp "$INSTALL_DIR/lib/liblzma.so.$XZ_VERSION" "$INSTALLUSRDIR/lib/libscilzma.so.$XZ_VERSION"
-    cd "$INSTALLUSRDIR/lib" || exit 1
+    cd "$INSTALLUSRDIR/lib" || return 1
     ln -sf "libscilzma.so.$XZ_VERSION" liblzma.so
     ln -sf "libscilzma.so.$XZ_VERSION" libscilzma.so.1
     ln -sf libscilzma.so.1 libscilzma.so
@@ -710,12 +731,12 @@ build_lzma() {
 }
 
 build_openssl() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/openssl-$OPENSSL_VERSION/install_dir
 
     tar -xzf "$DOWNLOADDIR/openssl-$OPENSSL_VERSION.tar.gz"
-    cd openssl-$OPENSSL_VERSION || exit 1
+    cd openssl-$OPENSSL_VERSION || return 1
     ./config shared --prefix="$INSTALL_DIR" --openssldir="$INSTALL_DIR"
     make "-j$(nproc)" depend all
     make install
@@ -728,12 +749,12 @@ build_openssl() {
 
 
 build_tcl() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/tcl$TCL_VERSION/install_dir
 
     tar -xzf "$DOWNLOADDIR/tcl$TCL_VERSION-src.tar.gz"
-    cd tcl$TCL_VERSION/unix || exit 1
+    cd tcl$TCL_VERSION/unix || return 1
     ./configure --prefix=
     make "-j$(nproc)"
     make install DESTDIR="$INSTALL_DIR"
@@ -756,12 +777,12 @@ build_tcl() {
 }
 
 build_tk() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/tcl$TCL_VERSION/install_dir
 
     tar -xzf "$DOWNLOADDIR/tk$TK_VERSION-src.tar.gz"
-    cd tk$TK_VERSION/unix || exit 1
+    cd tk$TK_VERSION/unix || return 1
     ./configure --prefix=
     make "-j$(nproc)"
     make install DESTDIR="$INSTALL_DIR"
@@ -784,13 +805,13 @@ build_tk() {
 }
 
 build_matio() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/matio-$MATIO_VERSION/install_dir
 
     rm -rf matio-$MATIO_VERSION
     tar -xzf "$DOWNLOADDIR/matio-$MATIO_VERSION.tar.gz"
-    cd matio-$MATIO_VERSION || exit 1
+    cd matio-$MATIO_VERSION || return 1
 
     ./autogen.sh
     ./configure --enable-shared --with-hdf5="$INSTALLUSRDIR" --with-zlib="$INSTALLUSRDIR" --prefix=
@@ -802,12 +823,12 @@ build_matio() {
 }
 
 build_ncurses() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/ncurses-$NCURSES_VERSION/install_dir
 
     tar -xzf "$DOWNLOADDIR/ncurses-$NCURSES_VERSION.tar.gz"
-    cd ncurses-$NCURSES_VERSION || exit 1
+    cd ncurses-$NCURSES_VERSION || return 1
     ./configure --with-shared --without-cxx --with-terminfo-dirs="/etc/terminfo:/lib/terminfo:/usr/share/terminfo:/usr/lib/terminfo" --prefix=
     make "-j$(nproc)"
     make install DESTDIR="$INSTALL_DIR"
@@ -816,7 +837,7 @@ build_ncurses() {
 
     # Rename ncurses to scincurses
     cp "$INSTALL_DIR/lib/libncurses.so.$NCURSES_VERSION" "$INSTALLUSRDIR/lib/libscincurses.so.$NCURSES_VERSION"
-    cd "$INSTALLUSRDIR/lib" || exit 1
+    cd "$INSTALLUSRDIR/lib" || return 1
     ln -sf libscincurses.so.$NCURSES_VERSION libncurses.so
     ln -sf libscincurses.so.$NCURSES_VERSION libscincurses.so.6
     ln -sf libscincurses.so.6 libscincurses.so
@@ -824,12 +845,12 @@ build_ncurses() {
 }
 
 build_pcre2() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/pcre2-$PCRE2_VERSION/install_dir
 
     tar -xzf "$DOWNLOADDIR/pcre2-$PCRE2_VERSION.tar.gz"
-    cd pcre2-$PCRE2_VERSION || exit 1
+    cd pcre2-$PCRE2_VERSION || return 1
     cmake -B build . \
         -DBUILD_SHARED_LIBS=ON \
         -DBUILD_STATIC_LIBS=OFF \
@@ -844,12 +865,12 @@ build_pcre2() {
 }
 
 build_libxml2() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/libxml2-$LIBXML2_VERSION/install_dir
 
     tar -xzf "$DOWNLOADDIR/libxml2-$LIBXML2_VERSION.tar.gz"
-    cd libxml2-$LIBXML2_VERSION || exit 1
+    cd libxml2-$LIBXML2_VERSION || return 1
     rm -rf "$INSTALL_DIR" && mkdir "$INSTALL_DIR"
     ./configure --without-python --with-zlib="$INSTALLUSRDIR" --without-lzma --prefix=
     make "-j$(nproc)"
@@ -862,7 +883,7 @@ build_libxml2() {
 
     # Rename xml2 to scixml2
     cp "$INSTALL_DIR/lib/libxml2.so.$LIBXML2_VERSION" "$INSTALLUSRDIR/lib/libscixml2.so.$LIBXML2_VERSION"
-    cd "$INSTALLUSRDIR/lib" || exit 1
+    cd "$INSTALLUSRDIR/lib" || return 1
     ln -sf libscixml2.so.$LIBXML2_VERSION libxml2.so
     ln -sf libscixml2.so.$LIBXML2_VERSION libscixml2.so.2
     ln -sf libscixml2.so.2 libscixml2.so
@@ -871,12 +892,12 @@ build_libxml2() {
 }
 
 build_curl() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/curl-$CURL_VERSION/install_dir
 
     tar -zxf "$DOWNLOADDIR/curl-$CURL_VERSION.tar.gz"
-    cd curl-$CURL_VERSION || exit 1
+    cd curl-$CURL_VERSION || return 1
     ./configure \
         --without-ca-bundle --with-ca-fallback \
         --with-ssl="$INSTALLUSRDIR" --without-nss \
@@ -897,7 +918,7 @@ build_curl() {
 
     # Rename libcurl to libscicurl
     cp "$INSTALL_DIR/lib/libcurl.so.4.8.0" "$INSTALLUSRDIR/lib/libscicurl.so.4.8.0"
-    cd "$INSTALLUSRDIR/lib" || exit 1
+    cd "$INSTALLUSRDIR/lib" || return 1
     ln -sf "libscicurl.so.4.8.0" libcurl.so
     ln -sf "libscicurl.so.4.8.0" libscicurl.so.4
     ln -sf libscicurl.so.4 libscicurl.so
@@ -905,12 +926,12 @@ build_curl() {
 }
 
 build_libarchive() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/libarchive-$LIBARCHIVE_VERSION/install_dir
 
     tar -xf "$DOWNLOADDIR/libarchive-$LIBARCHIVE_VERSION.tar.xz"
-    cd libarchive-$LIBARCHIVE_VERSION || exit 1
+    cd libarchive-$LIBARCHIVE_VERSION || return 1
     
     # this configure does not support passing path, overwrite variables
     saved_CFLAGS="$CFLAGS"
@@ -936,7 +957,7 @@ build_rapidjson() {
 }
 
 build_suitesparse() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/SuiteSparse-$SUITESPARSE_VERSION/install_dir
 
@@ -945,7 +966,7 @@ build_suitesparse() {
     mkdir -p "$INSTALL_DIR/include"
 
     tar -zxf "$DOWNLOADDIR/SuiteSparse-$SUITESPARSE_VERSION.tar.gz"
-    cd SuiteSparse || exit 1
+    cd SuiteSparse || return 1
     sed -i -e 's|^\INSTALL_LIB = .*|\INSTALL_LIB = '"$INSTALL_DIR"'\/lib\/|' SuiteSparse_config/SuiteSparse_config.mk
     sed -i -e 's|^\INSTALL_INCLUDE = .*|\INSTALL_INCLUDE = '"$INSTALL_DIR"'\/include\/|' SuiteSparse_config/SuiteSparse_config.mk
     make "-j$(nproc)" library
@@ -960,7 +981,7 @@ build_suitesparse() {
     # libamd.so
     AMD_VERSION=$(grep -m1 VERSION AMD/Makefile | sed -e "s|\VERSION = ||")
     AMD_MAJOR_VERSION=$(echo "$AMD_VERSION" | awk -F \. '{ print $1}')
-    cd AMD/Lib/ || exit 1
+    cd AMD/Lib/ || return 1
     # shellcheck disable=SC2046
     gcc -shared "-Wl,-soname,libamd.so.${AMD_MAJOR_VERSION}" -o "libamd.so.${AMD_VERSION}" $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libamd.so*
@@ -970,7 +991,7 @@ build_suitesparse() {
     # libcamd.so
     CAMD_VERSION=$(grep -m1 VERSION CAMD/Makefile | sed -e "s|\VERSION = ||")
     CAMD_MAJOR_VERSION=$(echo "$CAMD_VERSION" | awk -F \. '{print $1}')
-    cd CAMD/Lib/ || exit 1
+    cd CAMD/Lib/ || return 1
     # shellcheck disable=SC2046
     gcc -shared "-Wl,-soname,libcamd.so.${CAMD_MAJOR_VERSION}" -o "libcamd.so.${CAMD_VERSION}" $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libcamd.so*
@@ -980,7 +1001,7 @@ build_suitesparse() {
     # libcolamd.so
     COLAMD_VERSION=$(grep -m1 VERSION COLAMD/Makefile | sed -e "s|\VERSION = ||")
     COLAMD_MAJOR_VERSION=$(echo "$COLAMD_VERSION" | awk -F \. '{print $1}')
-    cd COLAMD/Lib/ || exit 1
+    cd COLAMD/Lib/ || return 1
     # shellcheck disable=SC2046
     gcc -shared "-Wl,-soname,libcolamd.so.${COLAMD_MAJOR_VERSION}" -o "libcolamd.so.${COLAMD_VERSION}" $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libcolamd.so*
@@ -990,7 +1011,7 @@ build_suitesparse() {
     # libccolamd.so
     CCOLAMD_VERSION=$(grep -m1 VERSION CCOLAMD/Makefile | sed -e "s|\VERSION = ||")
     CCOLAMD_MAJOR_VERSION=$(echo "$CCOLAMD_VERSION" | awk -F \. '{print $1}')
-    cd CCOLAMD/Lib/ || exit 1
+    cd CCOLAMD/Lib/ || return 1
     # shellcheck disable=SC2046
     gcc -shared "-Wl,-soname,libccolamd.so.${CCOLAMD_MAJOR_VERSION}" -o "libccolamd.so.${CCOLAMD_VERSION}" $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libccolamd.so*
@@ -1000,7 +1021,7 @@ build_suitesparse() {
     # libcholmod.so
     CHOLMOD_VERSION=$(grep -m1 VERSION CHOLMOD/Makefile | sed -e "s|\VERSION = ||")
     CHOLMOD_MAJOR_VERSION=$(echo "$CHOLMOD_VERSION" | awk -F \. '{print $1}')
-    cd CHOLMOD/Lib/ || exit 1
+    cd CHOLMOD/Lib/ || return 1
     # shellcheck disable=SC2046
     gcc -shared "-Wl,-soname,libcholmod.so.${CHOLMOD_MAJOR_VERSION}" -o "libcholmod.so.${CHOLMOD_VERSION}" $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libcholmod.so*
@@ -1010,7 +1031,7 @@ build_suitesparse() {
     # libbtf.so
     BTF_VERSION=$(grep -m1 VERSION BTF/Makefile | sed -e "s|\VERSION = ||")
     BTF_MAJOR_VERSION=$(echo "$BTF_VERSION" | awk -F \. '{print $1}')
-    cd BTF/Lib/ || exit 1
+    cd BTF/Lib/ || return 1
     # shellcheck disable=SC2046
     gcc -shared "-Wl,-soname,libbtf.so.${BTF_MAJOR_VERSION}" -o "libbtf.so.${BTF_VERSION}" $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libbtf.so*
@@ -1020,7 +1041,7 @@ build_suitesparse() {
     # libklu.so
     KLU_VERSION=$(grep -m1 VERSION KLU/Makefile | sed -e "s|\VERSION = ||")
     KLU_MAJOR_VERSION=$(echo "$KLU_VERSION" | awk -F \. '{print $1}')
-    cd KLU/Lib/ || exit 1
+    cd KLU/Lib/ || return 1
     # shellcheck disable=SC2046
     gcc -shared "-Wl,-soname,libklu.so.${KLU_MAJOR_VERSION}" -o "libklu.so.${KLU_VERSION}" $(ls ./*.o) \
         "$INSTALLUSRDIR/lib/libamd.so.${AMD_VERSION}" "$INSTALLUSRDIR/lib/libcolamd.so.${COLAMD_VERSION}" \
@@ -1032,7 +1053,7 @@ build_suitesparse() {
     # libumfpack.so
     UMFPACK_VERSION=$(grep -m1 VERSION UMFPACK/Makefile | sed -e "s|\VERSION = ||")
     UMFPACK_MAJOR_VERSION=$(echo "$UMFPACK_VERSION" | awk -F \. '{print $1}')
-    cd UMFPACK/Lib || exit 1
+    cd UMFPACK/Lib || return 1
     # shellcheck disable=SC2046
     gcc -shared "-Wl,-soname,libumfpack.so.${UMFPACK_MAJOR_VERSION}" -o "libumfpack.so.${UMFPACK_VERSION}" $(ls ./*.o) \
       "$INSTALL_DIR/lib/libsuitesparseconfig.a" \
@@ -1046,7 +1067,7 @@ build_suitesparse() {
     cp "libumfpack.so.${UMFPACK_VERSION}" "$INSTALLUSRDIR/lib/"
     cd ../..
 
-    cd "$INSTALLUSRDIR/lib/" || exit 1
+    cd "$INSTALLUSRDIR/lib/" || return 1
     ln -fs "libamd.so.${AMD_VERSION}" libamd.so
     ln -fs "libamd.so.${AMD_VERSION}" "libamd.so.${AMD_MAJOR_VERSION}"
     ln -fs "libcamd.so.${CAMD_VERSION}" libcamd.so
@@ -1063,35 +1084,38 @@ build_suitesparse() {
     ln -fs "libklu.so.${KLU_VERSION}" "libklu.so.${KLU_MAJOR_VERSION}"
     ln -fs "libumfpack.so.${UMFPACK_VERSION}" libumfpack.so
     ln -fs "libumfpack.so.${UMFPACK_VERSION}" "libumfpack.so.${UMFPACK_MAJOR_VERSION}"
+    
+    # cleanup
+    cleanup_build_dir
 }
 
 build_gluegen() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     tar -xJf "$DOWNLOADDIR/gluegen-v$JOGL_VERSION.tar.xz"
-    cd gluegen-v$JOGL_VERSION || exit 1
+    cd gluegen-v$JOGL_VERSION || return 1
     tar -xJf "$DOWNLOADDIR/jcpp-v$JOGL_VERSION.tar.xz"
     rm -fr jcpp && mv jcpp-v$JOGL_VERSION jcpp
 
-    cd make || exit 1
-    "$ANT_HOME/bin/ant" || exit 1
+    cd make || return 1
+    "$ANT_HOME/bin/ant" || return 1
 
-    cd "$BUILDDIR/gluegen-v$JOGL_VERSION" || exit 1
+    cd "$BUILDDIR/gluegen-v$JOGL_VERSION" || return 1
     cp -a build/obj/libgluegen_rt.so "$INSTALLROOTDIR/lib/thirdparty"
     cp -a build/gluegen-rt.jar "$INSTALLROOTDIR/thirdparty"
 }
 
 build_jogl() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     tar -xJf "$DOWNLOADDIR/jogl-v$JOGL_VERSION.tar.xz"
     ln -fs gluegen-v$JOGL_VERSION gluegen
 
-    cd jogl-v$JOGL_VERSION/make || exit 1
+    cd jogl-v$JOGL_VERSION/make || return 1
 
-    "$ANT_HOME/bin/ant" || exit 1
+    "$ANT_HOME/bin/ant" || return 1
 
-    cd "$BUILDDIR/jogl-v$JOGL_VERSION" || exit 1
+    cd "$BUILDDIR/jogl-v$JOGL_VERSION" || return 1
     cp -a -t "$INSTALLROOTDIR/lib/thirdparty" build/lib/libjogl_desktop.so build/lib/libnativewindow_awt.so build/lib/libnativewindow_drm.so build/lib/libnativewindow_x11.so build/lib/libnewt_drm.so build/lib/libnewt_head.so
     cp -a build/jar/jogl-all.jar "$INSTALLROOTDIR/thirdparty"
 }
@@ -1101,20 +1125,22 @@ build_jcef() {
     #  - ship prebuild CEF libraries
     #  - build its Java JNI lib and JARs
 
-    cd "$BUILDDIR" || exit 1
+    # too big to be build in tmpfs
+    mkdir -p "$ARTIFACT_PATH/builds"
+    cd "$ARTIFACT_PATH/builds" || return 1
 
     unzip -o "$DOWNLOADDIR/chromiumembedded-java-cef-$JCEF_VERSION.zip"
     tar -xjf "$DOWNLOADDIR/cef_binary_${CEF_VERSION}_linux64.tar.bz2" -C "chromiumembedded-java-cef-$JCEF_VERSION/third_party/cef/"
-    cd chromiumembedded-java-cef-$JCEF_VERSION || exit 1
+    cd chromiumembedded-java-cef-$JCEF_VERSION || return 1
 
     # compile C JNI
-    mkdir -p build || exit 1
-    cd build || exit 1
+    mkdir -p build || return 1
+    cd build || return 1
     cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
         -D CMAKE_BUILD_TYPE=Release \
         -G "Unix Makefiles"
     cmake --build . --parallel --config Release
-    cd .. || exit 1
+    cd .. || return 1
 
     # compile Java
     sh tools/compile.sh linux64
@@ -1127,15 +1153,15 @@ build_jcef() {
 }
 
 build_openxlsx() {
-    cd "$BUILDDIR" || exit 1
+    cd "$BUILDDIR" || return 1
 
     INSTALL_DIR=$BUILDDIR/OpenXLSX-$OPENXLSX_VERSION/install_dir
 
     tar -xzf "$DOWNLOADDIR/OpenXLSX-$OPENXLSX_VERSION.tar.gz"
-    cd OpenXLSX-$OPENXLSX_VERSION || exit 1
+    cd OpenXLSX-$OPENXLSX_VERSION || return 1
 
     mkdir -p build
-    cd build || exit 1
+    cd build || return 1
     cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
         -DBUILD_SHARED_LIBS=ON \
         -G "Unix Makefiles"
@@ -1144,7 +1170,7 @@ build_openxlsx() {
     cd ../
     cp -a OpenXLSX/headers "$INSTALLUSRDIR/include/OpenXLSX"
 
-    cd build/output || exit 1
+    cd build/output || return 1
     gcc -shared -o libOpenXLSX.so \
         -Wl,--whole-archive       \
         libOpenXLSX.a             \
@@ -1154,25 +1180,25 @@ build_openxlsx() {
 }
 
 # build_cppserver() {
-#     cd "$BUILDDIR" || exit 1
+#     cd "$BUILDDIR" || return 1
 
 #     INSTALL_DIR=$BUILDDIR/cppserver-$CPPSERVER_VERSION/install_dir
 
 #     rm -rf cppserver
 #     unzip -q "$DOWNLOADDIR/cppserver-$CPPSERVER_VERSION.zip"
 #     mv CppServer-$CPPSERVER_VERSION cppserver
-#     cd cppserver || exit 1
+#     cd cppserver || return 1
 #     # add cmake files
 #     unzip -q "$DOWNLOADDIR/cppservercmake-$CPPSERVER_CMAKE_VERSION.zip"
 #     mv CppCMakeScripts-$CPPSERVER_CMAKE_VERSION cmake
 
 #     # add cppserver needed modules
-#     cd modules || exit 1
+#     cd modules || return 1
 #     unzip -q "$DOWNLOADDIR/asio-$ASIO_VERSION.zip"
 #     mv asio-asio-"$(echo $ASIO_VERSION | tr "." "-")" asio
 #     unzip -q "$DOWNLOADDIR/cppcommon-$CPPCOMMON_VERSION.zip"
 #     mv CppCommon-$CPPCOMMON_VERSION CppCommon
-#     cd CppCommon/modules || exit 1
+#     cd CppCommon/modules || return 1
 #     unzip -q "$DOWNLOADDIR/cppserverfmt-$CPPSERVER_FMT_VERSION.zip"
 #     mv fmt-$CPPSERVER_FMT_VERSION fmt
 #     cd ../../../
@@ -1192,7 +1218,7 @@ build_openxlsx() {
 
 #     # generate makefile
 #     mkdir -p build
-#     cd build || exit 1
+#     cd build || return 1
 #     # DCPPSERVER_MODULE: remove execution of benchmarks and tests from build
 #     cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
 #         -DBUILD_SHARED_LIBS=ON \
@@ -1232,71 +1258,78 @@ export LDFLAGS="-O2 -g"
 ###############################
 ##### ARGUMENT MANAGEMENT #####
 ###############################
-while [ $# -gt 0 ]
-do
-  case "$1" in
-    "versions")
-        make_versions
-        shift
-        ;;
+EXIT_STATUS=0
+while [ $# -gt 0 ] && [ $EXIT_STATUS -eq 0 ]; do
+    case "$1" in
+        "versions")
+            make_versions
+            shift
+            ;;
 
-    "fromscratch")
-        echo "Create prerequirement folder tree"
-        rm -rf "$INSTALLROOTDIR"
-        create_folders
-        echo "Download prerequirements sources"
-        download_dependencies > "$LOGDIR/prebuild_downloads.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_downloads.log"; exit 1)
-        echo "Build prerequirements"
-        make_all > "$LOGDIR/prebuild_build_all.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_build_all.log"; exit 1)
-        echo "Create binary"
-        make_binary_directory > "$LOGDIR/prebuild_binary.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_binary.log"; exit 1)
-        echo "Make jar"
-        make_jar > "$LOGDIR/prebuild_jar.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_jar.log"; exit 1)
-        make_archive
-        shift
-        ;;
+        "fromscratch")
+            echo "Create prerequirement folder tree"
+            rm -rf "$INSTALLROOTDIR"
+            create_folders
+            echo "Download prerequirements sources"
+            download_dependencies > "$LOGDIR/prebuild_downloads.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_downloads.log"; EXIT_STATUS=1; shift)
+            echo "Build prerequirements"
+            make_all > "$LOGDIR/prebuild_build_all.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_build_all.log"; EXIT_STATUS=1; shift)
+            echo "Create binary"
+            make_binary_directory > "$LOGDIR/prebuild_binary.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_binary.log"; EXIT_STATUS=1; shift)
+            echo "Make jar"
+            make_jar > "$LOGDIR/prebuild_jar.log" 2>&1 || (tail --lines=100 "$LOGDIR/prebuild_jar.log"; EXIT_STATUS=1; shift)
+            make_archive
+            shift
+            ;;
 
-    "download")
-        create_folders
-        download_dependencies
-        shift
-        ;;
+        "download")
+            create_folders
+            download_dependencies || EXIT_STATUS=1;
+            shift
+            ;;
 
-    "binary")
-        create_folders
-        make_all
-        make_binary_directory
-        shift
-        ;;
+        "binary")
+            create_folders
+            make_all || EXIT_STATUS=1; shift
+            make_binary_directory || EXIT_STATUS=1;
+            shift
+            ;;
 
-    "jar")
-        create_folders
-        make_jar
-        shift
-        ;;
+        "jar")
+            create_folders
+            make_jar || EXIT_STATUS=1;
+            shift
+            ;;
 
-    "all")
-        create_folders
-        make_all
-        shift
-        ;;
+        "all")
+            create_folders
+            make_all || EXIT_STATUS=1;
+            shift
+            ;;
 
-    "archive")
-        create_folders
-        make_archive
-        shift
-        ;;
-    *)
-        if declare -F "build_$1" > /dev/null; then
-            echo "Building $1"
-        else
-            echo "Unknown function: build_$1"
-            usage
-            exit 1
-        fi
-        create_folders
-        eval "build_$1"
-        shift
-        ;;
-  esac
+        "archive")
+            create_folders
+            make_archive || EXIT_STATUS=1;
+            shift
+            ;;
+        *)
+            if declare -F "build_$1" > /dev/null; then
+                echo "Building $1"
+            else
+                echo "Unknown function: build_$1"
+                usage
+                exit 1
+            fi
+            create_folders
+            eval "build_$1"
+            shift
+            ;;
+    esac
 done
+
+if [ "$CI" ]; then
+    # copy files to be upload as artifact
+    cp prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz $ARTIFACT_PATH
+fi
+
+exit $EXIT_STATUS

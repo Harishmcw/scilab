@@ -41,7 +41,7 @@ linux_set_env:
 # define x64 windows env
 windows_set_env:
   stage: prebuild
-  tags: [x64_windows, shell, scilab]
+  tags: [x64_windows, docker, scilab]
   needs: []
   variables:
     GIT_STRATEGY: none
@@ -104,11 +104,11 @@ linux_build_prereq:
 # update windows dependencies
 windows_build_prereq:
   stage: prebuild
-  tags: [x64_windows, shell, scilab]
+  tags: [x64_windows, docker, scilab]
   needs:
     - windows_set_env
-  before_script: cmd /C "call .gitlab-ci/prebuild.bat version"
-  script: cmd /C "call .gitlab-ci/prebuild.bat fromscratch"
+  before_script: .gitlab-ci/prebuild.bat version
+  script: .gitlab-ci/prebuild.bat fromscratch
   artifacts:
     paths:
       - prerequirements-${SCI_VERSION_STRING}-windows_x64.zip
