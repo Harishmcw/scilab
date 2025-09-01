@@ -236,7 +236,6 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/sundials/sundials_iterative.c \
     src/patched_sundials/src/sundials/sundials_linearsolver.c \
     src/patched_sundials/src/sundials/sundials_logger.c \
-    src/patched_sundials/src/sundials/sundials_profiler.c \
     src/patched_sundials/src/sundials/sundials_math.c \
     src/patched_sundials/src/sundials/sundials_matrix.c \
     src/patched_sundials/src/sundials/sundials_memory.c \
@@ -349,7 +348,6 @@ src/patched_sundials/include/sundials/sundials_matrix.hpp \
 src/patched_sundials/include/sundials/sundials_memory.h \
 src/patched_sundials/include/sundials/sundials_nvector.h \
 src/patched_sundials/include/sundials/sundials_nvector.hpp \
-src/patched_sundials/include/sundials/sundials_profiler.h \
 src/patched_sundials/include/sundials/sundials_types.h \
 src/patched_sundials/include/sundials/sundials_version.h \
 src/patched_sundials/include/sundials/sundials_errors.h
