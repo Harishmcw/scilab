@@ -88,9 +88,13 @@ for m=methods
 "BACKWARD_EULER_1_1"
 "IMPLICIT_MIDPOINT_1_2"
 "IMPLICIT_TRAPEZOIDAL_2_2"])
+        printf("%s : ",m);
         [tm,ym] = arkode(list(vdp,mu), 0:0.1:10, y0, method = m);
+        printf("OK, ");
         sol = arkode(list(vdp,mu), 0:0.1:10, y0, method = m);
+        printf("OK, ");
         arkode(list(vdp,mu), 0:0.1:10, y0, method = m);
+        printf("OK\n");
     end
 end
 
