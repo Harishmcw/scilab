@@ -213,6 +213,7 @@
     <ClInclude Include="include\kinsol\kinsol_ls.h" />
     <ClInclude Include="include\nvector\nvector_openmp.h" />
     <ClInclude Include="include\nvector\nvector_serial.h" />
+    <ClInclude Include="include\nvector\nvector_manyvector.h" />
     <ClInclude Include="include\sunadaptcontroller\sunadaptcontroller_imexgus.h" />
     <ClInclude Include="include\sunadaptcontroller\sunadaptcontroller_mrihtol.h" />
     <ClInclude Include="include\sunadaptcontroller\sunadaptcontroller_soderlind.h" />
@@ -292,24 +293,15 @@
     <ClInclude Include="src\kinsol\kinsol_bbdpre_impl.h" />
     <ClInclude Include="src\kinsol\kinsol_impl.h" />
     <ClInclude Include="src\kinsol\kinsol_ls_impl.h" />
-    <ClInclude Include="src\sundials\sundials_adiak_metadata.h" />
     <ClInclude Include="src\sundials\sundials_adjointcheckpointscheme_impl.h" />
     <ClInclude Include="src\sundials\sundials_adjointstepper_impl.h" />
-    <ClInclude Include="src\sundials\sundials_cuda.h" />
-    <ClInclude Include="src\sundials\sundials_cusolver.h" />
-    <ClInclude Include="src\sundials\sundials_cusparse.h" />
-    <ClInclude Include="src\sundials\sundials_datanode.h" />
-    <ClInclude Include="src\sundials\sundials_debug.h" />
     <ClInclude Include="src\sundials\sundials_hashmap_impl.h" />
-    <ClInclude Include="src\sundials\sundials_hip.h" />
-    <ClInclude Include="src\sundials\sundials_hip_kernels.hip.hpp" />
     <ClInclude Include="src\sundials\sundials_iterative_impl.h" />
     <ClInclude Include="src\sundials\sundials_lapack_defs.h" />
     <ClInclude Include="src\sundials\sundials_logger_impl.h" />
     <ClInclude Include="src\sundials\sundials_macros.h" />
     <ClInclude Include="src\sundials\sundials_reductions.hpp" />
     <ClInclude Include="src\sundials\sundials_stepper_impl.h" />
-    <ClInclude Include="src\sundials\sundials_sycl.h" />
     <ClInclude Include="src\sundials\sundials_utils.h" />
   </ItemGroup>
   <ItemGroup>
@@ -393,12 +385,15 @@
     <ClCompile Include="src\kinsol\kinsol_ls.c" />
     <ClCompile Include="src\nvector\openmp\nvector_openmp.c" />
     <ClCompile Include="src\nvector\serial\nvector_serial.c" />
+    <ClCompile Include="src\nvector\manyvector\nvector_manyvector.c" />
     <ClCompile Include="src\sundials\sundials_adaptcontroller.c" />
     <ClCompile Include="src\sundials\sundials_adjointcheckpointscheme.c" />
     <ClCompile Include="src\sundials\sundials_adjointstepper.c" />
+    <ClCompile Include="src\sunadaptcontroller\imexgus\sunadaptcontroller_imexgus.c" />
+    <ClCompile Include="src/sunadaptcontroller\mrihtol\sunadaptcontroller_mrihtol.c" />
+    <ClCompile Include="src/sunadaptcontroller\soderlind\sunadaptcontroller_soderlind.c" />
     <ClCompile Include="src\sundials\sundials_band.c" />
     <ClCompile Include="src\sundials\sundials_context.c" />
-    <ClCompile Include="src\sundials\sundials_datanode.c" />
     <ClCompile Include="src\sundials\sundials_dense.c" />
     <ClCompile Include="src\sundials\sundials_direct.c" />
     <ClCompile Include="src\sundials\sundials_errors.c" />
