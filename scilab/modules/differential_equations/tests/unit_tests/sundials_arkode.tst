@@ -91,7 +91,7 @@ for m=methods
         printf("%s : ",m);
         [tm,ym] = arkode(list(vdp,mu), 0:0.1:10, y0, method = m);
         printf("OK, ");
-        sol = arkode(list(vdp,mu), 0:0.1:10, y0, method = m);
+        sol = arkode(list(vdp,mu), [0 10], y0, method = m, hMax = 1);
         printf("OK, ");
         arkode(list(vdp,mu), 0:0.1:10, y0, method = m);
         printf("OK\n");
