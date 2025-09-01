@@ -221,6 +221,7 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/kinsol/kinsol_ls.c \
     src/patched_sundials/src/nvector/openmp/nvector_openmp.c \
     src/patched_sundials/src/nvector/serial/nvector_serial.c \
+    src/patched_sundials/src/nvector/manyvector/nvector_manyvector.c \
     src/patched_sundials/src/sunadaptcontroller/imexgus/sunadaptcontroller_imexgus.c \
     src/patched_sundials/src/sunadaptcontroller/mrihtol/sunadaptcontroller_mrihtol.c \
     src/patched_sundials/src/sunadaptcontroller/soderlind/sunadaptcontroller_soderlind.c \
