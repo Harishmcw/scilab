@@ -207,7 +207,7 @@ sharp             "#"
   return scan_throw(BOOLFALSE);
 }
 
-<INITIAL,BEGINID>"classdef"    {
+<INITIAL,BEGINID,CLASSDEC>"classdef"    {
   if (last_token != DOT)
   {
     ParserSingleInstance::pushControlStatus(Parser::WithinClassdef);
@@ -219,6 +219,23 @@ sharp             "#"
 }
 
 <CLASSDEC>"enumeration"    {
+  if (ParserSingleInstance::getControlStatus() != Parser::WithinClassdef)
+  {
+    // Should be within a function
+    wchar_t *pwText = to_wide_string(yytext);
+    if (yytext != NULL && pwText == NULL)
+    {
+      std::string str = "Can\'t convert \'";
+      str += yytext;
+      str += "\' to UTF-8";
+      BEGIN(INITIAL);
+      yyerror(str);
+      return scan_throw(FLEX_ERROR);
+    }
+    yylval.str = new std::wstring(pwText);
+    FREE(pwText);
+    return scan_throw(ID);
+  }
   if (last_token != DOT)
   {
     ParserSingleInstance::pushControlStatus(Parser::WithinEnumeration);
@@ -306,6 +323,7 @@ sharp             "#"
 <CLASSDEC>"end" {
   classdef_inner_level--;
   if (classdef_inner_level < 0) yy_pop_state();
+  ParserSingleInstance::popControlStatus();
   return scan_throw(END);
 }
 
@@ -1503,6 +1521,7 @@ std::string token_to_string(int token)
     case BEGINID :               str = "BEGINID"; break;
     case SHELLMODE :             str = "SHELLMODE"; break;
     case CLASSDEC :              str = "CLASSDEC"; break;
+    case ENUMERATION :           str = "ENUMERATION"; break;
     case PROPERTIES :            str = "PROPERTIES"; break;
     case METHODS :               str = "METHODS"; break;
     case AND :                   str = "AND"; break;
