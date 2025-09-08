@@ -23,7 +23,7 @@ Classdef::Classdef(const std::wstring& name,
         std::map<std::wstring, OBJ_ATTR>& methods,
         std::map<std::wstring, std::vector<types::InternalType*>>& enumerations, 
         std::vector<std::wstring>& superclass)
-    : name(name), properties(properties), methods(methods), enumerations(enumerations)
+    : name(name), properties(properties), methods(methods), enumerations(enumerations), mroBases(superclass)
 {
     for (auto&& s : superclass)
     {
@@ -84,10 +84,69 @@ std::vector<std::tuple<std::wstring, Classdef*>> Classdef::getSuperclass()
     return supers;
 }
 
+bool Classdef::isAncestorOf(const Classdef* derived)
+{
+    if (this == derived)
+    {
+        return true;
+    }
+
+    for (auto&& t : derived->supers)
+    {
+        auto* base = std::get<1>(t);
+        if (base == this || this->isAncestorOf(base))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool Classdef::invoke(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e)
 {
-    if (methods.find(name) != methods.end())
+    if (methods.find(name) != methods.end() || true)
     {
+        AccessModifier ctorAccess;
+        if (getAccessMethod(getName(), ctorAccess))
+        {
+            switch (ctorAccess)
+            {
+                case AccessModifier::PUBLIC:
+                {
+                    call(in, opt, _iRetCount, out);
+                    return true;
+                }
+                case AccessModifier::PROTECTED:
+                {
+                    types::InternalType* pIT = symbol::Context::getInstance()->getCurrentObject();
+                    if (pIT != nullptr && pIT->isObject())
+                    {
+                        types::Object* currentObj = pIT->getAs<types::Object>();
+                        if (currentObj)
+                        {
+                            types::Classdef* caller = currentObj->getClassdef();
+                            if (caller == this || isAncestorOf(caller))
+                            {
+                                call(in, opt, _iRetCount, out);
+                                return true;
+                            }
+                        }
+                    }
+                    break;
+                }
+                case AccessModifier::PRIVATE:
+                {
+                    //continue to error
+                    break;
+                }
+            }
+
+            wchar_t szError[128];
+            os_swprintf(szError, 128, _W("Wrong call: constructor of '%ls' is not accessible.\n").c_str(), name.data());
+            throw ast::InternalError(szError);
+        }
+
+        /*
         if (methods[name].access != AccessModifier::PUBLIC)
         {
             InternalType* pIT = symbol::Context::getInstance()->getCurrentObject();
@@ -98,14 +157,17 @@ bool Classdef::invoke(typed_list& in, optional_list& opt, int _iRetCount, typed_
                 throw ast::InternalError(szError);
             }
         }
+        */
     }
+}
 
+void Classdef::call(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)
+{
     Object* obj = new Object(this);
     obj->IncreaseRef();
     obj->callConstructor(in, opt, _iRetCount, out);
     obj->DecreaseRef();
     out.push_back(obj);
-    return true;
 }
 
 Classdef* Classdef::insert(typed_list* _pArgs, InternalType* _pSource)
@@ -173,6 +235,43 @@ bool Classdef::getAccessProperty(const std::wstring& name, AccessModifier& acces
             return true;
         }
     }
+    return false;
+}
+
+bool Classdef::getAccessMethod(const std::wstring& name, AccessModifier& access)
+{
+    auto p = methods.find(name);
+    if (p != methods.end())
+    {
+        access = p->second.access;
+        return true;
+    }
+
+    for (auto&& s : supers)
+    {
+        if (std::get<1>(s)->getAccessMethod(name, access))
+        {
+            switch (access)
+            {
+                case types::PRIVATE:
+                    access = AccessModifier::NONE;
+                    break;
+                case types::PROTECTED:
+                    access = AccessModifier::PRIVATE;
+                    break;
+            }
+
+            return true;
+        }
+    }
+
+    // default cstor
+    if (name == getName())
+    {
+        access = AccessModifier::PUBLIC;
+        return true;
+    }
+
     return false;
 }
 
@@ -280,6 +379,22 @@ std::vector<std::wstring> Classdef::getPublicMethods()
 
     return m;
 }
+std::vector<std::wstring> Classdef::getEnumeration()
+{
+    std::vector<std::wstring> m;
+    for (auto&& p : enumerations)
+    {
+        m.push_back(p.first);
+    }
+
+    for (auto&& s : supers)
+    {
+        auto p = std::get<1>(s)->getEnumeration();
+        m.insert(m.end(), p.begin(), p.end());
+    }
+
+    return m;
+}
 
 /*
 void Classdef::addStaticProperty(const std::wstring& name, const OBJ_ATTR& attr)
@@ -376,4 +491,11 @@ Callable* Classdef::instantiateMethod(const std::wstring& name, const OBJ_ATTR& 
         return new Macro(m->getName(), *inputs, *outputs, *body, getName());
     }
 }
+
+//MRO
+std::vector<std::wstring>& types::Classdef::getMROBases()
+{
+    return mroBases;
+}
+
 } // namespace types

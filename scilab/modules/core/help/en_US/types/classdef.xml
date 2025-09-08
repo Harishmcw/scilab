@@ -63,7 +63,7 @@ end
                     Methods: functions to do some operations
                 </listitem>
                 <listitem>
-                    Enumerations: Specific instances of class
+                    Enumeration: Specific instances of class
                 </listitem>
             </itemizedlist>
             <para>
@@ -148,13 +148,13 @@ end
         </para>
     </refsection>
     <refsection>
-        <title>Emunerations</title>
+        <title>Emuneration</title>
         <para>
-            Define <literal>enumerations</literal> of class.
+            Define <literal>enumeration</literal> of class.
             They are specific instances of the class associated to a name.
             <programlisting role='no-scilab-exec'>
 <![CDATA[
-classdef <classname>
+classdef Color
     enumeration
         RED     (args...)
         GREEN   (args...)
@@ -163,9 +163,9 @@ classdef <classname>
 end
 
 //usage
-classname.RED
-classname.GREEN
-classname.BLUE
+Color.RED
+Color.GREEN
+Color.BLUE
 ]]>
             </programlisting>
         </para>
@@ -369,7 +369,7 @@ a + b
     <refsection>
         <title>Examples</title>
         <para>
-            Usage of enumerations:
+            Usage of enumeration:
             <programlisting role='scilab-editor'>
 <![CDATA[
 classdef Color
@@ -470,6 +470,9 @@ s3
             </member>
             <member>
                 <link linkend="methods">methods</link>
+            </member>
+            <member>
+                <link linkend="enumeration">enumeration</link>
             </member>
         </simplelist>
     </refsection>

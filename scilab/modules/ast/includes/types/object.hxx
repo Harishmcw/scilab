@@ -1,6 +1,6 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
- *  Copyright (C) 2024 - 3DS - Antoine ELIAS
+ *  Copyright (C) 2025 - Dassault Systèmes S.E. - Antoine ELIAS
  *
  * For more information, see the COPYING file which you should have received
  * along with this program.
@@ -50,11 +50,11 @@ public:
     virtual bool hasGetFields() { return true; }
 
     // overload this method if hasGetFields method return true
-    virtual types::String* getFields();
+    virtual String* getFields();
 
     bool hasProperty(const std::wstring& property);
     InternalType* getProperty(const std::wstring& name);
-    std::map<std::wstring, types::InternalType*> getProperties() const { return properties; }
+    std::map<std::wstring, InternalType*> getProperties() const { return properties; }
 
     Function::ReturnValue callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
     Function::ReturnValue callMethod(const std::wstring& method, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
@@ -63,6 +63,7 @@ public:
 
     bool extract(const std::wstring& name, InternalType*& out);
     Object* insert(typed_list* _pArgs, InternalType* _pSource) override;
+    Object* insert(typed_list* _pArgs, InternalType* _pSource, Object* ref);
 
     Object* clone()
     {
@@ -77,26 +78,32 @@ public:
     void addHelpers();
     void addHelper(const std::wstring& name, Function::ReturnValue (Object::*_pFunc)(typed_list&, int, typed_list&));
 
-protected:
-    types::Function::ReturnValue object_disp(types::typed_list& in, int _iRetCount, types::typed_list& out);
-    types::Function::ReturnValue object_eq(types::typed_list& in, int _iRetCount, types::typed_list& out);
-    types::Function::ReturnValue object_ne(types::typed_list& in, int _iRetCount, types::typed_list& out);
-    types::Function::ReturnValue object_outline(types::typed_list& in, int _iRetCount, types::typed_list& out);
-    types::Function::ReturnValue object_clone(types::typed_list& in, int _iRetCount, types::typed_list& out);
-    types::Function::ReturnValue object_delete(types::typed_list& in, int _iRetCount, types::typed_list& out);
+    bool isLinked(InternalType* obj);
+    void setParent(Object* p) { parent = p; }
+    Object* getParent() { return parent; }
+    Object* getMainParent();
+
+  protected:
+    Function::ReturnValue object_disp(typed_list& in, int _iRetCount, typed_list& out);
+    Function::ReturnValue object_eq(typed_list& in, int _iRetCount, typed_list& out);
+    Function::ReturnValue object_ne(typed_list& in, int _iRetCount, typed_list& out);
+    Function::ReturnValue object_outline(typed_list& in, int _iRetCount, typed_list& out);
+    Function::ReturnValue object_clone(typed_list& in, int _iRetCount, typed_list& out);
+    Function::ReturnValue object_delete(typed_list& in, int _iRetCount, typed_list& out);
 
     bool getAccessProperty(const std::wstring& name, AccessModifier& access);
     bool getAccessMethod(const std::wstring& name, AccessModifier& access);
 
     Object* getInstance(const std::wstring& name);
 
-private:
+  private:
     Classdef* def;
-    std::map<std::wstring, types::InternalType*> properties;
-    std::map<std::wstring, types::Callable*> methods;
+    std::map<std::wstring, InternalType*> properties;
+    std::map<std::wstring, Callable*> methods;
     std::set<std::wstring> hidden;
     std::stack<std::wstring> scope;
-    std::map<std::wstring, types::Object*> instances;
+    std::map<std::wstring, Object*> instances;
+    Object* parent;
 };
 } // namespace types
 

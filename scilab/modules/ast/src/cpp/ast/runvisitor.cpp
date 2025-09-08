@@ -438,7 +438,14 @@ void RunVisitorT<T>::visitprivate(const FieldExp &e)
         }
 
         setResult(pReturn);
-        if (pValue->isDeletable())
+        if (pValue->isObject())
+        {
+            if (pValue->getAs<types::Object>()->isLinked(pReturn) == false)
+            {
+                pValue->killMe();
+            }
+        }
+        else if (pValue->isDeletable())
         {
             if (pValue->isContainer())
             {

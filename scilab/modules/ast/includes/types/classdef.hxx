@@ -114,8 +114,10 @@ public:
 
     std::vector<std::wstring> getPublicProperties();
     std::vector<std::wstring> getPublicMethods();
+    std::vector<std::wstring> getEnumeration();
 
     bool getAccessProperty(const std::wstring& name, AccessModifier& access);
+    bool getAccessMethod(const std::wstring& name, AccessModifier& access);
 
     std::vector<std::tuple<std::wstring, Classdef*>> getSuperclass();
 
@@ -131,6 +133,8 @@ public:
     std::wstring getPropertyClassdef(const std::wstring& name);
     std::wstring getMethodClassdef(const std::wstring& name);
 
+    bool isAncestorOf(const Classdef* maybeDerived);
+
     //static
     /*
     void addStaticProperty(const std::wstring& name, const OBJ_ATTR& attr);
@@ -142,6 +146,7 @@ public:
 
     InternalType* instantiateProperty(const std::wstring& name, const OBJ_ATTR& attr);
     Callable* instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr, bool isStatic = false);
+    std::vector<std::wstring>& getMROBases();
   private:
     std::wstring name;
     std::map<std::wstring, OBJ_ATTR> properties;
@@ -149,6 +154,10 @@ public:
     std::map<std::wstring, std::vector<types::InternalType*>> enumerations;
     std::map<std::wstring, InternalType*> instances;
     std::vector<std::tuple<std::wstring, Classdef*>> supers;
+
+    void Classdef::call(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
+
+    std::vector<std::wstring> mroBases;
 };
 } // namespace types
 

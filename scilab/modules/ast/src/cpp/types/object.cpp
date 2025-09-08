@@ -1,6 +1,6 @@
 ﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
- *  Copyright (C) 2024 - 3DS - Antoine ELIAS
+ *  Copyright (C) 2025 - Dassault Systèmes S.E. - Antoine ELIAS
  *
  * For more information, see the COPYING file which you should have received
  * along with this program.
@@ -17,7 +17,7 @@ extern "C"
 namespace types
 {
 
-    Object::Object(Classdef* classdef) : def(classdef)
+    Object::Object(Classdef* classdef) : def(classdef), parent(nullptr)
     {
         loadClassdef(classdef);
         addHelpers();
@@ -26,8 +26,7 @@ namespace types
     //copy cstor called by clone
     Object::Object(const Object& obj)
     {
-        //sciprint("clone obj\n");
-        def = obj.getClassdef();
+        sciprint("clone obj\n");
         loadClassdef(def);
         for (auto&& prop : obj.getProperties())
         {
@@ -38,6 +37,11 @@ namespace types
             InternalType* val = prop.second->clone();
             properties[prop.first] = val;
             val->IncreaseRef();
+        }
+
+        for (const auto& kv : obj.instances)
+        {
+            instances[kv.first] = new Object(*static_cast<Object*>(kv.second));
         }
 
         addHelpers();
@@ -85,6 +89,39 @@ namespace types
         }
     }
 
+    bool Object::isLinked(InternalType* obj)
+    {
+        if (obj->isMacro())
+        {
+            InternalType* pIT = obj->getAs<Macro>()->getParent();
+            //dig in parent instances
+            if (pIT != this)
+            {
+                for (auto&& c : def->getMROBases())
+                {
+                    if (instances[c] != nullptr && instances[c]->isLinked(obj))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return pIT == this;
+        }
+
+        return false;
+    }
+
+    Object* Object::getMainParent()
+    {
+        if (parent == nullptr)
+        {
+            return this;
+        }
+
+        return parent->getMainParent();
+    }
+
     void Object::loadClassdef(Classdef* def, int level)
     {
         // superclass
@@ -93,6 +130,7 @@ namespace types
             Classdef* c = std::get<1>(s);
             Object* i = new Object(c);
             i->IncreaseRef();
+            i->setParent(this);
             instances[c->getName()] = i;
         }
 
@@ -187,15 +225,22 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
 
 Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
 {
+    return insert(_pArgs, _pSource, nullptr);
+}
+ 
+Object* Object::insert(typed_list* _pArgs, InternalType* _pSource, Object* ref)
+{
     // update of property
     if (_pArgs->size() == 1 && (*_pArgs)[0]->isString())
     {
-        std::wstring field((*_pArgs)[0]->getAs<types::String>()->get(0));
+        std::wstring field((*_pArgs)[0]->getAs<String>()->get(0));
         AccessModifier access;
         if (getAccessProperty(field, access))
         {
 
-            if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+            if (access == AccessModifier::PUBLIC || 
+                (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE) ||
+                (ref != nullptr && symbol::Context::getInstance()->getCurrentObject() == ref && access != AccessModifier::PRIVATE))
             {
                 if (properties.find(field) != properties.end())
                 {
@@ -218,11 +263,11 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
                     */
                 }
 
-                for (auto&& i : instances)
+                for (auto&& c : def->getMROBases())
                 {
                     try
                     {
-                        return i.second->insert(_pArgs, _pSource);
+                        return instances[c]->insert(_pArgs, _pSource, ref == nullptr ? this : ref);
                     }
                     catch (ast::InternalError& e)
                     {
@@ -352,9 +397,9 @@ Object* Object::getInstance(const std::wstring& name)
         return it->second;
     }
 
-    for (auto&& i : instances)
+    for (auto&& c : def->getMROBases())
     {
-        Object* o = i.second->getInstance(name);
+        Object* o = instances[c]->getInstance(name);
         if (o)
         {
             return o;
@@ -377,12 +422,18 @@ Callable* Object::getMethod(const std::wstring& name)
     {
         if (methods.find(name) != methods.end())
         {
+            Callable* c = methods[name];
+            if (c->isMacro())
+            {
+                Macro* m = c->getAs<Macro>();
+                m->setParent(getMainParent());
+            }
             return methods[name];
         }
 
-        for (auto&& i : instances)
+        for (auto&& c : def->getMROBases())
         {
-            Callable* call = i.second->getMethod(name);
+            Callable* call = instances[c]->getMethod(name);
             if (call)
             {
                 return call;
@@ -401,7 +452,7 @@ Callable* Object::getMethod(const std::wstring& name)
     return nullptr;
 }
 
-bool types::Object::getAccessMethod(const std::wstring& name, AccessModifier& access)
+bool Object::getAccessMethod(const std::wstring& name, AccessModifier& access)
 {
     if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
     {
@@ -413,16 +464,16 @@ bool types::Object::getAccessMethod(const std::wstring& name, AccessModifier& ac
             return true;
         }
 
-        for (auto&& i : instances)
+        for (auto&& c : def->getMROBases())
         {
-            if (i.second->getAccessMethod(name, access))
+            if (instances[c]->getAccessMethod(name, access))
             {
                 switch (access)
                 {
-                    case types::PRIVATE:
+                    case PRIVATE:
                         access = AccessModifier::NONE;
                         break;
-                    case types::PROTECTED:
+                    case PROTECTED:
                         access = AccessModifier::PRIVATE;
                         break;
                 }
@@ -450,7 +501,6 @@ bool Object::hasProperty(const std::wstring& property)
 
 InternalType* Object::getProperty(const std::wstring& name)
 {
-    std::map<std::wstring, Object*>::iterator it = instances.begin();
     Object* o = this;
     if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
     {
@@ -459,9 +509,9 @@ InternalType* Object::getProperty(const std::wstring& name)
             return properties[name];
         }
 
-        for (auto&& i : instances)
+        for (auto&& c : def->getMROBases())
         {
-            InternalType* pIT = i.second->getProperty(name);
+            InternalType* pIT = instances[c]->getProperty(name);
             if (pIT)
             {
                 return pIT;
@@ -480,7 +530,7 @@ InternalType* Object::getProperty(const std::wstring& name)
     return nullptr;
 }
 
-bool types::Object::getAccessProperty(const std::wstring& name, AccessModifier& access)
+bool Object::getAccessProperty(const std::wstring& name, AccessModifier& access)
 {
     if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
     {
@@ -492,16 +542,16 @@ bool types::Object::getAccessProperty(const std::wstring& name, AccessModifier& 
             return true;
         }
 
-        for (auto&& i : instances)
+        for (auto&& c : def->getMROBases())
         {
-            if (i.second->getAccessProperty(name, access))
+            if (instances[c]->getAccessProperty(name, access))
             {
                 switch (access)
                 {
-                    case types::PRIVATE:
+                    case PRIVATE:
                         access = AccessModifier::NONE;
                         break;
-                    case types::PROTECTED:
+                    case PROTECTED:
                         access = AccessModifier::PRIVATE;
                         break;
                 }
@@ -522,7 +572,7 @@ bool types::Object::getAccessProperty(const std::wstring& name, AccessModifier& 
     return false;
 }
 
-types::String* Object::getFields()
+String* Object::getFields()
 {
     std::vector<std::wstring> fields;
 
@@ -542,7 +592,7 @@ types::String* Object::getFields()
         }
     }
 
-    types::String* pFields = new types::String(fields.size(), 1);
+    String* pFields = new String(fields.size(), 1);
     for (int i = 0; i < fields.size(); ++i)
     {
         pFields->set(i, fields[i].data());
@@ -563,43 +613,43 @@ void Object::addHelpers()
 }
 
 /* gateways for default overload*/
-types::Function::ReturnValue Object::object_disp(types::typed_list& in, int _iRetCount, types::typed_list& out)
+Function::ReturnValue Object::object_disp(typed_list& in, int _iRetCount, typed_list& out)
 {
-    return types::Function::OK;
+    return Function::OK;
 }
 
-types::Function::ReturnValue Object::object_outline(types::typed_list& in, int _iRetCount, types::typed_list& out)
+Function::ReturnValue Object::object_outline(typed_list& in, int _iRetCount, typed_list& out)
 {
     std::wostringstream ostr;
     ostr << " " << def->getName() << " object";
-    out.push_back(new types::String(ostr.str().data()));
-    return types::Function::OK;
+    out.push_back(new String(ostr.str().data()));
+    return Function::OK;
 }
 
-types::Function::ReturnValue Object::object_eq(types::typed_list& in, int _iRetCount, types::typed_list& out)
+Function::ReturnValue Object::object_eq(typed_list& in, int _iRetCount, typed_list& out)
 {
     //sciprint("Object::object_eq\n");
-    out.push_back(new types::Bool(in[0] == in[1]));
-    return types::Function::OK;
+    out.push_back(new Bool(in[0] == in[1]));
+    return Function::OK;
 }
 
-types::Function::ReturnValue Object::object_ne(types::typed_list& in, int _iRetCount, types::typed_list& out)
+Function::ReturnValue Object::object_ne(typed_list& in, int _iRetCount, typed_list& out)
 {
     //sciprint("Object::object_ne\n");
-    out.push_back(new types::Bool(in[0] != in[1]));
-    return types::Function::OK;
+    out.push_back(new Bool(in[0] != in[1]));
+    return Function::OK;
 }
 
-types::Function::ReturnValue Object::object_clone(types::typed_list& in, int _iRetCount, types::typed_list& out)
+Function::ReturnValue Object::object_clone(typed_list& in, int _iRetCount, typed_list& out)
 {
     //sciprint("Object::object_clone\n");
-    out.push_back(new types::Object(*this));
-    return types::Function::OK;
+    out.push_back(new Object(*this));
+    return Function::OK;
 }
 
-types::Function::ReturnValue Object::object_delete(types::typed_list& in, int _iRetCount, types::typed_list& out)
+Function::ReturnValue Object::object_delete(typed_list& in, int _iRetCount, typed_list& out)
 {
     //sciprint("Object::object_delete\n");
-    return types::Function::OK;
+    return Function::OK;
 }
 } // namespace types

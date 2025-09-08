@@ -145,6 +145,11 @@ class EXTERN_AST Macro : public Callable
         }
     }
 
+    InternalType* getParent()
+    {
+        return parent;
+    }
+
   private:
     std::vector<symbol::Variable*>* m_inputArgs;
     std::vector<symbol::Variable*>* m_outputArgs;

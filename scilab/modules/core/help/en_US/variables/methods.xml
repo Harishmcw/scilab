@@ -89,6 +89,9 @@ l = methods(m)
             <member>
                 <link linkend="properties">properties</link>
             </member>
+            <member>
+                <link linkend="enumeration">enumeration</link>
+            </member>
         </simplelist>
     </refsection>
     <refsection role="history">

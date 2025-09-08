@@ -182,6 +182,7 @@
     <ClCompile Include="sci_cell.cpp" />
     <ClCompile Include="sci_checkNamedArguments.cpp" />
     <ClCompile Include="sci_clearfun.cpp" />
+    <ClCompile Include="sci_enumeration.cpp" />
     <ClCompile Include="sci_errclear.cpp" />
     <ClCompile Include="sci_fieldnames.cpp" />
     <ClCompile Include="sci_format.cpp" />
