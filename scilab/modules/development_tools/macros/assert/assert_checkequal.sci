@@ -192,9 +192,9 @@ function [flag, errmsg] = assert_checkequal(computed, expected)
             cstr = _("computed = ") + cstr
         end
         //
-        ierr = execstr("mdiff = string(mean(computed - expected))", "errcatch");
+        ierr = execstr("mdiff = string(sum(computed <> expected))", "errcatch");
         if ( ierr == 0 ) then
-            errmsg = msprintf(gettext("%s: Assertion failed: %s  while %s (mean diff = %s)"),"assert_checkequal",estr, cstr, mdiff)
+            errmsg = msprintf(gettext("%s: Assertion failed: %s  while %s (%s values are different)"),"assert_checkequal",estr, cstr, mdiff)
         else
             errmsg = msprintf(gettext("%s: Assertion failed: %s  while %s"),"assert_checkequal", estr, cstr)
         end
