@@ -2334,6 +2334,23 @@ YY_RULE_SETUP
 case 6:
 YY_RULE_SETUP
 {
+    if (ParserSingleInstance::getControlStatus() != Parser::WithinClassdef)
+  {
+    // Should be within a function
+    wchar_t *pwText = to_wide_string(yytext);
+    if (yytext != NULL && pwText == NULL)
+    {
+      std::string str = "Can\'t convert \'";
+      str += yytext;
+      str += "\' to UTF-8";
+      BEGIN(INITIAL);
+      yyerror(str);
+      return scan_throw(FLEX_ERROR);
+    }
+    yylval.str = new std::wstring(pwText);
+    FREE(pwText);
+    return scan_throw(ID);
+  }
   if (last_token != DOT)
   {
     ParserSingleInstance::pushControlStatus(Parser::WithinProperties);
@@ -2346,6 +2363,23 @@ YY_RULE_SETUP
 case 7:
 YY_RULE_SETUP
 {
+    if (ParserSingleInstance::getControlStatus() != Parser::WithinClassdef)
+  {
+    // Should be within a function
+    wchar_t *pwText = to_wide_string(yytext);
+    if (yytext != NULL && pwText == NULL)
+    {
+      std::string str = "Can\'t convert \'";
+      str += yytext;
+      str += "\' to UTF-8";
+      BEGIN(INITIAL);
+      yyerror(str);
+      return scan_throw(FLEX_ERROR);
+    }
+    yylval.str = new std::wstring(pwText);
+    FREE(pwText);
+    return scan_throw(ID);
+  }
   if (last_token != DOT)
   {
     ParserSingleInstance::pushControlStatus(Parser::WithinMethods);
