@@ -7,21 +7,6 @@
 
 // <-- CLI SHELL MODE -->
 // <-- NO CHECK REF -->
-// --------------- Helpers ---------------
-function expect_ok(exprstr, var)
-    err = execstr(exprstr, 'errcatch');
-    assert_checktrue(err == 0);
-
-    if isdef("var", "l") then
-        execstr(sprintf("%s = resume(%s)", var, var));
-    end
-endfunction
-
-function expect_err(exprstr)
-    err = execstr(exprstr, 'errcatch');
-    assert_checkfalse(err == 0);
-endfunction
-
 // -------------------------------------------------------------
 // Basic class, ctor args, simple method
 // -------------------------------------------------------------

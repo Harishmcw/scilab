@@ -8,7 +8,7 @@
 // <-- CLI SHELL MODE -->
 // <-- NO CHECK REF -->
 
-function expect_ok(exprstr, var)
+function check_exec(exprstr, var)
     err = execstr(exprstr, 'errcatch');
     assert_checktrue(err == 0);
 
@@ -74,28 +74,28 @@ classdef VisB < VisA
 end
 
 // Inside class: all readable
-expect_ok("[v]=VisA().readAll();", "v");
+check_exec("[v]=VisA().readAll();", "v");
 assert_checkequal(v, [1 2 3]);
 
 // From child: pub + prot ok
-expect_ok("[v]=VisB().readFromChild();", "v");
+check_exec("[v]=VisB().readFromChild();", "v");
 assert_checkequal(v, [1 2]);
 
 // From child: private should fail
 expect_err("VisB().tryReadPriv();");
 
 // Outside: read access
-expect_ok("VisA().pub;");
+check_exec("VisA().pub;");
 expect_err("VisA().prot;");
 expect_err("VisA().priv;");
 
 // Outside: write access
-expect_ok("x=VisA(); x.pub=5;");
+check_exec("x=VisA(); x.pub=5;");
 expect_err("x=VisA(); x.prot=5;");
 expect_err("x=VisA(); x.priv=5;");
 
 // Child writing protected should be allowed
-expect_ok("b=VisB(); b.setProtFromChild(10); pv=b.readProt();", "pv");
+check_exec("b=VisB(); b.setProtFromChild(10); pv=b.readProt();", "pv");
 assert_checkequal(pv, 10);
 
 // -------------------------------------------------------------
@@ -134,17 +134,17 @@ classdef MethB < MethA
 end
 
 // Outside calls
-expect_ok("[s]=MethA().pub();", "s");
+check_exec("[s]=MethA().pub();", "s");
 assert_checkequal(s, "pub");
 expect_err("MethA().pro();");
 expect_err("MethA().pri();");
 
 // Inside base: private allowed
-expect_ok("[s]=MethA().callAll();", "s");
+check_exec("[s]=MethA().callAll();", "s");
 assert_checkequal(s, "pri");
 
 // From child: protected ok, private forbidden
-expect_ok("[s]=MethB().callProt();", "s");
+check_exec("[s]=MethB().callProt();", "s");
 assert_checkequal(s, "pro");
 expect_err("MethB().callPriv();");
 
@@ -166,7 +166,7 @@ end
 classdef PrivChild < PrivBase
 end
 
-expect_ok("[y]=PrivChild().getS();", "y");
+check_exec("[y]=PrivChild().getS();", "y");
 assert_checkequal(y, 99);
 
 // -------------------------------------------------------------
@@ -181,7 +181,7 @@ classdef CPublic
     end
 end
 
-expect_ok("CPublic();");
+check_exec("CPublic();");
 
 // Protected
 classdef CProt
@@ -199,7 +199,7 @@ classdef CProtChild < CProt
     end
 end
 
-expect_ok("CProtChild();");
+check_exec("CProtChild();");
 expect_err("CProt();");
 
 // Private
@@ -242,7 +242,7 @@ classdef CVar2 < CVar
     end
 end
 
-expect_ok("[y]=CVar2().var1;", "y");
+check_exec("[y]=CVar2().var1;", "y");
 assert_checkequal(y, 10);
 
 // Diamant : A <- B, A <- C, D < B, C
