@@ -57,6 +57,16 @@ namespace types
 
     bool Object::isLinked(InternalType* obj)
     {
+        if (obj->isCallable())
+        {
+            Callable* c = obj->getAs<Callable>();
+            std::wstring n = c->getName();
+            if (def->getMethod(n) == c)
+            {
+                return true;
+            }
+        }
+
         if (obj->isMacro())
         {
             InternalType* pIT = obj->getAs<Macro>()->getParent();

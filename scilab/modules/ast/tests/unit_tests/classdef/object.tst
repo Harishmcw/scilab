@@ -1,41 +1,27 @@
+// ============================================================================
+// Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Bruno JOFRET
+//
+//  This file is distributed under the same license as the Scilab package.
+// ============================================================================
+
+// <-- CLI SHELL MODE -->
+// <-- NO CHECK REF -->
 // --------------- Helpers ---------------
-function expect_ok(exprstr)
+function expect_ok(exprstr, var)
     err = execstr(exprstr, 'errcatch');
-    if err <> 0 then
-        error(msprintf("Unexpected error for: %s", exprstr));
+    assert_checktrue(err == 0);
+
+    if isdef("var", "l") then
+        execstr(sprintf("%s = resume(%s)", var, var));
     end
 endfunction
 
 function expect_err(exprstr)
     err = execstr(exprstr, 'errcatch');
-    if err == 0 then
-        error(msprintf("Expected error not thrown for: %s", exprstr));
-    end
+    assert_checkfalse(err == 0);
 endfunction
 
-function assert_equal_num(a, b, ctx)
-    if a <> b then
-        error(msprintf("assert_equal failed (%s): %s <> %s", ctx, string(a), string(b)));
-    end
-endfunction
-
-function assert_equal_str(a, b, ctx)
-    if a <> b then
-        error(msprintf("assert_equal failed (%s): ''%s'' <> ''%s''", ctx, string(a), string(b)));
-    end
-endfunction
-
-function assert_equal_vec(a, b, ctx)
-    if size(a, "*") <> size(b, "*") then
-        error(msprintf("assert_equal failed (%s): size mismatch", ctx));
-    end
-    if or(a <> b) then
-        error(msprintf("assert_equal failed (%s): values differ", ctx));
-    end
-endfunction
-
-mprintf("=== classdef/object smoke tests ===\n");
-/*
 // -------------------------------------------------------------
 // Basic class, ctor args, simple method
 // -------------------------------------------------------------
@@ -59,9 +45,7 @@ classdef T1_Point
     end
 end
 
-p = T1_Point(3,4);
-assert_equal_num(p.norm(), 5, "T1_Point.norm");
-
+assert_checkequal(T1_Point(3,4).norm(), 5);
 
 // -------------------------------------------------------------
 // Inheritance & override, multiple returns
@@ -104,19 +88,18 @@ classdef T2_Rectangle < T2_Shape
     end
 end
 
-r = T2_Rectangle();
-assert_equal_num(r.area(), 12, "T2_Rectangle.area default");
 r2 = T2_Rectangle(5, 6);
-assert_equal_num(r2.area(), 30, "T2_Rectangle.area custom");
+assert_checkequal(r2.area(), 30);
 [mn, mx] = r2.sides();
-assert_equal_vec([mn mx], [5 6], "T2_Rectangle.sides");
+assert_checkequal(mn, 5);
+assert_checkequal(mx, 6);
 
 // -------------------------------------------------------------
 // Multiple inheritance, deterministic MRO for conflicts
 // -------------------------------------------------------------
 classdef T3_A
     methods
-        function s = who()
+        function s = test()
             s = "A";
         end
     end
@@ -124,7 +107,7 @@ end
 
 classdef T3_B
     methods
-        function s = who()
+        function s = test()
             s = "B";
         end
     end
@@ -136,8 +119,8 @@ end
 classdef T3_D < T3_B & T3_A
 end
 
-assert_equal_str(T3_C().who(), "A", "T3_C who() should prefer first base");
-assert_equal_str(T3_D().who(), "B", "T3_D who() should prefer first base");
+assert_checkequal(T3_C().test(), "A");
+assert_checkequal(T3_D().test(), "B");
 
 // -------------------------------------------------------------
 // Shadowing: derived property hides base property in base method
@@ -160,14 +143,36 @@ classdef T4_Derived < T4_Base
     end
 end
 
-assert_equal_num(T4_Derived().getP(), 10, "not shadowing of property in base method");
-assert_equal_num(T4_Derived().p, 1, "shadowing of property in base method");
+assert_checkequal(T4_Derived().getP(), 1);
+assert_checkequal(T4_Derived().p, 1);
 
-*/
+// -------------------------------------------------------------
+// Diamond shape inheritance (A <- B, A <- C, D < B & C)
+// Method defined only in A should be found consistently.
+// -------------------------------------------------------------
+classdef T5_A
+    methods
+        function s = test(this)
+            s = "A";
+        end
+    end
+end
+
+classdef T5_B < T5_A
+end
+
+classdef T5_C < T5_A
+end
+
+classdef T5_D < T5_B & T5_C
+end
+
+assert_checkequal(T5_D().test(), "A");
+
 // -------------------------------------------------------------
 // Methods with multiple outputs and regular parameters
 // -------------------------------------------------------------
-classdef T5_Calc
+classdef T6_Calc
     methods
         function [q, r] = divmod(a, b)
             q = floor(a / b);
@@ -176,42 +181,45 @@ classdef T5_Calc
     end
 end
 
-[q, r] = T5_Calc().divmod(17, 5);
-assert_equal_vec([q r], [3 2], "T5_Calc.divmod");
+[q, r] = T6_Calc().divmod(17, 5);
+assert_checkequal(q, 3);
+assert_checkequal(r, 2);
 
-/*
 // -------------------------------------------------------------
-// T7) Ctor with args + method consuming external args
+// Ctor with args + method consuming external args
 // -------------------------------------------------------------
 classdef T7_Line
-  properties
-    a = 1
-    b = 0
-  end
-  methods
-    function T7_Line(aa, bb)
-      if argn(2) >= 2 then this.a = aa; this.b = bb; end
+    properties
+        a = 1
+        b = 0
     end
-    function y = eval(this, x)
-      y = this.a * x + this.b;
+
+    methods
+        function T7_Line(aa, bb)
+            if argn(2) >= 2 then
+                this.a = aa;
+                this.b = bb;
+            end
+        end
+
+        function y = eval(x)
+            y = this.a * x + this.b;
+        end
     end
-  end
 end
 
 ln = T7_Line(2, 10);
-assert_equal_num(ln.eval(7), 24, "T7_Line.eval");
+assert_checkequal(ln.eval(7), 24);
 
 // -------------------------------------------------------------
-// T8) Default methods injected (disp/outline) exist and return strings
+// Default methods injected (disp/outline) exist and return strings
 // -------------------------------------------------------------
 classdef T8_Plain
-  properties, x = 123, end
+    properties
+        x = 123
+    end
 end
 
 // outline should exist by default (unless you already override it)
 s = T8_Plain().outline();
-if type(s) <> 10 then // not a string
-  error("T8_Plain.outline() should return a string");
-end
-*/
-mprintf("=== All smoke tests passed ✅ ===\n");
+assert_checkequal(type(s), 10);

@@ -603,12 +603,13 @@ void Classdef::addHelper(const std::wstring& name, Function::ReturnValue (Classd
         attr.access = AccessModifier::PUBLIC;
         attr.isStatic = false;
         attr.hidden = true;
-        attr.callable = Function::createFunction(name, this, _pFunc, getName());
+        Function* f = Function::createFunction(name, this, _pFunc, getName());
+        f->IncreaseRef();
+        attr.callable = f;
         methods[name] = {attr, this};
     }
 }
-
-/* gateways for default overload*/
+    /* gateways for default overload*/
 Function::ReturnValue Classdef::object_disp(typed_list& in, int _iRetCount, typed_list& out)
 {
     return Function::OK;

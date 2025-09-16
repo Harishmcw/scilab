@@ -55,7 +55,7 @@
     <refsection>
         <title>Examples</title>
         <para>
-            <programlisting role="scilab-editor">
+            <programlisting role="example">
 <![CDATA[
 classdef props
     properties (public)

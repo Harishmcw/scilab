@@ -55,7 +55,7 @@
     <refsection>
         <title>Examples</title>
         <para>
-            <programlisting role="scilab-editor">
+            <programlisting role="example">
 <![CDATA[
 classdef enum
     properties
@@ -63,7 +63,11 @@ classdef enum
     end
 
     methods
-        enum(val)
+        function enum(val)
+            arguments
+                val = 0;
+            end
+
             this.value = val;
         end
     end
@@ -95,7 +99,7 @@ l = enumeration(e)
                 <link linkend="methods">methods</link>
             </member>
             <member>
-                <link linkend="proterties">proterties</link>
+                <link linkend="properties">properties</link>
             </member>
         </simplelist>
     </refsection>

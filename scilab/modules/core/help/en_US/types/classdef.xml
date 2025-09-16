@@ -73,18 +73,18 @@ end
                 <listitem>
                     <para>
                         <varname>Private</varname>: elements can be used only <varname>inside</varname> methods of this class.
+                        (Public/Protected/Private are exclusive)
+                    </para>
+                </listitem>
+                <listitem>
+                    <para>
+                        <varname>Protected</varname>: elements can be used <varname>inside</varname> methods of this class and its children (inheritance).
                         (Public/Protected/Pritave are exclusive)
                     </para>
                 </listitem>
                 <listitem>
                     <para>
-                        <varname>Protected</varname>: elements can be used <varname>inside</varname> methods of this class and its parent (inheritance).
-                        (Public/Protected/Pritave are exclusive)
-                    </para>
-                </listitem>
-                <listitem>
-                    <para>
-                        <varname>Public</varname> (default): elements can be used <varname>outside</varname> of this class.
+                        <varname>Public</varname> (default): elements can be used <varname>outside</varname> and <varname>inside</varname> of this class.
                         (Public/Protected/Pritave are exclusive)
                     </para>
                 </listitem>
@@ -133,7 +133,7 @@ end
         <para>
             Define <literal>methods</literal> of class.
             Visibility modifier can be <literal>private</literal>, <literal>protected</literal> or <literal>public</literal>.
-            In functions <literal>this</literal> must be used to access to properties or methods of the class
+            In methods <literal>this</literal> must be used to access to properties or methods of the object
             <programlisting role='no-scilab-exec'>
 <![CDATA[
 classdef <classname>
@@ -338,7 +338,7 @@ Color.BLUE
                     </informaltable>
                 </listitem>
             </itemizedlist>
-            <programlisting role='scilab-editor'>
+            <programlisting role='example'>
 <![CDATA[
 classdef Matrix
     properties
@@ -370,7 +370,7 @@ a + b
         <title>Examples</title>
         <para>
             Usage of enumeration:
-            <programlisting role='scilab-editor'>
+            <programlisting role='example'>
 <![CDATA[
 classdef Color
     properties
@@ -405,14 +405,14 @@ classdef Color
     end
 
     enumeration
-        WHITE     (255, 255, 255)
         BLACK     (  0,   0,   0)
-        RED       (255,   0,   0)
-        GREEN     (  0, 255,   0)
         BLUE      (  0,   0, 255)
-        YELLOW    (255, 255,   0)
-        MAGENTA   (255,   0, 255)
+        GREEN     (  0, 255,   0)
         CYAN      (  0, 255, 255)
+        RED       (255,   0,   0)
+        MAGENTA   (255,   0, 255)
+        YELLOW    (255, 255,   0)
+        WHITE     (255, 255, 255)
    end
 end
 
