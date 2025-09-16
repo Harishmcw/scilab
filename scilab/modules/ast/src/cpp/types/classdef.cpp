@@ -23,7 +23,7 @@ Classdef::Classdef(const std::wstring& name,
         std::map<std::wstring, OBJ_ATTR>& methods,
         std::map<std::wstring, std::vector<types::InternalType*>>& enumerations, 
         std::vector<std::wstring>& superclass)
-    : name(name), properties(properties), methods(methods), enumerations(enumerations), mroBases(superclass)
+    : name(name), enumerations(enumerations)
 {
     for (auto&& s : superclass)
     {
@@ -40,7 +40,71 @@ Classdef::Classdef(const std::wstring& name,
         }
     }
 
-    //static
+    //classdef A < B & C => C in first and after B
+    std::reverse(superclass.begin(), superclass.end());
+    for (auto&& s : superclass)
+    {
+        Classdef* def = symbol::Context::getInstance()->getClassdef(s);
+        auto supermethods = def->getMethods();
+        for (auto&& v : supermethods)
+        {
+            OBJ_ATTR attr = std::get<0>(v.second);
+            // reduce level
+            attr.access = reduceAccess(attr.access);
+            this->methods[v.first] = {attr, def};
+        }
+
+        auto superproperties = def->getProperties();
+        for (auto&& v : superproperties)
+        {
+            OBJ_ATTR attr = std::get<0>(v.second);
+            attr.access = reduceAccess(attr.access);
+            this->properties[v.first] = {attr, def};
+        }
+
+        auto superconstructors = def->getConstructors();
+        for (auto&& v : superconstructors)
+        {
+            OBJ_ATTR attr = std::get<0>(v.second);
+            attr.access = reduceAccess(attr.access);
+            this->constructors[v.first] = {attr, def};
+        }
+    }
+
+    // fill vtable
+    for (auto&& m : methods)
+    {
+        if (m.first == getName())
+        {
+            OBJ_ATTR attr;
+            attr.access = m.second.access;
+            attr.callable = m.second.callable;
+            constructors[getName()] = {attr, this};
+            continue;
+        }
+
+        m.second.hidden = false;
+        this->methods[m.first] = {m.second, this};
+    }
+
+    for (auto&& p : properties)
+    {
+        p.second.hidden = false;
+        this->properties[p.first] = {p.second, this};
+    }
+
+    addHelpers();
+    showMethodTable();
+
+    //default empty constructor information
+    if (constructors.find(getName()) == constructors.end())
+    {
+        OBJ_ATTR attr;
+        attr.access = AccessModifier::PUBLIC;
+        attr.callable = nullptr;
+        constructors[getName()] = {attr, this};
+    }
+    // static
     /*
     for (auto&& p : properties)
     {
@@ -58,6 +122,40 @@ Classdef::Classdef(const std::wstring& name,
         }
     }
     */
+}
+
+void Classdef::showMethodTable()
+{
+    int max_len = 0;
+    for (auto&& v : methods)
+    {
+        Classdef* def = std::get<1>(v.second);
+        max_len = std::max(max_len, (int)v.first.length());
+    }
+
+    for (auto&& v : methods)
+    {
+        std::wstring access;
+        switch (std::get<0>(v.second).access)
+        {
+            case AccessModifier::PUBLIC:
+            access = L"public";
+            break;
+        case AccessModifier::PROTECTED:
+            access = L"protected";
+            break;
+        case AccessModifier::PRIVATE:
+            access = L"private";
+            break;
+        case AccessModifier::NONE:
+            continue;
+        }
+
+        Classdef* def = std::get<1>(v.second);
+        sciprint("%*ls [%-9ls] (%ls)\n", -max_len, v.first.data(), access.data(), def->getName().data());
+    }
+
+    sciprint("\n");
 }
 
 Classdef::~Classdef()
@@ -79,7 +177,7 @@ Classdef::~Classdef()
     }
 }
 
-std::vector<std::tuple<std::wstring, Classdef*>> Classdef::getSuperclass()
+std::vector<std::tuple<std::wstring, Classdef*>> Classdef::getSuperclass() const
 {
     return supers;
 }
@@ -91,7 +189,7 @@ bool Classdef::isAncestorOf(const Classdef* derived)
         return true;
     }
 
-    for (auto&& t : derived->supers)
+    for (auto&& t : derived->getSuperclass())
     {
         auto* base = std::get<1>(t);
         if (base == this || this->isAncestorOf(base))
@@ -104,65 +202,81 @@ bool Classdef::isAncestorOf(const Classdef* derived)
 
 bool Classdef::invoke(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e)
 {
-    if (methods.find(name) != methods.end() || true)
+    AccessModifier ctorAccess;
+    if (getAccessMethod(getName(), ctorAccess))
     {
-        AccessModifier ctorAccess;
-        if (getAccessMethod(getName(), ctorAccess))
+        switch (ctorAccess)
         {
-            switch (ctorAccess)
+            case AccessModifier::PUBLIC:
             {
-                case AccessModifier::PUBLIC:
+                call(in, opt, _iRetCount, out);
+                return true;
+            }
+            case AccessModifier::PROTECTED:
+            {
+                types::InternalType* pIT = symbol::Context::getInstance()->getCurrentObject();
+                if (pIT != nullptr && pIT->isObject())
                 {
-                    call(in, opt, _iRetCount, out);
-                    return true;
-                }
-                case AccessModifier::PROTECTED:
-                {
-                    types::InternalType* pIT = symbol::Context::getInstance()->getCurrentObject();
-                    if (pIT != nullptr && pIT->isObject())
+                    types::Object* currentObj = pIT->getAs<types::Object>();
+                    if (currentObj)
                     {
-                        types::Object* currentObj = pIT->getAs<types::Object>();
-                        if (currentObj)
+                        types::Classdef* caller = currentObj->getClassdef();
+                        if (caller == this || isAncestorOf(caller))
                         {
-                            types::Classdef* caller = currentObj->getClassdef();
-                            if (caller == this || isAncestorOf(caller))
-                            {
-                                call(in, opt, _iRetCount, out);
-                                return true;
-                            }
+                            call(in, opt, _iRetCount, out);
+                            return true;
                         }
                     }
-                    break;
                 }
-                case AccessModifier::PRIVATE:
-                {
-                    //continue to error
-                    break;
-                }
+                break;
             }
+            case AccessModifier::PRIVATE:
+            {
+                //continue to error
+                break;
+            }
+        }
 
+        wchar_t szError[128];
+        os_swprintf(szError, 128, _W("Wrong call: constructor of '%ls' is not accessible.\n").c_str(), name.data());
+        throw ast::InternalError(szError);
+    }
+
+    /*
+    if (methods[name].access != AccessModifier::PUBLIC)
+    {
+        InternalType* pIT = symbol::Context::getInstance()->getCurrentObject();
+        if (pIT == nullptr || (pIT->isClassdef() && pIT != this) || (pIT->isObject() && pIT->getAs<Object>()->getClassdef() != this))
+        {
             wchar_t szError[128];
             os_swprintf(szError, 128, _W("Wrong call: constructor of '%ls' is not accessible.\n").c_str(), name.data());
             throw ast::InternalError(szError);
         }
-
-        /*
-        if (methods[name].access != AccessModifier::PUBLIC)
-        {
-            InternalType* pIT = symbol::Context::getInstance()->getCurrentObject();
-            if (pIT == nullptr || (pIT->isClassdef() && pIT != this) || (pIT->isObject() && pIT->getAs<Object>()->getClassdef() != this))
-            {
-                wchar_t szError[128];
-                os_swprintf(szError, 128, _W("Wrong call: constructor of '%ls' is not accessible.\n").c_str(), name.data());
-                throw ast::InternalError(szError);
-            }
-        }
-        */
     }
+    */
+
+    return false;
 }
 
 void Classdef::call(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)
 {
+    //call of class constructor in constructor (A < B  A() { B() }
+    InternalType* current = symbol::Context::getInstance()->getCurrentObject();
+    if (current && current->isObject())
+    {
+        if (_iRetCount == 0) //not an assignation
+        {
+            Object* obj = current->getAs<Object>();
+            if (isAncestorOf(obj->getClassdef()))
+            {
+                obj->IncreaseRef();
+                obj->callSuperclassContructor(this, in, opt, _iRetCount, out);
+                obj->DecreaseRef();
+                return;
+            }
+        }
+    }
+
     Object* obj = new Object(this);
     obj->IncreaseRef();
     obj->callConstructor(in, opt, _iRetCount, out);
@@ -210,69 +324,33 @@ Classdef* Classdef::insert(typed_list* _pArgs, InternalType* _pSource)
 
 bool Classdef::getAccessProperty(const std::wstring& name, AccessModifier& access)
 {
-    InternalType* pIT = symbol::Context::getInstance()->getCurrentObject();
     auto p = properties.find(name);
-    if (p != properties.end())
+    if (p == properties.end())
     {
-        access = p->second.access;
-        return true;
+        return false;
     }
 
-    for (auto&& s : supers)
-    {
-        if (std::get<1>(s)->getAccessProperty(name, access))
-        {
-            switch (access)
-            {
-                case types::PRIVATE:
-                    access = AccessModifier::NONE;
-                    break;
-                case types::PROTECTED:
-                    access = AccessModifier::PRIVATE;
-                    break;
-            }
-
-            return true;
-        }
-    }
-    return false;
+    access = std::get<0>(p->second).access;
+    return true;
 }
 
 bool Classdef::getAccessMethod(const std::wstring& name, AccessModifier& access)
 {
     auto p = methods.find(name);
-    if (p != methods.end())
+    if (p == methods.end())
     {
-        access = p->second.access;
-        return true;
-    }
-
-    for (auto&& s : supers)
-    {
-        if (std::get<1>(s)->getAccessMethod(name, access))
+        // default cstor
+        if (name == getName())
         {
-            switch (access)
-            {
-                case types::PRIVATE:
-                    access = AccessModifier::NONE;
-                    break;
-                case types::PROTECTED:
-                    access = AccessModifier::PRIVATE;
-                    break;
-            }
-
+            access = AccessModifier::PUBLIC;
             return true;
         }
+
+        return false;
     }
 
-    // default cstor
-    if (name == getName())
-    {
-        access = AccessModifier::PUBLIC;
-        return true;
-    }
-
-    return false;
+    access = std::get<0>(p->second).access;
+    return true;
 }
 
 bool Classdef::extract(const std::wstring& name, InternalType*& out)
@@ -321,22 +399,29 @@ std::wstring Classdef::getPropertyClassdef(const std::wstring& name)
     return L"";
 }
 
+Callable* Classdef::getMethod(const std::wstring& name)
+{
+    if (methods.find(name) == methods.end())
+    {
+        return nullptr;
+    }
+
+    return std::get<0>(methods[name]).callable;
+}
+
 std::wstring Classdef::getMethodClassdef(const std::wstring& name)
 {
+    if (name == getName())
+    {
+        return name;
+    }
+
     auto p = methods.find(name);
     if (p != methods.end())
     {
         return this->name;
     }
 
-    for (auto&& s : supers)
-    {
-        std::wstring p = std::get<1>(s)->getMethodClassdef(name);
-        if (p != L"")
-        {
-            return p;
-        }
-    }
     return L"";
 }
 
@@ -345,16 +430,12 @@ std::vector<std::wstring> Classdef::getPublicProperties()
     std::vector<std::wstring> props;
     for (auto&& p : properties)
     {
-        if (p.second.access == AccessModifier::PUBLIC)
+        OBJ_ATTR attr = std::get<0>(p.second);
+        sciprint("%ls: %d\n", p.first.data(), attr.hidden);
+        if (attr.hidden == false && attr.access == AccessModifier::PUBLIC)
         {
             props.push_back(p.first);
         }
-    }
-
-    for (auto&& s : supers)
-    {
-        auto p = std::get<1>(s)->getPublicProperties();
-        props.insert(props.end(), p.begin(), p.end());
     }
 
     return props;
@@ -365,16 +446,12 @@ std::vector<std::wstring> Classdef::getPublicMethods()
     std::vector<std::wstring> m;
     for (auto&& p : methods)
     {
-        if (p.second.access == AccessModifier::PUBLIC)
+        OBJ_ATTR attr = std::get<0>(p.second);
+        sciprint("%ls: %d\n", p.first.data(), attr.hidden);
+        if (attr.hidden == false && attr.access == AccessModifier::PUBLIC)
         {
             m.push_back(p.first);
         }
-    }
-
-    for (auto&& s : supers)
-    {
-        auto p = std::get<1>(s)->getPublicMethods();
-        m.insert(m.end(), p.begin(), p.end());
     }
 
     return m;
@@ -492,10 +569,84 @@ Callable* Classdef::instantiateMethod(const std::wstring& name, const OBJ_ATTR& 
     }
 }
 
-//MRO
-std::vector<std::wstring>& types::Classdef::getMROBases()
+AccessModifier Classdef::reduceAccess(AccessModifier access)
 {
-    return mroBases;
+    switch (access)
+    {
+        case AccessModifier::PROTECTED:
+            access = AccessModifier::PRIVATE;
+            break;
+        case AccessModifier::PRIVATE:
+            access = AccessModifier::NONE;
+            break;
+    }
+
+    return access;
+}
+
+void Classdef::addHelpers()
+{
+    // add undefined useful overload
+    addHelper(L"disp", &Classdef::object_disp);
+    addHelper(L"outline", &Classdef::object_outline);
+    addHelper(L"eq", &Classdef::object_eq);
+    addHelper(L"ne", &Classdef::object_ne);
+    addHelper(L"clone", &Classdef::object_clone);
+    addHelper(L"delete", &Classdef::object_delete);
+}
+
+void Classdef::addHelper(const std::wstring& name, Function::ReturnValue (Classdef::*_pFunc)(typed_list&, int, typed_list&))
+{
+    if (getMethod(name) == nullptr)
+    {
+        OBJ_ATTR attr;
+        attr.access = AccessModifier::PUBLIC;
+        attr.isStatic = false;
+        attr.hidden = true;
+        attr.callable = Function::createFunction(name, this, _pFunc, getName());
+        methods[name] = {attr, this};
+    }
+}
+
+/* gateways for default overload*/
+Function::ReturnValue Classdef::object_disp(typed_list& in, int _iRetCount, typed_list& out)
+{
+    return Function::OK;
+}
+
+Function::ReturnValue Classdef::object_outline(typed_list& in, int _iRetCount, typed_list& out)
+{
+    std::wostringstream ostr;
+    ostr << " " << getName() << " object";
+    out.push_back(new String(ostr.str().data()));
+    return Function::OK;
+}
+
+Function::ReturnValue Classdef::object_eq(typed_list& in, int _iRetCount, typed_list& out)
+{
+    // sciprint("Object::object_eq\n");
+    out.push_back(new Bool(in[0] == in[1]));
+    return Function::OK;
+}
+
+Function::ReturnValue Classdef::object_ne(typed_list& in, int _iRetCount, typed_list& out)
+{
+    // sciprint("Object::object_ne\n");
+    out.push_back(new Bool(in[0] != in[1]));
+    return Function::OK;
+}
+
+Function::ReturnValue Classdef::object_clone(typed_list& in, int _iRetCount, typed_list& out)
+{
+    // sciprint("Object::object_clone\n");
+    out.push_back(new Object(*in[0]->getAs<Object>()));
+    return Function::OK;
+}
+
+Function::ReturnValue Classdef::object_delete(typed_list& in, int _iRetCount, typed_list& out)
+{
+    // sciprint("Object::object_delete\n");
+    return Function::OK;
 }
 
 } // namespace types

@@ -1,4 +1,4 @@
-/*
+﻿/*
 *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 *  Copyright (C) 2008-2008 - DIGITEO - Antoine ELIAS
 *
@@ -73,7 +73,7 @@ void Context::destroyInstance(void)
     }
 }
 
-void Context::scope_begin(types::InternalType* object)
+void Context::scope_begin(types::InternalType* object, const std::wstring& method)
 {
     m_iLevel++;
     if (m_iLevel == SCOPE_CONSOLE)
@@ -84,6 +84,11 @@ void Context::scope_begin(types::InternalType* object)
     else
     {
         varStack.push(new VarList());
+    }
+
+    if (object && object->isObject())
+    {
+        object->getAs<types::Object>()->scope_begin(method);
     }
 
     objects.push(object);
@@ -100,6 +105,14 @@ void Context::scope_end()
     //clear varList of current scope
     if (varStack.empty() == false)
     {
+        if (objects.size() != 0)
+        {
+            if (objects.top() && objects.top()->isObject())
+            {
+                objects.top()->getAs<types::Object>()->scope_end();
+            }
+        }
+
         clearCurrentScope(true);
         objects.pop();
     }
@@ -777,7 +790,12 @@ int Context::protectedVars(std::list<std::wstring>& vars)
 
 types::InternalType* Context::getCurrentObject()
 {
-    return objects.top();
+    if (objects.size() != 0)
+    {
+        return objects.top();
+    }
+
+    return nullptr;
 }
 
 }

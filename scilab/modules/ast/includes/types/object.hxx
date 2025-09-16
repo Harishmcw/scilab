@@ -46,7 +46,6 @@ public:
     bool isInvokable() const override { return true; }
 
     bool hasMethod(const std::wstring& method);
-    Callable* getMethod(const std::wstring& name);
     virtual bool hasGetFields() { return true; }
 
     // overload this method if hasGetFields method return true
@@ -58,6 +57,7 @@ public:
 
     Function::ReturnValue callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
     Function::ReturnValue callMethod(const std::wstring& method, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
+    Function::ReturnValue callMethod(Callable* call, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
     Function::ReturnValue callSuperclassContructor(Classdef* super, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
     bool invoke(typed_list& in, optional_list& /*opt*/, int /*_iRetCount*/, typed_list& out, const ast::Exp& /*e*/) override;
 
@@ -75,34 +75,19 @@ public:
     void loadClassdef(Classdef* def, int level = 0);
     Classdef* getClassdef() const { return def; }
 
-    void addHelpers();
-    void addHelper(const std::wstring& name, Function::ReturnValue (Object::*_pFunc)(typed_list&, int, typed_list&));
-
     bool isLinked(InternalType* obj);
     void setParent(Object* p) { parent = p; }
     Object* getParent() { return parent; }
-    Object* getMainParent();
 
-  protected:
-    Function::ReturnValue object_disp(typed_list& in, int _iRetCount, typed_list& out);
-    Function::ReturnValue object_eq(typed_list& in, int _iRetCount, typed_list& out);
-    Function::ReturnValue object_ne(typed_list& in, int _iRetCount, typed_list& out);
-    Function::ReturnValue object_outline(typed_list& in, int _iRetCount, typed_list& out);
-    Function::ReturnValue object_clone(typed_list& in, int _iRetCount, typed_list& out);
-    Function::ReturnValue object_delete(typed_list& in, int _iRetCount, typed_list& out);
 
-    bool getAccessProperty(const std::wstring& name, AccessModifier& access);
-    bool getAccessMethod(const std::wstring& name, AccessModifier& access);
-
-    Object* getInstance(const std::wstring& name);
+    void scope_begin(const std::wstring& method) { scope.push(method); }
+    void scope_end() { scope.pop(); }
 
   private:
     Classdef* def;
     std::map<std::wstring, InternalType*> properties;
-    std::map<std::wstring, Callable*> methods;
     std::set<std::wstring> hidden;
     std::stack<std::wstring> scope;
-    std::map<std::wstring, Object*> instances;
     Object* parent;
 };
 } // namespace types

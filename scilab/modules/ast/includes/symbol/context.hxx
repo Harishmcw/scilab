@@ -1,4 +1,4 @@
-/*
+﻿/*
 *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 *  Copyright (C) 2007-2008 - INRIA - Bruno JOFRET
 *
@@ -51,7 +51,7 @@ public:
     /** Open a context scope i.e
     ** open the heap table one
     ** and the env table too. */
-    void scope_begin(types::InternalType* object = nullptr);
+    void scope_begin(types::InternalType* object = nullptr, const std::wstring& method = L"");
 
     /** Close a context scope i.e
     ** close the heap table one
@@ -166,7 +166,7 @@ private:
     VarStack varStack;
     Variables variables;
     Libraries libraries;
-    ObjectStack objects     ;
+    ObjectStack objects;
     Classes classes;
     VarList* console;
     int m_iLevel;

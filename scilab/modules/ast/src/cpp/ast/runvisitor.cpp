@@ -1464,6 +1464,12 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
                     continue;
                 }
 
+                if (attr == L"public")
+                {
+                    accessFlag = types::AccessModifier::PUBLIC;
+                    continue;
+                }
+
                 wchar_t szError[bsiz];
                 os_swprintf(szError, bsiz, _W("%ls: Unknown attribute \'%ls\' for properties.\n").c_str(), L"'classdef'", attr.data());
                 throw InternalError(szError, 999, a->getLocation());
@@ -1536,6 +1542,12 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
                 if (attr == L"protected")
                 {
                     accessFlag = types::AccessModifier::PROTECTED;
+                    continue;
+                }
+
+                if (attr == L"public")
+                {
+                    accessFlag = types::AccessModifier::PUBLIC;
                     continue;
                 }
 

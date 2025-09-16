@@ -88,6 +88,7 @@ int CoreModule::Load()
     symbol::Context::getInstance()->addFunction(types::Function::createFunction(L"properties", &sci_properties, MODULE_NAME));
     symbol::Context::getInstance()->addFunction(types::Function::createFunction(L"methods", &sci_methods, MODULE_NAME));
     symbol::Context::getInstance()->addFunction(types::Function::createFunction(L"enumeration", &sci_enumeration, MODULE_NAME));
+    symbol::Context::getInstance()->addFunction(types::Function::createFunction(L"show_vtable", &sci_show_vtable, MODULE_NAME));
 
 #ifndef NDEBUG
     symbol::Context::getInstance()->addFunction(types::Function::createFunction(L"inspectorGetItemCount", &sci_inspectorGetItemCount, MODULE_NAME));

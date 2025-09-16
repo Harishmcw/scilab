@@ -20,7 +20,6 @@ namespace types
     Object::Object(Classdef* classdef) : def(classdef), parent(nullptr)
     {
         loadClassdef(classdef);
-        addHelpers();
     }
 
     //copy cstor called by clone
@@ -38,22 +37,6 @@ namespace types
             properties[prop.first] = val;
             val->IncreaseRef();
         }
-
-        for (const auto& kv : obj.instances)
-        {
-            instances[kv.first] = new Object(*static_cast<Object*>(kv.second));
-        }
-
-        addHelpers();
-    }
-
-    void Object::addHelper(const std::wstring& name, Function::ReturnValue(Object::* _pFunc)(typed_list&, int, typed_list&))
-    {
-        if (getMethod(name) == nullptr)
-        {
-            methods[name] = Function::createFunction(name, this, _pFunc, def->getName());
-            hidden.insert(name);
-        }
     }
 
     Object::~Object()
@@ -70,23 +53,6 @@ namespace types
             prop.second->DecreaseRef();
             prop.second->killMe();
         }
-
-        for (auto&& method : methods)
-        {
-            if (method.second->isMacro())
-            {
-                method.second->getAs<Macro>()->setParent(nullptr);
-            }
-
-            method.second->DecreaseRef();
-            method.second->killMe();
-        }
-
-        for (auto&& i : instances)
-        {
-            i.second->DecreaseRef();
-            i.second->killMe();
-        }
     }
 
     bool Object::isLinked(InternalType* obj)
@@ -94,49 +60,17 @@ namespace types
         if (obj->isMacro())
         {
             InternalType* pIT = obj->getAs<Macro>()->getParent();
-            //dig in parent instances
-            if (pIT != this)
-            {
-                for (auto&& c : def->getMROBases())
-                {
-                    if (instances[c] != nullptr && instances[c]->isLinked(obj))
-                    {
-                        return true;
-                    }
-                }
-            }
-
             return pIT == this;
         }
 
         return false;
     }
 
-    Object* Object::getMainParent()
-    {
-        if (parent == nullptr)
-        {
-            return this;
-        }
-
-        return parent->getMainParent();
-    }
-
     void Object::loadClassdef(Classdef* def, int level)
     {
-        // superclass
-        for (auto&& s : def->getSuperclass())
-        {
-            Classdef* c = std::get<1>(s);
-            Object* i = new Object(c);
-            i->IncreaseRef();
-            i->setParent(this);
-            instances[c->getName()] = i;
-        }
-
         for (auto&& prop : def->getProperties())
         {
-            if (prop.second.isStatic == false)
+            if (std::get<0>(prop.second).isStatic == false)
             {
                 // remove previous instance from superclass
                 if (properties.find(prop.first) != properties.end())
@@ -145,32 +79,8 @@ namespace types
                     properties[prop.first]->killMe();
                 }
 
-                properties[prop.first] = def->instantiateProperty(prop.first, prop.second);
+                properties[prop.first] = def->instantiateProperty(prop.first, std::get<0>(prop.second));
                 properties[prop.first]->IncreaseRef();
-            }
-        }
-
-        for (auto&& method : def->getMethods())
-        {
-            if (method.second.isStatic == false)
-            {
-                // remove previous instance from superclass
-                if (methods.find(method.first) != methods.end())
-                {
-                    methods[method.first]->DecreaseRef();
-                    methods[method.first]->killMe();
-                }
-
-                // hide constructor for completion (obj.[TAB])
-                if (method.first == def->getName())
-                {
-                    hidden.insert(method.first);
-                }
-
-                Macro* macro = def->instantiateMethod(method.first, method.second)->getAs<Macro>();
-                macro->setParent(this);
-                macro->IncreaseRef();
-                methods[method.first] = macro;
             }
         }
     }
@@ -182,10 +92,22 @@ bool Object::invoke(typed_list& in, optional_list& /*opt*/, int /*_iRetCount*/, 
 
 bool Object::extract(const std::wstring& name, InternalType*& out)
 {
+    Classdef* ref = def;
     AccessModifier access;
-    if (getAccessProperty(name, access))
+
+    if (scope.size() > 0)
     {
-        if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+        auto methods = def->getMethods();
+        if (methods.find(scope.top()) != methods.end())
+        {
+            ref = std::get<1>(methods[scope.top()]);
+        }
+    }
+
+
+    if (ref->getAccessProperty(name, access))
+    {
+        if (access == AccessModifier::PUBLIC || (scope.size() > 0 && access != AccessModifier::NONE))
         {
             out = getProperty(name);
             //static
@@ -205,11 +127,16 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
         }
     }
 
-    if (getAccessMethod(name, access))
+    if (ref->getAccessMethod(name, access))
     {
-        if (access == AccessModifier::PUBLIC || (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+        if (access == AccessModifier::PUBLIC || (scope.size() > 0 && access != AccessModifier::NONE))
         {
-            out = getMethod(name);
+            out = def->getMethod(name);
+            if (out->isMacro())
+            {
+                out->getAs<Macro>()->setParent(this);
+            }
+
             return true;
         }
         else
@@ -219,7 +146,7 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
             throw ast::InternalError(szError);
         }
     }
-    
+
     return false;
 }
 
@@ -235,7 +162,7 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource, Object* ref)
     {
         std::wstring field((*_pArgs)[0]->getAs<String>()->get(0));
         AccessModifier access;
-        if (getAccessProperty(field, access))
+        if (def->getAccessProperty(field, access))
         {
 
             if (access == AccessModifier::PUBLIC || 
@@ -261,18 +188,6 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource, Object* ref)
                         return this;
                     }
                     */
-                }
-
-                for (auto&& c : def->getMROBases())
-                {
-                    try
-                    {
-                        return instances[c]->insert(_pArgs, _pSource, ref == nullptr ? this : ref);
-                    }
-                    catch (ast::InternalError& e)
-                    {
-                        continue;
-                    }
                 }
 
                 wchar_t szError[128];
@@ -329,6 +244,7 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource, Object* ref)
 
 Function::ReturnValue Object::callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)
 {
+    /*
     for (auto&& s : def->getSuperclass())
     {
         if (callSuperclassContructor(std::get<1>(s), in, opt, _iRetCount, out) == Function::Error)
@@ -336,24 +252,61 @@ Function::ReturnValue Object::callConstructor(typed_list& in, optional_list& opt
             return Function::Error;
         }
     }
+    */
 
-    Function::ReturnValue ret = callMethod(def->getName(), in, opt, _iRetCount, out);
-    if (ret == Function::Error)
+    OBJ_ATTR attr = def->getConstructor();
+    if (attr.callable == nullptr)
     {
-        return Function::Error;
+        return Function::OK_NoResult;
     }
 
-    return Function::OK;
+    if (attr.access != AccessModifier::PUBLIC)
+    {
+        InternalType* obj = symbol::Context::getInstance()->getCurrentObject();
+        if (obj == nullptr)
+        {
+            if (attr.access != AccessModifier::PUBLIC)
+            {
+                wchar_t szError[128];
+                os_swprintf(szError, 128, _W("Constructor of \'%ls\' is not accessible.\n").c_str(), def->getName().data());
+                throw ast::InternalError(szError);
+            }
+        }
+        else
+        {
+        }
+    }
+
+    Function::ReturnValue ret = callMethod(attr.callable, in, opt, _iRetCount, out);
+    return ret == Function::Error ? ret : Function::OK;
 }
 
 Function::ReturnValue Object::callSuperclassContructor(Classdef* super, typed_list & in, optional_list& opt, int _iRetCount, typed_list& out)
 {
+    /*
     for (auto&& s : super->getSuperclass())
     {
         callSuperclassContructor(std::get<1>(s), in, opt, _iRetCount, out);
     }
+    */
 
-    Function::ReturnValue ret = callMethod(super->getName(), in, opt, _iRetCount, out);
+    OBJ_ATTR attr = super->getConstructor();
+    if (attr.callable == nullptr)
+    {
+        return Function::OK_NoResult;
+    }
+
+    if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
+    {
+        if (attr.access == AccessModifier::PRIVATE || attr.access == AccessModifier::NONE)
+        {
+            wchar_t szError[128];
+            os_swprintf(szError, 128, _W("Constructor of \'%ls\' is not accessible.\n").c_str(), super->getName().data());
+            throw ast::InternalError(szError);
+        }
+    }
+
+    Function::ReturnValue ret = callMethod(attr.callable, in, opt, _iRetCount, out);
     if (ret == Function::Error)
     {
         return Function::Error;
@@ -364,134 +317,46 @@ Function::ReturnValue Object::callSuperclassContructor(Classdef* super, typed_li
 
 Function::ReturnValue Object::callMethod(const std::wstring& method, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)
 {
-    Callable* call = getMethod(method);
+    Callable* call = def->getMethod(method);
     if (call == nullptr)
     {
         // function not found
         return Function::OK_NoResult;
     }
 
-    scope.push(def->getMethodClassdef(method));
-    call->getAs<Macro>()->setParent(this);
+    return callMethod(call, in, opt, _iRetCount, out);
+}
+ 
+Function::ReturnValue Object::callMethod(Callable* call, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)
+{
+    if (call == nullptr)
+    {
+        // function not found
+        return Function::OK_NoResult;
+    }
 
-    Function::ReturnValue res;
+    if (call->isMacro())
+    {
+        call->getAs<Macro>()->setParent(this);
+    }
+
     try
     {
-        res = call->call(in, opt, _iRetCount, out);
+        scope.push(def->getMethodClassdef(call->getName()));
+        Function::ReturnValue res = call->call(in, opt, _iRetCount, out);
+        scope.pop();
+        return res;
     }
     catch (ast::InternalError& e)
     {
         scope.pop();
         throw e;
     }
-
-    scope.pop();
-    return res;
-}
-
-Object* Object::getInstance(const std::wstring& name)
-{
-    auto it = instances.find(name);
-    if (it != instances.end())
-    {
-        return it->second;
-    }
-
-    for (auto&& c : def->getMROBases())
-    {
-        Object* o = instances[c]->getInstance(name);
-        if (o)
-        {
-            return o;
-        }
-    }
-
-    return nullptr;
 }
 
 bool Object::hasMethod(const std::wstring& method)
 {
-    return getMethod(method) != nullptr;
-}
-
-Callable* Object::getMethod(const std::wstring& name)
-{
-    std::map<std::wstring, Object*>::iterator it = instances.begin();
-    Object* o = this;
-    if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
-    {
-        if (methods.find(name) != methods.end())
-        {
-            Callable* c = methods[name];
-            if (c->isMacro())
-            {
-                Macro* m = c->getAs<Macro>();
-                m->setParent(getMainParent());
-            }
-            return methods[name];
-        }
-
-        for (auto&& c : def->getMROBases())
-        {
-            Callable* call = instances[c]->getMethod(name);
-            if (call)
-            {
-                return call;
-            }
-        }
-    }
-    else
-    {
-        o = getInstance(scope.top());
-        if (o)
-        {
-            return o->getMethod(name);
-        }
-    }
-
-    return nullptr;
-}
-
-bool Object::getAccessMethod(const std::wstring& name, AccessModifier& access)
-{
-    if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
-    {
-        auto props = def->getMethods();
-        auto p = props.find(name);
-        if (p != props.end())
-        {
-            access = p->second.access;
-            return true;
-        }
-
-        for (auto&& c : def->getMROBases())
-        {
-            if (instances[c]->getAccessMethod(name, access))
-            {
-                switch (access)
-                {
-                    case PRIVATE:
-                        access = AccessModifier::NONE;
-                        break;
-                    case PROTECTED:
-                        access = AccessModifier::PRIVATE;
-                        break;
-                }
-
-                return true;
-            }
-        }
-    }
-    else
-    {
-        Object* o = getInstance(scope.top());
-        if (o)
-        {
-            return o->getAccessMethod(name, access);
-        }
-    }
-
-    return false;
+    return def->getMethod(method) != nullptr;
 }
 
 bool Object::hasProperty(const std::wstring& property)
@@ -501,82 +366,19 @@ bool Object::hasProperty(const std::wstring& property)
 
 InternalType* Object::getProperty(const std::wstring& name)
 {
-    Object* o = this;
-    if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
+    if (properties.find(name) != properties.end())
     {
-        if (properties.find(name) != properties.end())
-        {
-            return properties[name];
-        }
-
-        for (auto&& c : def->getMROBases())
-        {
-            InternalType* pIT = instances[c]->getProperty(name);
-            if (pIT)
-            {
-                return pIT;
-            }
-        }
-    }
-    else
-    {
-        o = getInstance(scope.top());
-        if (o)
-        {
-            return o->getProperty(name);
-        }
+        return properties[name];
     }
 
     return nullptr;
-}
-
-bool Object::getAccessProperty(const std::wstring& name, AccessModifier& access)
-{
-    if (scope.size() == 0 || scope.top() == L"" || scope.top() == def->getName())
-    {
-        auto props = def->getProperties();
-        auto p = props.find(name);
-        if (p != props.end())
-        {
-            access = p->second.access;
-            return true;
-        }
-
-        for (auto&& c : def->getMROBases())
-        {
-            if (instances[c]->getAccessProperty(name, access))
-            {
-                switch (access)
-                {
-                    case PRIVATE:
-                        access = AccessModifier::NONE;
-                        break;
-                    case PROTECTED:
-                        access = AccessModifier::PRIVATE;
-                        break;
-                }
-
-                return true;
-            }
-        }
-    }
-    else
-    {
-        Object* o = getInstance(scope.top());
-        if (o)
-        {
-            return o->getAccessProperty(name, access);
-        }
-    }
-
-    return false;
 }
 
 String* Object::getFields()
 {
     std::vector<std::wstring> fields;
 
-    for (auto&& p : properties)
+    for (auto&& p : def->getProperties())
     {
         if (hidden.find(p.first) == hidden.end())
         {
@@ -584,7 +386,7 @@ String* Object::getFields()
         }
     }
 
-    for (auto&& m : methods)
+    for (auto&& m : def->getMethods())
     {
         if (hidden.find(m.first) == hidden.end())
         {
@@ -599,57 +401,5 @@ String* Object::getFields()
     }
 
     return pFields;
-}
-
-void Object::addHelpers()
-{
-    // add undefined useful overload
-    addHelper(L"disp", &Object::object_disp);
-    addHelper(L"outline", &Object::object_outline);
-    addHelper(L"eq", &Object::object_eq);
-    addHelper(L"ne", &Object::object_ne);
-    addHelper(L"clone", &Object::object_clone);
-    addHelper(L"delete", &Object::object_delete);
-}
-
-/* gateways for default overload*/
-Function::ReturnValue Object::object_disp(typed_list& in, int _iRetCount, typed_list& out)
-{
-    return Function::OK;
-}
-
-Function::ReturnValue Object::object_outline(typed_list& in, int _iRetCount, typed_list& out)
-{
-    std::wostringstream ostr;
-    ostr << " " << def->getName() << " object";
-    out.push_back(new String(ostr.str().data()));
-    return Function::OK;
-}
-
-Function::ReturnValue Object::object_eq(typed_list& in, int _iRetCount, typed_list& out)
-{
-    //sciprint("Object::object_eq\n");
-    out.push_back(new Bool(in[0] == in[1]));
-    return Function::OK;
-}
-
-Function::ReturnValue Object::object_ne(typed_list& in, int _iRetCount, typed_list& out)
-{
-    //sciprint("Object::object_ne\n");
-    out.push_back(new Bool(in[0] != in[1]));
-    return Function::OK;
-}
-
-Function::ReturnValue Object::object_clone(typed_list& in, int _iRetCount, typed_list& out)
-{
-    //sciprint("Object::object_clone\n");
-    out.push_back(new Object(*this));
-    return Function::OK;
-}
-
-Function::ReturnValue Object::object_delete(typed_list& in, int _iRetCount, typed_list& out)
-{
-    //sciprint("Object::object_delete\n");
-    return Function::OK;
 }
 } // namespace types

@@ -1,4 +1,4 @@
-/*
+﻿/*
 *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 *  Copyright (C) 2008-2008 - DIGITEO - Antoine ELIAS
 *
@@ -48,7 +48,6 @@ public :
     static Double*              Identity(int _iDims, const int* _piDims);
     static Double*              Identity(int _iDims, const int* _piDims, double _dblReal);
     static Double*              Identity(int _iDims, const int* _piDims, double _dblReal, double _dblImg);
-
 
     /*data management*/
     double*                     getReal() const;

@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2014 - Scilab Enterprises - Antoine ELIAS
  *
@@ -240,7 +240,7 @@ void RunVisitorT<T>::visitprivate(const CallExp& e)
         setExpectedSize(iSaveExpectedSize);
 
         // override iRetCount only in relevant cases
-        if (pIT->isCallable() && e.getParent()->isSeqExp())
+        if (pIT->isCallable() && e.getParent()->isSeqExp() || pIT->isClassdef())
         {
             iRetCount = std::max(0, iRetCount);
         }

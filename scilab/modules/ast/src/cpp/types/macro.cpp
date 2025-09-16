@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2009-2009 - DIGITEO - Bruno JOFRET
  *  Copyright (C) 2023 - Dassault Systèmes S.E. - Antoine ELIAS
@@ -369,11 +369,15 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
     symbol::Context* pContext = symbol::Context::getInstance();
 
     // open a new scope
-    pContext->scope_begin(parent);
+    pContext->scope_begin(parent, getName());
     if (parent != nullptr)
     {
-        pContext->put(symbol::Symbol(L"this"), parent);
+        if (parent->isObject())
+        {
+            pContext->put(symbol::Symbol(L"this"), parent);
+        }
     }
+
     // store the line number where is stored this macro in file.
     ConfigVariable::macroFirstLine_begin(getFirstLine());
 

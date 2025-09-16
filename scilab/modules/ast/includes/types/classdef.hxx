@@ -32,6 +32,7 @@ struct OBJ_ATTR
     ARG arg;
     AccessModifier access;
     bool isStatic;
+    bool hidden;
     Callable* callable;
 };
 
@@ -109,8 +110,6 @@ public:
     }
 
     std::wstring getName() { return name; }
-    std::map<std::wstring, OBJ_ATTR> getProperties() { return properties; }
-    std::map<std::wstring, OBJ_ATTR> getMethods() { return methods; }
 
     std::vector<std::wstring> getPublicProperties();
     std::vector<std::wstring> getPublicMethods();
@@ -119,7 +118,7 @@ public:
     bool getAccessProperty(const std::wstring& name, AccessModifier& access);
     bool getAccessMethod(const std::wstring& name, AccessModifier& access);
 
-    std::vector<std::tuple<std::wstring, Classdef*>> getSuperclass();
+    std::vector<std::tuple<std::wstring, Classdef*>> getSuperclass() const;
 
     bool isInvokable() const
     {
@@ -146,18 +145,44 @@ public:
 
     InternalType* instantiateProperty(const std::wstring& name, const OBJ_ATTR& attr);
     Callable* instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr, bool isStatic = false);
-    std::vector<std::wstring>& getMROBases();
-  private:
+private:
     std::wstring name;
-    std::map<std::wstring, OBJ_ATTR> properties;
-    std::map<std::wstring, OBJ_ATTR> methods;
     std::map<std::wstring, std::vector<types::InternalType*>> enumerations;
     std::map<std::wstring, InternalType*> instances;
     std::vector<std::tuple<std::wstring, Classdef*>> supers;
 
     void Classdef::call(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
 
-    std::vector<std::wstring> mroBases;
+/*****************************/
+
+    //new implementation following rules of shadowing of scripting languages (js/python/matlab)
+    std::map<std::wstring, std::tuple<OBJ_ATTR, Classdef*>> methods;
+    std::map<std::wstring, std::tuple<OBJ_ATTR, Classdef*>> properties;
+    std::map<std::wstring, std::tuple<OBJ_ATTR, Classdef*>> constructors;
+
+    AccessModifier reduceAccess(AccessModifier access);
+  public:
+
+    void addHelpers();
+    void addHelper(const std::wstring& name, Function::ReturnValue (Classdef::*_pFunc)(typed_list&, int, typed_list&));
+    
+    std::map<std::wstring, std::tuple<OBJ_ATTR, Classdef*>> getMethods() { return methods; }
+    std::map<std::wstring, std::tuple<OBJ_ATTR, Classdef*>> getConstructors() { return constructors; }
+
+    Callable* getMethod(const std::wstring& name);
+
+    OBJ_ATTR getConstructor() { return std::get<0>(constructors[getName()]); }
+    void showMethodTable();
+
+    std::map<std::wstring, std::tuple<OBJ_ATTR, Classdef*>> getProperties() { return properties; }
+
+protected:
+    Function::ReturnValue object_disp(typed_list& in, int _iRetCount, typed_list& out);
+    Function::ReturnValue object_eq(typed_list& in, int _iRetCount, typed_list& out);
+    Function::ReturnValue object_ne(typed_list& in, int _iRetCount, typed_list& out);
+    Function::ReturnValue object_outline(typed_list& in, int _iRetCount, typed_list& out);
+    Function::ReturnValue object_clone(typed_list& in, int _iRetCount, typed_list& out);
+    Function::ReturnValue object_delete(typed_list& in, int _iRetCount, typed_list& out);
 };
 } // namespace types
 

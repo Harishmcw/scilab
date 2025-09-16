@@ -160,6 +160,7 @@ end
 expect_ok("[y]=PrivChild().getS();", "y");
 assert_checkequal(y, 99);
 
+
 // -------------------------------------------------------------
 // Constructor visibility (public/protected/private)
 // -------------------------------------------------------------
@@ -169,6 +170,21 @@ classdef CPublic
     methods, function CPublic(), end, end
 end
 expect_ok("CPublic();");
+
+
+function expect_ok(exprstr, var)
+    err = execstr(exprstr, 'errcatch');
+    assert_checktrue(err == 0);
+
+    if isdef("var", "l") then
+        execstr(sprintf("%s = resume(%s)", var, var));
+    end
+endfunction
+
+function expect_err(exprstr)
+    err = execstr(exprstr, 'errcatch');
+    assert_checkfalse(err == 0);
+endfunction
 
 // Protected
 classdef CProt
@@ -191,3 +207,17 @@ classdef CPrivChild < CPriv
 end
 expect_err("CPrivChild();");
 expect_err("CPriv();");
+
+
+classdef CVar
+    properties, var1 = 1; end
+    methods, function CVar(), this.var1 = 10, end, end
+end
+
+classdef CVar2 < CVar
+    methods, function CVar2(), CVar(); end, end
+end
+
+expect_ok("[y]=CVar2().var1;", "y");
+assert_checkequal(y, 10);
+

@@ -1,7 +1,3 @@
-// classdef_object_smoke_tests.sce
-// General test cases exercising classdef & objects
-// Run with: exec('classdef_object_smoke_tests.sce', -1)
-
 // --------------- Helpers ---------------
 function expect_ok(exprstr)
     err = execstr(exprstr, 'errcatch');
