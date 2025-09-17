@@ -366,9 +366,9 @@ Grammar
   308 argumentsControl: "arguments" "end of line" argumentsDeclarations "end"
   309                 | "arguments" "end of line" "end"
 
-  310 argumentsDeclarations: argumentsDeclarations argumentDeclaration lineEnd
+  310 argumentsDeclarations: argumentsDeclarations argumentDeclaration declarationBreak
   311                      | argumentsDeclarations "line comment" "end of line"
-  312                      | argumentDeclaration lineEnd
+  312                      | argumentDeclaration declarationBreak
   313                      | "line comment" "end of line"
 
   314 argumentDeclaration: argumentName argumentDimension argumentValidators argumentDefaultValue
@@ -729,7 +729,7 @@ Nonterminals, with rules where they appear
         on right: 120 121 124
     declarationBreak (119)
         on left: 126 127 128 129 130
-        on right: 70 71 72 73 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113
+        on right: 70 71 72 73 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 310 312
     functionBody <t_seq_exp> (120)
         on left: 131 132
         on right: 110 111 112 113 114 115 116 117
@@ -891,7 +891,7 @@ Nonterminals, with rules where they appear
         on right: 374 375 440
     lineEnd (173)
         on left: 441 442
-        on right: 126 310 312
+        on right: 126
     keywords <t_simple_var> (174)
         on left: 443 444 445 446 447 448 449 450 451 452 453 454 455 456 457 458 459 460
         on right: 221 224 299 302
@@ -5866,9 +5866,9 @@ State 87
 
   308 argumentsControl: "arguments" "end of line" • argumentsDeclarations "end"
   309                 | "arguments" "end of line" • "end"
-  310 argumentsDeclarations: • argumentsDeclarations argumentDeclaration lineEnd
+  310 argumentsDeclarations: • argumentsDeclarations argumentDeclaration declarationBreak
   311                      | • argumentsDeclarations "line comment" "end of line"
-  312                      | • argumentDeclaration lineEnd
+  312                      | • argumentDeclaration declarationBreak
   313                      | • "line comment" "end of line"
   314 argumentDeclaration: • argumentName argumentDimension argumentValidators argumentDefaultValue
   315                    | • argumentName argumentDimension "identifier" argumentValidators argumentDefaultValue
@@ -14255,7 +14255,7 @@ State 215
 State 216
 
   308 argumentsControl: "arguments" "end of line" argumentsDeclarations • "end"
-  310 argumentsDeclarations: argumentsDeclarations • argumentDeclaration lineEnd
+  310 argumentsDeclarations: argumentsDeclarations • argumentDeclaration declarationBreak
   311                      | argumentsDeclarations • "line comment" "end of line"
   314 argumentDeclaration: • argumentName argumentDimension argumentValidators argumentDefaultValue
   315                    | • argumentName argumentDimension "identifier" argumentValidators argumentDefaultValue
@@ -14272,14 +14272,22 @@ State 216
 
 State 217
 
-  312 argumentsDeclarations: argumentDeclaration • lineEnd
+  126 declarationBreak: • lineEnd
+  127                 | • ";"
+  128                 | • ";" "end of line"
+  129                 | • ","
+  130                 | • "," "end of line"
+  312 argumentsDeclarations: argumentDeclaration • declarationBreak
   441 lineEnd: • "end of line"
   442        | • "line comment" "end of line"
 
     "end of line"   shift, and go to state 219
+    ","             shift, and go to state 220
+    ";"             shift, and go to state 221
     "line comment"  shift, and go to state 223
 
-    lineEnd  go to state 416
+    declarationBreak  go to state 416
+    lineEnd           go to state 225
 
 
 State 218
@@ -26400,19 +26408,27 @@ State 414
 
 State 415
 
-  310 argumentsDeclarations: argumentsDeclarations argumentDeclaration • lineEnd
+  126 declarationBreak: • lineEnd
+  127                 | • ";"
+  128                 | • ";" "end of line"
+  129                 | • ","
+  130                 | • "," "end of line"
+  310 argumentsDeclarations: argumentsDeclarations argumentDeclaration • declarationBreak
   441 lineEnd: • "end of line"
   442        | • "line comment" "end of line"
 
     "end of line"   shift, and go to state 219
+    ","             shift, and go to state 220
+    ";"             shift, and go to state 221
     "line comment"  shift, and go to state 223
 
-    lineEnd  go to state 492
+    declarationBreak  go to state 492
+    lineEnd           go to state 225
 
 
 State 416
 
-  312 argumentsDeclarations: argumentDeclaration lineEnd •
+  312 argumentsDeclarations: argumentDeclaration declarationBreak •
 
     $default  reduce using rule 312 (argumentsDeclarations)
 
@@ -29039,7 +29055,7 @@ State 491
 
 State 492
 
-  310 argumentsDeclarations: argumentsDeclarations argumentDeclaration lineEnd •
+  310 argumentsDeclarations: argumentsDeclarations argumentDeclaration declarationBreak •
 
     $default  reduce using rule 310 (argumentsDeclarations)
 

@@ -93,6 +93,7 @@ GATEWAY_CPP_SOURCES = \
 	sci_gateway/cpp/sci_clearfun.cpp \
 	sci_gateway/cpp/sci_clearglobal.cpp \
 	sci_gateway/cpp/sci_debug.cpp \
+	sci_gateway/cpp/sci_enumeration.cpp \
 	sci_gateway/cpp/sci_errclear.cpp \
 	sci_gateway/cpp/sci_error.cpp \
 	sci_gateway/cpp/sci_exists.cpp \
@@ -132,6 +133,7 @@ GATEWAY_CPP_SOURCES = \
 	sci_gateway/cpp/sci_quit.cpp \
 	sci_gateway/cpp/sci_recursionlimit.cpp \
 	sci_gateway/cpp/sci_sciargs.cpp \
+    sci_gateway/cpp/sci_show_vtable.cpp \
 	sci_gateway/cpp/sci_skipArguments.cpp \
 	sci_gateway/cpp/sci_struct.cpp \
 	sci_gateway/cpp/sci_tlist.cpp \

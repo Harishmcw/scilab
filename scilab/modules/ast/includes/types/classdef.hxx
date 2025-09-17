@@ -151,7 +151,7 @@ private:
     std::map<std::wstring, InternalType*> instances;
     std::vector<std::tuple<std::wstring, Classdef*>> supers;
 
-    void Classdef::call(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
+    void call(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
 
 /*****************************/
 

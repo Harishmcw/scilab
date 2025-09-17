@@ -1460,7 +1460,7 @@ ARGUMENTS EOL argumentsDeclarations END           { $$ = $3; print_rules("argume
 ** -*- ARGUMENTS DECLARATIONS -*-
 */
 argumentsDeclarations :
-argumentsDeclarations argumentDeclaration lineEnd       {
+argumentsDeclarations argumentDeclaration declarationBreak       {
         $1->getExps().push_back($2);
         $$ = $1;
         print_rules("argumentsDeclarations", "argumentsDeclarations EOL argumentDeclaration EOL");
@@ -1470,7 +1470,7 @@ argumentsDeclarations argumentDeclaration lineEnd       {
         $$ = $1;
         print_rules("argumentsDeclarations", "argumentsDeclarations EOL argumentDeclaration EOL");
     }
-| argumentDeclaration lineEnd                           {
+| argumentDeclaration declarationBreak                           {
         ast::exps_t* tmp = new ast::exps_t;
         tmp->push_back($1);
         $$ = new ast::ArgumentsExp(@$, *tmp);
