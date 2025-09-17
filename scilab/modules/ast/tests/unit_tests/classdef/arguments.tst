@@ -6,7 +6,7 @@ classdef test
     methods
         function enum(val)
             arguments
-                val = 0;
+                val = 0
             end
 
             this.value = val;

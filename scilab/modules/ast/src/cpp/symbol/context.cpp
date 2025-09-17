@@ -417,17 +417,16 @@ bool Context::put(const Symbol& _key, types::InternalType* _pIT)
     return put(var, _pIT);
 }
 
-bool Context::addClassdef(types::Classdef* c)
+bool Context::addClassdef(types::Classdef* def)
 {
-    Symbol s = Symbol(c->getName());
-    c->IncreaseRef();
+    Symbol s = Symbol(def->getName());
+    def->IncreaseRef();
     if (classes.find(s) != classes.end())
     {
         classes[s]->DecreaseRef();
         classes[s]->killMe();
     }
-
-    classes[s] = c;
+    classes[s] = def;
     return true;
 }
 

@@ -134,7 +134,7 @@ public:
     bool put(Variable* _var, types::InternalType* _pIT);
     /*add symbol and value in the previous scope*/
     bool putInPreviousScope(Variable* _var, types::InternalType* _pIT);
-    bool addClassdef(types::Classdef*);
+    bool addClassdef(types::Classdef* def);
     types::Classdef* getClassdef(const std::wstring& name);
 
     /* remove symbol/value association */
