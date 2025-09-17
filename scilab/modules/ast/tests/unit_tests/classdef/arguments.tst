@@ -1,12 +1,21 @@
+// ============================================================================
+// Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+// Copyright (C) 2025 - Dassault Systèmes S.E. - Antoine ELIAS
+//
+//  This file is distributed under the same license as the Scilab package.
+// ============================================================================
+// <-- CLI SHELL MODE -->
+// <-- NO CHECK REF -->
+
 classdef test
     properties
         value = 0
     end
 
     methods
-        function enum(val)
+        function test(val)
             arguments
-                val = 0
+                val = 10;
             end
 
             this.value = val;
@@ -14,4 +23,4 @@ classdef test
     end
 end
 
-test();
+assert_checkequal(test().value, 10);

@@ -94,7 +94,7 @@ Classdef::Classdef(const std::wstring& name,
     }
 
     addHelpers();
-    showMethodTable();
+    //showMethodTable();
 
     //default empty constructor information
     if (constructors.find(getName()) == constructors.end())
