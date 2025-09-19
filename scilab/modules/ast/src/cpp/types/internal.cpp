@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2015 - Scilab Enterprises - Calixte DENIZET
  *
@@ -331,6 +331,11 @@ bool InternalType::isClassdef(void)
 }
 
 bool InternalType::isObject(void)
+{
+    return false;
+}
+
+bool InternalType::isObjectMethod(void)
 {
     return false;
 }

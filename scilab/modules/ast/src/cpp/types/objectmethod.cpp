@@ -1,0 +1,39 @@
+﻿/*
+ *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+ *  Copyright (C) 2025 - Dassault Système S.E. - Antoine ELIAS
+ *
+ * For more information, see the COPYING file which you should have received
+ * along with this program.
+ */
+
+#include "objectmethod.hxx"
+#include "macro.hxx"
+
+extern "C"
+{
+#include "sciprint.h"
+}
+
+namespace types
+{
+ObjectMethod::ObjectMethod(Object* obj, Callable* cal) : Callable(), object(obj), callable(cal)
+{
+    obj->IncreaseRef();
+}
+
+ObjectMethod::~ObjectMethod()
+{
+    object->DecreaseRef();
+    object->killMe();
+}
+
+Callable::ReturnValue ObjectMethod::call(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)
+{
+    if (callable->isMacro())
+    {
+        callable->getAs<Macro>()->setParent(object);
+    }
+
+    return callable->call(in, opt, _iRetCount, out);
+}
+} // namespace type

@@ -370,12 +370,9 @@ Callable::ReturnValue Macro::call(typed_list& in, optional_list& opt, int _iRetC
 
     // open a new scope
     pContext->scope_begin(parent, getName());
-    if (parent != nullptr)
+    if (parent != nullptr && parent->isObject())
     {
-        if (parent->isObject())
-        {
-            pContext->put(symbol::Symbol(L"this"), parent);
-        }
+        pContext->put(symbol::Symbol(L"this"), parent);
     }
 
     // store the line number where is stored this macro in file.

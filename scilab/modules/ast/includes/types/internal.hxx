@@ -113,7 +113,8 @@ class EXTERN_AST InternalType
         ScilabVoid,
         ScilabLibrary,
         ScilabClassdef,
-        ScilabObject
+        ScilabObject,
+        ScilabObjectMethod
     };
 
     enum ScilabId
@@ -188,6 +189,7 @@ class EXTERN_AST InternalType
         IdLibrary,
         IdClassdef,
         IdObject,
+        IdObjectMethod,
         IdLast // must always be the last value
     };
 
@@ -420,6 +422,7 @@ class EXTERN_AST InternalType
     virtual bool isVoid(void);
     virtual bool isClassdef(void);
     virtual bool isObject(void);
+    virtual bool isObjectMethod(void);
 
     virtual bool isA(const std::wstring& type);
     void clearPrintState();

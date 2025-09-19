@@ -29,6 +29,7 @@ enum AccessModifier
 
 struct OBJ_ATTR
 {
+    OBJ_ATTR() : access(AccessModifier::PUBLIC), isStatic(false), hidden(true), callable(nullptr) {}
     ARG arg;
     AccessModifier access;
     bool isStatic;

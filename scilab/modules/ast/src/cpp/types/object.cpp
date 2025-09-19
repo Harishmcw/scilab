@@ -8,6 +8,7 @@
 
 #include "object.hxx"
 #include "macro.hxx"
+#include "objectmethod.hxx"
 
 extern "C"
 {
@@ -141,12 +142,7 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
     {
         if (access == AccessModifier::PUBLIC || (scope.size() > 0 && access != AccessModifier::NONE))
         {
-            out = def->getMethod(name);
-            if (out->isMacro())
-            {
-                out->getAs<Macro>()->setParent(this);
-            }
-
+            out = new ObjectMethod(this, def->getMethod(name));
             return true;
         }
         else
@@ -254,16 +250,6 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource, Object* ref)
 
 Function::ReturnValue Object::callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)
 {
-    /*
-    for (auto&& s : def->getSuperclass())
-    {
-        if (callSuperclassContructor(std::get<1>(s), in, opt, _iRetCount, out) == Function::Error)
-        {
-            return Function::Error;
-        }
-    }
-    */
-
     OBJ_ATTR attr = def->getConstructor();
     if (attr.callable == nullptr)
     {
@@ -293,13 +279,6 @@ Function::ReturnValue Object::callConstructor(typed_list& in, optional_list& opt
 
 Function::ReturnValue Object::callSuperclassContructor(Classdef* super, typed_list & in, optional_list& opt, int _iRetCount, typed_list& out)
 {
-    /*
-    for (auto&& s : super->getSuperclass())
-    {
-        callSuperclassContructor(std::get<1>(s), in, opt, _iRetCount, out);
-    }
-    */
-
     OBJ_ATTR attr = super->getConstructor();
     if (attr.callable == nullptr)
     {

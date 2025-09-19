@@ -49,7 +49,6 @@ class EXTERN_AST Macro : public Callable
 
     virtual ~Macro();
 
-    // FIXME : Should not return NULL;
     Macro* clone() override;
 
     inline ScilabType getType(void) override

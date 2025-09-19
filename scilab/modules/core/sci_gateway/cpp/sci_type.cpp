@@ -71,6 +71,7 @@ types::Function::ReturnValue sci_type(types::typed_list &in, int _iRetCount, typ
             break;
         case types::InternalType::ScilabMacroFile :
         case types::InternalType::ScilabMacro :
+        case types::InternalType::ScilabObjectMethod:
             type = sci_c_function;
             break;
         case types::InternalType::ScilabList :

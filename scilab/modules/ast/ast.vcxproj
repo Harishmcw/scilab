@@ -433,6 +433,7 @@ lib /DEF:"$(ProjectDir)functions_manager_import.def" /SUBSYSTEM:WINDOWS /MACHINE
     <ClInclude Include="includes\types\matrixiterator.hxx" />
     <ClInclude Include="includes\types\mlist.hxx" />
     <ClInclude Include="includes\types\object.hxx" />
+    <ClInclude Include="includes\types\objectmethod.hxx" />
     <ClInclude Include="includes\types\overload.hxx" />
     <ClInclude Include="includes\types\pointer.hxx" />
     <ClInclude Include="includes\types\polynom.hxx" />
@@ -532,6 +533,7 @@ lib /DEF:"$(ProjectDir)functions_manager_import.def" /SUBSYSTEM:WINDOWS /MACHINE
     <ClCompile Include="src\cpp\types\macrofile.cpp" />
     <ClCompile Include="src\cpp\types\mlist.cpp" />
     <ClCompile Include="src\cpp\types\object.cpp" />
+    <ClCompile Include="src\cpp\types\objectmethod.cpp" />
     <ClCompile Include="src\cpp\types\overload.cpp" />
     <ClCompile Include="src\cpp\types\polynom.cpp" />
     <ClCompile Include="src\cpp\types\singlepoly.cpp" />
