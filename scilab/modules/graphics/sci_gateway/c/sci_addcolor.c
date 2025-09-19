@@ -21,6 +21,7 @@
 #include "createGraphicObject.h"
 #include "graphicObjectProperties.h"
 #include "getGraphicObjectProperty.h"
+#include "CurrentSubwin.h"
 #include "sciprint.h"
 
 int checkValue(double dblValue)
@@ -45,12 +46,10 @@ int checkValues(double* pdblValues, int iRows)
 int sci_addcolor(char *fname, void* pvApiCtx)
 {
     SciErr sciErr;
-    int i = 0;
     int* piAddr = NULL;
     int iRows = 0;
     int iCols = 0;
     double* pdblColor = NULL;
-    double color[3];
 
     int iCurrentFigure = 0;
     int iCurrentSubwin = 0;
