@@ -17,7 +17,7 @@
           xml:lang="en" xml:id="colormap">
     <refnamediv>
         <refname>colormap</refname>
-        <refpurpose>set and/or get a figure colormap.</refpurpose>
+        <refpurpose>set and/or get a figure/axes colormap.</refpurpose>
     </refnamediv>
     <refsynopsisdiv>
         <title>Syntax</title>
@@ -39,7 +39,7 @@
                 <term>h</term>
                 <listitem>
                     <para>
-                        A figure handle. If not given the current figure is used (See <link linkend="gcf">gcf</link>).
+                        A figure or axes handle. If not given the current figure is used (See <link linkend="gcf">gcf</link>).
                     </para>
                 </listitem>
             </varlistentry>
@@ -62,13 +62,13 @@
             <literal>cmap = colormap()</literal> returns the current figure colormap.
         </para>
         <para>
-            <literal>cmap = colormap(h)</literal> returns the colormap of the figure handle <literal>h</literal>.
+            <literal>cmap = colormap(h)</literal> returns the colormap of the figure/axes handle <literal>h</literal>.
         </para>
         <para>
             <literal>[cmap =] colormap(m)</literal> sets the colormap <literal>m</literal> to the current figure. <literal>cmap</literal> is only returned when the output of the function is assigned.
         </para>
         <para>
-            <literal>[cmap =] colormap(h, m)</literal> sets the colormap <literal>m</literal> to the figure handle <literal>h</literal>. <literal>cmap</literal> is only returned when the output of the function is assigned.
+            <literal>[cmap =] colormap(h, m)</literal> sets the colormap <literal>m</literal> to the figure/axes handle <literal>h</literal>. <literal>cmap</literal> is only returned when the output of the function is assigned.
         </para>
     </refsection>
     <refsection>
