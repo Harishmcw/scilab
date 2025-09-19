@@ -239,20 +239,20 @@ am__libsciast_la_SOURCES_DIST = src/c/operations/doublecomplex.c \
 	src/cpp/types/cell.cpp src/cpp/types/double.cpp \
 	src/cpp/types/file.cpp src/cpp/types/function.cpp \
 	src/cpp/types/classdef.cpp src/cpp/types/object.cpp \
-	src/cpp/types/graphichandle.cpp src/cpp/types/implicitlist.cpp \
-	src/cpp/types/int.cpp src/cpp/types/library.cpp \
-	src/cpp/types/list.cpp src/cpp/types/listdelete.cpp \
-	src/cpp/types/listinsert.cpp src/cpp/types/listoperation.cpp \
-	src/cpp/types/macro.cpp src/cpp/types/macrofile.cpp \
-	src/cpp/types/mlist.cpp src/cpp/types/overload.cpp \
-	src/cpp/types/polynom.cpp src/cpp/types/singlepoly.cpp \
-	src/cpp/types/singlestruct.cpp src/cpp/types/sparse.cpp \
-	src/cpp/types/string.cpp src/cpp/types/struct.cpp \
-	src/cpp/types/test-types.cpp src/cpp/types/threadId.cpp \
-	src/cpp/types/tlist.cpp src/cpp/types/tostring_common.cpp \
-	src/cpp/types/types.cpp src/cpp/types/types_tools.cpp \
-	src/cpp/types/void.cpp src/cpp/types/inspector.cpp \
-	src/cpp/parse/fmemopen.c
+	src/cpp/types/objectmethod.cpp src/cpp/types/graphichandle.cpp \
+	src/cpp/types/implicitlist.cpp src/cpp/types/int.cpp \
+	src/cpp/types/library.cpp src/cpp/types/list.cpp \
+	src/cpp/types/listdelete.cpp src/cpp/types/listinsert.cpp \
+	src/cpp/types/listoperation.cpp src/cpp/types/macro.cpp \
+	src/cpp/types/macrofile.cpp src/cpp/types/mlist.cpp \
+	src/cpp/types/overload.cpp src/cpp/types/polynom.cpp \
+	src/cpp/types/singlepoly.cpp src/cpp/types/singlestruct.cpp \
+	src/cpp/types/sparse.cpp src/cpp/types/string.cpp \
+	src/cpp/types/struct.cpp src/cpp/types/test-types.cpp \
+	src/cpp/types/threadId.cpp src/cpp/types/tlist.cpp \
+	src/cpp/types/tostring_common.cpp src/cpp/types/types.cpp \
+	src/cpp/types/types_tools.cpp src/cpp/types/void.cpp \
+	src/cpp/types/inspector.cpp src/cpp/parse/fmemopen.c
 am__dirstamp = $(am__leading_dot)dirstamp
 @ENABLE_DEBUG_TRUE@am__objects_1 =  \
 @ENABLE_DEBUG_TRUE@	src/cpp/types/libsciast_la-inspector.lo
@@ -332,6 +332,7 @@ am_libsciast_la_OBJECTS =  \
 	src/cpp/types/libsciast_la-function.lo \
 	src/cpp/types/libsciast_la-classdef.lo \
 	src/cpp/types/libsciast_la-object.lo \
+	src/cpp/types/libsciast_la-objectmethod.lo \
 	src/cpp/types/libsciast_la-graphichandle.lo \
 	src/cpp/types/libsciast_la-implicitlist.lo \
 	src/cpp/types/libsciast_la-int.lo \
@@ -466,6 +467,7 @@ am__depfiles_remade =  \
 	src/cpp/types/$(DEPDIR)/libsciast_la-macrofile.Plo \
 	src/cpp/types/$(DEPDIR)/libsciast_la-mlist.Plo \
 	src/cpp/types/$(DEPDIR)/libsciast_la-object.Plo \
+	src/cpp/types/$(DEPDIR)/libsciast_la-objectmethod.Plo \
 	src/cpp/types/$(DEPDIR)/libsciast_la-overload.Plo \
 	src/cpp/types/$(DEPDIR)/libsciast_la-polynom.Plo \
 	src/cpp/types/$(DEPDIR)/libsciast_la-singlepoly.Plo \
@@ -932,19 +934,20 @@ libsciast_la_SOURCES = src/c/operations/doublecomplex.c \
 	src/cpp/types/cell.cpp src/cpp/types/double.cpp \
 	src/cpp/types/file.cpp src/cpp/types/function.cpp \
 	src/cpp/types/classdef.cpp src/cpp/types/object.cpp \
-	src/cpp/types/graphichandle.cpp src/cpp/types/implicitlist.cpp \
-	src/cpp/types/int.cpp src/cpp/types/library.cpp \
-	src/cpp/types/list.cpp src/cpp/types/listdelete.cpp \
-	src/cpp/types/listinsert.cpp src/cpp/types/listoperation.cpp \
-	src/cpp/types/macro.cpp src/cpp/types/macrofile.cpp \
-	src/cpp/types/mlist.cpp src/cpp/types/overload.cpp \
-	src/cpp/types/polynom.cpp src/cpp/types/singlepoly.cpp \
-	src/cpp/types/singlestruct.cpp src/cpp/types/sparse.cpp \
-	src/cpp/types/string.cpp src/cpp/types/struct.cpp \
-	src/cpp/types/test-types.cpp src/cpp/types/threadId.cpp \
-	src/cpp/types/tlist.cpp src/cpp/types/tostring_common.cpp \
-	src/cpp/types/types.cpp src/cpp/types/types_tools.cpp \
-	src/cpp/types/void.cpp $(am__append_1) $(am__append_2)
+	src/cpp/types/objectmethod.cpp src/cpp/types/graphichandle.cpp \
+	src/cpp/types/implicitlist.cpp src/cpp/types/int.cpp \
+	src/cpp/types/library.cpp src/cpp/types/list.cpp \
+	src/cpp/types/listdelete.cpp src/cpp/types/listinsert.cpp \
+	src/cpp/types/listoperation.cpp src/cpp/types/macro.cpp \
+	src/cpp/types/macrofile.cpp src/cpp/types/mlist.cpp \
+	src/cpp/types/overload.cpp src/cpp/types/polynom.cpp \
+	src/cpp/types/singlepoly.cpp src/cpp/types/singlestruct.cpp \
+	src/cpp/types/sparse.cpp src/cpp/types/string.cpp \
+	src/cpp/types/struct.cpp src/cpp/types/test-types.cpp \
+	src/cpp/types/threadId.cpp src/cpp/types/tlist.cpp \
+	src/cpp/types/tostring_common.cpp src/cpp/types/types.cpp \
+	src/cpp/types/types_tools.cpp src/cpp/types/void.cpp \
+	$(am__append_1) $(am__append_2)
 libsciast_la_CPPFLAGS = -I$(srcdir)/includes/ast \
 	-I$(srcdir)/includes/exps -I$(srcdir)/includes/operations \
 	-I$(srcdir)/includes/parse -I$(srcdir)/includes/symbol \
@@ -1112,6 +1115,7 @@ includes/types/arrayof.hxx \
 includes/types/bool.hxx \
 includes/types/callable.hxx \
 includes/types/cell.hxx \
+includes/types/classdef.hxx \
 includes/types/c_gateway_prototype.h \
 includes/types/colon.hxx \
 includes/types/container.hxx \
@@ -1563,6 +1567,9 @@ src/cpp/types/libsciast_la-classdef.lo: src/cpp/types/$(am__dirstamp) \
 	src/cpp/types/$(DEPDIR)/$(am__dirstamp)
 src/cpp/types/libsciast_la-object.lo: src/cpp/types/$(am__dirstamp) \
 	src/cpp/types/$(DEPDIR)/$(am__dirstamp)
+src/cpp/types/libsciast_la-objectmethod.lo:  \
+	src/cpp/types/$(am__dirstamp) \
+	src/cpp/types/$(DEPDIR)/$(am__dirstamp)
 src/cpp/types/libsciast_la-graphichandle.lo:  \
 	src/cpp/types/$(am__dirstamp) \
 	src/cpp/types/$(DEPDIR)/$(am__dirstamp)
@@ -1742,6 +1749,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/types/$(DEPDIR)/libsciast_la-macrofile.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/types/$(DEPDIR)/libsciast_la-mlist.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/types/$(DEPDIR)/libsciast_la-object.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/cpp/types/$(DEPDIR)/libsciast_la-objectmethod.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/types/$(DEPDIR)/libsciast_la-overload.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/types/$(DEPDIR)/libsciast_la-polynom.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/types/$(DEPDIR)/libsciast_la-singlepoly.Plo@am__quote@ # am--include-marker
@@ -2336,6 +2344,13 @@ src/cpp/types/libsciast_la-object.lo: src/cpp/types/object.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciast_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/cpp/types/libsciast_la-object.lo `test -f 'src/cpp/types/object.cpp' || echo '$(srcdir)/'`src/cpp/types/object.cpp
 
+src/cpp/types/libsciast_la-objectmethod.lo: src/cpp/types/objectmethod.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciast_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/cpp/types/libsciast_la-objectmethod.lo -MD -MP -MF src/cpp/types/$(DEPDIR)/libsciast_la-objectmethod.Tpo -c -o src/cpp/types/libsciast_la-objectmethod.lo `test -f 'src/cpp/types/objectmethod.cpp' || echo '$(srcdir)/'`src/cpp/types/objectmethod.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/cpp/types/$(DEPDIR)/libsciast_la-objectmethod.Tpo src/cpp/types/$(DEPDIR)/libsciast_la-objectmethod.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/cpp/types/objectmethod.cpp' object='src/cpp/types/libsciast_la-objectmethod.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciast_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/cpp/types/libsciast_la-objectmethod.lo `test -f 'src/cpp/types/objectmethod.cpp' || echo '$(srcdir)/'`src/cpp/types/objectmethod.cpp
+
 src/cpp/types/libsciast_la-graphichandle.lo: src/cpp/types/graphichandle.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciast_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/cpp/types/libsciast_la-graphichandle.lo -MD -MP -MF src/cpp/types/$(DEPDIR)/libsciast_la-graphichandle.Tpo -c -o src/cpp/types/libsciast_la-graphichandle.lo `test -f 'src/cpp/types/graphichandle.cpp' || echo '$(srcdir)/'`src/cpp/types/graphichandle.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/cpp/types/$(DEPDIR)/libsciast_la-graphichandle.Tpo src/cpp/types/$(DEPDIR)/libsciast_la-graphichandle.Plo
@@ -2830,6 +2845,7 @@ distclean: distclean-am
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-macrofile.Plo
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-mlist.Plo
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-object.Plo
+	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-objectmethod.Plo
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-overload.Plo
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-polynom.Plo
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-singlepoly.Plo
@@ -2978,6 +2994,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-macrofile.Plo
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-mlist.Plo
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-object.Plo
+	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-objectmethod.Plo
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-overload.Plo
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-polynom.Plo
 	-rm -f src/cpp/types/$(DEPDIR)/libsciast_la-singlepoly.Plo

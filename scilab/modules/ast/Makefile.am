@@ -91,6 +91,7 @@ src/cpp/types/file.cpp \
 src/cpp/types/function.cpp \
 src/cpp/types/classdef.cpp \
 src/cpp/types/object.cpp \
+src/cpp/types/objectmethod.cpp \
 src/cpp/types/graphichandle.cpp \
 src/cpp/types/implicitlist.cpp \
 src/cpp/types/int.cpp \
@@ -309,6 +310,7 @@ includes/types/arrayof.hxx \
 includes/types/bool.hxx \
 includes/types/callable.hxx \
 includes/types/cell.hxx \
+includes/types/classdef.hxx \
 includes/types/c_gateway_prototype.h \
 includes/types/colon.hxx \
 includes/types/container.hxx \
