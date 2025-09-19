@@ -304,6 +304,7 @@ includes/system_env/sci_home.h \
 includes/system_env/sci_path.h \
 includes/system_env/sci_tmpdir.h \
 includes/system_env/setenvvar.h \
+includes/types/arguments.hxx \
 includes/types/addfunction.h \
 includes/types/alltypes.hxx \
 includes/types/arrayof.hxx \
