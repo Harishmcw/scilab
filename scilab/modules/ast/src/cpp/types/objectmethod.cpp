@@ -8,6 +8,8 @@
 
 #include "objectmethod.hxx"
 #include "macro.hxx"
+#include "macrofile.hxx"
+#include "function.hxx"
 
 extern "C"
 {
@@ -16,7 +18,7 @@ extern "C"
 
 namespace types
 {
-ObjectMethod::ObjectMethod(Object* obj, Callable* cal) : Callable(), object(obj), callable(cal)
+ObjectMethod::ObjectMethod(Object* obj, const std::wstring& funcname, Callable* call) : Callable(), object(obj), name(funcname), callable(call)
 {
     obj->IncreaseRef();
 }
@@ -32,6 +34,17 @@ Callable::ReturnValue ObjectMethod::call(typed_list& in, optional_list& opt, int
     if (callable->isMacro())
     {
         callable->getAs<Macro>()->setParent(object);
+    }
+    else if (callable->isMacroFile())
+    {
+        callable->getAs<MacroFile>()->getMacro()->setParent(object);
+    }
+    else if (callable->isFunction())
+    {
+        symbol::Context::getInstance()->scope_object_begin(object, callable->getName());
+        Callable::ReturnValue ret = callable->call(in, opt, _iRetCount, out);
+        symbol::Context::getInstance()->scope_object_end();
+        return ret;
     }
 
     return callable->call(in, opt, _iRetCount, out);

@@ -38,6 +38,8 @@ classdef <classname> < <superclass> & <superclass>
         function rets = func1(args...)
             ...
         end
+
+        func2 = externalfunc
     end
 
     enumeration
@@ -141,10 +143,14 @@ classdef <classname>
         function rets = func(args...)
             this.var1 = 12;
         end
+
+        func2 = externalfunc
     end
 end
 ]]>
             </programlisting>
+            <para>Note: <literal>externalfunc</literal> can be a macro or a C/C++ gateway.</para>
+            <para>In C/C++ gateway, <code>use symbol::Context::getInstance()-&gt;getCurrentObject()</code> to get <literal>this</literal></para>
         </para>
     </refsection>
     <refsection>

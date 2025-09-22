@@ -86,12 +86,7 @@ void Context::scope_begin(types::InternalType* object, const std::wstring& metho
         varStack.push(new VarList());
     }
 
-    if (object && object->isObject())
-    {
-        object->getAs<types::Object>()->scope_begin(method);
-    }
-
-    objects.push(object);
+    scope_object_begin(object->getAs<types::Object>(), method);
 }
 
 void Context::clearAll()
@@ -105,16 +100,8 @@ void Context::scope_end()
     //clear varList of current scope
     if (varStack.empty() == false)
     {
-        if (objects.size() != 0)
-        {
-            if (objects.top() && objects.top()->isObject())
-            {
-                objects.top()->getAs<types::Object>()->scope_end();
-            }
-        }
-
+        scope_object_end();
         clearCurrentScope(true);
-        objects.pop();
     }
 
     m_iLevel--;
@@ -787,6 +774,16 @@ int Context::protectedVars(std::list<std::wstring>& vars)
     return variables.getProtectedVarsName(vars);
 }
 
+void Context::scope_object_begin(types::InternalType* object, const std::wstring& method)
+{
+    if (object && object->isObject())
+    {
+        object->getAs<types::Object>()->scope_begin(method);
+    }
+
+    objects.push(object);
+}
+
 types::InternalType* Context::getCurrentObject()
 {
     if (objects.size() != 0)
@@ -795,6 +792,20 @@ types::InternalType* Context::getCurrentObject()
     }
 
     return nullptr;
+}
+
+void Context::scope_object_end()
+{
+    if (objects.size() != 0)
+    {
+        types::InternalType* p = objects.top();
+        if (p != nullptr && p->isObject())
+        {
+            p->getAs<types::Object>()->scope_end();
+        }
+    }
+
+    objects.pop();
 }
 
 }

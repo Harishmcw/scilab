@@ -1567,8 +1567,41 @@ void RunVisitorT<T>::visitprivate(const ClassDec & e)
                     attr.access = accessFlag;
                     attr.callable = method;
                     methods[method->getName()] = attr;
+                    continue;
                 }
             }
+
+            if (me->isAssignExp())
+            {
+                AssignExp* ass = me->getAs<ast::AssignExp>();
+                if (ass->getLeftExp().isSimpleVar() && ass->getRightExp().isSimpleVar())
+                {
+                    std::wstring name = ass->getLeftExp().getAs<ast::SimpleVar>()->getSymbol().getName();
+                    symbol::Symbol fname = ass->getRightExp().getAs<ast::SimpleVar>()->getSymbol();
+                    types::InternalType* f = symbol::Context::getInstance()->get(fname);
+                    if (f != nullptr && f->isCallable())
+                    {
+                        types::OBJ_ATTR attr;
+                        attr.isStatic = staticFlag;
+                        attr.access = accessFlag;
+                        attr.callable = f->getAs<types::Callable>();
+                        f->IncreaseRef();
+                        methods[name] = attr;
+                        continue;
+                    }
+                    else
+                    {
+                        wchar_t szError[bsiz];
+                        os_swprintf(szError, bsiz, _W("%ls: Right part of assignation must be a function.\n").c_str(), L"'classdef'");
+                        throw InternalError(szError, 999, me->getLocation());
+                    }
+                }
+            }
+
+            wchar_t szError[bsiz];
+            os_swprintf(szError, bsiz, _W("%ls: Unknown method declaration.\n").c_str(), L"'classdef'");
+            throw InternalError(szError, 999, me->getLocation());
+
         }
     }
 

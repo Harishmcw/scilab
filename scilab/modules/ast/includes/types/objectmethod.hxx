@@ -17,7 +17,7 @@ namespace types
 class EXTERN_AST ObjectMethod : public Callable
 {
 public:
-    ObjectMethod(Object* obj, Callable* cal);
+    ObjectMethod(Object* obj, const std::wstring& funcname, Callable* call);
     virtual ~ObjectMethod();
     virtual std::wstring getTypeStr() const override
     {
@@ -38,7 +38,7 @@ public:
         return true;
     }
 
-    ObjectMethod* clone() override { return new ObjectMethod(object, callable); }
+    ObjectMethod* clone() override { return new ObjectMethod(object, name, callable); }
 
     inline ScilabType getType(void) override
     {
@@ -51,7 +51,7 @@ public:
 
     bool toString(std::wostringstream& ostr) override
     {
-        ostr << L"ObjectMethod: " << object->getClassdef()->getName() << "." << callable->getName();
+        ostr << L"ObjectMethod: " << object->getClassdef()->getName() << "." << name;
         return true;
     }
 
@@ -60,6 +60,7 @@ public:
 private:
     Object* object;
     Callable* callable;
+    std::wstring name;
 };
 
 } // namespace types

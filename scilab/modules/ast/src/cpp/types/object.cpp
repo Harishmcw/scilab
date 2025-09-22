@@ -26,7 +26,6 @@ namespace types
     //copy cstor called by clone
     Object::Object(const Object& obj)
     {
-        sciprint("clone obj\n");
         loadClassdef(def);
         for (auto&& prop : obj.getProperties())
         {
@@ -54,27 +53,6 @@ namespace types
             prop.second->DecreaseRef();
             prop.second->killMe();
         }
-    }
-
-    bool Object::isLinked(InternalType* obj)
-    {
-        if (obj->isCallable())
-        {
-            Callable* c = obj->getAs<Callable>();
-            std::wstring n = c->getName();
-            if (def->getMethod(n) == c)
-            {
-                return true;
-            }
-        }
-
-        if (obj->isMacro())
-        {
-            InternalType* pIT = obj->getAs<Macro>()->getParent();
-            return pIT == this;
-        }
-
-        return false;
     }
 
     void Object::loadClassdef(Classdef* def, int level)
@@ -142,7 +120,7 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
     {
         if (access == AccessModifier::PUBLIC || (scope.size() > 0 && access != AccessModifier::NONE))
         {
-            out = new ObjectMethod(this, def->getMethod(name));
+            out = new ObjectMethod(this, name, def->getMethod(name));
             return true;
         }
         else
@@ -158,61 +136,12 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
 
 Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
 {
-    return insert(_pArgs, _pSource, nullptr);
-}
- 
-Object* Object::insert(typed_list* _pArgs, InternalType* _pSource, Object* ref)
-{
     // update of property
     if (_pArgs->size() == 1 && (*_pArgs)[0]->isString())
     {
         std::wstring field((*_pArgs)[0]->getAs<String>()->get(0));
-        AccessModifier access;
-        if (def->getAccessProperty(field, access))
-        {
-
-            if (access == AccessModifier::PUBLIC || 
-                (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE) ||
-                (ref != nullptr && symbol::Context::getInstance()->getCurrentObject() == ref && access != AccessModifier::PRIVATE))
-            {
-                if (properties.find(field) != properties.end())
-                {
-                    InternalType* old = properties[field];
-                    old->DecreaseRef();
-                    old->killMe();
-
-                    properties[field] = _pSource;
-                    _pSource->IncreaseRef();
-                    return this;
-                }
-                else
-                {
-                    //static
-                    /*
-                    if (def->setStatic(field, _pSource))
-                    {
-                        return this;
-                    }
-                    */
-                }
-
-                wchar_t szError[128];
-                os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' does not exist.\n").c_str(), field.data());
-                throw ast::InternalError(szError);
-            }
-            else
-            {
-                wchar_t szError[128];
-                os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' is not accessible.\n").c_str(), field.data());
-                throw ast::InternalError(szError);
-            }
-        }
-        else
-        {
-            wchar_t szError[128];
-            os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' does not exist.\n").c_str(), field.data());
-            throw ast::InternalError(szError);
-        }
+        setProperty(field, _pSource);
+        return this;
     }
 
     //insertion
@@ -246,6 +175,55 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource, Object* ref)
     wchar_t szError[bsiz];
     os_swprintf(szError, bsiz, _W("Wrong insertion: method '%ls' does not exist.\n").c_str(), L"insert");
     throw ast::InternalError(szError);
+}
+
+bool Object::setProperty(const std::wstring& prop, InternalType* value)
+{
+    AccessModifier access;
+    if (def->getAccessProperty(prop, access))
+    {
+
+        if (access == AccessModifier::PUBLIC ||
+            (symbol::Context::getInstance()->getCurrentObject() == this && access != AccessModifier::NONE))
+        {
+            if (properties.find(prop) != properties.end())
+            {
+                InternalType* old = properties[prop];
+                old->DecreaseRef();
+                old->killMe();
+
+                properties[prop] = value;
+                value->IncreaseRef();
+                return this;
+            }
+            else
+            {
+                // static
+                /*
+                if (def->setStatic(field, _pSource))
+                {
+                    return this;
+                }
+                */
+            }
+
+            wchar_t szError[128];
+            os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' does not exist.\n").c_str(), prop.data());
+            throw ast::InternalError(szError);
+        }
+        else
+        {
+            wchar_t szError[128];
+            os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' is not accessible.\n").c_str(), prop.data());
+            throw ast::InternalError(szError);
+        }
+    }
+    else
+    {
+        wchar_t szError[128];
+        os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' does not exist.\n").c_str(), prop.data());
+        throw ast::InternalError(szError);
+    }
 }
 
 Function::ReturnValue Object::callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)

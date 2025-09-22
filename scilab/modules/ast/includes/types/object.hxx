@@ -54,6 +54,7 @@ public:
     bool hasProperty(const std::wstring& property);
     InternalType* getProperty(const std::wstring& name);
     std::map<std::wstring, InternalType*> getProperties() const { return properties; }
+    bool setProperty(const std::wstring& prop, InternalType* value);
 
     Function::ReturnValue callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
     Function::ReturnValue callMethod(const std::wstring& method, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
@@ -63,7 +64,6 @@ public:
 
     bool extract(const std::wstring& name, InternalType*& out);
     Object* insert(typed_list* _pArgs, InternalType* _pSource) override;
-    Object* insert(typed_list* _pArgs, InternalType* _pSource, Object* ref);
 
     Object* clone()
     {
@@ -75,7 +75,6 @@ public:
     void loadClassdef(Classdef* def, int level = 0);
     Classdef* getClassdef() const { return def; }
 
-    bool isLinked(InternalType* obj);
     void setParent(Object* p) { parent = p; }
     Object* getParent() { return parent; }
 

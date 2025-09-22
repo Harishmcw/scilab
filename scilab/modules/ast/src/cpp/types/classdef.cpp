@@ -431,7 +431,6 @@ std::vector<std::wstring> Classdef::getPublicProperties()
     for (auto&& p : properties)
     {
         OBJ_ATTR attr = std::get<0>(p.second);
-        sciprint("%ls: %d\n", p.first.data(), attr.hidden);
         if (attr.hidden == false && attr.access == AccessModifier::PUBLIC)
         {
             props.push_back(p.first);
@@ -447,7 +446,6 @@ std::vector<std::wstring> Classdef::getPublicMethods()
     for (auto&& p : methods)
     {
         OBJ_ATTR attr = std::get<0>(p.second);
-        sciprint("%ls: %d\n", p.first.data(), attr.hidden);
         if (attr.hidden == false && attr.access == AccessModifier::PUBLIC)
         {
             m.push_back(p.first);
