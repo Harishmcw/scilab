@@ -100,8 +100,8 @@ public:
     int getGlobalVars(std::list<Variable*>& lst);
     int getLocalVars(std::list<Variable*>& lst, int iLevel = -1);
     types::InternalType* getCurrentObject();
-    void Context::scope_object_begin(types::InternalType* object, const std::wstring& method);
-    void Context::scope_object_end();
+    void scope_object_begin(types::InternalType* object, const std::wstring& method);
+    void scope_object_end();
     
     /* global functions */
 
