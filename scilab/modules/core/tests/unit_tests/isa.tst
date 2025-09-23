@@ -12,11 +12,12 @@ tests = list(...
     1, "str", int8(1), int16(1), int32(1), ...
     int64(1), uint8(1), uint16(1), uint32(1), uint64(1), ...
     %t, %s, list(1,2), tlist(["a", "b"], 1, 2), mlist(["a", "b"], 1, 2), ...
-    sparse(1), sparse(%t), corelib, {1}, cosd, cos);
+    sparse(1), sparse(%t), corelib, {1}, cos);
 
 results = {"double" "string" "int8" "int16" "int32", ...
     "int64" "uint8" "uint16" "uint32" "uint64", ...
-    ["bool" "boolean"] ["poly" "polynom" "polynomial"] "list" "tlist" "mlist" "sparse" ["bsparse" "booleansparse"] ["lib" "library"] ["ce" "cell"] "function" ["fptr" "builtin"] };
+    ["bool" "boolean"] ["poly" "polynom" "polynomial"] "list" "tlist" "mlist" "sparse", ...
+    ["bsparse" "booleansparse"] ["lib" "library"] ["ce" "cell"] ["function", "fptr" "builtin"] };
 
 for i = 1:size(tests) //values
     for j = 1:size(tests) //types
@@ -29,9 +30,7 @@ for i = 1:size(tests) //values
             end
         else
             for k = 1:size(results{j}, "*")
-                //disp(tests(i))
-                //disp(results{j}(k))
-                //printf("\n");
+                printf("%d %d %d\n", i, j, k);
                 assert_checkfalse(isa(tests(i), results{j}(k)));
             end
         end

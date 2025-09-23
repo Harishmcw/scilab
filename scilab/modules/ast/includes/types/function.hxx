@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2008-2008 - DIGITEO - Antoine ELIAS
  *  Copyright (C) 2010-2010 - DIGITEO - Bruno JOFRET
@@ -105,7 +105,7 @@ public :
 
     bool isA(const std::wstring& type)
     {
-        return type == L"fptr" || type == L"builtin";
+        return type == L"function" || type == L"builtin" || type == L"fptr";
     }
 
     void whoAmI() override;

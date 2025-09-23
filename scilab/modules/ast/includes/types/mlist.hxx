@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2010-2010 - DIGITEO - Antoine ELIAS
  *
@@ -51,7 +51,7 @@ public :
 
     bool isA(const std::wstring& type)
     {
-        return type == L"mlist";
+        return type == L"mlist" || type == getTypeStr();
     }
 
     bool getMemory(long long* _piSize, long long* _piSizePlusType) override;

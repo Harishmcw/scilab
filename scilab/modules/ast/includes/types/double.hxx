@@ -79,7 +79,7 @@ public :
 
     bool isA(const std::wstring& type)
     {
-        return type == L"double";
+        return type == L"double" || type == L"constant";
     }
 
     bool isComplex() override

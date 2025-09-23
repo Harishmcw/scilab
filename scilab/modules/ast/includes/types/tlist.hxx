@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2010-2010 - DIGITEO - Antoine ELIAS
  *
@@ -50,7 +50,7 @@ public :
 
     bool isA(const std::wstring& type)
     {
-        return type == L"tlist";
+        return type == L"tlist" || type == getTypeStr();
     }
 
     virtual TList* clone() override;
