@@ -100,7 +100,7 @@ for cmapFun = cmapFunctions
     assert_checkequal(size(cmap3), [42, 3]);
 
     assert_checkequal(cmap1, cmap3);
-    
+
     // Test with 0 as input
     execstr("cmap4 = " + cmapFun + "(0);");
     assert_checkequal(cmap4, []);

@@ -79,10 +79,10 @@ z = sin(x)*cos(x)';
 
 f=scf();
 // Change colormap to parula (32 values)
-colormap(parula(32);
+colormap(parula(32));
 
 ax1 = subplot(1, 2, 1);
-ax1.title.text = "plot3d() using figure colormap"
+ax1.title.text = "plot3d() using figure colormap";
 e = plot3d(x, x, z, 70, 70);
 e.color_flag = 1;
 
