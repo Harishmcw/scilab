@@ -423,7 +423,7 @@
                                 <para>
                                     This property specifies the format to use for each axes.
                                     It is a row vector with at most 3 columns containing strings
-                                    format (as specified for <link linkend="mprintf">mprintf</link>).
+                                    format as specified in the <link linkend="printf_conversion">printf_conversion</link> page.
                                     Each ticks position will be used to format the string used as label.
                                 </para>
                                 <para>
@@ -431,12 +431,19 @@
                                     in using scientific notation with two decimals.
                                 </para>
                                 <warning>
-                                   Labels are actually updated according to the newly set
-                                   <literal>.ticks_format(i)</literal> only if the
-                                   <literal>.auto_ticks(i)</literal> status of the axis #i is
-                                   <literal>"on"</literal>. Otherwise,
-                                   <literal>.ticks_format(i)</literal> is recorded without being
-                                   immediately used.
+                                    <para>
+                                        Labels are actually updated according to the newly set
+                                        <literal>.ticks_format(i)</literal> only if the
+                                        <literal>.auto_ticks(i)</literal> status of the axis #i is
+                                        <literal>"on"</literal>. Otherwise,
+                                        <literal>.ticks_format(i)</literal> is recorded without being
+                                        immediately used.
+                                    </para>
+                                </warning>
+                                <warning>
+                                    <para>
+                                        If provided value is an invalid C-format, then labels will be displayed using default format.
+                                    </para>
                                 </warning>
                             </listitem>
                         </varlistentry>
@@ -798,6 +805,22 @@
                                     <literal>gca().parent.position(3:4)</literal> [width, height]
                                     dimensions of the figure or of the Uicontrol frame
                                     embedding the axes.
+                                </para>
+                            </listitem>
+                        </varlistentry>
+                        <varlistentry>
+                            <term>color_map: </term>
+                            <listitem>
+                                <para>Property which defines the colormap used by this axes. The
+                                    colormap is a <literal>m</literal> by <literal>3</literal> matrix.
+                                    <literal>m</literal> is the number of colors. Color number i is given as
+                                    a 3-uple <literal>R</literal>, <literal>G</literal>, <literal>B</literal>
+                                    corresponding respectively to red, green and blue intensity
+                                    between 0 and 1.
+                                </para>
+                                <para>
+                                    When this property is not defined (value set to <literal>[]</literal>),
+                                    then the colormap of the parent figure is used.
                                 </para>
                             </listitem>
                         </varlistentry>
@@ -1369,6 +1392,12 @@ gcf().axes_size = [420 320];
                 <revnumber>2023.0.0</revnumber>
                 <revremark>
                     <literal>.auto_stretch</literal> property added.
+                </revremark>
+            </revision>
+            <revision>
+                <revnumber>2026.0.0</revnumber>
+                <revremark>
+                    <literal>.color_map</literal> property added.
                 </revremark>
             </revision>
         </revhistory>
