@@ -216,7 +216,7 @@ function [flag,errmsg] = assert_checkalmostequal ( varargin )
         end
         relstr = string(reltol)
         absstr = string(abstol)
-        errmsg = gettext("%s: Assertion failed: expected%s = %s while computed%s = %s")
+        errmsg = gettext("%s: Assertion failed: expected(%s) = %s while computed(%s) = %s")
         errmsg = msprintf(errmsg, "assert_checkalmostequal", sub, estr, sub, cstr)
         if ( lhs < 2 ) then
             // If no output variable is given, generate an error
