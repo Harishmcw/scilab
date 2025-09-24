@@ -244,6 +244,7 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/sundials/sundials_nvector.c \
     src/patched_sundials/src/sundials/sundials_nvector_senswrapper.c \
     src/patched_sundials/src/sundials/sundials_stepper.c \
+    src/patched_sundials/src/sundials/sundials_adjointstepper.c \
     src/patched_sundials/src/sundials/sundials_version.c \
     src/patched_sundials/src/sunlinsol/band/sunlinsol_band.c \
     src/patched_sundials/src/sunlinsol/dense/sunlinsol_dense.c \

@@ -375,6 +375,7 @@ am_libscisundials_la_OBJECTS =  \
 	src/patched_sundials/src/sundials/libscisundials_la-sundials_nvector.lo \
 	src/patched_sundials/src/sundials/libscisundials_la-sundials_nvector_senswrapper.lo \
 	src/patched_sundials/src/sundials/libscisundials_la-sundials_stepper.lo \
+	src/patched_sundials/src/sundials/libscisundials_la-sundials_adjointstepper.lo \
 	src/patched_sundials/src/sundials/libscisundials_la-sundials_version.lo \
 	src/patched_sundials/src/sunlinsol/band/libscisundials_la-sunlinsol_band.lo \
 	src/patched_sundials/src/sunlinsol/dense/libscisundials_la-sunlinsol_dense.lo \
@@ -516,6 +517,7 @@ am__depfiles_remade = sci_gateway/cpp/$(DEPDIR)/libscidifferential_equations_la-
 	src/patched_sundials/src/sunadaptcontroller/mrihtol/$(DEPDIR)/libscisundials_la-sunadaptcontroller_mrihtol.Plo \
 	src/patched_sundials/src/sunadaptcontroller/soderlind/$(DEPDIR)/libscisundials_la-sunadaptcontroller_soderlind.Plo \
 	src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_adaptcontroller.Plo \
+	src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_adjointstepper.Plo \
 	src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_band.Plo \
 	src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_context.Plo \
 	src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_dense.Plo \
@@ -1209,6 +1211,7 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/sundials/sundials_nvector.c \
     src/patched_sundials/src/sundials/sundials_nvector_senswrapper.c \
     src/patched_sundials/src/sundials/sundials_stepper.c \
+    src/patched_sundials/src/sundials/sundials_adjointstepper.c \
     src/patched_sundials/src/sundials/sundials_version.c \
     src/patched_sundials/src/sunlinsol/band/sunlinsol_band.c \
     src/patched_sundials/src/sunlinsol/dense/sunlinsol_dense.c \
@@ -2053,6 +2056,9 @@ src/patched_sundials/src/sundials/libscisundials_la-sundials_nvector_senswrapper
 src/patched_sundials/src/sundials/libscisundials_la-sundials_stepper.lo:  \
 	src/patched_sundials/src/sundials/$(am__dirstamp) \
 	src/patched_sundials/src/sundials/$(DEPDIR)/$(am__dirstamp)
+src/patched_sundials/src/sundials/libscisundials_la-sundials_adjointstepper.lo:  \
+	src/patched_sundials/src/sundials/$(am__dirstamp) \
+	src/patched_sundials/src/sundials/$(DEPDIR)/$(am__dirstamp)
 src/patched_sundials/src/sundials/libscisundials_la-sundials_version.lo:  \
 	src/patched_sundials/src/sundials/$(am__dirstamp) \
 	src/patched_sundials/src/sundials/$(DEPDIR)/$(am__dirstamp)
@@ -2380,6 +2386,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/sunadaptcontroller/mrihtol/$(DEPDIR)/libscisundials_la-sunadaptcontroller_mrihtol.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/sunadaptcontroller/soderlind/$(DEPDIR)/libscisundials_la-sunadaptcontroller_soderlind.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_adaptcontroller.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_adjointstepper.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_band.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_context.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_dense.Plo@am__quote@ # am--include-marker
@@ -3103,6 +3110,13 @@ src/patched_sundials/src/sundials/libscisundials_la-sundials_stepper.lo: src/pat
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='src/patched_sundials/src/sundials/sundials_stepper.c' object='src/patched_sundials/src/sundials/libscisundials_la-sundials_stepper.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/patched_sundials/src/sundials/libscisundials_la-sundials_stepper.lo `test -f 'src/patched_sundials/src/sundials/sundials_stepper.c' || echo '$(srcdir)/'`src/patched_sundials/src/sundials/sundials_stepper.c
+
+src/patched_sundials/src/sundials/libscisundials_la-sundials_adjointstepper.lo: src/patched_sundials/src/sundials/sundials_adjointstepper.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/patched_sundials/src/sundials/libscisundials_la-sundials_adjointstepper.lo -MD -MP -MF src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_adjointstepper.Tpo -c -o src/patched_sundials/src/sundials/libscisundials_la-sundials_adjointstepper.lo `test -f 'src/patched_sundials/src/sundials/sundials_adjointstepper.c' || echo '$(srcdir)/'`src/patched_sundials/src/sundials/sundials_adjointstepper.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_adjointstepper.Tpo src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_adjointstepper.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='src/patched_sundials/src/sundials/sundials_adjointstepper.c' object='src/patched_sundials/src/sundials/libscisundials_la-sundials_adjointstepper.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/patched_sundials/src/sundials/libscisundials_la-sundials_adjointstepper.lo `test -f 'src/patched_sundials/src/sundials/sundials_adjointstepper.c' || echo '$(srcdir)/'`src/patched_sundials/src/sundials/sundials_adjointstepper.c
 
 src/patched_sundials/src/sundials/libscisundials_la-sundials_version.lo: src/patched_sundials/src/sundials/sundials_version.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisundials_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/patched_sundials/src/sundials/libscisundials_la-sundials_version.lo -MD -MP -MF src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_version.Tpo -c -o src/patched_sundials/src/sundials/libscisundials_la-sundials_version.lo `test -f 'src/patched_sundials/src/sundials/sundials_version.c' || echo '$(srcdir)/'`src/patched_sundials/src/sundials/sundials_version.c
@@ -3986,6 +4000,7 @@ distclean: distclean-am
 	-rm -f src/patched_sundials/src/sunadaptcontroller/mrihtol/$(DEPDIR)/libscisundials_la-sunadaptcontroller_mrihtol.Plo
 	-rm -f src/patched_sundials/src/sunadaptcontroller/soderlind/$(DEPDIR)/libscisundials_la-sunadaptcontroller_soderlind.Plo
 	-rm -f src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_adaptcontroller.Plo
+	-rm -f src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_adjointstepper.Plo
 	-rm -f src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_band.Plo
 	-rm -f src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_context.Plo
 	-rm -f src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_dense.Plo
@@ -4182,6 +4197,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/patched_sundials/src/sunadaptcontroller/mrihtol/$(DEPDIR)/libscisundials_la-sunadaptcontroller_mrihtol.Plo
 	-rm -f src/patched_sundials/src/sunadaptcontroller/soderlind/$(DEPDIR)/libscisundials_la-sunadaptcontroller_soderlind.Plo
 	-rm -f src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_adaptcontroller.Plo
+	-rm -f src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_adjointstepper.Plo
 	-rm -f src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_band.Plo
 	-rm -f src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_context.Plo
 	-rm -f src/patched_sundials/src/sundials/$(DEPDIR)/libscisundials_la-sundials_dense.Plo
