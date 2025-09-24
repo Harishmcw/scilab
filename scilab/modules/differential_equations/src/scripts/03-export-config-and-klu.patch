@@ -1,7 +1,7 @@
 diff -Naur sundials-7.4.0/include/sundials/sundials_config.h patched_sundials/include/sundials/sundials_config.h
 --- sundials-7.4.0/include/sundials/sundials_config.h	1970-01-01 01:00:00
-+++ patched_sundials/include/sundials/sundials_config.h	2025-07-10 16:06:30
-@@ -0,0 +1,310 @@
++++ patched_sundials/include/sundials/sundials_config.h	2025-09-24 16:48:15
+@@ -0,0 +1,312 @@
 +/* -----------------------------------------------------------------
 + * Programmer(s): Cody J. Balos, Aaron Collier and Radu Serban @ LLNL
 + * -----------------------------------------------------------------
@@ -71,7 +71,9 @@ diff -Naur sundials-7.4.0/include/sundials/sundials_config.h patched_sundials/in
 +#define SUNDIALS_C_COMPILER_HAS_BUILTIN_ASSUME
 +/* #undef SUNDIALS_C_COMPILER_HAS_ASSUME */
 +#define SUNDIALS_C_COMPILER_HAS_ATTRIBUTE_UNUSED
-+
++#ifdef _MSC_VER
++#undef SUNDIALS_C_COMPILER_HAS_ATTRIBUTE_UNUSED
++#endif
 +/* Define precision of SUNDIALS data type 'sunrealtype'
 + * Depending on the precision level, one of the following
 + * three macros will be defined:
@@ -118,7 +120,7 @@ diff -Naur sundials-7.4.0/include/sundials/sundials_config.h patched_sundials/in
 +/* #undef SUNDIALS_ENABLE_ERROR_CHECKS */
 +
 +/* BUILD SUNDIALS with logging functionalities */
-+#define SUNDIALS_LOGGING_LEVEL 2
++#define SUNDIALS_LOGGING_LEVEL 3
 +
 +/* Build metadata */
 +#define SUN_C_COMPILER "Clang"
