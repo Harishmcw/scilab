@@ -21,7 +21,7 @@ patch -p1 < ../02-lapack.patch
 # cmake -DENABLE_OPENMP=ON ..
 #cd ..
 #cp build/include/sundials/*.h include/sundials
-patch -p1 < ../03-export-and-config.patch
+patch -p1 < ../03-export-config-and-klu.patch
 #rm -rf build
 cd ..
 cp -a $SUNDIALS_DIR ..
