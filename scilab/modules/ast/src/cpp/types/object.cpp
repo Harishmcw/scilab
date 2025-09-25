@@ -8,6 +8,7 @@
 
 #include "object.hxx"
 #include "macro.hxx"
+#include "macrofile.hxx"
 #include "objectmethod.hxx"
 
 extern "C"
@@ -305,6 +306,10 @@ Function::ReturnValue Object::callMethod(Callable* call, typed_list& in, optiona
     if (call->isMacro())
     {
         call->getAs<Macro>()->setParent(this);
+    }
+    else if (call->isMacroFile())
+    {
+        call->getAs<MacroFile>()->getMacro()->setParent(this);
     }
 
     try

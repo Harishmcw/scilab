@@ -595,14 +595,17 @@ void Classdef::addHelpers()
 
 void Classdef::addHelper(const std::wstring& name, Function::ReturnValue (Classdef::*_pFunc)(typed_list&, int, typed_list&))
 {
-    OBJ_ATTR attr;
-    attr.access = AccessModifier::PUBLIC;
-    attr.isStatic = false;
-    attr.hidden = true;
-    Function* f = Function::createFunction(name, this, _pFunc, getName());
-    f->IncreaseRef();
-    attr.callable = f;
-    methods[name] = {attr, this};
+    if (methods.find(name) == methods.end())
+    {
+        OBJ_ATTR attr;
+        attr.access = AccessModifier::PUBLIC;
+        attr.isStatic = false;
+        attr.hidden = true;
+        Function* f = Function::createFunction(name, this, _pFunc, getName());
+        f->IncreaseRef();
+        attr.callable = f;
+        methods[name] = {attr, this};
+    }
 }
 
 /* gateways for default overload*/
