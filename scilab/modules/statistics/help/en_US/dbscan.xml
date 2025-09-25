@@ -35,7 +35,7 @@
                 <term>eps</term>
                 <listitem>
                     <para>
-                        a positive scalar (default=0.5). It is the neighborhood radius. 
+                        a positive scalar (default=0.5). It is the neighborhood radius.
                         Points within distance <literal>eps</literal> are considered neighbors.
                     </para>
                 </listitem>
@@ -44,8 +44,8 @@
                 <term>min_samples</term>
                 <listitem>
                     <para>
-                        an integer (default=5). It is the minimum number of points required 
-                        within the <literal>eps</literal> neighborhood for a point to be considered a 
+                        an integer (default=5). It is the minimum number of points required
+                        within the <literal>eps</literal> neighborhood for a point to be considered a
                         core point.
                     </para>
                 </listitem>
@@ -54,7 +54,7 @@
                 <term>labels</term>
                 <listitem>
                     <para>
-                        integers column vector (N x 1). 
+                        integers column vector (N x 1).
                         Cluster assignment for each point.
                         The value <literal>-1</literal> indicates a noise point.
                     </para>
@@ -73,8 +73,8 @@
     <refsection role="description">
         <title>Description</title>
         <para>
-            The <literal>DBSCAN</literal> (Density-Based Spatial Clustering of Applications with Noise) algorithm groups 
-            points that are close to each other into clusters, based on local density. Points that are too far from others 
+            The <literal>DBSCAN</literal> (Density-Based Spatial Clustering of Applications with Noise) algorithm groups
+            points that are close to each other into clusters, based on local density. Points that are too far from others
             are considered noise.
         </para>
         <para>
@@ -83,7 +83,7 @@
         <itemizedlist>
             <listitem>
                 <para>
-                   <literal>eps</literal>: this is the maximum distance between two points so that they are 
+                   <literal>eps</literal>: this is the maximum distance between two points so that they are
                    considered in the same neighborhood.
                 </para>
             </listitem>
@@ -94,13 +94,13 @@
             </listitem>
         </itemizedlist>
         <para>
-            So, each cluster is formed around core points, which are points that 
+            So, each cluster is formed around core points, which are points that
             have at least <literal>min_samples</literal> neighbors within distance <literal>eps</literal>.
-            Points close to core points but not dense enough themselves are called 
+            Points close to core points but not dense enough themselves are called
             border points. All remaining points are labeled as noise.
         </para>
         <para>
-            Unlike <link linkend="kmeans">kmeans</link>, the DBSCAN algorithm does not require the number of clusters 
+            Unlike <link linkend="kmeans">kmeans</link>, the DBSCAN algorithm does not require the number of clusters
             to be specified in advance, and it can detect clusters of arbitrary shapes.
             </para>
     </refsection>
@@ -110,21 +110,23 @@
         <para>
             <programlisting role="example"><![CDATA[
                 n = 50;
-                X = [rand(n,2); rand(n,2)+3]; 
+                X = [rand(n,2); rand(n,2)+3];
                 X = [X; 6*rand(10,2)];
                 labels = dbscan(X, 0.5, 5);
                 scf();
                 scatter(X(:,1), X(:,2), [], labels, "fill");
                 xtitle("Two compact clusters with noise");
+                gca().isoview = "on";
             ]]></programlisting>
             <scilab:image>
                 n = 50;
-                X = [rand(n,2); rand(n,2)+3]; 
+                X = [rand(n,2); rand(n,2)+3];
                 X = [X; 6*rand(10,2)];
                 labels = dbscan(X, 0.5, 5);
                 scf();
                 scatter(X(:,1), X(:,2), [], labels, "fill");
                 xtitle("Two compact clusters with noise");
+                gca().isoview = "on";
             </scilab:image>
         </para>
         <para><emphasis role="bold">Three clusters of different densities</emphasis></para>
@@ -140,6 +142,7 @@
                 scf();
                 scatter(X(:,1), X(:,2), [], labels, "fill");
                 xtitle("Three clusters of different densities");
+                gca().isoview = "on";
             ]]>
             </programlisting>
             <scilab:image>
@@ -153,6 +156,7 @@
                 scf();
                 scatter(X(:,1), X(:,2), [], labels, "fill");
                 xtitle("Three clusters of different densities");
+                gca().isoview = "on";
             </scilab:image>
         </para>
         <para><emphasis role="bold">half-moon shaped data</emphasis></para>
@@ -168,6 +172,7 @@
 
                 scf();
                 scatter(X(:,1), X(:,2), [], labels, "fill");
+                gca().isoview = "on";
             ]]>
             </programlisting>
             <scilab:image>
@@ -181,6 +186,7 @@
 
                 scf();
                 scatter(X(:,1), X(:,2), [], labels, "fill");
+                gca().isoview = "on";
             </scilab:image>
         </para>
         <para><emphasis role="bold">Circular cluster with noise</emphasis></para>
@@ -198,6 +204,7 @@
                 scf();
                 scatter(X(:,1), X(:,2), [], labels, "fill");
                 xtitle("Circular cluster with noise");
+                gca().isoview = "on";
             ]]>
             </programlisting>
             <scilab:image>
@@ -213,6 +220,7 @@
                 scf();
                 scatter(X(:,1), X(:,2), [], labels, "fill");
                 xtitle("Circular cluster with noise");
+                gca().isoview = "on";
             </scilab:image>
         </para>
         <para><emphasis role="bold">Nested spirals</emphasis></para>
@@ -230,6 +238,7 @@
                 scf();
                 scatter(X(:,1), X(:,2), [], labels, "fill");
                 xtitle("Nested spirals");
+                gca().isoview = "on";
             ]]>
             </programlisting>
             <scilab:image>
@@ -245,6 +254,7 @@
                 scf();
                 scatter(X(:,1), X(:,2), [], labels, "fill");
                 xtitle("Nested spirals");
+                gca().isoview = "on";
             </scilab:image>
         </para>
     </refsection>
