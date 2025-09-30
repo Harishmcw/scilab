@@ -3,4 +3,4 @@
 //
 // This file is released under the 3-clause BSD license. See COPYING-BSD.
 
-xcos("SCI/modules/xcos/demos/Event/if_then_else.zcos");
+xcos("SCI/modules/xcos/demos/Event/if_then_else.ssp");
