@@ -39,6 +39,17 @@ public:
         return def->isA(type);
     }
 
+    virtual bool hasToString() override
+    {
+        return true;
+    }
+
+    // overload this method if hasToString method return true
+    virtual bool toString(std::wostringstream& ostr) override
+    {
+        return def->toString(ostr);
+    }
+
     std::wstring getTypeStr() const override { return def->getName(); };
     std::wstring getShortTypeStr() const override { return def->getName(); }
 
@@ -58,7 +69,7 @@ public:
 
     Function::ReturnValue callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
     Function::ReturnValue callMethod(const std::wstring& method, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
-    Function::ReturnValue callMethod(Callable* call, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
+    Function::ReturnValue callMethod(const std::wstring& method, Callable* call, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
     Function::ReturnValue callSuperclassContructor(Classdef* super, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
     bool invoke(typed_list& in, optional_list& /*opt*/, int /*_iRetCount*/, typed_list& out, const ast::Exp& /*e*/) override;
 

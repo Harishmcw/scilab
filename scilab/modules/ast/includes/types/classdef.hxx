@@ -52,37 +52,7 @@ public:
     ScilabId getId(void) { return IdClassdef; }
 
     bool isClassdef() { return true; }
-    bool toString(std::wostringstream& ostr)
-    {
-        if (properties.size() > 0)
-        {
-            ostr << name << L" with properties :" << std::endl;
-            for (auto&& p : properties)
-            {
-                ostr << "    " << p.first << std::endl;
-            }
-        }
-
-        if (methods.size() > 0)
-        {
-            ostr << name << L" with methods:" << std::endl;
-            for (auto&& m : methods)
-            {
-                ostr << "    " << m.first << std::endl;
-            }
-        }
-
-        if (enumerations.size() > 0)
-        {
-            ostr << name << L" with enumeration :" << std::endl;
-            for (auto&& e : enumerations)
-            {
-                ostr << "    " << e.first << std::endl;
-            }
-        }
-
-        return true;
-    }
+    virtual bool toString(std::wostringstream& ostr) override;
 
     bool isA(const std::wstring& type)
     {
@@ -148,10 +118,15 @@ public:
     Callable* instantiateMethod(const std::wstring& name, const OBJ_ATTR& attr, bool isStatic = false);
 private:
     std::wstring name;
+    std::map<std::wstring, OBJ_ATTR> props;
+    std::map<std::wstring, OBJ_ATTR> meths;
+    std::vector<std::wstring> superclass;
     std::map<std::wstring, std::vector<types::InternalType*>> enumerations;
     std::map<std::wstring, InternalType*> instances;
     std::vector<std::tuple<std::wstring, Classdef*>> supers;
+    bool initialized;
 
+    void LoadClassdef();
     void call(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out);
 
 /*****************************/

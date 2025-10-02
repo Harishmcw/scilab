@@ -204,12 +204,8 @@ types::InternalType* Context::get(const Variable* _var)
     types::InternalType* pIT = _var->get();
     if (pIT == NULL)
     {
-        auto f = classes.find(_var->getSymbol());
-        if (f != classes.end())
-        {
-            pIT = f->second;
-        }
-        else
+        pIT = getClassdef(_var->getSymbol().getName());
+        if (pIT == NULL)
         {
             // look in libraries
             pIT = libraries.get(_var->getSymbol(), SCOPE_ALL);
@@ -337,7 +333,13 @@ int Context::getMacrosName(std::list<std::wstring>& lst)
 
 int Context::getFunctionsName(std::list<std::wstring>& lst)
 {
-    return variables.getFunctionsName(lst);
+    variables.getFunctionsName(lst);
+    for (auto&& c : classes)
+    {
+        lst.push_back(c.first.getName());
+    }
+
+    return lst.size();
 }
 
 int Context::getVarsInfoForWho(std::list<std::pair<std::wstring, int>>& lst, bool bSorted)
@@ -413,6 +415,7 @@ bool Context::addClassdef(types::Classdef* def)
         classes[s]->DecreaseRef();
         classes[s]->killMe();
     }
+
     classes[s] = def;
     return true;
 }
@@ -421,6 +424,7 @@ types::Classdef* Context::getClassdef(const std::wstring& name)
 {
     if (classes.find(symbol::Symbol(name)) != classes.end())
     {
+        types::Classdef* c = classes[symbol::Symbol(name)]->getAs<types::Classdef>();
         return classes[symbol::Symbol(name)];
     }
 
@@ -436,7 +440,7 @@ bool Context::remove(const Symbol& _key)
         varStack.top()->erase(_key);
     }
 
-    ret = ret | libraries.remove(_key, m_iLevel);
+    ret = ret || libraries.remove(_key, m_iLevel);
     return ret;
 }
 

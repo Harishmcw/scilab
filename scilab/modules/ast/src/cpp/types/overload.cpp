@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2010-2010 - DIGITEO - Bruno JOFRET
  *
@@ -83,6 +83,34 @@ types::Function::ReturnValue Overload::generateNameAndCall(const std::wstring& _
 
 types::Function::ReturnValue Overload::call(const std::wstring& _stOverloadingFunctionName, types::typed_list& in, int _iRetCount, types::typed_list& out, bool _isOperator, bool errorOnUndefined, const Location& _location)
 {
+    if (in.size() > 0 && in[0]->isObject())
+    {
+        try
+        {
+            types::Object* obj = in[0]->getAs<types::Object>();
+            types::typed_list in2(in.begin() + 1, in.end());
+            types::optional_list opt;
+            if (obj->callMethod(_stOverloadingFunctionName, in2, opt, _iRetCount, out) == types::Function::OK)
+            {
+                return types::Function::OK;
+            }
+        }
+        catch (const ast::InternalError& ie)
+        {
+            ConfigVariable::fillWhereError(ie.GetErrorLocation());
+            // remove function name in where
+            ConfigVariable::where_end();
+            ConfigVariable::decreaseRecursion();
+            throw ie;
+        }
+        catch (const ast::InternalAbort& ia)
+        {
+            ConfigVariable::where_end();
+            ConfigVariable::decreaseRecursion();
+            throw ia;
+        }
+    }
+
     types::InternalType *pIT = symbol::Context::getInstance()->get(symbol::Symbol(_stOverloadingFunctionName));
     types::Callable* pCall = NULL;
     try

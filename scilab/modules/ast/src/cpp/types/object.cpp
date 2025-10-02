@@ -10,6 +10,7 @@
 #include "macro.hxx"
 #include "macrofile.hxx"
 #include "objectmethod.hxx"
+#include "configvariable.hxx"
 
 extern "C"
 {
@@ -27,6 +28,7 @@ namespace types
     //copy cstor called by clone
     Object::Object(const Object& obj)
     {
+        def = obj.getClassdef();
         loadClassdef(def);
         for (auto&& prop : obj.getProperties())
         {
@@ -147,7 +149,17 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
 
     //insertion
     //obj(1,2) = 42
-    if (hasMethod(L"insert"))
+
+    std::wstring fname = L"insert";
+    std::wstring type = _pSource->getShortTypeStr();
+
+    std::wstring s = fname + L"_" + type;
+    if (hasMethod(s))
+    {
+        fname = s;
+    }
+
+    if (hasMethod(fname))
     {
         typed_list in;
         optional_list opt;
@@ -162,7 +174,7 @@ Object* Object::insert(typed_list* _pArgs, InternalType* _pSource)
         in.push_back(_pSource);
         _pSource->IncreaseRef();
 
-        Function::ReturnValue ret = callMethod(L"insert", in, opt, 0, out);
+        Function::ReturnValue ret = callMethod(fname, in, opt, 0, out);
         for (auto&& p : *_pArgs)
         {
             p->DecreaseRef();
@@ -252,7 +264,7 @@ Function::ReturnValue Object::callConstructor(typed_list& in, optional_list& opt
         }
     }
 
-    Function::ReturnValue ret = callMethod(attr.callable, in, opt, _iRetCount, out);
+    Function::ReturnValue ret = callMethod(def->getName(), attr.callable, in, opt, _iRetCount, out);
     return ret == Function::Error ? ret : Function::OK;
 }
 
@@ -274,7 +286,7 @@ Function::ReturnValue Object::callSuperclassContructor(Classdef* super, typed_li
         }
     }
 
-    Function::ReturnValue ret = callMethod(attr.callable, in, opt, _iRetCount, out);
+    Function::ReturnValue ret = callMethod(super->getName(), attr.callable, in, opt, _iRetCount, out);
     if (ret == Function::Error)
     {
         return Function::Error;
@@ -292,10 +304,10 @@ Function::ReturnValue Object::callMethod(const std::wstring& method, typed_list&
         return Function::OK_NoResult;
     }
 
-    return callMethod(call, in, opt, _iRetCount, out);
+    return callMethod(method, call, in, opt, _iRetCount, out);
 }
  
-Function::ReturnValue Object::callMethod(Callable* call, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)
+Function::ReturnValue Object::callMethod(const std::wstring& method, Callable* call, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out)
 {
     if (call == nullptr)
     {
@@ -314,10 +326,25 @@ Function::ReturnValue Object::callMethod(Callable* call, typed_list& in, optiona
 
     try
     {
-        scope.push(def->getMethodClassdef(call->getName()));
-        Function::ReturnValue res = call->call(in, opt, _iRetCount, out);
-        scope.pop();
-        return res;
+        if (ConfigVariable::increaseRecursion())
+        {
+            // add line and function name in where
+            ConfigVariable::where_begin(call->getFirstLine(), call, Location());
+
+            scope.push(def->getMethodClassdef(method));
+            Function::ReturnValue res = call->call(in, opt, _iRetCount, out);
+            scope.pop();
+
+            // remove function name in where
+            ConfigVariable::where_end();
+            ConfigVariable::decreaseRecursion();
+
+            return res;
+        }
+        else
+        {
+            throw ast::RecursionException();
+        }
     }
     catch (ast::InternalError& e)
     {

@@ -1321,7 +1321,7 @@ void Macro::updateArguments()
                         {
                             if (inputs[i]->isSimpleVar())
                             {
-                                std::vector<std::wstring> allowedVar = {L"%eps", L"%i", L"%inf", L"%nan"};
+                                std::vector<std::wstring> allowedVar = {L"%eps", L"%i", L"%inf", L"%nan", L"this"};
                                 std::wstring name = inputs[i]->getAs<ast::SimpleVar>()->getSymbol().getName();
                                 if (std::find(allowedVar.begin(), allowedVar.end(), name) == allowedVar.end())
                                 {
@@ -1338,8 +1338,15 @@ void Macro::updateArguments()
                                 else
                                 {
                                     types::InternalType* pIT = symbol::Context::getInstance()->get(symbol::Symbol(name));
-                                    pIT->IncreaseRef();
-                                    argValidator.inputs.push_back({-1, pIT});
+                                    if (pIT == nullptr)
+                                    {
+                                        argValidator.inputs.push_back({-1, nullptr});
+                                    }
+                                    else
+                                    {
+                                        pIT->IncreaseRef();
+                                        argValidator.inputs.push_back({-1, pIT});
+                                    }
                                 }
                             }
                             else // constant

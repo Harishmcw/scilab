@@ -19,12 +19,22 @@ extern "C"
 namespace types
 {
 Classdef::Classdef(const std::wstring& name,
-        std::map<std::wstring, OBJ_ATTR>& properties,
-        std::map<std::wstring, OBJ_ATTR>& methods,
-        std::map<std::wstring, std::vector<types::InternalType*>>& enumerations, 
-        std::vector<std::wstring>& superclass)
-    : name(name), enumerations(enumerations)
+                   std::map<std::wstring, OBJ_ATTR>& properties,
+                   std::map<std::wstring, OBJ_ATTR>& methods,
+                   std::map<std::wstring, std::vector<types::InternalType*>>& enums,
+                   std::vector<std::wstring>& super)
+    : name(name), props(properties), meths(methods), enumerations(enums), superclass(super), initialized(false)
 {
+    std::reverse(superclass.begin(), superclass.end());
+}
+
+void Classdef::LoadClassdef()
+{
+    if (initialized == true)
+    {
+        return;
+    }
+
     for (auto&& s : superclass)
     {
         Classdef* def = symbol::Context::getInstance()->getClassdef(s);
@@ -41,10 +51,10 @@ Classdef::Classdef(const std::wstring& name,
     }
 
     //classdef A < B & C => C in first and after B
-    std::reverse(superclass.begin(), superclass.end());
     for (auto&& s : superclass)
     {
         Classdef* def = symbol::Context::getInstance()->getClassdef(s);
+        def->LoadClassdef();
         auto supermethods = def->getMethods();
         for (auto&& v : supermethods)
         {
@@ -72,7 +82,7 @@ Classdef::Classdef(const std::wstring& name,
     }
 
     // fill vtable
-    for (auto&& m : methods)
+    for (auto&& m : meths)
     {
         if (m.first == getName())
         {
@@ -84,13 +94,13 @@ Classdef::Classdef(const std::wstring& name,
         }
 
         m.second.hidden = false;
-        this->methods[m.first] = {m.second, this};
+        methods[m.first] = {m.second, this};
     }
 
-    for (auto&& p : properties)
+    for (auto&& p : props)
     {
         p.second.hidden = false;
-        this->properties[p.first] = {p.second, this};
+        properties[p.first] = {p.second, this};
     }
 
     addHelpers();
@@ -104,6 +114,7 @@ Classdef::Classdef(const std::wstring& name,
         attr.callable = nullptr;
         constructors[getName()] = {attr, this};
     }
+
     // static
     /*
     for (auto&& p : properties)
@@ -122,6 +133,64 @@ Classdef::Classdef(const std::wstring& name,
         }
     }
     */
+
+    //clean constructor information
+    props.clear();
+    meths.clear();
+    superclass.clear();
+    initialized = true;
+}
+
+bool Classdef::toString(std::wostringstream& ostr)
+{
+    if (properties.size() > 0)
+    {
+        std::wostringstream prop_ostr;
+        for (auto&& p : properties)
+        {
+            OBJ_ATTR attr = std::get<0>(p.second);
+            if (attr.access == AccessModifier::PUBLIC)
+            {
+                prop_ostr << "    " << p.first << std::endl;
+            }
+        }
+
+        if (prop_ostr.str().size() != 0)
+        {
+            ostr << name << L" with properties :" << std::endl;
+            ostr << prop_ostr.str();
+        }
+    }
+
+    if (methods.size() > 0)
+    {
+        std::wostringstream method_ostr;
+        for (auto&& m : methods)
+        {
+            OBJ_ATTR attr = std::get<0>(m.second);
+            if (attr.hidden == false && attr.access == AccessModifier::PUBLIC)
+            {
+                method_ostr << "    " << m.first << std::endl;
+            }
+        }
+
+        if (method_ostr.str().size() != 0)
+        {
+            ostr << name << L" with methods:" << std::endl;
+            ostr << method_ostr.str();
+        }
+    }
+
+    if (enumerations.size() > 0)
+    {
+        ostr << name << L" with enumeration :" << std::endl;
+        for (auto&& e : enumerations)
+        {
+            ostr << "    " << e.first << std::endl;
+        }
+    }
+
+    return true;
 }
 
 void Classdef::showMethodTable()
@@ -277,6 +346,7 @@ void Classdef::call(typed_list& in, optional_list& opt, int _iRetCount, typed_li
         }
     }
 
+    LoadClassdef();
     Object* obj = new Object(this);
     obj->IncreaseRef();
     obj->callConstructor(in, opt, _iRetCount, out);
@@ -595,17 +665,14 @@ void Classdef::addHelpers()
 
 void Classdef::addHelper(const std::wstring& name, Function::ReturnValue (Classdef::*_pFunc)(typed_list&, int, typed_list&))
 {
-    if (methods.find(name) == methods.end())
-    {
-        OBJ_ATTR attr;
-        attr.access = AccessModifier::PUBLIC;
-        attr.isStatic = false;
-        attr.hidden = true;
-        Function* f = Function::createFunction(name, this, _pFunc, getName());
-        f->IncreaseRef();
-        attr.callable = f;
-        methods[name] = {attr, this};
-    }
+    OBJ_ATTR attr;
+    attr.access = AccessModifier::PUBLIC;
+    attr.isStatic = false;
+    attr.hidden = true;
+    Function* f = Function::createFunction(name, this, _pFunc, getName());
+    f->IncreaseRef();
+    attr.callable = f;
+    methods[name] = {attr, this};
 }
 
 /* gateways for default overload*/
@@ -639,8 +706,14 @@ Function::ReturnValue Classdef::object_ne(typed_list& in, int _iRetCount, typed_
 Function::ReturnValue Classdef::object_clone(typed_list& in, int _iRetCount, typed_list& out)
 {
     // sciprint("Object::object_clone\n");
-    out.push_back(new Object(*in[0]->getAs<Object>()));
-    return Function::OK;
+    InternalType* obj = symbol::Context::getInstance()->getCurrentObject();
+    if (obj && obj->isObject())
+    {
+        out.push_back(new Object(*obj->getAs<Object>()));
+        return Function::OK;
+    }
+
+    return Function::Error;
 }
 
 Function::ReturnValue Classdef::object_delete(typed_list& in, int _iRetCount, typed_list& out)

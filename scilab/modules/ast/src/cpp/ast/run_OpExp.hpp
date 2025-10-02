@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2008-2008 - DIGITEO - Antoine ELIAS
  *
@@ -91,10 +91,16 @@ void RunVisitorT<T>::visitprivate(const OpExp& e)
         // overload operation directly in classdef (plus, minus, ...)
         if (pITL->isObject() || pITR->isObject())
         {
-            std::pair<std::wstring, int> method = Overload::getMethodFromOper(e.getOper());
-
             types::Object* obj = pITL->isObject() ? pITL->getAs<types::Object>() : pITR->getAs<types::Object>();
-            if (obj->hasMethod(method.first))
+
+            std::pair<std::wstring, int> method = Overload::getMethodFromOper(e.getOper()); 
+            std::wstring method_type = method.first + L"_" + (pITL->isObject() ? pITR->getShortTypeStr() : pITL->getShortTypeStr());
+            if (obj->hasMethod(method_type) == false)
+            {
+                method_type = method.first;
+            }
+
+            if (obj->hasMethod(method_type))
             {
                 types::typed_list in;
                 types::optional_list opt;
@@ -109,7 +115,7 @@ void RunVisitorT<T>::visitprivate(const OpExp& e)
                 in.push_back(pITR);
                 pITR->IncreaseRef();
 
-                types::Function::ReturnValue ret = obj->callMethod(method.first, in, opt, 1, out);
+                types::Function::ReturnValue ret = obj->callMethod(method_type, in, opt, 1, out);
                 if (ret == types::Function::OK && out.size() == 1)
                 {
                     pResult = out[0];
