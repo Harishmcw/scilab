@@ -11,6 +11,7 @@
 #include "macrofile.hxx"
 #include "objectmethod.hxx"
 #include "configvariable.hxx"
+#include "overload.hxx"
 
 extern "C"
 {
@@ -20,62 +21,104 @@ extern "C"
 namespace types
 {
 
-    Object::Object(Classdef* classdef) : def(classdef), parent(nullptr)
+Object::Object(Classdef* classdef) : def(classdef), parent(nullptr), bHasToString(true)
+{
+    loadClassdef(classdef);
+    if (hasMethod(L"disp"))
     {
-        loadClassdef(classdef);
+        bHasToString = false;
     }
+}
 
-    //copy cstor called by clone
-    Object::Object(const Object& obj)
+//copy cstor called by clone
+Object::Object(const Object& obj)
+{
+    def = obj.getClassdef();
+    loadClassdef(def);
+    for (auto&& prop : obj.getProperties())
     {
-        def = obj.getClassdef();
-        loadClassdef(def);
-        for (auto&& prop : obj.getProperties())
-        {
-            InternalType* old = properties[prop.first];
-            old->DecreaseRef();
-            old->killMe();
+        InternalType* old = properties[prop.first];
+        old->DecreaseRef();
+        old->killMe();
 
-            InternalType* val = prop.second->clone();
-            properties[prop.first] = val;
-            val->IncreaseRef();
-        }
+        InternalType* val = prop.second->clone();
+        properties[prop.first] = val;
+        val->IncreaseRef();
     }
+}
 
-    Object::~Object()
+Object::~Object()
+{
+    //sciprint("delete %ls\n", def->getName().data());
+    typed_list in;
+    optional_list opt;
+    typed_list out;
+    IncreaseRef();
+    callMethod(L"delete", in, opt, 0, out);
+    DecreaseRef();
+    for (auto&& prop : properties)
     {
-        //sciprint("delete %ls\n", def->getName().data());
-        typed_list in;
-        optional_list opt;
-        typed_list out;
-        IncreaseRef();
-        callMethod(L"delete", in, opt, 0, out);
-        DecreaseRef();
-        for (auto&& prop : properties)
-        {
-            prop.second->DecreaseRef();
-            prop.second->killMe();
-        }
+        prop.second->DecreaseRef();
+        prop.second->killMe();
     }
+}
 
-    void Object::loadClassdef(Classdef* def, int level)
+void Object::loadClassdef(Classdef* def, int level)
+{
+    for (auto&& prop : def->getProperties())
     {
-        for (auto&& prop : def->getProperties())
+        if (std::get<0>(prop.second).isStatic == false)
         {
-            if (std::get<0>(prop.second).isStatic == false)
+            // remove previous instance from superclass
+            if (properties.find(prop.first) != properties.end())
             {
-                // remove previous instance from superclass
-                if (properties.find(prop.first) != properties.end())
-                {
-                    properties[prop.first]->DecreaseRef();
-                    properties[prop.first]->killMe();
-                }
-
-                properties[prop.first] = def->instantiateProperty(prop.first, std::get<0>(prop.second));
-                properties[prop.first]->IncreaseRef();
+                properties[prop.first]->DecreaseRef();
+                properties[prop.first]->killMe();
             }
+
+            properties[prop.first] = def->instantiateProperty(prop.first, std::get<0>(prop.second));
+            properties[prop.first]->IncreaseRef();
         }
     }
+}
+
+bool Object::toString(std::wostringstream& ostr)
+{
+    typed_list in, out;
+    optional_list opt;
+    //call overload macro %object_string
+    in.push_back(this);
+    IncreaseRef();
+    auto res = Overload::call(L"%object_string", in, 0, out);
+    DecreaseRef();
+
+    if (res == Function::OK)
+    {
+        if (out.size() == 1)
+        {
+            if (out[0]->isString())
+            {
+                String* pS = out[0]->getAs<String>();
+
+                ostr << L"With properties:" << std::endl;
+                for (int i = 0; i < pS->getSize(); ++i)
+                {
+                    ostr << L"  " << pS->get(i) << std::endl;
+                }
+            }
+            else if (out[0]->isDouble())
+            {
+                ostr << L"With no properties" << std::endl;
+            }
+
+            out[0]->killMe();
+        }
+
+        return true;
+    }
+
+    return false;
+}
 
 bool Object::invoke(typed_list& in, optional_list& /*opt*/, int /*_iRetCount*/, typed_list& out, const ast::Exp& /*e*/)
 {
@@ -95,7 +138,6 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
             ref = std::get<1>(methods[scope.top()]);
         }
     }
-
 
     if (ref->getAccessProperty(name, access))
     {

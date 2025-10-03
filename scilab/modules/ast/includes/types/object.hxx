@@ -41,14 +41,11 @@ public:
 
     virtual bool hasToString() override
     {
-        return true;
+        return bHasToString;
     }
 
     // overload this method if hasToString method return true
-    virtual bool toString(std::wostringstream& ostr) override
-    {
-        return def->toString(ostr);
-    }
+    virtual bool toString(std::wostringstream& ostr) override;
 
     std::wstring getTypeStr() const override { return def->getName(); };
     std::wstring getShortTypeStr() const override { return def->getName(); }
@@ -99,6 +96,7 @@ public:
     std::set<std::wstring> hidden;
     std::stack<std::wstring> scope;
     Object* parent;
+    bool bHasToString;
 };
 } // namespace types
 

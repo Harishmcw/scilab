@@ -35,7 +35,14 @@ std::wstring Overload::buildOverloadName(const std::wstring& _stFunctionName, ty
 
     if (_truncated)
     {
-        stType0 = stType0.substr(0, 8);
+        if (in[0]->isObject())
+        {
+            stType0 = L"object";
+        }
+        else
+        {
+            stType0 = stType0.substr(0, 8);
+        }
     }
 
     switch (in.size())
@@ -63,10 +70,10 @@ types::Function::ReturnValue Overload::generateNameAndCall(const std::wstring& _
 
     // if overload doesn't existe try with short name
     std::wstring stFunc2 = buildOverloadName(_stFunctionName, in, _iRetCount, _isOperator, true);
-    if (symbol::Context::getInstance()->get(symbol::Symbol(stFunc)))
+    if (symbol::Context::getInstance()->get(symbol::Symbol(stFunc2)))
     {
-        types::Function::ReturnValue ret = call(stFunc, in, _iRetCount, out, _isOperator, errorOnUndefined, _Location);
-        if (ret == types::Function::OK && ConfigVariable::getWarningMode())
+        types::Function::ReturnValue ret = call(stFunc2, in, _iRetCount, out, _isOperator, errorOnUndefined, _Location);
+        if (ret == types::Function::OK && ConfigVariable::getWarningMode() && in[0]->isObject() == false)
         {
             char* pstFunc2 = wide_string_to_UTF8(stFunc2.c_str());
             char* pstFunc = wide_string_to_UTF8(stFunc.c_str());

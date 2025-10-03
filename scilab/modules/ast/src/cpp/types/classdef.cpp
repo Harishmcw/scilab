@@ -143,6 +143,7 @@ void Classdef::LoadClassdef()
 
 bool Classdef::toString(std::wostringstream& ostr)
 {
+    /*
     if (properties.size() > 0)
     {
         std::wostringstream prop_ostr;
@@ -157,7 +158,7 @@ bool Classdef::toString(std::wostringstream& ostr)
 
         if (prop_ostr.str().size() != 0)
         {
-            ostr << name << L" with properties :" << std::endl;
+            ostr << L"with properties :" << std::endl;
             ostr << prop_ostr.str();
         }
     }
@@ -176,20 +177,22 @@ bool Classdef::toString(std::wostringstream& ostr)
 
         if (method_ostr.str().size() != 0)
         {
-            ostr << name << L" with methods:" << std::endl;
+            ostr << L"with methods:" << std::endl;
             ostr << method_ostr.str();
         }
     }
 
     if (enumerations.size() > 0)
     {
-        ostr << name << L" with enumeration :" << std::endl;
+        ostr << L"with enumeration :" << std::endl;
         for (auto&& e : enumerations)
         {
             ostr << "    " << e.first << std::endl;
         }
     }
+    */
 
+    ostr << L"Constructor of classdef \"" << name << L"\"" << std::endl;
     return true;
 }
 
@@ -655,7 +658,7 @@ AccessModifier Classdef::reduceAccess(AccessModifier access)
 void Classdef::addHelpers()
 {
     // add undefined useful overload
-    addHelper(L"disp", &Classdef::object_disp);
+    //addHelper(L"disp", &Classdef::object_disp);
     addHelper(L"outline", &Classdef::object_outline);
     addHelper(L"eq", &Classdef::object_eq);
     addHelper(L"ne", &Classdef::object_ne);
@@ -665,14 +668,28 @@ void Classdef::addHelpers()
 
 void Classdef::addHelper(const std::wstring& name, Function::ReturnValue (Classdef::*_pFunc)(typed_list&, int, typed_list&))
 {
-    OBJ_ATTR attr;
-    attr.access = AccessModifier::PUBLIC;
-    attr.isStatic = false;
-    attr.hidden = true;
-    Function* f = Function::createFunction(name, this, _pFunc, getName());
-    f->IncreaseRef();
-    attr.callable = f;
-    methods[name] = {attr, this};
+    auto m = methods.find(name);
+    if (m == methods.end() || std::get<0>((*m).second).hidden == true)
+    {
+        if (m != methods.end())
+        {
+            OBJ_ATTR attr = std::get<0>((*m).second);
+            if (attr.callable != nullptr)
+            {
+                attr.callable->DecreaseRef();
+                attr.callable->killMe();
+            }
+        }
+
+        OBJ_ATTR attr;
+        attr.access = AccessModifier::PUBLIC;
+        attr.isStatic = false;
+        attr.hidden = true;
+        Function* f = Function::createFunction(name, this, _pFunc, getName());
+        f->IncreaseRef();
+        attr.callable = f;
+        methods[name] = {attr, this};
+    }
 }
 
 /* gateways for default overload*/
