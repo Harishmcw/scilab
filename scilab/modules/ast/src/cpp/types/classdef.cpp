@@ -673,12 +673,14 @@ void Classdef::addHelper(const std::wstring& name, Function::ReturnValue (Classd
     {
         if (m != methods.end())
         {
+            /*
             OBJ_ATTR attr = std::get<0>((*m).second);
             if (attr.callable != nullptr)
             {
                 attr.callable->DecreaseRef();
                 attr.callable->killMe();
             }
+            */
         }
 
         OBJ_ATTR attr;
