@@ -463,7 +463,6 @@ model::BaseObject* Controller::cloneBaseObject(cloned_t& mapped, model::BaseObje
     {
         mapProperty(mapped, initial, cloned, SOURCE_BLOCK, false);
         mapVectorProperty(mapped, initial, cloned, CONNECTED_SIGNALS, false);
-        mapProperty(mapped, initial, cloned, LABEL, true);
     }
     return cloned;
 }
