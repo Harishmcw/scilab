@@ -1,4 +1,4 @@
-/*
+﻿/*
 *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 *  Copyright (C) 2015 - Scilab Enterprises - Antoine ELIAS
 *
@@ -145,6 +145,10 @@ bool Variable::put(types::InternalType* _pIT, int _iLevel)
             if (pIT)
             {
                 _pIT->IncreaseRef();
+                if (pIT->isLibrary())
+                {
+                    Context::getInstance()->unrefLibrary(pIT);
+                }
                 pIT->DecreaseRef();
                 pIT->killMe();
             }

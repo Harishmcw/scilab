@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  *  Copyright (C) 2007-2008 - DIGITEO - Bruno JOFRET
  *
@@ -260,6 +260,10 @@ public:
         VARDEC,
         FUNCTIONDEC,
         ARGUMENTDEC,
+        CLASSDEC,
+        ENUMDEC,
+        PROPERTIESDEC,
+        METHODSDEC,
         LISTEXP
     };
 
@@ -341,6 +345,14 @@ public:
                 return L"FunctionDec";
             case ARGUMENTDEC:
                 return L"ArgumentDec";
+            case CLASSDEC:
+                return L"ClassDec";
+            case ENUMDEC:
+                return L"EnumDec";
+            case PROPERTIESDEC:
+                return L"PropertiesDec";
+            case METHODSDEC:
+                return L"MethodsDec";
             case LISTEXP:
                 return L"ListExp";
             default:
@@ -593,6 +605,26 @@ public:
     }
 
     inline virtual bool isArgumentsExp() const
+    {
+        return false;
+    }
+
+    inline virtual bool isClassDec() const
+    {
+        return false;
+    }
+
+    inline virtual bool isEnumDec() const
+    {
+        return false;
+    }
+
+    inline virtual bool isPropertiesDec() const
+    {
+        return false;
+    }
+
+    inline virtual bool isMethodsDec() const
     {
         return false;
     }

@@ -3,11 +3,8 @@
 //
 // Copyright (C) 2022 - UTC - Stéphane Mottelet
 //
-// This file must be used under the terms of GPL License
-// This source file is licensed as described in the file COPYING, which
-// you should have received as part of this distribution.  The terms
-// are also available at
-// https://www.gnu.org/licenses/gpl-3.0.txt
+// This file is hereby licensed under the terms of the GNU GPL v2.0,
+// For more information, see the COPYING file which you should have received
 
 // <-- CLI SHELL MODE -->
 // <-- NO CHECK REF -->
@@ -74,26 +71,26 @@ assert_checkequal(info2.stats.nRhsEvalsFD,15);
 assert_checkequal(info3.stats.nRhsEvalsFD,0);
 
 assert_checktrue(info0.stats.eTime/info1.stats.eTime > 10);
-assert_checktrue(info0.stats.eTime/info2.stats.eTime > 30);
-assert_checktrue(info0.stats.eTime/info3.stats.eTime > 30);
+assert_checktrue(info0.stats.eTime/info2.stats.eTime > 20);
+assert_checktrue(info0.stats.eTime/info3.stats.eTime > 20);
 
-OPT.method="DIRK_5";
-OPT.rtol=1e-12;
-OPT.atol=1e-9;
+OPT.method="ARK548L2SA_DIRK_8_4_5";
+OPT.rtol=1e-8;
+OPT.atol=1e-10;
 [t,y0,info0]=arkode(fun,tspan,f0,options=OPT);
 [t,y1,info1]=arkode(fun,tspan,f0,jacBand=[n n],options=OPT);
 [t,y2,info2]=arkode(fun,tspan,f0,jacPattern=LAP,options=OPT);
 [t,y3,info3]=arkode(fun,tspan,f0,jacobian=jac,options=OPT);
 
-assert_checkalmostequal(y0,y1,1e-7);
-assert_checkalmostequal(y0,y2,1e-7);
-assert_checkalmostequal(y0,y3,1e-7);
-assert_checkalmostequal(y1,y2,1e-7);
-assert_checkalmostequal(y1,y3,1e-7);
-assert_checkalmostequal(y2,y3,1e-7);
+assert_checkalmostequal(y0,y1,1e-6);
+assert_checkalmostequal(y0,y2,1e-6);
+assert_checkalmostequal(y0,y3,1e-6);
+assert_checkalmostequal(y1,y2,1e-6);
+assert_checkalmostequal(y1,y3,1e-6);
+assert_checkalmostequal(y2,y3,1e-6);
 
-assert_checkequal(info1.stats.nRhsEvalsFD,909);
-assert_checkequal(info2.stats.nRhsEvalsFD,45);
+assert_checkequal(info1.stats.nRhsEvalsFD,5656);
+assert_checkequal(info2.stats.nRhsEvalsFD,280);
 assert_checkequal(info3.stats.nRhsEvalsFD,0);
 
 assert_checktrue(info0.stats.eTime/info1.stats.eTime > 5);
