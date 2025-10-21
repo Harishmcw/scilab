@@ -146,7 +146,7 @@ windows_cleanup:
   needs: []
   script:
     - echo "Starting Windows Common path cleanup..."
-    - powershell -NoProfile -ExecutionPolicy Bypass -File "$CI_PROJECT_DIR\.gitlab\cleanup_windows.ps1"
+    - powershell -NoProfile -ExecutionPolicy Bypass -File ".gitlab-ci\cleanup_windows.ps1"
   rules:
     # manage label os::
     - if: '$CI_MERGE_REQUEST_LABELS =~ /os::windows/'
