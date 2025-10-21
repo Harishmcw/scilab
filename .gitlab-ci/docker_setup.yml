@@ -25,13 +25,12 @@ builder_linux:
     # do not rebuild on scheduled
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
-    # manage label os::
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
     # do not rebuild on gitlab tag, see docker_tag_linux job
     - if: $CI_COMMIT_TAG
       when: never
     # rebuild on demand
-    - changes:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+      changes:
         paths: &DOCKER_CHANGES
           - .gitlab-ci.yml
           - .gitlab-ci/docker_setup.yml
@@ -99,19 +98,3 @@ docker_display_env:
     - env
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
-
-# on problem, the user can kill all running Scilab manually
-# /!\ This will also kill other pipeline jobs, use with care.
-windows_cleanup_kill_all:
-  stage: docker_setup
-  tags: [x64_windows, shell, scilab]
-  variables:
-    GIT_STRATEGY: none
-  script:
-    - echo "/!\ This will also kill other pipeline jobs, use with care."
-    - taskkill.exe /f /im Scilex.exe; taskkill.exe /f /im WScilex-cli.exe; taskkill.exe /f /im WScilex.exe; echo done
-    - taskkill.exe /f /im cl.exe; echo done
-    - taskkill.exe /f /im javac.exe; echo done
-  rules:
-    - if: '$CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/'
-  when: manual
