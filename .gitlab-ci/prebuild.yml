@@ -34,6 +34,9 @@ linux_set_env:
     - gcc --version
     - echo JAVA_HOME=$JAVA_HOME
     - javac -version
+  rules:
+    - if: '$CI_MERGE_REQUEST_LABELS =~ /os::linux/'
+    - if: '$CI_MERGE_REQUEST_LABELS !~ /os::/'
   artifacts:
     reports:
       dotenv: build.env
@@ -64,6 +67,9 @@ windows_set_env:
     - if ($env:SCILAB_JDK64) { &"$env:SCILAB_JDK64\bin\javac" -version }
     - echo JAVA_HOME=$env:JAVA_HOME
     - javac -version
+  rules:
+    - if: '$CI_MERGE_REQUEST_LABELS =~ /os::windows/'
+    - if: '$CI_MERGE_REQUEST_LABELS !~ /os::/'
   artifacts:
     reports:
       dotenv: build.env
@@ -90,13 +96,14 @@ linux_build_prereq:
     - if: $CI_COMMIT_TAG
       when: never
     # rebuild on demand
-    - changes: &PREBUILD_LINUX_CHANGED
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+      changes: &PREBUILD_LINUX_CHANGED
         - .gitlab-ci/prebuild.yml
         - .gitlab-ci/prebuild.sh
         - .gitlab-ci/Dockerfile.linux
         - .gitlab-ci/Dockerfile.linux.prebuild
     # rebuild on a dedicated branch without MR
-    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: '$CI_PIPELINE_SOURCE == "push" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       changes:
         paths: *PREBUILD_LINUX_CHANGED
         compare_to: ${CI_DEFAULT_BRANCH}
@@ -122,11 +129,12 @@ windows_build_prereq:
     - if: $CI_COMMIT_TAG
       when: never
     # rebuild on demand
-    - changes: &PREBUILD_WINDOWS_CHANGED
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+      changes: &PREBUILD_WINDOWS_CHANGED
         - .gitlab-ci/prebuild.yml
         - .gitlab-ci/prebuild.bat
     # rebuild on a dedicated branch without MR
-    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: '$CI_PIPELINE_SOURCE == "push" && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       changes:
         paths: *PREBUILD_WINDOWS_CHANGED
         compare_to: ${CI_DEFAULT_BRANCH}

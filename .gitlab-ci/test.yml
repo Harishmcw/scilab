@@ -1,6 +1,6 @@
 # Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 # Copyright (C) 2022 - Dassault Systèmes S.E. - Clément DAVID
-#
+# Copyright (C) 2022 - Dassault Systèmes S.E. - Cédric DELAMARRE
 #
 # This YAML file describe the test stage of the CI. Tests run are defined
 # per platform and split in basic, intermediate and advanced sets. Special rules named
@@ -32,9 +32,45 @@ windows_install:
       - "${SCI_VERSION_STRING}/"
     when: always
 
+### Common rules ###
+.default_test_rules: &default_test_rules
+  - if: '$CI_COMMIT_TAG'
+  - if: '$CI_PIPELINE_SOURCE == "schedule"'
+  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/'
+  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/'
+    changes:
+      paths:
+        - scilab/modules/$TEST/**/*
+  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/'
+    changes:
+      - .gitlab-ci.yml
+      - .gitlab-ci/*
+  - if: '$CI_PIPELINE_SOURCE == "push"'
+    changes:
+      paths:
+        - scilab/modules/$TEST/**/*
+      compare_to: ${CI_DEFAULT_BRANCH}
+  - if: '$CI_PIPELINE_SOURCE == "push"'
+    changes:
+      paths:
+        - .gitlab-ci.yml
+        - .gitlab-ci/*
+      compare_to: ${CI_DEFAULT_BRANCH}
+
+.windows_rules: &windows_rules
+  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /os::windows/'
+  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /os::/'
+
+.linux_rules: &linux_rules
+  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /os::linux/'
+  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /os::/'
+
+### Template Jobs ###
 .windows_test:
   stage: test
   tags: [x64_windows, shell, scilab]
+  needs:
+    - windows_install
   variables:
     ARTIFACT_DOWNLOAD_ATTEMPTS: 3
     GET_SOURCES_ATTEMPTS: 3
@@ -51,24 +87,65 @@ windows_install:
       - "${SCI_VERSION_STRING}/${ARCH}-windows/${TEST}/"
     reports:
       junit: "${SCI_VERSION_STRING}/${ARCH}-windows/${TEST}.xml"
-
-windows_basic:
-  extends: .windows_test
-  needs:
-    - windows_install
   rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/ && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       changes:
         paths:
           - scilab/modules/$TEST/**/*
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
+          - .gitlab-ci.yml
+          - .gitlab-ci/*
+    - if: '$CI_PIPELINE_SOURCE == "push"'
       changes:
-        - .gitlab-ci.yml
-        - .gitlab-ci/*
+        paths:
+          - scilab/modules/$TEST/**/*
+          - .gitlab-ci.yml
+          - .gitlab-ci/*
+        compare_to: ${CI_DEFAULT_BRANCH}
+
+.linux_test:
+  stage: test
+  tags: [x86_64-linux-gnu, docker, scilab]
+  image: ${SCI_REGISTRY_IMAGE}/ubuntu-22.04:${DOCKER_TAG}
+  variables:
+    ARTIFACT_DOWNLOAD_ATTEMPTS: 3
+    EXECUTOR_JOB_SECTION_ATTEMPTS: 3
+    GET_SOURCES_ATTEMPTS: 3
+    GIT_STRATEGY: "fetch"
+  retry:
+    max: 2
+    when: runner_system_failure
+  script: bash -e -x .gitlab-ci/test.sh
+  artifacts:
+    when: always
+    paths:
+      - "${SCI_VERSION_STRING}/${ARCH}/${TEST}.xml"
+      - "${SCI_VERSION_STRING}/${ARCH}/${TEST}/"
+    reports:
+      junit: "${SCI_VERSION_STRING}/${ARCH}/${TEST}.xml"
+  rules:
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/ && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+      changes:
+        paths:
+          - scilab/modules/$TEST/**/*
+          - .gitlab-ci.yml
+          - .gitlab-ci/*
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      changes:
+        paths:
+          - scilab/modules/$TEST/**/*
+          - .gitlab-ci.yml
+          - .gitlab-ci/*
+        compare_to: ${CI_DEFAULT_BRANCH}
+
+### Windows Jobs ###
+windows_basic:
+  extends: .windows_test
   parallel:
     matrix: &BASIC_TEST_ANCHOR
       - TEST:
@@ -97,21 +174,6 @@ windows_basic:
 
 windows_intermediate:
   extends: .windows_test
-  needs:
-    - windows_install
-  rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
-      changes:
-        - scilab/modules/$TEST/**/*
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        paths:
-          - scilab/modules/$TEST/**/*
-        compare_to: ${CI_DEFAULT_BRANCH}
   parallel:
     matrix: &INTERMEDIATE_TEST_ANCHOR
       - TEST:
@@ -147,21 +209,6 @@ windows_intermediate:
 
 windows_advanced:
   extends: .windows_test
-  needs:
-    - windows_install
-  rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
-      changes:
-        - scilab/modules/$TEST/**/*
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        paths:
-          - scilab/modules/$TEST/**/*
-        compare_to: ${CI_DEFAULT_BRANCH}
   parallel:
     matrix: &ADVANCED_TEST_ANCHOR
       - TEST:
@@ -181,48 +228,12 @@ windows_advanced:
 
 windows_only:
   extends: .windows_test
-  needs:
-    - windows_install
-  rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
-      changes:
-        - scilab/modules/$TEST/**/*
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        paths:
-          - scilab/modules/$TEST/**/*
-        compare_to: ${CI_DEFAULT_BRANCH}
   parallel:
     matrix:
       - TEST:
           - windows_tools
 
-
-.linux_test:
-  stage: test
-  tags: [x86_64-linux-gnu, docker, scilab]
-  image: ${SCI_REGISTRY_IMAGE}/ubuntu-22.04:${DOCKER_TAG}
-  variables:
-    ARTIFACT_DOWNLOAD_ATTEMPTS: 3
-    EXECUTOR_JOB_SECTION_ATTEMPTS: 3
-    GET_SOURCES_ATTEMPTS: 3
-    GIT_STRATEGY: "fetch"
-  retry:
-    max: 2
-    when: runner_system_failure
-  script: bash -e -x .gitlab-ci/test.sh
-  artifacts:
-    when: always
-    paths:
-      - "${SCI_VERSION_STRING}/${ARCH}/${TEST}.xml"
-      - "${SCI_VERSION_STRING}/${ARCH}/${TEST}/"
-    reports:
-      junit: "${SCI_VERSION_STRING}/${ARCH}/${TEST}.xml"
-
+### Linux Jobs ###
 linux_basic:
   extends: .linux_test
   needs: &LINUX_NEEDS
@@ -233,67 +244,18 @@ linux_basic:
     - job: linux_build_mr
       optional: true
     - linux_set_env
-  rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_linux/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
-      changes:
-        - scilab/modules/$TEST/**/*
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
-      changes:
-        - .gitlab-ci.yml
-        - .gitlab-ci/*
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        paths:
-          - scilab/modules/$TEST/**/*
-        compare_to: ${CI_DEFAULT_BRANCH}
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        paths:
-          - .gitlab-ci.yml
-          - .gitlab-ci/*
-        compare_to: ${CI_DEFAULT_BRANCH}
   parallel:
     matrix: *BASIC_TEST_ANCHOR
 
 linux_intermediate:
   extends: .linux_test
   needs: *LINUX_NEEDS
-  rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_linux/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
-      changes:
-        - scilab/modules/$TEST/**/*
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        paths:
-          - scilab/modules/$TEST/**/*
-        compare_to: ${CI_DEFAULT_BRANCH}
   parallel:
     matrix: *INTERMEDIATE_TEST_ANCHOR
 
 linux_advanced:
   extends: .linux_test
   needs: *LINUX_NEEDS
-  rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_linux/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
-      changes:
-        - scilab/modules/$TEST/**/*
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        paths:
-          - scilab/modules/$TEST/**/*
-        compare_to: ${CI_DEFAULT_BRANCH}
   parallel:
     matrix: *ADVANCED_TEST_ANCHOR
 
@@ -305,19 +267,6 @@ windows_atoms:
   stage: test_atoms
   variables:
     ARCH: "x64"
-  rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_windows/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
-      changes:
-        - scilab/modules/$TEST/**/*
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        paths:
-          - scilab/modules/$TEST/**/*
-        compare_to: ${CI_DEFAULT_BRANCH}
   parallel:
     matrix:
       - TEST: [atoms]
@@ -325,20 +274,6 @@ windows_atoms:
 linux_atoms:
   extends: .linux_test
   stage: test_atoms
-  needs: *LINUX_NEEDS
-  rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_linux/
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
-      changes:
-        - scilab/modules/$TEST/**/*
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        paths:
-          - scilab/modules/$TEST/**/*
-        compare_to: ${CI_DEFAULT_BRANCH}
   parallel:
     matrix:
       - TEST: [atoms]
