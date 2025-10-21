@@ -19,47 +19,6 @@
     - New-Item -ItemType Directory -Force -Path "$SCILAB_COMMON_PATH\$SCI_VERSION_STRING\scihome\"
     - New-Item -ItemType Directory -Force -Path "$SCILAB_COMMON_PATH\$SCI_VERSION_STRING\log\"
     - New-Item -ItemType Directory -Force -Path "$SCILAB_COMMON_PATH\$SCI_VERSION_STRING\test\"
-
-    # $null is used to reset the command status $?
-    - echo "cleaning $CI_PROJECT_DIR"
-    # kill all Scilab older than 4 hours (CI job fails before)
-    - $scilab_to_kill=(Get-Process *scilex* | Where StartTime -lt (Get-Date).AddHours(-4))
-    - if($scilab_to_kill.length) { $scilab_to_kill.kill() }
-    # Uninstall Scilab older than 2 day
-    - >
-      $ErrorActionPreference = 'Continue';
-      Get-ChildItem -Path "$SCILAB_COMMON_PATH\*\install\unins000.exe" -Erroraction 'Continue' | Where-Object {($_.LastWriteTime -lt (Get-Date).AddHours(-48))} | foreach {
-        Start-Process $_ -ArgumentList /VERYSILENT,SP-,/SUPPRESSMSGBOXES,/FORCECLOSEAPPLICATIONS  -NoNewWindow -Wait -Erroraction 'Continue'
-      } ; $null
-    # Remove folder older than 3 day
-    - >
-      $ErrorActionPreference = 'Continue';
-      Get-ChildItem -Path "$SCILAB_COMMON_PATH\*" -ErrorAction 'Continue' -Recurse -Force |
-      Where-Object { $_.LastWriteTime -lt (Get-Date).AddHours(-72) } |
-      ForEach-Object {
-          $item = $_
-          try {
-              Remove-Item -Path $item.FullName -Force -Recurse -Confirm:$false -ErrorAction Stop
-          }
-          catch {
-              Write-Output "Unable to remove $($item.FullName): $($_.Exception.Message)"
-          }
-      }; $null
-    # Remove TMPDIR older than 3 day
-    - >
-      $ErrorActionPreference = 'Continue';
-      Get-ChildItem -Path "$env:TEMP/SCI_TMP*" -ErrorAction 'Continue' |
-      Where-Object { $_.LastWriteTime -lt (Get-Date).AddHours(-72) } |
-      ForEach-Object {
-          $item = $_
-          try {
-              Remove-Item -Path $item.FullName -Force -Recurse -Confirm:$false -ErrorAction Stop
-          }
-          catch {
-              Write-Output "Unable to remove $($item.FullName): $($_.Exception.Message)"
-          }
-      }; $null
-
   script:
     - cmd /C "call .gitlab-ci\build.bat"
   artifacts:
@@ -67,6 +26,7 @@
       - $SCI_VERSION_STRING
       - $SCI_VERSION_STRING.bin.$ARCH.exe
     when: always
+
 # build an MR version
 windows_build_mr:
   extends: .windows_build
@@ -77,14 +37,15 @@ windows_build_mr:
   rules:
     - if: $CI_COMMIT_TAG
       when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"
+    - if: '($CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push") && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+
 # build a nightly version
 windows_build_nightly:
   extends: .windows_build
   needs:
     - windows_set_env
   rules:
-    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
 # build a release version
 windows_build_release:
   extends: .windows_build
@@ -111,6 +72,7 @@ windows_build_release:
       - $SCI_VERSION_STRING
       - $SCI_VERSION_STRING.bin.$ARCH.tar.xz
     when: always
+
 # build an MR version
 linux_build_mr:
   extends: .linux_build
@@ -121,14 +83,16 @@ linux_build_mr:
   rules:
     - if: $CI_COMMIT_TAG
       when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"
+    - if: '($CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push") && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+
 # build a nightly
 linux_build_nightly:
   extends: .linux_build
   needs:
     - linux_set_env
   rules:
-    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+
 # build a release
 linux_build_release:
   extends: .linux_build
@@ -169,9 +133,9 @@ linux:
           - fedora:42
           - debian:12
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /Building Scilab/
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /Building Scilab/ && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       allow_failure: true
-    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: '$CI_PIPELINE_SOURCE == "push" && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       changes:
         paths:
           - scilab/configure
