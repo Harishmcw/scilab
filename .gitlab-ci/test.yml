@@ -7,39 +7,6 @@
 # impacted are added for modules modified by Merge Request.
 #
 
-### Common rules ###
-.default_test_rules: &default_test_rules
-  - if: '$CI_COMMIT_TAG'
-  - if: '$CI_PIPELINE_SOURCE == "schedule"'
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/'
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/'
-    changes:
-      paths:
-        - scilab/modules/$TEST/**/*
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/'
-    changes:
-      - .gitlab-ci.yml
-      - .gitlab-ci/*
-  - if: '$CI_PIPELINE_SOURCE == "push"'
-    changes:
-      paths:
-        - scilab/modules/$TEST/**/*
-      compare_to: ${CI_DEFAULT_BRANCH}
-  - if: '$CI_PIPELINE_SOURCE == "push"'
-    changes:
-      paths:
-        - .gitlab-ci.yml
-        - .gitlab-ci/*
-      compare_to: ${CI_DEFAULT_BRANCH}
-
-.windows_rules: &windows_rules
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /os::windows/'
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /os::/'
-
-.linux_rules: &linux_rules
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /os::linux/'
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /os::/'
-
 ### Template Jobs ###
 .windows_test:
   stage: test
