@@ -35,8 +35,7 @@ linux_set_env:
     - echo JAVA_HOME=$JAVA_HOME
     - javac -version
   rules:
-    - if: '$CI_MERGE_REQUEST_LABELS =~ /os::linux/'
-    - if: '$CI_MERGE_REQUEST_LABELS !~ /os::/'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
   artifacts:
     reports:
       dotenv: build.env
