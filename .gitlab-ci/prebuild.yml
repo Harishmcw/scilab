@@ -150,3 +150,19 @@ windows_cleanup:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
   allow_failure: true
+
+# on problem, the user can kill all running Scilab manually
+# /!\ This will also kill other pipeline jobs, use with care.
+windows_cleanup_kill_all:
+  stage: prebuild
+  tags: [x64_windows, shell, scilab]
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - echo "/!\ This will also kill other pipeline jobs, use with care."
+    - taskkill.exe /f /im Scilex.exe; taskkill.exe /f /im WScilex-cli.exe; taskkill.exe /f /im WScilex.exe; echo done
+    - taskkill.exe /f /im cl.exe; echo done
+    - taskkill.exe /f /im javac.exe; echo done
+  rules:
+    - if: '$CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/'
+  when: manual
