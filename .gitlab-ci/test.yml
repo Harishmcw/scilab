@@ -31,7 +31,9 @@
   rules:
     - if: '$CI_COMMIT_TAG'
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    # Run all tests, only skip if MR has an os:: label other than os::windows
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/ && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+    # Run tests for modified modules, only skip if MR has an os:: label other than os::windows
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       changes:
         paths:
@@ -69,7 +71,9 @@
   rules:
     - if: '$CI_COMMIT_TAG'
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    # Run all tests, only skip if MR has an os:: label other than os::linux
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/ && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+    # Run tests for modified modules, only skip if MR has an os:: label other than os::linux
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       changes:
         paths:

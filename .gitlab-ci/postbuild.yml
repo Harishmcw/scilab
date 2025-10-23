@@ -89,6 +89,7 @@ publish_help_jar:
     - if: $CI_COMMIT_TAG
       when: never
     - if: '$CI_PIPELINE_SOURCE == "push"'
+    # Run the job, but skip if MR has an os:: label other than os::linux
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
   artifacts:
     paths:

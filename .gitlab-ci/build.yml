@@ -38,6 +38,7 @@ windows_build_mr:
     - if: '$CI_COMMIT_TAG'
       when: never
     - if: '$CI_PIPELINE_SOURCE == "push"'
+    # Run build, but skip if MR has an os:: label other than os::windows
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
 
 # build a nightly version
@@ -85,6 +86,7 @@ linux_build_mr:
     - if: $CI_COMMIT_TAG
       when: never
     - if: '$CI_PIPELINE_SOURCE == "push"'
+    # Run build, but skip if MR has an os:: label other than os::linux
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
 
 # build a nightly
@@ -103,7 +105,7 @@ linux_build_release:
   rules:
     - if: $CI_COMMIT_TAG
 
-# pass the configure and make on regular distro without prerequirements
+# pass the configure and build Scilab on regular distro without prerequirements
 linux:
   stage: build
   image: ${DISTRO}
@@ -135,8 +137,10 @@ linux:
           - fedora:42
           - debian:12
   rules:
+    # Run builds if MR has label Building Scilab, but skip with an os:: label other than os::linux
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /Building Scilab/ && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       allow_failure: true
+    # Add builds job as manual, but skip with an os:: label other than os::linux
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       when: manual
       allow_failure: true
