@@ -35,7 +35,8 @@ linux_set_env:
     - echo JAVA_HOME=$JAVA_HOME
     - javac -version
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+    # Run by default, only skip if MR has an os:: label other than os::linux
+    - if: '$CI_PIPELINE_SOURCE != "merge_request_event" || $CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/'
   artifacts:
     reports:
       dotenv: build.env
@@ -67,8 +68,8 @@ windows_set_env:
     - echo JAVA_HOME=$env:JAVA_HOME
     - javac -version
   rules:
-    - if: '$CI_MERGE_REQUEST_LABELS =~ /os::windows/'
-    - if: '$CI_MERGE_REQUEST_LABELS !~ /os::/'
+    # Run by default, only skip if MR has an os:: label other than os::windows
+    - if: '$CI_PIPELINE_SOURCE != "merge_request_event" || $CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/'
   artifacts:
     reports:
       dotenv: build.env
@@ -94,7 +95,7 @@ linux_build_prereq:
     # do not rebuild on tag
     - if: $CI_COMMIT_TAG
       when: never
-    # rebuild on demand
+    # rebuild on demand, but skip if MR has an os:: label other than os::linux
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       changes: &PREBUILD_LINUX_CHANGED
         - .gitlab-ci/prebuild.yml
@@ -102,7 +103,7 @@ linux_build_prereq:
         - .gitlab-ci/Dockerfile.linux
         - .gitlab-ci/Dockerfile.linux.prebuild
     # rebuild on a dedicated branch without MR
-    - if: '$CI_PIPELINE_SOURCE == "push" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+    - if: '$CI_PIPELINE_SOURCE == "push"'
       changes:
         paths: *PREBUILD_LINUX_CHANGED
         compare_to: ${CI_DEFAULT_BRANCH}
@@ -127,7 +128,7 @@ windows_build_prereq:
     # do not rebuild on tag
     - if: $CI_COMMIT_TAG
       when: never
-    # rebuild on demand
+    # rebuild on demand, but skip if MR has an os:: label other than os::windows
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       changes: &PREBUILD_WINDOWS_CHANGED
         - .gitlab-ci/prebuild.yml
@@ -164,5 +165,6 @@ windows_cleanup_kill_all:
     - taskkill.exe /f /im cl.exe; echo done
     - taskkill.exe /f /im javac.exe; echo done
   rules:
-    - if: '$CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/'
-  when: manual
+    # Run by default, only skip if MR has an os:: label other than os::windows
+    - if: '$CI_PIPELINE_SOURCE != "merge_request_event" || $CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/'
+      when: manual
