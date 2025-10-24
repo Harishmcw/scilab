@@ -149,7 +149,7 @@ windows_cleanup:
     - powershell -NoProfile -ExecutionPolicy Bypass -File ".gitlab-ci\cleanup_windows.ps1"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
   allow_failure: true
 
 # on problem, the user can kill all running Scilab manually
