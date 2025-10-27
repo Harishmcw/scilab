@@ -21,7 +21,7 @@ Where-Object {
         if ($processToCheck.Parent.Id -eq $currentProcessId) {
             Write-Verbose ("Found child process: $($processToCheck.Name) " + `
                     "ID: $($processToCheck.Id)")
-            Stop-Process -Id $processToCheck
+            Stop-Process -Force $processToCheck
             $errorAtExit = $true
         }
 
