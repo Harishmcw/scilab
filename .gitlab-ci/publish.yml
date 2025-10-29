@@ -56,7 +56,7 @@ create_linux_runner:
     - docker push ${SCI_REGISTRY_IMAGE}/linux-runner:latest
     - docker logout "${CI_REGISTRY}"
   rules:
-    # Run by default, only skip if MR has an os:: label other than os::linux
+    # Create manual job, only skip if MR has an os:: label other than os::linux
     - if: '$CI_PIPELINE_SOURCE != "merge_request_event" || $CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/'
       when: manual
 

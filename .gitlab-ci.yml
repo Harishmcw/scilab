@@ -45,6 +45,13 @@ variables:
   SCILAB_COMMON_PATH:
     value: "${CI_PROJECT_DIR}\\..\\..\\..\\..\\scilab"
     description: "common windows path for persistency"
+  RUN_LINUX:
+    value: "$CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/"
+    description: "Run the pipeline with Linux jobs"  
+  RUN_WINDOWS:
+    value: "$CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/"
+    description: "Run the pipeline with Windows jobs"
+
 workflow:
   rules:
     # do not run on branches with opened merge request
