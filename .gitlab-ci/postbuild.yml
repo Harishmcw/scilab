@@ -28,6 +28,7 @@ build_javadoc:
     paths:
       - public
   when: manual
+  allow_failure: true
 
 # build Doxygen
 build_doxygen:
@@ -45,6 +46,7 @@ build_doxygen:
     paths:
       - public
   when: manual
+  allow_failure: true
 
 # build preview of help.scilab.org
 build_help_web:
@@ -61,6 +63,7 @@ build_help_web:
     paths:
       - public
   when: manual
+  allow_failure: true
 
 # extract jar content to web
 publish_help_jar:

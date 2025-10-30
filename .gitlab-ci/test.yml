@@ -7,64 +7,6 @@
 # impacted are added for modules modified by Merge Request.
 #
 
-windows_install:
-  stage: test
-  tags: [x64_windows, shell, scilab]
-  variables:
-    ARTIFACT_DOWNLOAD_ATTEMPTS: 3
-    GET_SOURCES_ATTEMPTS: 3
-    GIT_STRATEGY: "fetch"
-  retry:
-    max: 2
-    when: runner_system_failure
-  needs:
-    - job: windows_build_release
-      optional: true
-    - job: windows_build_nightly
-      optional: true
-    - job: windows_build_mr
-      optional: true
-    - windows_set_env
-  script:
-    - .gitlab-ci\test_windows_install.ps1
-  artifacts:
-    paths:
-      - "${SCI_VERSION_STRING}/"
-    when: always
-
-### Common rules ###
-.default_test_rules: &default_test_rules
-  - if: '$CI_COMMIT_TAG'
-  - if: '$CI_PIPELINE_SOURCE == "schedule"'
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/'
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/'
-    changes:
-      paths:
-        - scilab/modules/$TEST/**/*
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/'
-    changes:
-      - .gitlab-ci.yml
-      - .gitlab-ci/*
-  - if: '$CI_PIPELINE_SOURCE == "push"'
-    changes:
-      paths:
-        - scilab/modules/$TEST/**/*
-      compare_to: ${CI_DEFAULT_BRANCH}
-  - if: '$CI_PIPELINE_SOURCE == "push"'
-    changes:
-      paths:
-        - .gitlab-ci.yml
-        - .gitlab-ci/*
-      compare_to: ${CI_DEFAULT_BRANCH}
-
-.windows_rules: &windows_rules
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /os::windows/'
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /os::/'
-
-.linux_rules: &linux_rules
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /os::linux/'
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /os::/'
-
 ### Template Jobs ###
 .windows_test:
   stage: test
@@ -87,7 +29,7 @@ windows_install:
       - "${SCI_VERSION_STRING}/${ARCH}-windows/${TEST}/"
     reports:
       junit: "${SCI_VERSION_STRING}/${ARCH}-windows/${TEST}.xml"
-  rules:
+  rules: &WINDOWS_RULES
     - if: '$CI_COMMIT_TAG'
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
     # Run all tests, only skip if MR has an os:: label other than os::windows
@@ -111,6 +53,14 @@ windows_install:
   stage: test
   tags: [x86_64-linux-gnu, docker, scilab]
   image: ${SCI_REGISTRY_IMAGE}/ubuntu-22.04:${DOCKER_TAG}
+  needs:
+    - job: linux_build_release
+      optional: true
+    - job: linux_build_nightly
+      optional: true
+    - job: linux_build_mr
+      optional: true
+    - linux_set_env
   variables:
     ARTIFACT_DOWNLOAD_ATTEMPTS: 3
     EXECUTOR_JOB_SECTION_ATTEMPTS: 3
@@ -148,6 +98,31 @@ windows_install:
         compare_to: ${CI_DEFAULT_BRANCH}
 
 ### Windows Jobs ###
+windows_install:
+  stage: test
+  tags: [x64_windows, shell, scilab]
+  variables:
+    ARTIFACT_DOWNLOAD_ATTEMPTS: 3
+    GET_SOURCES_ATTEMPTS: 3
+    GIT_STRATEGY: "fetch"
+  retry:
+    max: 2
+    when: runner_system_failure
+  needs:
+    - job: windows_build_release
+      optional: true
+    - job: windows_build_nightly
+      optional: true
+    - job: windows_build_mr
+      optional: true
+    - windows_set_env
+  script:
+    - .gitlab-ci\test_windows_install.ps1
+  artifacts:
+    paths:
+      - "${SCI_VERSION_STRING}/"
+  rules: *WINDOWS_RULES
+
 windows_basic:
   extends: .windows_test
   parallel:
@@ -240,30 +215,20 @@ windows_only:
 ### Linux Jobs ###
 linux_basic:
   extends: .linux_test
-  needs: &LINUX_NEEDS
-    - job: linux_build_release
-      optional: true
-    - job: linux_build_nightly
-      optional: true
-    - job: linux_build_mr
-      optional: true
-    - linux_set_env
   parallel:
     matrix: *BASIC_TEST_ANCHOR
 
 linux_intermediate:
   extends: .linux_test
-  needs: *LINUX_NEEDS
   parallel:
     matrix: *INTERMEDIATE_TEST_ANCHOR
 
 linux_advanced:
   extends: .linux_test
-  needs: *LINUX_NEEDS
   parallel:
     matrix: *ADVANCED_TEST_ANCHOR
 
-
+### Atoms Jobs ###
 # ATOMS tests will modify Scilab installation, execute them on a dedicated stage
 # The installer is shared on a common directory for all tests, see windows_install:
 windows_atoms:
