@@ -1,0 +1,30 @@
+﻿/*
+ *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+ *  Copyright (C) 2025 - Dassault Systèmes S.E. - Antoine ELIAS
+ *
+ * For more information, see the COPYING file which you should have received
+ * along with this program.
+ */
+
+#ifndef __INLINEHELP_HXX__
+#define __INLINEHELP_HXX__
+
+extern "C"
+{
+#include "dynlib_core.h"
+}
+
+#include "struct.hxx"
+
+#include <string>
+#include <vector>
+
+CORE_IMPEXP int inlineHelp(const std::wstring& key, std::wstring& content);
+CORE_IMPEXP int generate_inline_links(const std::wstring& lang, const std::wstring& path);
+CORE_IMPEXP std::vector<std::wstring> listModuleXmlForLanguage(const std::string& lang);
+CORE_IMPEXP void clearInlineHelpLinks();
+CORE_IMPEXP int loadToolboxHelp(const std::wstring& path);
+
+void ensureLibxmlInitialized();
+
+#endif /* !__INLINEHELP_HXX__ */
