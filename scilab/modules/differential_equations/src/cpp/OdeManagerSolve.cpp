@@ -97,7 +97,7 @@ void OdeManager::solve()
         {
             setStopTime(m_prob_mem, dblNextTime);
         }
-        iFlag = doStep(dblNextTime, &dblTime, ODE_MODE);    
+        iFlag = doStep(dblNextTime, &dblTime, ODE_MODE);
         if (iFlag == ODE_SUCCESS || iFlag == ODE_TSTOP_RETURN || iFlag == ODE_ROOT_RETURN)
         {
             if (dblTime == dblPrevTime)
