@@ -16,21 +16,21 @@
 // <-- Short Description -->
 // Arkode incorrect first step for Euler method
 
-dt = 0.05
-tf = dt*3
-y0 = 20
+dt = 0.05;
+tf = dt*3;
+y0 = 20;
 
 function dydt = odefun(t,y)
-    dydt = -y
+    dydt = -y;
 endfunction
 
-t1 = 0:dt:tf
-y1 = y0
+t1 = 0:dt:tf;
+y1 = y0;
 for ii=2:size(t1,"*")
-y1(ii) = y1(ii-1) + dt*odefun(t1(ii-1), y1(ii-1))
+y1(ii) = y1(ii-1) + dt*odefun(t1(ii-1), y1(ii-1));
 end
 
 [t2,y2] = arkode(odefun,[0 tf],y0,ERKButcherTab=[0 0;1 1],fixedStep=dt);
 
 assert_checkequal(t1,t2);
-assert_checkequal(y1,y2);
+assert_checkequal(y1,y2');

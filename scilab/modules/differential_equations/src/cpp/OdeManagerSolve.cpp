@@ -36,7 +36,7 @@ void OdeManager::solve()
         intermediateCallback(dblTime, -1, m_N_VectorY, m_N_VectorYp);
     }
 
-    if ((m_pDblTSpan->getSize() == 2 && std::isnan(m_dblOptT0)) || m_iRetCount == 1 || m_dblFixedStep != 0) 
+    if ((m_pDblTSpan->getSize() == 2 && std::isnan(m_dblOptT0)) || m_iRetCount == 1) 
     {
         // Case where we compute solution only at method steps guided only by precision (RTOL, ATOL) requirements.
         // This occurs when tspan is of the kind [t0 t1] or in the case of sol = method() syntax, i.e. when we yield
@@ -97,7 +97,7 @@ void OdeManager::solve()
         {
             setStopTime(m_prob_mem, dblNextTime);
         }
-        iFlag = doStep(dblNextTime, &dblTime, ODE_MODE);
+        iFlag = doStep(dblNextTime, &dblTime, ODE_MODE);    
         if (iFlag == ODE_SUCCESS || iFlag == ODE_TSTOP_RETURN || iFlag == ODE_ROOT_RETURN)
         {
             if (dblTime == dblPrevTime)
@@ -108,16 +108,25 @@ void OdeManager::solve()
             }
             if (m_iRetCount > 0)
             {
-                // Refine by interpolation if requested and [t,y,...] output
-                double dblStepRef = (dblTime - dblPrevTime)/((double)m_iNRefine+1.0);
-                double dblRefTime = m_iNRefine == 0 ? dblTime : dblPrevTime + dblStepRef;
-                for (int i=0; i<m_iNRefine+1; i++)
+                // Refine by interpolation if requested
+                if (m_iNRefine>0)
                 {
-                    getDky(m_prob_mem, dblRefTime, 0, m_N_VectorYTemp);
-                    m_vecYOut.push_back(std::vector<double>(N_VGetArrayPointer(m_N_VectorYTemp), N_VGetArrayPointer(m_N_VectorYTemp) + m_iNbRealEq));
-                    m_dblVecTOut.push_back(dblRefTime);
-                    saveAdditionalStates(dblRefTime);
-                    dblRefTime += dblStepRef;
+                    double dblStepRef = (dblTime - dblPrevTime)/((double)m_iNRefine+1.0);
+                    double dblRefTime = m_iNRefine == 0 ? dblTime : dblPrevTime + dblStepRef;
+                    for (int i=0; i<m_iNRefine+1; i++)
+                    {
+                        getDky(m_prob_mem, dblRefTime, 0, m_N_VectorYTemp);
+                        m_vecYOut.push_back(std::vector<double>(N_VGetArrayPointer(m_N_VectorYTemp), N_VGetArrayPointer(m_N_VectorYTemp) + m_iNbRealEq));
+                        m_dblVecTOut.push_back(dblRefTime);
+                        saveAdditionalStates(dblRefTime);
+                        dblRefTime += dblStepRef;
+                    }                    
+                }
+                else
+                {
+                    m_vecYOut.push_back(std::vector<double>(N_VGetArrayPointer(m_N_VectorY), N_VGetArrayPointer(m_N_VectorY) + m_iNbRealEq));
+                    m_dblVecTOut.push_back(dblTime);
+                    saveAdditionalStates(dblTime);                    
                 }
                 // dblCurrTime is solver time (can be greater than user requested dblTime)
                 getCurrentTime(m_prob_mem,&dblCurrTime);
