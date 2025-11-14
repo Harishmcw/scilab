@@ -228,30 +228,30 @@ download_dependencies() {
 }
 
 make_all() {
-#    build_openjdk
-#    build_ant
-#    build_gluegen
-#    build_jogl
-#    build_jcef
-#    build_openblas
-#    build_eigen
-#    build_zlib
+    build_openjdk
+    build_ant
+    build_gluegen
+    build_jogl
+    build_jcef
+    build_openblas
+    build_eigen
+    build_zlib
     build_lzma
-#    build_hdf5
-#    build_pcre2
-#    build_fftw
+    build_hdf5
+    build_pcre2
+    build_fftw
     build_libxml2
-#    build_arpack
-#    build_suitesparse
-#    build_tcl
-#    build_tk
-#    build_matio
-#    build_openssl
-#    build_curl
-#    build_ncurses
-#    build_openxlsx
-#    build_libarchive
-#    build_rapidjson
+    build_arpack
+    build_suitesparse
+    build_tcl
+    build_tk
+    build_matio
+    build_openssl
+    build_curl
+    build_ncurses
+    build_openxlsx
+    build_libarchive
+    build_rapidjson
     build_libxslt
     # build_cppserver
 }
