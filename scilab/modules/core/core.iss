@@ -34,7 +34,7 @@ Source: modules\{#CORE}\license.txt; DestDir: {app}\modules\{#CORE}; Components:
 ;
 Source: modules\{#CORE}\etc\{#CORE}.quit; DestDir: {app}\modules\{#CORE}\etc; Components: {#COMPN_SCILAB}
 Source: modules\{#CORE}\etc\{#CORE}.start; DestDir: {app}\modules\{#CORE}\etc; Components: {#COMPN_SCILAB}
-Source: modules\{#CORE}\etc\help.xsl; DestDir: {app}\modules\{#CORE}\etc; Components: {#COMPN_SCILAB}
+Source: modules\{#CORE}\etc\help_text.xsl; DestDir: {app}\modules\{#CORE}\etc; Components: {#COMPN_SCILAB}
 ;
 Source: modules\{#CORE}\includes\*.h; DestDir: {app}\modules\{#CORE}\includes; Flags: recursesubdirs; Components: {#COMPN_SCILAB}
 Source: modules\{#CORE}\includes\*.hxx; DestDir: {app}\modules\{#CORE}\includes; Flags: recursesubdirs; Components: {#COMPN_SCILAB}
