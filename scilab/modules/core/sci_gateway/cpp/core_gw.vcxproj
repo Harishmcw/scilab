@@ -191,7 +191,7 @@
     <ClCompile Include="sci_generate_inline_links.cpp" />
     <ClCompile Include="sci_getmemory.cpp" />
     <ClCompile Include="sci_hash.cpp" />
-    <ClCompile Include="sci_help.cpp" />
+    <ClCompile Include="sci_percent_help.cpp" />
     <ClCompile Include="sci_ieee.cpp" />
     <ClCompile Include="sci_insert.cpp" />
     <ClCompile Include="sci_inspectorDeleteUnreferencedItems.cpp">

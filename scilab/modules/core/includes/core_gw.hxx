@@ -99,7 +99,7 @@ CPP_GATEWAY_PROTOTYPE(sci_properties);
 CPP_GATEWAY_PROTOTYPE(sci_methods);
 CPP_GATEWAY_PROTOTYPE(sci_enumeration);
 CPP_GATEWAY_PROTOTYPE(sci_show_vtable);
-CPP_GATEWAY_PROTOTYPE(sci_help);
+CPP_GATEWAY_PROTOTYPE(sci_percent_help);
 CPP_GATEWAY_PROTOTYPE(sci_generate_inline_links);
 CPP_GATEWAY_PROTOTYPE(sci_loadToolboxInlineHelp);
 
