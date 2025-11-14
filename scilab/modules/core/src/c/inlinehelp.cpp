@@ -36,9 +36,7 @@ std::unordered_map<std::string, types::Struct*> g_linksByLanguage;
 
 std::once_flag g_xmlInitFlag;
 std::once_flag g_xmlInitOnce;
-std::once_flag g_stylesheetOnce;
 xsltStylesheetPtr g_stylesheet = nullptr;
-std::string g_stylesheetPath;
 std::string g_stylesheetError;
 
 //used in initscilab
@@ -51,18 +49,20 @@ void ensureLibxmlInitialized()
     });
 }
 
-std::string normalizeSeparators(std::string value)
+std::string normalizeSeparators(const std::string& value)
 {
-    std::replace(value.begin(), value.end(), '\\', '/');
-    return value;
+    std::string ret(value);
+    std::replace(ret.begin(), ret.end(), '\\', '/');
+    return ret;
 }
 
-std::string toSystemPath(std::string value)
+std::string toSystemPath(const std::string& value)
 {
+    std::string ret(value);
 #ifdef _MSC_VER
-    std::replace(value.begin(), value.end(), '/', '\\');
+    std::replace(ret.begin(), ret.end(), '/', '\\');
 #endif
-    return value;
+    return ret;
 }
 
 std::string getSciPathUtf8()
@@ -119,7 +119,7 @@ std::string buildAbsolutePath(const std::string& sciPath, std::string stored)
 
 std::string buildInlineFilePath(const std::string& sciPath, const std::string& lang, const std::string& fileName)
 {
-    std::string relative = "modules/helptools/inline/" + lang + "/" + fileName;
+    std::string relative = "modules/core/inline/" + lang + "/" + fileName;
     return buildAbsolutePath(sciPath, relative);
 }
 
@@ -227,25 +227,12 @@ std::vector<std::wstring> listModuleXmlForLanguage(const std::string& lang)
     return files;
 }
 
-bool ensureStylesheet(const std::string& sciPath, std::string& error)
+bool loadStyleSheet(const std::string& sheetPath)
 {
-    std::call_once(g_stylesheetOnce, [&]()
-    {
-        g_stylesheetPath = buildAbsolutePath(sciPath, "modules/core/etc/help.xsl");
-        g_stylesheet = xsltParseStylesheetFile(reinterpret_cast<const xmlChar*>(g_stylesheetPath.c_str()));
-        if (!g_stylesheet)
-        {
-            g_stylesheetError = g_stylesheetPath;
-        }
-    });
-
-    if (!g_stylesheet)
-    {
-        error = g_stylesheetError;
-        return false;
-    }
-
-    return true;
+    std::string stylesheetPath = normalizeSeparators(sheetPath);
+    //(sciPath, "modules/core/etc/help.xsl");
+    g_stylesheet = xsltParseStylesheetFile(reinterpret_cast<const xmlChar*>(stylesheetPath.c_str()));
+    return g_stylesheet != nullptr;
 }
 
 bool loadLinksFile(const std::string& sciPath, const std::string& lang, types::Struct*& out, std::string& error)
@@ -747,13 +734,6 @@ int inlineHelp(const std::wstring& key, std::wstring& content)
     FREE(langC);
 
     std::string sciPath = getSciPathUtf8();
-    std::string stylesheetError;
-    if (!ensureStylesheet(sciPath, stylesheetError))
-    {
-        //Scierror(999, _("%s: Cannot load help stylesheet: %s\n"), "help", stylesheetError.c_str());
-        return -3;
-    }
-
     std::string xmlPath;
     std::string lookupError;
     if (!resolveXmlPath(sciPath, language, key, xmlPath, lookupError))

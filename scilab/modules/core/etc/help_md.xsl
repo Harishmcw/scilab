@@ -2,54 +2,57 @@
 <xsl:stylesheet version="1.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:d="http://docbook.org/ns/docbook"
-    exclude-result-prefixes="d">
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    exclude-result-prefixes="d xlink">
   <xsl:output method="text" encoding="UTF-8"/>
-
-  <xsl:variable name="inline-threshold" select="8"/>
-
-  <xsl:variable name="max-inline-length">
-    <xsl:choose>
-      <xsl:when test="count(//d:refsection[d:title='Arguments']/d:variablelist/d:varlistentry[string-length(normalize-space(d:term)) &lt;= $inline-threshold]) &gt; 0">
-        <xsl:for-each select="//d:refsection[d:title='Arguments']/d:variablelist/d:varlistentry[string-length(normalize-space(d:term)) &lt;= $inline-threshold]">
-          <xsl:sort select="string-length(normalize-space(d:term))" data-type="number" order="descending"/>
-          <xsl:if test="position() = 1">
-            <xsl:value-of select="string-length(normalize-space(d:term))"/>
-          </xsl:if>
-        </xsl:for-each>
-      </xsl:when>
-      <xsl:otherwise>0</xsl:otherwise>
-    </xsl:choose>
-  </xsl:variable>
-
-  <xsl:variable name="continuation-prefix">
-    <xsl:text>        </xsl:text>
-    <xsl:if test="number($max-inline-length) &gt; 0">
-      <xsl:call-template name="indent">
-        <xsl:with-param name="count" select="number($max-inline-length)"/>
-      </xsl:call-template>
-    </xsl:if>
-    <xsl:text>   </xsl:text>
-  </xsl:variable>
 
   <xsl:template match="/">
     <xsl:apply-templates select="//d:refentry"/>
   </xsl:template>
 
   <xsl:template match="d:refentry">
-    <xsl:value-of select="normalize-space(d:refnamediv/d:refname)"/>
-    <xsl:text>&#10;    </xsl:text><xsl:value-of select="normalize-space(d:refnamediv/d:refpurpose)"/>
-    <xsl:text>&#10;&#10;    Syntax:&#10;</xsl:text>
-    <xsl:call-template name="emit-lines">
-      <xsl:with-param name="text" select="string(d:refsynopsisdiv/d:synopsis)"/>
+    <xsl:variable name="name" select="normalize-space(d:refnamediv/d:refname)"/>
+    <xsl:variable name="purpose" select="normalize-space(d:refnamediv/d:refpurpose)"/>
+    <xsl:variable name="synopsis" select="string(d:refsynopsisdiv/d:synopsis)"/>
+    <xsl:variable name="entry-id" select="normalize-space(@xml:id)"/>
+    <xsl:text># </xsl:text>
+    <xsl:value-of select="$name"/>
+    <xsl:text>&#10;&#10;</xsl:text>
+    <xsl:if test="$purpose != ''">
+      <xsl:text>_</xsl:text>
+      <xsl:value-of select="$purpose"/>
+      <xsl:text>_&#10;&#10;</xsl:text>
+    </xsl:if>
+    <xsl:call-template name="emit-syntax">
+      <xsl:with-param name="text" select="$synopsis"/>
     </xsl:call-template>
-    <xsl:text>&#10;    Arguments:&#10;</xsl:text>
-    <xsl:apply-templates select="d:refsection[d:title='Arguments']/d:variablelist/d:varlistentry"/>
-    <xsl:apply-templates select="d:refsection[@role='see also']"/>
-    <xsl:text>&#10;Type "doc </xsl:text>
-    <xsl:value-of select="normalize-space(d:refnamediv/d:refname)"/>
-    <xsl:text>" to open the </xsl:text>
-    <xsl:value-of select="normalize-space(d:refnamediv/d:refname)"/>
-    <xsl:text> reference page&#10;</xsl:text>
+    <xsl:variable name="arguments" select="d:refsection[d:title]/d:variablelist/d:varlistentry"/>
+    <xsl:if test="count($arguments) &gt; 0">
+      <xsl:text>## Arguments&#10;&#10;</xsl:text>
+      <xsl:apply-templates select="$arguments"/>
+      <xsl:text>&#10;</xsl:text>
+    </xsl:if>
+    <xsl:text>&#10;</xsl:text>
+    <xsl:variable name="doc-id">
+      <xsl:choose>
+        <xsl:when test="$entry-id != ''">
+          <xsl:value-of select="$entry-id"/>
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:value-of select="$name"/>
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:variable>
+    <xsl:variable name="doc-id-string" select="normalize-space(string($doc-id))"/>
+    <xsl:if test="string-length($doc-id-string) &gt; 0">
+      <xsl:call-template name="wrap-text">
+        <xsl:with-param name="text" select="concat('For more details use `doc ', $doc-id-string, '` or take a look at [the online documentation](https://help.scilab.org/', $doc-id-string, ').')"/>
+        <xsl:with-param name="width" select="100"/>
+        <xsl:with-param name="prefix" select="''"/>
+        <xsl:with-param name="continuation-prefix" select="''"/>
+      </xsl:call-template>
+      <xsl:text>&#10;</xsl:text>
+    </xsl:if>
   </xsl:template>
 
   <xsl:template match="d:varlistentry">
@@ -57,84 +60,75 @@
     <xsl:variable name="content" select="d:listitem/node()[not(self::text() and normalize-space(.) = '')]"/>
     <xsl:choose>
       <xsl:when test="count($content) = 0">
-        <xsl:call-template name="term-prefix">
-          <xsl:with-param name="term" select="$term"/>
-          <xsl:with-param name="continuation" select="string($continuation-prefix)"/>
-        </xsl:call-template>
-        <xsl:text>&#10;</xsl:text>
+        <xsl:text>- **</xsl:text>
+        <xsl:value-of select="$term"/>
+        <xsl:text>**&#10;</xsl:text>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:call-template name="render-blocks">
+        <xsl:call-template name="render-md-blocks">
           <xsl:with-param name="nodes" select="$content"/>
           <xsl:with-param name="term" select="$term"/>
-          <xsl:with-param name="continuation-prefix" select="string($continuation-prefix)"/>
         </xsl:call-template>
       </xsl:otherwise>
     </xsl:choose>
-    <xsl:text>&#10;</xsl:text>
   </xsl:template>
 
-  <xsl:template match="text()"/>
-
-  <xsl:template name="render-blocks">
+  <xsl:template name="render-md-blocks">
     <xsl:param name="nodes"/>
     <xsl:param name="term"/>
-    <xsl:param name="continuation-prefix"/>
     <xsl:param name="first" select="true()"/>
     <xsl:if test="count($nodes) &gt; 0">
       <xsl:variable name="current" select="$nodes[1]"/>
       <xsl:choose>
         <xsl:when test="$current[self::d:para]">
-          <xsl:variable name="block-prefix">
+          <xsl:if test="not($first)">
+            <xsl:text>&#10;</xsl:text>
+          </xsl:if>
+          <xsl:variable name="line-prefix">
             <xsl:choose>
               <xsl:when test="$first">
-                <xsl:call-template name="term-prefix">
-                  <xsl:with-param name="term" select="$term"/>
-                  <xsl:with-param name="continuation" select="string($continuation-prefix)"/>
-                </xsl:call-template>
+                <xsl:value-of select="concat('- **', $term, '**: ')"/>
               </xsl:when>
               <xsl:otherwise>
-                <xsl:value-of select="$continuation-prefix"/>
+                <xsl:text>  </xsl:text>
               </xsl:otherwise>
             </xsl:choose>
           </xsl:variable>
+          <xsl:variable name="para-text">
+            <xsl:apply-templates select="$current/node()" mode="inline-text"/>
+          </xsl:variable>
           <xsl:call-template name="wrap-text">
-            <xsl:with-param name="text" select="string($current)"/>
-            <xsl:with-param name="width" select="80"/>
-            <xsl:with-param name="prefix" select="string($block-prefix)"/>
-            <xsl:with-param name="continuation-prefix" select="$continuation-prefix"/>
+            <xsl:with-param name="text" select="normalize-space($para-text)"/>
+            <xsl:with-param name="width" select="100"/>
+            <xsl:with-param name="prefix" select="string($line-prefix)"/>
+            <xsl:with-param name="continuation-prefix" select="'  '"/>
           </xsl:call-template>
-          <xsl:call-template name="render-blocks">
+          <xsl:call-template name="render-md-blocks">
             <xsl:with-param name="nodes" select="$nodes[position() &gt; 1]"/>
             <xsl:with-param name="term" select="$term"/>
-            <xsl:with-param name="continuation-prefix" select="$continuation-prefix"/>
             <xsl:with-param name="first" select="false()"/>
           </xsl:call-template>
         </xsl:when>
         <xsl:when test="$current[self::d:itemizedlist]">
           <xsl:if test="$first">
-            <xsl:call-template name="term-prefix">
-              <xsl:with-param name="term" select="$term"/>
-              <xsl:with-param name="continuation" select="string($continuation-prefix)"/>
-            </xsl:call-template>
-            <xsl:text>&#10;</xsl:text>
+            <xsl:text>- **</xsl:text>
+            <xsl:value-of select="$term"/>
+            <xsl:text>**&#10;</xsl:text>
           </xsl:if>
-          <xsl:call-template name="render-itemizedlist">
+          <xsl:call-template name="render-md-itemizedlist">
             <xsl:with-param name="list" select="$current"/>
-            <xsl:with-param name="prefix" select="$continuation-prefix"/>
+            <xsl:with-param name="prefix" select="'  '"/>
           </xsl:call-template>
-          <xsl:call-template name="render-blocks">
+          <xsl:call-template name="render-md-blocks">
             <xsl:with-param name="nodes" select="$nodes[position() &gt; 1]"/>
             <xsl:with-param name="term" select="$term"/>
-            <xsl:with-param name="continuation-prefix" select="$continuation-prefix"/>
             <xsl:with-param name="first" select="false()"/>
           </xsl:call-template>
         </xsl:when>
         <xsl:otherwise>
-          <xsl:call-template name="render-blocks">
+          <xsl:call-template name="render-md-blocks">
             <xsl:with-param name="nodes" select="$nodes[position() &gt; 1]"/>
             <xsl:with-param name="term" select="$term"/>
-            <xsl:with-param name="continuation-prefix" select="$continuation-prefix"/>
             <xsl:with-param name="first" select="$first"/>
           </xsl:call-template>
         </xsl:otherwise>
@@ -142,48 +136,21 @@
     </xsl:if>
   </xsl:template>
 
-  <xsl:template name="term-prefix">
-    <xsl:param name="term"/>
-    <xsl:param name="continuation"/>
-    <xsl:text>        </xsl:text>
-    <xsl:variable name="max" select="number($max-inline-length)"/>
-    <xsl:variable name="len" select="string-length($term)"/>
-    <xsl:variable name="threshold" select="number($inline-threshold)"/>
-    <xsl:choose>
-      <xsl:when test="$len &lt;= $threshold">
-        <xsl:variable name="diff" select="$max - $len"/>
-        <xsl:if test="$diff &gt; 0">
-          <xsl:call-template name="indent">
-            <xsl:with-param name="count" select="$diff"/>
-          </xsl:call-template>
-        </xsl:if>
-        <xsl:value-of select="$term"/>
-        <xsl:text>: </xsl:text>
-      </xsl:when>
-      <xsl:otherwise>
-        <xsl:value-of select="$term"/>
-        <xsl:text>: </xsl:text>
-        <xsl:text>&#10;</xsl:text>
-        <xsl:value-of select="$continuation"/>
-      </xsl:otherwise>
-    </xsl:choose>
-  </xsl:template>
-
-  <xsl:template name="render-itemizedlist">
+  <xsl:template name="render-md-itemizedlist">
     <xsl:param name="list"/>
     <xsl:param name="prefix"/>
     <xsl:for-each select="$list/d:listitem">
-      <xsl:call-template name="render-listitem">
+      <xsl:call-template name="render-md-listitem">
         <xsl:with-param name="item" select="."/>
-        <xsl:with-param name="prefix" select="concat($prefix, '- ')"/>
+        <xsl:with-param name="bullet-prefix" select="concat($prefix, '- ')"/>
         <xsl:with-param name="continuation-prefix" select="concat($prefix, '  ')"/>
       </xsl:call-template>
     </xsl:for-each>
   </xsl:template>
 
-  <xsl:template name="render-listitem">
+  <xsl:template name="render-md-listitem">
     <xsl:param name="item"/>
-    <xsl:param name="prefix"/>
+    <xsl:param name="bullet-prefix"/>
     <xsl:param name="continuation-prefix"/>
     <xsl:variable name="text">
       <xsl:apply-templates select="$item/node()" mode="inline-text"/>
@@ -191,74 +158,48 @@
     <xsl:if test="normalize-space($text) != ''">
       <xsl:call-template name="wrap-text">
         <xsl:with-param name="text" select="normalize-space($text)"/>
-        <xsl:with-param name="width" select="80"/>
-        <xsl:with-param name="prefix" select="string($prefix)"/>
-        <xsl:with-param name="continuation-prefix" select="$continuation-prefix"/>
+        <xsl:with-param name="width" select="100"/>
+        <xsl:with-param name="prefix" select="string($bullet-prefix)"/>
+        <xsl:with-param name="continuation-prefix" select="string($continuation-prefix)"/>
       </xsl:call-template>
     </xsl:if>
     <xsl:for-each select="$item/d:itemizedlist">
-      <xsl:call-template name="render-itemizedlist">
+      <xsl:call-template name="render-md-itemizedlist">
         <xsl:with-param name="list" select="."/>
         <xsl:with-param name="prefix" select="concat($continuation-prefix, '  ')"/>
       </xsl:call-template>
     </xsl:for-each>
   </xsl:template>
 
-  <xsl:template match="d:refsection[@role='see also']">
-    <xsl:variable name="items">
-      <xsl:choose>
-        <xsl:when test=".//d:member">
-          <xsl:for-each select=".//d:member">
-            <xsl:variable name="label" select="normalize-space(string(.))"/>
-            <xsl:if test="$label != ''">
-              <xsl:if test="position() &gt; 1">
-                <xsl:text> </xsl:text>
-              </xsl:if>
-              <xsl:value-of select="$label"/>
-            </xsl:if>
-          </xsl:for-each>
-        </xsl:when>
-        <xsl:otherwise>
-          <xsl:for-each select=".//d:link">
-            <xsl:variable name="label" select="normalize-space(.)"/>
-            <xsl:if test="$label != ''">
-              <xsl:if test="position() &gt; 1">
-                <xsl:text> </xsl:text>
-              </xsl:if>
-              <xsl:value-of select="$label"/>
-            </xsl:if>
-          </xsl:for-each>
-        </xsl:otherwise>
-      </xsl:choose>
-    </xsl:variable>
-    <xsl:variable name="textValue" select="normalize-space(string($items))"/>
-    <xsl:if test="$textValue != ''">
-      <xsl:text>&#10;    See also:&#10;</xsl:text>
-      <xsl:call-template name="wrap-text">
-        <xsl:with-param name="text" select="$textValue"/>
-        <xsl:with-param name="width" select="80"/>
-        <xsl:with-param name="prefix" select="'        '"/>
-        <xsl:with-param name="continuation-prefix" select="'        '"/>
+  <xsl:template name="emit-syntax">
+    <xsl:param name="text"/>
+    <xsl:variable name="clean" select="translate($text, '&#13;', '')"/>
+    <xsl:if test="normalize-space($clean) != ''">
+      <xsl:text>## Syntax&#10;&#10;</xsl:text>
+      <xsl:text>```scilab&#10;</xsl:text>
+      <xsl:call-template name="emit-raw-lines">
+        <xsl:with-param name="text" select="$clean"/>
       </xsl:call-template>
+      <xsl:text>```&#10;&#10;</xsl:text>
     </xsl:if>
   </xsl:template>
 
-  <xsl:template name="emit-lines">
+  <xsl:template name="emit-raw-lines">
     <xsl:param name="text"/>
     <xsl:if test="string-length($text) &gt; 0">
       <xsl:variable name="clean" select="translate($text, '&#13;', '')"/>
       <xsl:choose>
         <xsl:when test="contains($clean, '&#10;')">
           <xsl:variable name="line" select="substring-before($clean, '&#10;')"/>
-          <xsl:call-template name="emit-line">
+          <xsl:call-template name="emit-raw-line">
             <xsl:with-param name="line" select="$line"/>
           </xsl:call-template>
-          <xsl:call-template name="emit-lines">
+          <xsl:call-template name="emit-raw-lines">
             <xsl:with-param name="text" select="substring-after($clean, '&#10;')"/>
           </xsl:call-template>
         </xsl:when>
         <xsl:otherwise>
-          <xsl:call-template name="emit-line">
+          <xsl:call-template name="emit-raw-line">
             <xsl:with-param name="line" select="$clean"/>
           </xsl:call-template>
         </xsl:otherwise>
@@ -266,23 +207,20 @@
     </xsl:if>
   </xsl:template>
 
-  <xsl:template name="emit-line">
+  <xsl:template name="emit-raw-line">
     <xsl:param name="line"/>
     <xsl:variable name="trimmed">
       <xsl:call-template name="trim-leading">
         <xsl:with-param name="text" select="$line"/>
       </xsl:call-template>
     </xsl:variable>
-    <xsl:if test="normalize-space(string($trimmed)) != ''">
-      <xsl:text>        </xsl:text>
-      <xsl:value-of select="string($trimmed)"/>
-      <xsl:text>&#10;</xsl:text>
-    </xsl:if>
+    <xsl:value-of select="$trimmed"/>
+    <xsl:text>&#10;</xsl:text>
   </xsl:template>
 
   <xsl:template name="wrap-text">
     <xsl:param name="text"/>
-    <xsl:param name="width" select="80"/>
+    <xsl:param name="width" select="100"/>
     <xsl:param name="prefix"/>
     <xsl:param name="continuation-prefix"/>
     <xsl:param name="current-line" select="''"/>
@@ -381,39 +319,75 @@
     </xsl:choose>
   </xsl:template>
 
-  <xsl:template name="trim-leading">
-    <xsl:param name="text"/>
-    <xsl:choose>
-      <xsl:when test="starts-with($text, ' ')">
-        <xsl:call-template name="trim-leading">
-          <xsl:with-param name="text" select="substring($text, 2)"/>
-        </xsl:call-template>
-      </xsl:when>
-      <xsl:when test="starts-with($text, '&#9;')">
-        <xsl:call-template name="trim-leading">
-          <xsl:with-param name="text" select="substring($text, 2)"/>
-        </xsl:call-template>
-      </xsl:when>
-      <xsl:otherwise>
-        <xsl:value-of select="$text"/>
-      </xsl:otherwise>
-    </xsl:choose>
-  </xsl:template>
-
-  <xsl:template name="indent">
-    <xsl:param name="count"/>
-    <xsl:if test="$count &gt; 0">
-      <xsl:text> </xsl:text>
-      <xsl:call-template name="indent">
-        <xsl:with-param name="count" select="$count - 1"/>
-      </xsl:call-template>
-    </xsl:if>
-  </xsl:template>
-
   <xsl:template match="d:itemizedlist" mode="inline-text"/>
 
   <xsl:template match="d:para" mode="inline-text">
     <xsl:apply-templates select="node()" mode="inline-text"/>
+    <xsl:text> </xsl:text>
+  </xsl:template>
+
+  <xsl:template match="d:varname" mode="inline-text">
+    <xsl:variable name="content">
+      <xsl:apply-templates select="node()" mode="inline-text"/>
+    </xsl:variable>
+    <xsl:text>_**</xsl:text>
+    <xsl:value-of select="normalize-space($content)"/>
+    <xsl:text>**_</xsl:text>
+    <xsl:text> </xsl:text>
+  </xsl:template>
+
+  <xsl:template match="d:emphasis" mode="inline-text">
+    <xsl:variable name="content">
+      <xsl:apply-templates select="node()" mode="inline-text"/>
+    </xsl:variable>
+    <xsl:text>**</xsl:text>
+    <xsl:value-of select="normalize-space($content)"/>
+    <xsl:text>**</xsl:text>
+    <xsl:text> </xsl:text>
+  </xsl:template>
+
+  <xsl:template match="d:literal" mode="inline-text">
+    <xsl:variable name="content">
+      <xsl:apply-templates select="node()" mode="inline-text"/>
+    </xsl:variable>
+    <xsl:text>_</xsl:text>
+    <xsl:value-of select="normalize-space($content)"/>
+    <xsl:text>_</xsl:text>
+    <xsl:text> </xsl:text>
+  </xsl:template>
+
+  <xsl:template match="d:link" mode="inline-text">
+    <xsl:variable name="label">
+      <xsl:apply-templates select="node()" mode="inline-text"/>
+    </xsl:variable>
+    <xsl:variable name="linkend" select="normalize-space(@linkend)"/>
+    <xsl:variable name="href">
+      <xsl:choose>
+        <xsl:when test="$linkend != ''">
+          <xsl:value-of select="concat('http://help.scilab.org/', $linkend)"/>
+        </xsl:when>
+        <xsl:when test="normalize-space(@xlink:href) != ''">
+          <xsl:value-of select="normalize-space(@xlink:href)"/>
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:value-of select="'http://help.scilab.org/'"/>
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:variable>
+    <xsl:variable name="display-label">
+      <xsl:choose>
+        <xsl:when test="normalize-space($label) != ''">
+          <xsl:value-of select="normalize-space($label)"/>
+        </xsl:when>
+        <xsl:when test="$linkend != ''">
+          <xsl:value-of select="$linkend"/>
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:value-of select="'link'"/>
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:variable>
+    <xsl:value-of select="concat('[', $display-label, '](', $href, ')')"/>
     <xsl:text> </xsl:text>
   </xsl:template>
 
@@ -427,5 +401,19 @@
 
   <xsl:template match="*" mode="inline-text">
     <xsl:apply-templates select="node()" mode="inline-text"/>
+  </xsl:template>
+
+  <xsl:template name="trim-leading">
+    <xsl:param name="text"/>
+    <xsl:choose>
+      <xsl:when test="starts-with($text, ' ') or starts-with($text, '&#9;')">
+        <xsl:call-template name="trim-leading">
+          <xsl:with-param name="text" select="substring($text, 2)"/>
+        </xsl:call-template>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:value-of select="$text"/>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
 </xsl:stylesheet>
