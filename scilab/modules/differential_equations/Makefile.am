@@ -226,6 +226,7 @@ libscisundials_la_SOURCES = \
     src/patched_sundials/src/sunadaptcontroller/mrihtol/sunadaptcontroller_mrihtol.c \
     src/patched_sundials/src/sunadaptcontroller/soderlind/sunadaptcontroller_soderlind.c \
     src/patched_sundials/src/sundials/sundials_adaptcontroller.c \
+    src/patched_sundials/src/sundials/sundials_adjointcheckpointscheme.c \
     src/patched_sundials/src/sundials/sundials_band.c \
     src/patched_sundials/src/sundials/sundials_context.c \
     src/patched_sundials/src/sundials/sundials_dense.c \

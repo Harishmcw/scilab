@@ -49,6 +49,8 @@ for i = 1:n
         a(i,j) = 1/(i+j-1);
     end
 end
+
+a(end, end)
  ]]></programlisting>
     </refsection>
     <refsection role="see also">
@@ -107,6 +109,12 @@ end
                             Assignments like <literal>end=1</literal> are no longer possible.
                         </listitem>
                     </itemizedlist>
+                </revdescription>
+            </revision>
+            <revision>
+                <revnumber>2026.0.0</revnumber>
+                <revdescription>
+                    <para><literal>end</literal> can now also denotes the last index (row or column) of an array.</para>
                 </revdescription>
             </revision>
         </revhistory>

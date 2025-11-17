@@ -3,7 +3,7 @@
  *  Copyright (C) 2013 - Scilab Enterprises - Cedric Delamarre
  *
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
- * Copyright (C) 2023 - UTC - UTC - Stéphane MOTTELET
+ * Copyright (C) 2023 - UTC - Stéphane MOTTELET
  *
  * This file is hereby licensed under the terms of the GNU GPL v2.0,
  * pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -46,5 +46,6 @@ int SparseModule::Load()
     symbol::Context::getInstance()->addFunction(types::Function::createFunction(L"%_spCompGeneric_clear", &sci_percent_spCompGeneric_clear, MODULE_NAME));
     symbol::Context::getInstance()->addFunction(types::Function::createFunction(L"%_spCompJacobian_e", &sci_percent_spCompGeneric_e, MODULE_NAME));
     symbol::Context::getInstance()->addFunction(types::Function::createFunction(L"%_spCompHessian_e", &sci_percent_spCompGeneric_e, MODULE_NAME));
+    symbol::Context::getInstance()->addFunction(types::Function::createFunction(L"spset", &sci_spset, MODULE_NAME));
     return 1;
 }

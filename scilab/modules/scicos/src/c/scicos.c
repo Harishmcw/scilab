@@ -298,7 +298,7 @@ extern int C2F(dset)(int *n, double *dx, double *dy, int *incy);
 extern int C2F(dcopy)(int *, double *, int *, double *, int *);
 extern int C2F(dgefa)(double *A, int *lead_dim_A, int *n, int *ipivots, int *info);
 extern int C2F(dgesl)(double *A, int *lead_dim_A, int *n, int *ipivots, double *B, int *job);
-extern int C2F(msgs)();
+extern int C2F(msgs)(int *iarg1, int *iarg2);
 extern void C2F(clearscicosimport)();
 /*--------------------------------------------------------------------------*/
 void putevs(double *t, int *evtnb, int *ierr1);
@@ -1453,7 +1453,7 @@ static void cossim(double *told)
     /* Generic flags for stop mode */
     int ODE_NORMAL   = 1;  /* ODE_NORMAL   = CV_NORMAL   = LS_NORMAL   = 1 */
     int ODE_ONE_STEP = 2;  /* ODE_ONE_STEP = CV_ONE_STEP = LS_ONE_STEP = 2 */
-    if (SUNContext_Create(NULL, &scicos_sunctx) < 0)
+    if (SUNContext_Create(SUN_COMM_NULL, &scicos_sunctx) < 0)
     {
         *ierr = 10000;
         return;        
@@ -2193,7 +2193,7 @@ static void cossimdaskr(double *told)
     int DAE_NORMAL = 0, DAE_ONE_STEP = 0;
     DAE_NORMAL   = (solver == IDA_BDF_Newton) ? 1 : 0;  /* IDA_NORMAL   = 1, DDAS_NORMAL   = 0 */
     DAE_ONE_STEP = (solver == IDA_BDF_Newton) ? 2 : 1;  /* IDA_ONE_STEP = 2, DDAS_ONE_STEP = 1 */
-    if (SUNContext_Create(NULL, &scicos_sunctx) < 0)
+    if (SUNContext_Create(SUN_COMM_NULL, &scicos_sunctx) < 0)
     {
         *ierr = 10000;
         return;        
