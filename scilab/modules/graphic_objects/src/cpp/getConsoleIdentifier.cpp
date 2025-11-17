@@ -27,3 +27,8 @@ int getConsoleIdentifier()
 {
     return CallGraphicController::getConsoleIdentifier(getScilabJavaVM());
 }
+
+int getRootIdentifier()
+{
+    return CallGraphicController::getRootIdentifier(getScilabJavaVM());
+}
