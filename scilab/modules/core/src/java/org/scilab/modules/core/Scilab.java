@@ -146,7 +146,7 @@ public class Scilab {
          */
         setJOGLFlags();
         /* Mode GUI */
-        if (mode == SCILAB_STD) {
+        if (mode == SCILAB_STD || mode == SCILAB_NW) {
             SwingView.registerSwingView();
         }
 
