@@ -164,7 +164,7 @@
     <ClCompile Include="hasUIControlStyle.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="inlinehelp.cpp">
+    <ClCompile Include="..\cpp\inlinehelp.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

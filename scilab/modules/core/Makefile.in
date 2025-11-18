@@ -265,7 +265,7 @@ am__v_lt_1 =
 @MAINTAINER_MODE_TRUE@am_libscicore_algo_la_rpath =
 am__DEPENDENCIES_1 =
 libscicore_la_DEPENDENCIES = libscicore-algo.la $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1)
+	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
 am__libscicore_la_SOURCES_DIST = sci_gateway/c/sci_getdebuginfo.c \
 	sci_gateway/cpp/core_gw.cpp sci_gateway/cpp/sci_abort.cpp \
 	sci_gateway/cpp/sci_analyzeroptions.cpp \
@@ -786,6 +786,9 @@ LIBM = @LIBM@
 LIBOBJS = @LIBOBJS@
 LIBS = @LIBS@
 LIBTOOL = @LIBTOOL@
+LIBXSLT_CFLAGS = @LIBXSLT_CFLAGS@
+LIBXSLT_LDFLAGS = @LIBXSLT_LDFLAGS@
+LIBXSLT_LIBS = @LIBXSLT_LIBS@
 LIPO = @LIPO@
 LN_S = @LN_S@
 LOGGING_LEVEL = @LOGGING_LEVEL@
@@ -1117,8 +1120,9 @@ libscicore_la_CPPFLAGS = -I$(srcdir)/includes/ -I$(srcdir)/src/c/ \
 	-I$(top_srcdir)/modules/hdf5/includes/ \
 	-I$(top_srcdir)/modules/fftw/includes/ \
 	-I$(top_srcdir)/modules/ui_data/includes/ \
-	-I$(top_srcdir)/modules/slint/includes/ $(HDF5_CFLAGS) \
-	$(XML_FLAGS) $(AM_CPPFLAGS) $(am__append_2)
+	-I$(top_srcdir)/modules/slint/includes/ \
+	-I$(top_srcdir)/modules/webtools/includes/ $(HDF5_CFLAGS) \
+	$(XML_FLAGS) $(LIBXSLT_CFLAGS) $(AM_CPPFLAGS) $(am__append_2)
 @MAINTAINER_MODE_TRUE@pkglib_LTLIBRARIES = libscicore.la
 @MAINTAINER_MODE_FALSE@noinst_LTLIBRARIES = libscicore-algo.la libscicore.la
 @MAINTAINER_MODE_TRUE@noinst_LTLIBRARIES = libscicore-algo.la
@@ -1133,7 +1137,7 @@ libscicore_la_SOURCES = $(GATEWAY_C_SOURCES) $(GATEWAY_CPP_SOURCES)
 libscicore_algo_la_CPPFLAGS = $(libscicore_la_CPPFLAGS)
 
 # Commented because it is easier to comment first the core module
-libscicore_la_LIBADD = libscicore-algo.la $(XML_LIBS) $(FLIBS)
+libscicore_la_LIBADD = libscicore-algo.la $(XML_LIBS) $(LIBXSLT_LIBS) $(FLIBS)
 
 #### Target ######
 modulename = core

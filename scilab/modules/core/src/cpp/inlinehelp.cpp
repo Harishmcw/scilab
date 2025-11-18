@@ -6,6 +6,7 @@
 #include <iterator>
 #include <vector>
 #include <filesystem>
+#include <mutex>
 
 #include <libxslt/xslt.h>
 #include <libxslt/transform.h>
@@ -307,7 +308,7 @@ bool resolveXmlPath(const std::string& sciPath, const std::string& lang, const s
         {
             char* p = wide_string_to_UTF8(defaultLinks->get(0)->get(page)->getAs<types::String>()->get(0));
             xmlPath = buildAbsolutePath(sciPath, p);
-            FREE(p)
+            FREE(p);
             return true;
         }
     }

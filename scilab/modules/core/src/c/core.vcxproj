@@ -269,6 +269,7 @@ cd ..
     <ClCompile Include="..\cpp\storeCommand.cpp" />
     <ClCompile Include="..\cpp\with_module.cpp" />
     <ClCompile Include="..\cpp\backtrace_print.cpp" />
+    <ClCompile Include="..\cpp\inlinehelp.cpp" />
     <ClCompile Include="backtrace.c" />
     <ClCompile Include="commandwords.c" />
     <ClCompile Include="DllmainCore.c" />
@@ -289,7 +290,6 @@ cd ..
     <ClCompile Include="hashtable\hashtable.c" />
     <ClCompile Include="hashtable\hashtable_utility.c" />
     <ClCompile Include="hasUIControlStyle.c" />
-    <ClCompile Include="inlinehelp.cpp" />
     <ClCompile Include="InitializePreferences.c" />
     <ClCompile Include="isanan.c" />
     <ClCompile Include="islittleendian.c" />

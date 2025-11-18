@@ -1807,6 +1807,24 @@ fi
 AC_SUBST(KLU_ENABLE)
 AM_CONDITIONAL(KLU, test "$with_klu" != no)
 
+#######################
+## LIBXSLT
+#######################
+if $WITH_DEVTOOLS; then # Scilab thirdparties
+    LIBXSLT_CFLAGS="-I$DEVTOOLS_INCDIR"
+    LIBXSLT_LDFLAGS="-L$DEVTOOLS_LIBDIR"
+    LIBXSLT_LIBS="-lxslt"
+else
+    AC_RUN_LOG([$PKG_CONFIG --exists --print-errors libxslt]) || {
+        AC_MSG_ERROR([cannot find pkg-config package for libxslt])
+    }
+    LIBXSLT_CFLAGS=`$PKG_CONFIG --cflags libxslt`
+    LIBXSLT_LDFLAGS=`$PKG_CONFIG --libs-only-L libxslt`
+    LIBXSLT_LIBS=`$PKG_CONFIG --libs-only-l libxslt`
+fi
+AC_SUBST(LIBXSLT_CFLAGS)
+AC_SUBST(LIBXSLT_LDFLAGS)
+AC_SUBST(LIBXSLT_LIBS)
 
 #######################
 ## Test for PCRE2

@@ -200,8 +200,10 @@ libscicore_la_CPPFLAGS = \
     -I$(top_srcdir)/modules/fftw/includes/ \
     -I$(top_srcdir)/modules/ui_data/includes/ \
     -I$(top_srcdir)/modules/slint/includes/ \
+    -I$(top_srcdir)/modules/webtools/includes/ \
     $(HDF5_CFLAGS) \
     $(XML_FLAGS) \
+    $(LIBXSLT_CFLAGS) \
     $(AM_CPPFLAGS)
 
 # Used by sci_getdebuginfo:
@@ -230,7 +232,7 @@ libscicore_la_SOURCES = $(GATEWAY_C_SOURCES) $(GATEWAY_CPP_SOURCES)
 libscicore_algo_la_CPPFLAGS = $(libscicore_la_CPPFLAGS)
 
 # Commented because it is easier to comment first the core module
-libscicore_la_LIBADD = libscicore-algo.la $(XML_LIBS) $(FLIBS)
+libscicore_la_LIBADD = libscicore-algo.la $(XML_LIBS) $(LIBXSLT_LIBS) $(FLIBS)
 
 #### Target ######
 modulename=core

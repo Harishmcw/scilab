@@ -276,28 +276,27 @@ javadoc-all:
 	-sourcepath $$LISTMODULES \
 	$$LISTPKG
 
-doc-inline-fr_FR:
-	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=fr_FR
+help-fr_FR:
+	@$(MAKE) $(AM_MAKEFLAGS) help ALL_LINGUAS_DOC=fr_FR
 
-doc-inline-en_US:
-	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=en_US
+help-en_US:
+	@$(MAKE) $(AM_MAKEFLAGS) help ALL_LINGUAS_DOC=en_US
 
-doc-inline-pt_BR:
-	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=pt_BR
+help-pt_BR:
+	@$(MAKE) $(AM_MAKEFLAGS) help ALL_LINGUAS_DOC=pt_BR
 
-doc-inline-ru_RU:
-	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=ru_RU
+help-ru_RU:
+	@$(MAKE) $(AM_MAKEFLAGS) help ALL_LINGUAS_DOC=ru_RU
 
-doc-inline-ja_JP:
-	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=ja_JP
+help-ja_JP:
+	@$(MAKE) $(AM_MAKEFLAGS) help ALL_LINGUAS_DOC=ja_JP
 
-doc-inline: $(top_builddir)/scilab-bin $(top_builddir)/bin/scilab-cli
-if BUILD_HELP # Java is not needed for this build but helptools module is disabled when building without Java (xmltoinline function is not available)
+help: $(top_builddir)/scilab-bin $(top_builddir)/bin/scilab-cli
 	@if test -x $(top_builddir)/scilab-bin; then \
 		cd $(top_builddir);\
 		for l in $(ALL_LINGUAS_DOC); do \
 			echo "-- Building help ($$l) --"; \
-			COMMAND="try xmltoinline([],[],'$$l');catch disp(lasterror()); exit(-1);end;exit(0);"; \
+			COMMAND="try generate_inline_links('$$l');catch disp(lasterror()); exit(-1);end;exit(0);"; \
 			if test "$(MACOSX)" = "1"; then \
 				echo "LANG=$$l.UTF-8 HOME=/tmp $(top_builddir)/bin/scilab-cli -noatomsautoload -nb -l $$l -nouserstartup -e \"$$COMMAND\"";\
 				LANG=$$l.UTF-8 HOME=/tmp $(top_builddir)/bin/scilab-cli -noatomsautoload -nb -l $$l -nouserstartup -e "$$COMMAND" || exit 1;\
@@ -309,9 +308,6 @@ if BUILD_HELP # Java is not needed for this build but helptools module is disabl
 	else \
 		echo "Cannot find scilab-cli binary"; \
 	fi
-else
-	@echo "Cannot buid help. Add --enable-build-help to the ./configure if you want to build it."
-endif
 
 doc-fr_FR:
 	@$(MAKE) $(AM_MAKEFLAGS) doc ALL_LINGUAS_DOC=fr_FR
