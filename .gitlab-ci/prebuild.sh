@@ -361,6 +361,9 @@ make_binary_directory() {
     rm -f "$LIBTHIRDPARTYDIR"/libOpenXLSX.*
     cp -d "$INSTALLUSRDIR"/lib/libOpenXLSX.* "$LIBTHIRDPARTYDIR/"
 
+    rm -f "$LIBTHIRDPARTYDIR"/libxslt*.*
+    cp -d "$INSTALLUSRDIR"/lib/libxslt*.* "$LIBTHIRDPARTYDIR/"
+
     # Scilab dependencies where the system ones are not recent enough to be used.
     #
     # The system dependencies are supposed to be conformant to the latest 
