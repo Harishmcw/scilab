@@ -2340,6 +2340,19 @@ SSPResource::Result SSPResource::writeConnection(xmlTextWriterPtr writer, model:
         return status;
     }
 
+    if (!controller.getObjectProperty(connection, NAME, _strShared))
+    {
+        return Result::Error(connection, NAME);
+    }
+    if (_strShared != "")
+    {
+        status = Result::FromXML(xmlTextWriterWriteAttribute(writer, rawKnownStr[e_id], BAD_CAST(_strShared.c_str())));
+        if (status.error())
+        {
+            return status;
+        }
+    }
+
     if (!controller.getObjectProperty(connection, DESCRIPTION, _strShared))
     {
         return Result::Error(connection, DESCRIPTION);

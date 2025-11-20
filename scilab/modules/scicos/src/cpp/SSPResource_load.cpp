@@ -1672,6 +1672,15 @@ int SSPResource::loadConnection(xmlTextReaderPtr reader, model::BaseObject* o)
                 // FIXME: not decoded yet ; should incompatible unit produce an error ?
                 break;
             }
+            case e_id:
+            {
+                std::string id = to_string(xmlTextReaderConstValue(reader));
+                if (controller.setObjectProperty(link, NAME, id) == FAIL)
+                {
+                    return -1;
+                }
+                break;
+            }
             case e_description:
             {
                 std::string description = to_string(xmlTextReaderConstValue(reader));

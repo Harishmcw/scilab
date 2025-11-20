@@ -98,6 +98,9 @@ class JGraphXHandler implements ScilabHandler {
 
                         VectorOfDouble parentGeom = new VectorOfDouble(4);
                         saxHandler.controller.getObjectProperty(parentUID[0], saxHandler.controller.getKind(parentUID[0]), ObjectProperties.GEOMETRY, parentGeom);
+                        if (parentGeom.size() < 4) {
+                            return g;
+                        }
                         g.setX(g.getX() * parentGeom.get(2));
                         g.setY(g.getY() * parentGeom.get(3));
                     }
