@@ -161,7 +161,7 @@ class CustomHandler implements ScilabHandler {
                 saxHandler.controller.setObjectProperty(uid, kind, ObjectProperties.COLOR, colors);
 
                 v = atts.getValue("title");
-                if (v != null) {
+                if (v != null && !v.isEmpty()) {
                     saxHandler.controller.setObjectProperty(uid, kind, ObjectProperties.NAME, v);
                 }
 
