@@ -97,12 +97,7 @@ public class Controller {
   }
 
   public boolean getObjectProperty(long uid, Kind k, ObjectProperties p, String[] v) {
-    boolean b = JavaControllerJNI.Controller_getObjectProperty__SWIG_3(swigCPtr, this, uid, k.ordinal(), p.ordinal(), v);
-    if (p == ObjectProperties.DESCRIPTION)
-    {
-      int i = 1;
-    }
-    return b;
+    return JavaControllerJNI.Controller_getObjectProperty__SWIG_3(swigCPtr, this, uid, k.ordinal(), p.ordinal(), v);
   }
 
   public boolean getObjectProperty(long uid, Kind k, ObjectProperties p, long[] v) {
@@ -146,11 +141,6 @@ public class Controller {
   }
 
   public UpdateStatus setObjectProperty(long uid, Kind k, ObjectProperties p, String v) {
-    if (p == ObjectProperties.DESCRIPTION)
-    {
-      int i = 1;
-    }
-
     return UpdateStatus.class.getEnumConstants()[JavaControllerJNI.Controller_setObjectProperty__SWIG_4(swigCPtr, this, uid, k.ordinal(), p.ordinal(), v)];
   }
 
