@@ -451,7 +451,6 @@ static inline std::string to_string_link(Controller& controller, ScicosID uid, k
     return ss.str();
 };
 
-
 template<> inline
 std::to_chars_result to_chars(char* first, char* last, std::string t)
 {
@@ -496,7 +495,7 @@ void LoggerView::propertyUpdated(const ScicosID& uid, kind_t k, object_propertie
         
         io = io + "propertyUpdated( " + id(uid) + " , " + k + " , " + p + " ) : " + u;
 
-        // DEBUG Controller controller;
+        Controller controller;
         // DEBUG if (p == CHILDREN || p == INPUTS || p == OUTPUTS || p == EVENT_INPUTS || p == EVENT_OUTPUTS || p == CONNECTED_SIGNALS)
         // DEBUG {
         // DEBUG     std::vector<ScicosID> end;
@@ -509,6 +508,13 @@ void LoggerView::propertyUpdated(const ScicosID& uid, kind_t k, object_propertie
         // DEBUG     controller.getObjectProperty(uid, k, p, end);
         // DEBUG     io = io + " " + id(end);
         // DEBUG }
+        
+        if (p == DESCRIPTION || p == NAME)
+        {
+            std::string v;
+            controller.getObjectProperty(uid, k, p, v);
+            io = io + " " + v;
+        }
 
         return io + "\n";
     };

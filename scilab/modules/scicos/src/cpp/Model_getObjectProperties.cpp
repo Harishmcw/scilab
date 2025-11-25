@@ -374,6 +374,9 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
         model::Link* o = static_cast<model::Link*>(baseObject);
         switch (p)
         {
+            case NAME:
+                o->getName(v);
+                return true;
             case DESCRIPTION:
                 o->getDescription(v);
                 return true;
