@@ -2007,17 +2007,6 @@ AC_SUBST(HELP_ENABLE)
 
 AM_CONDITIONAL(BUILD_HELP, test $HELP_ENABLE = yes)
 
-## Install XML help files ###
-
-AC_ARG_WITH(install-help-xml,
-        AS_HELP_STRING([--with-install-help-xml],[make install will install XML files])
-        )
-HELP_INSTALL_ENABLE=no
-if test "$with_install_help_xml" != no -a "$with_install_help_xml" != ""; then
-   HELP_INSTALL_ENABLE=yes
-fi
-AM_CONDITIONAL(INSTALL_HELP_XML, test "$HELP_INSTALL_ENABLE" != "")
-
 ## Doxygen help generation
 AC_ARG_ENABLE(build-doxygen,
     AS_HELP_STRING([--enable-build-doxygen],[Generate doxygen C/C++ documentation]))
@@ -2407,7 +2396,6 @@ echo "  TCL include (--with-tcl-include) ................. = $USER_TCL_INC_PATH"
 echo "  TCL library (--with-tcl-library) ................. = $USER_TCL_LIB_PATH"
 echo "  TK include (--with-tk-include) ................... = $USER_TK_INC_PATH"
 echo "  TK library (--with-tk-library) ................... = $USER_TK_LIB_PATH"
-echo "  Install XML Help (--with-install-help-xml) ....... = $with_install_help_xml"
 echo "  Compilation tests (--enable-compilation-tests) ... = $COMPILATION_TESTS"
 echo "  Make the package relocatable (--enable-relocatable)= $RELOCATABLE"
 echo "  Use FFTW (--without-fftw) ........................ = $with_fftw"

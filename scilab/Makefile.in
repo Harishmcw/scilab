@@ -1033,7 +1033,7 @@ DOCIMAGES = scilab_images.jar
 
 # Path to built files
 PATHTODOCFILES = modules/helptools/jar/
-PATHTOHELPFILES = modules/helptools/inline/
+PATHTOHELPFILES = modules/core/inline/
 
 # Path to scirenderer jar
 PATHTOSCIRENDERER = modules/scirenderer/jar/
@@ -2594,17 +2594,6 @@ install-data-local:
 @BUILD_HELP_TRUE@	    	$(INSTALL_DATA) "$$file" $(DESTDIR)$(pkgdatadir)/$(PATHTODOCFILES) ; \
 @BUILD_HELP_TRUE@		done; \
 @BUILD_HELP_TRUE@	fi
-# Inline help
-@BUILD_HELP_TRUE@	@$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
-@BUILD_HELP_TRUE@	echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
-@BUILD_HELP_TRUE@	for lang in $(ALL_LINGUAS); do \
-@BUILD_HELP_TRUE@		if test -d $(top_builddir)/$(PATHTOHELPFILES)/$$lang/; then \
-@BUILD_HELP_TRUE@			echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang; \
-@BUILD_HELP_TRUE@			$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang; \
-@BUILD_HELP_TRUE@			echo $(INSTALL_DATA) $(top_builddir)/$(PATHTOHELPFILES)/$$lang/*.* $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang/; \
-@BUILD_HELP_TRUE@			$(INSTALL_DATA) $(top_builddir)/$(PATHTOHELPFILES)/$$lang/*.* $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang/; \
-@BUILD_HELP_TRUE@		fi \
-@BUILD_HELP_TRUE@	done
 @BUILD_HELP_TRUE@	@if test -d $(PATHTOJAVASCIDOC); then \
 @BUILD_HELP_TRUE@	$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOJAVASCIDOC); \
 @BUILD_HELP_TRUE@	echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOJAVASCIDOC); \
@@ -2617,6 +2606,17 @@ install-data-local:
 @BUILD_HELP_TRUE@			done; \
 @BUILD_HELP_TRUE@	done; \
 @BUILD_HELP_TRUE@	fi
+# Inline help index (always built & available)
+	@$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
+	echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
+	for lang in $(ALL_LINGUAS); do \
+		if test -d $(top_builddir)/$(PATHTOHELPFILES)/$$lang/; then \
+			echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang; \
+			$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang; \
+			echo $(INSTALL_DATA) $(top_builddir)/$(PATHTOHELPFILES)/$$lang/*.* $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang/; \
+			$(INSTALL_DATA) $(top_builddir)/$(PATHTOHELPFILES)/$$lang/*.* $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang/; \
+		fi \
+	done
 # Also install scirenderer.jar
 @EXTERNAL_SCIRENDERER_FALSE@@GUI_TRUE@	$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOSCIRENDERER)
 @EXTERNAL_SCIRENDERER_FALSE@@GUI_TRUE@	$(INSTALL_DATA) $(top_builddir)/$(PATHTOSCIRENDERER)/$(SCIRENDERERJAR) $(DESTDIR)$(pkgdatadir)/$(PATHTOSCIRENDERER)/
