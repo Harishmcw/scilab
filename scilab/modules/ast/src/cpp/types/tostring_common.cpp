@@ -251,8 +251,9 @@ void addDoubleValue(std::wostringstream * _postr, double _dblVal, DoubleFormat *
         // Prints the exponent part 1.543D+03 for example
         int iDecpt = 0;
         int iSign = 0;
+        int iPrec = _pDF->bEng ? std::max(3,_pDF->iPrec) : _pDF->iPrec;
         char *pRve = nullptr;
-        char *pDtoaStr = dtoa(fabs(_dblVal), 2, _pDF->iPrec + 1, &iDecpt, &iSign, &pRve);
+        char *pDtoaStr = dtoa(fabs(_dblVal), 2, iPrec + 1, &iDecpt, &iSign, &pRve);
 
         std::string str(pDtoaStr);
         freedtoa(pDtoaStr);
@@ -262,9 +263,8 @@ void addDoubleValue(std::wostringstream * _postr, double _dblVal, DoubleFormat *
             int iExp = iDecpt - 1;
             int iQExp = (iExp/3)*3;
             int iSiExp = iExp >= 0 ? iQExp : ( iQExp == iExp ? iExp : ((-iExp+3)/3)*(-3) );
-            
             /* add trailing zeros */
-            str.append(std::max(0, _pDF->iPrec + 1 - (int)str.length()), '0');
+            str.append(std::max(0, iPrec + 1 - (int)str.length()), '0');
             str.insert(1+iExp-iSiExp, ".");
             iDecpt = iSiExp+1;
         }
@@ -273,7 +273,7 @@ void addDoubleValue(std::wostringstream * _postr, double _dblVal, DoubleFormat *
         else if (_pDF->bPrintPoint || str.length() > 1)
         {
             /* add trailing zeros */
-            str.append(std::max(0, _pDF->iPrec + 1 - (int)str.length()), '0');
+            str.append(std::max(0, iPrec + 1 - (int)str.length()), '0');
             str.insert(1, ".");
         }
 
