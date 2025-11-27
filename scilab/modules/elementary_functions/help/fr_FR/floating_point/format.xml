@@ -79,7 +79,7 @@
                     <para>vecteur de 2 entiers configurant le format :</para>
                     <para><literal>wm(1)</literal> est la largeur des nombres</para>
                     <para><literal>wm(2)</literal> est le type du format :
-                      0 pour <literal>'e'</literal>, 1 pour <literal>'v'</literal> et 2 pour <literal>'eng'</literal
+                      0 pour <literal>'e'</literal>, 1 pour <literal>'v'</literal> et 2 pour <literal>'eng'</literal>
                     </para>
                 </listitem>
             </varlistentry>
@@ -89,7 +89,7 @@
                     <para>vecteur à 2 nombres retournés comme paramètres du format actif :
                         <itemizedlist>
                           <listitem><literal>mw(1)</literal> représente le type du format :
-                          0 pour <literal>'e'</literal>, 1 pour <literal>'v'</literal> et 2 pour <literal>'eng'</literal
+                          0 pour <literal>'e'</literal>, 1 pour <literal>'v'</literal> et 2 pour <literal>'eng'</literal>
                           </listitem>
                           <listitem><literal>mw(2)</literal> est le nombre de
                             caractères utilisés pour formater chaque nombre.
