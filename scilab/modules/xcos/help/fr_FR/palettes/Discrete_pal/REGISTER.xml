@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="REGISTER" xml:lang="fr">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="REGISTER" xml:lang="fr">
     <refnamediv>
         <refname>REGISTER</refname>
         <refpurpose>Registre à décalage</refpurpose>
@@ -62,8 +59,7 @@
         <title>Paramètres</title>
         <inlinemediaobject>
             <imageobject>
-                <imagedata fileref="../../../../images/gui/REGISTER_gui.gif"
-                            align="center" style="float:right"/>
+                <imagedata fileref="../../../../images/gui/REGISTER_gui.gif" align="center" style="float:right"/>
                 <!-- align => Javahelp, style => Online -->
             </imageobject>
         </inlinemediaobject>
@@ -169,10 +165,10 @@
             </link>
         </para>
         <para>
-            <scilab:image><![CDATA[
+            <scilab:image>
 importXcosDiagram(SCI + "/modules/xcos/examples/discrete_pal/en_US/DELAY_f_2_en_US.zcos");
 xcos_simulate(scs_m, 4);
-]]></scilab:image>
+</scilab:image>
         </para>
     </refsection>
     <refsection id="Interfacingfunction_REGISTER">
@@ -186,24 +182,24 @@ xcos_simulate(scs_m, 4);
     <refsection id="Computationalfunction_REGISTER">
         <title>Fonctions de calcul</title>
         <itemizedlist>
-            <listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/delay4_i32.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/delay4_i16.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/delay4_i8.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/delay4_ui32.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/delay4_ui16.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/delay4_ui8.c
-            </listitem>
+            </para></listitem>
         </itemizedlist>
     </refsection>
 </refentry>

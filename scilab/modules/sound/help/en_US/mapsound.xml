@@ -11,9 +11,7 @@
  * along with this program.
     *
     -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="mapsound">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="mapsound">
     <refnamediv>
         <refname>mapsound</refname>
         <refpurpose>
@@ -36,55 +34,55 @@
         <variablelist>
             <varlistentry>
                 <term>signal</term>
-                <listitem>
+                <listitem><para>
                     Vector or matrix of signed real numbers representing the sound signal.
                     If it's a matrix, its smallest size is considered as the number of channels.
                     Then, only the first channel is considered and mapped.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>samplingRate</term>
-                <listitem>
+                <listitem><para>
                     Positive decimal number: Value of the sampling rate of the input
                     <varname>signal</varname>, in Hz. 22050 Hz is the default rate.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>freqRange</term>
-                <listitem>
+                <listitem><para>
                     Specifies the interval [fmin, fmax] of positive sound frequencies to be
                     analyzed and mapped:
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             If it's a scalar: It specifies the upper bound <varname>fmax</varname>.
                             Then <literal>fmin=0</literal> is used.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             If it's a vector: It specifies [fmin, fmax].
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
-                    If a bound is > 0, it is specified in Hz. If it's negative, its absolute value
+                    If a bound is &gt; 0, it is specified in Hz. If it's negative, its absolute value
                     represents a fraction of the sampling rate. For instance, fmax=-0.2 actually
                     specifies fmax = 0.2 * samplingRate.
                     <para/>
                     The default bounds are <literal>[0, 0.2*samplingRate]</literal>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Dt</term>
-                <listitem>
+                <listitem><para>
                     Specifies the time step of the map. The time step is also the
                     duration of each sound chunk considered at every time step, since the
                     <varname>signal</varname> is sliced into contiguous chunks without overlap.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>data</term>
-                <listitem>
+                <listitem><para>
                     Structure with 3 fields returning values of computed and plotted data:
                     <itemizedlist>
                         <listitem>
@@ -99,17 +97,17 @@
                         </listitem>
                     </itemizedlist>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Colormap</term>
-                <listitem>
+                <listitem><para>
                     Identifier of the colormap function to use: <literal>autumn</literal>, <literal>bone</literal>, etc.
                     The actual colormap is based on and built with it, but is not equal to it.
                     It can be inverted in order to get light colors for low amplitudes,
                     and be extrapolated to white if it does not natively include light colors.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

@@ -33,35 +33,35 @@
         <variablelist>
             <varlistentry>
                 <term>pol</term>
-                <listitem>
+                <listitem><para>
                     実数多項式<para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rat</term>
-                <listitem>
+                <listitem><para>
                     実数有理多項式 (<literal>rat=pol1/pol2</literal>).
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>lnum, lden</term>
-                <listitem>
+                <listitem><para>
                     (1 または 2次の)多項式のリスト<para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>gain</term>
-                <listitem>
+                <listitem><para>
                     実数<para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>flag</term>
-                <listitem>
+                <listitem><para>
                     文字列 <literal>'c'</literal>または <literal>'d'</literal>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

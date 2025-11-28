@@ -11,10 +11,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-        xmlns:db="http://docbook.org/ns/docbook"  xmlns:scilab="http://www.scilab.org"
-        version="5.0-subset Scilab" xml:lang="en" xml:id="plot_multiscaled">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" version="5.0-subset Scilab" xml:lang="en" xml:id="plot_multiscaled">
     <refnamediv>
         <refname>multiscaled plots</refname>
         <refpurpose>How to set several axes for one curve or for curves with distinct scales</refpurpose>
@@ -25,7 +22,7 @@
             Several situations may need to use and set several cartesian X axes or several
             cartesian Y axes, as for instance:
             <orderedlist>
-                <listitem>
+                <listitem><para>
                     We want to read the same curve according to distinct scales along
                     multiple X or Y axes:
                     <itemizedlist>
@@ -47,7 +44,7 @@
                     Anyway, both scales are here tightly related. In order to insure that
                     it's also the case for their drawing, the <literal>gca().tight_limits</literal>
                     property will have to be set to "on" in the considered direction
-                </listitem>
+                </para></listitem>
                 <listitem>
                     <para>
                     We want to overplot several curves sharing the same X abscissae but according
@@ -285,7 +282,7 @@ ax3.y_location = "right";
 
             clf
 
-            // Black curve => y1 scale (left axis)
+            // Black curve =&gt; y1 scale (left axis)
             y1 = sin(x/2);
             plot2d(x, y1)
             title("Plot with 3 independent Y scales at shared X", "fontsize",3);
@@ -293,7 +290,7 @@ ax3.y_location = "right";
             ylabel("Scale #1", "fontsize",2);
             xgrid(color("grey70")*[1 1], [1 1], [7 7])
 
-            // Blue curve => y2 scale (middle axis)
+            // Blue curve =&gt; y2 scale (middle axis)
             c = color("blue");
             ax2 = newaxes();
             set(ax2, "filled", "off", "foreground", c, "font_color", c);
@@ -302,7 +299,7 @@ ax3.y_location = "right";
             ax2.axes_visible(1) = "off";
             ax2.y_location = "middle";
 
-            // Red curve => y3 scale (right axis)
+            // Red curve =&gt; y3 scale (right axis)
             c = color("red");
             ax3 = newaxes();
             set(ax3, "filled", "off", "foreground", c, "font_color", c);

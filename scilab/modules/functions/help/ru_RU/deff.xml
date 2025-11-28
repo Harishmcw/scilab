@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="ru" xml:id="deff">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="deff">
     <refnamediv>
         <refname>deff</refname>
         <refpurpose>
@@ -46,25 +43,25 @@
         <variablelist>
             <varlistentry>
                 <term>x, y, in1, in2, ...</term>
-                <listitem>
+                <listitem><para>
                     входные аргументы определяемой функции. Последняя может иметь
                     любое количество входных аргументов, от 0 до любого N.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>r, r1, r2, ...</term>
-                <listitem>
+                <listitem><para>
                     результаты на выходе определяемой функции. Последняя может
                     иметь любое количество результатов на выходе, от 0 до любого
                     M. Все выходные аргументы должны быть явными, то есть,
                     записанными слева от имени функции.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>funcHeadline</term>
-                <listitem>
+                <listitem><para>
                     одиночная строка: заголовок функции, то есть, её первая строчка,
                     указывающая локальное имя функции и списки её входных аргументов
                     с правой стороны и выходных аргументов с левой стороны. Примеры:
@@ -84,11 +81,11 @@
                     не обязательно указывать. b) запись выходных аргументов, если они есть, на левой
                     части заголовочной строчки является обязательной.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>funcBody</term>
-                <listitem>
+                <listitem><para>
                     вектор текстов, то есть Scilab-инструкций тела функции, в том
                     порядке, в котором они должны быть выполнены. Эти инструкции
                     должны определять и назначать значения всех выходных аргументов.
@@ -102,48 +99,37 @@
                         дублироваться для защиты.
                     </warning>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>definition</term>
-                <listitem>
+                <listitem><para>
                     Отдельный текст или вектор текстов, включая как заголовочную
                     строчку функции, так и тело.
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Если это вектор, то это эквивалентно
                             <literal>definition = [funcHeadline ; funcBody]</literal>.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             В противном случае одностроковое определение эквивалентно
                             <literal>funcHeadline + " " + strcat(funcBody,"; ")</literal>.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     Пожалуйста, смотрите разделы "Описание" и "Примеры".
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>myFunc</term>
-                <listitem>
+                <listitem><para>
                     Публичное имя и идентификатор определяемой функции, неявно
                     возвращаемый в текущее окружение, либо явно присваиваемый
                     переменной на выходе <literal>deff(…)</literal>.
                     <para/>
-                    <note>
-                        Когда <literal>deff(…)</literal> вызывается без явных выходных
-                        аргументов, но в качестве элемента контейнера или в качестве
-                        входного аргумента другой функции, то она неявно присваивается
-                        этому элементу или аргументу, который является анонимным. То
-                        тогда она является
-                        <emphasis role="bold">анонимной функцией</emphasis>. Например:
-                        <para/>
-                        <literal>L = list(3, deff("r=noName(x) x.^2+1"), "Hello");</literal>.
-                        Результат <literal>deff(…)</literal> присваивается <literal>L(2)</literal>.
-                        Тогда <literal>L(2)(3.5) // ➜ 13.25</literal>.
-                    </note>
+                    
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -454,16 +440,16 @@ Undefined variable: myFunc
                 <revnumber>6.0.0</revnumber>
                 <revdescription>
                    <itemizedlist>
-                     <listitem>
+                     <listitem><para>
                        Входная опция
                        <ulink url="https://help.scilab.org/docs/5.5.2/en_US/deff.html">
                          <varname>opt="c"|"p"|"n"</varname>
                        </ulink> больше не доступна.
-                     </listitem>
-                     <listitem>
+                     </para></listitem>
+                     <listitem><para>
                         Определяемая <varname>newfunction</varname> теперь имеет
                         тип 13 (вместо 11).
-                     </listitem>
+                     </para></listitem>
                   </itemizedlist>
                 </revdescription>
             </revision>
@@ -471,21 +457,21 @@ Undefined variable: myFunc
                 <revnumber>6.1.1</revnumber>
                 <revdescription>
                    <itemizedlist>
-                     <listitem>
+                     <listitem><para>
                         Добавлен необязательный выходной аргумент. Могут определяться
                         анонимные функции.
-                     </listitem>
-                     <listitem>
+                     </para></listitem>
+                     <listitem><para>
                         Поддерживаются одиночные входные аргументы, конкатенирующие
                         заголовочную строку функции и её тело.
-                     </listitem>
-                     <listitem>
+                     </para></listitem>
+                     <listitem><para>
                         Поддерживается синтаксис одиночной строки, вроде
                         <literal>deff "r = myFun(x,y) x.^2-y"</literal>
-                     </listitem>
-                     <listitem>
+                     </para></listitem>
+                     <listitem><para>
                         Поддерживается псевдоимя функции "@".
-                     </listitem>
+                     </para></listitem>
                   </itemizedlist>
                 </revdescription>
             </revision>

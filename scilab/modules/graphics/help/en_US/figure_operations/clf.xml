@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <!--
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  * Copyright (C) INRIA - Serge Steer
@@ -55,10 +56,10 @@
             </varlistentry>
             <varlistentry>
                 <term>"reset"</term>
-                <listitem>
+                <listitem><para>
                     Provide this option keyword to reset properties of chosen figures to their
                     default values, in addition to deleting the figures contents.
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -72,27 +73,27 @@
         </para>
         <para>
             <orderedlist>
-                <listitem>
+                <listitem><para>
                      The following default actions are always performed:
                     <para>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             All visible and invisible axes of each targeted figure or frame are
                             deleted.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             All menus whose figure.children handles are not hidden are deleted.
                             It is possible to protect them with
                             <literal>set(get(0), "ShowHiddenHandles", "off")</literal>.
                             This then applies to all opened figures and forthcoming ones.
                             See <link linkend="console_properties">ShowHiddenHandles</link>.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             The message in the status bar of each figure is cleared.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             The event handler of each figure is disabled, but their references are kept .
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     </para>
                     <para>
@@ -100,7 +101,7 @@
                         are unchanged, except <literal>.info_message=""</literal> and
                         <literal>.event_handler_enable="off"</literal> that are forced.
                     </para>
-                </listitem>
+                </para></listitem>
                 <listitem>
                     <para>
                         <literal>"reset"</literal>: in addition to default actions,
@@ -147,22 +148,22 @@
                     All other components of the window are kept: other axes (if any), menus,
                     interactive components, figure properties, etc.
                 </listitem>
-                <listitem>
+                <listitem><para>
                     Deleting only all axes of a figure may be done with
                     <literal>c=gcf().children; delete(c(c.type=="Axes"))</literal>. This keeps all
                     its other components: menus, interactive components, etc.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     Deleting only menus: <literal>c=gcf().children; delete(c(c.type=="uimenu"))</literal>.
                     This assumes that <literal>get(0).ShowHiddenHandles</literal> is
                     <literal>"on"</literal>.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </refsect2>
     </refsection>
     <refsection>
         <title>Examples</title>
-        <programlisting role="example">
+        <programlisting role="example"><![CDATA[
             f4 = scf(4);  //creates figure with id==4 and makes it the current one
             f4.color_map = jet(64);
             f4.figure_size = [400, 200];
@@ -185,7 +186,7 @@
             a = newaxes(fr);
             plot(1:10);
             clf(fr);
-        </programlisting>
+        ]]></programlisting>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

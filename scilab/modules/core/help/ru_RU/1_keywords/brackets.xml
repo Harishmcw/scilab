@@ -12,10 +12,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="ru" xml:id="brackets">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="brackets">
     <refnamediv>
         <refname>brackets [,;]</refname>
         <refpurpose>
@@ -46,31 +43,31 @@
                         отдельные контейнеры будут удалены). Следующие подмножества типов 
                         объектов могут смешиваться в процессе, но взаимно исключающие:
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Матрицы логических, вещественные, комплексные значения, полиномы, 
                             дробно-рациональные значения: тип данных результата конкатенации это 
                             устанавливается правилами, определёнными ниже (см. правила <link linkend="brackets_Types_conversions">
                             <emphasis role="italic">преобразований типов</emphasis>
                             </link>).
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Матрицы кодированных целых чисел любого типа
                             <link linkend="inttype">inttype</link>.
                             <warning>
                                 Кодированные целые числа различных типов не могут 
                                 конкатенироваться друг с другом.
                             </warning>
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Cell-массивы.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Массивы структур с одинаковыми полями. Поля могут быть в разном 
                             порядке от одного массива к другому.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Типизированные списки типа <link linkend="syslin">syslin</link>.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     </para>
                 </listitem>
@@ -144,7 +141,7 @@
                     <para>
                         Внутри квадратных скобок,
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 промежутки (пробелы или табуляторы) или запятые используются в 
                                 качестве разделителей столбцов.
                                 <note>
@@ -153,12 +150,12 @@
                                     в то время как <literal>[2 1 + %i]</literal> означает 
                                     <literal>[2, 1+%i]</literal>.
                                 </note>
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 точки с запятой или возврат каретки используются в качестве 
                                 разделителей строк. Множество строк не требует точек продолжения 
                                 <literal>..</literal>
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <refsect3 id="brackets_Types_conversions">
@@ -169,10 +166,10 @@
                             некоторые данные конвертируются в доминирующий тип, допустимый для 
                             этого множества. Главные правила преобразования следующие:
                             <orderedlist>
-                                <listitem>
+                                <listitem><para>
                                     логическое значение &lt; кодированные целые &lt; десятичное число &lt; комплексное число
-                                </listitem>
-                                <listitem>десятичное число &lt; полином &lt; дробно-рациональное значение
+                                </para></listitem>
+                                <listitem><para>десятичное число &lt; полином &lt; дробно-рациональное значение
                                     <warning>
                                         логические значения и полиномы не совместимы.
                                         <itemizedlist>
@@ -189,8 +186,8 @@
                                             </listitem>
                                         </itemizedlist>
                                     </warning>
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     Любое кодированное целое может конкатенироваться с 
                                     логическими значениями, десятичными числами или другими 
                                     целыми того же типа inttype. Таким образом, выражения
@@ -200,8 +197,8 @@
                                     <literal>[int8(2), sparse(7)]</literal>, или
                                     <literal>[int8(2), sparse(%t)]</literal>
                                     приведут к ошибке.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     Результат становится комплексно-кодированным поскольку 
                                     комплексно-кодированный компонент -- значение, полином или 
                                     дробно-рациональное значение -- встречается в списке (даже с 
@@ -210,16 +207,16 @@
                                     Аналогично, результат становится разрежённо-кодированным, 
                                     поскольку разрежённо-кодированный компонент встречается и 
                                     обрабатывается.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     Можно конкатенировать полиномы или/и дробно-рациональные выражения, имеющие разные имена переменных. Затем, первый полином или дробно-рациональное выражение, встреченное в списке, устанавливает имя переменной для результата конкатенации:
                                     <literal>[%z, 1+%s, 1-%i*%s]
-                                        // => [z, 1+z, 1-iz]
+                                        // =&gt; [z, 1+z, 1-iz]
                                     </literal>.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     Текстовые компоненты могут конкатенироваться (в массив, ограниченный квадратными скобками) только с другим текстовыми компонентами или с пустой матрицей <literal>[]</literal>.
-                                </listitem>
+                                </para></listitem>
                             </orderedlist>
                         </para>
                     </refsect3>
@@ -227,14 +224,14 @@
                         <title>Перегрузка</title>
                         <para>
                             <itemizedlist>
-                                <listitem>[,]: конкатенация по горизонтали:
+                                <listitem><para>[,]: конкатенация по горизонтали:
                                     Этот оператор является двоичными и автоматически итерируется 
                                     слева направо. Его код перегрузки <literal>"c"</literal>.
-                                </listitem>
-                                <listitem>[;]: конкатенация по вертикали:
+                                </para></listitem>
+                                <listitem><para>[;]: конкатенация по вертикали:
                                     Этот оператор является двоичными и автоматически итерируется 
                                     сверху вниз. Его код перегрузки <literal>"f"</literal>.
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
                         </para>
                     </refsect3>
@@ -243,14 +240,14 @@
                         <title>Расширения</title>
                         <para>
                           <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                               Для конкатенации простых списков, пожалуйста, используйте <link linkend="lstcat">lstcat</link>.
-                            </listitem>
-                            <listitem>
-                              Для составления векторов или матриц поверх некоторой размерности > 
+                            </para></listitem>
+                            <listitem><para>
+                              Для составления векторов или матриц поверх некоторой размерности &gt; 
                                     2 для построения N-мерного массива, пожалуйста, используйте 
                                     <link linkend="cat">cat</link>.
-                            </listitem>
+                            </para></listitem>
                           </itemizedlist>
                         </para>
                     </refsect3>
@@ -267,13 +264,13 @@
                     </para>
                     <para>
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 Получатели должны быть переменными.
                                 Литеральные выражения не допускаются.
-                            </listitem>
-                            <listitem>Переменные следует разделять запятыми.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>Переменные следует разделять запятыми.
+                            </para></listitem>
+                            <listitem><para>
                                 В распределённом присвоении необходимо, чтобы получателей на 
                                 левой стороне было по крайней мере столько же, сколько выходных 
                                 источников, не более. Если получателей слева меньше, чем 
@@ -288,7 +285,7 @@
                                         ожидает некоторой пищи.
                                     </member>
                                 </simplelist>
-                            </listitem>
+                            </para></listitem>
                             <listitem>
                                 <literal>[a,b,a] = (%pi, %z, "Allo")</literal> выполняет
                                 присвоения слева направо, таким образом, что в конце
@@ -460,13 +457,13 @@ s.r([2 4 6])
                 <revnumber>6.1.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Логические знаения и кодированные целые числа теперь могут 
                             конкатенироваться друг с другом, как в [%t, int8(-5)].
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             [a, b, ..] = (A, B,..) теперь выполняет присвоение слева направо.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

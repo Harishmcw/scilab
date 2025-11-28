@@ -50,13 +50,13 @@
             The compilation of sources in <literal>src/</literal> directory follows this convention and priority order:
         </para>
         <itemizedlist>
-            <listitem>
+            <listitem><para>
                 looks for a <varname>toolbox_path</varname><literal>/src/builder*.sce</literal> script, if found, executes it;
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 otherwise, looks for a <literal>builder</literal> script in each subdirectory of <literal>src/</literal> and executes them;
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 for <literal>c, cpp, java, fortran</literal> subdirectories, if no <literal>builder</literal> script is found, a default compilation process is done:
                 <para>
                     <informaltable border="1">
@@ -94,7 +94,7 @@
                         </tr>
                     </informaltable>
                 </para>
-            </listitem>
+            </para></listitem>
         </itemizedlist>
         <para>
             The function exits silently if the <literal>src</literal> directory is absent.

@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="strtod" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="strtod" xml:lang="en">
     <refnamediv>
         <refname>strtod</refname>
         <refpurpose>parse and convert literal numbers STRings TO Decimal numbers</refpurpose>
@@ -74,27 +71,27 @@
             <varname>str</varname> and tries to interpret its content as a decimal
             number:
             <itemizedlist>
-                <listitem>If it succeeds, at least for the heading part of
+                <listitem><para>If it succeeds, at least for the heading part of
                     <varname>str(i)</varname>, the corresponding decimal number
                     is returned in <varname>d(i)</varname>. If any, the
                     trailing part of <varname>str(i)</varname> is ignored and
                     returned in <varname>tails(i)</varname>; otherwise,
                     <varname>tails(i)</varname> returns "".
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     Otherwise, <varname>d(i)</varname> returns
                     <literal>%nan</literal>, and <varname>tails(i)</varname> is
                     the whole <varname>str(i)</varname>.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <warning>
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     Complex numbers: <function>strtod(..)</function> parses
                     and returns only their real part, provided that it is writen
                     before their imaginary part.
-                </listitem>
+                </para></listitem>
                 <listitem>
                     <function>strtod(..)</function> does not acknowledge any
                     thousands separator, neither " ", nor "," nor any other one.
@@ -118,7 +115,7 @@ s = ["-0.034" "- 0.034"  "+1234.5678" "1234 5678"
      "%F"     "0x19B"    "#14C4"      "o5745"
      ]
 strtod(s)
-]]>             </programlisting>
+             ]]></programlisting>
                     <screen><![CDATA[  s  =
 !-0.034  - 0.034   +1234.5678  1234 5678   !
 !-.764   +.432     12,231.7    -5.458,871  !
@@ -142,12 +139,12 @@ strtod(s)
                     escape sequences <literal>"\n"</literal>, <literal>"\t"</literal>,
                     etc.
                 </listitem>
-                <listitem>
+                <listitem><para>
                     This function is based on the strtod C function which
                     causes different behaviors on Windows and Linux. In fact, on
                     Windows, it is possible to use "d" or "D" for exponents,
                     but it is not possible to use hexadecimal numbers.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </warning>
     </refsection>

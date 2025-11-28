@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="fr" xml:id="bar">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="bar">
     <refnamediv>
         <refname>bar</refname>
         <refpurpose>histogramme de barres</refpurpose>
@@ -34,13 +31,13 @@
                        scalaire, vecteur de taille N, ou matrice (N_lignes * M_colonnes) de nombres
                        réels ou d'entiers encodés, avec
                       <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                           N : nombre de groupes de barres. Chaque groupe est rassemblé à (proximité
                           de) la position x dédiée.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                           M : nombre de catégories = nombre de barres dans chaque groupe.
-                        </listitem>
+                        </para></listitem>
                       </itemizedlist>
                     </para>
                 </listitem>
@@ -50,12 +47,12 @@
                 <listitem>
                     <para>scalaire, ou vecteur de taille N. Par défaut,
                       <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                           Si <varname>y</varname> est un vecteur : <literal>x=1:length(y)</literal>
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                           Si <varname>y</varname> est une matrice : <literal>x=1:size(y,"r")</literal>
-                        </listitem>
+                        </para></listitem>
                       </itemizedlist>
                     </para>
                 </listitem>
@@ -224,19 +221,19 @@ bar(x,y,0.2,'green');
                 <revnumber>6.0.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                      <listitem>
+                      <listitem><para>
                         Un vecteur de M couleurs peut désormais être fourni, une couleur pour
                         chaque catégorie.
-                      </listitem>
-                      <listitem>
+                      </para></listitem>
+                      <listitem><para>
                         Les couleurs utilisables ne sont plus restreintes à la liste des 10 couleurs
                         majeures utilisées par plot(). Toutes les couleurs nommées prédéfinies
                         dans Scilab sont utilisables.
-                      </listitem>
-                      <listitem>
+                      </para></listitem>
+                      <listitem><para>
                         Les couleurs peuvent désormais être indiquées également par leur code
                         hexadécimal "#RRGGBB".
-                      </listitem>
+                      </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

@@ -12,10 +12,7 @@
  * For more information, see the COPYING file which you should have received
  * along with this program.
 -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en_US" xml:id="comet3d">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en_US" xml:id="comet3d">
     <refnamediv>
         <refname>comet3d</refname>
         <refpurpose>3D comet animated plot</refpurpose>
@@ -36,48 +33,48 @@
         <variablelist>
             <varlistentry>
                 <term>x</term>
-                <listitem>
+                <listitem><para>
                     a real vector or matrix. Default = <literal>1:np</literal>,
                     <literal>np</literal> being the number of points of the trajectory.
                     As a matrix, each column defines the x coordinates of the trace of an
                     individual comet.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
-                <listitem>
+                <listitem><para>
                     a real vector (default value = <literal>1:np</literal>) or matrix.
                     As a matrix, each column defines the y coordinates of the trace of an
                     individual comet.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>z</term>
-                <listitem>
+                <listitem><para>
                     a real vector of length <literal>np</literal>, or a matrix with
                     <literal>np</literal> rows. As a matrix, each column defines the z
                     coordinates of the trace of an individual comet.
                     <literal>nc=size(z,"c")</literal> is the number of comets simultaneously drawn.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Lf</term>
-                <listitem>
+                <listitem><para>
                     a real scalar in the interval<literal>[0,1[</literal>. Default value is 0.1:
                     It defines the Leading fraction of the comet's trace.
                     The <literal>k=Lf*np</literal> most recent points are plotted in thicker line.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>fun</term>
-                <listitem>
+                <listitem><para>
                     a scilab function with syntax <literal>z=fun(x,y)</literal>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>c</term>

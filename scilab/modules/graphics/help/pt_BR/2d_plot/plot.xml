@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="plot" xml:lang="pt">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="plot" xml:lang="pt">
     <refnamediv>
         <refname>plot</refname>
         <refpurpose>Esboço 2d</refpurpose>
@@ -55,10 +52,10 @@
             </varlistentry>
             <varlistentry>
                 <term>y</term>
-                <listitem>
+                <listitem><para>
                     um vetor ou matriz de reais.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>func</term>
@@ -74,17 +71,17 @@
             </varlistentry>
             <varlistentry>
                 <term>polynomial</term>
-                <listitem>
+                <listitem><para>
                     Single polynomial or array of polynomials.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rational</term>
-                <listitem>
+                <listitem><para>
                     Single rational or array of rationals.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y1, y2, y3,..</term>
@@ -92,18 +89,18 @@
                     <para>
                         Can be any of the possible input types described above:
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 vectors or matrices of real numbers or of integers
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 handle of a function (possibly in a list with its parameters).
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 polynomials
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 rationals
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -453,9 +450,9 @@ subplot(2,2,4)
 plot(x, list(myPow,1:5))
 title("plot(x, list(myPow,1:5))", "fontsize",3)
  ]]></programlisting>
-        <scilab:image><![CDATA[
+        <scilab:image>
             subplot(2,2,1)         // sin() is a builtin
-            plot(1:0.1:10, sin)    // <=> plot(1:0.1:10, sin(1:0.1:10))
+            plot(1:0.1:10, sin)    // &lt;=&gt; plot(1:0.1:10, sin(1:0.1:10))
             title("plot(x,sin)", "fontsize",3)
 
             // with a macro:
@@ -466,7 +463,7 @@ title("plot(x, list(myPow,1:5))", "fontsize",3)
 
             // With functions with parameters:
             subplot(2,2,3)
-            plot(1:0.05:7, list(delip, -0.4))  // <=> plot(1:0.05:7, delip(1:0.05:7,-0.4) )
+            plot(1:0.05:7, list(delip, -0.4))  // &lt;=&gt; plot(1:0.05:7, delip(1:0.05:7,-0.4) )
             title("plot(x, list(delip,-0.4))", "fontsize",3)
 
             function Y = myPow(x,p)
@@ -483,7 +480,7 @@ title("plot(x, list(myPow,1:5))", "fontsize",3)
             title("plot(x, list(myPow,1:5))", "fontsize",3)
 
             gcf().axes_size = [730 500];
-        ]]></scilab:image>
+        </scilab:image>
         </para>
         <para/>
         <para>
@@ -527,7 +524,7 @@ gcf().children.children([1 3]).font_size=3;  // legends
    ----------  -----------
    -7 -6s +s²  28 -11s +s²
 ]]></screen>
-        <scilab:image><![CDATA[
+        <scilab:image>
             s = %s;
 
             // Polynomials
@@ -547,7 +544,7 @@ gcf().children.children([1 3]).font_size=3;  // legends
             gcf().children.grid = color("grey70")*[1 1]; // grids
             gcf().children.children([1 3]).font_size=3;  // legends
             gcf().axes_size = [650 400];
-        ]]></scilab:image>
+        </scilab:image>
         </para>
         <para/>
         <para>
@@ -563,7 +560,7 @@ gauss = 1.5*exp(-(t/2-1).^2)-1;
 
 plot(t,sin,'ro', t,cos,'g+-', t,gauss,':b')
  ]]></programlisting>
-        <scilab:image><![CDATA[
+        <scilab:image>
             t = -%pi:%pi/20:2*%pi;
             // sin() : in Red, with O marks, without line
             // cos() : in Green, with + marks, with a solid line
@@ -573,7 +570,7 @@ plot(t,sin,'ro', t,cos,'g+-', t,gauss,':b')
             plot(t,sin,'ro', t,cos,'g+-', t,gauss,':b')
 
             gcf().axes_size = [800 400];
-        ]]>
+        
         </scilab:image>
         <para>
         Vertical segments between two curves, with automatic colors, and using Global properties
@@ -591,7 +588,7 @@ plot([t ;t],[sin(t) ;cos(t)],'marker','d','markerFaceColor','green','markerEdgeC
 // Targeting a defined axes
 plot(ax3, t, sin)
  ]]></programlisting>
-        <scilab:image><![CDATA[
+        <scilab:image>
             clf
             subplot(1,3,3)
             ax3 = gca();         // We will draw here later
@@ -604,7 +601,7 @@ plot(ax3, t, sin)
             plot(ax3, t, sin)
 
             gcf().axes_size = [800 400];
-        ]]>
+        
         </scilab:image>
         <para/>
         <para/>

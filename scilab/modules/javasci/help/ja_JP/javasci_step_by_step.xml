@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <!--
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  * Copyright (C) 2010 - DIGITEO - Sylvestre LEDRU
@@ -14,9 +13,7 @@
  * along with this program.
  *
  -->
-
 <!-- This document was created with Syntext Serna Free. -->
-
 <refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="javasci_step_by_step" scilab:needs-examples="no" xml:lang="ja">
 
     <refnamediv>
@@ -53,9 +50,9 @@
 
         <itemizedlist>
 
-            <listitem>org.scilab.modules.javasci.*; // 主要なScilabクラスを含む</listitem>
+            <listitem><para>org.scilab.modules.javasci.*; // 主要なScilabクラスを含む</para></listitem>
 
-            <listitem>org.scilab.modules.types.*; // Scilab &lt;=&gt; Javaマッピングを含む</listitem>
+            <listitem><para>org.scilab.modules.types.*; // Scilab &lt;=&gt; Javaマッピングを含む</para></listitem>
 
         </itemizedlist>
 
@@ -225,7 +222,7 @@ set LIBPATH="C:\Program Files\Scilab-5.3.0\bin"
 
         <para>プログラムを起動するコマンドは以下のようになります:</para>
 
-        <programlisting>java -cp $CLASSPATH:. -DSCI=$SCI -Djava.library.path=$LIBPATH Example1</programlisting>
+        <programlisting><![CDATA[java -cp $CLASSPATH:. -DSCI=$SCI -Djava.library.path=$LIBPATH Example1]]></programlisting>
 
     </refsection>
 
@@ -279,4 +276,3 @@ java -cp $(CLASSPATH):. -DSCI=$(SCI) -Djava.library.path=$(LIB_PATH) Example1
     </refsection>
 
 </refentry>
-

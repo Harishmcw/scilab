@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="dawson" xml:lang="ja">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="dawson" xml:lang="ja">
     <refnamediv>
         <refname>dawson</refname>
         <refpurpose>Dawson (スケーリングされた虚数の誤差) 関数を計算.</refpurpose>
@@ -30,15 +27,15 @@
         <variablelist>
             <varlistentry>
                 <term>x</term>
-                <listitem>
+                <listitem><para>
                     ベクトルまたは行列
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
-                <listitem>
+                <listitem><para>
                     (xと同じ大きさ)ベクトルまたは行列
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

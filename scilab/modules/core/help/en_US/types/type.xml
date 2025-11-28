@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-    xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-    xml:lang="en" xml:id="type">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="type">
     <refnamediv>
         <refname>type</refname>
         <refpurpose>returns the type of a Scilab object</refpurpose>
@@ -54,8 +51,8 @@
         <variablelist>
             <varlistentry>
                 <term>1</term>
-                <listitem>decimal or complex numbers
-                </listitem>
+                <listitem><para>decimal or complex numbers
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>2</term>
@@ -65,27 +62,27 @@
             </varlistentry>
             <varlistentry>
                 <term>4</term>
-                <listitem>
+                <listitem><para>
                     booleans
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>5</term>
-                <listitem>
+                <listitem><para>
                     a <link linkend="sparse">sparse matrix</link>.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>6</term>
-                <listitem>
+                <listitem><para>
                     a <link linkend="sparse">sparse boolean matrix</link>.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>7</term>
-                <listitem>
+                <listitem><para>
                     Matlab sparse matrix
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>8</term>
@@ -107,9 +104,9 @@
             </varlistentry>
             <varlistentry>
                 <term>13</term>
-                <listitem>
+                <listitem><para>
                     a compiled <link linkend="function">function</link> in Scilab code.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>14</term>
@@ -119,49 +116,49 @@
             </varlistentry>
             <varlistentry>
                 <term>15</term>
-                <listitem>
+                <listitem><para>
                     a simple <link linkend="list">list</link>.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>16</term>
-                <listitem>
+                <listitem><para>
                     a typed list (<link linkend="tlist">tlist</link>).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>17</term>
-                <listitem>
+                <listitem><para>
                     a matrix-oriented typed list (<link linkend="mlist">mlist</link>).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>128</term>
-                <listitem>
+                <listitem><para>
                     an identifier of a Xcos block, of a <link linkend="lufact">lufact</link>()'s result,
                     etc.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>129</term>
-                <listitem>
+                <listitem><para>
                     a size implicit polynomial used for indexing.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>130</term>
-                <listitem>
+                <listitem><para>
                     a built-in Scilab function, aka <emphasis role="italic">gateway</emphasis> (C, C++ or Fortran code).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>0</term>
-                <listitem>
+                <listitem><para>
                     An undefined element of a list (with a typeof <literal>void</literal>, such as
                     in the function call <literal>foo(a,,b)</literal>, or in
                     <literal>list(%pi,,%i,,,%z)</literal>), or a null object of typeof
                     <literal>listdelete</literal> returned by <literal>null()</literal>.
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
         <refsect2>

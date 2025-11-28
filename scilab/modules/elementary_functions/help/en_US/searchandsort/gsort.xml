@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="gsort" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="gsort" xml:lang="en">
     <refnamediv>
         <refname>gsort</refname>
         <refpurpose>sorts boolean, numerical and string arrays</refpurpose>
@@ -36,7 +33,7 @@
         <variablelist>
             <varlistentry>
                 <term>A</term>
-                <listitem>
+                <listitem><para>
                     Scalar, vector, matrix or hypermatrix of booleans, integers, real or
                     complex numbers, or strings. Sparse matrices of real numbers,
                     of complex numbers, or of booleans can also be sorted.
@@ -44,12 +41,12 @@
                         Overloading for unhandled types is allowed.
                     </note>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>method</term>
-                <listitem>
-                    A keyword or index > 0: The sorting method:
+                <listitem><para>
+                    A keyword or index &gt; 0: The sorting method:
                     <informaltable>
                         <tr valign="top">
                             <td><emphasis role="bold">'g'</emphasis></td><td>:</td>
@@ -91,39 +88,39 @@
                         </tr>
                     </informaltable>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>direction</term>
-                <listitem>
+                <listitem><para>
                     "d" for <emphasis role="bold">d</emphasis>ecreasing order (default), or
                     "i" for <emphasis role="bold">i</emphasis>ncreasing one.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>directions</term>
-                <listitem>
+                <listitem><para>
                     vector of "i" and "d" characters, with as many elements than
                     <varname>rankFuncs</varname> has.
                     <literal>directions(k)</literal> is used for <varname>rankFuncs(k)</varname>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rankFuncs</term>
-                <listitem>
+                <listitem><para>
                     list() whose elements are among the following type:
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             identifier <literal>fun</literal> of a function in Scilab language
                             or of a builtin function.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             : colon. It stands for a <literal>fun</literal> such that
                             <literal>fun(A)</literal> returns <literal>A</literal>.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             a <literal>list(fun, param1, param2,..)</literal> where
                             <itemizedlist>
                                 <listitem>
@@ -135,7 +132,7 @@
                                 </listitem>
                             </itemizedlist>
                             such that <literal>fun(A, param1, param2, ..)</literal> will be called.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para>
                         The functions <literal>fun</literal> must fullfill the following conditions:
@@ -163,18 +160,18 @@
                             <literal>atan(A)</literal>.
                         </note>
                     </para>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>B</term>
-                <listitem>
+                <listitem><para>
                     The sorted array, with  <literal>A</literal>'s data type, encoding, and sizes.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>k</term>
-                <listitem>
+                <listitem><para>
                     Array of decimal integers, of size <literal>size(A)</literal>:
                     Initial indices of <literal>B</literal> elements, in <literal>A</literal>.
                     If <literal>A</literal> is a matrix, according to the chosen method,
@@ -220,7 +217,7 @@
                     </tr>
                     </table>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -327,14 +324,14 @@
                         <emphasis>Sorting a matrix P of polynomials,
                         first: by increasing degree, second: by decreasing value of the constant
                         0-degree coefficient</emphasis>:
-                        <screen>
+                        <screen><![CDATA[
 function c = get_coef(p, i)
     // i: degree of the coeff to return
     c = matrix(coeff(p(:))(:,i+1), size(p))
 endfunction
 
 gsort(P, "c", ["i" "d"], list(degree, list(get_coef,0)))
-</screen>
+]]></screen>
                         In this example, the second ranking function allows to specify the degree i
                         of the coefficient to be considered as secondary sorting value.
                         <para/>
@@ -342,13 +339,13 @@ gsort(P, "c", ["i" "d"], list(degree, list(get_coef,0)))
                     <listitem>
                         <emphasis>Sorting a matrix D of decimal numbers,
                         first: by increasing integer parts, second: by decreasing fractional parts</emphasis>:
-                        <screen>
+                        <screen><![CDATA[
 function r = get_frac(numbers)
     r = numbers - int(numbers)
 endfunction
 
 gsort(D, "g", ["i" "d"], list(int, get_frac))
-</screen>
+]]></screen>
                     </listitem>
                     <para/>
                 </orderedlist>
@@ -367,7 +364,7 @@ m = [ 0.  2.  1.  2.  1.  0.
       2.  3   3.  2.  1.  1. ];
 
 [s, k] = gsort(m, "c")
-]]>     </programlisting>
+     ]]></programlisting>
         <screen><![CDATA[
 --> [s, k] = gsort(m, "c")
  s  =
@@ -394,7 +391,7 @@ v = ['Scilab' '3.1'
      'Scilab' '4.0'];
 
 [s, k] = gsort(v,'lr','i'); s, k'
-]]>     </programlisting>
+     ]]></programlisting>
             <screen><![CDATA[
 --> [s, k] = gsort(v,'lr','i'); s, k'
  s  =
@@ -419,7 +416,7 @@ m  = [ 0 1 0 1 1 1 0 1
        0 0 1 1 0 0 0 0 ]==1;
 m
 [s, k] = gsort(m, "lc")  // sorting columns in decreasing order
-]]>     </programlisting>
+     ]]></programlisting>
         <screen><![CDATA[
 --> m
  m  =
@@ -461,7 +458,7 @@ d = [
   ];
 // Sorting
 [r, k] = gsort(d, "g", ["i" "d"], list(int, get_frac))
-]]>     </programlisting>
+     ]]></programlisting>
         <screen><![CDATA[
  r  =
    0.3   0.1   0.1   1.2   1.1   2.2
@@ -490,7 +487,7 @@ s = "complex([0,0,-1,-1;0,-1,1,1;1,1,0,0]," + ..
             "[%inf,2,%nan,1;-1,0,-1,%nan;1,-%inf,1,%nan])";
 c = evstr(s)
 [r, k] = gsort(c, "g", ["i" "i"], list(real, imag))
-]]>     </programlisting>
+     ]]></programlisting>
     <screen><![CDATA[
 --> c = evstr(s)
  c  =
@@ -525,7 +522,7 @@ t = [
   ];
 
 [r, k] = gsort(t, "r", ["i" "i"], list(length, :))
-]]>     </programlisting>
+     ]]></programlisting>
         <screen><![CDATA[
 --> [r, k] = gsort(t, "r", ["i" "i"], list(length, :))
  r  =
@@ -573,7 +570,7 @@ x = varn(%s,"x");
 P = evstr(P)
 
 [r, k] = gsort(P, "g", ["d" "i"], list(list(get_coef, 0), degree))
-]]>     </programlisting>
+     ]]></programlisting>
         <screen><![CDATA[
 --> P = evstr(P)
  P  =
@@ -604,7 +601,7 @@ P = evstr(P)
         <programlisting role="example"><![CDATA[
 h = matrix([9,7,9,0,2,9,4,2,0,9,5,8,5,2,0,0], [2,4,2])
 [s, k] = gsort(h, "c", "i")
-]]>     </programlisting>
+     ]]></programlisting>
         <screen><![CDATA[
 --> h = matrix([9,7,9,0,2,9,4,2,0,9,5,8,5,2,0,0], [2,4,2])
  h  =
@@ -640,7 +637,7 @@ h = matrix([9,7,9,0,2,9,4,2,0,9,5,8,5,2,0,0], [2,4,2])
         <programlisting role="example"><![CDATA[
 h = matrix([9,7,9,0,2,9,4,2,0,9,5,8,5,2,0,0], [2,4,2])
 [s, k] = gsort(h, 3, "i")   // along the 3rd dimension = hypermat 'thickness'
-]]>     </programlisting>
+     ]]></programlisting>
         <screen><![CDATA[
 --> h = matrix([9,7,9,0,2,9,4,2,0,9,5,8,5,2,0,0], [2,4,2])
  h  =
@@ -709,13 +706,13 @@ h = matrix([9,7,9,0,2,9,4,2,0,9,5,8,5,2,0,0], [2,4,2])
                 <revnumber>6.1.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Booleans can now be sorted.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Multilevel sorting added with the rankFuncs option.
                             Complete sorting of complex numbers is now possible.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>
@@ -723,15 +720,15 @@ h = matrix([9,7,9,0,2,9,4,2,0,9,5,8,5,2,0,0], [2,4,2])
                 <revnumber>6.1.1</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             For a sparse input, gsort() was limited to numerical vectors,
                             and only to the `g` method. It is now fully enabled for vectors
                             and 2D matrices of sparse booleans, real or complex numbers,
                             in all `g, r, c, lr, lc` methods, including in multi-level mode.
-                        </listitem>
-                        <listitem>
-                            Sorting along a dimension > 2 is now possible.
-                        </listitem>
+                        </para></listitem>
+                        <listitem><para>
+                            Sorting along a dimension &gt; 2 is now possible.
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

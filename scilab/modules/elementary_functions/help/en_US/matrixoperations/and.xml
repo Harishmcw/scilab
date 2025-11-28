@@ -64,14 +64,14 @@
                         is used without any option <varname>"r", "c", n</varname>.
                         Then <literal>and(A)</literal> sets <varname>b</varname> to
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 %F, if at least one of <varname>A</varname>'s
                                 components is %F or zero.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 %T, otherwise: All <varname>A</varname>
                                 components are %T or non zero or %nan.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
@@ -93,23 +93,23 @@
                         By default, <function>and()</function> is applied between
                         all <varname>A</varname>'s elements. Otherwise:
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 n = 1 | "r" : <function>and()</function> is
                                 applied row-wise. If <varname>A</varname>
                                 is a matrix, the result <varname>b</varname> is a
                                 <emphasis role="bold">r</emphasis>ow, with
                                 <literal>b(j) = and(A(:,j))</literal>
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 n = 2 | "c" :
                                 <function>and()</function> is applied column-wise.
                                 If <varname>A</varname>
                                 is a matrix, the result <varname>b</varname> is a
                                 <emphasis role="bold">c</emphasis>olumn, with
                                 <literal>b(i) = and(A(i,:))</literal>
-                            </listitem>
-                            <listitem>
-                                n > 2 : If <varname>A</varname> is an
+                            </para></listitem>
+                            <listitem><para>
+                                n &gt; 2 : If <varname>A</varname> is an
                                 hypermatrix with at least <varname>n</varname>
                                 dimensions, <function>and()</function> is applied
                                 accross the n<superscript>th</superscript> dimension.
@@ -120,7 +120,7 @@
                                     size(A)([1 2]), with <literal>b(i,j) = and(A(i,j,:))
                                     </literal>
                                 </para>
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

@@ -52,15 +52,15 @@
                 <listitem>
                     <literal>itask</literal> sets the integration mode:
                     <itemizedlist>
-                        <listitem>1: normal computation at specified times </listitem><listitem>2 : computation at mesh points (given in first row of output of
+                        <listitem><para>1: normal computation at specified times </para></listitem><listitem><para>2 : computation at mesh points (given in first row of output of
                             <literal>ode</literal>)
-                        </listitem>
-                        <listitem>3 : one step at one internal mesh point and return</listitem><listitem>
+                        </para></listitem>
+                        <listitem><para>3 : one step at one internal mesh point and return</para></listitem><listitem><para>
                             4 : normal computation without overshooting <literal>tcrit</literal>
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             5 :    one step, without passing <literal>tcrit</literal>, and return
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </listitem>
                 <listitem>
@@ -79,21 +79,21 @@
                 <listitem>
                     <literal>jactype</literal> set jacobian properties:
                     <itemizedlist>
-                        <listitem>0: functional iterations, no jacobian used
+                        <listitem><para>0: functional iterations, no jacobian used
                             (<literal>"adams"</literal> or <literal>"stiff"</literal>
                             only)
-                        </listitem>
-                        <listitem>1 : user-supplied full jacobian </listitem><listitem>2 : internally generated full jacobian </listitem><listitem>3: internally generated diagonal jacobian
+                        </para></listitem>
+                        <listitem><para>1 : user-supplied full jacobian </para></listitem><listitem><para>2 : internally generated full jacobian </para></listitem><listitem><para>3: internally generated diagonal jacobian
                             (<literal>"adams"</literal> or <literal>"stiff"</literal>
                             only)
-                        </listitem>
-                        <listitem>4 : user-supplied banded jacobian (see
+                        </para></listitem>
+                        <listitem><para>4 : user-supplied banded jacobian (see
                             <literal>ml</literal> and <literal>mu</literal> below)
-                        </listitem>
-                        <listitem>5 : internally generated banded jacobian
+                        </para></listitem>
+                        <listitem><para>5 : internally generated banded jacobian
                             (see <literal>ml</literal> and <literal>mu</literal>
                             below)
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </listitem>
                 <listitem>

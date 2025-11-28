@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab"
-          xml:lang="pt" xml:id="ieditor">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="pt" xml:id="ieditor">
     <refnamediv>
         <refname>Editor Interativo</refname>
         <refpurpose>Interactive plot editor</refpurpose>
@@ -27,7 +24,7 @@
             </inlinemediaobject>
         </para>
         <itemizedlist>
-            <listitem><para>
+            <listitem><para><para>
                     Seleção grafica de uma entidade:
                 </para>
                 O usuírio pode selecionar curvas, superfícies e legendas na janela de plot.
@@ -39,8 +36,8 @@
                         <imagedata fileref="../images/editor_selected.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
-            <listitem><para>
+            </para></listitem>
+            <listitem><para><para>
                     Copiar, recortar, colar
                 </para>
                 Entidades selecionadas podem ser copiadas ou recortadas e coladas
@@ -57,9 +54,9 @@
                         <imagedata fileref="../images/editor_paste.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Copiar o estilo dos eixos
                 </para>
                 As propriedades dos eixos podem ser copiadas e coladas de uma figura para outra
@@ -76,9 +73,9 @@
                         <imagedata fileref="../images/editor_paste_style.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Copiar para a área de transferência
                 </para>
                 A figura pode ser copiada par a área de transferência do sistema, e colada em
@@ -92,9 +89,9 @@
                         <imagedata fileref="../images/editor_copy_clipboard.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Deletar
                 </para>
                 Deleta a entidade selecionada.
@@ -109,9 +106,9 @@
                         <imagedata fileref="../images/editor_deleted.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Ocultar, Reexibir Todos
                 </para>
                 Permite ao usuários ocultar a entidade selecionada e reexibir todas as entidades ocultas.
@@ -126,9 +123,9 @@
                         <imagedata fileref="../images/editor_hidden.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Undo / Redo
                 </para>
                 Quase todas as ações feitas com o editor podem ser desfeitas/refeitas.
@@ -138,7 +135,7 @@
                 <para>
                     Observação: O editor armazana um número limitado de ações
                 </para>
-            </listitem>
+            </para></listitem>
 
             <listitem><para>
                     Rotulos
@@ -177,7 +174,7 @@
                 </inlinemediaobject>
             </listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Limpar
                 </para>
                 Limpa o eixo.
@@ -195,14 +192,14 @@
                         <imagedata fileref="../images/editor_clean.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Abrir GED(Janela de Propriedades)
                 </para>
                 Com o simples click do botão direito o usuario pode abrir a ged com as
                 propriedades da entidade selecionada.
-            </listitem>
+            </para></listitem>
 
         </itemizedlist>
 

@@ -22,10 +22,7 @@
  *
  * See the file ./license.txt
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-        xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-        xml:id="AFFICH_m" xml:lang="en_US">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="AFFICH_m" xml:lang="en_US">
     <refnamediv>
         <refname>AFFICH_m</refname>
         <refpurpose>Display input numbers on the block's icon</refpurpose>
@@ -226,15 +223,15 @@
     <refsection id="Computationalfunction_AFFICH_m">
         <title>Computational functions</title>
         <itemizedlist>
-            <listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/cpp/affich2.cpp
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/jni/AfficheBlock.cpp (SWIG generated)
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/xcos/src/java/org/scilab/modules/xcos/block/AfficheBlock.java
-            </listitem>
+            </para></listitem>
         </itemizedlist>
     </refsection>
     <refsection xml:id="Seealso_AFFICH_m" role="see also">

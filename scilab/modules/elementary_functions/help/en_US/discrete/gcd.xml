@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-        xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-        xml:lang="en" xml:id="gcd">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="gcd">
     <refnamediv>
         <refname>gcd</refname>
         <refpurpose>Greatest (positive) Common Divisor</refpurpose>
@@ -167,13 +164,13 @@ gcd([0 0])
                             <literal>int64</literal> and <literal>uint64</literal> input integers
                             are now supported.
                         </listitem>
-                        <listitem>
+                        <listitem><para>
                             The input <literal>P</literal> may be any array instead of a row vector.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             For input integers possibly negative, the returned GCD is now always
                             positive.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

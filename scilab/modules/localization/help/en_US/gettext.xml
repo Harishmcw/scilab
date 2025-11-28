@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-        xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="https://www.scilab.org"
-        xml:lang="en" xml:id="gettext">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="https://www.scilab.org" xml:lang="en" xml:id="gettext">
     <refnamediv>
         <refname>gettext</refname>
         <refpurpose>indexes or/and translates some indexed english messages</refpurpose>
@@ -408,12 +405,12 @@ gettext(["item#1" ;
             <para>
                 <emphasis role="bold">Special characters and sequences</emphasis>:
                 <orderedlist>
-                    <listitem>
+                    <listitem><para>
                         When a <emphasis role="bold">trailing \n</emphasis> is used in the
                         <literal>msgid</literal>, it must also end the <literal>msgstr</literal>
                         translated message.
                         <para/>
-                    </listitem>
+                    </para></listitem>
                     <listitem>
                         <emphasis role="bold">' single quotes</emphasis> are regular characters in
                         <literal>msgstr</literal> strings. They do NOT need any special care or
@@ -442,12 +439,12 @@ gettext(["item#1" ;
                                 <literal>msgid</literal> must also appear in the <literal>msgstr</literal>.
                                 <para/>
                             </listitem>
-                            <listitem>
+                            <listitem><para>
                                 If placeholders are not numbered: they must appear in the same order
                                 in the <varname>translated</varname> <literal>msgstr</literal>
                                 message than in the <varname>msgid</varname> message.
                                 Example (english to french):
-                                <screen>
+                                <screen><![CDATA[
 msgid  "%s is %d year old.\n"
 msgstr "%s a %d ans.\n"
 // first %s (a string), second %d (a decimal number), in both strings.
@@ -457,9 +454,9 @@ gettext("%s is %d year old.\n") // => "%s a %d ans.\n"
 // and                                     first v      v second
 t = msprintf(gettext("%s is %d year old.\n"), "Peter", 18)
 // => "Peter a 18 ans."
-</screen>
+]]></screen>
                                 <para/>
-                            </listitem>
+                            </para></listitem>
                             <listitem>
                                 <para>
                                     Otherwise,
@@ -467,7 +464,7 @@ t = msprintf(gettext("%s is %d year old.\n"), "Peter", 18)
                                     <varname>translated</varname> message. Each numbered placeholder can
                                     be used only once in the format (Scilab limitation).
                                     Example (english to japanese):
-                                    <screen>
+                                    <screen><![CDATA[
 msgid "%s: Wrong number of input argument: %d to %d expected.\n"
 msgstr "%1$s: 入力引数で不正な数: %3$d への %2$d を想定します。\n"
 
@@ -479,7 +476,7 @@ will return in a Scilab session set to english
 
 while, in a Scilab session set to japanese
 "myFun: 入力引数で不正な数: 5 への 2 を想定します。"
-</screen>
+]]></screen>
                                 </para>
                             </listitem>
                         </itemizedlist>

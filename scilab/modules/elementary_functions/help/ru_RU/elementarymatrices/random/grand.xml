@@ -16,10 +16,7 @@
  *
  -->
 <!-- module: randlib -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="ru" xml:id="grand">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="grand">
     <refnamediv>
         <refname>grand</refname>
         <refpurpose>Случайные числа</refpurpose>
@@ -216,7 +213,7 @@ grand("advnst", K)
                     </para>
                     <para>
                         <varname>A</varname> и <varname>B</varname> должны быть вещественными числами
-                        >10<superscript>-37</superscript>. С этой функцией связана
+                        &gt;10<superscript>-37</superscript>. С этой функцией связана
                         функция <link linkend="cdfbet">cdfbet</link>.
                     </para>
                 </listitem>
@@ -444,22 +441,22 @@ grand("advnst", K)
                         <varname>array</varname> can be a vector, matrix or hypermatrix of real or
                         complex numbers, of integers, booleans, polynomials or strings; full or sparse.
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 If <varname>array</varname> is a <literal>1 x m</literal> row vector,
                                 <varname>Y</varname> is a <literal>n x m</literal> matrix.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 If <varname>array</varname> is a <literal>m x 1</literal> column vector,
                                 <varname>Y</varname> is a <literal>m x n</literal> matrix.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 If <varname>array</varname> is a <literal>m x p</literal> matrix,
                                 <varname>Y</varname> is a <literal>m x p x n</literal> hypermatrix.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 If <varname>array</varname> is a <literal>m x p x q…</literal> hypermatrix,
                                 <varname>Y</varname> is a <literal>m x p x q… x n</literal> hypermatrix.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

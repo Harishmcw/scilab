@@ -11,9 +11,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="getdate">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="getdate">
     <refnamediv>
         <refname>getdate</refname>
         <refpurpose>
@@ -33,7 +31,7 @@
         <variablelist>
             <varlistentry>
                 <term>curDatetime</term>
-                <listitem>
+                <listitem><para>
                     vector of integers with
                     <table>
                         <tr><td>Index</td>
@@ -50,34 +48,34 @@
                         </tr>
                     </table>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>timeStamp</term>
-                <listitem>
+                <listitem><para>
                     integer number of seconds elapsed since 1970-01-01 00:00:00 UTC,
                     excluding leap seconds, as defined by the POSIX standard (see description).
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>timeStamps</term>
-                <listitem>
+                <listitem><para>
                     Array of positive decimal numbers representing POSIX timestamps.
                     Negative timestamps are not accepted.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>dateTimes</term>
-                <listitem>
+                <listitem><para>
                     length(timeStamps)-by-10 Matrix: The row #i elements are datetime data
                     corresponding to timeStamps(i), as documented for <varname>curDatetime</varname>,
                     except that <literal>dateTimes(:,10)</literal> are fractions of second in [0,1)
                     instead of milliseconds. dateTimes are expressed in the current computer's time
                     zone.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

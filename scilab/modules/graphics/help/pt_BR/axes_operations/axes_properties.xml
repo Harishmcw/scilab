@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="axes_properties" xml:lang="pt">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="axes_properties" xml:lang="pt">
     <refnamediv>
         <refname>axes_properties</refname>
         <refpurpose>descrição das propriedades de entidades Axes (de eixos)
@@ -283,17 +280,17 @@
                                     <variablelist>
                                         <varlistentry>
                                             <term>Locations</term>
-                                            <listitem>
+                                            <listitem><para>
                                                 é um vetor de reais contendo os locais de grandes formaturas junto e de acordo com a escala de dados dos dados x ou eixo y ou z.
                                                 Quando o número de grandes formaturas não tem que ser mudado, a sua localização pode ser definida ou alterada através
                                                 a sintaxe (por exemplo, ao longo de x) <literal>Haxes.x_ticks.locations = Locations</literal>, onde
                                                 <literal>Haxes = gca ();</literal> e <literal>Locations</literal> é o vetor completo de posições atualizados formaturas.
                                                 Para alterar apenas a localização om, basta usar: <literal>Haxes.x_ticks.locations(i) = newLoc</literal>
-                                            </listitem>
+                                            </para></listitem>
                                         </varlistentry>
                                         <varlistentry>
                                             <term>Labels</term>
-                                            <listitem>
+                                            <listitem><para>
                                                 é um vetor de textos contendo as etiquetas a serem exibidos na frente de cada um dos principais graduação relacionados. Quanto aos locais de formaturas, Locations podem ser tratadas com (por exemplo, ao longo de y)
                                                 <literal>Haxes.y_ticks.labels = Labels</literal> ou <literal>Haxes.y_ticks.labels(j) = newLabelJ</literal>
                                                 <para>
@@ -304,11 +301,11 @@
                                                     <link linkend="axes_properties_vertical_xticks">example</link>
                                                     below.
                                                 </para>
-                                            </listitem>
+                                            </para></listitem>
                                         </varlistentry>
                                         <varlistentry>
                                             <term>Interpreters</term>
-                                            <listitem>
+                                            <listitem><para>
                                                 is a text vector containing the interpreters to be used to render the strings.
                                                  As for Locations of ticks, Interperters can be addressed with (e.g. along y)
                                                 <literal>Haxes.y_ticks.interpreters = Interpreters</literal> or
@@ -318,30 +315,30 @@
                                                 <literal>"mathml"</literal>, <literal>"none"</literal>. 
                                                 See <link linkend="math_rendering_features_in_graphic">LaTeX expressions</link>.
                                                 </para>
-                                            </listitem>
+                                            </para></listitem>
                                         </varlistentry>
                                     </variablelist>
                                     <warning>
                                         <itemizedlist>
-                                        <listitem>
+                                        <listitem><para>
                                             For an axis, <literal>Locations</literal>,
                                             <literal>Labels</literal> and <literal>Interpreters</literal> 
                                             vectors must have the same number of components.
-                                        </listitem>
-                                        <listitem>
+                                        </para></listitem>
+                                        <listitem><para>
                                             When the number of ticks must be changed, their positions, labels and interpreters 
                                             must be changed at once, in order to avoid
                                             any mismatch: The syntax (e.g. along x)
                                             <literal>Haxes.x_ticks = tlist(["ticks" "locations", "labels", "interpreters"], newLocations, newLabels, newInterpreters)</literal>
                                             must then be used. If "interpreters" is not specified in the tlist, the "interpreters" field is automatically set to "auto".
-                                        </listitem>
-                                        <listitem>
+                                        </para></listitem>
+                                        <listitem><para>
                                             Changing by hand the <literal>Locations</literal> or/and
                                             <literal>Labels</literal> of an axis automatically sets
                                             its <literal>.auto_ticks</literal> status to
                                             <literal>"off"</literal>. This cancels its
                                             auto-regraduation under resizing of the figure.
-                                        </listitem>
+                                        </para></listitem>
                                       </itemizedlist>
                                     </warning>
                                 </para>
@@ -447,7 +444,7 @@
                                     desenhados também. Se a propriedade for
                                     <literal>"on"</literal> , a caixa toda é desenhada.
                                 </para>
-                                <scilab:image><![CDATA[
+                                <scilab:image>
                                     box = ["on" "back_half" "hidden_axes" "off"];
                                     for i = 1:4
                                         subplot(1,4,i)
@@ -458,7 +455,7 @@
                                         title(msprintf("%s", box(i)), "fontsize",3)
                                     end
                                     gcf().axes_size = [840 222];
-                                ]]></scilab:image>
+                                </scilab:image>
                             </listitem>
                         </varlistentry>
                         <varlistentry>
@@ -582,7 +579,7 @@
                                                 <tr><td>90 </td><td>: (O,x) to left</td></tr>
                                                 <tr><td>180 </td><td>: (O,x) to top</td></tr>
                                             </table>
-                                            <scilab:image><![CDATA[
+                                            <scilab:image>
                                             // gca().rotation_angles:
                                             // Azimuth:
                                             // --------
@@ -602,7 +599,7 @@
                                                 i = i + 1;
                                             end
                                             gcf().axes_size = [810 200];
-                                            ]]></scilab:image>
+                                            </scilab:image>
                                         </listitem>
                                         <listitem>
                                             <emphasis role="bold">alpha</emphasis>: polar angle from
@@ -612,7 +609,7 @@
                                                 <tr><td>90</td><td>= Equator (x,y)</td><td> view from side</td></tr>
                                                 <tr><td>180</td><td>= South pole (O,-z)</td><td> view from below</td></tr>
                                             </table>
-                                            <scilab:image><![CDATA[
+                                            <scilab:image>
                                             // gca().rotation_angles:
                                             // polar angle
                                             // -----------
@@ -631,7 +628,7 @@
                                                 i = i + 1;
                                             end
                                             gcf().axes_size = [810 220];
-                                            ]]></scilab:image>
+                                            </scilab:image>
                                         </listitem>
                                     </itemizedlist>
                                 </para>
@@ -648,7 +645,7 @@
                                     <literal>'l'</literal> para escala
                                     <emphasis role="bold">l</emphasis>ogarítmica.
                                 </para>
-                                <scilab:image><![CDATA[
+                                <scilab:image>
                                     x = linspace(0,10,100)(2:$);
                                     m = ["nn" "ln" "nl" "ll"];
                                     clf
@@ -665,7 +662,7 @@
                                         end
                                     end
                                     gcf().axes_size = [800 220];
-                                ]]></scilab:image>
+                                </scilab:image>
                             </listitem>
                         </varlistentry>
                         <varlistentry>
@@ -789,16 +786,16 @@
                                     <literal>"on"</literal>: calling any high level graphic function
                                     targeting the axes
                                     <itemizedlist>
-                                        <listitem>
+                                        <listitem><para>
                                             erases all children of the axes,
-                                        </listitem>
-                                        <listitem>
+                                        </para></listitem>
+                                        <listitem><para>
                                             resets its <literal>.log_flags</literal> and
                                             <literal>.data_bounds</literal> properties to their default value
-                                        </listitem>
-                                        <listitem>
+                                        </para></listitem>
+                                        <listitem><para>
                                             keeps its other properties
-                                        </listitem>
+                                        </para></listitem>
                                     </itemizedlist>
                                     before performing the drawing.
                                 </para>
@@ -1242,22 +1239,22 @@ gcf().axes_size = [420 320];
                 <revnumber>5.5.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>.grid_style and .grid_thickness properties added.</listitem>
-                        <listitem>
+                        <listitem><para>.grid_style and .grid_thickness properties added.</para></listitem>
+                        <listitem><para>
                             .line_style values 9 and 10 can be used to have respectively longblank
                             dot and bigblank dot styles.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             .auto_margins property added to allow automatic computation of the margins.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             .ticks_format and .ticks_st properties added to improve ticks labels
                             display.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             For an axes drawn in a uicontrol frame, .axes_bounds now refers to
                             the frame area instead of the figure area.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

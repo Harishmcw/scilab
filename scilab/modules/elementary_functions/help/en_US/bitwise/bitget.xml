@@ -14,11 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml"
-        xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-        xmlns:scilab="http://www.scilab.org"
-        xml:id="bitget" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="bitget" xml:lang="en">
     <refnamediv>
         <refname>bitget</refname>
         <refpurpose>Extracts from integers bits of given indices</refpurpose>
@@ -34,14 +30,14 @@
         <variablelist>
             <varlistentry>
                 <term>x</term>
-                <listitem>
+                <listitem><para>
                     Scalar, vector, matrix or hypermatrix of positive decimal or encoded integers.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>pos</term>
-                <listitem>
+                <listitem><para>
                     Scalar, vector, matrix or hypermatrix of decimal or encoded integers in
                     <literal>[1, bitmax]</literal> where <literal>bitmax</literal> is the
                     maximal index of bits for the type of <varname>x</varname>: Indices of bits
@@ -52,10 +48,10 @@
                 <tr align="center"><td>int16 </td><td>15</td><td>  </td><td>uint16</td><td>16</td></tr>
                 <tr align="center"><td>int32 </td><td>31</td><td>  </td><td>uint32</td><td>32</td></tr>
                 <tr align="center"><td>int64 </td><td>63</td><td>  </td><td>uint64</td><td>64</td></tr>
-                <tr align="center"><td>decimal</td><td>1024</td><td>  </td><td></td><td></td></tr>
+                <tr align="center"><td>decimal</td><td>1024</td><td>  </td><td/><td/></tr>
             </table>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
@@ -183,7 +179,7 @@ typeof(B)
 ]]></screen>
         <para>
             <emphasis role="bold">
-                With uint64 integers > 2<superscript>52</superscript>
+                With uint64 integers &gt; 2<superscript>52</superscript>
             </emphasis>:
         </para>
         <programlisting role="example"><![CDATA[
@@ -217,7 +213,7 @@ typeof(B)
 ]]></screen>
         <para>
             <emphasis role="bold">
-                With big decimal integers > 2<superscript>52</superscript>
+                With big decimal integers &gt; 2<superscript>52</superscript>
             </emphasis>:
         </para>
         <programlisting role="example"><![CDATA[
@@ -284,24 +280,24 @@ bitget(x, [5 8 12 39])
                 <revnumber>6.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Positive signed integers are now accepted.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             64 bits encoded integers are now accepted.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             For decimal integers, bits with index in [53, 1024] can now be retrieved.
-                        </listitem>
-                        <listitem>
-                            For decimal integers > 2<superscript>52</superscript>, querying bits
+                        </para></listitem>
+                        <listitem><para>
+                            For decimal integers &gt; 2<superscript>52</superscript>, querying bits
                             below the <literal>%eps</literal> relative accuracy now returns
                             <literal>NaN</literal> instead of 0.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             It is now possible to retrieve several bits from each component of
                             an input array.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

@@ -27,8 +27,8 @@
         </para>
         <para>Classes are split in two packages: </para>
         <itemizedlist>
-            <listitem>org.scilab.modules.javasci.*; // Contains the main Scilab class</listitem>
-            <listitem>org.scilab.modules.types.*; // Contains Scilab &lt;=&gt; Java mappings</listitem>
+            <listitem><para>org.scilab.modules.javasci.*; // Contains the main Scilab class</para></listitem>
+            <listitem><para>org.scilab.modules.types.*; // Contains Scilab &lt;=&gt; Java mappings</para></listitem>
         </itemizedlist>
         <para>
             <para>Here is an example of a classical use-case:</para>
@@ -141,7 +141,7 @@ $(SCI)/modules/javasci/.libs/:$(SCI)/modules/.libs/
 set LIBPATH="C:\Program Files\Scilab-5.3.0\bin"
         ]]></programlisting>
         <para>The command to launch the  program is the following:</para>
-        <programlisting>java -cp $CLASSPATH:. -DSCI=$SCI -Djava.library.path=$LIBPATH Example1</programlisting>
+        <programlisting><![CDATA[java -cp $CLASSPATH:. -DSCI=$SCI -Djava.library.path=$LIBPATH Example1]]></programlisting>
     </refsection>
     <refsection>
         <title>A sample Makefile</title>

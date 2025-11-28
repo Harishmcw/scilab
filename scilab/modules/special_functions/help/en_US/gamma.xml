@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:id="gamma" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="gamma" xml:lang="en">
     <refnamediv>
         <refname>gamma</refname>
         <refpurpose>gamma function, complete or incomplete normalized</refpurpose>
@@ -35,32 +32,32 @@
         <variablelist>
             <varlistentry>
                 <term>u</term>
-                <listitem>
+                <listitem><para>
                     array of positive or negative real numbers
                     <para/>
                     <literal>gamma(u)</literal> and <literal>gamma(x,…)</literal> can be overloaded
                     for complex numbers with <literal>%s_gamma_user()</literal>, and for other
                     <varname>a</varname> types with the usual overload naming rule.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>x, a, b</term>
-                <listitem>
+                <listitem><para>
                     arrays of positive real numbers.
                     If at least one input is not scalar, scalar ones are expanded to its size.
                     If several inputs are not scalar, they must have the same size.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
-                <listitem>
+                <listitem><para>
                     array of real numbers, with the size of <varname>u</varname>
                     or of (the non-scalar) <varname>x</varname>, <varname>a</varname>,
                     or <varname>b</varname>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -267,9 +264,9 @@ xgrid
               <revnumber>6.0.2</revnumber>
               <revremark>
                 <itemizedlist>
-                  <listitem>
+                  <listitem><para>
                     The input can now be an hypermatrix.
-                  </listitem>
+                  </para></listitem>
                   <listitem>
                     <literal>gamma</literal> can now be overloaded for complex numbers.
                   </listitem>

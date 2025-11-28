@@ -11,10 +11,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml"
-        xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-        xmlns:scilab="http://www.scilab.org" xml:id="factorial" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="factorial" xml:lang="en">
     <refnamediv>
         <refname>factorial</refname>
         <refpurpose>factorial function : product of the n first positive integers</refpurpose>
@@ -79,21 +76,21 @@
         </warning>
         <note>
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     For <literal>n in [22, 170]</literal>, the relative accuracy of
                     <varname>f</varname> is roughly <literal>%eps ~ 2e-16</literal>.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     For <literal>n in [171, 1.0x10<superscript>14</superscript>]</literal>, the
                     power <varname>p</varname> value is exact, and the relative accuracy of the
                     mantissa <varname>m</varname> goes roughly as
                     <literal>n*%eps ~ n * 1e-16</literal> (see the last example).
-                </listitem>
-                <listitem>
-                    Beyond <literal>n > 10.0<superscript>14</superscript></literal>,
-                    <varname>p</varname> becomes > 1/%eps and gets truncated. It is then no longer
+                </para></listitem>
+                <listitem><para>
+                    Beyond <literal>n &gt; 10.0<superscript>14</superscript></literal>,
+                    <varname>p</varname> becomes &gt; 1/%eps and gets truncated. It is then no longer
                     possible to retrieve a reliable mantissa.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </note>
 		<para/>

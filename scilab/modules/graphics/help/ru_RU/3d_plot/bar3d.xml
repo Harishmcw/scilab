@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org"  xml:id="bar3d" xml:lang="ru">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="bar3d" xml:lang="ru">
     <refnamediv>
         <refname>bar3d</refname>
         <refpurpose>3D гистограмма</refpurpose>
@@ -38,40 +35,40 @@
         <variablelist>
             <varlistentry>
                 <term>mtx</term>
-                <listitem>
+                <listitem><para>
                     матрица размером <literal>(m,n)</literal>, определяющая гистограмму
                     <literal>mtx(i,j)=F(x(i),y(j))</literal>, где <literal>x</literal>
                     и <literal>y</literal> взяты в виде <literal>0:m</literal> и
                     <literal>0:n</literal>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>list(mtx,x,y)</term>
-                <listitem>
+                <listitem><para>
                     где <literal>mtx</literal> - это матрица размером <literal>(m,n)</literal>,
                     определяющая гистограмму <literal>mtx(i,j)=F(x(i),y(j))</literal>,
                     где <literal>x</literal> и <literal>y</literal> - это векторы размерами <literal>(1,m+1)</literal> и <literal>(1,n+1)</literal>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>&lt;opt_args&gt;</term>
-                <listitem>
+                <listitem><para>
                     это представляет последовательность деклараций <literal>key1=value1</literal>,
                     <literal>key2=value2</literal>,... где <literal>key1</literal>,
                     <literal>key2</literal>,... могут иметь одно из следующих значений:
                     <literal>theta</literal>, <literal>alpha</literal>, <literal>leg</literal>,
                     <literal>flag</literal>, <literal>ebox</literal>. См. <link linkend="plot3d">plot3d</link>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>theta, alpha, leg, flag, ebox</term>
-                <listitem>
+                <listitem><para>
                     см. <link linkend="plot3d">plot3d</link>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>hdl</term>

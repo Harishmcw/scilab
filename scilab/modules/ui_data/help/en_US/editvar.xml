@@ -15,10 +15,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="editvar">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="editvar">
     <refnamediv>
         <refname>editvar</refname>
         <refpurpose>Scilab variable editor</refpurpose>
@@ -40,14 +37,14 @@
                         in the current Scilab environment. It must refer to a scalar, vector or
                         matrix of
                         <itemizedlist>
-                            <listitem>booleans (dense or sparse)
-                            </listitem>
-                            <listitem>encoded integers (int8, uint8, int16, uint16, int32, uint32)
-                            </listitem>
-                            <listitem>real or complex numbers (dense or sparse)
-                            </listitem>
-                            <listitem>strings
-                            </listitem>
+                            <listitem><para>booleans (dense or sparse)
+                            </para></listitem>
+                            <listitem><para>encoded integers (int8, uint8, int16, uint16, int32, uint32)
+                            </para></listitem>
+                            <listitem><para>real or complex numbers (dense or sparse)
+                            </para></listitem>
+                            <listitem><para>strings
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

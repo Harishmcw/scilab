@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="uimenu_properties" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="uimenu_properties" xml:lang="en">
     <refnamediv>
         <refname>uimenu properties</refname>
         <refpurpose>Description of uimenu properties.</refpurpose>
@@ -112,15 +109,15 @@
                     </para>
                     <para>Remarks:
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 There is no way to remove the checkbox after its creation, but
-                                deleting the item.</listitem><listitem>By default, no interactive
+                                deleting the item.</para></listitem><listitem><para>By default, no interactive
                                 checking or unchecking is possible. Such interactions can be
                                 implemented through the Callback property.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 This property is ignored for parent menus.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -195,10 +192,10 @@
                         it will be considered as a MathML one.
                     </para>
                     <para>
-                        If the text value starts with <literal>&lt;html></literal>, then
+                        If the text value starts with <literal>&lt;html&gt;</literal>, then
                         all HTML-4 tags used in the label afterward are interpreted.
-                        This allows for instance to use HTML styling tags like &lt;b>..&lt;/>
-                        for bold, &lt;span color="red">..&lt;/span> to use a red font, etc.
+                        This allows for instance to use HTML styling tags like &lt;b&gt;..&lt;/&gt;
+                        for bold, &lt;span color="red"&gt;..&lt;/span&gt; to use a red font, etc.
                     </para>
                 </listitem>
             </varlistentry>

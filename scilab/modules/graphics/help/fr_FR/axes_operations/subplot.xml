@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="fr" xml:id="subplot">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="subplot">
     <refnamediv>
         <refname>subplot</refname>
         <refpurpose>
@@ -36,25 +33,25 @@
         <variablelist>
             <varlistentry>
                 <term>m, n, p</term>
-                <listitem>
-                    entiers > 0 : (m,n) = nombres de rangées et de colonnes du quadrillage
+                <listitem><para>
+                    entiers &gt; 0 : (m,n) = nombres de rangées et de colonnes du quadrillage
                     virtuel. p = n° de la case ciblée.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>mnp</term>
-                <listitem>
+                <listitem><para>
                     un entier avec <literal>mnp</literal> comme notation décimale.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>ax</term>
-                <listitem>
+                <listitem><para>
                     handle de l'entité de type Axes créée
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

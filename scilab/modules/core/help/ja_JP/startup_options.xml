@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml"
-    xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-    xmlns:scilab="http://www.scilab.org" xml:id="startup_options" xml:lang="ja">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="startup_options" xml:lang="ja">
     <refnamediv>
         <refname>scilab</refname>
         <refpurpose>
@@ -88,14 +85,14 @@ Developer Debug arguments:
                     <para>
                         This option allows to send some data to the Scilab session:
                         <itemizedlist>
-                            <listitem>Consecutive data are separated by one or several spaces.
-                            </listitem>
-                            <listitem>An expression between double-quotes is a single data.
-                            </listitem>
-                            <listitem>To include a double-quote in a data, write <literal>\"</literal> instead of <literal>"</literal>.
-                            </listitem>
-                            <listitem>The single quote <literal>'</literal> is a regular character. It has no special meaning.
-                            </listitem>
+                            <listitem><para>Consecutive data are separated by one or several spaces.
+                            </para></listitem>
+                            <listitem><para>An expression between double-quotes is a single data.
+                            </para></listitem>
+                            <listitem><para>To include a double-quote in a data, write <literal>\"</literal> instead of <literal>"</literal>.
+                            </para></listitem>
+                            <listitem><para>The single quote <literal>'</literal> is a regular character. It has no special meaning.
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
@@ -142,7 +139,7 @@ evstr(a(i+2))*2
 ]]></screen>
                      </para>
                     <para>
-                      Note here that <literal>> scilab -nw</literal> has been translated into
+                      Note here that <literal>&gt; scilab -nw</literal> has been translated into
                       <literal>Wscilex-cli.exe</literal> by the <literal>scilab</literal> batch file,
                       in such a way that the "-nw" option is not returned by <literal>sciargs()</literal>
                       (see further below).
@@ -299,13 +296,13 @@ evstr(a(i+2))*2
                     <para>
                         Scilab のディストリビューションには, <literal>-nw</literal>と同様のバイナリを提供します:
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 Windows: <literal>WScilex-cli.exe</literal>.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 on Linux and MacOS: <literal>scilab-adv-cli</literal>
                                 (Scilab Advanced Command Line Interpreter).
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -327,12 +324,12 @@ evstr(a(i+2))*2
                         Scilab のディストリビューションでは,
                         <literal>-nwni</literal>と同じ専用バイナリが提供されています
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 Windows: <literal>Scilex.exe</literal>.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Others: <literal>scilab-cli</literal> (Scilab Command Line Interpreter).
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -547,7 +544,7 @@ echo "handle SIGSEGV nostop" > debug.txt
 export SCILAB_GDB_OPT="--command=debug.txt"
 # Start Scilab in debug mode
 scilab -debug ]]></screen>
-        <para></para>
+        <para/>
         <screen><![CDATA[
 # Under GNU/Linux, Mac OS X or Unix:
 $ echo "disp(%pi)" | scilab-cli
@@ -618,18 +615,18 @@ echo $? ]]></screen>
                 <revnumber>6.0.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             User options:
                             <itemizedlist>
-                                <listitem>
+                                <listitem><para>
                                     Added: <literal>--help</literal>, <literal>-quit</literal>
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     Removed: <literal>-mem</literal>
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Developer options added:
                             <itemizedlist>
                                 <listitem>
@@ -644,7 +641,7 @@ echo $? ]]></screen>
                                     <literal>--timeout delay</literal>, <literal>--context-dump</literal>.
                                 </listitem>
                             </itemizedlist>
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>
@@ -657,9 +654,9 @@ echo $? ]]></screen>
         </revhistory>
     </refsection>
     <!--add some kewywords -->
-    <refnamediv xml:id="wscilex"></refnamediv>
-    <refnamediv xml:id="wscilex-cli"></refnamediv>
-    <refnamediv xml:id="scilex"></refnamediv>
-    <refnamediv xml:id="scilab-cli"></refnamediv>
-    <refnamediv xml:id="scilab-adv-cli"></refnamediv>
+    <refnamediv xml:id="wscilex"/>
+    <refnamediv xml:id="wscilex-cli"/>
+    <refnamediv xml:id="scilex"/>
+    <refnamediv xml:id="scilab-cli"/>
+    <refnamediv xml:id="scilab-adv-cli"/>
 </refentry>

@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-    xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-    xml:lang="fr" xml:id="type">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="type">
     <refnamediv>
         <refname>type</refname>
         <refpurpose>Retourne le type d'un objet Scilab</refpurpose>
@@ -55,9 +52,9 @@
         <variablelist>
             <varlistentry>
                 <term>1</term>
-                <listitem>
+                <listitem><para>
                     nombres décimaux ou complexes.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>2</term>
@@ -67,9 +64,9 @@
             </varlistentry>
             <varlistentry>
                 <term>4</term>
-                <listitem>
+                <listitem><para>
                     booléens
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>5</term>
@@ -85,9 +82,9 @@
             </varlistentry>
             <varlistentry>
                 <term>7</term>
-                <listitem>
+                <listitem><para>
                     matrice creuse au format Matlab
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>8</term>
@@ -118,9 +115,9 @@
             </varlistentry>
             <varlistentry>
                 <term>14</term>
-                <listitem>
+                <listitem><para>
                     Bibliothèque de fonctions compilées en langage Scilab.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>15</term>
@@ -130,44 +127,44 @@
             </varlistentry>
             <varlistentry>
                 <term>16</term>
-                <listitem>
+                <listitem><para>
                     Liste typée (<link linkend="tlist">tlist</link>).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>17</term>
-                <listitem>
+                <listitem><para>
                     Liste typée matricielle (<link linkend="mlist">mlist</link>).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>128</term>
-                <listitem>
+                <listitem><para>
                     Identifiant d'un bloc Xcos, d'un résultat de
                   <link linkend="lufact">lufact</link>(), etc.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>129</term>
-                <listitem>
+                <listitem><para>
                     Polynôme implicite utilisé pour indexer.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>130</term>
-                <listitem>
+                <listitem><para>
                     Fonction interne Scilab, aussi appellé <emphasis role="italic">primitive</emphasis> (Code C, C++ ou Fortran).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>0</term>
-                <listitem>
+                <listitem><para>
                     Elément non défini d'une liste (de typeof <literal>void</literal>, tel que
                     dans l'appel de fonction <literal>foo(a,,b)</literal>, ou dans
                     <literal>list(%pi,,%i,,,%z)</literal>),
                     ou objet nul produit par <literal>null()</literal> (de typeof
                     <literal>listdelete</literal>).
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
         <refsect2>

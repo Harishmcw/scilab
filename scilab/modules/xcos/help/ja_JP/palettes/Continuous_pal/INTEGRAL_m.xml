@@ -21,10 +21,7 @@
 *
 * See the file ./license.txt
 -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="INTEGRAL_m" xml:lang="ja">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="INTEGRAL_m" xml:lang="ja">
     <refnamediv>
         <refname>INTEGRAL_m</refname>
         <refpurpose>積分</refpurpose>
@@ -77,8 +74,7 @@
         <title>ダイアログボックス</title>
         <inlinemediaobject>
             <imageobject>
-                <imagedata fileref="../../../../images/gui/INTEGRAL_m_gui.gif"
-                            align="center" style="float:right"/>
+                <imagedata fileref="../../../../images/gui/INTEGRAL_m_gui.gif" align="center" style="float:right"/>
                 <!-- align => Javahelp, style => Online -->
             </imageobject>
         </inlinemediaobject>
@@ -253,12 +249,12 @@
     <refsection id="Computationalfunction_INTEGRAL_m">
         <title>計算用関数</title>
         <itemizedlist>
-            <listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/integral_func.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/integralz_func.c
-            </listitem>
+            </para></listitem>
         </itemizedlist>
     </refsection>
     <refsection id="Examples_INTEGRAL_m">
@@ -279,10 +275,10 @@
                     </inlinemediaobject>
                 </link>
             </para>
-            <scilab:image><![CDATA[
+            <scilab:image>
 importXcosDiagram(SCI + "/modules/xcos/examples/continuous_pal/INTEGRAL_m_1_Example.zcos");
 xcos_simulate(scs_m, 4);
-]]></scilab:image>
+</scilab:image>
         </refsect3>
         <refsect3 id="Example_INTEGRAL_m_2">
             <title>例2</title>
@@ -295,10 +291,10 @@ xcos_simulate(scs_m, 4);
                     </inlinemediaobject>
                 </link>
             </para>
-            <scilab:image><![CDATA[
+            <scilab:image>
 importXcosDiagram(SCI + "/modules/xcos/examples/continuous_pal/INTEGRAL_m_2_Example.zcos");
 xcos_simulate(scs_m, 4);
-]]></scilab:image>
+</scilab:image>
         </refsect3>
     </refsection>
 </refentry>

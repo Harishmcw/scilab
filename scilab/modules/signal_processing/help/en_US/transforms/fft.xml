@@ -14,9 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="fft">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="fft">
     <refnamediv>
         <refname>fft</refname>
         <refpurpose>Direct or inverse Fast Fourier Transform of a vector, matrix, or hypermatrix</refpurpose>
@@ -40,33 +38,33 @@
         <variablelist>
             <varlistentry>
                 <term>A, X</term>
-                <listitem>
+                <listitem><para>
                     vectors, matrices or ND-arrays of real or complex numbers, of same sizes.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>sign</term>
-                <listitem>
+                <listitem><para>
                     -1 or 1 : sign of the ±2iπ factor in the exponential term of the
                     transform formula, setting the direct or inverse transform. The default
                     value is <literal>-1</literal> = Direct transform.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>directions</term>
-                <listitem>
+                <listitem><para>
                     vector containing indices of <varname>A</varname> dimensions (in [1, ndims(A)])
                     along which the (multidirectional) FFT must be computed.
                     Default directions=1:ndims(A): The "cumulated" FFT is computed for all directions.
                     See the Description section.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>symmetry</term>
-                <listitem>
+                <listitem><para>
                     optional character string, helping fft() to choose the best algorithm:
                     <itemizedlist>
                         <listitem>
@@ -87,32 +85,32 @@
                             not take care of any symmetry.
                             <para/>
                         </listitem>
-                        <listitem>
+                        <listitem><para>
                             not specified: Then an automatic determination of symmetry is performed.
                             <para/>
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
-                </listitem>
+                </para></listitem>
                 <para/>
             </varlistentry>
             <varlistentry>
                 <term>dims</term>
-                <listitem>
+                <listitem><para>
                     vector of positive integers. Old syntax.
                     Each element must be a divisor of length(A).
                     The product of the elements must be strictly smaller than length(A).
                     See the Description section for details.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>incr</term>
-                <listitem>
+                <listitem><para>
                     vector of positive strictly increasing integers, as long as
                     <varname>dims</varname>. Old syntax. Each element must be a divisor of length(A).
                     See the Description section for details.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

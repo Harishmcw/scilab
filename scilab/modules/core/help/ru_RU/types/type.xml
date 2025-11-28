@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-    xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-    xml:lang="ru" xml:id="type">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="type">
     <refnamediv>
         <refname>type</refname>
         <refpurpose>возвращает тип переменной</refpurpose>
@@ -51,21 +48,21 @@
         <variablelist>
             <varlistentry>
                 <term>1</term>
-                <listitem>
+                <listitem><para>
                     матрица вещественных или комплексных значений удвоенной точности (double).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>2</term>
-                <listitem>
+                <listitem><para>
                     матрица <link linkend="poly">полиномов</link>.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>4</term>
-                <listitem>
+                <listitem><para>
                     матрица <link linkend="matrices">логических</link> значений.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>5</term>
@@ -81,35 +78,35 @@
             </varlistentry>
             <varlistentry>
                 <term>7</term>
-                <listitem>
+                <listitem><para>
                     разрежённая матрица Matlab'а.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>8</term>
-                <listitem>
+                <listitem><para>
                     матрица <link linkend="int8">целочисленных</link> значений, хранимых в 1
                     (<literal>int8</literal>), 2 (<literal>int16</literal>) ,
                     4 (<literal>int32</literal>) или 8 (<literal>int64</literal>) байтах.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>9</term>
-                <listitem>
+                <listitem><para>
                     матрица <link linkend="graphics_entities">графических дескрипторов</link>.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>10</term>
-                <listitem>
+                <listitem><para>
                     матрица <link linkend="strings">символьных строк</link>.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>13</term>
-                <listitem>
+                <listitem><para>
                     компилированная <link linkend="function">функция</link> (Scilab code).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>14</term>
@@ -119,50 +116,50 @@
             </varlistentry>
             <varlistentry>
                 <term>15</term>
-                <listitem>
+                <listitem><para>
                     список (<link linkend="list">list</link>).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>16</term>
-                <listitem>
+                <listitem><para>
                     типизированный список (<link linkend="tlist">tlist</link>).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>17</term>
-                <listitem>
+                <listitem><para>
                     матричноориентированный типизированный список (<link linkend="mlist">mlist</link>).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>128</term>
-                <listitem>
+                <listitem><para>
                     идентификатор блока Xcos, результата <link linkend="lufact">lufact</link>() и т. д.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>129</term>
-                <listitem>
+                <listitem><para>
                     размер неявного многочлена, используемый для индексации.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>130</term>
-                <listitem>
+                <listitem><para>
                     встроенная функция Scilab'а, называемая также <emphasis role="italic">шлюзом</emphasis> (код C, C++ или Fortran).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>0</term>
-                <listitem>
+                <listitem><para>
                     Неопределённый компонент  простого списка. Такой компонент может быть в качестве
                     опущенного входного аргумента при вызове Scilab-функции, как, например, в <literal>foo(a,,b)</literal>:
                     внутри функции отсутствующий аргумент определён, но он нулевого типа. Определение
                     <literal>L=list(%pi,,%i,,,%z)</literal> создаёт <literal>L(2)</literal> типа 0, и т.д.
                     Для этих объектов <code>isdef()</code> возвращает <literal>%T</literal>, но
                     их нулевой тип может быть проверен с помощью <literal>type()</literal>.
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
         <refsect2>
@@ -309,4 +306,3 @@ type(r)                     // рациональные дроби
         </revhistory>
     </refsection>
 </refentry>
-

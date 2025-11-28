@@ -21,10 +21,7 @@
  *
  * See the file ./license.txt
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-        xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-        xmlns:scilab="http://www.scilab.org" xml:id="MATPINV" xml:lang="en_US">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="MATPINV" xml:lang="en_US">
     <refnamediv>
         <refname>MATPINV</refname>
         <refpurpose>Matrix PseudoInverse</refpurpose>
@@ -189,12 +186,12 @@
     <refsection id="Computationalfunction_MATPINV">
         <title>Computational function</title>
         <itemizedlist>
-            <listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/mat_pinv.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matz_pinv.c
-            </listitem>
+            </para></listitem>
         </itemizedlist>
     </refsection>
     <refsection xml:id="Seealso_MATPINV" role="see also">

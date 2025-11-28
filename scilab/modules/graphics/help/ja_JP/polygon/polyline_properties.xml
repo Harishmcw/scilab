@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="ja" xml:id="polyline_properties">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ja" xml:id="polyline_properties">
     <refnamediv>
         <refname>polyline_properties</refname>
         <refpurpose>Polylineエンティティプロパティの説明
@@ -618,9 +615,9 @@ p.line_style=4;
                 <revnumber>6.0.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             New property <literal>.datatip_display_mode</literal> introduced.
-                        </listitem>
+                        </para></listitem>
                         <listitem>
                             <literal>.mark_foreground</literal>, <literal>.mark_background</literal>
                             and <literal>.mark_size</literal> can now be row vectors: Each point

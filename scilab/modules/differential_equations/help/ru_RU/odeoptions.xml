@@ -50,15 +50,15 @@
                 <listitem>
                     <literal>itask</literal> устанавливает режим интегрирования:
                     <itemizedlist>
-                        <listitem>1: нормальное вычисление в определённые моменты времени</listitem><listitem>
+                        <listitem><para>1: нормальное вычисление в определённые моменты времени</para></listitem><listitem><para>
                             2 : вычисления в точках сетки (указанных в первой строке вывода функции <literal>ode</literal>)
-                        </listitem>
-                        <listitem>3 : один шаг на одной внутренней точке сетки и возврат</listitem><listitem>
+                        </para></listitem>
+                        <listitem><para>3 : один шаг на одной внутренней точке сетки и возврат</para></listitem><listitem><para>
                             4 : нормальное вычисление без превышения <literal>tcrit</literal>
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             5 : один шаг без превышения <literal>tcrit</literal> и возврат
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </listitem>
                 <listitem>
@@ -77,18 +77,18 @@
                 <listitem>
                     <literal>jactype</literal> устанавливает свойства матрицы Якоби:
                     <itemizedlist>
-                        <listitem>0: функциональные итерации, матрица Якоби не используется
+                        <listitem><para>0: функциональные итерации, матрица Якоби не используется
                             (только для методов <literal>"adams"</literal> или <literal>"stiff"</literal>)
-                        </listitem>
-                        <listitem>1: заданная пользователем полная матрица Якоби</listitem><listitem>2: внутренне рассчитанная полная матрица Якоби</listitem><listitem>3: внутренне рассчитанная диагональная матрица Якоби
+                        </para></listitem>
+                        <listitem><para>1: заданная пользователем полная матрица Якоби</para></listitem><listitem><para>2: внутренне рассчитанная полная матрица Якоби</para></listitem><listitem><para>3: внутренне рассчитанная диагональная матрица Якоби
                             (только для методов <literal>"adams"</literal> или <literal>"stiff"</literal>)
-                        </listitem>
-                        <listitem>4: заданная пользователем ленточная матрица Якоби (см.
+                        </para></listitem>
+                        <listitem><para>4: заданная пользователем ленточная матрица Якоби (см.
                             <literal>ml</literal> и <literal>mu</literal> ниже)
-                        </listitem>
-                        <listitem>5: внутренне рассчитанная ленточная матрица Якоби
+                        </para></listitem>
+                        <listitem><para>5: внутренне рассчитанная ленточная матрица Якоби
                             (см <literal>ml</literal> и <literal>mu</literal> ниже)
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </listitem>
                 <listitem>

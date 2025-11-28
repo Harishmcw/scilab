@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="unique" xml:lang="ja">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="unique" xml:lang="ja">
     <refnamediv>
         <refname>unique</refname>
         <refpurpose>ベクトルまたは行列のユニークなな要素を展開</refpurpose>
@@ -63,10 +60,10 @@
                               <varname>U</varname> is a column vector.
                             </para>
                         </listitem>
-                        <listitem>
+                        <listitem><para>
                           If <varname>orient</varname> is used: Matrix of extracted
                           <varname>M</varname> rows or columns, sorted in lexicographic ascending order.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
                     If <varname>M</varname> is sparse, then <varname>U</varname> is always sparse.
@@ -75,7 +72,7 @@
             </varlistentry>
             <varlistentry>
                 <term>km</term>
-                <listitem>
+                <listitem><para>
                     Vector of indices of first encountered occurrences, such that
                     <literal>U = M(km)</literal> or <literal>U = M(km,:)</literal>
                     or <literal>U = M(:,km)</literal>.
@@ -83,35 +80,35 @@
                     <varname>km</varname> is a row if <varname>M</varname> is a row or if
                     <literal>orient="c"</literal> is used. Otherwise it's a column.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>ku</term>
-                <listitem>
+                <listitem><para>
                     Array of indices in U, such that, according to the <varname>orient</varname> option
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             "*": <varname>ku</varname> is of size size(M), and <literal>U(ku) = M</literal>
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             "r": <varname>ku</varname> is of size [size(M,1), 1], and <literal>U(ku,:) = M</literal>
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             "c": <varname>ku</varname> is of size [1, size(M,2)], and <literal>U(:,ku) = M</literal>
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
                     <warning>
                         <varname>ku</varname> is dense, even when <varname>M</varname> is sparse and the
                         overall "*" mode is used.
                     </warning>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>nb</term>
                 <listitem>
                     <para>
-                      Vector of integers > 0, with the same <varname>km</varname> shape:
+                      Vector of integers &gt; 0, with the same <varname>km</varname> shape:
                       Numbers of occurences in <varname>M</varname> of respective unduplicated
                       entities (components, rows, columns) returned in <varname>U</varname>.
                     </para>
@@ -146,7 +143,7 @@
         <para>
             <literal>unique(M,.. "uniqueNan")</literal> considers all Nan values as the same one,
             and unduplicates them. By default, any Nan is different
-            from any other Nan, including itself: <literal>%nan&lt;>%nan</literal> is true, unless
+            from any other Nan, including itself: <literal>%nan&lt;&gt;%nan</literal> is true, unless
             <literal>"uniqueNan"</literal> is used. Specifying
             <literal>"uniqueNan"</literal> is case-insensitive.
         </para>
@@ -371,15 +368,15 @@ unique(M, "c")
                 <revnumber>6.1.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Extension to booleans.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             "keepOrder" and "uniqueNan" options introduced.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Fourth output argument <literal>nb</literal> introduced.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

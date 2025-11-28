@@ -193,26 +193,26 @@ driver(previous_driver); // Возврат к предыдущему драйв�
                 <revnumber>5.4.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Возврат предыдущего имени драйвера.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Возможность экспорта изображения без
                             отображения на экране. Scilab экспортирует
                             графики без открытия нового окна.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Поддержка новых растровых форматов: PNG, JPEG и BMP.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Поддержка новых векторных форматов: PDF и SVG.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Функция принимает аргумент в верхнем и нижнем регистре.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Драйвер Fig больше не поддерживается.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

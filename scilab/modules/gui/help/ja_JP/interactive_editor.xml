@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab"
-          xml:lang="ja" xml:id="ieditor">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="ja" xml:id="ieditor">
     <refnamediv>
         <refname>対話型エディタ</refname>
         <refpurpose>対話型プロットエディタ</refpurpose>
@@ -29,7 +26,7 @@
             </inlinemediaobject>
         </para>
         <itemizedlist>
-            <listitem><para>
+            <listitem><para><para>
                     Graphicエンティティ選択
                 </para>
                 ユーザは,プロットウインドウ上で曲線, 面および凡例を選択できます.
@@ -41,8 +38,8 @@
                         <imagedata fileref="../images/editor_selected.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
-            <listitem><para>
+            </para></listitem>
+            <listitem><para><para>
                     コピー, 切り取り, 貼り付け
                 </para>
                 選択されたエンティティは,コピー/切り取りし,
@@ -59,8 +56,8 @@
                         <imagedata fileref="../images/editor_paste.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
-            <listitem><para>
+            </para></listitem>
+            <listitem><para><para>
                     軸スタイルをコピー
                 </para>
                 軸プロパティは,図に間で容易に整形するために
@@ -76,8 +73,8 @@
                         <imagedata fileref="../images/editor_paste_style.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
-            <listitem><para>
+            </para></listitem>
+            <listitem><para><para>
                     クリップボードにコピー
                 </para>
                 図はシステムのクリップボードにコピーでき,
@@ -90,8 +87,8 @@
                         <imagedata fileref="../images/editor_copy_clipboard.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
-            <listitem><para>
+            </para></listitem>
+            <listitem><para><para>
                     削除
                 </para>
                 選択したエンティティを削除.
@@ -106,8 +103,8 @@
                         <imagedata fileref="../images/editor_deleted.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
-            <listitem><para>
+            </para></listitem>
+            <listitem><para><para>
                     隠す, 見せる
                 </para>
                 選択したエンティティをユーザが隠し,全ての隠されたエンティティを
@@ -123,15 +120,15 @@
                         <imagedata fileref="../images/editor_hidden.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
-            <listitem><para>
+            </para></listitem>
+            <listitem><para><para>
                     アンドゥ/ リドゥ
                 </para>
                 エディタで行ったほぼ全ての動作をアンドゥ/ リドゥできます.
                 <para>
                     動作をアンドゥ/ リドゥするには 右クリック, "アンドゥ"/リドゥ.
                 </para>
-            </listitem>
+            </para></listitem>
             <listitem><para>
                     ラベル
                 </para>
@@ -167,7 +164,7 @@
           </imageobject> -->
                 </inlinemediaobject>
             </listitem>
-            <listitem><para>
+            <listitem><para><para>
                     消去
                 </para>
                 図を消去します.
@@ -182,14 +179,14 @@
                         <imagedata fileref="../images/editor_clean.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
-            <listitem><para>
+            </para></listitem>
+            <listitem><para><para>
                     GEDを開く
                 </para>
                 右クリックするだけで,ユーザは,
                 選択した/右クリックしたエンティティからプロパティを指定して
                 gedを開くことができます.
-            </listitem>
+            </para></listitem>
         </itemizedlist>
         <itemizedlist>
             <listitem>

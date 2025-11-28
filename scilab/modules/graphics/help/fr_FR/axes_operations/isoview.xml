@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="fr" xml:id="isoview">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="isoview">
     <refnamediv>
         <refname>isoview</refname>
         <refpurpose>Règle la vue isométrique des repères graphiques
@@ -38,17 +35,17 @@
         <variablelist>
             <varlistentry>
                 <term>"on" | "off" | &lt;none&gt;</term>
-                <listitem>
+                <listitem><para>
                     Active, désactive ou commute la vue isométrique pour les repères graphiques
                     considérés.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>idGraphics</term>
-                <listitem>
+                <listitem><para>
                     Vecteur d'identifiants graphiques. Tous les repères graphiques afférents sont
                     traités. Par défaut, le repère actif est traité.
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -75,19 +72,19 @@
             <literal>isoview(idGraphics,..)</literal> agit sur tous les repères graphiques
             impliqués dans le vecteur d'identifiants graphiques donné :
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     Si <varname>idGraphics(i)</varname> désigne une figure, tous ses repères
                     graphiques sont considérés.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     Si <varname>idGraphics(i)</varname> représente un repère graphique, il est
                     modifié comme tel.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     Si <varname>idGraphics(i)</varname> désigne un sous-composant d'un repère
                     (telle qu'une courbe polyline, un agrégat compound, etc), son repère graphique
                     parent est considéré.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <note>
@@ -120,13 +117,13 @@
                                     amélioré lorsque les étendues en X/Y/Z sont très différentes.</td>
                 </tr>
                 <tr>
-                    <th></th><td align="center">off</td>
+                    <th/><td align="center">off</td>
                             <td align="center">off</td>
                             <td>Echelles en X, Y, Z indépendantes. En 3D, les facteurs d'échelles
                                 X/Y/Z rendus en perspective sont similaires à ceux des données.</td>
                 </tr>
                 <tr>
-                    <th></th><td align="center">on</td>
+                    <th/><td align="center">on</td>
                              <td align="center">on</td>
                              <td>Les échelles graphiques sont fixées de sorte que le repère
                                  graphique apparaisse carré ou cubique.
@@ -274,8 +271,8 @@ xtitle("with frameflag=4")
                 <revnumber>6.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>Ajout des drapeaux "on", "off".</listitem>
-                        <listitem>Ajout des paramètres d'entrée &lt;none&gt; et idGraphics.</listitem>
+                        <listitem><para>Ajout des drapeaux "on", "off".</para></listitem>
+                        <listitem><para>Ajout des paramètres d'entrée &lt;none&gt; et idGraphics.</para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="interp1" xml:lang="ru">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="interp1" xml:lang="ru">
     <refnamediv>
         <refname>interp1</refname>
         <refpurpose>одномерная интерполяция в режиме nearest, linear или spline</refpurpose>
@@ -35,85 +32,85 @@
         <variablelist>
             <varlistentry>
                 <term>x</term>
-                <listitem>
+                <listitem><para>
                     вектор по меньшей мере из двух вещественных чисел: ось абсцисс известных узлов
                     интерполяции, без повторов. По умолчанию
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             если <varname>y</varname> является вектором: <literal>x=1:length(y)</literal>.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             если <varname>y</varname> является матрицей или гиперматрицей:
                             <literal>x=1:size(y,1)</literal>.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
-                <listitem>
+                <listitem><para>
                     вектор, матрица или гиперматрица вещественных или комплексных
                     чисел: значения в узлах интерполяции в соответствующих значениях
                     оси абсцисс <varname>x</varname>.
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             если <varname>y</varname> является вектором, то <varname>x</varname>
                             и <varname>y</varname> должны быть одной длины.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             если <varname>y</varname> является матрицей или гиперматрицей, то мы
                             должны иметь <literal>length(x)==size(y,1)</literal>. Каждый столбец
                             <varname>y</varname> тогда интерполирован в зависимости от тех же
                             значений оси абсцисс <varname>x</varname>, для указанного
                             <varname>xp</varname>.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>xp</term>
-                <listitem>
+                <listitem><para>
                     скаляр, вектор, матрица или гиперматрица десятичных чисел:
                     ось абсцисс точек, чьи значения <varname>yp</varname> должны быть
                     вычислены в соответствии с данными узлов интерполяции.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>yp</term>
-                <listitem>
+                <listitem><para>
                     вектор, матрица или гиперматрица чисел: интерполированные значения
                     <varname>y</varname> в указанном <varname>xp</varname>.
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             если <varname>y</varname> является вектором:
                             <varname>yp</varname> имеет размер <varname>xp</varname>.
                             <para/>
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             если <varname>y</varname> является матрицей или гиперматрицей:
                             <itemizedlist>
-                                <listitem>
+                                <listitem><para>
                                     если <varname>xp</varname> является скаляром или вектором:
                                     <literal>size(yp)</literal> равен
                                     <literal>[length(xp) size(y)(2:$)]</literal>
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     если <varname>xp</varname> является матрицей или
                                     гиперматрицей: <literal>size(yp)</literal> равен
                                     <literal>[size(xp) size(y)(2:$)]</literal>
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>method</term>
-                <listitem>
+                <listitem><para>
                     строковое значение, определяющее метод интерполяции. Возможными
                     значениями и обработкой являются:
                     <para/>
@@ -144,11 +141,11 @@
                         </tr>
                     </table>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>extrapolation</term>
-                <listitem>
+                <listitem><para>
                     строковое значение или число, определяющее элементы <literal>yp(j)</literal>
                     для значений <literal>xp(j)</literal> за пределами интервала
                     <literal>[x(1)=min(x),x($)=max(x)]</literal>. Мы полагаем здесь и далее,
@@ -188,7 +185,7 @@
                                 Тогда <literal>yp(i)=y(1)</literal> для каждого
                                 <literal>xp(i)&lt;x(1)</literal>, и
                                 <literal>yp(i)=y($)</literal> для каждого
-                                <literal>xp(i)>x($)</literal>.
+                                <literal>xp(i)&gt;x($)</literal>.
                             </td>
                         </tr>
                         <tr>
@@ -211,7 +208,7 @@
                             </td>
                         </tr>
                     </table>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -324,30 +321,30 @@ legend(['nearest','linear','spline','nodes'], "in_lower_left");
                 <revnumber>6.1.1</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Для комплексных значений <varname>y</varname>,
                             <literal>imag(y)</literal> более не игнорируется:
                             <literal>real(y)</literal> и <literal>imag(y)</literal>
                             части интерполируются раздельно.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Экстраполяция <literal>"periodic"</literal> добавлена для
                             линейной и сплайновой интерполяций.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Экстраполяция <literal>"edgevalue"</literal> добавлена для
                             всех интерполяций ближайшего соседа, линейной и сплайновой.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Экстраполяция <literal>"linear"</literal> добавлена для
                             сплайновой интерполяции.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Когда <varname>xp</varname> является гиперматрицей и
                             <literal>size(xp,1)==1</literal>, <literal>size(yp)</literal>
                             теперь всегда <literal>[size(xp) size(y)(2,$)</literal> вместо
                             <literal>[size(xp,2:$), size(y)(2,$)</literal>.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

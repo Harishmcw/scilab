@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="replot">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="replot">
     <refnamediv>
         <refname>replot</refname>
         <refpurpose>reframes with new boundaries the current or a given set of axes
@@ -168,7 +165,7 @@ ax.data_bounds              // initial bounds
 replot([%nan,-10,%nan,10])  // only Ymin and Ymax are changed
 ax.data_bounds              // updated bounds
      ]]></programlisting>
-        <para></para>
+        <para/>
         <programlisting role="example"><![CDATA[
 // Resizing Z bounds as well as X and Y ones in 3D view:
 clf
@@ -185,7 +182,7 @@ sleep(3000)
 replot([-5 0 -0.4 0 5 0.5])
 ax.data_bounds
      ]]></programlisting>
-        <para></para>
+        <para/>
         <programlisting role="example"><![CDATA[
 // Resizing several chosen axes together:
 clf
@@ -224,10 +221,10 @@ replot([-1 %nan 1.5 %nan], [ax1 ax2])
                 <revnumber>5.5.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>Extension to 3D
-                        </listitem>
-                        <listitem>axesHandles vectorized
-                        </listitem>
+                        <listitem><para>Extension to 3D
+                        </para></listitem>
+                        <listitem><para>axesHandles vectorized
+                        </para></listitem>
                         <listitem>
                             <literal>%nan</literal> can be used to keep a bound as is.
                         </listitem>
@@ -238,20 +235,20 @@ replot([-1 %nan 1.5 %nan], [ax1 ax2])
                 <revnumber>6.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Handles of frame uicontrols having Axes children are
                             now accepted.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             %inf can now be used to set a bound to the position
                             of most marginal contents.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             replot() as replot([%inf %inf %inf %inf]) is added.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Option tight_limits added.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

@@ -15,10 +15,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org"  xml:id="plot2d" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="plot2d" xml:lang="en">
     <refnamediv>
         <refname>plot2d</refname>
         <refpurpose>2D plot</refpurpose>
@@ -44,19 +41,19 @@
         <variablelist>
             <varlistentry>
                 <term>x</term>
-                <listitem>
+                <listitem><para>
                     a real matrix or vector of abscissae. If omitted, abscissae are assumed to
                     be  <literal>1:n</literal> for all curves, where <literal>n</literal> is the
                     number of points in curves, as given by <varname>y</varname>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
-                <listitem>
+                <listitem><para>
                     real matrix or vector: Ordinates
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>key1=value1, key2=value2, ...</term>
@@ -95,18 +92,18 @@
                         It is a vector of decimal integers with one element per curve:
                     </para>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             if <literal>style(i)</literal> is strictly positive, the
                             curve is drawn as plain line and <literal>style(i)</literal>
                             defines the index of the color used to draw the curve
                             (see <link linkend="getcolor">getcolor</link>).
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             if <literal>style(i)</literal> is negative or zero, the
                             given curve points are drawn using marks. Then
                             <literal>abs(style(i))</literal> is the mark's id.
                             <para/>
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para>
                         Note that all curves properties -- like also their color,
@@ -117,7 +114,7 @@
             </varlistentry>
             <varlistentry>
                 <term>strf</term>
-                <listitem>
+                <listitem><para>
                     3-character-long string <literal>"abc"</literal> specifying all
                     together if legends must be displayed, and the values of
                     <varname>frameflag</varname> and <varname>axesflag</varname>.
@@ -154,7 +151,7 @@
                         </tr>
                     </table>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>leg</term>
@@ -223,11 +220,11 @@
                 <table border="1" cellpadding="2">
                     <tr><th>frameflag</th><th>axes bounds</th>      <th>other actions</th></tr>
                     <tr align="center">
-                        <th>0</th>        <td>unchanged</td>        <td></td></tr>
+                        <th>0</th>        <td>unchanged</td>        <td/></tr>
                     <tr align="center">
-                        <th>1</th>        <td>from rect</td>        <td></td></tr>
+                        <th>1</th>        <td>from rect</td>        <td/></tr>
                     <tr align="center">
-                        <th>2</th>        <td>from input x,y</td>   <td></td></tr>
+                        <th>2</th>        <td>from input x,y</td>   <td/></tr>
                     <tr align="center">
                         <th>3</th>        <td>from rect</td>        <td>isometric axes</td></tr>
                     <tr align="center">
@@ -270,19 +267,19 @@
         <table border="1" cellpadding="2">
             <tr><th>axesFlag</th><th>.box</th><th>.axes_visible</th><th>axes position</th><th>comments</th></tr>
             <tr align="center">
-                <th>0</th><td>"off"</td><td>["off" "off"]</td><td></td>     <td>Naked plot</td></tr>
+                <th>0</th><td>"off"</td><td>["off" "off"]</td><td/>     <td>Naked plot</td></tr>
             <tr align="center">
-                <th>1</th><td>"on"</td> <td>["on" "on"]</td>  <td></td>     <td></td></tr>
+                <th>1</th><td>"on"</td> <td>["on" "on"]</td>  <td/>     <td/></tr>
             <tr align="center">
-                <th>2</th><td>"on"</td> <td>["off" "off"]</td><td></td>     <td>Naked box</td></tr>
+                <th>2</th><td>"on"</td> <td>["off" "off"]</td><td/>     <td>Naked box</td></tr>
             <tr align="center">
-                <th>3</th><td>"off"</td><td>["on" "on"]</td>  <td>y_location="right"</td><td></td></tr>
+                <th>3</th><td>"off"</td><td>["on" "on"]</td>  <td>y_location="right"</td><td/></tr>
             <tr align="center">
-                <th>4</th><td>"off"</td><td>["on" "on"]</td>  <td>crossed @ middle</td><td></td></tr>
+                <th>4</th><td>"off"</td><td>["on" "on"]</td>  <td>crossed @ middle</td><td/></tr>
             <tr align="center">
-                <th>5</th><td>"on"</td> <td>["on" "on"]</td>  <td>crossed @ middle</td><td></td></tr>
+                <th>5</th><td>"on"</td> <td>["on" "on"]</td>  <td>crossed @ middle</td><td/></tr>
             <tr align="center">
-                <th>9</th><td>"off"</td><td>["on" "on"]</td>  <td></td>     <td>(default setting)</td></tr>
+                <th>9</th><td>"off"</td><td>["on" "on"]</td>  <td/>     <td>(default setting)</td></tr>
         </table>
                 </listitem>
             </varlistentry>

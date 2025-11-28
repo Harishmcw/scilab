@@ -122,9 +122,9 @@
                             <literal>select</literal> est maintenant protégé. Les affectations telles que
                             <literal>select=1</literal> ne sont plus possibles.
                         </listitem>
-                        <listitem>
+                        <listitem><para>
                             Le nombre de caractères constituant le corps d'une instruction conditionnelle (<literal>if</literal>, <literal>while</literal>, <literal>for</literal>, ou <literal>select/case</literal>) n'est plus limité à 16k.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>
@@ -132,9 +132,9 @@
                 <revnumber>2024.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Ajout du case groupé représenté par une cell <literal>case {2 3}</literal> pour correspondre à 2 ou 3.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

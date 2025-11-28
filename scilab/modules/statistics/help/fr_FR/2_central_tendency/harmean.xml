@@ -45,14 +45,14 @@
                     Il peut être
                     </para>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             un caractère <literal>"*"</literal> (default), <literal>"r"</literal>,
                           <literal>"c"</literal> or <literal>"m"</literal>. "m" est équivalent à 
-                          <literal>find(size(x)>1,1)</literal>.
-                        </listitem>
-                        <listitem>
+                          <literal>find(size(x)&gt;1,1)</literal>.
+                        </para></listitem>
+                        <listitem><para>
                             un entier positif. 1 est équivalent à "r" et 2 est équivalent à "c".
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
                 </listitem>

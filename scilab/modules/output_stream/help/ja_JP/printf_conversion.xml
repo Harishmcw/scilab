@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="printf_conversion" xml:lang="ja">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="printf_conversion" xml:lang="ja">
     <refnamediv>
         <refname>printf_conversion</refname>
         <refpurpose>mprintf, msprintf, mfprintf 変換仕様</refpurpose>
@@ -143,7 +140,7 @@
                 <literal>s</literal>変換において文字列から出力される
                 最大文字数
             </listitem>
-            <listitem>
+            <listitem><para>
                 適用される変換の種類を示す文字:
                 <table>
                     <tr>
@@ -252,17 +249,17 @@
                             the format %[\-]<literal>ddd.ddd</literal>.
                             小数点以下の桁数は,精度指定子に等しくなります.
                             <itemizedlist>
-                                <listitem>
+                                <listitem><para>
                                     精度が指定されない場合, 6桁が出力されます.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     精度がゼロの場合, 小数点は表示されず,
                                     システムは<literal>value</literal>に最も近い整数に丸めた数を
                                     出力します.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     小数点が出力される場合,最低でも1桁がその前に出力されます.
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
                         </td>
                     </tr>
@@ -273,12 +270,12 @@
                             form %[\-]<literal>d.ddde</literal>+/\-<literal>dd</literal>.
                             小数点の前に1桁があり,小数点の後の桁数は精度指定子に等しくなります.
                             <itemizedlist>
-                                <listitem>
+                                <listitem><para>
                                     精度が指定されない場合, 6桁が出力されます.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     精度がゼロの場合, 小数点は表示されません.
-                                </listitem>
+                                </para></listitem>
                                 <listitem>
                                     <literal>E</literal> 変換文字の場合,
                                     指数の前の e の代わりに E を付けた数値を出力します.
@@ -306,7 +303,7 @@
                         </td>
                     </tr>
                 </table>
-            </listitem>
+            </para></listitem>
         </itemizedlist>
         </para>
         <para>

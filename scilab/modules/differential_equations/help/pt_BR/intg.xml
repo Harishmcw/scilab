@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="intg" xml:lang="pt">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="intg" xml:lang="pt">
     <refnamediv>
         <refname>intg</refname>
         <refpurpose>integral definida</refpurpose>
@@ -36,45 +33,45 @@
         <variablelist>
             <varlistentry>
                 <term>a, b</term>
-                <listitem>
+                <listitem><para>
                     Números reais finitos: limites da integral.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>f</term>
-                <listitem>
+                <listitem><para>
                     função externa (função, lista ou string)
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>atol</term>
-                <listitem>
+                <listitem><para>
                     Número real: erro absoluto requerido no resultado. Valor padrão: 1.d-13.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rtol</term>
-                <listitem>
+                <listitem><para>
                     Número real: erro relativo requerido no resultado. Valor padrão: 1.d-8.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>err</term>
-                <listitem>
+                <listitem><para>
                     erro absoluto estimado no resultado
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>ierr</term>
-                <listitem>
+                <listitem><para>
                       error flag number (= 0 if no error occurred).
                       <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -148,14 +145,14 @@
             y = zeros(1,221); y(1) = 3; y(96) = 1;
             subplot(1,2,1)
             plot(x, y, "r");
-            title(_("Unsampled Spike => missed by intg()"), "fontsize",3);
+            title(_("Unsampled Spike =&gt; missed by intg()"), "fontsize",3);
             xlabel(_("Indices of integration points, as seen by intg()"))
 
             x = 0:21;
             y = zeros(1,22); y(1) = 3; y(10) = 1;
             subplot(1,2,2)
             plot(x, y, "r");
-            title(_("Sampled spike => detected by intg()"), "fontsize",3);
+            title(_("Sampled spike =&gt; detected by intg()"), "fontsize",3);
             xlabel(_("Indices of integration points, as seen by intg()"))
 
             gcf().axes_size = [700 350];

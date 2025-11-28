@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook"  xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="hallchart">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="hallchart">
     <refnamediv>
         <refname>hallchart</refname>
         <refpurpose>Draws a Hall chart</refpurpose>
@@ -34,50 +31,50 @@
         <variablelist>
             <varlistentry>
                 <term>modules</term>
-                <listitem>
+                <listitem><para>
                     vector of real numbers: modules (in dB). Default values are computed
                     according to the data bounds, whose default are [-4,3] for the Real axis
                     and [-3 3] for the Imaginary one.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>args</term>
-                <listitem>
+                <listitem><para>
                     vector of real numbers: phases (in degree). Default values:
                     <para/>
                     <literal>[-90 -60 -40 -30 -25 -20 -15 -12 12 15 20 25 30 40 60 90]°</literal>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>colors</term>
-                <listitem>
+                <listitem><para>
                     vector of 1 or 2 components specifying the colors of the isogain and isophase
                     sets of curves. To choose the color for only one grid, set the other one to ""
                     or 0. If a single color is provided, it is used for both gains and phases.
                     <varname>colors</varname> may be specified either
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             by indices in the color map.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             named colors among the <link linkend="color_list">predefined ones</link>.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             "#RRGGBB" hexadecimal case-insensitive strings starting with "#",
                             like "#FA7B35".
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             A 1x3 or 2x3 matrix of [r g b] intensities such that 0 &lt;= r,g,b &lt;= 1.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>sh</term>
-                <listitem>
+                <listitem><para>
                     Structure with 4 fields:
                     <itemizedlist>
                         <listitem>
@@ -102,7 +99,7 @@
                         </listitem>
                     </itemizedlist>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -250,16 +247,16 @@ set(Leg,"legend_location","by_coordinates","position",[0.15 0.4]);
                 <revnumber>6.1.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             The default values for the modules are computed according to the data bounds.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             The frames colors can be specified by their Scilab name or
                             their "#RRGGBB" hexadecimal code. "" or 0 can be used as partial default.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Output argument <literal>sh</literal> added.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

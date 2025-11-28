@@ -13,9 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="ja" xml:id="setfield">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ja" xml:id="setfield">
     <refnamediv>
         <refname>setfield</refname>
         <refpurpose>mlist, tlist, またはlistの要素の値を変更する</refpurpose>
@@ -37,26 +35,26 @@
             </varlistentry>
             <varlistentry>
                 <term>a</term>
-                <listitem>
+                <listitem><para>
                     変更するコンポーネントのアドレス. 文字列として指定されたフィールド名,
                     または正の整数として指定されたインデックスのいずれかになります.
                     詳細については, <link linkend="insertion">insertion</link>をご覧ください.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>v</term>
-                <listitem>
+                <listitem><para>
                     任意のScilabオブジェクト：割り当てる値
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>uL</term>
-                <listitem>
+                <listitem><para>
                     更新されたリスト
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -159,12 +157,12 @@ Function not defined for given argument type(s),
                 <revnumber>6.0.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             The updated list is now returned, instead of being changed "in place".
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             setfield() can no longer be used for cells arrays.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

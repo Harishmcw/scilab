@@ -55,13 +55,13 @@
             The compilation of sources in <literal>sci_gateway</literal> directory follows this convention and priority order:
         </para>
         <itemizedlist>
-            <listitem>
+            <listitem><para>
                 looks for a <varname>toolbox_path</varname><literal>/sci_gateway/builder*.sce</literal> script, if found, executes it;
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 otherwise, looks for a <literal>builder</literal> script in each subdirectory of <literal>sci_gateway/</literal> and executes them;
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 for <literal>c</literal> subdirectory, if no <literal>builder</literal> script is found, a default compilation process is done:
                 <para>
                     <informaltable border="1">
@@ -71,24 +71,24 @@
                             </th>
                             <td>
                                 <itemizedlist>
-                                    <listitem>
+                                    <listitem><para>
                                         compilation is done for all <literal>sci_*.c</literal> files;
-                                    </listitem>
-                                    <listitem>
+                                    </para></listitem>
+                                    <listitem><para>
                                         headers for user (non-gateway code) must be present in the <varname>toolbox_path</varname><literal>/src/c/</literal> directory;
-                                    </listitem>
-                                    <listitem>
+                                    </para></listitem>
+                                    <listitem><para>
                                         scilab function names will be th name of the file (without the <literal>sci_</literal> prefix and <literal>.c</literal> extension);
-                                    </listitem>
-                                    <listitem>
+                                    </para></listitem>
+                                    <listitem><para>
                                         only the <link linkend="api_scilab">Scilab 6 API</link> is supported with this automated process.
-                                    </listitem>
+                                    </para></listitem>
                                 </itemizedlist>
                             </td>
                         </tr>
                     </informaltable>
                 </para>
-            </listitem>
+            </para></listitem>
         </itemizedlist>
         <para>
             The function exits silently if the <literal>sci_gateway</literal> directory is absent.

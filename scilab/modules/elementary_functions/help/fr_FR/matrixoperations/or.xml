@@ -65,14 +65,14 @@
                         sans option <varname>"r", "c", n</varname>.
                         <varname>b</varname> vaut alors
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 %F, si tous les éléments de <varname>A</varname>
                                 sont %F ou nuls.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 %T, sinon : au moins un des éléments de <varname>A</varname>
                                 est %T ou non nul.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
@@ -95,15 +95,15 @@
                         entre <emphasis>tous</emphasis> les éléments de
                         <varname>A</varname>. Sinon :
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 n = 1 | "r" : <function>or()</function> est
                                 appliqué entre les lignes de <varname>A</varname>.
                                 Si <varname>A</varname> est une matrice,
                                 <varname>b</varname> est alors une
                                 ligne, avec
                                 <literal>b(j) = or(A(:,j))</literal>
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 n = 2 | "c" :
                                 <function>or()</function> est appliqué entre les
                                 colonnes de <varname>A</varname>.
@@ -111,9 +111,9 @@
                                 <varname>b</varname> est alors une
                                 <emphasis role="bold">c</emphasis>olonne, avec
                                 <literal>b(i) = or(A(i,:))</literal>.
-                            </listitem>
-                            <listitem>
-                                n > 2 : Si <varname>A</varname> est une hypermatrice
+                            </para></listitem>
+                            <listitem><para>
+                                n &gt; 2 : Si <varname>A</varname> est une hypermatrice
                                 <function>or()</function> est appliqué selon
                                 sa n<superscript>ème</superscript> dimension.
                                 <para>
@@ -123,7 +123,7 @@
                                     de tailles <literal>size(A)([1 2])</literal>, avec
                                     <literal>b(i,j) = or(A(i,j,:))</literal>.
                                 </para>
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

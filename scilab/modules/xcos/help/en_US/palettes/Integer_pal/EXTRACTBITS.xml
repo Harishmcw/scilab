@@ -23,10 +23,7 @@
  * See the file ./license.txt
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-        xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-        xmln.mml="http://www.w3.org/1998/Math/MathML" xml:id="EXTRACTBITS" xml:lang="en_US">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xmln.mml="http://www.w3.org/1998/Math/MathML" xml:id="EXTRACTBITS" xml:lang="en_US">
     <refnamediv>
         <refname>EXTRACTBITS</refname>
         <refpurpose>Bits Extraction</refpurpose>
@@ -505,105 +502,105 @@
     <refsection id="Computationalfunction_EXTRACTBITS">
         <title>Computational function</title>
         <itemizedlist>
-            <listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_32_UH0.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_32_UH1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_u32_UH1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_32_LH.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_32_MSB0.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_32_MSB1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_u32_MSB1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_32_LSB.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_32_RB0.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_32_RB1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_u32_RB1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_16_UH0.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_16_UH1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_u16_UH1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_16_LH.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_16_MSB0.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_16_MSB1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_u16_MSB1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_16_LSB.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_16_RB0.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_16_RB1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_u16_RB1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_8_UH0.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_8_UH1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_u8_UH1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_8_LH.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_8_MSB0.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_8_MSB1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_u8_MSB1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_8_LSB.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_8_RB0.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_8_RB1.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                  SCI/modules/scicos_blocks/src/c/extract_bit_u8_RB1.c
-            </listitem>
+            </para></listitem>
         </itemizedlist>
     </refsection>
     <refsection role="see also" xml:id="Seealso_EXTRACTBITS">

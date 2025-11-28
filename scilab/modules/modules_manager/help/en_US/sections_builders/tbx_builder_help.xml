@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="tbx_builder_help" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="tbx_builder_help" xml:lang="en">
     <refnamediv>
         <refname>tbx_builder_help</refname>
         <refpurpose>
@@ -38,15 +35,15 @@
         <variablelist>
             <varlistentry>
                 <term>toolbox_path</term>
-                <listitem>
+                <listitem><para>
                   Root directory of toolbox sources ; builder_help.sce script will be
                   searched in the help subdirectory of this directory.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>languages</term>
-                <listitem>
+                <listitem><para>
                     Vector of strings like <literal>"en_US"</literal>, specifying the subset of the
                     languages for which help pages must be built.
                     <para/>
@@ -54,7 +51,7 @@
                     can be used. They are automatically expanded into
                     <literal>"en_US", "fr_FR", "pt_BR", "ja_JP", "ru_RU"</literal>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -73,18 +70,18 @@
             subdirectory. If <literal>~/help</literal> is found, <literal>tbx_builder_help(…)</literal>
             looks for a script whose name starts by <literal>builder</literal>.
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     If a file <literal>~/help/builder*</literal> is found,
                     <literal>tbx_builder_help(…)</literal> executes it, and then returns.
                     In this case, the <varname>languages</varname> option is ignored.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     Otherwise: <literal>tbx_builder_help(…)</literal> generates the help pages
                     from all <literal>la_LA</literal> subdirectories, where <literal>la_LA</literal>
                     specifies the language and country according to ISO 15897.
                     If the <varname>languages</varname> option is used, pages are generated only
                     for existing and selected languages.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>

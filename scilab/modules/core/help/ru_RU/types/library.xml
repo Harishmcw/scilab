@@ -13,9 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="library">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="library">
     <refnamediv>
         <refname>library</refname>
         <refpurpose>тип данных библиотеки</refpurpose>
@@ -30,28 +28,28 @@
         <para>
             Такая библиотека сделана из директории, содержащей
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     редактируемый XML-файл, который всегда называется <literal>lib</literal>.
                     Этот файл содержит
                     <orderedlist>
-                        <listitem>
+                        <listitem><para>
                             имя библиотеки;
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             список имён публичных функций, принадлежащих библиотеке.
-                        </listitem>
+                        </para></listitem>
                     </orderedlist>
                     Этот файл сгенерирован с помощью <literal>genlib(..)</literal>.
                     Его нельзя сделать вручную.
                     <para/>
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     набор двоичных файлов с расширением <literal>.bin</literal>,
                     чьи основные имена являются именами функций возможно зарегистрированных
                     в файле <literal>lib</literal>,
                     <para/>
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     и возможно -- но это необязательно для загрузки и использования
                     библиотеки --, <literal>.sci</literal>-файлы исходников, написанные
                     на языке Scilab, чья компиляция с помощью <code>genlib(..)</code>
@@ -64,7 +62,7 @@
                         и откроет пустой файл с нуля.
                     </warning>
                     <para/>
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>
@@ -79,12 +77,12 @@
             <literal>type(libname)</literal> равен 14. Её <literal>typeof(libname)</literal>
             соответствует <literal>"library"</literal>. Этот дескриптор библиотеки содержит
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     путь к корневой директории библиотеки;
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     список имён публичных функций, принадлежащих библиотеке.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>
@@ -93,7 +91,7 @@
         </para>
         <para>
             Пример: <literal>interpolationlib</literal> является родной библиотекой Scilab:
-            <screen>
+            <screen><![CDATA[
 --> interpolationlib
  interpolationlib  =
 
@@ -125,7 +123,7 @@ interp1  mesh2d  interpln  smooth
 
  libpath  =
   "SCI\modules\interpolation\macros\"
-</screen>
+]]></screen>
         </para>
         <para>
             <emphasis role="bold">Автозагрузка при первом вызове функции</emphasis>:
@@ -134,20 +132,20 @@ interp1  mesh2d  interpln  smooth
             Если имя функции -- скажем, <literal>foo()</literal> -- принадлежащей
             библиотеке, вызвана в сессии, то Scilab делает следующее:
             <orderedlist>
-                <listitem>
+                <listitem><para>
                     Является ли <literal>foo</literal> именем встроенной функции?
                     Если так, то эта встроенная функция вызывается. В противном
                     случае,
                     <para/>
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     Является ли <literal>foo</literal> именем локальной переменной,
                     возможно требуемой <literal>foo()</literal> (предполагая, что
                     она уже была вызвана)? Если так, то используется эта переменная.
                     В противном случае,
                     <para/>
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     Сканируются все загруженные библиотеки -- в обратном алфавитному порядку имён
                     библиотек -- для поиска <literal>foo()</literal>. Первая найденная
                     "загружается" из её <literal>.bin</literal>-файла и, наконец, вызывается.
@@ -155,7 +153,7 @@ interp1  mesh2d  interpln  smooth
                     который будет успешным, пока дескриптор <literal>foo</literal> не
                     будет удалён по ходу дела.
                     <para/>
-                </listitem>
+                </para></listitem>
             </orderedlist>
         </para>
         <para>
@@ -304,19 +302,19 @@ blanks(3)        // следующий вызов по умолчанию string
                 <revnumber>6.0.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Библиотека теперь содержать только функции, а не переменные
                             любого типа.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Файл lib теперь является редактируемым XML-файлом, а не бинарным.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Если файл исходного кода foo.sci содержит несколько последовательных
                             блоков function/endfunction, то только определённая foo() теперь
                             записывается в библиотеку. Остальные определённые функции теперь
                             являются приватными и известными только из foo().
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

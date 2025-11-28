@@ -30,13 +30,13 @@
         <variablelist>
             <varlistentry>
                 <term>milliseconds</term>
-                <listitem>duration of the sleep, in milliseconds (decimal number)
-                </listitem>
+                <listitem><para>duration of the sleep, in milliseconds (decimal number)
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>seconds</term>
-                <listitem>duration of the sleep, in seconds (decimal number)
-                </listitem>
+                <listitem><para>duration of the sleep, in seconds (decimal number)
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -49,30 +49,30 @@
                 <variablelist>
                     <varlistentry>
                         <term>Console:</term>
-                        <listitem> input and output in console are suspended.
+                        <listitem><para> input and output in console are suspended.
                             <warning>The CTRL-C interruption is caught but performed only at
                                 the end of the sleep.
                             </warning>
-                        </listitem>
+                        </para></listitem>
                     </varlistentry>
                     <varlistentry>
                         <term>Scripts and functions:</term>
-                        <listitem>
+                        <listitem><para>
                             When <function>sleep(..)</function>
                             is called inside a script or a function, Scilab waits for the
                             given duration before processing the next instruction.
                             CTRL-C in the console is caught but performed only at the end of
                             the sleep.
-                        </listitem>
+                        </para></listitem>
                     </varlistentry>
                     <varlistentry>
                         <term>callbacks:</term>
-                        <listitem> .. are actions triggered by interactions
+                        <listitem><para> .. are actions triggered by interactions
                             with menus and with <literal>uicontrol</literal> interactive
                             graphical components. During the sleep(..), these interactions
                             are caught, and related instructions are buffered.
                             Buffered actions are all performed after sleep()'s end.
-                        </listitem>
+                        </para></listitem>
                     </varlistentry>
                     <varlistentry>
                         <term>Graphics interactions:</term>
@@ -149,16 +149,15 @@ sleep(30, "s")
                 <revnumber>6.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             The fractional part of <varname>milliseconds</varname>
                             is now accepted and processed.
-                        </listitem>
-                        <listitem>Syntax sleep(seconds, "s") added.
-                        </listitem>
+                        </para></listitem>
+                        <listitem><para>Syntax sleep(seconds, "s") added.
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>
         </revhistory>
     </refsection>
 </refentry>
-

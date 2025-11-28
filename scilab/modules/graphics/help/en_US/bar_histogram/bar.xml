@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="bar">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="bar">
     <refnamediv>
         <refname>bar</refname>
         <refpurpose>bar histogram</refpurpose>
@@ -47,12 +44,12 @@
                         scalar, vector of size N, or matrix N*M of real numbers or encoded integers,
                       with
                       <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                           N : number of groups (each group of bars gathered on/around an x position)
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                           M : number of categories in each group
-                        </listitem>
+                        </para></listitem>
                       </itemizedlist>
                     </para>
                 </listitem>
@@ -62,12 +59,12 @@
                 <listitem>
                     <para>a real scalar or a vector of size N. By default,
                       <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                           If <varname>y</varname> is a vector: <literal>x=1:length(y)</literal>
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                           If <varname>y</varname> is a matrix: <literal>x=1:size(y,"r")</literal>
-                        </listitem>
+                        </para></listitem>
                       </itemizedlist>
                     </para>
                 </listitem>
@@ -238,16 +235,16 @@ bar(x,y,0.2,'green');
                 <revnumber>6.0.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                      <listitem>
+                      <listitem><para>
                         A vector of M colors can now be provided, one for each category.
-                      </listitem>
-                      <listitem>
+                      </para></listitem>
+                      <listitem><para>
                         Available colors are no longer restricted to the 10 major colors. All the
                         predefined colors names can now be used.
-                      </listitem>
-                      <listitem>
+                      </para></listitem>
+                      <listitem><para>
                         Colors can now be specified also by their "#RRGGBB" hexadecimal codes.
-                      </listitem>
+                      </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>
@@ -258,9 +255,9 @@ bar(x,y,0.2,'green');
                       <listitem>
                         <literal>bar(a, b, ...)</literal> where a and b are scalars is interpreted as <literal>bar(x, y, ...)</literal> and no more as <literal>bar(y, width, ...)</literal>.
                       </listitem>
-                        <listitem>
+                        <listitem><para>
                             Function returns the created handle(s).
-                        </listitem>
+                        </para></listitem>
                       </itemizedlist>
                 </revdescription>
             </revision>

@@ -96,9 +96,9 @@ datenum(Years,Months,Days,Hours,Minutes,Seconds)
                 <revnumber>2024.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Values out of <literal>1:12</literal> for <literal>M</literal> (month) and out of <literal>1:31</literal> for <literal>D</literal> (day) are now managed.
-                        </listitem>
+                        </para></listitem>
                         <listitem>
                             <literal>datenum()</literal> contains milliseconds information.
                         </listitem>

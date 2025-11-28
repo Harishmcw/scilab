@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <!--
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  * Copyright (C) 2008 - INRIA
@@ -14,7 +13,6 @@
  * along with this program.
  *
  -->
-
 <refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="size" xml:lang="ja">
 
     <refnamediv>
@@ -165,27 +163,27 @@
 
                         </listitem>
 
-                        <listitem>
+                        <listitem><para>
 
                             構文 <literal>n = size(x, sel)</literal> を取得する次元を指定するために使用できます:
 
 
 
-                            <itemizedlist mark="dash"><listitem>
+                            <itemizedlist mark="dash"><listitem><para>
 
                                     行数を取得するには,
 
                                     <literal>sel</literal> に 1または <literal>'r'</literal> を指定してください.
 
-                                </listitem>
+                                </para></listitem>
 
-                                <listitem>
+                                <listitem><para>
 
                                     列数を取得するには,
 
                                     <literal>sel</literal> に2 または<literal>'c'</literal>を指定してください.
 
-                                </listitem>
+                                </para></listitem>
 
                                 <listitem>
 
@@ -201,13 +199,13 @@
 
                                 </listitem>
 
-                                <listitem>
+                                <listitem><para>
 
                                     次元の積を得るには,
 
                                     <literal>sel</literal> に<literal>'*'</literal> を指定してください.
 
-                                </listitem>
+                                </para></listitem>
 
                             </itemizedlist>
 
@@ -215,7 +213,7 @@
 
 
 
-                        </listitem>
+                        </para></listitem>
 
                     </itemizedlist>
 
@@ -279,7 +277,7 @@
 
         <title>例</title>
 
-        <programlisting role="example">
+        <programlisting role="example"><![CDATA[
 
             [n, m] = size(rand(3, 2))
 
@@ -309,7 +307,7 @@
 
             nm = size(rand(3, 2), "*")
 
-        </programlisting>
+        ]]></programlisting>
 
     </refsection>
 
@@ -342,4 +340,3 @@
     </refsection>
 
 </refentry>
-

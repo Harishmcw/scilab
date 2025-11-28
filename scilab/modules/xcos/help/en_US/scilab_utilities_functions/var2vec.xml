@@ -36,17 +36,17 @@
         <variablelist>
             <varlistentry>
                 <term>var</term>
-                <listitem>
+                <listitem><para>
                     Can be a Double, Integer, Boolean, String or List <link linkend="typeof">Scilab object</link>.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>vec</term>
-                <listitem>
+                <listitem><para>
                     A vector of real numbers.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

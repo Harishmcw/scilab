@@ -64,13 +64,13 @@
                         is used without any option <varname>"r", "c", n</varname>.
                         It is set to
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 %F, if all <varname>A</varname>'s components are %F or zero.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 %T, otherwise (at least one <varname>A</varname>'s
                                 component is %T or non-zero).
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
@@ -90,23 +90,23 @@
                         By default, <function>or()</function> is applied between
                         all <varname>A</varname>'s elements. Otherwise:
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 n = 1 | "r" : <function>or()</function> is
                                 applied row-wise. If <varname>A</varname>
                                 is a matrix, the result <varname>b</varname> is a
                                 <emphasis role="bold">r</emphasis>ow, with
                                 <literal>b(j) = or(A(:,j))</literal>
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 n = 2 | "c" :
                                 <function>or()</function> is applied column-wise.
                                 If <varname>A</varname>
                                 is a matrix, the result <varname>b</varname> is a
                                 <emphasis role="bold">c</emphasis>olumn, with
                                 <literal>b(i) = or(A(i,:))</literal>
-                            </listitem>
-                            <listitem>
-                                n > 2 : If <varname>A</varname> is an
+                            </para></listitem>
+                            <listitem><para>
+                                n &gt; 2 : If <varname>A</varname> is an
                                 hypermatrix with at least <varname>n</varname>
                                 dimensions, <function>or()</function> is applied
                                 accross the n<superscript>th</superscript> dimension.
@@ -117,7 +117,7 @@
                                     size(A)([1 2]), with <literal>b(i,j) = or(A(i,j,:))
                                     </literal>
                                 </para>
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

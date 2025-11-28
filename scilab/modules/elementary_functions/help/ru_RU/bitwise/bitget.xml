@@ -15,11 +15,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml"
-        xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-        xmlns:scilab="http://www.scilab.org"
-        xml:id="bitget" xml:lang="ru">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="bitget" xml:lang="ru">
     <refnamediv>
         <refname>bitget</refname>
         <refpurpose>Извлекает из целых чисел биты по указанным индексам</refpurpose>
@@ -35,15 +31,15 @@
         <variablelist>
             <varlistentry>
                 <term>x</term>
-                <listitem>
+                <listitem><para>
                     Скаляр, вектор, матрица или гиперматрица положительных десятичных или
                     кодированных целых чисел.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>pos</term>
-                <listitem>
+                <listitem><para>
                     Скаляр, вектор, матрица или гиперматрица десятичных или кодированных целых чисел в
                     <literal>[1, bitmax]</literal>, где <literal>bitmax</literal> - это максимальный
                     индекс битов для типа переменной <varname>x</varname>: индексы битов, которые
@@ -54,10 +50,10 @@
                 <tr align="center"><td>int16 </td><td>15</td><td>  </td><td>uint16</td><td>16</td></tr>
                 <tr align="center"><td>int32 </td><td>31</td><td>  </td><td>uint32</td><td>32</td></tr>
                 <tr align="center"><td>int64 </td><td>63</td><td>  </td><td>uint64</td><td>64</td></tr>
-                <tr align="center"><td>десятичное число</td><td>1024</td><td>  </td><td></td><td></td></tr>
+                <tr align="center"><td>десятичное число</td><td>1024</td><td>  </td><td/><td/></tr>
             </table>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
@@ -284,24 +280,24 @@ bitget(x, [5 8 12 39])
                 <revnumber>6.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Теперь принимаются положительные знаковые целые числа.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Теперь принимаются 64-битные кодированные целые числа.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Теперь для десятичных целых чисел можно получать биты с индексами в
                             диапазоне [53, 1024].
-                        </listitem>
-                        <listitem>
-                            Для десятичных целых чисел > 2<superscript>52</superscript> опрос битов
+                        </para></listitem>
+                        <listitem><para>
+                            Для десятичных целых чисел &gt; 2<superscript>52</superscript> опрос битов
                           менее относительной точности <literal>%eps</literal> теперь возвращает
                           <literal>NaN</literal> вместо 0.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Теперь можно получить несколько битов от каждого элемента входного массива.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

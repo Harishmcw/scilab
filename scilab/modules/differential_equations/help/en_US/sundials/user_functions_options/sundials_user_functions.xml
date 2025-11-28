@@ -8,7 +8,7 @@
 * along with this program.
 *
 -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="sundials_user_functions" xml:lang="en" xmlns:m="http://www.w3.org/1998/Math/MathML">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xmlns:m="http://www.w3.org/1998/Math/MathML" xml:id="sundials_user_functions" xml:lang="en">
     <refnamediv>
         <refname>User functions</refname>
         <refpurpose>Coding user functions used by SUNDIALS solvers</refpurpose>
@@ -38,12 +38,12 @@
         </para>
         <para>
             <itemizedlist>
-              <listitem>NVector API: <ulink url="https://sundials.readthedocs.io/en/latest/nvectors/NVector_API_link.html">https://sundials.readthedocs.io/en/latest/nvectors/NVector_API_link.html</ulink></listitem>
-              <listitem>NVECTOR_SERIAL module: <ulink url="https://sundials.readthedocs.io/en/latest/nvectors/NVector_links.html">https://sundials.readthedocs.io/en/latest/nvectors/NVector_links.html</ulink></listitem>
-              <listitem>SUNMatrix API: <ulink url="https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_API_link.html">https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_API_link.html</ulink></listitem>
-              <listitem>SUNMATRIX_DENSE module: <ulink url="https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#">https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#</ulink></listitem>
-              <listitem>SUNMATRIX_BAND module: <ulink url="https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#the-sunmatrix-band-module">https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#the-sunmatrix-band-module</ulink></listitem>
-              <listitem>SUNMATRIX_SPARSE module: <ulink url="https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#the-sunmatrix-sparse-module">https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#the-sunmatrix-sparse-module</ulink></listitem>
+              <listitem><para>NVector API: <ulink url="https://sundials.readthedocs.io/en/latest/nvectors/NVector_API_link.html">https://sundials.readthedocs.io/en/latest/nvectors/NVector_API_link.html</ulink></para></listitem>
+              <listitem><para>NVECTOR_SERIAL module: <ulink url="https://sundials.readthedocs.io/en/latest/nvectors/NVector_links.html">https://sundials.readthedocs.io/en/latest/nvectors/NVector_links.html</ulink></para></listitem>
+              <listitem><para>SUNMatrix API: <ulink url="https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_API_link.html">https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_API_link.html</ulink></para></listitem>
+              <listitem><para>SUNMATRIX_DENSE module: <ulink url="https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#">https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#</ulink></para></listitem>
+              <listitem><para>SUNMATRIX_BAND module: <ulink url="https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#the-sunmatrix-band-module">https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#the-sunmatrix-band-module</ulink></para></listitem>
+              <listitem><para>SUNMATRIX_SPARSE module: <ulink url="https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#the-sunmatrix-sparse-module">https://sundials.readthedocs.io/en/latest/sunmatrix/SUNMatrix_links.html#the-sunmatrix-sparse-module</ulink></para></listitem>
           </itemizedlist>
         </para>
     </refsection>

@@ -12,7 +12,7 @@
  * For more information, see the COPYING file which you should have received
  * along with this program.
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg"  xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en_US" xml:id="LSodar">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en_US" xml:id="LSodar">
     <refnamediv>
         <refname>LSodar</refname>
         <refpurpose>
@@ -34,18 +34,18 @@
         <para>
             LSodar is similar to <emphasis>CVode</emphasis> in many ways:
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     It uses variable-size steps,
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     It can potentially use <emphasis>BDF</emphasis> and <emphasis>Adams</emphasis> integration methods,
-                </listitem>
+                </para></listitem>
                 <listitem>
                     <emphasis>BDF</emphasis> and <emphasis>Adams</emphasis> being implicit stable methods, <emphasis>LSodar</emphasis> is suitable for stiff and nonstiff problems,
                 </listitem>
-                <listitem>
+                <listitem><para>
                     They both look for roots over the integration interval.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>
@@ -87,13 +87,13 @@
                     </imageobject>
                 </inlinemediaobject>
             </link>
-            <scilab:image><![CDATA[
+            <scilab:image>
 loadScicos();
 loadXcosLibs();
 importXcosDiagram(SCI + "/modules/xcos/examples/solvers/ODE_Example.zcos");
 scs_m.props.tol(6) = 0;
 try xcos_simulate(scs_m, 4); catch disp(lasterror()); end
-]]></scilab:image>
+</scilab:image>
         </para>
         <para>
             The integral block returns its continuous state, we can evaluate it with <emphasis>LSodar</emphasis> by running the example:
@@ -125,7 +125,7 @@ Time for LSodar:
         </para>
         <para>
             Now, in the following script, we compare the time difference between <emphasis>LSodar</emphasis> and <emphasis>CVode</emphasis> by running the example with the five solvers in turn:
-            <link type="scilab" linkend ="scilab.scinotes/xcos/examples/solvers/integLSodar.sce">
+            <link type="scilab" linkend="scilab.scinotes/xcos/examples/solvers/integLSodar.sce">
                 Open the script
             </link>
         </para>

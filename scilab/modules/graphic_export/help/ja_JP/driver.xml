@@ -191,26 +191,26 @@ driver(previous_driver); // Scilabの元の動作に戻す
                 <revnumber>5.4.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             元のドライバ値を返す.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             オフスクリーンエクスポートを可能に.
                             Scilabは新規ウインドウをオープンせずにグラフィック
                             をグラフィックをエクスポートします.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             新規ビットマップ形式のサポート: PNG, JPEG および BMP.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             新規ベクトル形式のサポート: PDF および SVG.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             関数は小文字および大文字の引数を受け付けます.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Fig ドライバは廃止されました.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

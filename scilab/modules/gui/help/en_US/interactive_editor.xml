@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab"
-          xml:lang="en" xml:id="ieditor">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="ieditor">
     <refnamediv>
         <refname>Interactive Editor</refname>
         <refpurpose>Interactive plot editor</refpurpose>
@@ -28,7 +25,7 @@
             </inlinemediaobject>
         </para>
         <itemizedlist>
-            <listitem><para>
+            <listitem><para><para>
                     Graphic entity selection
                 </para>
                 The user can select curves, surfaces and legends on the plot window.
@@ -40,8 +37,8 @@
                         <imagedata fileref="../images/editor_selected.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
-            <listitem><para>
+            </para></listitem>
+            <listitem><para><para>
                     Copy, Cut, Paste
                 </para>
                 Selected entities can be copied/cutted and be pasted to others figures (except legends).
@@ -56,9 +53,9 @@
                         <imagedata fileref="../images/editor_paste.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Copy axes style
                 </para>
                 The axes properties can be copied and pasted to ease formatting between figures.
@@ -73,9 +70,9 @@
                         <imagedata fileref="../images/editor_paste_style.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Copy to clipboard
                 </para>
                 The figure can be copied to the system clipboard, and pasted to others programs (like Word).
@@ -87,9 +84,9 @@
                         <imagedata fileref="../images/editor_copy_clipboard.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Delete
                 </para>
                 Deletes the selected entity.
@@ -104,9 +101,9 @@
                         <imagedata fileref="../images/editor_deleted.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Hide, Unhide
                 </para>
                 Enables the user to hide the selected entity and unhide all hidden entities.
@@ -121,16 +118,16 @@
                         <imagedata fileref="../images/editor_hidden.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Undo / Redo
                 </para>
                 Almost any action done with the editor can be undone/ redone.
                 <para>
                     To undo/redo an action, right click, "undo"/redo.
                 </para>
-            </listitem>
+            </para></listitem>
 
             <listitem><para>
                     Labels
@@ -164,7 +161,7 @@
                 </inlinemediaobject>
             </listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Clear
                 </para>
                 Clears the figure.
@@ -179,13 +176,13 @@
                         <imagedata fileref="../images/editor_clean.png"/>
                     </imageobject>
                 </inlinemediaobject>
-            </listitem>
+            </para></listitem>
 
-            <listitem><para>
+            <listitem><para><para>
                     Open GED
                 </para>
                 With a simply right click the user can open the ged with the properties from the selected/right clicked entity.
-            </listitem>
+            </para></listitem>
 
         </itemizedlist>
 

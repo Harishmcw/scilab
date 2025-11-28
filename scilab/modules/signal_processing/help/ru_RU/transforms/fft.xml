@@ -14,9 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="fft">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="fft">
     <refnamediv>
         <refname>fft</refname>
         <refpurpose>
@@ -42,25 +40,25 @@
         <variablelist>
             <varlistentry>
                 <term>A, X</term>
-                <listitem>
+                <listitem><para>
                     векторы, матрицы или многомерные массивы вещественных или
                     комплексных чисел одинаковых размеров.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>sign</term>
-                <listitem>
+                <listitem><para>
                     -1 или 1 : знак множителя <literal>±2iπ</literal> в экспоненциальном
                     члене формулы преобразования, устанавливающий прямое или обратное
                     преобразование. По умолчанию значение равно <literal>-1</literal>,
                     соответствующее прямому преобразованию.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>directions</term>
-                <listitem>
+                <listitem><para>
                     вектор, содержащий индексы размерности <varname>A</varname>
                     (в <literal>[1, ndims(A)]</literal>) вдоль которой необходимо
                     вычислить БПФ (многомерный). По умолчанию направления
@@ -68,11 +66,11 @@
                     <literal>1:ndims(A)</literal>: "кумулятивный" БПФ вычисляется
                     для всех направлений. См. раздел "Описание".
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>symmetry</term>
-                <listitem>
+                <listitem><para>
                     необязательная символьная строка, помогающая функции
                     <literal>fft()</literal> выбрать наилучший алгоритм:
                     <itemizedlist>
@@ -98,33 +96,33 @@
                             какую симметрию.
                             <para/>
                         </listitem>
-                        <listitem>
+                        <listitem><para>
                             не указано: тогда выполняется автоматическое определение симметрии.
                             <para/>
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
-                </listitem>
+                </para></listitem>
                 <para/>
             </varlistentry>
             <varlistentry>
                 <term>dims</term>
-                <listitem>
+                <listitem><para>
                     вектор положительных целых чисел. Старый синтаксис.
                     Каждый элемент должен быть делителем <literal>length(A)</literal>.
                     Произведение элементов должно быть строго меньше
                     <literal>length(A)</literal>. См. подробности в разделе "Описание".
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>incr</term>
-                <listitem>
+                <listitem><para>
                     вектор положительных строго возрастающих целых чисел, такой же
                     длины, что и <varname>dims</varname>. Старый синтаксис.
                     Каждый элемент должен быть делителем <literal>length(A)</literal>.
                     См. подробности в разделе "Описание".
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

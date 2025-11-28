@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="ja" xml:id="plot">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ja" xml:id="plot">
     <refnamediv>
         <refname>plot</refname>
         <refpurpose>2Dプロット</refpurpose>
@@ -55,10 +52,10 @@
             </varlistentry>
             <varlistentry>
                 <term>y</term>
-                <listitem>
+                <listitem><para>
                     実数行列またはベクトル.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>func</term>
@@ -73,17 +70,17 @@
             </varlistentry>
             <varlistentry>
                 <term>polynomial</term>
-                <listitem>
+                <listitem><para>
                     Single polynomial or array of polynomials.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rational</term>
-                <listitem>
+                <listitem><para>
                     Single rational or array of rationals.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y1, y2, y3,..</term>
@@ -91,18 +88,18 @@
                     <para>
                         Can be any of the possible input types described above:
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 vectors or matrices of real numbers or of integers
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 handle of a function (possibly in a list with its parameters).
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 polynomials
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 rationals
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -459,9 +456,9 @@ subplot(2,2,4)
 plot(x, list(myPow,1:5))
 title("plot(x, list(myPow,1:5))", "fontsize",3)
  ]]></programlisting>
-        <scilab:image><![CDATA[
+        <scilab:image>
             subplot(2,2,1)         // sin() is a builtin
-            plot(1:0.1:10, sin)    // <=> plot(1:0.1:10, sin(1:0.1:10))
+            plot(1:0.1:10, sin)    // &lt;=&gt; plot(1:0.1:10, sin(1:0.1:10))
             title("plot(x,sin)", "fontsize",3)
             // with a macro:
             deff('y = myFun(x)','y = x + rand(x)')
@@ -470,7 +467,7 @@ title("plot(x, list(myPow,1:5))", "fontsize",3)
             title("plot(x, myFun)", "fontsize",3)
             // With functions with parameters:
             subplot(2,2,3)
-            plot(1:0.05:7, list(delip, -0.4))  // <=> plot(1:0.05:7, delip(1:0.05:7,-0.4) )
+            plot(1:0.05:7, list(delip, -0.4))  // &lt;=&gt; plot(1:0.05:7, delip(1:0.05:7,-0.4) )
             title("plot(x, list(delip,-0.4))", "fontsize",3)
             function Y = myPow(x,p)
                 [X,P] = ndgrid(x,p);
@@ -485,7 +482,7 @@ title("plot(x, list(myPow,1:5))", "fontsize",3)
             plot(x, list(myPow,1:5))
             title("plot(x, list(myPow,1:5))", "fontsize",3)
             gcf().axes_size = [730 500];
-        ]]></scilab:image>
+        </scilab:image>
         <para/>
         <para>
             <emphasis role="bold">
@@ -524,7 +521,7 @@ gcf().children.children([1 3]).font_size=3;  // legends
    ----------  -----------
    -7 -6s +s²  28 -11s +s²
 ]]></screen>
-        <scilab:image><![CDATA[
+        <scilab:image>
             s = %s;
             // Polynomials
             x = -0.5:0.02:3;
@@ -541,7 +538,7 @@ gcf().children.children([1 3]).font_size=3;  // legends
             gcf().children.grid = color("grey70")*[1 1]; // grids
             gcf().children.children([1 3]).font_size=3;  // legends
             gcf().axes_size = [650 400];
-        ]]></scilab:image>
+        </scilab:image>
         </para>
         <para/>
         <para>
@@ -557,7 +554,7 @@ t = -%pi:%pi/20:2*%pi;
 gauss = 1.5*exp(-(t/2-1).^2)-1;
 plot(t,sin,'ro', t,cos,'g+-', t,gauss,':b')
  ]]></programlisting>
-        <scilab:image><![CDATA[
+        <scilab:image>
             t = -%pi:%pi/20:2*%pi;
             // sin() : in Red, with O marks, without line
             // cos() : in Green, with + marks, with a solid line
@@ -565,7 +562,7 @@ plot(t,sin,'ro', t,cos,'g+-', t,gauss,':b')
             gauss = 1.5*exp(-(t/2-1).^2)-1;
             plot(t,sin,'ro', t,cos,'g+-', t,gauss,':b')
             gcf().axes_size = [800 400];
-        ]]>
+        
         </scilab:image>
         </para>
         <para>
@@ -584,7 +581,7 @@ plot([t ;t],[sin(t) ;cos(t)],'marker','d','markerFaceColor','green','markerEdgeC
 // Targeting a defined axes
 plot(ax3, t, sin)
  ]]></programlisting>
-        <scilab:image><![CDATA[
+        <scilab:image>
             clf
             subplot(1,3,3)
             ax3 = gca();         // We will draw here later
@@ -595,7 +592,7 @@ plot(ax3, t, sin)
             // Targeting a defined axes
             plot(ax3, t, sin)
             gcf().axes_size = [800 400];
-        ]]>
+        
         </scilab:image>
         </para>
         <para/>

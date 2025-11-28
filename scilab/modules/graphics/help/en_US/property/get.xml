@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="get">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="get">
     <refnamediv>
         <refname>get</refname>
         <refpurpose>
@@ -205,26 +202,26 @@
         <para>
             get(..) allows two types of actions:
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     retrieving the handle or index of a targeted object, according to its tag,
                     to a tagspath leading to it, or to some key for special targets.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     retrieving the value of a given property for a given object.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
             These actions apply to
                 <itemizedlist>
-                    <listitem>
+                    <listitem><para>
                         the Scilab console
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         any opened graphical figures and all their contents
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         any existing interactive components, including uicontrol objects, menus,
                         waitbars and progressionbars.
-                    </listitem>
+                    </para></listitem>
                 </itemizedlist>
         </para>
         <para>
@@ -279,23 +276,23 @@
                 If <varname>H</varname> is a vector of handles, and if the expected value of the
                 property
                 <itemizedlist>
-                    <listitem>
+                    <listitem><para>
                         is scalar: then <varname>val</varname> returns a column of the values for
                         all objects in <varname>H</varname>. Example:
-                <screen>
+                <screen><![CDATA[
 --> plot2d(), get([gcf() gca() gce()], "visible")
  ans  =
   "on"
   "on"
   "on"
-</screen>
+]]></screen>
                         <para/>
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         is NOT scalar: then <varname>val</varname> returns the vertical concatenation
                         of the values returned for all objects in <varname>H</varname>.
                         Example:
-                <screen>
+                <screen><![CDATA[
 --> clf, plot
 --> get(gcf().children(1), "data_bounds")
  ans  =
@@ -307,8 +304,8 @@
    2.          1.
    0.         -1.
    6.2831853   1.
-</screen>
-                    </listitem>
+]]></screen>
+                    </para></listitem>
                 </itemizedlist>
                 <note>
                     The <literal>H.prop</literal> syntax is the most compact and powerful, and should
@@ -363,7 +360,7 @@ p = h.position             // or p = get(h,'position');
 
 close(get("figures_id")); // close all figures
         ]]></programlisting>
-            <screen>
+            <screen><![CDATA[
 --> f1 = gcf();                  // or f1 = get("current_figure");
 --> f1.axes_size                 // or get(f1, "axes_size")
  ans  =
@@ -417,7 +414,7 @@ Axes
 --> p = h.position             // or p = get(h,'position');
  p  =
    20.   40.   40.   20.
-</screen>
+]]></screen>
         </para>
         <para>
             <emphasis role="bold">Console special handle</emphasis>:
@@ -425,7 +422,7 @@ Axes
 get(0)
 get(0, "screensize_px")
         ]]></programlisting>
-            <screen>
+            <screen><![CDATA[
 --> get(0)
  ans  =
 Handle of type "Console" with properties:
@@ -440,7 +437,7 @@ tag = ""
 --> get(0, "screensize_px")
  ans  =
    1.   1.   1920.   1080.
-</screen>
+]]></screen>
         </para>
         <para>
             <emphasis role="bold">Using tags and tagsPaths</emphasis>:

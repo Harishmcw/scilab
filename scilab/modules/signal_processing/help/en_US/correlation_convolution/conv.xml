@@ -75,21 +75,21 @@
             and <literal>B</literal>:
         </para>
         <itemizedlist>
-            <listitem>
+            <listitem><para>
                 With <literal>shape=="full"</literal> the
                 dimensions of the result<literal>C</literal> are given by
                 <literal>size(A,'*')+size(B,'*')+1</literal>. The indices of the
                 center element of <literal>B</literal> are defined as
                 <literal>floor((size(B,'*')+1)/2)</literal>.
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 With <literal>shape=="same"</literal> the
                 dimensions of the result<literal>C</literal> are given by
                 <literal>size(A)</literal>. The indices of the
                 center element of <literal>B</literal> are defined as
                 <literal>floor((size(B,'*')+1)/2)</literal>.
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 With <literal>shape=="valid"</literal> the dimensions
                 of the result <literal>C</literal> are given by
                 <literal>size(A,'*')-size(B,'*')+1)</literal> if
@@ -97,7 +97,7 @@
                 <literal>C</literal> is empty . The indices of the center
                 element of <literal>B</literal> are defined as
                 <literal>1</literal>.
-            </listitem>
+            </para></listitem>
         </itemizedlist>
         <para>
             Note that <link linkend="convol">convol</link> can be more efficient for large arrays.

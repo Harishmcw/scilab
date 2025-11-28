@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="Matplot_properties">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="Matplot_properties">
     <refnamediv>
         <refname>Matplot properties</refname>
         <refpurpose>
@@ -82,12 +79,12 @@
                         in data scales of the parent axes. The full <varname>data</varname> matrix
                         is scaled accordingly to fill the <varname>rect</varname> shape:
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 Its <literal>m</literal> rows cover the <literal>[ymin, ymax]</literal> interval.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Its <literal>n</literal> columns cover the <literal>[xmin, xmax]</literal> interval.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
@@ -128,11 +125,11 @@
                                     <listitem>
                                         <varname>data</varname> as a matrix of int8 or uint8 provides Gray level color (R-G-B=GRAY-GRAY-GRAY).
                                     </listitem>
-                                    <listitem>
+                                    <listitem><para>
                                         Otherwise, <varname>data</varname> is considered as RGB levels and converted into gray colors (0.299*R+0.587*G+0.114*B).
-                                    </listitem>
+                                    </para></listitem>
                                 </itemizedlist>
-                                <para></para>
+                                <para/>
                             </listitem>
                         </varlistentry>
                         <varlistentry>
@@ -241,9 +238,9 @@
                                     <listitem>
                                         <varname>data</varname> as a matrix of int8 or uint8 provides RGB colors where R component is wrote on 3 bits, G component on 3 bits and B component on 2 bits.
                                     </listitem>
-                                    <listitem>
+                                    <listitem><para>
                                         For other <varname>data</varname> types, RGB (8-8-8) data are converted into RGB (3-3-2).
-                                    </listitem>
+                                    </para></listitem>
                                 </itemizedlist>
                             </listitem>
                         </varlistentry>
@@ -254,9 +251,9 @@
                                     <listitem>
                                         <varname>data</varname> as a matrix of int16 or uint16 provides RGB colors where each components is wrote on 4 bits.
                                     </listitem>
-                                    <listitem>
+                                    <listitem><para>
                                         For other <varname>data</varname> types, RGB (8-8-8) data are converted into RGB (4-4-4).
-                                    </listitem>
+                                    </para></listitem>
                                 </itemizedlist>
                             </listitem>
                         </varlistentry>
@@ -267,9 +264,9 @@
                                     <listitem>
                                         <varname>data</varname> as a matrix of int16 or uint16 provides RGB colors where each components is wrote on 5 bits.
                                     </listitem>
-                                    <listitem>
+                                    <listitem><para>
                                         For other <varname>data</varname> types, RGB (8-8-8) data are converted into RGB (5-5-5).
-                                    </listitem>
+                                    </para></listitem>
                                 </itemizedlist>
                             </listitem>
                         </varlistentry>
@@ -280,9 +277,9 @@
                                     <listitem>
                                         <varname>data</varname> as a matrix of int16 or uint16 provides RGBA colors where each components is wrote on 4 bits.
                                     </listitem>
-                                    <listitem>
+                                    <listitem><para>
                                         For other <varname>data</varname> types, RGBA (8-8-8-8) data are converted into RGBA (4-4-4-4).
-                                    </listitem>
+                                    </para></listitem>
                                 </itemizedlist>
                             </listitem>
                         </varlistentry>
@@ -293,9 +290,9 @@
                                     <listitem>
                                         <varname>data</varname> as a matrix of int16 or uint16 provides RGBA colors where each non-alpha components is wrote on 5 bits and the alpha component on 1 bit.
                                     </listitem>
-                                    <listitem>
+                                    <listitem><para>
                                         For other <varname>data</varname> types, RGBA (8-8-8-8) data are converted into RGBA (5-5-5-1).
-                                    </listitem>
+                                    </para></listitem>
                                 </itemizedlist>
                             </listitem>
                         </varlistentry>
@@ -402,12 +399,12 @@ h.data = h.data($:-1:1) // reverse order
                 <revnumber>5.5.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Property <literal>image_type</literal> introduced.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Property <literal>rect</literal> introduced.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

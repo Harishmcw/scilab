@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="interp1" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="interp1" xml:lang="en">
     <refnamediv>
         <refname>interp1</refname>
         <refpurpose>1D interpolation in nearest, linear or spline mode</refpurpose>
@@ -35,81 +32,81 @@
         <variablelist>
             <varlistentry>
                 <term>x</term>
-                <listitem>
+                <listitem><para>
                     vector of at least 2 real numbers: Abscissas of known interpolation nodes,
                     without duplicates. By default,
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             if <varname>y</varname> is a vector: <literal>x=1:length(y)</literal>.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             if <varname>y</varname> is a matrix or an hypermatrix:
                             <literal>x=1:size(y,1)</literal>.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
-                <listitem>
+                <listitem><para>
                     vector, matrix or hypermatrix of real or complex numbers: values at known
                     interpolation nodes, at the corresponding <varname>x</varname> abscissas.
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             if <varname>y</varname> is a vector, <varname>x</varname> and
                             <varname>y</varname> must have the same length.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             if <varname>y</varname> is a matrix or an hypermatrix, we must have
                             <literal>length(x)==size(y,1)</literal>. Each column of
                             <varname>y</varname> is then interpolated versus the same
                             <varname>x</varname> abscissas, for the given <varname>xp</varname>.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>xp</term>
-                <listitem>
+                <listitem><para>
                     scalar, vector, matrix or hypermatrix or decimal numbers: abscissas of
                     points whose values <varname>yp</varname> must be computed according
                     to data of interpolation nodes.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>yp</term>
-                <listitem>
+                <listitem><para>
                     vector, matrix, or hypermatrix of numbers: interpolated <varname>y</varname>
                     values at the given <varname>xp</varname>.
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             if <varname>y</varname> is a vector: <varname>yp</varname> has the
                             size of <varname>xp</varname>.
                             <para/>
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             if <varname>y</varname> is a matrix or an hypermatrix:
                             <itemizedlist>
-                                <listitem>
+                                <listitem><para>
                                     if <varname>xp</varname> is a scalar or a vector:
                                     <literal>size(yp)</literal> is <literal>[length(xp) size(y)(2:$)]</literal>
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     if <varname>xp</varname> is a matrix or an hypermatrix:
                                     <literal>size(yp)</literal> is <literal>[size(xp) size(y)(2:$)]</literal>
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>method</term>
-                <listitem>
+                <listitem><para>
                     string defining the interpolation method. Possible values and processing are:
                     <para/>
                     <table>
@@ -135,11 +132,11 @@
                         </tr>
                     </table>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>extrapolation</term>
-                <listitem>
+                <listitem><para>
                     string or number defining the yp(j) components for xp(j) values outside the
                     [x(1)=min(x),x($)=max(x)] interval. We suppose here-below that <varname>x</varname>
                     and <varname>y</varname> have already been sorted accordingly.
@@ -174,7 +171,7 @@
                             <td>
                                 Then <literal>yp(i)=y(1)</literal> for every
                                 <literal>xp(i)&lt;x(1)</literal>, and
-                                <literal>yp(i)=y($)</literal> for every <literal>xp(i)>x($)</literal>.
+                                <literal>yp(i)=y($)</literal> for every <literal>xp(i)&gt;x($)</literal>.
                             </td>
                         </tr>
                         <tr>
@@ -195,7 +192,7 @@
                             </td>
                         </tr>
                     </table>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -306,11 +303,11 @@ legend(['nearest','linear','spline','nodes'], "in_lower_left");
                 <revnumber>6.1.1</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             For complex <varname>y</varname> values, <literal>imag(y)</literal> is
                             no longer ignored: <literal>real(y)</literal> and <literal>imag(y)</literal>
                             parts are separately interpolated.
-                        </listitem>
+                        </para></listitem>
                         <listitem>
                             <literal>"periodic"</literal> extrapolation added for the linear and
                             spline interpolations.
@@ -323,12 +320,12 @@ legend(['nearest','linear','spline','nodes'], "in_lower_left");
                             <literal>"linear"</literal> extrapolation added for the spline
                             interpolation.
                         </listitem>
-                        <listitem>
+                        <listitem><para>
                             When <varname>xp</varname> is an hypermatrix and
                             <literal>size(xp,1)==1</literal>, <literal>size(yp)</literal>
                             is now always <literal>[size(xp) size(y)(2,$)</literal> instead of
                             <literal>[size(xp,2:$), size(y)(2,$)</literal>.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

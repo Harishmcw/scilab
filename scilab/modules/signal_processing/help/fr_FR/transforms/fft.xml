@@ -14,9 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="fft">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="fft">
     <refnamediv>
         <refname>fft</refname>
         <refpurpose>Transformée de Fourier discrète directe ou inverse uni-, bi-, ou N-dimensionnelle</refpurpose>
@@ -40,34 +38,34 @@
         <variablelist>
             <varlistentry>
                 <term>A, X</term>
-                <listitem>
+                <listitem><para>
                     vecteurs,  matrices, ou tableaux N-dimensionnels de nombres réels ou complexes,
                     de tailles identiques.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>sign</term>
-                <listitem>
+                <listitem><para>
                     -1 ou 1 = signe du facteur ±2iπ dans le terme exponentiel calculant la
                     transformée, et fixant le sens de celle-ci. Par défaut = -1 = transformée directe.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>directions</term>
-                <listitem>
+                <listitem><para>
                     vecteur contenant les numéros des dimensions <varname>A</varname>
                     (dans [1, ndims(A)]) selon lesquelles la FFT (multidirectionnelle) doit être
                     calculée. Par défaut, directions=1:ndims(A) : la FFT "cumulée" est calculée
                     pour toutes les directions.
                     Voir la partie "Description" pour plus de détails.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>symmetry</term>
-                <listitem>
+                <listitem><para>
                     mot-texte optionnel, aidant fft() à choisir le meilleur algorithme :
                     <itemizedlist>
                         <listitem>
@@ -90,32 +88,32 @@
                             toute propriété de symétrie.
                             <para/>
                         </listitem>
-                        <listitem>
+                        <listitem><para>
                             option non fournie : fft() détermine alors automatiquement les propriétés
                             de symétrie de <varname>A</varname>.
                             <para/>
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
-                </listitem>
+                </para></listitem>
                 <para/>
             </varlistentry>
             <varlistentry>
                 <term>dims</term>
-                <listitem>
+                <listitem><para>
                     vecteur d'entiers positifs. Chaque élément doit être un diviseur de length(A).
                     Le produit des éléments de <varname>dims</varname> doit être strictement
                     inférieur à length(A). Ancienne syntaxe. Voir la partie "Description".
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>incr</term>
-                <listitem>
+                <listitem><para>
                     vecteur d'entiers positifs strictement croissants, de taille identique à
                     celle de <varname>dims</varname>. Chaque élément doit être un diviseur
                     de length(A). Ancienne syntaxe. Voir la partie "Description".
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -252,7 +250,7 @@ end
             </para>
             <para>
                 Les fonctions <link linkend="get_fftw_wisdom">get_fftw_wisdom</link> et
-                <link  linkend="set_fftw_wisdom">set_fftw_wisdom</link>
+                <link linkend="set_fftw_wisdom">set_fftw_wisdom</link>
                 permettent de récupérer et de recharger ces paramètres, afin d'améliorer
                 l'efficacité de calcul de FFT lorsqu'on alterne plusieurs types de FFT.
             </para>

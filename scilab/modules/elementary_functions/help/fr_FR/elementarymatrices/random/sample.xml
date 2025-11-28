@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="fr" xml:id="sample">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="sample">
     <refnamediv>
         <refname>sample</refname>
         <refpurpose>Tirage aléatoire avec remise</refpurpose>
@@ -104,21 +101,21 @@
              Les séquences aléatoires générées par <literal>sample()</literal> peuvent être
              initialisées en utilisant <code>grand("setsd", seed)</code>.
              <itemizedlist>
-                <listitem>
+                <listitem><para>
                     Pour obtenir des tirages aléatoires répétables, utiliser une graine initial
 					quelconque mais invariable, par exemple
                     <programlisting role="example"><![CDATA[
 grand("setsd", 1234);
                  ]]></programlisting>
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     À l'opposé, pour être certain d'obtenir des séquences aléatoires non répétables,
                     utiliser une graine non répétable, par exemple fondé sur la date courante :
                     <programlisting role="example"><![CDATA[
 grand("setsd", getdate("s"));
-                        ]]>
-                    </programlisting>
-                </listitem>
+                        
+                    ]]></programlisting>
+                </para></listitem>
              </itemizedlist>
         </para>
     </refsection>
@@ -254,4 +251,3 @@ sample(3, data, "c")
         </simplelist>
     </refsection>
 </refentry>
-

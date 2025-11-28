@@ -11,10 +11,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-        xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-        xml:lang="en" xml:id="airy">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="airy">
     <refnamediv>
         <refname>airy</refname>
         <refpurpose>
@@ -34,14 +31,14 @@
         <variablelist>
             <varlistentry>
                 <term>z</term>
-                <listitem>
+                <listitem><para>
                     array of decimal or complex numbers of any size, from scalr to hypermatrix.
-                </listitem>
+                </para></listitem>
                 <para/>
             </varlistentry>
             <varlistentry>
                 <term>fun</term>
-                <listitem>
+                <listitem><para>
                     Selected Airy function to evaluate. It can be either a string among
                     "Ai" "dAi" "Bi" "dBi", or an equivalent integer in [0, 3] (for compatibility
                     with Octave and Julia)
@@ -68,11 +65,11 @@
                         </tr>
                     </table>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>scaled</term>
-                <listitem>
+                <listitem><para>
                     Single boolean or integer 0|1. Default %F. When <varname>scaled</varname> is
                     %T or set to 1, the raw result is scaled by the following factors before
                     being returned:
@@ -91,7 +88,7 @@
                             </td>
                         </tr>
                     </table>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -162,7 +159,7 @@ xgrid(color("grey60"),1,7)
 
 drawnow
       ]]></programlisting>
-        <scilab:image><![CDATA[
+        <scilab:image>
 x = -10:0.05:3;
 clf
 drawlater
@@ -188,7 +185,7 @@ gca().tight_limits = "on";
 xgrid(color("grey60"),1,7)
 
 drawnow
-        ]]></scilab:image>
+        </scilab:image>
         <para/>
         <para>
             With scaling
@@ -221,7 +218,7 @@ xgrid(color("grey60"),1,7)
 gcf().children.children.children.thickness = 2;
 drawnow
       ]]></programlisting>
-        <scilab:image><![CDATA[
+        <scilab:image>
             x = -10:0.05:3;
             clf
             drawlater
@@ -249,7 +246,7 @@ drawnow
             gcf().children.children.children.thickness = 2;
             gcf().axes_size = [600 570];
             drawnow
-        ]]></scilab:image>
+        </scilab:image>
         <para>
             With complex numbers
         </para>
@@ -338,7 +335,7 @@ drawnow
       ]]></programlisting>
         <inlinemediaobject>
             <imageobject>
-                <imagedata fileref="../images/airy_z_numbers.png"  valign="middle"/>
+                <imagedata fileref="../images/airy_z_numbers.png" valign="middle"/>
             </imageobject>
         </inlinemediaobject>
         <!-- The same automated image is poorer and 2.5x bigger (150kB instead of 61kB) -->

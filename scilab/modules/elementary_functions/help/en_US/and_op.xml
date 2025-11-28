@@ -15,10 +15,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-    xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-    xmlns:scilab="http://www.scilab.org" xml:id="and_op" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="and_op" xml:lang="en">
 
     <refnamediv>
         <refname>&amp;, &amp;&amp;</refname>
@@ -171,9 +168,9 @@
                               <varname>U</varname> and <varname>V</varname> may have distinct sizes
                               or numbers of dimensions.
                             </listitem>
-                            <listitem>
+                            <listitem><para>
                                 The result is always a single boolean.
-                            </listitem>
+                            </para></listitem>
                             <listitem>
                                 <code>and(V)</code>  is evaluated only if <code>and(U)</code> is true.
                                 This mainly avoids yielding errors when further operations with
@@ -195,17 +192,17 @@
                     </para>
                     <para>Otherwise, <literal>&amp;</literal> has two different actions:
                         <orderedlist>
-                            <listitem>
+                            <listitem><para>
                                 When both operands are encoded integers,
                                 <literal>intA &amp; intB</literal> is processed element-wise and
                                 yields an array of integers resulting from the bitwise
                                 <literal>AND</literal> between corresponding components.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Otherwise, when operands are arrays of numbers or/and booleans,
                                 they are still processed element-wise. Provided that null numbers
                                 are equivalent to false booleans, the result is an array of booleans.
-                            </listitem>
+                            </para></listitem>
                         </orderedlist>
                     </para>
                 </listitem>
@@ -238,10 +235,10 @@
                 <listitem>
                     <constant>%nan</constant> is <literal>true</literal>.
                 </listitem>
-                <listitem>
+                <listitem><para>
                     A constant polynomial or rational is not considered as a number and is not an
                     acceptable operand for <literal>&amp;</literal> or <literal>&amp;&amp;</literal>.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </warning>
     </refsection>

@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="set" xml:lang="pt">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="set" xml:lang="pt">
     <refnamediv>
         <refname>set</refname>
         <refpurpose>Ajusta um valor de propriedade de uma objeto entidade gráfica
@@ -42,17 +39,17 @@
         <variablelist>
             <varlistentry>
                 <term>h</term>
-                <listitem>
+                <listitem><para>
                     manipulador da entidade da qual a propriedade nomeada se
 					deseja ajustar, <literal>h</literal> pode ser um vetor de
 					manipuladores, em tal caso, serão ajustados valores de propriedades
 					para todos os objetos identificados por h
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>tagsPath</term>
-                <listitem>
+                <listitem><para>
                     Case-sensitive character string providing the tag or the tags-path leading
                     to the graphic component to process.
                     This path is made of the strings recorded in the <literal>.Tag</literal>
@@ -63,38 +60,38 @@
                     block of legends,..), or <literal>"figuretag/entity1tag/entity2tag"</literal>,
                     etc. Wildcards can also be used for multi-paths search.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>prop, prop2, ...</term>
-                <listitem>
+                <listitem><para>
                     Escalares strings : nome que não diferencia maiúsculas de minúsculas das
                     propriedades a serem ajustadas.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>val, val2, ...</term>
-                <listitem>
+                <listitem><para>
                     value to assign to the property. Its type depends on the considered property.
                     If <varname>h</varname> and <varname>val</varname> are vectors or matrices
                     of same size, the multiple settings are done in an element-wise way.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>fig</term>
-                <listitem>
+                <listitem><para>
                     Handle of a graphical figure.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>axes</term>
-                <listitem>
+                <listitem><para>
                     Handle of an axes.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -122,14 +119,14 @@
         <para>
             When <varname>h</varname> is a matrix of handles,
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     if <varname>val</varname> is a matrix of same size: assignments are done in a
                     element-wise way: <literal>set(h, prop, val)</literal> sets
                     <literal>h(1)(prop)=val(1)</literal>, <literal>h(2)(prop)=val(2)</literal>, ...,
                     <literal>h($)(prop)=val($)</literal>.
                     Most often, the simpler syntax <literal>h(tag) = val</literal> does it as well.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     otherwise: The same and whole <varname>val</varname> value (that may be scalar
                     or not) is assigned to every <literal>h(i)(prop)</literal> component.
                     <warning>
@@ -139,7 +136,7 @@
                         <literal>gcf().user_data = {"Text", 1}, gca().user_data = {"Text", 1}</literal>,
                         not <literal>gcf().user_data = "Text", gca().user_data = 1</literal>.
                     </warning>
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>
@@ -301,12 +298,12 @@ get("myframe/example", "string")
                 <revnumber>5.5.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             First input argument can now be a path pointing to the graphic entity.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Multiple property setting is now available at once.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

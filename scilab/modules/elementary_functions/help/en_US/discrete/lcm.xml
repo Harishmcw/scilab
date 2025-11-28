@@ -15,10 +15,7 @@
  *
  -->
 <!--  module: polynomials  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="lcm">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="lcm">
     <refnamediv>
         <refname>lcm</refname>
         <refpurpose>least common (positive) multiple of integers or of polynomials</refpurpose>
@@ -74,18 +71,18 @@
         <para>
           If <literal>p</literal> is a set of integers,
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     if they are encoded integers, they are then converted into decimal integers
                     before processing.
-                </listitem>
-                <listitem>
-                    Any int64 or uint64 input |integers| > 2^53 will be truncated and lcm()
+                </para></listitem>
+                <listitem><para>
+                    Any int64 or uint64 input |integers| &gt; 2^53 will be truncated and lcm()
                     will return a wrong result.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     If some of them are negative, the returned value <literal>pp</literal>
                     of their LCM is always positive.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>
@@ -211,19 +208,19 @@ V = [3*2^52 , 3*5]
                 <revnumber>6.0.2</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             int64 and uint64 input encoded integers are now supported.
-                        </listitem>
+                        </para></listitem>
                         <listitem>
                             <varname>p</varname> can now be a matrix of any shape, not necessarily
                             a row.
                         </listitem>
-                        <listitem>
+                        <listitem><para>
                             When <varname>p</varname> is a matrix of encoded or decimal integers,
                             computations are now performed in floating point instead of int32 format.
                             <varname>pp</varname> and <varname>fact</varname> are now decimal
                             integers (instead of int32 integers).
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

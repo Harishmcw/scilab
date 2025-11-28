@@ -130,9 +130,9 @@ end
                             <literal>if</literal> est désormais protégé. Les affectations telles que
                             <literal>if=1</literal> ne sont plus possibles.
                         </listitem>
-                        <listitem>
+                        <listitem><para>
                             Le nombre de caractères constituant le corps d'une instruction conditionnelle (<literal>if</literal>, <literal>while</literal>, <literal>for</literal>, ou <literal>select/case</literal>) n'est plus limité à 16k.
-                        </listitem>
+                        </para></listitem>
                    </itemizedlist>
                 </revdescription>
             </revision>

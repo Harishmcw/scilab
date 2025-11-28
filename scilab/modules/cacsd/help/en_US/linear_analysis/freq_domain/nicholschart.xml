@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook"  xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="nicholschart">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="nicholschart">
     <refnamediv>
         <refname>nicholschart</refname>
         <refpurpose>Nichols chart</refpurpose>
@@ -34,49 +31,49 @@
         <variablelist>
             <varlistentry>
                 <term>modules</term>
-                <listitem>
+                <listitem><para>
                     vector of real numbers: modules (in dB). Default values:
                     <para/>
                     <literal>[-30:-10:Modmin -20 -15 -12 -9 -6 -3 -2 -1 -.5 -0.2 -0.1 0 0.1 0.2 0.5 1 2 3 6 12]</literal>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>args</term>
-                <listitem>
+                <listitem><para>
                     vector of real numbers: phases (in degree). Default values:
                     <para/>
                     <literal>-[1 2 5 10 20 30 50 70 90 120 140 160 180]°</literal>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>colors</term>
-                <listitem>
+                <listitem><para>
                     vector of 1 or 2 components specifying the colors of the isogain and isophase
                     sets of curves. If a single color is provided, it is used for both gains and
                     phases. colors may be specified either
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             by indices in the color map.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             named colors among the <link linkend="color_list">predefined ones</link>.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             "#RRGGBB" hexadecimal case-insensitive strings starting with "#",
                             like "#FA7B35".
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             A 1x3 or 2x3 matrix of [r g b] intensities such that 0 &lt;= r,g,b &lt;= 1.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>sh</term>
-                <listitem>
+                <listitem><para>
                     Structure with 3 fields:
                     <itemizedlist>
                         <listitem>
@@ -96,7 +93,7 @@
                         </listitem>
                     </itemizedlist>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -214,16 +211,16 @@
                 <revnumber>6.1.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             The default frames color is now grey85 instead of cyan.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Colors may now be specified by their Scilab names or their "#RRGGBB"
                             hexadecimal code.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Output argument <literal>sh</literal> added.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

@@ -36,9 +36,9 @@
                 <listitem>
                     <para>a vector of strings containing:</para>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             absolute pathname of the function source file (.sci)
-                        </listitem>
+                        </para></listitem>
                         <listitem>
                             <literal>"&lt;script&gt;"</literal> if <literal>fun_name</literal>
                             is an user-defined function written in Scilab language executed in Scilab's console.
@@ -47,8 +47,8 @@
                             <literal>"&lt;moduleName&gt;"</literal> if <literal>fun_name</literal>
                             is a builtin function (so-called Scilab primitive)
                         </listitem>
-                        <listitem>Otherwise: <literal>[]</literal>.
-                        </listitem>
+                        <listitem><para>Otherwise: <literal>[]</literal>.
+                        </para></listitem>
                     </itemizedlist>
                 </listitem>
             </varlistentry>
@@ -59,10 +59,10 @@
         <para>
             Given the name of a function get_function_path returns a vector containing 
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     the absolute pathname of the function source file if the function is defined in a
                     Scilab library (see lib)
-                </listitem>
+                </para></listitem>
                 <listitem>
                     <literal>"&lt;script&gt;"</literal> if the function is an user-defined function executed in the console
                 </listitem>

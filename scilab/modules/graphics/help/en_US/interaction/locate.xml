@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-        xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-        xml:lang="en" xml:id="locate">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="locate">
     <refnamediv>
         <refname>locate</refname>
         <refpurpose>mouse selection of a set of points in a 2D axes</refpurpose>
@@ -40,7 +37,7 @@
                         integer:
                         <itemizedlist>
                             <listitem>
-                            <emphasis role="bold">n > 0</emphasis> : number of points to be selected.
+                            <emphasis role="bold">n &gt; 0</emphasis> : number of points to be selected.
                             </listitem>
                             <listitem>
                             <emphasis role="bold">any n ≤ 0</emphasis> : undefined number of
@@ -81,7 +78,7 @@
             use the data scales of the axes.
         </para>
         <para>
-            If <literal>n > 0</literal>, n points are expected to be selected. There is no way to
+            If <literal>n &gt; 0</literal>, n points are expected to be selected. There is no way to
             escape the series before the n<superscript>th</superscript> point is clicked (except
             with CTRL+C).
             The coordinates of selected points are returned in the matrix <literal>xy</literal>.
@@ -99,12 +96,12 @@
         <para>
             If the figure is closed (with its top-right cross) while locate() is running on it,
             <itemizedlist>
-                <listitem>
-                    if  n>0 : [] is returned.
-                </listitem>
-                <listitem>
+                <listitem><para>
+                    if  n&gt;0 : [] is returned.
+                </para></listitem>
+                <listitem><para>
                     if n &lt;=0 : The coordinates of points already selected are returned.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <important>

@@ -62,24 +62,24 @@
         <para>
             <warning>
                 <itemizedlist>
-                    <listitem>
+                    <listitem><para>
                         Nenhum limiar é dado, i.e. <literal>simp</literal> não pode forçar
                         uma simplificação.
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         Para sistemas lineares dinâmicos que incluem integrador(es), a
                         simplificação modifica o ganho estático. (<literal>H(0)</literal> para
                         sistemas contínuos <literal>H(1)</literal> para sistemas discretos)
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         Para dados complexos, <literal>simp</literal> retorna sua(s) entrada(s).
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         Uma simplificação racional é chamada após aproximadamente cada
                         operação sobre razões de polinômios. É possível alternar o modo de
                         simplificação entre "on" e "off" (ligado e desligado) utilizando a função
                         <literal>simp_mode</literal>.
-                    </listitem>
+                    </para></listitem>
                 </itemizedlist>
             </warning>
         </para>

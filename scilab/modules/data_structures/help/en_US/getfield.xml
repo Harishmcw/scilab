@@ -104,9 +104,9 @@ getfield("b",foo()) // returns 2
                 <revnumber>2026.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Add management of object.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

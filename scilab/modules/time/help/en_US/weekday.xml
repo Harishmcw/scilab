@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-        xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en"
-        xml:id="weekday">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="weekday">
     <refnamediv>
         <refname>weekday</refname>
         <refpurpose>Day's index and name in its week for given dates</refpurpose>
@@ -179,8 +176,8 @@
     </refsection>
     <refsection>
         <title>Examples</title>
-        <programlisting role="example">
-            <![CDATA[
+        <programlisting role="example"><![CDATA[
+            
 // Today
 [i, n] = weekday()
 [i, n] = weekday("long"); n
@@ -202,8 +199,8 @@ D = datenum([1970 1 1 ; 2001 9 11 ; 2004 12 26])
 // Language option
 [I, N] = weekday(["1/1/1970" "11/9/2001" "26/12/2004"], "zh_CN"); N
 [I, N] = weekday(["1/1/1970" "11/9/2001" "26/12/2004"], "fr_FR", "long"); N
- ]]>
-        </programlisting>
+ 
+        ]]></programlisting>
     </refsection>
     <refsection role="see also">
         <title>See also</title>
@@ -226,18 +223,18 @@ D = datenum([1970 1 1 ; 2001 9 11 ; 2004 12 26])
                 <revnumber>6.1.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             New syntaxes added: <literal>weekday()</literal>,
                             <literal>weekday(YMD)</literal>,
                             <literal>weekday(Y, M, D)</literal>,
                             <literal>weekday(dateStrings)</literal>.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Language option added.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Algorithm now based on <literal>datenum()</literal> (5 formats).
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

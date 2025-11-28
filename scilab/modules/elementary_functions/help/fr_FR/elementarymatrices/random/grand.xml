@@ -16,10 +16,7 @@
  *
  -->
 <!-- module: randlib -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="fr" xml:id="grand">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="grand">
     <refnamediv>
         <refname>grand</refname>
         <refpurpose>Générateur de nombres pseudo-aléatoires</refpurpose>
@@ -428,23 +425,23 @@ grand("advnst", K)
                         hypermatrice de nombres réels ou complexes, d'entiers, booléens, polynômes
                         ou textes ; dense ou creuse.
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 Si <varname>array</varname> est un vecteur ligne <literal>1 x m</literal>,
                                 <varname>Y</varname> est une matrice <literal>n x m</literal>.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Si <varname>array</varname> est un vecteur colonne <literal>m x 1</literal>,
                                 <varname>Y</varname> est une matrice <literal>m x n</literal>.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Si <varname>array</varname> est une matrice <literal>m x p</literal>,
                                 <varname>Y</varname> est une hypermatrice <literal>m x p x n</literal>.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 If <varname>array</varname> une hypermatrice <literal>m x p x q…</literal>,
                                 <varname>Y</varname> est une hypermatrice
                                 <literal>m x p x q… x n</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>

@@ -56,23 +56,23 @@
                 <listitem>
                     <literal>itask</literal> sets the integration mode:
                     <itemizedlist>
-                        <listitem>1: 指定した時間で通常の計算を行う</listitem>
-                        <listitem>2 :
+                        <listitem><para>1: 指定した時間で通常の計算を行う</para></listitem>
+                        <listitem><para>2 :
                             (<literal>ode</literal>の出力の最初行で指定した) メッシュ点で計算
-                        </listitem>
-                        <listitem>3 : 1内部メッシュ点で1ステップ進め,戻る</listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>3 : 1内部メッシュ点で1ステップ進め,戻る</para></listitem>
+                        <listitem><para>
                             4 : オーバーシュート<literal>tcrit</literal>なしに通常の計算を行う
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             5 : <literal>tcrit</literal>を指定せずに,1ステップ進め,戻る
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </listitem>
-                <listitem>
+                <listitem><para>
                     判定時間 <literal>tcrit</literal> は上記のように
                     <literal>itask</literal>が 4または5の場合のみ使用されます.
-                </listitem>
+                </para></listitem>
                 <listitem>
                     <literal>h0</literal> 最初に試すステップ
                 </listitem>
@@ -85,23 +85,23 @@
                 <listitem>
                     <literal>jactype</literal> やヤコビアンのプロパティを以下のように設定します:
                     <itemizedlist>
-                        <listitem>0: 関数反復, ヤコビアンを用いない
+                        <listitem><para>0: 関数反復, ヤコビアンを用いない
                             (<literal>"adams"</literal> または <literal>"stiff"</literal>
                             のみ)
-                        </listitem>
-                        <listitem>1 : ユーザ提供の完全なヤコビアン</listitem>
-                        <listitem>2 : 内部的に生成した対角ヤコビアン </listitem>
-                        <listitem>3: 内部的に生成した対角ヤコビアン
+                        </para></listitem>
+                        <listitem><para>1 : ユーザ提供の完全なヤコビアン</para></listitem>
+                        <listitem><para>2 : 内部的に生成した対角ヤコビアン </para></listitem>
+                        <listitem><para>3: 内部的に生成した対角ヤコビアン
                             (<literal>"adams"</literal> または <literal>"stiff"</literal>
                             のみ)
-                        </listitem>
-                        <listitem>4 : ユーザが提供したバンド行列のヤコビアン (
+                        </para></listitem>
+                        <listitem><para>4 : ユーザが提供したバンド行列のヤコビアン (
                             以下の<literal>ml</literal>および<literal>mu</literal>参照)
-                        </listitem>
-                        <listitem>5 : 内部生成されたバンド行列のヤコビアン
+                        </para></listitem>
+                        <listitem><para>5 : 内部生成されたバンド行列のヤコビアン
                             (以下の<literal>ml</literal> および <literal>mu</literal>
                             参照)
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </listitem>
                 <listitem>

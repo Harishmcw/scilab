@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="ru" xml:id="comparison">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="comparison">
     <refnamediv>
         <refname>сравнение</refname>
         <refpurpose>операторы сравнения, отношения</refpurpose>
@@ -413,11 +410,11 @@ sine == sin
                     <itemizedlist>
                         <listitem>
                             <literal>~</literal> (отрицание) сейчас имеет приоритет выше, чем у
-                            операций сравнения (<literal>==  ~=  &lt;  &lt;=  >=  ></literal>).
+                            операций сравнения (<literal>==  ~=  &lt;  &lt;=  &gt;=  &gt;</literal>).
                         </listitem>
-                        <listitem>
+                        <listitem><para>
                             Комплексные числа с нулевой мнимой частью теперь сравниваются как вещественные числа.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

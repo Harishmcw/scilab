@@ -11,10 +11,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="colorbar">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="colorbar">
     <refnamediv>
         <refname>colorbar</refname>
         <refpurpose>draws a vertical color bar</refpurpose>
@@ -35,17 +32,17 @@
         <title>Arguments</title>
         <para>
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     Let U be the Z values of the plot for which a colorbar scale is needed, %inf,
                     -%inf and %nan values being ignored.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     Let minU and maxU be the minimum and the maximum of U values.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     Let Nc be the Number of colors in the current color map:
                     <literal>Nc = size(gcf().color_map,1)</literal>.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <variablelist>
@@ -162,12 +159,12 @@
         <para>
             sets umin=minU and umax=maxU.
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     For a Matplot.image_type="index", sets colminmax = [minU maxU].
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     Otherwise, sets colminmax = [1 Nc]
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <para><emphasis role="bold">colorbar(umin, umax, , Format)</emphasis></para>
@@ -451,7 +448,7 @@ Sgrayplot(x, x, z, zminmax = [-0.6 0.8], colminmax = [5 11]);
 contour(x,x,z,[-0.6 -0.4 -0.2 0.2 0.4 0.6]);
 colorbar(-0.6, 0.8,[5 11]);
             ]]></programlisting>
-            <scilab:image><![CDATA[
+            <scilab:image>
 x = linspace(0,1,81);
 z = cos(2*%pi*x)'*sin(2*%pi*x);
 n = 8;
@@ -471,7 +468,7 @@ subplot(1,2,2)
 Sgrayplot(x, x, z, zminmax = [-0.6 0.8], colminmax = [5 11]);
 contour(x,x,z,[-0.6 -0.4 -0.2 0.2 0.4 0.6]);
 colorbar(-0.6, 0.8,[5 11]);
-            ]]></scilab:image>
+            </scilab:image>
         </refsect3>
         <!--===================================================-->
         <refsect3>
@@ -518,7 +515,7 @@ subplot(2,2,4)
 plotSphere();
 colorbar(,,[1 $/2]);  // graduations on [-0.3, 0]
             ]]></programlisting>
-            <scilab:image><![CDATA[
+            <scilab:image>
 function [zz, zz1] = plotSphere()
     r = 0.3;
     orig = [1.5 0 0];
@@ -549,16 +546,16 @@ subplot(2,2,2)
 plotSphere();
 colorbar(0.0, 0.15, -1);// graduations on [0, 0.15]
 
-// 3.2) Selection of a colormap interval. umin & umax set accordingly
+// 3.2) Selection of a colormap interval. umin &amp; umax set accordingly
 subplot(2,2,3)
 plotSphere();
 colorbar(,,[50 100]);  // graduations on [0, 0.3]
 
-// 3.3) Selection of the first half of the colormap. umin & umax set accordingly
+// 3.3) Selection of the first half of the colormap. umin &amp; umax set accordingly
 subplot(2,2,4)
 plotSphere();
 colorbar(,,[1 $/2]);  // graduations on [-0.3, 0]
-            ]]></scilab:image>
+            </scilab:image>
             </para>
         </refsect3>
         <refsect3>
@@ -589,7 +586,7 @@ colorbar(,,[0.6 1]);
 
 gcf().children([2 4]).rotation_angles = [55 45];
                 ]]></programlisting>
-            <scilab:image><![CDATA[
+            <scilab:image>
 function plotSample()
     t=[-4:0.1:4];
     e = plot3d(t,t,sin(t)'*cos(t));
@@ -612,15 +609,15 @@ plotSample();
 colorbar(,,[0.6 1]);
 
 gcf().children([2 4]).rotation_angles = [55 45];
-            ]]></scilab:image>
+            </scilab:image>
             </para>
         </refsect3>
         <refsect3>
             <title>Example #6: Demo</title>
             <para>
-                <programlisting role="example">
+                <programlisting role="example"><![CDATA[
 exec("SCI/modules/graphics/demos/colormap/colormaps.dem.sce",-1)
-                </programlisting>
+                ]]></programlisting>
             </para>
         </refsect3>
     </refsection>
@@ -654,19 +651,19 @@ exec("SCI/modules/graphics/demos/colormap/colormaps.dem.sce",-1)
                 <revnumber>6.0.2</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             colorbar() syntax added.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             implicit umin or/and umax values can now be infered either from actual
                             U data values, or from colminmax and the colormap size.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             colminmax bounds can now be specified as fractions of the colormap size.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             umin=-%inf and umax=%inf semantics are now available.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>
@@ -674,12 +671,12 @@ exec("SCI/modules/graphics/demos/colormap/colormaps.dem.sce",-1)
                 <revnumber>6.1.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             $ can be used in colminmax.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             After calling colorbar(), gce() provides the color bar's handle.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

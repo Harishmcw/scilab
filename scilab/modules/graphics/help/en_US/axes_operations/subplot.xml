@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="subplot">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="subplot">
     <refnamediv>
         <refname>subplot</refname>
         <refpurpose>
@@ -36,25 +33,25 @@
         <variablelist>
             <varlistentry>
                 <term>m, n, p</term>
-                <listitem>
-                    integers > 0. (m,n) = numbers of rows and columns of the virtual grid.
+                <listitem><para>
+                    integers &gt; 0. (m,n) = numbers of rows and columns of the virtual grid.
                     p = index of the targeted cell.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>mnp</term>
-                <listitem>
+                <listitem><para>
                     an integer with decimal notation <literal>mnp</literal>
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>ax</term>
-                <listitem>
+                <listitem><para>
                     handle of the created Axes entity
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

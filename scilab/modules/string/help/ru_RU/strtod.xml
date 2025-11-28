@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="strtod" xml:lang="ru">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="strtod" xml:lang="ru">
     <refnamediv>
         <refname>strtod</refname>
         <refpurpose>проверка синтаксиса и преобразование строк литеральных чисел в десятичные числа</refpurpose>
@@ -72,25 +69,25 @@
             Инструкция <code>[d, tails] = strtod(str)</code> проверяет синтаксис каждого строкового
             значения  <varname>str</varname> и пытается интерпретировать его содержимое как десятичное число:
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     Если это удалось, по крайней мере для головной части <varname>str(i)</varname>,
                     то соответствующее число возвращается в <varname>d(i)</varname>. Если возможно,
                     завершающая часть <varname>str(i)</varname> игнорируется и возвращается в
                     <varname>tails(i)</varname>; в противном случае <varname>tails(i)</varname> возвращает "".
-               </listitem>
-                <listitem>
+               </para></listitem>
+                <listitem><para>
                     В противном случае <varname>d(i)</varname> возвращает <literal>%nan</literal>,
                     а <varname>tails(i)</varname> полностью равна <varname>str(i)</varname>.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <warning>
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     Комплексные числа: функция <function>strtod(..)</function> проверяет
                     синтаксис и возвращает только их вещественную часть при условии, что она записана перед
                     мнимой частью.
-                </listitem>
+                </para></listitem>
                 <listitem>
                     <function>strtod(..)</function> не признаёт никаких разделителей тысяч, ни " ", ни ",",
                     ни каких иных.
@@ -112,7 +109,7 @@ s = ["-0.034" "- 0.034"  "+1234.5678" "1234 5678"
      "%F"     "0x19B"    "#14C4"      "o5745"
      ]
 strtod(s)
-]]>             </programlisting>
+             ]]></programlisting>
                 <screen><![CDATA[  s  =
 !-0.034  - 0.034   +1234.5678  1234 5678   !
 !-.764   +.432     12,231.7    -5.458,871  !
@@ -134,11 +131,11 @@ strtod(s)
                     <function>strtod(..)</function> не интерпретирует эскейп-последовательности  <literal>"\n"</literal>,
                     <literal>"\t"</literal> и др.
                 </listitem>
-                <listitem>
+                <listitem><para>
                     Эта функция основана на Си-функции strtod, которая по-разному ведёт себя в  Windows и Linux.
                     На самом деле в Windows можно использовать "d" и "D" для экспонент, но нельзя использовать
                     шестнадцатеричные числа.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </warning>
     </refsection>

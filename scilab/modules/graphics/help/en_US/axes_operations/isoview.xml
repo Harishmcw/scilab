@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="isoview">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="isoview">
     <refnamediv>
         <refname>isoview</refname>
         <refpurpose>tunes isometric rendering of graphical axes
@@ -38,18 +35,18 @@
         <variablelist>
             <varlistentry>
                 <term>"on" | "off" | &lt;none&gt;</term>
-                <listitem>
+                <listitem><para>
                     Enables or disables or switches the isometric rendering for all considered axes.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>idGraphics</term>
-                <listitem>
+                <listitem><para>
                     Vector of graphic handles. All the related axes are processed.
                     By default, the current axes is processed.
                     <para/>
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -77,19 +74,19 @@
             <literal>isoview(idGraphics,..)</literal> runs on axes related
             to each graphic object listed in the vector <varname>idGraphics</varname>:
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     If <varname>idGraphics(i)</varname> is a figure's handle,
                     all its Axes are considered.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     If <varname>idGraphics(i)</varname> is an Axes,
                     it is considered as is.
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     If <varname>idGraphics(i)</varname> is the handle of a
                     sub-axes component (such as a polyline, a compound, etc),
                     its hosting axes is considered.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <note>
@@ -119,12 +116,12 @@
                                 <td>independent X, Y and Z scales. In 3D, improved aspect ratios when X/Y/Z ranges are very different.</td>
                 </tr>
                 <tr>
-                    <th></th><td align="center">off</td>
+                    <th/><td align="center">off</td>
                             <td align="center">off</td>
                             <td>Independent X, Y, Z scales. In 3D, rendered X/Y/Z scales ratios are close to the data ones</td>
                 </tr>
                 <tr>
-                    <th></th><td align="center">on</td>
+                    <th/><td align="center">on</td>
                              <td align="center">on</td>
                              <td>Scales are such that the axes looks square or cubic</td>
                 </tr>
@@ -269,8 +266,8 @@ xtitle("with frameflag=4")
                 <revnumber>6.0.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>input flags "on"|"off" added.</listitem>
-                        <listitem>input parameters &lt;none&gt; or idGraphics added.</listitem>
+                        <listitem><para>input flags "on"|"off" added.</para></listitem>
+                        <listitem><para>input parameters &lt;none&gt; or idGraphics added.</para></listitem>
                         <listitem>
                             <literal>isoview(xmin, xmax, ymin, ymax)</literal> marked as deprecated.
                         </listitem>

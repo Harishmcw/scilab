@@ -11,10 +11,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml"
-    xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-    xmlns:scilab="http://www.scilab.org" xml:id="cutaxes" xml:lang="fr">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="cutaxes" xml:lang="fr">
     <refnamediv>
         <refname>cutaxes</refname>
         <refpurpose>
@@ -86,21 +83,21 @@
                     <para>
                         vecteur ou matrice d'abscisses réelles.
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 Si <varname>x</varname> et <varname>y</varname> sont des vecteurs,
                                 il faut <literal>length(x)==length(y)</literal>
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Si <varname>x</varname> est un vecteur et <varname>y</varname> est
                                 une matrice, les mêmes abscisses sont partagées par toutes les
                                 courbes données en colonnes de <varname>y</varname>, et nous devons
                                 avoir <literal>length(x)==size(y,1)</literal>.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Si <varname>x</varname> et <varname>y</varname> sont des matrices,
                                 elles doivent être de mêmes tailles. <literal>x(:,i)</literal> sont
                                 alors les abscisses respectives de <literal>y(:,i)</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -148,7 +145,7 @@
                         portions de l'axe peuvent être ordonnées et présentées à souhait.
                     </para>
                     <para>
-                        Si un intervalle est spécifié tel que <literal>start > end</literal>, l'axe
+                        Si un intervalle est spécifié tel que <literal>start &gt; end</literal>, l'axe
                         est inversé sur la partie concernée.
                     </para>
                 </listitem>
@@ -284,7 +281,7 @@
                         section en tirets. Un exemple est fourni et illustré plus loin.
                     </para>
                     <note>
-                        Le vecteur des identifiants des courbes n° c1 à c2 > c1 pour l'unique
+                        Le vecteur des identifiants des courbes n° c1 à c2 &gt; c1 pour l'unique
                         intervalle n° i est donné par
                         <literal>Axes(i).children($).children($-c1+1:-1:$-c2+1)</literal>.
                     </note>
@@ -329,10 +326,10 @@
                     utilisées pour définir la zone de dessin avant d'appeler
                     <function>cutaxes()</function>.
                 </listitem>
-                <listitem>
+                <listitem><para>
                     Un rectangle à zoomer portant sur plusieurs intervalles peut être défini de
                     manière interactive.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </note>
         <refsect3 id="cutaxes_titles">
@@ -412,7 +409,7 @@ c1(3).thickness = 2;              //    .. et trait plus épais
 // Mise en mode logarithmique de la 3ème partie de l'axe fragmenté X
 a(3).log_flags = "lnn";
         ]]></programlisting>
-            <scilab:image><![CDATA[
+            <scilab:image>
                 x = [-7.5:0.5:200]';
                 y =  exp(x/30).*(1+0.5*sin(x));
 
@@ -433,7 +430,7 @@ a(3).log_flags = "lnn";
 
                 // Setting X-axis of the third section in log:
                 a(3).log_flags = "lnn";
-         ]]></scilab:image>
+         </scilab:image>
             <para/>
             </refsect3>
             <refsect3 id="cutaxes_xmultiscale">
@@ -461,7 +458,7 @@ title "Comportement singulier en r=0"
 ylabel Ordonnées
 xlabel(a(2), "Rayon r")
          ]]></programlisting>
-            <scilab:image><![CDATA[
+            <scilab:image>
                 x = logspace(-2,2,500)';
                 y = sin(10*log(x)).*(x.^0.3);
 
@@ -475,7 +472,7 @@ xlabel(a(2), "Rayon r")
                 title "Radial singularity on 0"
                 ylabel Ordinates
                 xlabel(a(2), "Radius")
-         ]]></scilab:image>
+         </scilab:image>
         </refsect3>
 
         <refsect3 id="cutaxes_ymultiscale">
@@ -501,7 +498,7 @@ legend(["Courbe 1" "Courbe 2"], "in_upper_left");
 // a($).grid(1) = -1;         // supprime la grille verticale commune
 // a(1:$-1).grid(:,2) = -1;   // supprime les grilles horizontales
          ]]></programlisting>
-            <scilab:image><![CDATA[
+            <scilab:image>
             x = [-8:0.2:100]';
             y =  exp(x/14).*(1+0.5*sin(x));
             intervals = [0.01 10 ; 10 max(y)];
@@ -515,7 +512,7 @@ legend(["Courbe 1" "Courbe 2"], "in_upper_left");
             xlabel Abscissae
             ylabel(a(2), "Ordinates")  // a(2) is now the current axes
             legend(["Curve 1" "Curve 2"], "in_upper_left");
-         ]]></scilab:image>
+         </scilab:image>
             <para>
                 <emphasis role="bold">
                     Exemple n° 2: faibles rebonds des ailes de sinc<superscript>2</superscript>()
@@ -543,7 +540,7 @@ subplot(1,2,2)
 Axes = cutaxes(ax0, "y",[0 0.1 ; 0.1 1], "widths","-");
 is_handle_valid(ax0)  // %T: le repère graphique initial subsiste
          ]]></programlisting>
-            <scilab:image><![CDATA[
+            <scilab:image>
             x = linspace(-15,15,400);
             clf
             subplot(1,2,1)
@@ -556,7 +553,7 @@ is_handle_valid(ax0)  // %T: le repère graphique initial subsiste
             set(d, "mark_size",4, "foreground",grey, "font_foreground",grey, "orientation",8);
             subplot(1,2,2)
             Axes = cutaxes(ax0, "y",[0 0.1 ; 0.1 1], "widths","-");
-         ]]></scilab:image>
+         </scilab:image>
             <para>
                 Ci-après, <literal>gca()</literal> reste sur la zone où nous traçons la courbe dans
                 son repère graphique initial, avant d'appeler cutaxes().
@@ -573,7 +570,7 @@ ax0 = gca();
 Axes = cutaxes(ax0, "y",[0 0.1 ; 0.1 1], "widths","-");
 is_handle_valid(ax0)  // %F: le repère graphique initial a été supprimé
          ]]></programlisting>
-            <scilab:image><![CDATA[
+            <scilab:image>
             x = linspace(-15,15,400);
             clf
             subplot(1,2,1)
@@ -581,7 +578,7 @@ is_handle_valid(ax0)  // %F: le repère graphique initial a été supprimé
             plot2d(x, sinc(x).^2)
             ax0 = gca();
             Axes = cutaxes(ax0, "y", [0 0.1 ; 0.1 1], "widths","-");
-         ]]></scilab:image>
+         </scilab:image>
         </refsect3>
 
     <refsect3 id="cutaxes_patch2D">
@@ -600,7 +597,7 @@ subplot(1,2,2)
 intervals = [-0.03 -0.02; -0.013 -0.007 ; 0 0.01];
 axes = cutaxes(x0, "y",intervals, "ticksmode","alt", "widths","isoscaled");
      ]]></programlisting>
-        <scilab:image><![CDATA[
+        <scilab:image>
             gcf().axes_size = [925 455];
             subplot(1,2,1)
             Matplot1();
@@ -611,7 +608,7 @@ axes = cutaxes(x0, "y",intervals, "ticksmode","alt", "widths","isoscaled");
             subplot(1,2,2)
             intervals = [-0.03 -0.02; -0.013 -0.007 ; 0 0.01];
             axes = cutaxes(x0, "y",intervals, "ticksmode","alt", "widths","isoscaled");
-     ]]></scilab:image>
+     </scilab:image>
         </para>
     </refsect3>
 

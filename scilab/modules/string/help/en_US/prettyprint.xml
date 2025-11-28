@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="prettyprint" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="prettyprint" xml:lang="en">
     <refnamediv>
         <refname>prettyprint</refname>
         <refpurpose>
@@ -41,16 +38,16 @@
                 <listitem>
                     <para>a Scilab object.
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 Supported types: booleans, encoded integers, real or complex numbers,
                                 polynomials and rationals with real or complex coefficients, strings,
                                 cells, linear dynamical systems (as generated with syslin()),
                                 other Tlists.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Supported sizes: scalar, vector, matrix. Hypermatrices are not
                                 supported (only the first page is processed.)
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -106,29 +103,29 @@
                         delimiters. The default value is %T (true).
                         The delimiters depend on the export format. It is
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 '$' for latex and tex
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 nothing for mathml
-                            </listitem>
+                            </para></listitem>
                             <listitem>
                                 <para>
                                     for HTML:
                                     <itemizedlist>
-                                        <listitem>
+                                        <listitem><para>
                                             nothing if <varname>processByElement</varname> is
                                             <literal>%T</literal> ;
-                                        </listitem>
-                                        <listitem>
+                                        </para></listitem>
+                                        <listitem><para>
                                             or the opening tag
-                                            <literal>&lt;table valign="middle" cellspacing="0" cellpadding="3" ..></literal>
-                                            otherwise. Note that the "&lt;/table>"
+                                            <literal>&lt;table valign="middle" cellspacing="0" cellpadding="3" ..&gt;</literal>
+                                            otherwise. Note that the "&lt;/table&gt;"
                                             closure is then always included, even if
                                             <varname>isWrapped</varname> is <literal>%F</literal>.
                                             This allows to fully customize the table style and attributes,
                                             instead of using the default ones.
-                                        </listitem>
+                                        </para></listitem>
                                     </itemizedlist>
                                 </para>
                             </listitem>
@@ -175,31 +172,31 @@
         <refsect3>
             <title>Rendering some MathML or/and LaTeX codes in a HTML page:</title>
             <para>
-                Only the Firefox web browser supports natively the &lt;math> MathML tag,
+                Only the Firefox web browser supports natively the &lt;math&gt; MathML tag,
                 that can embed some mathML code, and renders it.
             </para>
             <para>
                 To render MathML code in <emphasis>any</emphasis> web browser,
                 <itemizedlist>
-                    <listitem>
+                    <listitem><para>
                         put the following HTML instruction only once before the first use of
-                        <literal>&lt;math></literal>:
-                        &lt;script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async/>.
-                        This is typically done in the <literal>&lt;head>..&lt;/head></literal>
+                        <literal>&lt;math&gt;</literal>:
+                        &lt;script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async/&gt;.
+                        This is typically done in the <literal>&lt;head&gt;..&lt;/head&gt;</literal>
                         section of the HTML page.
-                    </listitem>
-                    <listitem>
-                        put every set of MathML instructions between <literal>&lt;math>..&lt;/math></literal>.
-                    </listitem>
+                    </para></listitem>
+                    <listitem><para>
+                        put every set of MathML instructions between <literal>&lt;math&gt;..&lt;/math&gt;</literal>.
+                    </para></listitem>
                 </itemizedlist>
             </para>
             <note>
                 <para>
-                    The same <literal>&lt;script..></literal> instruction declaring the
+                    The same <literal>&lt;script..&gt;</literal> instruction declaring the
                     <emphasis>MathJax</emphasis> package can be used to parse and render
                     LaTeX expressions directly written in the HTML code, embedded between
                     <literal>\[ ..\]</literal> brackets instead of
-                    <literal>&lt;math>..&lt;/math></literal>.
+                    <literal>&lt;math&gt;..&lt;/math&gt;</literal>.
                 </para>
                 <para>
                     Hence, the HTML code of a page can mix some LaTeX and MathML instructions
@@ -389,7 +386,7 @@ y = y - strange(stringbox(obj, 0, 0)(2,:))-0.02;
 xstring(0.1, y, obj);
 set(gca().children, "fractional_font","on", "font_size",2.5);
  ]]></programlisting>
-    <scilab:image><![CDATA[
+    <scilab:image>
         bool = [ %t %t; %f %t ]
         i16 = int16([
           26595  1212  4257 -4466  9784
@@ -400,8 +397,8 @@ set(gca().children, "fractional_font","on", "font_size",2.5);
         cx = [complex(1,%nan), complex(-1.25d-12, 2)
               complex(%inf,6.1e167), complex(1,-%inf)]
         p  = [[0*%z ; %z], (%i-%z).^[1 3;2 4]]; string(p)
-        text = ["André''s got 50% of 1430 $, & the ""remainder"" 1 month later."
-                "x=A\B is such that A*x=B, with A in {a<b, 1-a, ~a, ^a}. _#"]
+        text = ["André''s got 50% of 1430 $, &amp; the ""remainder"" 1 month later."
+                "x=A\B is such that A*x=B, with A in {a&lt;b, 1-a, ~a, ^a}. _#"]
         ce = {["a b"; "cdefg"], %t, %z./[%z-1, %z^2+1] ; (1-%s)^3, %pi, int8(rand(2,3)*200)}
 
         A = grand(3,3,"uin",-999,999)/100;
@@ -417,7 +414,7 @@ set(gca().children, "fractional_font","on", "font_size",2.5);
         gcf().axes_size = [500 670];
         gca().margins = 0.01*[1 1 1 1];
         for obj = L
-            if type(obj)<>10 | part(obj,$)<>":"
+            if type(obj)&lt;&gt;10 | part(obj,$)&lt;&gt;":"
                 obj = prettyprint(obj, "latex");
             end
             r = stringbox(obj, 0, 0);
@@ -428,7 +425,7 @@ set(gca().children, "fractional_font","on", "font_size",2.5);
         y = y - strange(stringbox(obj, 0, 0)(2,:))-0.02;
         xstring(0.1, y, obj);
         set(gca().children, "fractional_font","on", "font_size",2.5);
-    ]]></scilab:image>
+    </scilab:image>
     <para/>
     <para>
         <emphasis role="bold">Export to LaTeX and rendering in a HTML.5 page for any web browser</emphasis>,
@@ -479,7 +476,7 @@ winopen(File)  // Display the page in your browser
     <para/>
     <para>
         <emphasis role="bold">MathML:</emphasis> Exporting Scilab objects into MathML, and
-        rendering them in a HTML page using the &lt;math> tag.
+        rendering them in a HTML page using the &lt;math&gt; tag.
         We still use <emphasis>MathJax</emphasis> to render the code in any web browser:
     </para>
     <programlisting role="example"><![CDATA[
