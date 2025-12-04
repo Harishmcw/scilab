@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+ * Copyright (C) 2025 - Dassault Systèmes S.E.
+ *
+ * Copyright (C) 2012 - 2016 - Scilab Enterprises
+ *
+ * This file is hereby licensed under the terms of the GNU GPL v2.0,
+ * pursuant to article 5.3.4 of the CeCILL v.2.1.
+ * This file was originally licensed under the terms of the CeCILL v2.1,
+ * and continues to be available under such terms.
+ * For more information, see the COPYING file which you should have received
+ * along with this program.
+ *
+ -->
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
+        xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
+        xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
+        xml:lang="fr" xml:id="operator_broadcast">
+    <refnamediv>
+        <refname>operator_broadcast</refname>
+        <refpurpose>Extension automatique (broadcast) des dimensions unitaires pour les opérateurs binaires</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntaxe</title>
+        <synopsis>
+            X op Y
+        </synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>X, Y</term>
+                <listitem>
+                    <para>
+                        Scalaires, vecteurs, matrices ou hypermatrices de nombres (réels ou complexes),
+                        entiers codés, polynômes, rationnels ou chaînes, selon l'opérateur appliqué.
+                    </para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>
+            Le broadcast reproduit automatiquement toute dimension égale à <literal>1</literal>
+            pour que les deux opérandes aient la même forme avant l'application d'un opérateur
+            binaire élément par élément. Les dimensions manquantes en fin sont supposées valoir
+            <literal>1</literal>. La taille obtenue est le maximum des deux formes, dimension par dimension.
+        </para>
+        <para>
+            Si, après avoir complété avec des <literal>1</literal>, une dimension diffère et qu'aucun
+            opérande n'a <literal>1</literal> sur cet axe, le calcul s'arrête avec l'erreur habituelle
+            <literal>"Mauvaises dimensions pour l'opération"</literal>.
+        </para>
+        <para>
+            Un scalaire est un cas particulier où toutes les dimensions valent <literal>1</literal> :
+            l'extension des scalaires est donc un sous-cas du broadcast.
+        </para>
+        <para>
+            Le broadcast est actuellement implémenté pour l'opérateur <literal>+</literal>
+            (addition numérique, concaténation de texte, addition de polynômes et d'entiers codés).
+            Les autres opérateurs requièrent encore des dimensions identiques tant qu'ils
+            n'adoptent pas la même règle.
+        </para>
+    </refsection>
+    <refsection>
+        <title>Exemples</title>
+        <programlisting role="example"><![CDATA[
+// Doubles
+a = [1; 2];
+b = [10 20 30];
+a + b
+ ]]></programlisting>
+    <screen><![CDATA[
+--> a = [1; 2];
+--> b = [10 20 30];
+--> a + b
+ ans  =
+   11.   21.   31.
+   12.   22.   32.
+]]></screen>
+    <programlisting role="example"><![CDATA[
+// Complex doubles
+ca = [1+%i; -2+2*%i];
+cb = [%i, 2-%i, -1+3*%i];
+ca + cb
+ ]]></programlisting>
+    <screen><![CDATA[
+--> ca = [1+%i; -2+2*%i];
+--> cb = [%i, 2-%i, -1+3*%i];
+--> ca + cb
+ ans  =
+   1. + 2.i   3. + 0.i  0. + 4.i
+  -2. + 3.i   0. + i   -3. + 5.i
+]]></screen>
+    <programlisting role="example"><![CDATA[
+// Polynomials
+pcol = [%s; 1 + %s];
+prow = [%s^2, 2 - %s];
+pcol + prow
+ ]]></programlisting>
+    <screen><![CDATA[
+--> pcol = [%s; 1 + %s];
+--> prow = [%s^2, 2 - %s];
+--> pcol + prow
+ ans  =
+   s +s^2       2
+   1. +s +s^2   3
+]]></screen>
+    <programlisting role="example"><![CDATA[
+// Incompatible shapes still fail
+[1 2; 3 4] + ones(3, 2)
+ ]]></programlisting>
+    <screen><![CDATA[
+--> [1 2; 3 4] + ones(3, 2)
+
+Operator +: Wrong dimensions for operation [2x2] + [3x2], same dimensions expected.
+]]></screen>
+    </refsection>
+    <refsection role="see also">
+        <title>Voir aussi</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="plus">plus</link>
+            </member>
+            <member>
+                <link linkend="minus">minus</link>
+            </member>
+            <member>
+                <link linkend="size">size</link>
+            </member>
+            <member>
+                <link linkend="ndims">ndims</link>
+            </member>
+            <member>
+                <link linkend="symbols">symbols</link>
+            </member>
+            <member>
+                <link linkend="overloading">overloading</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>
