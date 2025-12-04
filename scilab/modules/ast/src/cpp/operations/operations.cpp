@@ -1,4 +1,4 @@
-﻿// operations.cpp : Defines the exported functions for the DLL application.
+// operations.cpp : Defines the exported functions for the DLL application.
 //
 
 #include "operations.hxx"
@@ -12,14 +12,7 @@
 #include "types_or.hxx"
 #include "types_comparison_eq.hxx"
 #include "types_comparison_ne.hxx"
-#include "types_kronecker.hxx"
 #include "localization.hxx"
-#include "types_tools.hxx"
-
-extern "C"
-{
-#include "sciprint.h"
-}
 
 void initOperationArray()
 {
@@ -71,4 +64,3 @@ std::wstring errorMultiplySize(types::GenericType* pGT1, types::GenericType* pGT
     os_swprintf(pMsg, bsiz, _W("Operator %ls: Wrong dimensions for operation [%ls] %ls [%ls].\n").c_str(), L"*", pGT1->DimToString().c_str(), L"*", pGT2->DimToString().c_str());
     return pMsg;
 }
-
