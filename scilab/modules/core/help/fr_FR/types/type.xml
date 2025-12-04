@@ -58,9 +58,8 @@
             </varlistentry>
             <varlistentry>
                 <term>2</term>
-                <listitem>
-                    <link linkend="poly">polynômes</link> à coefficients réels ou complexes.
-                </listitem>
+                <listitem><para><link linkend="poly">polynômes</link> à coefficients réels ou complexes.
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>4</term>
@@ -70,15 +69,13 @@
             </varlistentry>
             <varlistentry>
                 <term>5</term>
-                <listitem>
-                    <link linkend="sparse">matrice creuse numérique à valeurs réelles ou complexes</link>.
-                </listitem>
+                <listitem><para><link linkend="sparse">matrice creuse numérique à valeurs réelles ou complexes</link>.
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>6</term>
-                <listitem>
-                    <link linkend="sparse">matrice creuse booléenne</link>.
-                </listitem>
+                <listitem><para><link linkend="sparse">matrice creuse booléenne</link>.
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>7</term>
@@ -88,18 +85,16 @@
             </varlistentry>
             <varlistentry>
                 <term>8</term>
-                <listitem>
-                    <link linkend="int8">entiers</link> encodés
+                <listitem><para><link linkend="int8">entiers</link> encodés
                     sur 1 octet (int8, uint8), 2 octets (int16, uint16), 4 octets (int32, uint32),
                     ou 8 octets (int64, uint64).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>9</term>
-                <listitem>
-                    <link linkend="graphics_entities">identifiants d'objets graphiques</link>
+                <listitem><para><link linkend="graphics_entities">identifiants d'objets graphiques</link>
                     ("handles").
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>10</term>
@@ -109,9 +104,8 @@
             </varlistentry>
             <varlistentry>
                 <term>13</term>
-                <listitem>
-                    <link linkend="function">Fonction</link> en langage Scilab compilé.
-                </listitem>
+                <listitem><para><link linkend="function">Fonction</link> en langage Scilab compilé.
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>14</term>
@@ -121,9 +115,8 @@
             </varlistentry>
             <varlistentry>
                 <term>15</term>
-                <listitem>
-                    <link linkend="list">Liste</link> simple.
-                </listitem>
+                <listitem><para><link linkend="list">Liste</link> simple.
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>16</term>

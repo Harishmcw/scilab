@@ -81,10 +81,7 @@
                 </para></listitem>
                 <listitem><para>
                   En utilisant <code>xmlSetValues</code> comme suit (ici pour ieee(1)) :
-                  <para>
-                  <literal>xmlSetValues("//general/body/environment", ["fpe";"1"])</literal>
-                  </para>
-                </para></listitem>
+                  </para></listitem>
                 <listitem><para>
                     Ou en indiquant <literal>ieee(mod)</literal> dans votre fichier de démarrage
                     personnel.

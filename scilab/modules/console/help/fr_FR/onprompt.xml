@@ -48,9 +48,8 @@
         </para>
         <note>
             <itemizedlist>
-                <listitem>
-                    <literal>%onprompt()</literal> peut être (re)définie à chaque niveau d'exécution.
-                </listitem>
+                <listitem><para><literal>%onprompt()</literal> peut être (re)définie à chaque niveau d'exécution.
+                </para></listitem>
                 <listitem><para>
                     Si un journal est ouvert (avec <literal>diary()</literal>), tout affichage
                     réalisé par <literal>%onprompt()</literal> en console est enregistré avec tous

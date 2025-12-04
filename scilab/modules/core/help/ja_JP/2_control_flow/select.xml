@@ -122,10 +122,9 @@
                 <revnumber>6.0.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>select</literal> is now protected:
+                        <listitem><para><literal>select</literal> is now protected:
                             Assignments like <literal>select=1</literal> are no longer possible.
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             The number of characters used to define the body of any conditional instruction (<literal>if</literal>, <literal>while</literal>, <literal>for</literal>, or <literal>select/case</literal>) is no more limited to 16k.
                         </para></listitem>

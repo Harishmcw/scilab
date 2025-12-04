@@ -99,8 +99,7 @@
                             pas normalisable :
                             <varname>u</varname> et <varname>H</varname> sont mis à <literal>%nan</literal>.
                         </para></listitem>
-                    </itemizedlist>
-                </para></listitem>
+                    </itemizedlist></para></listitem>
             </itemizedlist>
         </para>
 
@@ -199,7 +198,7 @@ a.children(2).foreground = 1;
 a.children(3).foreground = color("green");
 drawnow()
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             // (OA) = [0 0 1] is reflected in O into (OB) = [ 1 1 0.3 ]:
             [n, H] = householder([0 0 1]', [ 1 1 0.3 ]');
             // "n" is the unit vector orthogonal to the reflecting plane
@@ -244,7 +243,7 @@ drawnow()
             a.children(2).foreground = 1;
             a.children(3).foreground = color("green");
             drawnow
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>Voir aussi</title>

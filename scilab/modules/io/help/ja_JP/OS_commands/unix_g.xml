@@ -74,9 +74,8 @@
         <para>
             <varname>commands</varname>に誤った命令が含まれていると、
             <itemizedlist>
-              <listitem>
-                <varname>rep</varname>が ""に設定されています.
-              </listitem>
+              <listitem><para><varname>rep</varname>が ""に設定されています.
+              </para></listitem>
               <listitem><para>
                 出力変数<varname>msgerr</varname>を使用すると、
                 通常はOS端末に表示されるエラーメッセージがキャッチされて格納されます。

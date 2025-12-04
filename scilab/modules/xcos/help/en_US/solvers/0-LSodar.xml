@@ -40,9 +40,8 @@
                 <listitem><para>
                     It can potentially use <emphasis>BDF</emphasis> and <emphasis>Adams</emphasis> integration methods,
                 </para></listitem>
-                <listitem>
-                    <emphasis>BDF</emphasis> and <emphasis>Adams</emphasis> being implicit stable methods, <emphasis>LSodar</emphasis> is suitable for stiff and nonstiff problems,
-                </listitem>
+                <listitem><para><emphasis>BDF</emphasis> and <emphasis>Adams</emphasis> being implicit stable methods, <emphasis>LSodar</emphasis> is suitable for stiff and nonstiff problems,
+                </para></listitem>
                 <listitem><para>
                     They both look for roots over the integration interval.
                 </para></listitem>
@@ -87,13 +86,13 @@
                     </imageobject>
                 </inlinemediaobject>
             </link>
-            <scilab:image>
+            <scilab:image><![CDATA[
 loadScicos();
 loadXcosLibs();
 importXcosDiagram(SCI + "/modules/xcos/examples/solvers/ODE_Example.zcos");
 scs_m.props.tol(6) = 0;
 try xcos_simulate(scs_m, 4); catch disp(lasterror()); end
-</scilab:image>
+]]></scilab:image>
         </para>
         <para>
             The integral block returns its continuous state, we can evaluate it with <emphasis>LSodar</emphasis> by running the example:

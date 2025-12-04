@@ -34,23 +34,20 @@
                 <listitem><para>
                     массив любого встроенного типа (логический, числовой, текстовый, ...,
                     cell-массив, структура), любого количества размерностей и любых размеров.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>m, n, ...</term>
                 <listitem><para>
                     целые числа, количество блоков <varname>A</varname> для каждой
                     размерности <varname>B</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>siz</term>
                 <listitem><para>
                     вектор числа репликаций: <literal>siz=[m,n,..]</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>B</term>
@@ -58,8 +55,7 @@
                     массив или ND-мерный массив, полученный мозаичным размещением, размерами
                     <literal>[m*size(A,1), n*size(A,2), ..]</literal> или
                     <literal>[siz(1)*size(A,1), siz(2)*size(A,2), ..]</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

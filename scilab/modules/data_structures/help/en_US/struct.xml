@@ -31,8 +31,7 @@
                 <term>field1, field2, ...</term>
                 <listitem><para>
                     strings: Case-sensitive names of the fields of the structure.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>value1, value2, ...</term>
@@ -55,8 +54,7 @@
                 <listitem><para>
                     Scalar structure, or array of structures if at least one value is a non-scalar
                     cells array.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

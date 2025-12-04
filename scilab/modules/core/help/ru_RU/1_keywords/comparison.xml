@@ -408,10 +408,9 @@ sine == sin
                 <revnumber>6.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>~</literal> (отрицание) сейчас имеет приоритет выше, чем у
+                        <listitem><para><literal>~</literal> (отрицание) сейчас имеет приоритет выше, чем у
                             операций сравнения (<literal>==  ~=  &lt;  &lt;=  &gt;=  &gt;</literal>).
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             Комплексные числа с нулевой мнимой частью теперь сравниваются как вещественные числа.
                         </para></listitem>

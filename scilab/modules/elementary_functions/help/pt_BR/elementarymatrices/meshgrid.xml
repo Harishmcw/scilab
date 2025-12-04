@@ -36,15 +36,13 @@
                 <term>u, x, y, z</term>
                 <listitem><para>
                     Vetores de qualquer tipo, de comprimento nx, ny, nz.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>U, V</term>
                 <listitem><para>
                     Matrizes quadradas de tamanho nu x nu
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>X, Y, Z</term>
@@ -52,8 +50,7 @@
                     Matrizes ou hipermatrizes do mesmo tamanho
                     [<emphasis role="bold">ny</emphasis>, nx] ou
                     [<emphasis role="bold">ny</emphasis>, nx, nz].
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -156,7 +153,7 @@ gcf().children.tight_limits = ["on" "on" "on"];
 drawnow
  ]]></programlisting>
         <para/>
-        <scilab:image>
+        <scilab:image><![CDATA[
             // Generating data
             x = -1:0.1:1.7;
             y = -1:0.1:1;
@@ -193,7 +190,7 @@ drawnow
 
             gcf().children.tight_limits = ["on" "on" "on"];
             drawnow
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>Ver Também</title>

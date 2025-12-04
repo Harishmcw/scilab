@@ -82,8 +82,7 @@
                     <para>vecteur à 2 nombres retournés comme paramètres du format actif :
                         <itemizedlist>
                           <listitem><para><literal>mw(1)</literal> représente le type du format :
-                            0 pour <literal>'e'</literal> et 1 pour <literal>'v'</literal>
-                          </para></listitem>
+                            0 pour <literal>'e'</literal> et 1 pour <literal>'v'</literal></para></listitem>
                           <listitem><para><literal>mw(2)</literal> est le nombre de
                             caractères utilisés pour formater chaque nombre.
                           </para></listitem>

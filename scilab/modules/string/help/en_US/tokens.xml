@@ -34,23 +34,20 @@
                 <term>str</term>
                 <listitem><para>
                     A single string to be split. It can include extended UTF-8 international characters.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>separators</term>
                 <listitem><para>
                     Vector of characters. Default value =
                     <literal>[" ", ascii(9)]</literal>, ascii(9) being the horizontal tab.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Chunks</term>
                 <listitem><para>
                     Column vector: Pieces of the split string.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

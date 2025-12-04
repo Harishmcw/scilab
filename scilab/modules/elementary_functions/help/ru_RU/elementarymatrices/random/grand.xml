@@ -864,11 +864,11 @@ scf();
 histplot(10,R);
 xtitle("Случайные числа по нормальному закону распределения из функции grand","X","Частота");
 ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             R = grand(400,800,"nor",0,1);
             histplot(10,R);
             xtitle("Случайные числа по нормальному закону распределения из функции grand","X","Частота");
-        </scilab:image>
+        ]]></scilab:image>
 
         <programlisting role="example"><![CDATA[
 // Возвращает матрицу размером 400 x 800 случайных чисел
@@ -878,11 +878,11 @@ scf();
 histplot(10,R);
 xtitle("Случайные числа с равномерным распределением из функции grand","X","Частота");
  ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             R = grand(400,800,"def");
             histplot(10,R);
             xtitle("Случайные числа с равномерным распределением из функции grand","X","Частота");
-        </scilab:image>
+        ]]></scilab:image>
 
         <programlisting role="example"><![CDATA[
 // Возвращает матрицу размером 400 x 800 случайных чисел
@@ -892,11 +892,11 @@ scf();
 histplot(10,R);
 xtitle("Случайные числа по закону распределения Пуассона из grand","X","Частота");
  ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             R = grand(400,800,"poi",5);
             histplot(10,R);
             xtitle("Случайные числа по закону распределения Пуассона из grand","X","Частота");
-        </scilab:image>
+        ]]></scilab:image>
 
         <para>
             В следующем примере мы генерируем случайные числа по экспоненциальному распределению,
@@ -915,7 +915,7 @@ plot(x,y,"ro-");
 legend(["Эксперимент" "Теория"]);
 xtitle("Случайные числа по экспоненциальному закону распределения из функции grand","X","Частота");
  ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             lambda=1.6;
             N=100000;
             X = grand(1,N,"exp",lambda);
@@ -926,7 +926,7 @@ xtitle("Случайные числа по экспоненциальному з
             plot(x,y,"ro-");
             legend(["Эксперимент" "Теория"]);
             xtitle("Случайные числа по экспоненциальному закону распределения из функции grand","X","Частота");
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             В следующем примере мы генерируем случайные числа по закону гамма-
             распределения, а затем сравниваем эмпирическое распределение с теоретическим.
@@ -945,7 +945,7 @@ plot(XS,P,"r-"); // Теоретическое распределение
 legend(["Эксперимент" "Теория"]);
 xtitle("Интегральная функция распределения случайных чисел по закону гамма-распределения","X","F");
 ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             N=10000;
             A=10;
             B=4;
@@ -958,7 +958,7 @@ xtitle("Интегральная функция распределения сл�
             plot(XS,P,"r-"); // Теоретическое распределение
             legend(["Эксперимент" "Теория"]);
             xtitle("Интегральная функция распределения случайных чисел по закону гамма-распределения","X","F");
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             В следующем примере мы генерируем 10 случайных целых чисел в интервале
             <literal>[1,365]</literal>.
@@ -994,7 +994,7 @@ subplot(1,2,2)
 bar3d(R(:,:,10));
 xtitle("Слой 10");
  ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             R = grand(10,10,10,"nor",0,1);
             subplot(1,2,1)
             bar3d(R(:,:,1));
@@ -1002,7 +1002,7 @@ xtitle("Слой 10");
             subplot(1,2,2)
             bar3d(R(:,:,10));
             xtitle("Слой 10");
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection>
         <title>Получение более или менее предсказуемых чисел</title>

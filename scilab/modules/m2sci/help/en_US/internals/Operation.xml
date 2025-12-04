@@ -31,8 +31,7 @@
                 <listitem><para>
                     Tlist of type "operation", with fields <literal>operator</literal>,
 					<literal>operands</literal>, and <literal>out</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>operator</term>
@@ -46,8 +45,7 @@
                     <literal>"ccc"</literal> (Cells horizontal concatenation {,}),
                     <literal>"crc"</literal> (Cells vertical concatenation {;}),
                     <literal>"ins"</literal> (insertion), <literal>"ext"</literal> (extraction).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>operands</term>
@@ -55,8 +53,7 @@
                     List of Tlists representing operands, of type "cste" (ex: 1.23),
                     "variable" (ex: A), "funcall" (ex: gcf()), or "operation"
                     (ex: (1+3)).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>out</term>
@@ -64,8 +61,7 @@
                     List of TLists representing the operation result(s) (most often
                     unique). Each result is represented as a M2SCI tlist.
                     Default value: list().
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

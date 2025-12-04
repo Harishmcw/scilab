@@ -96,7 +96,7 @@
     </refsection>
     <refsection>
         <title>Граф</title>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x = (10^(0:13)).*.(1:9); x(1)=[]; x($)=1e14;
             [f, p, m] = factorial(x);
             plot2d("ll", x, p+log10(m))
@@ -106,7 +106,7 @@
             set(gca(), "sub_ticks",[8 2], "tight_limits","on");
             gca().data_bounds([1 4]) = [1 2e15];
             gcf().axes_size = [840 470];
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="examples">
         <title>Примеры</title>

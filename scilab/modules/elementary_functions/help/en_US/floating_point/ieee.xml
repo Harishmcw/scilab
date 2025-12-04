@@ -81,10 +81,7 @@
                 <listitem><para>
                   Equivalently, using <code>xmlSetValues</code> as follows
                   (to set the mode to 1) :
-                  <para>
-                  <literal>xmlSetValues("//general/body/environment", ["fpe";"1"])</literal>
-                  </para>
-                </para></listitem>
+                  </para></listitem>
                 <listitem><para>
                     Or by using <literal>ieee(mod)</literal> in your startup file.
                 </para></listitem>

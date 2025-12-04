@@ -33,51 +33,44 @@
                 <term>expr</term>
                 <listitem><para>
                     chaîne de caractères : expression scilab fournissant l'intégrande.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>v</term>
                 <listitem><para>
                     chaîne de caractères : nom de la variable d'intégration.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>x0</term>
                 <listitem><para>
                     nombre réel, la borne inférieure de l'intégration.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>x1</term>
                 <listitem><para>
                     vecteur de nombres réels, les bornes supérieures d'intégration.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>atol</term>
                 <listitem><para>
                     nombre réel positif: erreur absolue maximale acceptable. Par défaut : 1d-13
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rtol</term>
                 <listitem><para>
                     nombre réel positif: erreur relative maximale acceptable. Par défaut : 1d-8
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
                 <listitem><para>
                     vecteur de nombres réels, la valeur de l'intégrale pour chaque
                     <literal>x1(i)</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

@@ -85,8 +85,7 @@
                         </tr>
                     </table>
                     Default value: <literal>"adxy"</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>titles</term>
@@ -94,14 +93,12 @@
                     a vector of three character strings:
                     <literal>[axes_title, x_axis_legend, y_axis_legend]</literal>.
                     By default, the current or default legends and title are unchanged.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>gc</term>
                 <listitem><para>
-                    a list of graphic parameters: <literal>gc=list(dataBounds, xyTicks, lineStyles)</literal>
-                    <table>
+                    a list of graphic parameters: <literal>gc=list(dataBounds, xyTicks, lineStyles)</literal><table>
                         <tr><td>dataBounds:</td>
                             <td><literal>[xmin, ymin, xmax, ymax]</literal> values to assign to
                             <literal>gca().data_bounds</literal> as new axes bounds.
@@ -122,12 +119,9 @@
                                 (solid black 2-thick line with "+" marks).
                             </td>
                         </tr>
-                    </table>
-                    <literal>list(,, lineStyles)</literal> will use default values for
+                    </table><literal>list(,, lineStyles)</literal> will use default values for
                     <literal>dataBounds</literal> and <literal>xyTicks</literal>.
-                    <para/>
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>ok</term>
@@ -279,11 +273,7 @@
                         Activate the asynchronous editor for the targeted figure, either by running
                         <literal>useeditor(gcf().figure_id)</literal>, or by clicking on the edit
                         button
-                        <inlinemediaobject>
-                            <imageobject>
-                                <imagedata fileref="../../../../gui/images/icons/16x16/actions/data_modify.png"/>
-                            </imageobject>
-                        </inlinemediaobject>
+                        
                         in the graphics toolbar.
                     </para></listitem>
                     <listitem><para>
@@ -292,8 +282,7 @@
                     </para></listitem>
                     <listitem><para>
                         Finally, disable the editor:
-                        <literal>useeditor(gcf().figure_id)</literal>
-                    </para></listitem>
+                        <literal>useeditor(gcf().figure_id)</literal></para></listitem>
                 </itemizedlist>
                 Please see the <link linkend="ieditor">ieditor</link> page for more information.
             </para>
@@ -361,16 +350,13 @@ ylabel("Y axis")
                 <revnumber>2023.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>hCurve</literal> and <literal>Axes</literal> optional inputs added.
-                        </listitem>
-                        <listitem>
-                            <literal>"d"</literal> job: deletion of points now allowed.
-                        </listitem>
-                        <listitem>
-                            <literal>Undo</literal> action actually implemented. CTRL-Z implemented.
+                        <listitem><para><literal>hCurve</literal> and <literal>Axes</literal> optional inputs added.
+                        </para></listitem>
+                        <listitem><para><literal>"d"</literal> job: deletion of points now allowed.
+                        </para></listitem>
+                        <listitem><para><literal>Undo</literal> action actually implemented. CTRL-Z implemented.
                             <literal>Redo</literal> and CTRL-Y action added.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

@@ -32,8 +32,7 @@
                 <term>x</term>
                 <listitem><para>
                     Scalar, vector, matrix or hypermatrix of positive decimal or encoded integers.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>pos</term>
@@ -49,9 +48,7 @@
                 <tr align="center"><td>int32 </td><td>31</td><td>  </td><td>uint32</td><td>32</td></tr>
                 <tr align="center"><td>int64 </td><td>63</td><td>  </td><td>uint64</td><td>64</td></tr>
                 <tr align="center"><td>decimal</td><td>1024</td><td>  </td><td/><td/></tr>
-            </table>
-                    <para/>
-                </para></listitem>
+            </table></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
@@ -64,53 +61,42 @@
                     <para>
                         <emphasis role="bold">If <varname>x</varname> is a scalar</emphasis>:
                         <itemizedlist>
-                            <listitem>
-                                <varname>y</varname> has the sizes of <varname>pos</varname>
-                            </listitem>
-                            <listitem>
-                                <literal>y(i,j,..)</literal> is the value of bit
+                            <listitem><para><varname>y</varname> has the sizes of <varname>pos</varname></para></listitem>
+                            <listitem><para><literal>y(i,j,..)</literal> is the value of bit
                                 #<literal>pos(i,j,..)</literal> of <varname>x</varname>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
                         <emphasis role="bold">If <varname>pos</varname> is a scalar</emphasis>:
                         <itemizedlist>
-                            <listitem>
-                                <varname>y</varname> has the sizes of <varname>x</varname>
-                            </listitem>
-                            <listitem>
-                                <literal>y(i,j,..)</literal> is the value of the bit
+                            <listitem><para><varname>y</varname> has the sizes of <varname>x</varname></para></listitem>
+                            <listitem><para><literal>y(i,j,..)</literal> is the value of the bit
                                 #<literal>pos</literal> of <literal>x(i,j,..)</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
                         <emphasis role="bold">If <varname>x</varname> and <varname>pos</varname>
                         are arrays with identical sizes</emphasis>, the processing is element-wise:
                         <itemizedlist>
-                            <listitem>
-                                <varname>y</varname> has the sizes of <varname>x</varname>
-                                and <varname>pos</varname>
-                            </listitem>
-                            <listitem>
-                                <literal>y(i,j,..)</literal> is the value of the bit
+                            <listitem><para><varname>y</varname> has the sizes of <varname>x</varname>
+                                and <varname>pos</varname></para></listitem>
+                            <listitem><para><literal>y(i,j,..)</literal> is the value of the bit
                                 #<literal>pos(i,j,..)</literal> of <literal>x(i,j,..)</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
                         <emphasis role="bold">Otherwise</emphasis>:
                         <itemizedlist>
-                            <listitem>
-                                <varname>y</varname> is a matrix with
+                            <listitem><para><varname>y</varname> is a matrix with
                                 <literal>length(x)</literal> rows and
                                 <literal>length(pos)</literal> columns.
-                            </listitem>
-                            <listitem>
-                                <literal>y(i,j)</literal> is the value of the bit
+                            </para></listitem>
+                            <listitem><para><literal>y(i,j)</literal> is the value of the bit
                                 #<literal>pos(j)</literal> of <literal>x(i)</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

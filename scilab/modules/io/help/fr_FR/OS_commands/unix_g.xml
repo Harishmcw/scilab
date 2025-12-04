@@ -85,9 +85,8 @@
         <para>
             Si <varname>commands</varname> comporte une instruction erronée,
             <itemizedlist>
-                <listitem>
-                    <varname>rep</varname> vaut "".
-                </listitem>
+                <listitem><para><varname>rep</varname> vaut "".
+                </para></listitem>
                 <listitem><para>
                     Si la variable de sortie <varname>msgerr</varname> est indiquée, le message d'erreur
                     normalement affiché dans le terminal de l'interpréteur est capturé et enregistré

@@ -137,10 +137,9 @@ e,k
                       <listitem><para>
                         Синтаксис <literal>[,else instructions]</literal> более не поддерживается.
                       </para></listitem>
-                      <listitem>
-                        <literal>while</literal> теперь защищено:
+                      <listitem><para><literal>while</literal> теперь защищено:
                         Назначения вроде <literal>while=1</literal> более недопустимы.
-                      </listitem>
+                      </para></listitem>
                   </itemizedlist>
                 </revremark>
             </revision>

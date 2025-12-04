@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="rand" xml:lang="ru">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="rand" xml:lang="ru">
     <refnamediv>
         <refname>rand</refname>
         <refpurpose>Случайные числа</refpurpose>
@@ -56,12 +53,8 @@
                         строка, распределение случайных чисел (по умолчанию
                         <literal>key="uniform"</literal>). Доступными значениями являются:
                         <itemizedlist>
-                        <listitem>
-                        <literal>"uniform"</literal> (равновероятный) или <literal>"u"</literal>
-                        </listitem>
-                        <listitem>
-                        <literal>"normal"</literal> (нормальный) или <literal>"n"</literal>
-                        </listitem>
+                        <listitem><para><literal>"uniform"</literal> (равновероятный) или <literal>"u"</literal></para></listitem>
+                        <listitem><para><literal>"normal"</literal> (нормальный) или <literal>"n"</literal></para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

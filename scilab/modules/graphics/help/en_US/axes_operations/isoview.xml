@@ -37,16 +37,14 @@
                 <term>"on" | "off" | &lt;none&gt;</term>
                 <listitem><para>
                     Enables or disables or switches the isometric rendering for all considered axes.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>idGraphics</term>
                 <listitem><para>
                     Vector of graphic handles. All the related axes are processed.
                     By default, the current axes is processed.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -184,7 +182,7 @@ isoview off
 isoview(gcf(),"off")
 isoview([a1 a2 a3], "on")
              ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             t = [0:0.1:2*%pi]';
             clf
             f = gcf();
@@ -221,7 +219,7 @@ isoview([a1 a2 a3], "on")
             plot3d(xx, yy, zz, alpha=60, flag=[color("green") 8 4])
             zlabel("isoview on", "rotation", -90, "fontsize",4)
             isoview
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 // Using plot2d(..., frameflag=4) :
 r = linspace(1,10,200);
@@ -235,7 +233,7 @@ subplot(1,2,2)
 plot2d(r.*sin(t),r.*cos(t),frameflag=4)
 xtitle("with frameflag=4")
              ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             r = linspace(1,10,200);
             t = r*3;
             scf();
@@ -246,7 +244,7 @@ xtitle("with frameflag=4")
             subplot(1,2,2)
             plot2d(r.*sin(t),r.*cos(t),frameflag=4)
             xtitle("with frameflag=4")
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>See also</title>
@@ -268,9 +266,8 @@ xtitle("with frameflag=4")
                     <itemizedlist>
                         <listitem><para>input flags "on"|"off" added.</para></listitem>
                         <listitem><para>input parameters &lt;none&gt; or idGraphics added.</para></listitem>
-                        <listitem>
-                            <literal>isoview(xmin, xmax, ymin, ymax)</literal> marked as deprecated.
-                        </listitem>
+                        <listitem><para><literal>isoview(xmin, xmax, ymin, ymax)</literal> marked as deprecated.
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

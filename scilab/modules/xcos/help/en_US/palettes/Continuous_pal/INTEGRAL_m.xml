@@ -270,10 +270,10 @@
                 </link>
             </para>
             <para>
-                <scilab:image>
+                <scilab:image><![CDATA[
 importXcosDiagram(SCI + "/modules/xcos/examples/continuous_pal/INTEGRAL_m_1_Example.zcos");
 xcos_simulate(scs_m, 4);
-</scilab:image>
+]]></scilab:image>
             </para>
 
         </refsect3>
@@ -289,10 +289,10 @@ xcos_simulate(scs_m, 4);
                 </link>
             </para>
             <para>
-                <scilab:image>
+                <scilab:image><![CDATA[
 importXcosDiagram(SCI + "/modules/xcos/examples/continuous_pal/INTEGRAL_m_2_Example.zcos");
 xcos_simulate(scs_m, 4);
-</scilab:image>
+]]></scilab:image>
             </para>
         </refsect3>
     </refsection>

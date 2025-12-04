@@ -32,34 +32,29 @@
             <varlistentry>
                 <term>z0</term>
                 <listitem><para>
-                    a complex number<para/>
-                </para></listitem>
+                    a complex number</para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>a, b</term>
                 <listitem><para>
-                    two real numbers<para/>
-                </para></listitem>
+                    two real numbers</para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>r</term>
                 <listitem><para>
-                    positive real number<para/>
-                </para></listitem>
+                    positive real number</para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>f</term>
                 <listitem><para>
-                    identifier of the function to be integrated (type 13 or 130).<para/>
-                </para></listitem>
+                    identifier of the function to be integrated (type 13 or 130).</para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>abserr, relerr</term>
                 <listitem><para>
                     real scalars: absolute and relative numerical tolerances.
                     Default values are <literal>1.d-13</literal> and <literal>1d-8</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

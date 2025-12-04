@@ -171,19 +171,17 @@ else
 end
 ]]></screen>
                         <itemizedlist>
-                            <listitem>
-                                <varname>U</varname> and <varname>V</varname> may have distinct sizes
+                            <listitem><para><varname>U</varname> and <varname>V</varname> may have distinct sizes
                                 or numbers of dimensions.
-                            </listitem>
+                            </para></listitem>
                             <listitem><para>
                                 The result is always a single boolean.
                             </para></listitem>
-                            <listitem>
-                                <literal>and(V)</literal>  is evaluated only if <literal>and(U)</literal>
+                            <listitem><para><literal>and(V)</literal>  is evaluated only if <literal>and(U)</literal>
                                 is false. This mainly avoids yielding errors when further operations
                                 with <varname>V</varname> are meaningless or prone to error when
                                 <varname>and(U)</varname> is true. See examples.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <note><literal>||</literal> is useful mainly out of <literal>if ..</literal>
@@ -207,27 +205,16 @@ end
                         <orderedlist>
                             <listitem><para>
                                 When both operands are encoded integers,
-                                <para>
-                                    <literal>intA | intB</literal> is processed element-wise and
-                                    yields an array of integers resulting from the bitwise
-                                    <literal>AND</literal> between corresponding components.
-                                </para>
                                 <note>
                                     Comparison with <literal>bitor()</literal> :
                                     <literal>intA | intB</literal> accepts negative integers, while
                                     <literal>bitor(intA, intB)</literal> does not.
                                     <literal>bitor(A,B)</literal> works bitwise with decimal-encoded
                                     integers.
-                                </note>
-                            </para></listitem>
+                                </note></para></listitem>
                             <listitem><para>
                                 Otherwise,
-                                <para>
-                                when operands are arrays of numbers or/and booleans,
-                                they are still processed element-wise. Null numbers being considered
-                                as booleans false, the result is an array of booleans.
-                                </para>
-                            </para></listitem>
+                                </para></listitem>
                         </orderedlist>
                     </para>
                 </listitem>
@@ -239,9 +226,8 @@ end
         </note>
         <warning>
             <itemizedlist>
-                <listitem>
-                    <literal>%nan</literal> is <literal>true</literal>.
-                </listitem>
+                <listitem><para><literal>%nan</literal> is <literal>true</literal>.
+                </para></listitem>
                 <listitem><para>
                     A polynomial or rational is not considered as a number and is not an acceptable
                     operand for <literal>|</literal> or <literal>||</literal>.

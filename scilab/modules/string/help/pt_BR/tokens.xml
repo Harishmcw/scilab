@@ -35,23 +35,20 @@
                 <listitem><para>
                     Um único texto a ser dividido. Pode incluir caracteres internacionais UTF-8
                     estendidos.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>separators</term>
                 <listitem><para>
                     Vetor de caracteres. Valor padrão = <literal>[" ",ascii(9)]</literal>,
                     ascii(9) sendo a tabulação horizontal.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Chunks</term>
                 <listitem><para>
                     Vetor da coluna: partes do texto dividido.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

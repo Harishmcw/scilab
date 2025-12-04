@@ -50,15 +50,13 @@
                 <listitem><para>
                     Handle of the graphical axes in which the scatter plot must be drawn.
                     By default, the current axes is targeted.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>polyline</term>
                 <listitem><para>
                     Handle of the created polyline.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>msizes</term>
@@ -359,7 +357,7 @@ scatter3d(x, y, z, r.^2*80, mcolors, options(:));
 gcf().children.grid = [1 1 1]*color("grey50");
 gcf().children.rotation_angles = [83 -20];
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             // Data: points on an hemisphere
             azimuth = 0:12:359;
             latitude = 3:12:89;
@@ -385,7 +383,7 @@ gcf().children.rotation_angles = [83 -20];
             gcf().children.grid = [1 1 1]*color("grey50");
             gcf().children.rotation_angles = [83 -20];
             gcf().axes_size = [750 400];
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             Styling the markers:
         </para>
@@ -415,7 +413,7 @@ scatter3d(x, y, z,...
 // Tune the 3D orientation of all axes
 gcf().children.rotation_angles = [65 35];
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             // Data
             z = linspace(0, 25, 150);
             x = z .* cos(z);
@@ -442,7 +440,7 @@ gcf().children.rotation_angles = [65 35];
             gcf().children.rotation_angles = [65 35];
 
             gcf().axes_size = [750 450];
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             Specify subplot for scatter plot
         </para>
@@ -464,7 +462,7 @@ Axes = gcf().children;
 Axes.rotation_angles = [60,45];
 Axes.grid = [1 1 1]*color("grey50");
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             // Data
             n = 20;
             [x, y] = meshgrid(linspace(-2, 2, n));
@@ -483,7 +481,7 @@ Axes.grid = [1 1 1]*color("grey50");
             Axes.grid = [1 1 1]*color("grey50");
 
             gcf().axes_size = [500 350];
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             <emphasis role="bold">Use the handle to post-process the scatter plot</emphasis>:
         </para>
@@ -528,7 +526,7 @@ Axes = gcf().children;
 Axes.rotation_angles = [82, -40];
 Axes.grid = [1 1 1]*color("grey60");
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             // Data: points on an hemisphere
             azimuth = 0:12:359;
             latitude = 3:12:89;
@@ -550,14 +548,14 @@ Axes.grid = [1 1 1]*color("grey60");
 
             // Let's post-process it through the handle:
 
-            // 1) Let's set all markers at y &lt; 0 in yellow, and others in orange
+            // 1) Let's set all markers at y < 0 in yellow, and others in orange
             np = size(p.data,1);  // number of points
             tmp = ones(1,np) * color("orange");
-            tmp(p.data(:,2)&lt;0) = color("yellow");
+            tmp(p.data(:,2)<0) = color("yellow");
             p.mark_background = tmp;
 
-            // 2) and markers at x &gt; 0  1.4 smaller than other
-            tmp = p.data(:,1) &gt; 0;
+            // 2) and markers at x > 0  1.4 smaller than other
+            tmp = p.data(:,1) > 0;
             p.mark_size(tmp) = p.mark_size(tmp)/1.4;
 
             // 3) Changing the edge color and thickness for all markers
@@ -570,7 +568,7 @@ Axes.grid = [1 1 1]*color("grey60");
             Axes.grid = [1 1 1]*color("grey60");
 
             gcf().axes_size = [700 350];
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

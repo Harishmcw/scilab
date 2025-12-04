@@ -100,11 +100,9 @@
         <orderedlist>
             <listitem><para>
                 Le premier est un nombre <literal>n</literal>,
-                avec 2 valeurs possibles, par exemple: <literal>n = [ 3 7 ]</literal>
-            </para></listitem>
+                avec 2 valeurs possibles, par exemple: <literal>n = [ 3 7 ]</literal></para></listitem>
             <listitem><para>Le second est une lettre, avec 6 choix possibles,
-                par exemple: <literal>c = ["a" "e" "i" "o" "u" "y"]</literal>
-            </para></listitem>
+                par exemple: <literal>c = ["a" "e" "i" "o" "u" "y"]</literal></para></listitem>
         </orderedlist>
         Nous souhaitons maintenant générer l'ensemble complet des
         objets {n,c} possibles. Il s'agit juste d'une grille 2D
@@ -147,14 +145,14 @@ Z = X - 3*X.*sin(X).*cos(Y-4) ;
 clf()
 plot3d(x,y,Z, flag=[color("green") 2 4], alpha=7, theta=60); show_window()
  ]]></programlisting>
-    <scilab:image>
+    <scilab:image><![CDATA[
         x = linspace(-10,2,40);
         y = linspace(-5,5,40);
         [X,Y] = ndgrid(x,y);
         Z = X - 3*X.*sin(X).*cos(Y-4) ;
         clf()
         plot3d(x,y,Z, flag=[color("green") 2 4], alpha=7, theta=60); show_window()
-    </scilab:image>
+    ]]></scilab:image>
     <para>
         <emphasis role="bold">Exemple #2:</emphasis>
     </para>
@@ -186,7 +184,7 @@ clf()
 plot3d(XF,YF,ZF, flag=[0 6 3], 66, 61, leg="X@Y@Z")
 xtitle("A 3d grid !"); show_window()
  ]]></programlisting>
-    <scilab:image>
+    <scilab:image><![CDATA[
         nx = 10; ny = 6; nz = 4;
         x = linspace(0,2,nx);
         y = linspace(0,1,ny);
@@ -205,7 +203,7 @@ xtitle("A 3d grid !"); show_window()
         end
         plot3d(XF,YF,ZF, flag=[0 6 3], 66, 61, leg="X@Y@Z")
         xtitle("A 3d grid !");
-    </scilab:image>
+    ]]></scilab:image>
     <para>
         <emphasis role="bold">Exemple #3: création d'une table de digrammes</emphasis>
     </para>

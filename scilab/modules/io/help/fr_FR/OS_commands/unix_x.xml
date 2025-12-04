@@ -61,10 +61,9 @@
                 <listitem><para>
                     le message d'erreur issu de l'OS est affiché dans la console Scilab.
                 </para></listitem>
-                <listitem>
-                    <literal>unix_x</literal> est interrompue et affiche son propre message d'erreur
+                <listitem><para><literal>unix_x</literal> est interrompue et affiche son propre message d'erreur
                     dans la console Scilab.
-                </listitem>
+                </para></listitem>
                 <listitem><para>
                     Dans <varname>commands</varname>, les instructions suivantes sont ignorées.
                 </para></listitem>

@@ -33,50 +33,43 @@
                 <term>expr</term>
                 <listitem><para>
                     a character string defining a Scilab expression.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>v</term>
                 <listitem><para>
                     a character string, the integration variable name.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>x0</term>
                 <listitem><para>
                     a real number, the lower bound of integration.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>x1</term>
                 <listitem><para>
                     a vector of real numbers, upper bounds of integration.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>atol</term>
                 <listitem><para>
                     a real number (absolute error bound). Default value: 1e-13.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rtol</term>
                 <listitem><para>
                     a real number, (relative error bound). Default value: 1e-8.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
                 <listitem><para>
                     a vector of real numbers, the integral value for each <literal>x1(i)</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

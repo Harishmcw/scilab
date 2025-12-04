@@ -46,9 +46,8 @@
         </para>
         <note>
             <itemizedlist>
-                <listitem>
-                    <literal>%onprompt()</literal> may be (re)defined at any execution level.
-                </listitem>
+                <listitem><para><literal>%onprompt()</literal> may be (re)defined at any execution level.
+                </para></listitem>
                 <listitem><para>
                     If some diaries are open and <literal>%onprompt()</literal> displays some
                     contents in the console, these ones are recorded in the diaries with all other

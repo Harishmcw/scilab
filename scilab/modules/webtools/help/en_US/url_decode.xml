@@ -31,15 +31,13 @@
                 <term>encodedStrings</term>
                 <listitem><para>
                     Any single string or regular array of strings.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>decoded</term>
                 <listitem><para>
                     Array of strings. Its sizes match <varname>encodedStrings</varname> ones.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

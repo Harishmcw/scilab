@@ -92,24 +92,17 @@
                 <term>ku</term>
                 <listitem><para>
                     Vecteur, matrice ou hypermatrice d'indices dans U, tel que, selon
-                    l'option <varname>orient</varname>
-                    <itemizedlist>
+                    l'option <varname>orient</varname><itemizedlist>
                         <listitem><para>
-                            "*": <varname>ku</varname> est de taille size(M), avec <literal>U(ku) = M</literal>
-                        </para></listitem>
+                            "*": <varname>ku</varname> est de taille size(M), avec <literal>U(ku) = M</literal></para></listitem>
                         <listitem><para>
-                            "r": <varname>ku</varname> est de taille [size(M,1), 1], avec <literal>U(ku,:) = M</literal>
-                        </para></listitem>
+                            "r": <varname>ku</varname> est de taille [size(M,1), 1], avec <literal>U(ku,:) = M</literal></para></listitem>
                         <listitem><para>
-                            "c": <varname>ku</varname> est de taille [1, size(M,2)], avec <literal>U(:,ku) = M</literal>
-                        </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                    <warning>
+                            "c": <varname>ku</varname> est de taille [1, size(M,2)], avec <literal>U(:,ku) = M</literal></para></listitem>
+                    </itemizedlist><warning>
                         <varname>ku</varname> est dense, y compris lorsque <varname>M</varname> est
                         creuse et que le mode simple "*" est utilisé.
-                    </warning>
-                </para></listitem>
+                    </warning></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>nb</term>

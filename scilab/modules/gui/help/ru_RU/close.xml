@@ -162,8 +162,7 @@ close editvar
                         <listitem><para>
                             Расширение до <literal>close help</literal>, <literal>close xcos</literal>,
                             <literal>close xcos!</literal>, <literal>close browsevar</literal>
-                            и <literal>close editvar</literal>
-                        </para></listitem>
+                            и <literal>close editvar</literal></para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

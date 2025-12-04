@@ -153,10 +153,9 @@
                 <listitem><para>
                     min() ignores NaN values (unless there are only NaN values).
                 </para></listitem>
-                <listitem>
-                    <literal>min([])</literal> returns
+                <listitem><para><literal>min([])</literal> returns
                     <literal>[]</literal> for values and <varname>K</varname>.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </note>
         <warning>

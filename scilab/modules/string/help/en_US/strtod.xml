@@ -92,17 +92,14 @@
                     and returns only their real part, provided that it is writen
                     before their imaginary part.
                 </para></listitem>
-                <listitem>
-                    <function>strtod(..)</function> does not acknowledge any
+                <listitem><para><function>strtod(..)</function> does not acknowledge any
                     thousands separator, neither " ", nor "," nor any other one.
-                </listitem>
-                <listitem>
-                    <function>strtod(..)</function> parses strings only against
+                </para></listitem>
+                <listitem><para><function>strtod(..)</function> parses strings only against
                     decimal numbers. It does not interpret hexadecimal, octal
                     or other radix strings.
-                </listitem>
-                <listitem>
-                    <function>strtod(..)</function> does not interpret any
+                </para></listitem>
+                <listitem><para><function>strtod(..)</function> does not interpret any
                     name of Scilab predefined or user-defined variables or special
                     strings for <literal>%inf</literal> or <literal>%nan</literal>.
                     Hence we have:
@@ -115,8 +112,7 @@ s = ["-0.034" "- 0.034"  "+1234.5678" "1234 5678"
      "%F"     "0x19B"    "#14C4"      "o5745"
      ]
 strtod(s)
-             ]]></programlisting>
-                    <screen><![CDATA[  s  =
+             ]]></programlisting><screen><![CDATA[  s  =
 !-0.034  - 0.034   +1234.5678  1234 5678   !
 !-.764   +.432     12,231.7    -5.458,871  !
 !1e43    -3.5d-12  -1.2+i      i+1.2       !
@@ -132,13 +128,11 @@ strtod(s)
    Nan         Nan         Nan         Nan
    Nan         Nan         Nan         Nan
    Nan         0.          Nan         Nan
-]]></screen>
-                </listitem>
-                <listitem>
-                    <function>strtod(..)</function> does not interpret
+]]></screen></para></listitem>
+                <listitem><para><function>strtod(..)</function> does not interpret
                     escape sequences <literal>"\n"</literal>, <literal>"\t"</literal>,
                     etc.
-                </listitem>
+                </para></listitem>
                 <listitem><para>
                     This function is based on the strtod C function which
                     causes different behaviors on Windows and Linux. In fact, on

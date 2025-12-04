@@ -305,9 +305,8 @@ ste, sts
                 <revnumber>6.1.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>"-octave"</literal> option introduced.
-                        </listitem>
+                        <listitem><para><literal>"-octave"</literal> option introduced.
+                        </para></listitem>
                         <listitem><para>
                             Automatic input format detection added.
                         </para></listitem>

@@ -63,9 +63,7 @@
                         <tr>
                             <td>3</td><td>"dBi"</td><td>Derivative Bi' of Bi</td>
                         </tr>
-                    </table>
-                    <para/>
-                </para></listitem>
+                    </table></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>scaled</term>
@@ -87,8 +85,7 @@
                                 </latex>
                             </td>
                         </tr>
-                    </table>
-                </para></listitem>
+                    </table></para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -159,7 +156,7 @@ xgrid(color("grey60"),1,7)
 
 drawnow
       ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
 x = -10:0.05:3;
 clf
 drawlater
@@ -185,7 +182,7 @@ gca().tight_limits = "on";
 xgrid(color("grey60"),1,7)
 
 drawnow
-        </scilab:image>
+        ]]></scilab:image>
         <para/>
         <para>
             With scaling
@@ -218,7 +215,7 @@ xgrid(color("grey60"),1,7)
 gcf().children.children.children.thickness = 2;
 drawnow
       ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x = -10:0.05:3;
             clf
             drawlater
@@ -246,7 +243,7 @@ drawnow
             gcf().children.children.children.thickness = 2;
             gcf().axes_size = [600 570];
             drawnow
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             With complex numbers
         </para>

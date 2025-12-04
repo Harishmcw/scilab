@@ -157,13 +157,11 @@
         </para>
         <note>
             <itemizedlist>
-               <listitem>
-                    <literal>min()</literal> игнорирует значения <literal>NaN</literal> (если есть не
+               <listitem><para><literal>min()</literal> игнорирует значения <literal>NaN</literal> (если есть не
                     только значения <literal>NaN</literal>).
-                </listitem>
-                <listitem>
-                    <literal>min([])</literal> возвращает <literal>[]</literal> для значений и индексов.
-                </listitem>
+                </para></listitem>
+                <listitem><para><literal>min([])</literal> возвращает <literal>[]</literal> для значений и индексов.
+                </para></listitem>
              </itemizedlist>
         </note>
         <warning>

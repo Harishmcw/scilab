@@ -81,8 +81,7 @@
                         <itemizedlist>
                             <listitem><para>
                                 If <varname>x</varname> and <varname>y</varname> are vectors, we
-                                must have <literal>length(x)==length(y)</literal>
-                            </para></listitem>
+                                must have <literal>length(x)==length(y)</literal></para></listitem>
                             <listitem><para>
                                 If it is a vector and <varname>y</varname> is a matrix, the same
                                 abscissae are shared for all curves given as <varname>y</varname>
@@ -251,14 +250,12 @@
                     <para>
                         list of vectors of pointers on plotted curves (only when they are provided):
                         <itemizedlist>
-                            <listitem>
-                                <literal>curves(i)</literal> is a vector of graphic pointers on all
+                            <listitem><para><literal>curves(i)</literal> is a vector of graphic pointers on all
                                 sections drawn for the curve #i defined in <literal>y(:,i)</literal>.
-                            </listitem>
-                            <listitem>
-                                <literal>curves(i)(j)</literal> points to the section #j drawn for
+                            </para></listitem>
+                            <listitem><para><literal>curves(i)(j)</literal> points to the section #j drawn for
                                 the curve #i over <literal>intervals(j,:)</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
@@ -306,10 +303,9 @@
         </para>
         <note><literal>cutaxes()</literal> can be used in conjunction to the following features:
             <itemizedlist>
-                <listitem>
-                    <literal>subplot(..)</literal> or <literal>xsetech(..)</literal> can be used
+                <listitem><para><literal>subplot(..)</literal> or <literal>xsetech(..)</literal> can be used
                     to define the plotting area before calling <function>cutaxes()</function>.
-                </listitem>
+                </para></listitem>
                 <listitem><para>
                     A zoom box spanning over several pieces of the discontinuous axis may be
                     selected interactively.
@@ -388,7 +384,7 @@ c1(3).thickness = 2;              //    .. and thicker
 // Setting X-axis of the third section in log:
 a(3).log_flags = "lnn";
         ]]></programlisting>
-            <scilab:image>
+            <scilab:image><![CDATA[
                 x = [-7.5:0.5:200]';
                 y =  exp(x/30).*(1+0.5*sin(x));
 
@@ -409,7 +405,7 @@ a(3).log_flags = "lnn";
 
                 // Setting X-axis of the third section in log:
                 a(3).log_flags = "lnn";
-         </scilab:image>
+         ]]></scilab:image>
             <para/>
         </refsect3>
         <refsect3 id="cutaxes_xmultiscale">
@@ -436,7 +432,7 @@ title "Radial singularity on 0"
 ylabel Ordinates
 xlabel(a(2), "Radius")
          ]]></programlisting>
-            <scilab:image>
+            <scilab:image><![CDATA[
                 x = logspace(-2,2,500)';
                 y = sin(10*log(x)).*(x.^0.3);
 
@@ -450,7 +446,7 @@ xlabel(a(2), "Radius")
                 title "Radial singularity on 0"
                 ylabel Ordinates
                 xlabel(a(2), "Radius")
-         </scilab:image>
+         ]]></scilab:image>
     </refsect3>
 
     <refsect3 id="cutaxes_ymultiscale">
@@ -476,7 +472,7 @@ legend(["Curve 1" "Curve 2"], "in_upper_left");
 // a($).grid(1) = -1;       // removes the vertical shared grid
 // a(1:$-1).grid(:,2)= -1;  // removes the horizontal grids
      ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x = [-8:0.2:100]';
             y =  exp(x/14).*(1+0.5*sin(x));
             intervals = [0.01 10 ; 10 max(y)];
@@ -490,7 +486,7 @@ legend(["Curve 1" "Curve 2"], "in_upper_left");
             xlabel Abscissae
             ylabel(a(2), "Ordinates")  // a(2) is now the current axes
             legend(["Curve 1" "Curve 2"], "in_upper_left");
-     </scilab:image>
+     ]]></scilab:image>
         <para>
             <emphasis role="bold">
                 Example #2, from an axes:
@@ -519,7 +515,7 @@ subplot(1,2,2)
 Axes = cutaxes(ax0, "y",[0 0.1 ; 0.1 1], "widths","-");
 is_handle_valid(ax0)  // %T: the initial axes still exists
      ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x = linspace(-15,15,400);
             clf
             subplot(1,2,1)
@@ -532,7 +528,7 @@ is_handle_valid(ax0)  // %T: the initial axes still exists
             set(d, "mark_size",4, "foreground",grey, "font_foreground",grey, "orientation",8);
             subplot(1,2,2)
             Axes = cutaxes(ax0, "y",[0 0.1 ; 0.1 1], "widths","-");
-     </scilab:image>
+     ]]></scilab:image>
         <para>
             Now, <literal>gca()</literal> is kept where we have initially plotted the curve, and
             we call cutaxes() to replicate it. As a consequence, <literal>cutaxes</literal>
@@ -548,7 +544,7 @@ ax0 = gca();
 Axes = cutaxes(ax0, "y",[0 0.1 ; 0.1 1], "widths","-");
 is_handle_valid(ax0)  // %F: the initial axes has been deleted
      ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x = linspace(-15,15,400);
             clf
             subplot(1,2,1)
@@ -556,7 +552,7 @@ is_handle_valid(ax0)  // %F: the initial axes has been deleted
             plot2d(x, sinc(x).^2)
             ax0 = gca();
             Axes = cutaxes(ax0, "y", [0 0.1 ; 0.1 1], "widths","-");
-     </scilab:image>
+     ]]></scilab:image>
     </refsect3>
     <refsect3 id="cutaxes_patch2D">
         <title>Example with Matplot1():</title>
@@ -574,7 +570,7 @@ subplot(1,2,2)
 intervals = [-0.03 -0.02; -0.013 -0.007 ; 0 0.01];
 axes = cutaxes(x0, "y",intervals, "ticksmode","alt", "widths","isoscaled");
      ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             gcf().axes_size = [925 455];
             subplot(1,2,1)
             Matplot1();
@@ -585,7 +581,7 @@ axes = cutaxes(x0, "y",intervals, "ticksmode","alt", "widths","isoscaled");
             subplot(1,2,2)
             intervals = [-0.03 -0.02; -0.013 -0.007 ; 0 0.01];
             axes = cutaxes(x0, "y",intervals, "ticksmode","alt", "widths","isoscaled");
-     </scilab:image>
+     ]]></scilab:image>
         </para>
     </refsect3>
     </refsection>

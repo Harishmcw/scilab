@@ -107,8 +107,7 @@
                 <listitem><para>
                         List of <link linkend="plot">plot()</link> line-styling options used when
                         plotting the solutions curves.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <para>This optional output is a vector containing the handles of
               the created Polyline objects. Use <literal>h</literal> to modify properties
@@ -131,16 +130,12 @@
         </para>
         <note>
             <itemizedlist>
-                <listitem>
-                    <literal>plotimplicit(..)</literal> can be used in a subplot.
-                    <para/>
-                </listitem>
-                <listitem>
-                    <literal>plotimplicit(..)</literal> can be called several times for the same
+                <listitem><para><literal>plotimplicit(..)</literal> can be used in a subplot.
+                    </para></listitem>
+                <listitem><para><literal>plotimplicit(..)</literal> can be called several times for the same
                     axes, to overplot the solutions of several implicit equations (and show their
                     possible intersections).
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </itemizedlist>
         </note>
     </refsection>
@@ -158,12 +153,12 @@
             xgrid(color("grey"),1,7)
             isoview
      ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             plotimplicit "x^2 + y^2 = 1"
             xgrid(color("grey"),1,7)
             isoview
             gcf().axes_size = [420 420];
-        </scilab:image>
+        ]]></scilab:image>
         <para/>
         <para>
             <emphasis role="bold">With the identifier of the function</emphasis> whose root lines
@@ -190,7 +185,7 @@
             title("$\text{built-in:  } besselj(x,y) = 0$", "fontsize",4)
             xgrid(color("grey"),1,7)
     ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             clf
             // 1) With a function in Scilab language (macro)
             function z = F(x, y)
@@ -212,7 +207,7 @@
             xgrid(color("grey"),1,7)
 
             gcf().axes_size = [800 420];
-        </scilab:image>
+        ]]></scilab:image>
         <para/>
         <para>
             <emphasis role="bold">
@@ -230,7 +225,7 @@
             title("$3x^2 e^x - x y^2 +  {{e^y}\over{(y^2 + 1)}} - 1 = 0$", "fontsize",4)
             xgrid(color("grey"),1,7)
      ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             expression = "3*x^2*exp(x) - x*y^2 +  exp(y)/(y^2 + 1) = 1"
             h = plotimplicit(expression, , -10:0.1:10, "r--")
 
@@ -241,7 +236,7 @@
             title("$3x^2 e^x - x y^2 +  {{e^y}\over{(y^2 + 1)}} - 1 = 0$", "fontsize",4)
             xgrid(color("grey"),1,7)
             gcf().axes_size = [600 440];
-        </scilab:image>
+        ]]></scilab:image>
         <para/>
         <para>
             <emphasis role="bold">
@@ -263,7 +258,7 @@ hl = legend([h1(1) h2(1)],[t1 t2]);
 hl.font_size = 3;
 xgrid(color("grey"),1,7)
     ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             clf
             h1 = plotimplicit("x*sin(x) = y^2*cos(y)", [-2,2])
 
@@ -277,7 +272,7 @@ xgrid(color("grey"),1,7)
             hl = legend([h1(1) h2(1)],[t1 t2]);
             hl.font_size = 3;
             xgrid(color("grey"),1,7)
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>See Also</title>

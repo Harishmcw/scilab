@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml"
-        xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-        xmlns:scilab="http://www.scilab.org" xml:id="matrix" xml:lang="pt">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="matrix" xml:lang="pt">
     <refnamediv>
         <refname>matrix</refname>
         <refpurpose>Muda a forma de vetores ou matrizes</refpurpose>
@@ -60,14 +57,11 @@
         </variablelist>
         <note>
             <itemizedlist>
-                <listitem>
-                    <literal>y = v(:)</literal> is equivalent to <literal>matrix(v,-1, 1)</literal>
-                </listitem>
-                <listitem>
-                    <literal>matrix()</literal> can be overloaded for any mlist() type, with a
-                    function named <literal>%&lt;type>_matrix(v,s,..)</literal> with at least 2
+                <listitem><para><literal>y = v(:)</literal> is equivalent to <literal>matrix(v,-1, 1)</literal></para></listitem>
+                <listitem><para><literal>matrix()</literal> can be overloaded for any mlist() type, with a
+                    function named <literal>%&lt;type&gt;_matrix(v,s,..)</literal> with at least 2
                     input arguments.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </note>
     </refsection>
@@ -95,14 +89,11 @@
         </para>
         <note>
             <itemizedlist>
-                <listitem>
-                    <literal>y = v(:)</literal> is equivalent to <literal>matrix(v,-1, 1)</literal>
-                </listitem>
-                <listitem>
-                    <literal>matrix()</literal> can be overloaded for any mlist() type, with a
-                    function named <literal>%&lt;type>_matrix(v,s,..)</literal> with at least 2
+                <listitem><para><literal>y = v(:)</literal> is equivalent to <literal>matrix(v,-1, 1)</literal></para></listitem>
+                <listitem><para><literal>matrix()</literal> can be overloaded for any mlist() type, with a
+                    function named <literal>%&lt;type&gt;_matrix(v,s,..)</literal> with at least 2
                     input arguments.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </note>
     </refsection>

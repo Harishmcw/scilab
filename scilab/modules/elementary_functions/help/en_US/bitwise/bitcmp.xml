@@ -32,8 +32,7 @@
                     arrays of signed or unsigned integers (int8, .., uint64), or of positive decimal
                     integers. Hypermatrix supported. <varname>x</varname> and <varname>y</varname>
                     have the same integer type and the same size.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>bitnum</term>
@@ -67,24 +66,17 @@
                             <td>1024</td>
                         </tr>
                     </table>
-                    <para/>
                     The default <varname>bitnum</varname> value depends on the input integer
                     type:
                     <itemizedlist>
-                        <listitem>
-                            <literal>bitnum = bitmax</literal> for encoded integers
-                        </listitem>
-                        <listitem>
-                            <literal>bitnum = 53</literal> for decimal integers
-                            <literal>x ≤ 1/%eps</literal>
-                        </listitem>
-                        <listitem>
-                            <literal>bitnum = int(log2(x))+1</literal> for decimal integers
+                        <listitem><para><literal>bitnum = bitmax</literal> for encoded integers
+                        </para></listitem>
+                        <listitem><para><literal>bitnum = 53</literal> for decimal integers
+                            <literal>x ≤ 1/%eps</literal></para></listitem>
+                        <listitem><para><literal>bitnum = int(log2(x))+1</literal> for decimal integers
                             <literal>x &gt; 1/%eps</literal>.
-                        </listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                        </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

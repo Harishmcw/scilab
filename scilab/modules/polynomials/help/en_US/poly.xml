@@ -105,11 +105,10 @@
                                         <listitem>
                                             <literal>degree(p)==length(vec)</literal>
                                         </listitem>
-                                        <listitem>
-                                            <literal>poly()</literal> and
+                                        <listitem><para><literal>poly()</literal> and
                                             <literal>roots()</literal> are then inverse functions
                                             of each other.
-                                        </listitem>
+                                        </para></listitem>
                                         <listitem><para>
                                             Infinite roots give null highest degree coefficients.
                                             In this case, the actual degree of <varname>p</varname>

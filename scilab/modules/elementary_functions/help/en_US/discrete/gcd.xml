@@ -84,14 +84,12 @@
                 <listitem>
                     <literal>size(U) == [length(P) length(P)]</literal>
                 </listitem>
-                <listitem>
-                    <literal>matrix(P,1,-1)*U = [0...0 gpcd]</literal> with
+                <listitem><para><literal>matrix(P,1,-1)*U = [0...0 gpcd]</literal> with
                     <literal>length(P)-1</literal> leading zeros
-                </listitem>
-                <listitem>
-                    <literal>det(U)</literal> is <literal>1</literal> or
+                </para></listitem>
+                <listitem><para><literal>det(U)</literal> is <literal>1</literal> or
                     <literal>-1</literal>.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>
@@ -160,10 +158,9 @@ gcd([0 0])
                 <revnumber>6.0.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>int64</literal> and <literal>uint64</literal> input integers
+                        <listitem><para><literal>int64</literal> and <literal>uint64</literal> input integers
                             are now supported.
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             The input <literal>P</literal> may be any array instead of a row vector.
                         </para></listitem>

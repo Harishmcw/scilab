@@ -71,19 +71,15 @@
                         Опция <varname>styles</varname> может исползоваться для настройки стилей
                         либо адресов, либо соответствующее содержимое или и то и другое. Примеры:
                         <itemizedlist>
-                            <listitem>
-                                <literal>"&lt;b&gt;$&lt;/b&gt;"</literal> : адрес жирным, содержимое нормальным чёрным шрифтом.
-                            </listitem>
-                            <listitem>
-                                <literal>"$&lt;i&gt;"</literal> : адрес нормальным, содержимое курсивным шрифтом.
-                            </listitem>
-                            <listitem>
-                                <literal>"&lt;i&gt;$"</literal> : и адрес и содержимое курсивным шрифтом.
-                            </listitem>
-                            <listitem>
-                                <literal>"&lt;font color=''grey''&gt;$&lt;/font&gt;&lt;i&gt;"</literal> :
+                            <listitem><para><literal>"&lt;b&gt;$&lt;/b&gt;"</literal> : адрес жирным, содержимое нормальным чёрным шрифтом.
+                            </para></listitem>
+                            <listitem><para><literal>"$&lt;i&gt;"</literal> : адрес нормальным, содержимое курсивным шрифтом.
+                            </para></listitem>
+                            <listitem><para><literal>"&lt;i&gt;$"</literal> : и адрес и содержимое курсивным шрифтом.
+                            </para></listitem>
+                            <listitem><para><literal>"&lt;font color=''grey''&gt;$&lt;/font&gt;&lt;i&gt;"</literal> :
                                 адрес серым, содержимое курсивным шрифтом.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>

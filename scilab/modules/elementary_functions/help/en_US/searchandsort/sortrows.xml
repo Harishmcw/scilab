@@ -30,21 +30,17 @@
                         <listitem><para>
                             vector, matrix of doubles, booleans, integers, strings, duration or datetime
                         </para></listitem>
-                        <listitem>
-                            <link linkend="table">table</link> object
-                        </listitem>
-                        <listitem>
-                            <link linkend="timeseries">timeseries</link> object
-                        </listitem>
+                        <listitem><para><link linkend="table">table</link> object
+                        </para></listitem>
+                        <listitem><para><link linkend="timeseries">timeseries</link> object
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
                 </listitem>
             </varlistentry>
             <varlistentry>
                 <term>vars</term>
-                <listitem>
-                    <para>Depending on the type of <literal>t</literal></para>
-                    <itemizedlist>
+                <listitem><para><itemizedlist>
                         <listitem><para>
                             vector of integers if <literal>t</literal> is vector or matrix.
                         </para></listitem>
@@ -56,23 +52,19 @@
                             Specifies the columns used for sorting. <literal>vars</literal> can contain  
                             negative integers to sort in descending order and will be account only 
                             if <literal>order</literal> is not set.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>order</term>
                 <listitem>
                     <para>string or cell array of strings. Possible values: </para>
                     <itemizedlist>
-                        <listitem>
-                            <literal>"i"</literal> (default value) or "ascend": sort in ascending order
-                        </listitem>
-                        <listitem>
-                            <literal>"d"</literal> or "descend": sort in descending order
-                        </listitem>
-                        <listitem>
-                            <literal>["i", "d"]</literal> or <literal>{"i", "d"}</literal>: specify order individually for each column
-                        </listitem>
+                        <listitem><para><literal>"i"</literal> (default value) or "ascend": sort in ascending order
+                        </para></listitem>
+                        <listitem><para><literal>"d"</literal> or "descend": sort in descending order
+                        </para></listitem>
+                        <listitem><para><literal>["i", "d"]</literal> or <literal>{"i", "d"}</literal>: specify order individually for each column
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
                 </listitem>

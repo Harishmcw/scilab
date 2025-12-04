@@ -34,21 +34,18 @@
                         an optional character string with possible values:
                     </para>
                     <itemizedlist>
-                        <listitem>
-                            <literal>"full"</literal>, <literal>conv</literal>
+                        <listitem><para><literal>"full"</literal>, <literal>conv</literal>
                             computes the full convolution. It is the
                             default value.
-                        </listitem>
-                        <listitem>
-                            <literal>"same"</literal>, <literal>conv</literal>
+                        </para></listitem>
+                        <listitem><para><literal>"same"</literal>, <literal>conv</literal>
                             computes the central part of the convolution of the same
                             size as <literal>A</literal>.
-                        </listitem>
-                        <listitem>
-                            <literal>"valid"</literal>, <literal>conv</literal>
+                        </para></listitem>
+                        <listitem><para><literal>"valid"</literal>, <literal>conv</literal>
                             computes the convolution parts without the zero-padding
                             of <literal>A</literal>.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </listitem>
             </varlistentry>

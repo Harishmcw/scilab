@@ -39,16 +39,14 @@
                     ベクトル <literal>1:np</literal> が指定されたと仮定されます.
                     ただし,<literal>np</literal> は曲線の点の数(下記参照)です.
                     行列として、各列は別々の彗星の軌跡の水平座標を定義します。
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
                 <listitem><para>
                     長さの実数ベクトルまたは行列. 行列として、各列は別々の彗星の軌跡の縦座標を定義します。
                     <literal>nc=size（y,"c"）</literal>  は、同時に描画される彗星の数です。
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Lf</term>
@@ -56,27 +54,23 @@
                     範囲 <literal>[0 1[</literal> の実数スカラー. デフォルト値は 0.1です.
                     これは、彗星の痕跡のLeading fractionを定義します。最近の点は太い線でプロットされています
                     （<literal>k=Lf*np</literal>）。
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>fun</term>
                 <listitem><para>
                     呼び出し手順  <literal>y=fun(x)</literal> のScilab関数.
                     <varname>fun</varname> は多項式または有理数とすることもできます.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>c</term>
-                <listitem>
-                    <literal>nc</literal> colors of the <literal>nc</literal> comets traces.
+                <listitem><para><literal>nc</literal> colors of the <literal>nc</literal> comets traces.
                     They may be specified as a vector of <literal>nc</literal> color indices or
                     <link linkend="color_list">color names</link> or "#RRGGBB" hexadecimal
                     color codes. Or by a matrix (ncx3) of <literal>[r,g,b]</literal> vectors of
                     Red-Green-Blue intensities in the [0,1] interval.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

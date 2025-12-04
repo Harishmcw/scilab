@@ -359,16 +359,14 @@
                                             <literal>data.color</literal> が <literal>colors</literal>
                                             ベクトルを有する場合 :
                                             <itemizedlist>
-                                                <listitem>
-                                                    <literal>color(i)</literal>が正の場合,
+                                                <listitem><para><literal>color(i)</literal>が正の場合,
                                                     この値は小平面<literal>i</literal>の色を指定し,
                                                     小平面の境界はカレントの線種と色で描画されます.
-                                                </listitem>
-                                                <listitem>
-                                                    <literal>color(i)</literal>が負の場合,
+                                                </para></listitem>
+                                                <listitem><para><literal>color(i)</literal>が負の場合,
                                                     色ID <literal>-color(i)</literal> が使用され,小平面の境界は
                                                     描画されません.
-                                                </listitem>
+                                                </para></listitem>
                                             </itemizedlist>
                                         </para>
                                     </listitem>

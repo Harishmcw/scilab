@@ -80,17 +80,15 @@
                         rational)
                     </para>
                     <itemizedlist>
-                        <listitem>
-                            <literal>sz = size(x)</literal>
+                        <listitem><para><literal>sz = size(x)</literal>
 
                             возвращает вектор размером <literal>1</literal> на
                             <literal>ndims(x)</literal>. Каждый элемент вектора даёт значение
                             соответствующего измерения.
-                        </listitem>
-                        <listitem>
-                            <literal>[n1, n2, ...] = size(x)</literal>, функция возвращает в каждом
+                        </para></listitem>
+                        <listitem><para><literal>[n1, n2, ...] = size(x)</literal>, функция возвращает в каждом
                             аргументе значение соответствующего измерения.
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             Синтаксис <literal>n = size(x, sel)</literal> может быть использован
                             для определения размерности, которую нужно получить:
@@ -111,8 +109,7 @@
                                     Установите <literal>sel</literal> равным <literal>'*'</literal>, чтобы получить произведение
                                     размерностей.
                                 </para></listitem>
-                            </itemizedlist>
-                        </para></listitem>
+                            </itemizedlist></para></listitem>
                     </itemizedlist>
                 </listitem>
             </varlistentry>

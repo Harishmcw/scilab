@@ -106,10 +106,9 @@
                                         <listitem>
                                             <literal>degree(p)==length(vec)</literal>
                                         </listitem>
-                                        <listitem>
-                                            <literal>poly()</literal> и
+                                        <listitem><para><literal>poly()</literal> и
                                             <literal>roots()</literal> являются обратными функциями друг другу.
-                                        </listitem>
+                                        </para></listitem>
                                         <listitem><para>
                                             Бесконечные корни дают нулевые коэффициенты наивысшей степени.
                                             В этом случае фактическая степень <varname>p</varname>

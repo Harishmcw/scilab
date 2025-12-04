@@ -46,15 +46,13 @@
             <listitem><para>
                 array of positive decimal integers, with the size of the biggest array
                 <varname>n</varname> or <varname>k</varname> :
-                C<subscript>n</subscript><superscript>k</superscript>
-            </para></listitem>
+                C<subscript>n</subscript><superscript>k</superscript></para></listitem>
         </varlistentry>
         <varlistentry>
             <term>logb</term>
             <listitem><para>
                 array of positive decimal numbers, with the size of <varname>b</varname>:
-                <literal>log10(C<subscript>n</subscript><superscript>k</superscript>)</literal>
-            </para></listitem>
+                <literal>log10(C<subscript>n</subscript><superscript>k</superscript>)</literal></para></listitem>
         </varlistentry>
         <varlistentry>
             <term>logFormat</term>
@@ -63,16 +61,14 @@
                 <itemizedlist>
                     <listitem><para>
                         If "log10" is used, <varname>logb</varname> returns <literal>log10(b)</literal>.
-                        <para/>
-                    </para></listitem>
+                        </para></listitem>
                     <listitem><para>
                         If "10.mant" is used, then <varname>logb</varname> returns
                         <literal>int(log10(b)) + 10^(log10(b)-int(log10(b)))/10</literal>:
                         The 10-exponent of b is the logb integer part, while its fractional part
                         directly shows the mantissa/10 of b, in [1.0, 10)/10.
                     </para></listitem>
-                </itemizedlist>
-            </para></listitem>
+                </itemizedlist></para></listitem>
         </varlistentry>
     </variablelist>
 </refsection>
@@ -296,21 +292,21 @@ gce().sub_ticks(2) = 4;
 
 drawnow
    ]]></programlisting>
-   <scilab:image>
+   <scilab:image><![CDATA[
 function ax= drawCnk(n)
     // Preparing data
     [N,K] = meshgrid(n);
-    noOp = K&gt;N;
+    noOp = K>N;
     K(noOp) = 0;
     [logC, C] = nchoosek(N, K);
     C(noOp) = %nan;
-    if max(n)&lt;2000, logC = log10(C), end
+    if max(n)<2000, logC = log10(C), end
 
     // Surface of Cnk data
     surf(N, K, logC);
     gce().color_mode = -2; // hidding the mesh
     plot2d([0 n],[0 n/2]);
-    gce().children.data(:,3) = max(logC(logC&lt;&gt;%inf))
+    gce().children.data(:,3) = max(logC(logC<>%inf))
 
     // Axes settings
     xgrid(25,1,7)
@@ -346,7 +342,7 @@ ax = drawCnk(0:106);
 ax.sub_ticks = [3 3];
 gce().sub_ticks(2) = 4;
 drawnow
-   </scilab:image>
+   ]]></scilab:image>
    <para>
         Going beyond, in logarithmic mode :
    </para>
@@ -374,21 +370,21 @@ gce().sub_ticks(2) = 4;
 
 drawnow
    ]]></programlisting>
-   <scilab:image>
+   <scilab:image><![CDATA[
 function ax= drawCnk(n)
     // Preparing data
     [N,K] = meshgrid(n);
-    noOp = K&gt;N;
+    noOp = K>N;
     K(noOp) = 0;
     [logC, C] = nchoosek(N, K);
     C(noOp) = %nan;
-    if max(n)&lt;2000, logC = log10(C), end
+    if max(n)<2000, logC = log10(C), end
 
     // Surface of Cnk data
     surf(N, K, logC);
     gce().color_mode = -2; // hidding the mesh
     plot2d([0 n],[0 n/2]);
-    gce().children.data(:,3) = max(logC(logC&lt;&gt;%inf))
+    gce().children.data(:,3) = max(logC(logC<>%inf))
 
     // Axes settings
     xgrid(25,1,7)
@@ -424,7 +420,7 @@ ax.sub_ticks = [3 3];
 gce().sub_ticks(2) = 4;
 
 drawnow
-   </scilab:image>
+   ]]></scilab:image>
    <para>
         Top line <literal>C<subscript>n</subscript><superscript>n/2</superscript></literal> :
         <literal>nchoosek(n, n/2)</literal> and its known close approximation
@@ -458,7 +454,7 @@ ax.axes_visible(1) = "off";
 legend("$\large \left|{\frac{2^n}{\sqrt{\pi n/2}} / nchoosek(n, n/2)}-1\right|$", ..
         "in_upper_left", %f);
    ]]></programlisting>
-   <scilab:image>
+   <scilab:image><![CDATA[
         n = round(10^(1:0.1:8))*2;
         logb = nchoosek(n, n/2, "log10");
         clf
@@ -485,7 +481,7 @@ legend("$\large \left|{\frac{2^n}{\sqrt{\pi n/2}} / nchoosek(n, n/2)}-1\right|$"
 
         legend("$\large \left|{\frac{2^n}{\sqrt{\pi n/2}} / nchoosek(n, n/2)}-1\right|$", ..
                 "in_upper_left", %f);
-   </scilab:image>
+   ]]></scilab:image>
 </refsection>
     <refsection>
         <title>Bibliography</title>

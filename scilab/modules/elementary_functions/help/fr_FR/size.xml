@@ -62,8 +62,7 @@
                         booléenne, rationnelle)
                     </para>
                     <itemizedlist>
-                        <listitem>
-                            <literal>sz = size(x)</literal>
+                        <listitem><para><literal>sz = size(x)</literal>
 
                             retourne un vecteur
 
@@ -74,12 +73,11 @@
                             <literal>ndims(x)</literal>
 
                             . Chaque élément donne la valeur de la dimension correspondante.
-                        </listitem>
-                        <listitem>
-                            <literal>[n1, n2, ...] = size(x)</literal>
+                        </para></listitem>
+                        <listitem><para><literal>[n1, n2, ...] = size(x)</literal>
 
                             , la fonction retourne dans chaque argument la valeur de la dimension correspondante.
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             La syntaxe
 
@@ -103,10 +101,7 @@
                                     Assigner '*' à <literal>sel</literal> pour obtenir
                                     le produit des dimensions
                                 </para></listitem>
-                            </itemizedlist>
-
-
-                        </para></listitem>
+                            </itemizedlist></para></listitem>
                     </itemizedlist>
                 </listitem>
             </varlistentry>

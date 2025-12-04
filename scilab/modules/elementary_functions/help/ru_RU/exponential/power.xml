@@ -33,16 +33,14 @@
                 <listitem><para>
                     скаляр, вектор или матрица кодированных целых чисел, десятичных или
                     комплексных чисел, полиномов или дробно-рациональных выражений.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>b</term>
                 <listitem><para>
                     скаляр, вектор или матрица кодированных целых чисел, десятичных или
                     комплексных чисел.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
         <para>

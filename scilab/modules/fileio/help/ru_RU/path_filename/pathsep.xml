@@ -29,8 +29,7 @@
                 <term>s</term>
                 <listitem><para>
                     символ: <literal> ";" </literal> в Windows, или <literal> ":" </literal> в Linux.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

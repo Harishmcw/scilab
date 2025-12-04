@@ -80,9 +80,8 @@
         <para>
             Se os <varname>commands</varname> incluírem uma instrução errônea,
             <itemizedlist>
-              <listitem>
-                <varname>rep</varname> está definido como "".
-              </listitem>
+              <listitem><para><varname>rep</varname> está definido como "".
+              </para></listitem>
               <listitem><para>
                 Se a variável de saída <varname>msgerr</varname> for usada, a mensagem de erro
                 normalmente exibida no terminal do SO será capturada e armazenada nela.

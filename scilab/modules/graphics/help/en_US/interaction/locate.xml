@@ -36,13 +36,11 @@
                     <para>
                         integer:
                         <itemizedlist>
-                            <listitem>
-                            <emphasis role="bold">n &gt; 0</emphasis> : number of points to be selected.
-                            </listitem>
-                            <listitem>
-                            <emphasis role="bold">any n ≤ 0</emphasis> : undefined number of
+                            <listitem><para><emphasis role="bold">n &gt; 0</emphasis> : number of points to be selected.
+                            </para></listitem>
+                            <listitem><para><emphasis role="bold">any n ≤ 0</emphasis> : undefined number of
                             points. Stops the selection by right-clicking.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                         Default value = -1.
                     </para>
@@ -133,7 +131,7 @@ xfpolys(XY(1,:)',XY(2,:)', color("cyan"))
    40.22022    3.0199517   3.0199517   6.056507    10.102863   30.199517
    10082801.   9352311.2   94.100636   102608.45   1213.6949   95174.553
 ]]></screen>
-     <scilab:image>
+     <scilab:image><![CDATA[
         x = 1:0.1:100;
         clf
         plot2d("ll", x, 1.2 .^x)
@@ -148,7 +146,7 @@ xfpolys(XY(1,:)',XY(2,:)', color("cyan"))
            ];
         xfpolys(XY(1,:)',XY(2,:)', 4)
         gcf().axes_size=[600 320];
-     </scilab:image>
+     ]]></scilab:image>
      </refsection>
     <refsection role="see also">
         <title>See also</title>

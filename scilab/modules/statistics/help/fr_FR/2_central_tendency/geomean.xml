@@ -86,12 +86,10 @@
             Si <varname>X</varname> est une matrice creuse (sparse), alors
             <itemizedlist>
                 <listitem><para>elle est convertie en matrice pleine avant d'être traitée.</para></listitem>
-                <listitem>
-                    <varname>gm</varname> est toujours pleine.
-                </listitem>
-                <listitem>
-                    <varname>GM</varname> est creuse.
-                </listitem>
+                <listitem><para><varname>gm</varname> est toujours pleine.
+                </para></listitem>
+                <listitem><para><varname>GM</varname> est creuse.
+                </para></listitem>
             </itemizedlist>
         </note>
     </refsection>

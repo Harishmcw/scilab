@@ -263,44 +263,13 @@
               или <literal>"c",2</literal>.
                     </para>
                 </listitem>
-                <listitem>
-                    <para>
-              О возвращаемых индексах совпадающих строк, столбцов, "пикселей"... когда игла <varname>needle</varname>
-              такой же длины, как размер стороны стога сена <varname>haystack</varname> и опция
-              <literal>indType</literal> не используется:
-                    </para>
-                    <para>
-              Индексы совпадающих диапазонов являются <emphasis role="italic">линейными</emphasis>
-              индексами компонентов следующих подпространств:
-                    <itemizedlist>
-                        <listitem><para>
-                            С <literal>dimAlong = "r" = 1</literal>:
-                            в <literal>haystack(:,1,:,:..)</literal>
-                        </para></listitem>
-                        <listitem><para>
-                            С <literal>dimAlong = "c" = 2</literal>:
-                            в <literal>haystack(1,:,:,:..)</literal>
-                        </para></listitem>
-                        <listitem><para>
-                            С <literal>dimAlong = 3</literal>:
-                            в <literal>haystack(:,:,1,:..)</literal>
-                        </para></listitem>
-                        <listitem><para>
-                            С <literal>dimAlong = 4</literal>:
-                            в <literal>haystack(:,:,:,1,:..)</literal>.
-                        </para></listitem>
-                        <listitem><para>
-                            и др...
-                        </para></listitem>
-                    </itemizedlist>
-                    Случай трёх- и четырёхмерных массивов рассмотрен в разделе примеров.
-                    </para>
+                <listitem><para>
             Несмотря на то, что легко понять и использовать для простых матриц, несколько трудно
             работать с этими линейными индексами в подпространстве <literal>haystack</literal>,
             чтобы фактически обращаться к совпадающим диапазонам в ND-мерном массиве с N&gt;2.
                     Необязательный параметр <literal>indType = "headN" | "headIJK</literal> затем вернёт
             более удобные в работе индексы, обращающиеся ко всему массиву <literal>haystack</literal>.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
             </para>
         </refsect3>
@@ -444,10 +413,9 @@ vectorfind(m, ["A" "" "A"],"r","","headIJK")    // => [1 3 1 1 ; 2 2 2 1]
                 <revnumber>6.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>vectorfind(H,[])</literal> теперь возвращает <literal>[]</literal>
+                        <listitem><para><literal>vectorfind(H,[])</literal> теперь возвращает <literal>[]</literal>
                             вместо ошибки.
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             Когда игла слишком длинная, теперь вместо ошибки возвращается <literal>[]</literal>.
                         </para></listitem>

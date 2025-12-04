@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-    xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-    xml:lang="fr" xml:id="pixel_drawing_mode">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="pixel_drawing_mode">
     <refnamediv>
         <refname>pixel_drawing_mode</refname>
         <refpurpose>mode d'actualisation des couleurs RVB des pixels lors des tracés graphiques</refpurpose>
@@ -32,27 +29,17 @@
         </para>
         <para>
             <itemizedlist>
-                <listitem>
-                    <literal>src</literal> est la couleur du pixel considéré dans l'objet à tracer / dessiner.
-                </listitem>
-                <listitem>
-                    <literal>cur</literal> est la couleur courante préxistante du même pixel, avant le tracé.
-                </listitem>
+                <listitem><para><literal>src</literal> est la couleur du pixel considéré dans l'objet à tracer / dessiner.
+                </para></listitem>
+                <listitem><para><literal>cur</literal> est la couleur courante préxistante du même pixel, avant le tracé.
+                </para></listitem>
             </itemizedlist>
             Les valeurs possibles (de type texte) de l'attribut <literal>pixel_drawing_mode</literal> sont listées ci-après, suivies de l'opération binaire correspondante. Dans ces expressions logiques,
             <itemizedlist>
-                <listitem>
-                    <literal>NOT v</literal> signifie <literal>255 - v</literal>
-                </listitem>
-                <listitem>
-                    <literal>a AND b</literal> signifie <literal>a &amp; b</literal>
-                </listitem>
-                <listitem>
-                    <literal>a OR b</literal> signifie <literal>a | b</literal>
-                </listitem>
-                <listitem>
-                    <literal>a XOR b</literal> signifie <literal>(a OR b) AND NOT (a AND b)</literal>
-                </listitem>
+                <listitem><para><literal>NOT v</literal> signifie <literal>255 - v</literal></para></listitem>
+                <listitem><para><literal>a AND b</literal> signifie <literal>a &amp; b</literal></para></listitem>
+                <listitem><para><literal>a OR b</literal> signifie <literal>a | b</literal></para></listitem>
+                <listitem><para><literal>a XOR b</literal> signifie <literal>(a OR b) AND NOT (a AND b)</literal></para></listitem>
             </itemizedlist>
         </para>
         <informaltable border="1" cellpadding="3px">
@@ -189,7 +176,7 @@ close(w($-15:$));
         <para>
             <inlinemediaobject>
                 <imageobject>
-                    <imagedata fileref="../../images/pixel_drawing_mode_70.png" />
+                    <imagedata fileref="../../images/pixel_drawing_mode_70.png"/>
                 </imageobject>
             </inlinemediaobject>
         </para>

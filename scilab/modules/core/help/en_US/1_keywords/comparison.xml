@@ -416,10 +416,9 @@ sinus(0:90:360)
                 <revnumber>6.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>~</literal> (not) priority is now higher than the comparisons
+                        <listitem><para><literal>~</literal> (not) priority is now higher than the comparisons
                             one (<literal>==  ~=  &lt;  &lt;=  &gt;=  &gt;</literal>).
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             Complex numbers with a null imaginary part are now compared as real
                             numbers.

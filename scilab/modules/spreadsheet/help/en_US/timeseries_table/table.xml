@@ -493,9 +493,8 @@
                         <listitem><para>
                             Support for integers types added.
                         </para></listitem>
-                        <listitem>
-                            <literal>table</literal> now accepts cells for variables.
-                        </listitem>
+                        <listitem><para><literal>table</literal> now accepts cells for variables.
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

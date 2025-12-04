@@ -49,20 +49,17 @@
                 <listitem><para>
                     oriented processing:
                     <itemizedlist>
-                        <listitem>
-                            <literal>"r"</literal>: rows of
+                        <listitem><para><literal>"r"</literal>: rows of
                             <varname>a</varname> are searched among <varname>b</varname> ones.
-                        </listitem>
-                        <listitem>
-                            <literal>"c"</literal>: columns of
+                        </para></listitem>
+                        <listitem><para><literal>"c"</literal>: columns of
                             <varname>a</varname> are searched among <varname>b</varname> ones.
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             no orien: elements of <varname>a</varname> are searched among
                             <varname>b</varname> ones.
                         </para></listitem>
-                    </itemizedlist>
-                </para></listitem>
+                    </itemizedlist></para></listitem>
                 <para>
                     If the option <literal>orien="r"</literal> is used, <varname>a</varname>
                     and <varname>b</varname> must have the same number of columns.
@@ -83,21 +80,16 @@
                             sorted vector of <varname>a</varname>'s components that are not in
                             <varname>b</varname>.
                         </para></listitem>
-                        <listitem>
-                            <literal>orien="r"</literal>: matrix of rows of <varname>a</varname>
+                        <listitem><para><literal>orien="r"</literal>: matrix of rows of <varname>a</varname>
                             that are not in <varname>b</varname>, sorted in lexicographic order.
-                        </listitem>
-                        <listitem>
-                            <literal>orien="c"</literal>: matrix of columns of <varname>a</varname>
+                        </para></listitem>
+                        <listitem><para><literal>orien="c"</literal>: matrix of columns of <varname>a</varname>
                             that are not in <varname>b</varname>, sorted in lexicographic order.
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             table or timeseries containing the rows of <varname>a</varname> 
-                            that are not in <varname>b</varname>
-                        </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                            that are not in <varname>b</varname></para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>ka</term>
@@ -106,15 +98,12 @@
                         vector of linear indices of selected  <varname>a</varname>'s components,
                         rows, or columns, such that
                         <itemizedlist>
-                            <listitem>
-                                <literal>v = a(ka)</literal>, or
-                            </listitem>
-                            <listitem>
-                                <literal>v = a(ka,:)</literal> (<literal>orien="r"</literal>), or
-                            </listitem>
-                            <listitem>
-                                <literal>v = a(:,ka)</literal> (<literal>orien="c"</literal>)
-                            </listitem>
+                            <listitem><para><literal>v = a(ka)</literal>, or
+                            </para></listitem>
+                            <listitem><para><literal>v = a(ka,:)</literal> (<literal>orien="r"</literal>), or
+                            </para></listitem>
+                            <listitem><para><literal>v = a(:,ka)</literal> (<literal>orien="c"</literal>)
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

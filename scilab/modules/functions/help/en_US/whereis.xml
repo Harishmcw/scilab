@@ -223,9 +223,8 @@ whereis CLR          // => "Linearlib" non-empty answer, now
                 <revnumber>6.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>whereis</literal> now supports builtin functions.
-                        </listitem>
+                        <listitem><para><literal>whereis</literal> now supports builtin functions.
+                        </para></listitem>
                         <listitem><para>
                             When the same function name is registered in several libraries,
                             <literal>whereis</literal> now returns all of them instead of only the
@@ -242,9 +241,8 @@ whereis CLR          // => "Linearlib" non-empty answer, now
                 <revnumber>2023.0.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>whereis("function")</literal> now returns several libraries names.
-                        </listitem>
+                        <listitem><para><literal>whereis("function")</literal> now returns several libraries names.
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

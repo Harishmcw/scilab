@@ -49,35 +49,27 @@
         <para>The meaning of the elements is described below.</para>
         <para>
             <itemizedlist>
-                <listitem>
-                    <literal>itask</literal> sets the integration mode:
+                <listitem><para><literal>itask</literal> sets the integration mode:
                     <itemizedlist>
                         <listitem><para>1: normal computation at specified times </para></listitem><listitem><para>2 : computation at mesh points (given in first row of output of
                             <literal>ode</literal>)
                         </para></listitem>
                         <listitem><para>3 : one step at one internal mesh point and return</para></listitem><listitem><para>
-                            4 : normal computation without overshooting <literal>tcrit</literal>
-                        </para></listitem>
+                            4 : normal computation without overshooting <literal>tcrit</literal></para></listitem>
                         <listitem><para>
                             5 :    one step, without passing <literal>tcrit</literal>, and return
                         </para></listitem>
-                    </itemizedlist>
-                </listitem>
-                <listitem>
-                    <literal>tcrit</literal> critical time used only if  <literal>itask</literal> equals 4
+                    </itemizedlist></para></listitem>
+                <listitem><para><literal>tcrit</literal> critical time used only if  <literal>itask</literal> equals 4
                     or 5 as described above
-                </listitem>
-                <listitem>
-                    <literal>h0</literal> first step tried
-                </listitem>
-                <listitem>
-                    <literal>hmax</literal> max step size
-                </listitem>
-                <listitem>
-                    <literal>hmin</literal> min step size
-                </listitem>
-                <listitem>
-                    <literal>jactype</literal> set jacobian properties:
+                </para></listitem>
+                <listitem><para><literal>h0</literal> first step tried
+                </para></listitem>
+                <listitem><para><literal>hmax</literal> max step size
+                </para></listitem>
+                <listitem><para><literal>hmin</literal> min step size
+                </para></listitem>
+                <listitem><para><literal>jactype</literal> set jacobian properties:
                     <itemizedlist>
                         <listitem><para>0: functional iterations, no jacobian used
                             (<literal>"adams"</literal> or <literal>"stiff"</literal>
@@ -94,41 +86,19 @@
                             (see <literal>ml</literal> and <literal>mu</literal>
                             below)
                         </para></listitem>
-                    </itemizedlist>
-                </listitem>
-                <listitem>
-                    <literal>mxstep</literal> maximum number of steps allowed (<literal>"adams"</literal> or <literal>"stiff"</literal>
+                    </itemizedlist></para></listitem>
+                <listitem><para><literal>mxstep</literal> maximum number of steps allowed (<literal>"adams"</literal> or <literal>"stiff"</literal>
                     only)
-                </listitem>
-                <listitem>
-                    <literal>maxordn</literal> maximum non-stiff order
+                </para></listitem>
+                <listitem><para><literal>maxordn</literal> maximum non-stiff order
                     allowed, at most 12
-                </listitem>
-                <listitem>
-                    <literal>maxords</literal> maximum stiff order allowed,
+                </para></listitem>
+                <listitem><para><literal>maxords</literal> maximum stiff order allowed,
                     at most 5
-                </listitem>
-                <listitem>
-                    <literal>ixpr</literal> print level, 0 or 1
-                </listitem>
-                <listitem>
-                    <literal>ml</literal>,<literal>mu</literal><para> If
-                        <literal>jactype</literal> equals 4 or 5, <literal>ml</literal>
-                        and <literal>mu</literal> are the lower and upper
-                        half-bandwidths of the banded jacobian: the band is the <literal>i,j</literal>'s
-                        with <literal>i-ml</literal> &lt;= <literal>j</literal> &lt;= <literal>ny-1</literal>.
-                    </para>
-                    <para>
-                        If <literal>jactype</literal> equals 4 the jacobian
-                        function must return a matrix <literal>J</literal> which is <literal>ml+mu+1 x ny</literal>
-                        (where <literal>ny=dim</literal> of <literal>y</literal> in <literal>ydot=f(t,y))</literal>
-                        such that column 1 of <literal>J</literal> is made of <literal>mu</literal> zeros followed
-                        by <literal>df1/dy1</literal>, <literal>df2/dy1</literal>, <literal>df3/dy1</literal>, ...
-                        (<literal>1+ml</literal> possibly non-zero entries), column 2 is made of
-                        <literal>mu-1</literal> zeros followed by <literal>df1/dx2</literal>,
-                        <literal>df2/dx2</literal>, etc.
-                    </para>
-                </listitem>
+                </para></listitem>
+                <listitem><para><literal>ixpr</literal> print level, 0 or 1
+                </para></listitem>
+                <listitem><para><literal>ml</literal>,<literal>mu</literal></para></listitem>
             </itemizedlist>
         </para>
     </refsection>
@@ -148,7 +118,7 @@ y = ode(0,0,%pi,f);
 plot(y(1,:),y(2,:))
 clear %ODEOPTIONS
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             function ydot=f(t,y)
             ydot=y^2-y*sin(t)+cos(t)
             endfunction
@@ -156,7 +126,7 @@ clear %ODEOPTIONS
             y=ode(0,0,%pi,f);
             plot(y(1,:),y(2,:))
             clear %ODEOPTIONS
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

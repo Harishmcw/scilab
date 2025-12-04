@@ -44,15 +44,13 @@
                         to be reframed.
                         <note>
                             <itemizedlist>
-                                <listitem>
-                                    <literal>%nan</literal> can be used to keep a bound as is.
-                                </listitem>
-                                <listitem>
-                                    <literal>%inf</literal> can be used to set
+                                <listitem><para><literal>%nan</literal> can be used to keep a bound as is.
+                                </para></listitem>
+                                <listitem><para><literal>%inf</literal> can be used to set
                                     a bound to the position of the most marginal
                                     graphical component existing in the axes,
                                     for the considered direction.
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
                         </note>
                         The default area is [%inf %inf %inf %inf]
@@ -136,11 +134,11 @@
       plot2d(x,sin(x))
       replot([-1,-1,10,2])
       ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot2d(x,sin(x))
             replot([-1,-1,10,2])
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
       close(winsid());
       plot() // plot demo
@@ -148,13 +146,13 @@
       replot([-1,-1,10,2],f.children(1)) // specify axes handle's value
       replot([-3,-2,8,4],f.children(2))
       ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             close(winsid());
             plot()
             f2=gcf();
             replot([-1,-1,10,2],f2.children(1))
             replot([-3,-2,8,4],f2.children(2))
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 // Leaving some bounds as is with %nan:
 x = linspace(0,360,200).';
@@ -225,9 +223,8 @@ replot([-1 %nan 1.5 %nan], [ax1 ax2])
                         </para></listitem>
                         <listitem><para>axesHandles vectorized
                         </para></listitem>
-                        <listitem>
-                            <literal>%nan</literal> can be used to keep a bound as is.
-                        </listitem>
+                        <listitem><para><literal>%nan</literal> can be used to keep a bound as is.
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

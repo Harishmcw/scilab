@@ -32,24 +32,21 @@
                 <listitem><para>
                     Array of real or complex numbers inside the fundamental rectangle
                     defined by the elliptic integral.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>m</term>
                 <listitem><para>
                     Scalar decimal number in <literal>[0,1]</literal>: Parameter of the
                     elliptic integral.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>sn, cn, dn</term>
                 <listitem><para>
                     Arrays of real or complex numbers, of the size of <varname>x</varname>:
                     the x-element-wise values of the sn, cn and dn Jacobi elliptic functions.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>funames</term>
@@ -57,15 +54,13 @@
                     vector of case-sensitive keywords among
                     <literal>"cn", "dn", "sn", "nc", "nd", "ns"</literal>: Name(s) of Jacobi
                     elliptic functions whose values must be computed and returned.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>struc</term>
                 <listitem><para>
                     Structure with fields named with the elements of <varname>funames</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -184,7 +179,7 @@ lg = gce();
 lg.legend_location = "by_coordinates";
 lg.position = [-0.095 -0.08];
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             // Input data
             x = linspace(-6,6,300)';
             m = [0.2 0.4 0.6 0.8 0.9];
@@ -213,7 +208,7 @@ lg.position = [-0.095 -0.08];
 
             gcf().axes_size = [850 500];
             
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             With some complex input numbers:
         </para>
@@ -237,7 +232,7 @@ isoview
 legend(gca(), msprintf("m =%4.1f\n",m'),"out_upper_right");
      ]]></programlisting>
         <para/>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x = linspace(-6,6,300)';
             m = 0.1:0.1:0.9;
             sn = [];
@@ -256,7 +251,7 @@ legend(gca(), msprintf("m =%4.1f\n",m'),"out_upper_right");
             isoview
             legend(gca(), msprintf("m =%4.1f\n",m'),"out_upper_right");
             gcf().axes_size = [600 350];
-     </scilab:image>
+     ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

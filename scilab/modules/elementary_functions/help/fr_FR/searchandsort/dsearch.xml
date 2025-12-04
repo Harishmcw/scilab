@@ -78,13 +78,7 @@
             <varlistentry>
                 <term>counts</term>
                 <listitem><para>Nombre d'éléments de X dans les catégories respectives.
-                    <para>
-                        Cas continu(pm="c"): counts(i) éléments de <varname>X</varname> appartiennent à l'intervalle <literal>Ik</literal> tel que défini ci-dessus (voir le paramètre <varname>bins</varname>). Les éléments de <varname>X</varname> juste égaux à bins(1) sont comptés dans counts(1). <varname>counts</varname> est un vecteur de même taille que <varname>bins</varname>, - 1.
-                    </para>
-                    <para>
-                        Cas discrêt(pm="d"): <literal>counts(i)</literal> indique le nombre d'éléments de <varname>X</varname> égaux à <literal>bins(i)</literal>
-                    </para>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>outside</term>
@@ -279,7 +273,7 @@ plot(bins(1:n-1), e',"r-");
 legend(["Experiment","Expectation"]);
 xtitle("Uniform random numbers","X","P(X)");
  ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             m = 50000 ;
             n = 10;
             X = grand(m,1,"def");
@@ -291,7 +285,7 @@ xtitle("Uniform random numbers","X","P(X)");
             plot(bins(1:n-1), e',"r-");
             legend(["Tirage","Théorie"]);
             xtitle("Distribution uniforme","X","P(X)");
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             Dans l'exemple suivant, l'histogramme d'un tirage aléatoire à distribution binomiale
             est comparé avec la fonction de distribution de probabilité binomiale théorique B(N,p),
@@ -313,7 +307,7 @@ plot(bins, Pexa', "r-");
 xtitle("Distribution binomiale B(8,0.5)","X","P(X)");
 legend(["Tirage","Théorie"]);
 ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             N = 8 ;
             p = 0.5;
             m = 50000;
@@ -327,7 +321,7 @@ legend(["Tirage","Théorie"]);
             plot(bins, Pexa',"r-");
             xtitle("Distribution binomiale B(8,0.5)","X","P(X)");
             legend(["Tirage","Théorie"]);
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             Autre exemple : utilisons maintenant une série de polynômes de Hermite définis par morceaux pour interpoler un ensemble depoints.
         </para>
@@ -371,7 +365,7 @@ legend(["Tirage","Théorie"]);
       // NOTE : pour vérifier, décommenter et exécuter la ligne suivante
       // YY = interp(X,x,y,d); plot2d(X,YY,3,"000")
       ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
 
             function y=Ll(t,k,x)
             y=(t-x(k+1))./(x(k)-x(k+1))
@@ -404,7 +398,7 @@ legend(["Tirage","Théorie"]);
             plot(x,y,"bo")
             xtitle("Polynôme de Hermite par morceaux");
             legend(["Polynôme d''interpolation","Données à interpoler"]);
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
 
     <refsection role="see also">

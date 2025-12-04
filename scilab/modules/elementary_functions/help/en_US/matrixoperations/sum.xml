@@ -35,8 +35,7 @@
                 <listitem><para>
                     Array of booleans (full or sparse), encoded integers,
                     real or complex numbers (full or sparse), polynomials, or rationals.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>orientation</term>
@@ -45,28 +44,23 @@
                     <itemizedlist>
                         <listitem><para>
                             a character <literal>"*"</literal> (default), <literal>"r"</literal>,
-                          <literal>"c"</literal> or  <literal>"m"</literal>
-                        </para></listitem>
+                          <literal>"c"</literal> or  <literal>"m"</literal></para></listitem>
                         <listitem><para>
                             a positive integer: Index of the dimension along which the sums must be computed.
                         </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>outtype</term>
                 <listitem><para>
                     string <literal>"native"</literal> or <literal>"double"</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
                 <listitem><para>
                     scalar or array
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

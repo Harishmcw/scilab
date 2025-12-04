@@ -210,11 +210,11 @@
             </link>
         </para>
         <para>
-            <scilab:image>
+            <scilab:image><![CDATA[
             importXcosDiagram(SCI + "/modules/xcos/examples/signalprocessing_pal/QUANT_f_Example.zcos");
             xcos_simulate(scs_m, 4);
             title("Quantization of a sine","fontsize",3)
-            </scilab:image>
+            ]]></scilab:image>
         </para>
         <para>Comparison of the different quantization modes:</para>
         <para>
@@ -227,11 +227,11 @@
             </link>
         </para>
         <para>
-            <scilab:image>
+            <scilab:image><![CDATA[
             importXcosDiagram(SCI + "/modules/xcos/examples/signalprocessing_pal/QUANT_f_Example_Quantization_Mode.zcos");
             xcos_simulate(scs_m, 4);
             title("Rounding strategy for the quantization type","fontsize",3)
-            </scilab:image>
+            ]]></scilab:image>
         </para>
     </refsection>
     <refsection id="Interfacingfunction_QUANT_f">

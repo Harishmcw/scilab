@@ -46,11 +46,10 @@
                             vector, matrix or hypermatrix of encoded integers, decimal numbers,
                             complex numbers, polynomials, or texts. Sparse-encoded matrices are accepted.
                             <itemizedlist>
-                                <listitem>
-                                    <literal>Data</literal> must have at least 2 components.
+                                <listitem><para><literal>Data</literal> must have at least 2 components.
                                     <literal>histc([],..)</literal> returns <literal>[]</literal>
                                     for every output argument.
-                                </listitem>
+                                </para></listitem>
                                 <listitem><para>
                                     Numerical <literal>Data</literal> may include
                                     <literal>Inf</literal>inite or <literal>NaN</literal> values.
@@ -85,10 +84,9 @@
                                         the case for encoded integers, decimal numbers, and texts.
                                         <important>
                                             <itemizedlist>
-                                                <listitem>
-                                                    <literal>histc()</literal> continuously bins complex
+                                                <listitem><para><literal>histc()</literal> continuously bins complex
                                                     numbers considering only their real parts.
-                                                </listitem>
+                                                </para></listitem>
                                                 <listitem><para>
                                                     Any number with either a real or imaginary part set to
                                                     <literal>%nan</literal>, <literal>-%inf</literal>, or to
@@ -286,64 +284,54 @@
                                             remaining in the left and right wings of the complete
                                             histogram:
                                             <itemizedlist>
-                                                <listitem>
-                                                    <emphasis role="italic">Left wing:</emphasis> set
+                                                <listitem><para><emphasis role="italic">Left wing:</emphasis> set
                                                     <itemizedlist>
-                                                        <listitem>
-                                                            <literal>binsEdges(1) =
+                                                        <listitem><para><literal>binsEdges(1) =
                                                                 <emphasis role="bold">-%inf</emphasis>
                                                             </literal>
                                                             ,
                                                             or
-                                                        </listitem>
+                                                        </para></listitem>
                                                         <listitem>
                                                             <literal>binsEdges(1) = ""</literal>
                                                         </listitem>
                                                     </itemizedlist>
                                                     Then,
                                                     <itemizedlist>
-                                                        <listitem>
-                                                            <varname>Data</varname> entries such that
+                                                        <listitem><para><varname>Data</varname> entries such that
                                                             <literal>Data &lt; binsEdges(2)</literal> are
                                                             counted in <literal>Heights(1)</literal>.
-                                                        </listitem>
+                                                        </para></listitem>
                                                         <listitem><para>
                                                             The actual <literal>bins(1)</literal> edge
                                                             is set to <literal>min(Data)</literal>.
                                                         </para></listitem>
-                                                    </itemizedlist>
-                                                </listitem>
-                                                <listitem>
-                                                    <para/>
-                                                    <emphasis role="italic">Right wing:</emphasis> set
+                                                    </itemizedlist></para></listitem>
+                                                <listitem><para><emphasis role="italic">Right wing:</emphasis> set
                                                     <itemizedlist>
-                                                        <listitem>
-                                                            <literal>binsEdges($) =
+                                                        <listitem><para><literal>binsEdges($) =
                                                                 <emphasis role="bold">%inf</emphasis>
                                                             </literal>
                                                             ,
                                                             or
-                                                        </listitem>
-                                                        <listitem>
-                                                            <literal>binsEdges($) = "~~"</literal> (for
+                                                        </para></listitem>
+                                                        <listitem><para><literal>binsEdges($) = "~~"</literal> (for
                                                             texts in standard ascii,
                                                             <literal>ascii(126)=="~"</literal> is the
                                                             last printable character)
-                                                        </listitem>
+                                                        </para></listitem>
                                                     </itemizedlist>
                                                     Then,
                                                     <itemizedlist>
-                                                        <listitem>
-                                                            <varname>Data</varname> entries such that
+                                                        <listitem><para><varname>Data</varname> entries such that
                                                             <literal>Data &gt; binsEdges($-1)</literal> are
                                                             counted in <literal>Heights($)</literal>.
-                                                        </listitem>
+                                                        </para></listitem>
                                                         <listitem><para>
                                                             The actual <literal>bins($)</literal> edge
                                                             is set to <literal>max(Data)</literal>.
                                                         </para></listitem>
-                                                    </itemizedlist>
-                                                </listitem>
+                                                    </itemizedlist></para></listitem>
                                             </itemizedlist>
                                         </para>
                                     </listitem>
@@ -363,13 +351,12 @@
                                                     Duplicates and <literal>%nan</literal> values are
                                                     priorly removed from <varname>binsValues</varname>.
                                                 </para></listitem>
-                                                <listitem>
-                                                    <varname>binsValues</varname> may include some
+                                                <listitem><para><varname>binsValues</varname> may include some
                                                     <literal>%inf</literal> values. However,
                                                     for encoded integers <varname>Data</varname>,
                                                     any <literal>%inf</literal> value is removed
                                                     before processing.
-                                                </listitem>
+                                                </para></listitem>
                                                 <listitem><para>
                                                     Components of <varname>binsValues</varname> may be
                                                     unsorted: the order of <varname>binsValues</varname>
@@ -631,21 +618,19 @@
                             See the description of the <literal>Histogram scales</literal> options
                             here-above. In brief:
                             <itemizedlist>
-                                <listitem>
-                                    <literal>"counts"</literal> mode: <varname>Heights(i)</varname>
+                                <listitem><para><literal>"counts"</literal> mode: <varname>Heights(i)</varname>
                                     is the number of <varname>Data</varname> components equal to the
                                     <literal>bins(i)</literal> value (categorial), or belonging to the
                                     <literal>]bins(i), bins(i+1)]</literal> interval (continuous histogram).
-                                </listitem>
-                                <listitem>
-                                    <literal>"countsNorm"</literal> mode: <varname>Heights(i)</varname>
+                                </para></listitem>
+                                <listitem><para><literal>"countsNorm"</literal> mode: <varname>Heights(i)</varname>
                                     is as for <literal>"counts"</literal>, divided by the total number
                                     <literal>N</literal> of considered <varname>Data</varname> components.
                                     <literal>N</literal> is the sum of counts in all bins, plus
                                     possibly the number of counts of some special jokers values
                                     (<literal>%inf, %nan, 0, ""</literal>), according to the
                                     <literal>normWith:</literal> option used.
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
                         </para>
                         <para>
@@ -677,39 +662,32 @@
                             Row vector of 1 to 5 decimal numbers indicating the frequency of special
                             values in <literal>Data</literal>. Let's define the following numbers:
                             <itemizedlist>
-                                <listitem>
-                                    <literal>Nnan</literal>: number of <literal>NaN</literal> objects
+                                <listitem><para><literal>Nnan</literal>: number of <literal>NaN</literal> objects
                                     in <literal>Data</literal>.
-                                </listitem>
-                                <listitem>
-                                    <literal>Ninf</literal>: number of <literal>Inf</literal> objects
+                                </para></listitem>
+                                <listitem><para><literal>Ninf</literal>: number of <literal>Inf</literal> objects
                                     in <literal>Data</literal>.
-                                </listitem>
-                                <listitem>
-                                    <literal>Nzeros</literal>: number of null values in
+                                </para></listitem>
+                                <listitem><para><literal>Nzeros</literal>: number of null values in
                                     <literal>Data</literal>.
-                                </listitem>
-                                <listitem>
-                                    <literal>Nempty</literal>: number of empty texts "" in
+                                </para></listitem>
+                                <listitem><para><literal>Nempty</literal>: number of empty texts "" in
                                     <literal>Data</literal>.
-                                </listitem>
-                                <listitem>
-                                    <literal>Nleftout</literal>: number of <literal>Data</literal>
+                                </para></listitem>
+                                <listitem><para><literal>Nleftout</literal>: number of <literal>Data</literal>
                                     components not equal to <literal>-%inf</literal> nor to
                                     <literal>""</literal>, such that
                                     <literal>Data &lt; binsEdges(1)</literal>.
-                                </listitem>
-                                <listitem>
-                                    <literal>Nrightout</literal>: number of <literal>Data</literal>
+                                </para></listitem>
+                                <listitem><para><literal>Nrightout</literal>: number of <literal>Data</literal>
                                     components not equal to <literal>%inf</literal> such that
                                     <literal>Data &gt; binsEdges($)</literal>.
-                                </listitem>
-                                <listitem>
-                                    <literal>Nout</literal>: number of <literal>Data</literal>
+                                </para></listitem>
+                                <listitem><para><literal>Nout</literal>: number of <literal>Data</literal>
                                     components out of bins, non-infinite, not being
                                     <literal>Nan</literal>, not being empty text <literal>""</literal>,
                                     and for sparse <literal>Data</literal>: not equal to zero.
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
                         </para>
                         <para>
@@ -732,11 +710,9 @@
                                     <emphasis role="italic">Encoded integers:</emphasis>
                                     <itemizedlist>
                                         <listitem><para>
-                                            continuous: <literal>[Nleftout, Nrightout]</literal>
-                                        </para></listitem>
+                                            continuous: <literal>[Nleftout, Nrightout]</literal></para></listitem>
                                         <listitem><para>
-                                            categorial: <literal>[Nout]</literal>
-                                        </para></listitem>
+                                            categorial: <literal>[Nout]</literal></para></listitem>
                                     </itemizedlist>
                                 </listitem>
                                 <listitem>
@@ -746,11 +722,9 @@
                                     <itemizedlist>
                                         <listitem><para>
                                             continuous:
-                                            <literal>[Nleftout, Nrightout, Nzeros, Nnan, Ninf]</literal>
-                                        </para></listitem>
+                                            <literal>[Nleftout, Nrightout, Nzeros, Nnan, Ninf]</literal></para></listitem>
                                         <listitem><para>
-                                            categorial: <literal>[Nout, 0, Nzeros, Nnan, Ninf]</literal>
-                                        </para></listitem>
+                                            categorial: <literal>[Nout, 0, Nzeros, Nnan, Ninf]</literal></para></listitem>
                                     </itemizedlist>
                                 </listitem>
                                 <listitem>
@@ -761,11 +735,9 @@
                                     <emphasis role="italic">Texts:</emphasis>
                                     <itemizedlist>
                                         <listitem><para>
-                                            continuous: <literal>[Nleftout, Nrightout, Nempty]</literal>
-                                        </para></listitem>
+                                            continuous: <literal>[Nleftout, Nrightout, Nempty]</literal></para></listitem>
                                         <listitem><para>
-                                            categorial: <literal>[Nout, 0, Nempty]</literal>
-                                        </para></listitem>
+                                            categorial: <literal>[Nout, 0, Nempty]</literal></para></listitem>
                                     </itemizedlist>
                                 </listitem>
                             </orderedlist>
@@ -807,20 +779,10 @@
                                                 used.
                                             </para>
                                         </listitem>
-                                    </itemizedlist>
-                                </para></listitem>
+                                    </itemizedlist></para></listitem>
                                 <listitem><para>
                                     Discrete categorial mode:
-                                    <para>
-                                        For polynomial <varname>Data</varname>, or
-                                        for other <varname>Data</varname> types used with the
-                                        <varname>"discrete"</varname> option: if no explicit
-                                        <varname>binsValues</varname> vector is provided,
-                                        <literal>histc()</literal> sets it to
-                                        <literal>unique(Data)(:)'</literal> and returns it as
-                                        <varname>bins</varname>.
-                                    </para>
-                                </para></listitem>
+                                    </para></listitem>
                             </itemizedlist>
                         </para>
                     </listitem>
@@ -1093,8 +1055,7 @@ histc([2+%z %z %z ]) == [1 2]
                                     Marginal bins are now handled with binsEdges(1)=-%inf and
                                     binsEdges($)=%inf, or with binsEdges(1)="" and binsEdges($)="~"
                                 </para></listitem>
-                            </itemizedlist>
-                        </para></listitem>
+                            </itemizedlist></para></listitem>
                         <listitem><para>
                             Histogram scaling:
                             <itemizedlist>
@@ -1115,8 +1076,7 @@ histc([2+%z %z %z ]) == [1 2]
                                     "countsNorm" in Scilab 5.5.2. The backward compatibility to the
                                     former "densityNorm" default Scilab 5.5 mode is ensured.
                                 </para></listitem>
-                            </itemizedlist>
-                        </para></listitem>
+                            </itemizedlist></para></listitem>
                         <listitem><para>
                             jokers and bins output arguments are added and inserted after the
                             histogram heights. The backward compatibility to Scilab 5.5 is ensured

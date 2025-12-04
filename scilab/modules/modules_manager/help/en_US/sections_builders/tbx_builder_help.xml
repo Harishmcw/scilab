@@ -38,20 +38,18 @@
                 <listitem><para>
                   Root directory of toolbox sources ; builder_help.sce script will be
                   searched in the help subdirectory of this directory.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>languages</term>
                 <listitem><para>
                     Vector of strings like <literal>"en_US"</literal>, specifying the subset of the
                     languages for which help pages must be built.
-                    <para/>
+                    
                     The shortcuts <literal>"en", "fr", "pt", "ja", "ru"</literal>
                     can be used. They are automatically expanded into
                     <literal>"en_US", "fr_FR", "pt_BR", "ja_JP", "ru_RU"</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

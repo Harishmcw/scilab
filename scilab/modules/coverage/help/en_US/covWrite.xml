@@ -19,29 +19,25 @@
                 <term>"html"</term>
                 <listitem><para>
                     exports the performance results as HTML files.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>"binary"</term>
                 <listitem><para>
                     stores the performance results as binary, for later use.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>dir</term>
                 <listitem><para>
                   Path of the output directory for HTML files.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>binaryFile</term>
                 <listitem><para>
                     Path and filename of the binary file.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

@@ -34,8 +34,7 @@
                     scalars, vectors, matrices or hypermatrices of real numbers.
                     If both <varname>a</varname> and <varname>b</varname> are not
                     scalars, they must have the same sizes.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>c</term>
@@ -46,8 +45,7 @@
                     <varname>b</varname> have the same sizes and both are sparse,
                     then <varname>c</varname> is also sparse.
                     Otherwise <varname>c</varname> is dense-encoded.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

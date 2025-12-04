@@ -53,8 +53,7 @@
                 <term>ax</term>
                 <listitem><para>
                     дескриптор созданной сущности Axes
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -97,7 +96,7 @@
             subplot(2,2,4)
             bar3d()
  ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             subplot(221)
             plot2d()
             subplot(222)
@@ -106,7 +105,7 @@
             param3d()
             subplot(2,2,4)
             bar3d()
-        </scilab:image>
+        ]]></scilab:image>
         <para/>
         <para>
             <emphasis role="bold">Более сложная компоновка</emphasis>, но по-прежнему
@@ -132,7 +131,7 @@
             param3d()
             xtitle("","","","")
  ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             clf
             subplot(1,2,2)
             Matplot1()
@@ -152,7 +151,7 @@
             param3d()
             xtitle("","","","")
             gcf().axes_size = [670 400];
-        </scilab:image>
+        ]]></scilab:image>
         <para/>
         <para>
             <emphasis role="bold">Usage on uicontrol frames</emphasis> :

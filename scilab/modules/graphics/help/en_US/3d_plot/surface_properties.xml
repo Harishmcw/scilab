@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="surface_properties">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="surface_properties">
     <refnamediv>
         <refname>surface properties</refname>
         <refpurpose>description of the 3D entities
@@ -61,14 +58,12 @@
                 <listitem>
                     <para>
                         <itemizedlist>
-                            <listitem>
-                                <emphasis role="bold">"on"</emphasis> (default): The surface is
+                            <listitem><para><emphasis role="bold">"on"</emphasis> (default): The surface is
                                 displayed, possibly with its mesh and markers.
-                            </listitem>
-                            <listitem>
-                                <emphasis role="bold">"off"</emphasis> : The surface and its mesh
+                            </para></listitem>
+                            <listitem><para><emphasis role="bold">"off"</emphasis> : The surface and its mesh
                                 and markers are hidden.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -78,15 +73,13 @@
                 <listitem>
                     <para>
                         <itemizedlist>
-                            <listitem>
-                                <emphasis role="bold">"on"</emphasis> (default): facets (body and
+                            <listitem><para><emphasis role="bold">"on"</emphasis> (default): facets (body and
                                 edges) are drawn.
-                            </listitem>
-                            <listitem>
-                                <emphasis role="bold">"off"</emphasis> : facets (body and edges)
+                            </para></listitem>
+                            <listitem><para><emphasis role="bold">"off"</emphasis> : facets (body and edges)
                                 are hidden. But markers -- if any -- are still displayed
                                 (provided that <literal>.mark_mode = "on"</literal>).
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -220,18 +213,15 @@
                         <para>
                             In addition, whatever is <literal>color_flag</literal>,
                             <itemizedlist>
-                                <listitem>
-                                    <literal>color_mode = 0</literal> makes facets hollow and displays
+                                <listitem><para><literal>color_mode = 0</literal> makes facets hollow and displays
                                     only the surface's mesh.
-                                </listitem>
-                                <listitem>
-                                    <literal>color_mode > 0</literal> displays facets bodies and
+                                </para></listitem>
+                                <listitem><para><literal>color_mode &gt; 0</literal> displays facets bodies and
                                     edges.
-                                </listitem>
-                                <listitem>
-                                    <literal>color_mode &lt; 0</literal> hides the mesh and displays
+                                </para></listitem>
+                                <listitem><para><literal>color_mode &lt; 0</literal> hides the mesh and displays
                                     only facets bodies.
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
                         </para>
                         <para>
@@ -249,31 +239,26 @@
                     <para>
                         In addition,
                         <itemizedlist>
-                            <listitem>
-                                <varname>color_mode</varname> rules the display of the mesh
+                            <listitem><para><varname>color_mode</varname> rules the display of the mesh
                                 (facets edges) and/or body of facets.
-                            </listitem>
-                            <listitem>
-                                <varname>foreground</varname> and <varname>thickness</varname> rules
+                            </para></listitem>
+                            <listitem><para><varname>foreground</varname> and <varname>thickness</varname> rules
                                 the line color and thickness of the mesh.
-                            </listitem>
-                            <listitem>
-                                <varname>hiddencolor</varname> rules the color of the backward facets
+                            </para></listitem>
+                            <listitem><para><varname>hiddencolor</varname> rules the color of the backward facets
                                 face.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
                         Here below,
                         <itemizedlist>
-                            <listitem>
-                                <emphasis role="bold">nf</emphasis> stands for the number of facets
+                            <listitem><para><emphasis role="bold">nf</emphasis> stands for the number of facets
                                 of the surface.
-                            </listitem>
-                            <listitem>
-                                <emphasis role="bold">n</emphasis> stands for the number of
+                            </para></listitem>
+                            <listitem><para><emphasis role="bold">n</emphasis> stands for the number of
                                 vertices of each facet. All facets have the same number of vertices.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                         Then we have:
                     </para>
@@ -324,15 +309,13 @@
                                         <literal>color(i)</literal> being the color index for the
                                         facet <literal>#i</literal> :
                                         <itemizedlist>
-                                            <listitem>
-                                                <literal>color(i)>0</literal>: the boundary of the facet
+                                            <listitem><para><literal>color(i)&gt;0</literal>: the boundary of the facet
                                                 is drawn with current line style and color.
-                                            </listitem>
-                                            <listitem>
-                                                <literal>color(i)&lt;0</literal>: the facet's
+                                            </para></listitem>
+                                            <listitem><para><literal>color(i)&lt;0</literal>: the facet's
                                                 boundary is not drawn, and <literal>-color(i)</literal>
                                                 is used as facet's color.
-                                            </listitem>
+                                            </para></listitem>
                                         </itemizedlist>
                                     </para>
                                 </listitem>
@@ -625,8 +608,8 @@ e.color_flag= 3; // interpolated shading mode (based on blue default color becau
         h.color_range = [1 nc];
         h.cdata_bounds = [-1 -0.5];
         ]]></programlisting>
-        <scilab:image>
-            <![CDATA[
+        <scilab:image><![CDATA[
+            
             clf;
             subplot(2,2,1);
             nc = 128;

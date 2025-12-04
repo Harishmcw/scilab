@@ -26,109 +26,32 @@
             </inlinemediaobject>
         </para>
         <itemizedlist>
-            <listitem><para><para>
-                    Graphicエンティティ選択
-                </para>
+            <listitem><para>
                 ユーザは,プロットウインドウ上で曲線, 面および凡例を選択できます.
-                <para>
-                    エンティティを選択するには, その上でクリックするだけで構いません.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_selected.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
-            <listitem><para><para>
-                    コピー, 切り取り, 貼り付け
-                </para>
+                </para></listitem>
+            <listitem><para>
                 選択されたエンティティは,コピー/切り取りし,
                 他の図に貼り付けることができます
                 (凡例を除く).
-                <para>
-                    エンティティをコピー/切り取り: 選択し, 右クリック コピー/切り取り.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_paste.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
-            <listitem><para><para>
-                    軸スタイルをコピー
-                </para>
+                </para></listitem>
+            <listitem><para>
                 軸プロパティは,図に間で容易に整形するために
                 コピーおよび貼り付けすることができます.
-                <para>
-                    軸スタイルをコピーするには: 図の上で右クリックし "スタイルをコピー".
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy_style.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_paste_style.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
-            <listitem><para><para>
-                    クリップボードにコピー
-                </para>
+                </para></listitem>
+            <listitem><para>
                 図はシステムのクリップボードにコピーでき,
                 (Wordのような)他のプログラムに貼り付けることができます.
-                <para>
-                    図をクリップボードにコピーするには: 右クリック, クリップボードにコピー
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy_clipboard.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
-            <listitem><para><para>
-                    削除
-                </para>
+                </para></listitem>
+            <listitem><para>
                 選択したエンティティを削除.
-                <para>
-                    エンティティを削除するには: 選択肢, 右クリック, 削除
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_delete.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_deleted.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
-            <listitem><para><para>
-                    隠す, 見せる
-                </para>
+                </para></listitem>
+            <listitem><para>
                 選択したエンティティをユーザが隠し,全ての隠されたエンティティを
                 見せることを可能にします.
-                <para>
-                    エンティティを隠すには: 選択し, 右クリック, 隠す.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_hide.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_hidden.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
-            <listitem><para><para>
-                    アンドゥ/ リドゥ
-                </para>
+                </para></listitem>
+            <listitem><para>
                 エディタで行ったほぼ全ての動作をアンドゥ/ リドゥできます.
-                <para>
-                    動作をアンドゥ/ リドゥするには 右クリック, "アンドゥ"/リドゥ.
-                </para>
-            </para></listitem>
+                </para></listitem>
             <listitem><para>
                     ラベル
                 </para>
@@ -164,25 +87,10 @@
           </imageobject> -->
                 </inlinemediaobject>
             </listitem>
-            <listitem><para><para>
-                    消去
-                </para>
+            <listitem><para>
                 図を消去します.
-                <para>
-                    消去動作は,アンドゥ/リドゥ履歴に追加されません.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_clear.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_clean.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
-            <listitem><para><para>
-                    GEDを開く
-                </para>
+                </para></listitem>
+            <listitem><para>
                 右クリックするだけで,ユーザは,
                 選択した/右クリックしたエンティティからプロパティを指定して
                 gedを開くことができます.

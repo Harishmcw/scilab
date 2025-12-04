@@ -31,15 +31,13 @@
                 <term>Strings</term>
                 <listitem><para>
                     Any single string or regular array of strings that needed to be encoded before using <link linkend="http_get">http_</link> functions.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>encoded</term>
                 <listitem><para>
                     Array of strings. Its sizes match <varname>Strings</varname> ones.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

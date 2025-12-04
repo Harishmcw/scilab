@@ -40,24 +40,21 @@
                 <listitem><para>
                     единая символьная строка, которую нужно разделить. Поддерживаются
                     расширенные символы UTF8.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>indices</term>
                 <listitem><para>
                     вектор индексов в порядке возрастания в интервале
                     <literal>[1, length(string)-1]</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>separators</term>
                 <listitem><para>
                     матрица строк, искомых в <varname>string</varname> и используемых
                     в качестве ножниц. Поддерживаются расширенные символы UTF8.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>regexp</term>
@@ -70,24 +67,21 @@
                     символы UTF8. Символы "/" и "\", используемые в теле <varname>regexp</varname>
                     должны быть защищены как "\/" и "\\".
                     Например: <literal>"/k.{2}o/"</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>chunks</term>
                 <listitem><para>
                     столбец строк с <literal>length(indices)+1</literal> элементов,
                     соответствующим разделённым кусочкам.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>matched_separators</term>
                 <listitem><para>
                     столбец строк размером <literal>size(chunks,1)-1</literal> :
                     совпавшие разделители или шаблоны выражений.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>limit</term>
@@ -96,8 +90,7 @@
                     разделителей в <varname>string</varname>. Если она включает в себя больше
                     случаев обнаружений разделителей, то её неразделённый остаток возвращается в
                     последнем кусочке в <literal>chunks($)</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

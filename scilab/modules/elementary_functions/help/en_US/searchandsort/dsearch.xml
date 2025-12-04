@@ -78,13 +78,7 @@
             <varlistentry>
                 <term>counts</term>
                 <listitem><para>number of X entries in respective bins.
-                    <para>
-                        Continuous case (pm="c"): counts(i) elements of <varname>X</varname> belong to the interval <literal>Ik</literal> as defined above (see the <varname>bins</varname> parameter). Elements of <varname>X</varname> just equal to bins(1) are included in counts(1). <varname>counts</varname> has the size of <varname>bins</varname> - 1
-                    </para>
-                    <para>
-                        Discrete case (pm="d"): <literal>counts(i)</literal> elements of <varname>X</varname> are equal to <literal>bins(i)</literal>
-                    </para>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>outside</term>
@@ -281,7 +275,7 @@ plot(bins(1:n-1), e', "r-");
 legend(["Experiment", "Expectation"]);
 xtitle("Uniform random numbers", "X", "P(X)");
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             m = 50000 ;
             n = 10;
             X = grand(m,1, "def");
@@ -293,7 +287,7 @@ xtitle("Uniform random numbers", "X", "P(X)");
             plot(bins(1:n-1), e', "r-");
             legend(["Experiment","Expectation"]);
             xtitle("Uniform random numbers", "X", "P(X)");
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             In the following example, we compare the histogram of binomially distributed
             random numbers with the binomial probability distribution function B(N,p),
@@ -316,7 +310,7 @@ plot(bins, Pexa', "r-");
 xtitle("Binomial distribution B(8,0.5)","X","P(X)");
 legend(["Experiment","Expectation"]);
 ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             N = 8 ;
             p = 0.5;
             m = 50000;
@@ -330,7 +324,7 @@ legend(["Experiment","Expectation"]);
             plot(bins, Pexa',"r-");
             xtitle("Binomial distribution B(8,0.5)","X","P(X)");
             legend(["Experiment","Expectation"]);
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             In the following example, we use piecewise Hermite polynomials to
             interpolate a dataset.
@@ -375,7 +369,7 @@ legend(["Experiment","Expectation"]);
       // NOTE : it can be verified by adding these ones :
       // YY = interp(X,x,y,d); plot2d(X,YY,3,"000")
       ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
 
             function y=Ll(t,k,x)
             y=(t-x(k+1))./(x(k)-x(k+1))
@@ -408,7 +402,7 @@ legend(["Experiment","Expectation"]);
             plot(x,y,"bo")
             xtitle("Hermite piecewise polynomial");
             legend(["Polynomial","Data"]);
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
 
     <refsection role="see also">

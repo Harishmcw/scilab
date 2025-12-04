@@ -67,14 +67,12 @@
                 <listitem><para>
                     If the <literal>~/locales/en_US.po</literal> reference file does not exist yet,
                     it is created.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
                 <listitem><para>
                     Otherwise, all existing <literal>~/locales/*.po</literal> files are updated with
                     gettext msgid strings newly detected in all source files of the toolbox.
                     Note: presently, obsolete msgids (no longer present in any source file) are kept.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </itemizedlist>
             For each processed .po file (but en_US.po), the number of messages whose translation
             is still missing is displayed.

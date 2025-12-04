@@ -165,10 +165,10 @@
             </link>
         </para>
         <para>
-            <scilab:image>
+            <scilab:image><![CDATA[
 importXcosDiagram(SCI + "/modules/xcos/examples/discrete_pal/en_US/DELAY_f_2_en_US.zcos");
 xcos_simulate(scs_m, 4);
-</scilab:image>
+]]></scilab:image>
         </para>
     </refsection>
     <refsection id="Interfacingfunction_REGISTER">

@@ -256,7 +256,7 @@ clf reset, clear a
 xload(path);           // The right axes is restored and rendered
 gcf().axes_size = [700 300];
     ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             subplot(1,2,1), param3d()
             subplot(1,2,2), plot2d4(), xtitle("plot2d4()"); a = gca();
             path = TMPDIR + "/test.dat";
@@ -264,7 +264,7 @@ gcf().axes_size = [700 300];
             clf reset, clear a
             xload(path);           // The right axes is restored and rendered
             gcf().axes_size = [700 300];
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             With a global variable:
         </para>

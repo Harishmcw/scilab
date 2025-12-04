@@ -54,8 +54,7 @@
                             <link linkend="inttype">inttype</link> quelconque.
                             <warning>
                             Des entiers de types différents ne peuvent pas être concaténés entre eux.
-                            </warning>
-                        </para></listitem>
+                            </warning></para></listitem>
                         <listitem><para>
                             Tableaux de cellules.
                         </para></listitem>
@@ -64,8 +63,7 @@
                             dans des ordres différents d'un tableau à l'autre.
                         </para></listitem>
                         <listitem><para>
-                            Listes de type <link linkend="syslin">syslin</link>
-                        </para></listitem>
+                            Listes de type <link linkend="syslin">syslin</link></para></listitem>
                     </itemizedlist>
                     </para>
                 </listitem>
@@ -149,8 +147,7 @@
                                 comme <literal>[2, 1, %i]</literal>, alors que
                                 <literal>[2 1 + %i]</literal> sera compris comme
                                 <literal>[2, 1+%i]</literal>.
-                                </note>
-                            </para></listitem>
+                                </note></para></listitem>
                             <listitem><para>
                                 les points-virgules ou les changements de lignes sont utilisés comme
                                 séparateurs de lignes. Pour peu que la ligne courante soit complète,
@@ -176,20 +173,17 @@
                                         Les booléens et les polynômes ne sont pas compatibles entre
                                         eux :
                                         <itemizedlist>
-                                            <listitem>
-                                                <literal>[%t 2. %z]</literal> est accepté, car :
+                                            <listitem><para><literal>[%t 2. %z]</literal> est accepté, car :
                                                 <literal>[%t 2.]</literal> est d'abord converti en
                                                 <literal>[1. 2.]</literal>, puis
                                                 <literal>[[1. 2.] %z]</literal> est accepté.
-                                            </listitem>
-                                            <listitem>
-                                                <literal>[%z %t 2.]</literal> est refusé et produit
+                                            </para></listitem>
+                                            <listitem><para><literal>[%z %t 2.]</literal> est refusé et produit
                                                 une erreur. En effet, <literal>[%z %t]</literal>
                                                 n'est pas permis et bloque la suite.
-                                            </listitem>
+                                            </para></listitem>
                                         </itemizedlist>
-                                    </warning>
-                                </para></listitem>
+                                    </warning></para></listitem>
                                 <listitem><para>
                                     Tout entier encodé peut être concaténé uniquement avec des
                                     booléens, des nombres réels ou complexes, ou d'autres entiers
@@ -207,11 +201,7 @@
                                     imaginaires éventuellement nulles) dés qu'un élément
                                     -- valeur, polynôme, ou fraction rationnelle -- à valeur
                                     complexe est rencontré.
-                                    <para>
-                                        De même, le résultat est encodé sous forme creuse dés qu'un
-                                        élément encodé creux est rencontré.
-                                    </para>
-                                </para></listitem>
+                                    </para></listitem>
                                 <listitem><para>
                                     Des polynômes et/ou des fractions rationnelles à concaténer doivent
                                     avoir la même variable symbolique.
@@ -293,12 +283,11 @@
                                         produit une erreur, car <literal>c</literal>
                                         attend du contenu.
                                     </member>
-                                </simplelist>                            </para></listitem>
-                            <listitem>
-                                <literal>[a,b,a] = (%pi, %z, "Allo")</literal> réalise les
+                                </simplelist></para></listitem>
+                            <listitem><para><literal>[a,b,a] = (%pi, %z, "Allo")</literal> réalise les
                                 affectations de la gauche vers la droite, de sorte que finalement
                                 <literal>a = "Allo"</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

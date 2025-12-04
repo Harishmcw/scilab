@@ -303,7 +303,7 @@ mprintf("value of the objective function = %f\n", f_opt);
 t = 1:length(sa_mean_list);
 plot(t,sa_mean_list,"r",t,sa_var_list,"g");
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             function y = rastrigin(x)
             y = x(1)^2+x(2)^2-cos(12*x(1))-cos(18*x(2));
             endfunction
@@ -322,7 +322,7 @@ plot(t,sa_mean_list,"r",t,sa_var_list,"g");
 
             t = 1:length(sa_mean_list);
             plot(t,sa_mean_list,"r",t,sa_var_list,"g");
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection>
         <title>Configuring a neighbour function</title>

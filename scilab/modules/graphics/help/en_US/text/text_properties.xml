@@ -160,10 +160,9 @@
                 <listitem>
                     <para>
                         <itemizedlist>
-                            <listitem>
-                                <literal>"on"</literal>: a box is drawn around the block of text,
+                            <listitem><para><literal>"on"</literal>: a box is drawn around the block of text,
                                 made of a boxing frame or/and a filling background.
-                            </listitem>
+                            </para></listitem>
                             <listitem><para>"off" (default): no box is drawn.</para></listitem>
                         </itemizedlist>
                     </para>
@@ -174,16 +173,14 @@
                 <listitem>
                     <para>
                         <itemizedlist>
-                            <listitem>
-                                <literal>"on"</literal> : draws a line as box border,
+                            <listitem><para><literal>"on"</literal> : draws a line as box border,
                                 provided that <literal>.box="on"</literal> as well.
                                 The border's color is then set with <literal>.foreground</literal>.
-                            </listitem>
-                            <listitem>
-                                <literal>"off"</literal> : no line as box border is drawn.
+                            </para></listitem>
+                            <listitem><para><literal>"off"</literal> : no line as box border is drawn.
                                 The box's filling background is independently enabled/disabled
                                 with the <literal>.fill_mode</literal> property.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -241,20 +238,17 @@
                 <listitem>
                     <para>
                         <itemizedlist>
-                            <listitem>
-                            <literal>"off"</literal> : the strings are displayed using the given
+                            <listitem><para><literal>"off"</literal> : the strings are displayed using the given
                             font, and <literal>.data</literal> specifies the position of the
                             lower-left corner of the frame boxing the whole block of text.
-                            </listitem>
-                            <listitem>
-                                <literal>"centered"</literal> : the text is displayed in the middle
+                            </para></listitem>
+                            <listitem><para><literal>"centered"</literal> : the text is displayed in the middle
                                 of the  rectangle whose size is given by <literal>.text_box</literal>.
-                            </listitem>
-                            <listitem>
-                                <literal>"filled"</literal> : the font size of the strings will be
+                            </para></listitem>
+                            <listitem><para><literal>"filled"</literal> : the font size of the strings will be
                                 expanded to fill the rectangle. Zooming updates the font size
                                 accordingly.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
@@ -354,7 +348,7 @@ mathml = "<mrow><mfrac><mrow> <mi>d</mi> <mi>y</mi> </mrow>" + ..
          "</mrow>";
 t.text=["SCILAB","can write LaTeX :","$\frac{abc}{xyz}$";"or","MathML :",mathml] ;
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             a=get("current_axes");
             a.data_bounds=[0,0;1,1];
             a.axes_visible = 'on' ;
@@ -362,7 +356,7 @@ t.text=["SCILAB","can write LaTeX :","$\frac{abc}{xyz}$";"or","MathML :",mathml]
             t.font_foreground=6;
             t.font_size=5;
             t.font_style=5;
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

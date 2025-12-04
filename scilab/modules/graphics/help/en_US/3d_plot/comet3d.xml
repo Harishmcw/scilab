@@ -38,8 +38,7 @@
                     <literal>np</literal> being the number of points of the trajectory.
                     As a matrix, each column defines the x coordinates of the trace of an
                     individual comet.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
@@ -47,8 +46,7 @@
                     a real vector (default value = <literal>1:np</literal>) or matrix.
                     As a matrix, each column defines the y coordinates of the trace of an
                     individual comet.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>z</term>
@@ -57,8 +55,7 @@
                     <literal>np</literal> rows. As a matrix, each column defines the z
                     coordinates of the trace of an individual comet.
                     <literal>nc=size(z,"c")</literal> is the number of comets simultaneously drawn.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Lf</term>
@@ -66,26 +63,22 @@
                     a real scalar in the interval<literal>[0,1[</literal>. Default value is 0.1:
                     It defines the Leading fraction of the comet's trace.
                     The <literal>k=Lf*np</literal> most recent points are plotted in thicker line.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>fun</term>
                 <listitem><para>
                     a scilab function with syntax <literal>z=fun(x,y)</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>c</term>
-                <listitem>
-                    <literal>nc</literal> colors of the <literal>nc</literal> comets traces.
+                <listitem><para><literal>nc</literal> colors of the <literal>nc</literal> comets traces.
                     They may be specified as a vector of <literal>nc</literal> color indices or
                     <link linkend="color_list">color names</link> or "#RRGGBB" hexadecimal
                     color codes. Or by a matrix (ncx3) of <literal>[r,g,b]</literal> vectors of
                     Red-Green-Blue intensities in the [0,1] interval.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

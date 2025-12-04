@@ -41,8 +41,7 @@
                     Les matrices creuses booléennes ou numériques sont acceptées :
                     <varname>a</varname> ou <varname>b</varname> ou les deux peuvent être creuses.
                     Si <varname>a</varname> et <varname>b</varname> sont des tables ou timeseries, ils doivent avoir les mêmes noms de variables.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>orient</term>
@@ -50,8 +49,7 @@
                     indicateur de traitement par colonnes ou lignes. Valeurs possibles :
                     1 ou "r", 2 ou "c". Ne peut pas être utilisé lorsque <varname>a</varname>
                     ou/et <varname>b</varname> est une hypermatrice, table ou timeseries.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>M</term>
@@ -88,15 +86,13 @@
                 <term>ka</term>
                 <listitem><para>
                     Vecteur ligne dense d'indices dans <varname>a</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>kb</term>
                 <listitem><para>
                     Vecteur ligne dense d'indices dans <varname>b</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

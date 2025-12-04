@@ -34,8 +34,7 @@
                 <listitem><para>
                     Скаляр, вектор, матрица или гиперматрица положительных десятичных или
                     кодированных целых чисел.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>pos</term>
@@ -51,9 +50,7 @@
                 <tr align="center"><td>int32 </td><td>31</td><td>  </td><td>uint32</td><td>32</td></tr>
                 <tr align="center"><td>int64 </td><td>63</td><td>  </td><td>uint64</td><td>64</td></tr>
                 <tr align="center"><td>десятичное число</td><td>1024</td><td>  </td><td/><td/></tr>
-            </table>
-                    <para/>
-                </para></listitem>
+            </table></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
@@ -65,25 +62,19 @@
                     <para>
                         <emphasis role="bold">Если <varname>x</varname> скаляр</emphasis>:
                         <itemizedlist>
-                            <listitem>
-                                <varname>y</varname> имеет размеры <varname>pos</varname>
-                            </listitem>
-                            <listitem>
-                                <literal>y(i,j,..)</literal> - это значение бита
+                            <listitem><para><varname>y</varname> имеет размеры <varname>pos</varname></para></listitem>
+                            <listitem><para><literal>y(i,j,..)</literal> - это значение бита
                                 №<literal>pos(i,j,..)</literal> переменной <varname>x</varname>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
                         <emphasis role="bold">Если <varname>pos</varname> скаляр</emphasis>:
                         <itemizedlist>
-                            <listitem>
-                                <varname>y</varname> имеет размеры <varname>x</varname>
-                            </listitem>
-                            <listitem>
-                                <literal>y(i,j,..)</literal> - это значение бита
+                            <listitem><para><varname>y</varname> имеет размеры <varname>x</varname></para></listitem>
+                            <listitem><para><literal>y(i,j,..)</literal> - это значение бита
                                 №<literal>pos</literal> в <literal>x(i,j,..)</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
@@ -91,28 +82,23 @@
                         являются  массивами одинаковых размеров</emphasis>,
                         то обработка идёт поэлементно:
                         <itemizedlist>
-                            <listitem>
-                                <varname>y</varname> имеет размеры <varname>x</varname>
-                                и <varname>pos</varname>
-                            </listitem>
-                            <listitem>
-                                <literal>y(i,j,..)</literal> - это значение бита
+                            <listitem><para><varname>y</varname> имеет размеры <varname>x</varname>
+                                и <varname>pos</varname></para></listitem>
+                            <listitem><para><literal>y(i,j,..)</literal> - это значение бита
                                 №<literal>pos(i,j,..)</literal> в <literal>x(i,j,..)</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
                         <emphasis role="bold">В противном случае</emphasis>:
                         <itemizedlist>
-                            <listitem>
-                                <varname>y</varname> - это матрица, у которой
+                            <listitem><para><varname>y</varname> - это матрица, у которой
                                 <literal>length(x)</literal> строк и
                                 <literal>length(pos)</literal> столбцов.
-                            </listitem>
-                            <listitem>
-                                <literal>y(i,j)</literal> - это значение бита
+                            </para></listitem>
+                            <listitem><para><literal>y(i,j)</literal> - это значение бита
                                 №<literal>pos(j)</literal> в <literal>x(i)</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

@@ -56,8 +56,7 @@
                     liste des opérandes, chacun étant représenté par une tlist
                     M2SCI de type "cste" (ex: 1.23), "variable" (ex: A),
                     "funcall" (ex: gcf()), ou "operation" (ex: (1+3)).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>out</term>

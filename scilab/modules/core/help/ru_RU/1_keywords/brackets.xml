@@ -56,8 +56,7 @@
                             <warning>
                                 Кодированные целые числа различных типов не могут 
                                 конкатенироваться друг с другом.
-                            </warning>
-                        </para></listitem>
+                            </warning></para></listitem>
                         <listitem><para>
                             Cell-массивы.
                         </para></listitem>
@@ -149,13 +148,11 @@
                                     <literal>[2 1 +%i]</literal> означает <literal>[2, 1, %i]</literal>,
                                     в то время как <literal>[2 1 + %i]</literal> означает 
                                     <literal>[2, 1+%i]</literal>.
-                                </note>
-                            </para></listitem>
+                                </note></para></listitem>
                             <listitem><para>
                                 точки с запятой или возврат каретки используются в качестве 
                                 разделителей строк. Множество строк не требует точек продолжения 
-                                <literal>..</literal>
-                            </para></listitem>
+                                <literal>..</literal></para></listitem>
                         </itemizedlist>
                     </para>
                     <refsect3 id="brackets_Types_conversions">
@@ -173,20 +170,17 @@
                                     <warning>
                                         логические значения и полиномы не совместимы.
                                         <itemizedlist>
-                                            <listitem>
-                                                <literal>[%t 2. %z]</literal> допустимо:
+                                            <listitem><para><literal>[%t 2. %z]</literal> допустимо:
                                                 <literal>[%t 2.]</literal> сначала конвертируется 
                                                 в <literal>[1. 2.]</literal>, а затем принимается
                                                 <literal>[[1. 2.] %z]</literal>.
-                                            </listitem>
-                                            <listitem>
-                                                <literal>[%z %t 2.]</literal> отклоняется и даёт 
+                                            </para></listitem>
+                                            <listitem><para><literal>[%z %t 2.]</literal> отклоняется и даёт 
                                                 ошибку. Действительно,<literal>[%z %t]</literal>
                                                 не может конвертироваться первым.
-                                            </listitem>
+                                            </para></listitem>
                                         </itemizedlist>
-                                    </warning>
-                                </para></listitem>
+                                    </warning></para></listitem>
                                 <listitem><para>
                                     Любое кодированное целое может конкатенироваться с 
                                     логическими значениями, десятичными числами или другими 
@@ -203,7 +197,7 @@
                                     комплексно-кодированный компонент -- значение, полином или 
                                     дробно-рациональное значение -- встречается в списке (даже с 
                                     нулевой мнимой частью)
-                                    <para/>
+                                    
                                     Аналогично, результат становится разрежённо-кодированным, 
                                     поскольку разрежённо-кодированный компонент встречается и 
                                     обрабатывается.
@@ -284,13 +278,11 @@
                                         даст ошибку, поскольку <literal>c</literal>
                                         ожидает некоторой пищи.
                                     </member>
-                                </simplelist>
-                            </para></listitem>
-                            <listitem>
-                                <literal>[a,b,a] = (%pi, %z, "Allo")</literal> выполняет
+                                </simplelist></para></listitem>
+                            <listitem><para><literal>[a,b,a] = (%pi, %z, "Allo")</literal> выполняет
                                 присвоения слева направо, таким образом, что в конце
                                 концов будет <literal>a = "Allo"</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

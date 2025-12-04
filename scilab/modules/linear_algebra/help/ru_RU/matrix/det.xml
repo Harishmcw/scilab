@@ -34,8 +34,7 @@
                     квадратная матрица вещественных или комплексных чисел, полиномов или
                     дробно-рациональных выражений. Принимаются разрежённо-кодированные
                     матрицы.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>d</term>
@@ -43,8 +42,7 @@
                     Скаляр типа <varname>X</varname>: определитель <varname>X</varname>.
                     Если <varname>X</varname> является разрежённо-кодированной, то
                     <varname>d</varname> является плотной.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>m</term>
@@ -52,8 +50,7 @@
                     вещественное или комплексное число: определитель мантиссы по основанию 10
                     <literal>abs(m) ∈ [1,10)</literal>. Не поддерживается для полиномиального
                     или дробно-рационального <varname>X</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>e</term>
@@ -62,8 +59,7 @@
                     <literal>d = m * 10<superscript>e</superscript></literal>.
                     Не поддерживается для полиномиального или дробно-рационального
                     <varname>X</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

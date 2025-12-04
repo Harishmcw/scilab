@@ -67,21 +67,17 @@
                         The <varname>styles</varname> option can be used to customize the style
                         either of addresses, or of related contents, or both. Examples:
                         <itemizedlist>
-                            <listitem>
-                                <literal>"&lt;b&gt;$&lt;/b&gt;"</literal> : address in bold, content in
+                            <listitem><para><literal>"&lt;b&gt;$&lt;/b&gt;"</literal> : address in bold, content in
                                 normal black.
-                            </listitem>
-                            <listitem>
-                                <literal>"$&lt;i&gt;"</literal> : address in normal black, content
+                            </para></listitem>
+                            <listitem><para><literal>"$&lt;i&gt;"</literal> : address in normal black, content
                                 in italic.
-                            </listitem>
-                            <listitem>
-                                <literal>"&lt;i&gt;$"</literal> : both address and content in italic.
-                            </listitem>
-                            <listitem>
-                                <literal>"&lt;font color=''grey''&gt;$&lt;/font&gt;&lt;i&gt;"</literal> :
+                            </para></listitem>
+                            <listitem><para><literal>"&lt;i&gt;$"</literal> : both address and content in italic.
+                            </para></listitem>
+                            <listitem><para><literal>"&lt;font color=''grey''&gt;$&lt;/font&gt;&lt;i&gt;"</literal> :
                                 address in grey, content in italic.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>

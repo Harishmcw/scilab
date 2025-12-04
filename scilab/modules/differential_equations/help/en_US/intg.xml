@@ -35,8 +35,7 @@
                 <term>a, b</term>
                 <listitem><para>
                       Finite real numbers : bounds of the integral.
-                      <para/>
-                </para></listitem>
+                      </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>f</term>
@@ -44,38 +43,33 @@
                       function to be integrated, specified either by its literal name (ex:
                       "sind") or by its identifier (ex: sind), or by a list (in case of function
                       parameters).
-                      <para/>
-                </para></listitem>
+                      </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>atol</term>
                 <listitem><para>
                        real number: tolerance on the absolute error accepted on the result.
                        Default value: 1.d-13.
-                      <para/>
-                </para></listitem>
+                      </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rtol</term>
                 <listitem><para>
                         real number: tolerance on the relative error accepted on the result.
                         Default value: 1.d-8.
-                      <para/>
-                </para></listitem>
+                      </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>err</term>
                 <listitem><para>
                       estimated absolute error on the result.
-                      <para/>
-                </para></listitem>
+                      </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>ierr</term>
                 <listitem><para>
                       error flag number (= 0 if no error occurred).
-                      <para/>
-                </para></listitem>
+                      </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -145,23 +139,23 @@
         <para>
             The following graphs illustrate that phenomenon:
         </para>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             x = 0:.1:22;
             y = zeros(1,221); y(1) = 3; y(96) = 1;
             subplot(1,2,1)
             plot(x, y, "r");
-            title(_("Unsampled Spike =&gt; missed by intg()"), "fontsize",3);
+            title(_("Unsampled Spike => missed by intg()"), "fontsize",3);
             xlabel(_("Indices of integration points, as seen by intg()"))
 
             x = 0:21;
             y = zeros(1,22); y(1) = 3; y(10) = 1;
             subplot(1,2,2)
             plot(x, y, "r");
-            title(_("Sampled spike =&gt; detected by intg()"), "fontsize",3);
+            title(_("Sampled spike => detected by intg()"), "fontsize",3);
             xlabel(_("Indices of integration points, as seen by intg()"))
 
             gcf().axes_size = [700 350];
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             On the left image, the spike lays between the 9th and 10th integration points,
             and is not detected. <literal>intg</literal> considers the function flat.

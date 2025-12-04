@@ -39,14 +39,12 @@
                         <listitem><para>
                             absolute pathname of the function source file (.sci)
                         </para></listitem>
-                        <listitem>
-                            <literal>"&lt;script&gt;"</literal> if <literal>fun_name</literal>
+                        <listitem><para><literal>"&lt;script&gt;"</literal> if <literal>fun_name</literal>
                             is an user-defined function written in Scilab language executed in Scilab's console.
-                        </listitem>
-                        <listitem>
-                            <literal>"&lt;moduleName&gt;"</literal> if <literal>fun_name</literal>
+                        </para></listitem>
+                        <listitem><para><literal>"&lt;moduleName&gt;"</literal> if <literal>fun_name</literal>
                             is a builtin function (so-called Scilab primitive)
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>Otherwise: <literal>[]</literal>.
                         </para></listitem>
                     </itemizedlist>
@@ -63,12 +61,10 @@
                     the absolute pathname of the function source file if the function is defined in a
                     Scilab library (see lib)
                 </para></listitem>
-                <listitem>
-                    <literal>"&lt;script&gt;"</literal> if the function is an user-defined function executed in the console
-                </listitem>
-                <listitem>
-                    <literal>"&lt;moduleName&gt;"</literal> if the function is a builtin written and compiled in an external language (C, C++..)
-                </listitem>
+                <listitem><para><literal>"&lt;script&gt;"</literal> if the function is an user-defined function executed in the console
+                </para></listitem>
+                <listitem><para><literal>"&lt;moduleName&gt;"</literal> if the function is a builtin written and compiled in an external language (C, C++..)
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>

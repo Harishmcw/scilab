@@ -38,8 +38,7 @@
                     <literal>1:np</literal> where <literal>np</literal> is the total number of
                     curve points (see below). As a matrix, each column defines the abscissae
                     of the trace of a separate comet.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
@@ -47,8 +46,7 @@
                     a real vector or matrix. As a matrix, each column defines the  ordinates
                     of the trace of a separate comet.
                     <literal>nc=size(y,"c")</literal> is the number of comets simultaneously drawn.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Lf</term>
@@ -56,27 +54,23 @@
                     a real scalar in the interval<literal>[0,1[</literal>. Default value is 0.1:
                     It defines the Leading fraction of the comet's trace.
                     The <literal>k=Lf*np</literal> most recent points are plotted in thicker line.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>fun</term>
                 <listitem><para>
                     a scilab function with syntax <literal>y = fun(x)</literal>.
                     <varname>fun</varname> can also be a polynomial or a rational fraction.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>c</term>
-                <listitem>
-                    <literal>nc</literal> colors of the <literal>nc</literal> comets traces.
+                <listitem><para><literal>nc</literal> colors of the <literal>nc</literal> comets traces.
                     They may be specified as a vector of <literal>nc</literal> color indices or
                     <link linkend="color_list">color names</link> or "#RRGGBB" hexadecimal
                     color codes. Or by a matrix (ncx3) of <literal>[r,g,b]</literal> vectors of
                     Red-Green-Blue intensities in the [0,1] interval.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

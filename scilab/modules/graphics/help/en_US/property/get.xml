@@ -285,9 +285,7 @@
   "on"
   "on"
   "on"
-]]></screen>
-                        <para/>
-                    </para></listitem>
+]]></screen></para></listitem>
                     <listitem><para>
                         is NOT scalar: then <varname>val</varname> returns the vertical concatenation
                         of the values returned for all objects in <varname>H</varname>.
@@ -304,8 +302,7 @@
    2.          1.
    0.         -1.
    6.2831853   1.
-]]></screen>
-                    </para></listitem>
+]]></screen></para></listitem>
                 </itemizedlist>
                 <note>
                     The <literal>H.prop</literal> syntax is the most compact and powerful, and should

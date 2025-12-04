@@ -94,14 +94,11 @@ class Example1 {
                 <revdescription>New methods added:
                     <itemizedlist>
                         <listitem><para>Scilab.execException(String)
-                            <para>Same as Scilab.exec(String) but returns an exception when a Scilab error occurs</para>
-                        </para></listitem>
+                            </para></listitem>
                         <listitem><para>Scilab.execException(String[])
-                            <para>Same as Scilab.exec(String[]) but returns an exception when a Scilab error occurs</para>
-                        </para></listitem>
+                            </para></listitem>
                         <listitem><para>Scilab.execException(File)
-                            <para>Same as Scilab.exec(File) but returns an exception when a Scilab error occurs</para>
-                        </para></listitem>
+                            </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

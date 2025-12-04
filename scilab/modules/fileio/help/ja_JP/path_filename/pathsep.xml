@@ -31,8 +31,7 @@
                 <term>s</term>
                 <listitem><para>
                     キャラクター  Windowsでは ";", Linuxでは ":".
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

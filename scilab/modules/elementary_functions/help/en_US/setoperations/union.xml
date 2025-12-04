@@ -38,13 +38,10 @@
                             are accepted. The types of <varname>a</varname>
                             and of <varname>b</varname> can be distinct but compatible for concatenation.
                         </para></listitem>
-                        <listitem>
-                            <link linkend="table">table</link> and <link linkend="timeseries">timeseries</link> are also accepted:  
+                        <listitem><para><link linkend="table">table</link> and <link linkend="timeseries">timeseries</link> are also accepted:  
                             <varname>a</varname> and <varname>b</varname> must have the same variable names. 
-                        </listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                        </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>orient</term>
@@ -59,8 +56,7 @@
                         </para></listitem>
                     </itemizedlist>
                     This option is not supported for table and timeseries.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>v</term>
@@ -74,25 +70,21 @@
                         <listitem><para>
                             table or timeseries
                         </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>ka</term>
                 <listitem><para>
                     row vector of integers: Indices in <varname>a</varname> of <varname>v</varname>
                     elements/rows/columns coming from <varname>a</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>kb</term>
                 <listitem><para>
                     row vector of integers: Indices in <varname>b</varname> of <varname>v</varname>
                     remaining elements/rows/columns coming from <varname>b</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

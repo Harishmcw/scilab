@@ -75,14 +75,11 @@
                     <para>
 		      вектор, возвращающий параметры текущего форматирования:
                         <itemizedlist>
-                          <listitem>
-			    <literal>mw(1)</literal> это режим форматирования:
-                            0 для <literal>'e'</literal> и 1 для <literal>'v'</literal>
-                          </listitem>
-                          <listitem>
-                            <literal>mw(2)</literal> это ширина:
+                          <listitem><para><literal>mw(1)</literal> это режим форматирования:
+                            0 для <literal>'e'</literal> и 1 для <literal>'v'</literal></para></listitem>
+                          <listitem><para><literal>mw(2)</literal> это ширина:
                             Количество символов, используемых для выдачи каждого числа.
-                          </listitem>
+                          </para></listitem>
                          </itemizedlist>
                      </para>
                  </listitem>

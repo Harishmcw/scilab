@@ -41,15 +41,12 @@
                 <listitem><para>
                     実数または複素数ベクトル,
                     実数または複素数配列(ベクトル, 行列またはN-D配列).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>X</term>
-                <listitem>
-                    <varname>A</varname>と同じ形状の実数または複素数配列
-                    <para/>
-                </listitem>
+                <listitem><para><varname>A</varname>と同じ形状の実数または複素数配列
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>sign</term>
@@ -57,8 +54,7 @@
                     -1 or 1 : sign of the ±2iπ factor in the exponential term inside the
                     transform formula, setting the direct or inverse transform. The default
                     value is <literal>-1</literal> = Direct transform.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>directions</term>
@@ -67,38 +63,31 @@
                     along which the (multidirectional) FFT must be computed.
                     Default directions=1:ndims(A): The "cumulated" FFT is computed for all directions.
                     See the Description section.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>symmetry</term>
                 <listitem><para>
                     optional character string, helping fft() to choose the best algorithm:
                     <itemizedlist>
-                        <listitem>
-                            <emphasis role="bold">"symmetric"</emphasis>: forces to consider
+                        <listitem><para><emphasis role="bold">"symmetric"</emphasis>: forces to consider
                             <varname>A</varname> or all its "slices" as conjugate symmetric.
                             This is useful when an exact symmetry of <varname>A</varname>
                             or its "slices" is possibly altered only by round-off errors.
-                            <para/>
+                            
                             A N-D array <literal>B</literal> of sizes <literal>[s1,s2,..,sN]</literal>
                             is conjugate symmetric for the FFT if and only if
                             <literal>B==conj(B([1 s1:-1:2],[1 s2:-1:2],...,[1 sN:-1:2]))</literal>.
                             In such a case, the result <literal>X</literal> is real, and an
                             efficient specific algorithm can be used to compute it.
-                            <para/>
-                        </listitem>
-                        <listitem>
-                            <emphasis role="bold">"nonsymmetric"</emphasis>: Then fft() does
+                            </para></listitem>
+                        <listitem><para><emphasis role="bold">"nonsymmetric"</emphasis>: Then fft() does
                             not take care of any symmetry.
-                            <para/>
-                        </listitem>
+                            </para></listitem>
                         <listitem><para>
                             not specified: Then an automatic determination of symmetry is performed.
-                            <para/>
-                        </para></listitem>
-                    </itemizedlist>
-                </para></listitem>
+                            </para></listitem>
+                    </itemizedlist></para></listitem>
                 <para/>
             </varlistentry>
             <varlistentry>
@@ -110,8 +99,7 @@
                     必要があります.
                     要素の積は<varname>A</varname>の全要素数より
                     少ない必要があります.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>incr</term>
@@ -122,8 +110,7 @@
                     <literal>dims</literal>と同じ要素数とする必要があります.
                     各要素は <varname>A</varname>の全要素数の約数とする必要があります.
                     <literal>incr</literal>要素は厳密に昇順とする必要があります.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -142,24 +129,18 @@
                 <variablelist>
                     <varlistentry>
                         <term>単一変量</term>
-                        <listitem>
-                            <varname>a=A</varname> が単一変量のベクトルの場合,
+                        <listitem><para><varname>a=A</varname> が単一変量のベクトルの場合,
                             次のように直接FFTが計算されます:
-                            <para/>
                             <latex alt="x(k)=∑_m=1…n a(m).exp(-2iπ.(k-1)(m-1)/n)">
                                 x(k) = \sum_{m=1}^n
                                 {a(m) \exp\left(-2 i\pi\frac{(m-1)}{n} (k-1)\right)}
-                            </latex>
-                            <para/>
-                        </listitem>
+                            </latex></para></listitem>
                     </varlistentry>
                     <varlistentry>
                         <term>多変量</term>
-                        <listitem>
-                            <varname>A</varname>が行列または多次元配列の場合,
+                        <listitem><para><varname>A</varname>が行列または多次元配列の場合,
                             多変量直接FFTが行われます.
-                            <para/>
-                        </listitem>
+                            </para></listitem>
                     </varlistentry>
                 </variablelist>
             </para>
@@ -172,24 +153,18 @@
                 <variablelist>
                     <varlistentry>
                         <term>単一変量</term>
-                        <listitem>
-                            <varname>a=A</varname> がベクトルの場合,
+                        <listitem><para><varname>a=A</varname> がベクトルの場合,
                             単一変量逆FFTが実行されます
-                            <para/>
                             <latex alt="x(k)=(1/n).∑_m=1…n a(m).exp(+2iπ.(k-1)(m-1)/n)">
                                 $x(k) = \frac{1}{n}\sum_{m=1}^n
                                 {a(m) \exp\left(+2 i\pi\frac{(m-1)}{n} (k-1)\right)}$
-                            </latex>
-                            <para/>
-                        </listitem>
+                            </latex></para></listitem>
                     </varlistentry>
                     <varlistentry>
                         <term>多変量</term>
-                        <listitem>
-                            <varname>A</varname>が行列または多次元配列の場合,
+                        <listitem><para><varname>A</varname>が行列または多次元配列の場合,
                             多変量逆FFTが実行されます.
-                            <para/>
-                        </listitem>
+                            </para></listitem>
                     </varlistentry>
                 </variablelist>
             </para>

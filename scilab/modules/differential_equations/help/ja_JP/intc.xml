@@ -33,15 +33,13 @@
                 <term>a,b</term>
                 <listitem><para>
                     2つの複素数スカラー
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>f</term>
                 <listitem><para>
                     "外部" 関数
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>abserr, relerr</term>
@@ -49,15 +47,13 @@
                     実スカラー, 絶対および相対エラー.
                     デフォルト値: <literal>1.d-13</literal> および
                     <literal>1d-8</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>err</term>
                 <listitem><para>
                     実数, 推定された結果の絶対誤差.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

@@ -75,11 +75,9 @@
             к любому типу универсальных данных. Давайте, например, возьмём 2 атрибута:
             <orderedlist>
                 <listitem><para>Первый - это число, которое нужно выбрать из вектора, скажем
-                    <literal>n = [ 3 7 ]</literal>
-                </para></listitem>
+                    <literal>n = [ 3 7 ]</literal></para></listitem>
                 <listitem><para>Второй - это буква, которую нужно выбрать из вектора, скажем
-                    <literal>c = ["a" "e" "i" "o" "u" "y"]</literal>
-                </para></listitem>
+                    <literal>c = ["a" "e" "i" "o" "u" "y"]</literal></para></listitem>
             </orderedlist>
             Тогда мы хотим построить множество всех <literal>{n,c}</literal> возможных пар.
             Это будет просто двумерная сетка:
@@ -120,14 +118,14 @@ Z = X - 3*X.*sin(X).*cos(Y-4) ;
 clf()
 plot3d(x,y,Z, flag=[color("green") 2 4], alpha=7, theta=60); show_window()
      ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x = linspace(-10,2,40);
             y = linspace(-5,5,40);
             [X,Y] = ndgrid(x,y);
             Z = X - 3*X.*sin(X).*cos(Y-4) ;
             clf()
             plot3d(x,y,Z, flag=[color("green") 2 4], alpha=7, theta=60); show_window()
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             <emphasis role="bold">Пример #2:</emphasis>
         </para>
@@ -156,7 +154,7 @@ clf()
 plot3d(XF,YF,ZF, flag=[0 6 3], 66, 61, leg="X@Y@Z")
 xtitle("Трёхмерная сетка!"); show_window()
  ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             nx = 10; ny = 6; nz = 4;
             x = linspace(0,2,nx);
             y = linspace(0,1,ny);
@@ -176,7 +174,7 @@ xtitle("Трёхмерная сетка!"); show_window()
             clf()
             plot3d(XF,YF,ZF, flag=[0 6 3], 66, 61, leg="X@Y@Z")
             xtitle("Трёхмерная сетка!"); show_window()
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             <emphasis role="bold">Пример #3: Создание таблицы пар символов:</emphasis>
         </para>

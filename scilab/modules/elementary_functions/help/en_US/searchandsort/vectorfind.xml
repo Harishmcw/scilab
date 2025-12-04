@@ -60,11 +60,10 @@
                                 Decimal numbers, complex numbers, and encoded integers are considered
                                 of the same type: numerical.
                             </para></listitem>
-                            <listitem>
-                                <literal>%nan</literal> values are accepted in the <varname>needle</varname>.
+                            <listitem><para><literal>%nan</literal> values are accepted in the <varname>needle</varname>.
                                 They are processed in a regular way, as other values. They are matched only
                                 by <literal>%nan</literal> in the <varname>haystack</varname>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </note>
                 </listitem>
@@ -270,44 +269,13 @@
                     are used.
                     </para>
                 </listitem>
-                <listitem>
-                    <para>
-                    About returned indices of matching rows, columns, "pixels"... when the needle
-                    is as long as the haystack side size and no <literal>indType</literal> option
-                    is used:
-                    </para>
-                    <para>
-                    Indices of matching ranges are then <emphasis role="italic">linear</emphasis>
-                    indices of components of the following subspaces:
-                    <itemizedlist>
-                        <listitem><para>
-                            With <literal>dimAlong = "r" = 1</literal>:
-                            in <literal>haystack(:,1,:,:..)</literal>
-                        </para></listitem>
-                        <listitem><para>
-                            With <literal>dimAlong = "c" = 2</literal>:
-                            in <literal>haystack(1,:,:,:..)</literal>
-                        </para></listitem>
-                        <listitem><para>
-                            With <literal>dimAlong = 3</literal>:
-                            in <literal>haystack(:,:,1,:..)</literal>
-                        </para></listitem>
-                        <listitem><para>
-                            With <literal>dimAlong = 4</literal>:
-                            in <literal>haystack(:,:,:,1,:..)</literal>.
-                        </para></listitem>
-                        <listitem><para>
-                            etc...
-                        </para></listitem>
-                    </itemizedlist>
-                    The case of a 3D and of a 4D array is dealt with in the Examples section.
-                    </para>
+                <listitem><para>
                     Despite they are easy to understand and use for a simple matrix,
                     it is somewhat hard to work with these linear indices in the haystack subspace
                     to actually address the matching ranges in a ND-dimensional array with N&gt;2.
                     The option <literal>indType = "headN" | "headIJK</literal> will then return
                     more workable indices refering to the whole <literal>haystack</literal> array.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
             </para>
         </refsect3>
@@ -462,10 +430,9 @@ vectorfind(m, ["A" "" "A"],"r","","headIJK")    // => [1 3 1 1 ; 2 2 2 1]
                 <revnumber>6.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>vectorfind(H,[])</literal> nows returns <literal>[]</literal>
+                        <listitem><para><literal>vectorfind(H,[])</literal> nows returns <literal>[]</literal>
                             instead of an error.
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             When the needle is too long, <literal>[]</literal> is now returned
                             instead of an error.

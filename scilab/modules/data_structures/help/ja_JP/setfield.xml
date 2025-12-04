@@ -27,11 +27,9 @@
         <variablelist>
             <varlistentry>
                 <term>L</term>
-                <listitem>
-                    <literal>list</literal>, <literal>tlist</literal>,
+                <listitem><para><literal>list</literal>, <literal>tlist</literal>,
                     または<literal>mlist</literal>リスト：コンポーネントを変更する必要があるリスト.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>a</term>
@@ -39,22 +37,19 @@
                     変更するコンポーネントのアドレス. 文字列として指定されたフィールド名,
                     または正の整数として指定されたインデックスのいずれかになります.
                     詳細については, <link linkend="insertion">insertion</link>をご覧ください.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>v</term>
                 <listitem><para>
                     任意のScilabオブジェクト：割り当てる値
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>uL</term>
                 <listitem><para>
                     更新されたリスト
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

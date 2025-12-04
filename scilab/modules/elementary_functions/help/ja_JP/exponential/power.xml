@@ -33,15 +33,13 @@
                 <listitem><para>
                     a scalar, vector, or matrix of encoded integers, decimal or complex numbers,
                     polynomials, or rationals.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>b</term>
                 <listitem><para>
                     a scalar, vector, or matrix of encoded integers, decimal or complex numbers.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
         <para>

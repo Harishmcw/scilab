@@ -32,8 +32,7 @@
                 <listitem><para>
                     a character: <literal>";"</literal> on Windows,
                     or <literal>":"</literal> on Linux.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

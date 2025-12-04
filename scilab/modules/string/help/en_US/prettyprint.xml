@@ -386,7 +386,7 @@ y = y - strange(stringbox(obj, 0, 0)(2,:))-0.02;
 xstring(0.1, y, obj);
 set(gca().children, "fractional_font","on", "font_size",2.5);
  ]]></programlisting>
-    <scilab:image>
+    <scilab:image><![CDATA[
         bool = [ %t %t; %f %t ]
         i16 = int16([
           26595  1212  4257 -4466  9784
@@ -397,8 +397,8 @@ set(gca().children, "fractional_font","on", "font_size",2.5);
         cx = [complex(1,%nan), complex(-1.25d-12, 2)
               complex(%inf,6.1e167), complex(1,-%inf)]
         p  = [[0*%z ; %z], (%i-%z).^[1 3;2 4]]; string(p)
-        text = ["André''s got 50% of 1430 $, &amp; the ""remainder"" 1 month later."
-                "x=A\B is such that A*x=B, with A in {a&lt;b, 1-a, ~a, ^a}. _#"]
+        text = ["André''s got 50% of 1430 $, & the ""remainder"" 1 month later."
+                "x=A\B is such that A*x=B, with A in {a<b, 1-a, ~a, ^a}. _#"]
         ce = {["a b"; "cdefg"], %t, %z./[%z-1, %z^2+1] ; (1-%s)^3, %pi, int8(rand(2,3)*200)}
 
         A = grand(3,3,"uin",-999,999)/100;
@@ -414,7 +414,7 @@ set(gca().children, "fractional_font","on", "font_size",2.5);
         gcf().axes_size = [500 670];
         gca().margins = 0.01*[1 1 1 1];
         for obj = L
-            if type(obj)&lt;&gt;10 | part(obj,$)&lt;&gt;":"
+            if type(obj)<>10 | part(obj,$)<>":"
                 obj = prettyprint(obj, "latex");
             end
             r = stringbox(obj, 0, 0);
@@ -425,7 +425,7 @@ set(gca().children, "fractional_font","on", "font_size",2.5);
         y = y - strange(stringbox(obj, 0, 0)(2,:))-0.02;
         xstring(0.1, y, obj);
         set(gca().children, "fractional_font","on", "font_size",2.5);
-    </scilab:image>
+    ]]></scilab:image>
     <para/>
     <para>
         <emphasis role="bold">Export to LaTeX and rendering in a HTML.5 page for any web browser</emphasis>,

@@ -41,16 +41,14 @@
                     be sparse.
                     <link linkend="table">table</link> and <link linkend="timeseries">timeseries</link> are also accepted:  
                     <varname>a</varname> and <varname>b</varname> must have the same variable names. 
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>orient</term>
                 <listitem><para>
                     flag with possible values : 1 or "r", 2 or "c". Can't be used if
                     <varname>a</varname> or/and <varname>b</varname> is an hypermatrix, table and timeseries.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>M</term>
@@ -87,15 +85,13 @@
                 <term>ka</term>
                 <listitem><para>
                     Dense row vector of indices in <varname>a</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>kb</term>
                 <listitem><para>
                     Dense row vector of indices in <varname>b</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

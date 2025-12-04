@@ -80,8 +80,7 @@
                         <literal>isequal(1/%z, -1/(-%z))</literal> and
                         <literal>isequal(1/%z, 2/(2*%z))</literal>
                         are <literal>%F</literal>.
-                    </warning>
-                </para></listitem>
+                    </warning></para></listitem>
             </itemizedlist>
             If at least one of these conditions is not fulfilled, the objects
             are considered not equal.

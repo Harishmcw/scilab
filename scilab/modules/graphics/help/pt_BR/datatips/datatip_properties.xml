@@ -301,9 +301,8 @@
                 <revnumber>6.0.0</revnumber>
                 <revremark>
                    <itemizedlist>
-                     <listitem>
-                       <literal>.z_component</literal> is removed.
-                     </listitem>
+                     <listitem><para><literal>.z_component</literal> is removed.
+                     </para></listitem>
                      <listitem><para>
                        New <literal>.display_components</literal> and
                        <literal>.detached_position</literal> properties.

@@ -30,8 +30,7 @@
                 <listitem><para>
                     liste de type <literal>list</literal>, <literal>tlist</literal> ou
                     <literal>mlist</literal>, dont un élement doit être modifié.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>a</term>
@@ -40,22 +39,19 @@
                     spécifiant un nom de champ, soit un entier positif indiquant le n°
                     de l'élément dans la liste.
                     Voir <link linkend="insertion">insertion</link> pour plus de détails.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>v</term>
                 <listitem><para>
                     Tout objet Scilab : la valeur à affecter à l'élément.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>uL</term>
                 <listitem><para>
                     Liste modifiée.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

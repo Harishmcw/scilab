@@ -46,15 +46,13 @@
                 <listitem><para>
                     real scalars: absolute and relative errors.
                     Default values: <literal>1.d-13</literal> and <literal>1d-8</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>err</term>
                 <listitem><para>
                     real number: estimated absolute error on the result.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

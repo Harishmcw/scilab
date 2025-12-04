@@ -81,10 +81,7 @@
                 <listitem><para>
                   Аналогично, используя <code>xmlSetValues</code> следующим образом
                   (чтобы установить режим в 1) :
-                  <para>
-                  <literal>xmlSetValues("//general/body/environment", ["fpe";"1"])</literal>
-                  </para>
-                </para></listitem>
+                  </para></listitem>
                 <listitem><para>
                     Или используя <literal>ieee(mod)</literal> в вашем файле запуска.
                 </para></listitem>

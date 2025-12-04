@@ -40,9 +40,8 @@
                 <listitem><para>
                     Il est capable d'utiliser les méthodes d'intégration <emphasis>BDF</emphasis> et <emphasis>Adams</emphasis>,
                 </para></listitem>
-                <listitem>
-                    <emphasis>BDF</emphasis> et <emphasis>Adams</emphasis> étant des méthodes implicites stables, <emphasis>LSodar</emphasis> convient aussi bien à des problèmes raides que non-raides,
-                </listitem>
+                <listitem><para><emphasis>BDF</emphasis> et <emphasis>Adams</emphasis> étant des méthodes implicites stables, <emphasis>LSodar</emphasis> convient aussi bien à des problèmes raides que non-raides,
+                </para></listitem>
                 <listitem><para>
                     Ils recherchent tous deux des racines sur l'intervalle.
                 </para></listitem>
@@ -87,13 +86,13 @@
                     </imageobject>
                 </inlinemediaobject>
             </link>
-            <scilab:image>
+            <scilab:image><![CDATA[
 loadScicos();
 loadXcosLibs();
 importXcosDiagram(SCI + "/modules/xcos/examples/solvers/ODE_Example.zcos");
 scs_m.props.tol(6) = 0;
 try xcos_simulate(scs_m, 4); catch disp(lasterror()); end
-</scilab:image>
+]]></scilab:image>
         </para>
         <para>
             Le bloc intégrale retourne son état continu, on peut l'évaluer avec <emphasis>LSodar</emphasis> en lançant l'exemple :

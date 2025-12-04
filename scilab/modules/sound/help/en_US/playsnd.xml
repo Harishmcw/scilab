@@ -43,8 +43,7 @@
                 <term>filename</term>
                 <listitem><para>
                     single string: the path and name of the sound file to play.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>speed</term>
@@ -52,30 +51,26 @@
                     real positive number: relative playing speed.
                     <varname>speed</varname> &lt; 1 plays slower,
                     while <varname>speed</varname> &gt; 1 plays faster. (1.0 by default).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
                 <listitem><para>
                     matrix of normalized linear sound data, in [-1,1]. Each row feeds a channel.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rate</term>
                 <listitem><para>
                     real positive number: sampling frequency in Hz (default value is 22050).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>nb_iter</term>
                 <listitem><para>
                     positive decimal integer: number of consecutive times (iterations) that
                     the sound must be played.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>playerCmd</term>
@@ -83,12 +78,11 @@
                     Only used on Unix and MacOS systems. Single string giving the OS command
                     to use for playing sound (wav) files. The default value is
                     <literal>"aplay"</literal> on Linux and <literal>"afplay"</literal> on MacOS.
-                    <para/>
+                    
                     If <varname>playerCmd</varname> is set to <literal>/dev/audio</literal>,
                     then a 8 bits mu-law raw sound file is created and send to
                     <literal>/dev/audio</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

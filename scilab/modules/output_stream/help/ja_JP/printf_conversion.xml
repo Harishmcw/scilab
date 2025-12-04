@@ -123,23 +123,19 @@
         </para>
         <para>
         <itemizedlist>
-            <listitem>
-                <literal>d</literal>,
+            <listitem><para><literal>d</literal>,
                 <literal>u</literal>, <literal>o</literal>, <literal>x</literal>, または
                 <literal>X</literal>変換に関する最小表示桁数
-            </listitem>
-            <listitem>
-                <literal>e</literal>, <literal>E</literal>, および <literal>f</literal>
+            </para></listitem>
+            <listitem><para><literal>e</literal>, <literal>E</literal>, および <literal>f</literal>
                 における小数点の後に表示する桁数
-            </listitem>
-            <listitem>
-                <literal>g</literal> および<literal>G</literal>変換における
+            </para></listitem>
+            <listitem><para><literal>g</literal> および<literal>G</literal>変換における
                 有効桁の最大値
-            </listitem>
-            <listitem>
-                <literal>s</literal>変換において文字列から出力される
+            </para></listitem>
+            <listitem><para><literal>s</literal>変換において文字列から出力される
                 最大文字数
-            </listitem>
+            </para></listitem>
             <listitem><para>
                 適用される変換の種類を示す文字:
                 <table>
@@ -276,12 +272,11 @@
                                 <listitem><para>
                                     精度がゼロの場合, 小数点は表示されません.
                                 </para></listitem>
-                                <listitem>
-                                    <literal>E</literal> 変換文字の場合,
+                                <listitem><para><literal>E</literal> 変換文字の場合,
                                     指数の前の e の代わりに E を付けた数値を出力します.
                                     指数には常に2桁以上が含まれます.
                                     値が 0 の場合, 指数は 0 となります.
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
                         </td>
                     </tr>
@@ -302,8 +297,7 @@
                             <literal>E</literal>)形式が使用されます.
                         </td>
                     </tr>
-                </table>
-            </para></listitem>
+                </table></para></listitem>
         </itemizedlist>
         </para>
         <para>

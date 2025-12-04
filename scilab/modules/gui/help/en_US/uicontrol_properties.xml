@@ -786,19 +786,16 @@ counter_main_fig.visible = "on";
 							<literal>.Layout</literal>, <literal>.Layout_options</literal>, for tabs:
 							<literal>.Title_position</literal>, <literal>.Title_scroll</literal>.
  						</para></listitem>
-						<listitem>
-                            <literal>.Max</literal>-<literal>.Min</literal> sets the maximal number
+						<listitem><para><literal>.Max</literal>-<literal>.Min</literal> sets the maximal number
 							of items that can be selected in a <literal>.listbox</literal>, or the
 							number of multiple lines displayed in an <literal>.edit</literal>.
-						</listitem>
-						<listitem>
-                            <literal>.String</literal> is now used to set colors on
+						</para></listitem>
+						<listitem><para><literal>.String</literal> is now used to set colors on
 							<literal>listbox</literal> and <literal>combobox</literal> uicontrols.
-						</listitem>
-						<listitem>
-							<literal>.Backgroundcolor</literal> and <literal>.Foregroundcolor</literal>
+						</para></listitem>
+						<listitem><para><literal>.Backgroundcolor</literal> and <literal>.Foregroundcolor</literal>
 							now manage Operating System specific values.
-						</listitem>
+						</para></listitem>
                     </itemizedlist>
                    </para>
                 </revremark>

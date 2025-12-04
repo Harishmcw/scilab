@@ -51,13 +51,10 @@
                 <listitem>
                     <para>
                         <itemizedlist>
-                            <listitem>
-                                <emphasis>without <literal>"string"</literal></emphasis>:
-                                <literal>x = evstr(keyboard_input)</literal>
-                            </listitem>
+                            <listitem><para><emphasis>without <literal>"string"</literal></emphasis>:
+                                <literal>x = evstr(keyboard_input)</literal></para></listitem>
                             <listitem><para>
-                                With <emphasis>"string"</emphasis>: <literal>x = keyboard_input</literal>
-                            </para></listitem>
+                                With <emphasis>"string"</emphasis>: <literal>x = keyboard_input</literal></para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -91,8 +88,7 @@
                             Otherwise: an error is displayed, and the user is prompted
                             again until a valid Scilab expression is entered.
                         </para></listitem>
-                    </itemizedlist>
-                </para></listitem>
+                    </itemizedlist></para></listitem>
             </itemizedlist>
             If <literal>keyboard_input</literal> is empty or made of blanks, <varname>x</varname> is set to
             <literal>[]</literal>.

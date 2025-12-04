@@ -51,10 +51,9 @@
             </varlistentry>
             <varlistentry>
                 <term>X</term>
-                <listitem>
-                    <literal>A</literal>と同じ大きさの
+                <listitem><para><literal>A</literal>と同じ大きさの
                     実数または複素配列.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>sign</term>
@@ -68,45 +67,23 @@
             </varlistentry>
             <varlistentry>
                 <term>selection</term>
-                <listitem>
-                    <literal>A</literal>の各配列次元への添字を有する
+                <listitem><para><literal>A</literal>の各配列次元への添字を有する
                     ベクトル. 詳細は説明を参照ください.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>dims</term>
                 <listitem><para>
                     整数値を有する正の数値ベクトル, または正の整数のベクトル.
                     詳細は説明を参照ください.
-                    <para>
-                        各要素は
-                        <literal>A</literal>の要素の総数の約数となります.
-                    </para>
-                    <para>
-                        各要素の積は<literal>A</literal>の要素の総数よりも
-                        小さな値とする必要があります.
-                    </para>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>incr</term>
                 <listitem><para>
                     整数値を有する正の数値ベクトル, または正の整数のベクトル.
                     詳細は説明を参照ください.
-                    <para>
-                        <literal>incr</literal> は,
-                        <literal>dims</literal>の要素数と同じにする
-                        必要があります.
-                    </para>
-                    <para>
-                        各要素は,<literal>A</literal>の要素の総数の約数とする
-                        必要があります.
-                    </para>
-                    <para>
-                        <literal>incr</literal> の要素は,
-                        厳密に昇順とする必要があります.
-                    </para>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>option</term>

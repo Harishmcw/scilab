@@ -112,7 +112,7 @@ plot2d2(1:100, u, rect=[0,-1.2,100,1.2]);
  ans  =
    1.   5.   6.   7.   10.   14.   18.
 ]]></screen>
-        <scilab:image>
+        <scilab:image><![CDATA[
             u = prbs_a(20, 7)
             subplot(1,2,1)
             plot2d2(1:20, u, rect=[0,-1.2,20,1.2]);
@@ -122,7 +122,7 @@ plot2d2(1:100, u, rect=[0,-1.2,100,1.2]);
             plot2d2(1:100, u, rect=[0,-1.2,100,1.2]);
 
             gcf().axes_size = [700 300];
-        </scilab:image>
+        ]]></scilab:image>
         <para/>
         <para>
             Example at given positions:
@@ -143,12 +143,12 @@ find(u(2:$)<>u(1:$-1))
  ans  =
    13.   20.   25.   40.   65.   67.   80.   90.   91.
 ]]></screen>
-        <scilab:image>
+        <scilab:image><![CDATA[
             u = prbs_a(100, , [13 20 25 40 65 67 80 90 91]);
             plot2d2(1:100, u, rect=[0,-1.2,100,1.2]);
 
             gcf().axes_size = [400 300];
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>See Also</title>

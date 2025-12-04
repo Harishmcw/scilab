@@ -32,34 +32,29 @@
             <varlistentry>
                 <term>z0</term>
                 <listitem><para>
-                    número complexo<para/>
-                </para></listitem>
+                    número complexo</para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>a, b</term>
                 <listitem><para>
-                    dois números reais<para/>
-                </para></listitem>
+                    dois números reais</para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>r</term>
                 <listitem><para>
-                    número real positivo<para/>
-                </para></listitem>
+                    número real positivo</para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>f</term>
                 <listitem><para>
-                    Identificador da função a integrar (tipos 13 ou 130).<para/>
-                </para></listitem>
+                    Identificador da função a integrar (tipos 13 ou 130).</para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>abserr, relerr</term>
                 <listitem><para>
                 números reais: tolerâncias numéricas absolutas e relativas. Os valores padrão
                 são <literal>1.d-13</literal> e <literal>1d-8</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

@@ -188,7 +188,7 @@ isoview off
 isoview(gcf(),"off")
 isoview([a1 a2 a3], "on")
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             t = [0:0.1:2*%pi]';
             clf
             f = gcf();
@@ -225,7 +225,7 @@ isoview([a1 a2 a3], "on")
             plot3d(xx, yy, zz, alpha=60, flag=[color("green") 8 4])
             zlabel("isoview on", "rotation", -90, "fontsize",4)
             isoview
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 // Utilisation de l'option frameflag=4  de plot2d() :
 r = linspace(1,10,200);
@@ -239,7 +239,7 @@ subplot(1,2,2)
 plot2d(r.*sin(t),r.*cos(t),frameflag=4)
 xtitle("with frameflag=4")
  ]]></programlisting>
-        <scilab:image localized="true">
+        <scilab:image localized="true"><![CDATA[
             r = linspace(1,10,200);
             t = r*3;
             scf();
@@ -250,7 +250,7 @@ xtitle("with frameflag=4")
             subplot(1,2,2)
             plot2d(r.*sin(t),r.*cos(t),frameflag=4)
             xtitle("avec frameflag=4")
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>Voir aussi</title>

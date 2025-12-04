@@ -36,19 +36,16 @@
                     отдельный текст, или вектор, матрица или гиперматрица текстов.
                     Элементы текста могут иметь разную длину и могут включать в
                     себя расширенные символы UTF-8.
-                    <para/>
                     <literal>asciimat(…)</literal> всегда конкатенирует столбцы текста
                     <varname>text</varname> вдоль строк, как входной или выходной аргумент.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>unicodes</term>
                 <listitem><para>
                     отдельный целочисленный ASCII-код, вектор, матрица или гиперматрица
                     1-байтных чисел ASCII или юникода.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

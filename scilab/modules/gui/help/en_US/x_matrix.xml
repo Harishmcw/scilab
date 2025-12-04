@@ -33,16 +33,14 @@
                     Extended UTF-8 characters are supported.
                     Any element starting with "&lt;body&gt;" can use HTML.4 tags
                     afterward.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>matrixIn</term>
                 <listitem><para>
                     Initial vector or matrix of booleans, encoded integers, real or complex numbers,
                     or text.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>matrixOut</term>
@@ -51,8 +49,7 @@
                     if <emphasis role="bold">"OK"</emphasis> is pressed.
                     Or <literal>[]</literal> if <emphasis role="bold">"Cancel"</emphasis>
                     is pressed.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

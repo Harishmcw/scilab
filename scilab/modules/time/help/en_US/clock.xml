@@ -33,8 +33,7 @@
                     [year, month, day, hour, minute, second] vector.
                     The first five elements are integers. The <literal>second</literal> element
                     is accurate up to the millisecond.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>timezone</term>
@@ -43,16 +42,14 @@
                     integer time zone. A few are on a half-an-hour or even a quarter time zone.
                     <varname>timezone</varname> &lt; 0 for Brasil, and &gt; 0 for France, Russia,
                     and Japan, etc.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Dst</term>
                 <listitem><para>
                     0 or 1: Daylight saving time. 1 if the time area of the computer is registered
                     to apply a Daylight saving time offset, and currently applies it ; 0 otherwise.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

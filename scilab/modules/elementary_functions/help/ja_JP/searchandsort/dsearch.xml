@@ -159,31 +159,7 @@
 
                 <listitem><para>各ビンにおけるXエントリの数.
 
-                    <para>
-
-                        連続ケース (pm="c"):
-
-                        counts(i)は,
-
-                        上記 (<varname>bins</varname>パラメータ参照)の範囲<literal>Ik</literal> に属する
-
-                        <varname>X</varname>の要素数です.
-
-                        bins(1)にちょうど等しい<varname>X</varname>の要素はcounts(1)に含まれます.
-
-                        <varname>counts</varname> の大きさは <varname>bins</varname> - 1 です.
-
-                    </para>
-
-                    <para>
-
-                        離散ケース(pm="d"): <literal>counts(i)</literal> は,
-
-                        <literal>bins(i)</literal>に等しい<varname>X</varname> の要素の数です.
-
-                    </para>
-
-                </para></listitem>
+                    </para></listitem>
 
             </varlistentry>
 
@@ -534,7 +510,7 @@ legend(["Experiment", "Expectation"]);
 xtitle("Uniform random numbers", "X", "P(X)");
  ]]></programlisting>
 
-        <scilab:image>
+        <scilab:image><![CDATA[
 
             m = 50000 ;
 
@@ -558,7 +534,7 @@ xtitle("Uniform random numbers", "X", "P(X)");
 
             xtitle("Uniform random numbers", "X", "P(X)");
 
-        </scilab:image>
+        ]]></scilab:image>
 
         <para>
 
@@ -586,7 +562,7 @@ xtitle("Binomial distribution B(8,0.5)","X","P(X)");
 legend(["Experiment","Expectation"]);
 ]]></programlisting>
 
-        <scilab:image>
+        <scilab:image><![CDATA[
 
             N = 8 ;
 
@@ -614,7 +590,7 @@ legend(["Experiment","Expectation"]);
 
             legend(["Experiment","Expectation"]);
 
-        </scilab:image>
+        ]]></scilab:image>
 
         <para>
 
@@ -660,7 +636,7 @@ legend(["Experiment","Expectation"]);
       // YY = interp(X,x,y,d); plot2d(X,YY,3,"000")
       ]]></programlisting>
 
-        <scilab:image>
+        <scilab:image><![CDATA[
 
             function y=Ll(t,k,x)
 
@@ -720,7 +696,7 @@ legend(["Experiment","Expectation"]);
 
             legend(["Polynomial","Data"]);
 
-        </scilab:image>
+        ]]></scilab:image>
 
     </refsection>
 

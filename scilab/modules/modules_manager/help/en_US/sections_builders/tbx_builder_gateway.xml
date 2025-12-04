@@ -63,32 +63,7 @@
             </para></listitem>
             <listitem><para>
                 for <literal>c</literal> subdirectory, if no <literal>builder</literal> script is found, a default compilation process is done:
-                <para>
-                    <informaltable border="1">
-                        <tr>
-                            <th align="left" width="50">
-                                <literal>c</literal>
-                            </th>
-                            <td>
-                                <itemizedlist>
-                                    <listitem><para>
-                                        compilation is done for all <literal>sci_*.c</literal> files;
-                                    </para></listitem>
-                                    <listitem><para>
-                                        headers for user (non-gateway code) must be present in the <varname>toolbox_path</varname><literal>/src/c/</literal> directory;
-                                    </para></listitem>
-                                    <listitem><para>
-                                        scilab function names will be th name of the file (without the <literal>sci_</literal> prefix and <literal>.c</literal> extension);
-                                    </para></listitem>
-                                    <listitem><para>
-                                        only the <link linkend="api_scilab">Scilab 6 API</link> is supported with this automated process.
-                                    </para></listitem>
-                                </itemizedlist>
-                            </td>
-                        </tr>
-                    </informaltable>
-                </para>
-            </para></listitem>
+                </para></listitem>
         </itemizedlist>
         <para>
             The function exits silently if the <literal>sci_gateway</literal> directory is absent.

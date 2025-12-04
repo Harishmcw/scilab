@@ -95,18 +95,16 @@
                     soit écrite avant la partie imaginaire). Les symboles "i" ou
                     "j" ne sont pas reconnus.
                 </para></listitem>
-                <listitem>
-                    <function>strtod(..)</function> ne reconnaît aucun séparateur
+                <listitem><para><function>strtod(..)</function> ne reconnaît aucun séparateur
                     de milliers ou de millièmes, ni " ", ni "," ni aucun autre.
-                </listitem>
+                </para></listitem>
                 <listitem><para>
                     Seuls les nombres représentés en base 10 sont recherchés par
                     <function>strtod(..)</function>. Les nombres représentés
                     en binaire, octal, hexadécimal ou autre base de numération
                     ne sont pas reconnus.
                 </para></listitem>
-                <listitem>
-                    <function>strtod(..)</function> ne reconnaît le nom d'aucune
+                <listitem><para><function>strtod(..)</function> ne reconnaît le nom d'aucune
                     variable numérique prédéfinie de Scilab ou de l'utilisateur,
                     ni aucune représentation de <literal>%inf</literal>.
                     Ainsi aurons-nous :
@@ -119,8 +117,7 @@ s = ["-0.034" "- 0.034"  "+1234.5678" "1234 5678"
      "%F"     "0x19B"    "#14C4"      "o5745"
      ]
 strtod(s)
-             ]]></programlisting>
-                    <screen><![CDATA[  s  =
+             ]]></programlisting><screen><![CDATA[  s  =
 !-0.034  - 0.034   +1234.5678  1234 5678   !
 !-.764   +.432     12,231.7    -5.458,871  !
 !1e43    -3.5d-12  -1.2+i      i+1.2       !
@@ -136,13 +133,11 @@ strtod(s)
    Nan         Nan         Nan         Nan
    Nan         Nan         Nan         Nan
    Nan         0.          Nan         Nan
-]]></screen>
-                </listitem>
-                <listitem>
-                    <function>strtod(..)</function> n'interprète aucun caractère
+]]></screen></para></listitem>
+                <listitem><para><function>strtod(..)</function> n'interprète aucun caractère
                     spécial protégé tel que <literal>"\n"</literal> ou
                     <literal>"\t"</literal>, etc.
-                </listitem>
+                </para></listitem>
                 <listitem><para>
                     Cette fonction est basée sur sa version existante en langage C,
                     laquelle se comporte différemment sous Windows et sous Linux :

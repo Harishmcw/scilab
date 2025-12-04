@@ -212,14 +212,12 @@ V = [3*2^52 , 3*5]
                 <revnumber>6.0.2</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <varname>p</varname> peut désormais être des entiers int64 ou uint64
+                        <listitem><para><varname>p</varname> peut désormais être des entiers int64 ou uint64
                             encodés sur 64 bits.
-                        </listitem>
-                        <listitem>
-                            <varname>p</varname> peut désormais être une matrice de format
+                        </para></listitem>
+                        <listitem><para><varname>p</varname> peut désormais être une matrice de format
                             quelconque, non nécessairement un vecteur ligne.
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             Lorsque <varname>p</varname> est une matrice d'entiers encodés ou
                             décimaux, <varname>pp</varname> et <varname>fact</varname> sont

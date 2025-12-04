@@ -90,9 +90,8 @@
               To test that <varname>x</varname> is not an hypermatrix or an hyperarray -- whatever
               are the sizes of its dimensions --, use simply <literal>ndims(x)&lt;3</literal>.
             </para></listitem>
-            <listitem>
-              <literal>ismatrix([])</literal>はfalseを返します.
-            </listitem>
+            <listitem><para><literal>ismatrix([])</literal>はfalseを返します.
+            </para></listitem>
           </itemizedlist>
         </note>
     </refsection>

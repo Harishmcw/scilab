@@ -357,10 +357,9 @@ delmenu mode_test
                 <revnumber>6.0</revnumber>
                 <revdescription>
                 <itemizedlist>
-                    <listitem>
-                        <literal>mode(4)</literal> теперь выполняется пошагово и может быть
+                    <listitem><para><literal>mode(4)</literal> теперь выполняется пошагово и может быть
                         приостановлен в сценариях и в функциях.
-                    </listitem>
+                    </para></listitem>
                     <listitem><para>
                       Для/внутри сценариев <literal>mode(4)</literal> теперь отображает каждую
                       строчку инструкций и отображает результаты компактно. Он может использоваться

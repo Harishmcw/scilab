@@ -60,9 +60,8 @@
                 <listitem><para>
                     le message d'erreur généré par l'OS est affiché dans la console Scilab,
                 </para></listitem>
-                <listitem>
-                    <literal>unix_s</literal> est interrompue et affiche son propre message d'erreur.
-                </listitem>
+                <listitem><para><literal>unix_s</literal> est interrompue et affiche son propre message d'erreur.
+                </para></listitem>
                 <listitem><para>
                     Dans <varname>commands</varname>, les instructions non traitées restantes sont
                     ignorées.

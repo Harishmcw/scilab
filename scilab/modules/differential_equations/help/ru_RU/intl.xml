@@ -32,35 +32,30 @@
             <varlistentry>
                 <term>z0</term>
                 <listitem><para>
-                    комплексное число<para/>
-                </para></listitem>
+                    комплексное число</para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>a, b</term>
                 <listitem><para>
-                    два вещественных числа<para/>
-                </para></listitem>
+                    два вещественных числа</para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>r</term>
                 <listitem><para>
-                    положительное вещественное число<para/>
-                </para></listitem>
+                    положительное вещественное число</para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>f</term>
                 <listitem><para>
                     идентификатор числовой функции, подлежащей интеграции (тип 13 или 130).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>abserr, relerr</term>
                 <listitem><para>
                     вещественные скаляры, абсолютная и относительная ошибки.
                     Значения по умолчанию: <literal>1.d-13</literal> и <literal>1d-8</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

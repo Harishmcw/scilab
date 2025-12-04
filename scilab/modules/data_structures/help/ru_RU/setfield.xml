@@ -30,8 +30,7 @@
                 <listitem><para>
                     список типа <literal>list</literal>, <literal>tlist</literal> или
                     <literal>mlist</literal>: список, в котором требуется изменить элемент.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>a</term>
@@ -39,22 +38,19 @@
                     адрес элемента, который нужно изменить. Это может быть или его имя
                     поля, указанного в виде строки, либо его индекс, указанный в виде
                     положительного целого числа. См. подробности в <link linkend="insertion">вставке</link>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>v</term>
                 <listitem><para>
                     любой объект Scilab: значение для присвоения.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>uL</term>
                 <listitem><para>
                     Обновлённый список.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

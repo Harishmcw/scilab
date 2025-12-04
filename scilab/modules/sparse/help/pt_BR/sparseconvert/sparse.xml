@@ -92,10 +92,9 @@
                   For the building syntaxes, if several values are given for a same
                   <varname>ij</varname> position, the sum of theses values is assigned.
               </para></listitem>
-              <listitem>
-                <literal>sparse([],[])</literal> yields the <literal>(0, 0) zero sparse matrix</literal>,
+              <listitem><para><literal>sparse([],[])</literal> yields the <literal>(0, 0) zero sparse matrix</literal>,
                 with <literal>sparse([],[]) ~= []</literal>.
-              </listitem>
+              </para></listitem>
             </itemizedlist>
         </warning>
       <refsect3>

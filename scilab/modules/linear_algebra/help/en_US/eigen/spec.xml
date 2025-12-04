@@ -37,29 +37,25 @@
                 <term>A, B</term>
                 <listitem><para>
                     Square matrices of real or complex numbers, of same sizes.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>evals</term>
                 <listitem><para>
                     Real or complex vector: The eigenvalues.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>diagevals</term>
                 <listitem><para>
                     Real or complex diagonal matrix: Eigenvalues along the diagonal.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>R</term>
                 <listitem><para>
                     Real or complex invertible square matrix: Matrix right eigenvectors.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>alpha, beta</term>
@@ -69,24 +65,21 @@
                     alpha./beta gives the usual eigenvalues.
                     <varname>alpha</varname> are real or complex values.
                     <varname>beta</varname> are real values.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Q</term>
                 <listitem><para>
                     Real or complex invertible square matrix: Generalized left eigenvectors
                     of the pencil.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Z</term>
                 <listitem><para>
                     Real or complex invertible square matrix: Generalized right eigenvectors
                     of the pencil.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

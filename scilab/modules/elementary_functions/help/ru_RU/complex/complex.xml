@@ -34,8 +34,7 @@
                     скаляры, векторы, матрицы и гиперматрицы вещественных чисел.
                     Если оба <varname>a</varname> и <varname>b</varname> не скаляры,
                     то они должны быть одинакового размера.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>c</term>
@@ -46,8 +45,7 @@
                     <varname>b</varname> имеют одинаковые размеры и обе являются разрежёнными,
                     то <varname>c</varname> является также разрежённой.
                     В противном случае <varname>c</varname> является плотной.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

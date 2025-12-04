@@ -53,15 +53,13 @@
                 <term>b</term>
                 <listitem><para>
                     right hand side vector
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>x0</term>
                 <listitem><para>
                     initial guess vector (default: zeros(n,1)).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>M1</term>
@@ -85,39 +83,33 @@
                 <term>maxi</term>
                 <listitem><para>
                     maximum number of iterations (default: n)
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>tol</term>
                 <listitem><para>
                     error tolerance (default: 1000*%eps)
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>x</term>
                 <listitem><para>
                     solution vector.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>flag</term>
                 <listitem>
                     <itemizedlist>
-                        <listitem>
-                            <varname>flag</varname>=0: <literal>qmr</literal> converged to the
+                        <listitem><para><varname>flag</varname>=0: <literal>qmr</literal> converged to the
                             desired tolerance within <varname>maxi</varname> iterations.
-                        </listitem>
-                        <listitem>
-                            <varname>flag</varname>=1: no convergence up to
+                        </para></listitem>
+                        <listitem><para><varname>flag</varname>=1: no convergence up to
                             <varname>maxi</varname> iterations,
-                        </listitem>
-                        <listitem>
-                            <literal>-7 &lt; flag &lt; 0</literal>: A breakdown occurred because
+                        </para></listitem>
+                        <listitem><para><literal>-7 &lt; flag &lt; 0</literal>: A breakdown occurred because
                             one of the scalar quantities calculated was equal to zero.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
                 </listitem>
@@ -126,22 +118,19 @@
                 <term>res</term>
                 <listitem><para>
                     residual vector.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>err</term>
                 <listitem><para>
                     final residual norm.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>iter</term>
                 <listitem><para>
                     number of iterations performed.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

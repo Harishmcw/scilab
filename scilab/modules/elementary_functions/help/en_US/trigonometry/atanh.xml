@@ -112,10 +112,9 @@ atanh(x.')
                 <revnumber>6.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>atanh(-1)</literal> is now always <literal>-Inf</literal>, and
+                        <listitem><para><literal>atanh(-1)</literal> is now always <literal>-Inf</literal>, and
                             <literal>atanh(1)</literal> always <literal>Inf</literal>.
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             For any real x&gt;1, imag(atanh(x)) is now &gt; 0.
                         </para></listitem>

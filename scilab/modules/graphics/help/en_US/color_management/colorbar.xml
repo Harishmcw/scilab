@@ -270,7 +270,7 @@ colbar3.y_location = "left";
         <para>
             ➞ Customized color bar style:
         </para>
-        <scilab:image>clf reset                           // clears and resets the figure
+        <scilab:image><![CDATA[clf reset                           // clears and resets the figure
 gcf().color_map = jet(100); // sets its color map
 
 // Axes on the left
@@ -332,7 +332,7 @@ colbar3.y_location = "left";
 // when resizing the figure. Try it!
 
             gcf().axes_size = [770 440];
-        </scilab:image>
+        ]]></scilab:image>
         </refsect3>
         <!--===================================================-->
         <refsect3>
@@ -362,7 +362,7 @@ colorbar(3,7, [3 7])
 //  - integer values ticked at the middle of colors blocks
 //  - other .5 values ticked at the blocks separations
             ]]></programlisting>
-            <scilab:image>
+            <scilab:image><![CDATA[
 clf reset   // Default colormap used
 gcf().axes_size = [770 620];
 // 1) Matplot: implicit minU, maxU, colminmax = [umin umax]
@@ -384,7 +384,7 @@ colorbar(3,7, [3 7])
 // Ticks 2.5-7.5 expected:
 //  - integer values ticked at the middle of colors blocks
 //  - other .5 values ticked at the blocks separations
-            </scilab:image>
+            ]]></scilab:image>
         </refsect3>
         <!--===================================================-->
         <refsect3>
@@ -412,7 +412,7 @@ colorbar
 // * Nice subticks, at blocks middles & blocks limits
 // * The contours levels must be at the right levels on the color bar
             ]]></programlisting>
-            <scilab:image>
+            <scilab:image><![CDATA[
 x = linspace(0,1,81);
 z = cos(2*%pi*x)'*sin(2*%pi*x);
 n = 10;
@@ -423,7 +423,7 @@ contour(x,x,z,[-0.8 -0.6 -0.4 -0.2 0 0.2 0.4 0.6 0.8]);
 gce().children.children(1:2:$-1).foreground=-1; // contours in black
 colorbar
 gcf().axes_size = [760 450];
-            </scilab:image>
+            ]]></scilab:image>
             <para>
                 <emphasis role="bold">Partial colors range: 8 colors used over 20</emphasis>:
             </para>
@@ -448,7 +448,7 @@ Sgrayplot(x, x, z, zminmax = [-0.6 0.8], colminmax = [5 11]);
 contour(x,x,z,[-0.6 -0.4 -0.2 0.2 0.4 0.6]);
 colorbar(-0.6, 0.8,[5 11]);
             ]]></programlisting>
-            <scilab:image>
+            <scilab:image><![CDATA[
 x = linspace(0,1,81);
 z = cos(2*%pi*x)'*sin(2*%pi*x);
 n = 8;
@@ -468,7 +468,7 @@ subplot(1,2,2)
 Sgrayplot(x, x, z, zminmax = [-0.6 0.8], colminmax = [5 11]);
 contour(x,x,z,[-0.6 -0.4 -0.2 0.2 0.4 0.6]);
 colorbar(-0.6, 0.8,[5 11]);
-            </scilab:image>
+            ]]></scilab:image>
         </refsect3>
         <!--===================================================-->
         <refsect3>
@@ -515,7 +515,7 @@ subplot(2,2,4)
 plotSphere();
 colorbar(,,[1 $/2]);  // graduations on [-0.3, 0]
             ]]></programlisting>
-            <scilab:image>
+            <scilab:image><![CDATA[
 function [zz, zz1] = plotSphere()
     r = 0.3;
     orig = [1.5 0 0];
@@ -546,16 +546,16 @@ subplot(2,2,2)
 plotSphere();
 colorbar(0.0, 0.15, -1);// graduations on [0, 0.15]
 
-// 3.2) Selection of a colormap interval. umin &amp; umax set accordingly
+// 3.2) Selection of a colormap interval. umin & umax set accordingly
 subplot(2,2,3)
 plotSphere();
 colorbar(,,[50 100]);  // graduations on [0, 0.3]
 
-// 3.3) Selection of the first half of the colormap. umin &amp; umax set accordingly
+// 3.3) Selection of the first half of the colormap. umin & umax set accordingly
 subplot(2,2,4)
 plotSphere();
 colorbar(,,[1 $/2]);  // graduations on [-0.3, 0]
-            </scilab:image>
+            ]]></scilab:image>
             </para>
         </refsect3>
         <refsect3>
@@ -586,7 +586,7 @@ colorbar(,,[0.6 1]);
 
 gcf().children([2 4]).rotation_angles = [55 45];
                 ]]></programlisting>
-            <scilab:image>
+            <scilab:image><![CDATA[
 function plotSample()
     t=[-4:0.1:4];
     e = plot3d(t,t,sin(t)'*cos(t));
@@ -609,7 +609,7 @@ plotSample();
 colorbar(,,[0.6 1]);
 
 gcf().children([2 4]).rotation_angles = [55 45];
-            </scilab:image>
+            ]]></scilab:image>
             </para>
         </refsect3>
         <refsect3>

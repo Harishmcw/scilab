@@ -54,8 +54,7 @@
                 <term>y</term>
                 <listitem><para>
                     um vetor ou matriz de reais.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>func</term>
@@ -73,15 +72,13 @@
                 <term>polynomial</term>
                 <listitem><para>
                     Single polynomial or array of polynomials.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rational</term>
                 <listitem><para>
                     Single rational or array of rationals.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y1, y2, y3,..</term>
@@ -349,7 +346,7 @@ subplot(2,2,4), plot("ll", x, G), title("loglog : plot(""ll"", x, y)");    gca()
 
 sda();
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             gda().grid = [1 1]*color("grey70");
             title(gda(), "", "fontsize", 3, "color", "lightseagreen", "fontname", "helvetica bold");
 
@@ -368,7 +365,7 @@ sda();
 
             gcf().axes_size = [750 520];
             sda();
-        </scilab:image>
+        ]]></scilab:image>
         <para/>
         <para>
             <emphasis role="bold">Simple plot of a single curve:</emphasis>
@@ -385,7 +382,7 @@ subplot(1,2,2)
 plot(x, sin(x))
 xlabel("Specified abscissae")
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             // Default abscissae = indices
             subplot(1,2,1)
             plot(sin(0:0.1:2*%pi))
@@ -398,7 +395,7 @@ xlabel("Specified abscissae")
             xlabel("Specified abscissae")
 
             gcf().axes_size = [700 350];
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             <emphasis role="bold">Multiple curves with shared abscissae:</emphasis>
             Y: 1 column = 1 curve:
@@ -408,12 +405,12 @@ clf
 x = [0:0.1:2*%pi]';
 plot(x, [sin(x) sin(2*x) sin(3*x)])
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot(x,[sin(x) sin(2*x) sin(3*x)])
 
             gcf().axes_size = [700 350];
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             <emphasis role="bold">
                 Specifying a macro or a builtin instead of explicit ordinates:
@@ -450,9 +447,9 @@ subplot(2,2,4)
 plot(x, list(myPow,1:5))
 title("plot(x, list(myPow,1:5))", "fontsize",3)
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             subplot(2,2,1)         // sin() is a builtin
-            plot(1:0.1:10, sin)    // &lt;=&gt; plot(1:0.1:10, sin(1:0.1:10))
+            plot(1:0.1:10, sin)    // <=> plot(1:0.1:10, sin(1:0.1:10))
             title("plot(x,sin)", "fontsize",3)
 
             // with a macro:
@@ -463,7 +460,7 @@ title("plot(x, list(myPow,1:5))", "fontsize",3)
 
             // With functions with parameters:
             subplot(2,2,3)
-            plot(1:0.05:7, list(delip, -0.4))  // &lt;=&gt; plot(1:0.05:7, delip(1:0.05:7,-0.4) )
+            plot(1:0.05:7, list(delip, -0.4))  // <=> plot(1:0.05:7, delip(1:0.05:7,-0.4) )
             title("plot(x, list(delip,-0.4))", "fontsize",3)
 
             function Y = myPow(x,p)
@@ -480,7 +477,7 @@ title("plot(x, list(myPow,1:5))", "fontsize",3)
             title("plot(x, list(myPow,1:5))", "fontsize",3)
 
             gcf().axes_size = [730 500];
-        </scilab:image>
+        ]]></scilab:image>
         </para>
         <para/>
         <para>
@@ -524,7 +521,7 @@ gcf().children.children([1 3]).font_size=3;  // legends
    ----------  -----------
    -7 -6s +s²  28 -11s +s²
 ]]></screen>
-        <scilab:image>
+        <scilab:image><![CDATA[
             s = %s;
 
             // Polynomials
@@ -544,7 +541,7 @@ gcf().children.children([1 3]).font_size=3;  // legends
             gcf().children.grid = color("grey70")*[1 1]; // grids
             gcf().children.children([1 3]).font_size=3;  // legends
             gcf().axes_size = [650 400];
-        </scilab:image>
+        ]]></scilab:image>
         </para>
         <para/>
         <para>
@@ -560,7 +557,7 @@ gauss = 1.5*exp(-(t/2-1).^2)-1;
 
 plot(t,sin,'ro', t,cos,'g+-', t,gauss,':b')
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             t = -%pi:%pi/20:2*%pi;
             // sin() : in Red, with O marks, without line
             // cos() : in Green, with + marks, with a solid line
@@ -571,7 +568,7 @@ plot(t,sin,'ro', t,cos,'g+-', t,gauss,':b')
 
             gcf().axes_size = [800 400];
         
-        </scilab:image>
+        ]]></scilab:image>
         <para>
         Vertical segments between two curves, with automatic colors, and using Global properties
         for markers styles. Targeting a defined axes.
@@ -588,7 +585,7 @@ plot([t ;t],[sin(t) ;cos(t)],'marker','d','markerFaceColor','green','markerEdgeC
 // Targeting a defined axes
 plot(ax3, t, sin)
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             clf
             subplot(1,3,3)
             ax3 = gca();         // We will draw here later
@@ -602,7 +599,7 @@ plot(ax3, t, sin)
 
             gcf().axes_size = [800 400];
         
-        </scilab:image>
+        ]]></scilab:image>
         <para/>
         <para/>
         <para>
@@ -625,7 +622,7 @@ subplot(222); plot(x , y , "o-");    // x is transposed
 subplot(223); plot(x', y', "o-");    // y is transposed
 subplot(224); plot(x , y', "o-");    // x and y are transposed
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x = [5 6 7 8]
             y = [1   1   1   1   8
                  2   3   4   5   9
@@ -638,7 +635,7 @@ subplot(224); plot(x , y', "o-");    // x and y are transposed
             subplot(222); plot(x , y , "o-");    // x is transposed
             subplot(223); plot(x', y', "o-");    // y is transposed
             subplot(224); plot(x , y', "o-");    // x and y are transposed
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             <emphasis role="bold">Case of a square Y matrix, and X implicit or square:</emphasis>
         </para>
@@ -660,7 +657,7 @@ subplot(236), plot(t', t',"o-"), title("plot(t'', t'')", "fontsize",3)
 
 for i=1:6, gcf().children(i).data_bounds([1 3]) = 0.5; end
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             clf
             t = [1   1   1   1
                  2   3   4   5
@@ -679,7 +676,7 @@ for i=1:6, gcf().children(i).data_bounds([1 3]) = 0.5; end
             for i=1:6, gcf().children(i).data_bounds([1 3]) = 0.5; end
 
             gcf().axes_size = [800 450];
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             <emphasis role="bold">Special cases of a matrix X and a vector Y:</emphasis>
         </para>
@@ -699,7 +696,7 @@ subplot(224), plot(X',y', "o-"), title("plot(X'', col)  (row = col'')",  "fontsi
 
 for i = 1:4, gcf().children(i).data_bounds([1 3]) = 0.5; end
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             clf
             X = [1   1   1   1
                  2   3   4   5
@@ -714,7 +711,7 @@ for i = 1:4, gcf().children(i).data_bounds([1 3]) = 0.5; end
             subplot(224), plot(X',y', "o-"), title("plot(X'', col)  (row = col'')",  "fontsize",3)
 
             for i = 1:4, gcf().children(i).data_bounds([1 3]) = 0.5; end
-        </scilab:image>
+        ]]></scilab:image>
         <para/>
         <para>
             <emphasis role="bold">Post-tuning Axes and curves:</emphasis>
@@ -737,7 +734,7 @@ poly1.thickness = 3;   // ...and the thickness of a curve.
 poly1.clip_state='off' // clipping control
 isoview off
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
                 x = [0:0.1:2*%pi]';
                 h = plot(x-4,sin(x),x+2,cos(x))
                 a = gca();
@@ -749,7 +746,7 @@ isoview off
                 poly1.thickness = 3;
                 poly1.clip_state='off'
                 isoview off
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>Ver Também</title>

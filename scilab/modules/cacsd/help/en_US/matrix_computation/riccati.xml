@@ -36,16 +36,14 @@
                 <listitem><para>
                     Square matrices of real numbers, of size n x n: Matricial coefficients
                     of the equation.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>H, E</term>
                 <listitem><para>
                     Square matrices of real numbers, of size 2n x 2n: Hamiltonian matrices | pencil
                     of the equation.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>dom</term>
@@ -53,31 +51,27 @@
                     Type / time domain of the Riccati equation:
                     <literal>"c"</literal> or <literal>"continuous"</literal>, or
                     <literal>"d"</literal> or <literal>"discrete"</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>method</term>
                 <listitem><para>
                     string : <literal>"eigen"</literal> for block diagonalization (default), or
                     <literal>"schur"</literal> for  Schur method.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>X1, X2, X</term>
                 <listitem><para>
                     square matrices of real numbers (X2 invertible). X is symetric when B and C
                     are so.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>residual</term>
                 <listitem><para>
                     real number: norm<subscript>1</subscript> of the actual Equation(X) residue.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
         <para/>
@@ -277,12 +271,10 @@ end
                 <revnumber>6.1.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>riccati(H)</literal> and <literal>riccati(H,E)</literal> added.
-                        </listitem>
-                        <listitem>
-                            <literal>residual</literal> output added.
-                        </listitem>
+                        <listitem><para><literal>riccati(H)</literal> and <literal>riccati(H,E)</literal> added.
+                        </para></listitem>
+                        <listitem><para><literal>residual</literal> output added.
+                        </para></listitem>
                         <listitem><para>
                             When no solution is found, <literal>X=[]</literal> |
                             <literal>X1=[]</literal> is now returned, without error.

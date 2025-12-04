@@ -35,19 +35,16 @@
                 <listitem><para>
                     single text, or vector, matrix or hypermatrix of texts.
                     Text elements may have various lengths, and may include UTF-8 extended characters.
-                    <para/>
                     <literal>asciimat(…)</literal> always concatenates the columns of
                     <varname>text</varname> along rows, as input or output argument.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>unicodes</term>
                 <listitem><para>
                     single integer ASCII code, or vector, matrix or hypermatrix of ASCII or unicode
                     1-byte numbers.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

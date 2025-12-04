@@ -24,118 +24,35 @@
             </inlinemediaobject>
         </para>
         <itemizedlist>
-            <listitem><para><para>
-                    Seleção grafica de uma entidade:
-                </para>
+            <listitem><para>
                 O usuírio pode selecionar curvas, superfícies e legendas na janela de plot.
-                <para>
-                    Para selecionar uma entidade, click sobre ela.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_selected.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
-            <listitem><para><para>
-                    Copiar, recortar, colar
-                </para>
+                </para></listitem>
+            <listitem><para>
                 Entidades selecionadas podem ser copiadas ou recortadas e coladas
                 em outras figuras (exceto legendas).
-                <para>
-                    Para copiar ou recortar: selecione-a, click com o botão direito
-                    do mouse copiar/recortar.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_paste.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Copiar o estilo dos eixos
-                </para>
+            <listitem><para>
                 As propriedades dos eixos podem ser copiadas e coladas de uma figura para outra
                 para facilitar a formatação.
-                <para>
-                    Para copiar o estilo do eixo: click com o botao direito do mouse sobre
-                    qualquer parte da figura e "copiar estilo".
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy_style.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_paste_style.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Copiar para a área de transferência
-                </para>
+            <listitem><para>
                 A figura pode ser copiada par a área de transferência do sistema, e colada em
                 outros programas (como editores de texto e imagens que suportem).
-                <para>
-                    Para copiar a figura para a área de transferência: click com o botao direito
-                    do mouse, "Copiar para a área de transferência".
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy_clipboard.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Deletar
-                </para>
+            <listitem><para>
                 Deleta a entidade selecionada.
-                <para>
-                    Para deletar uma entidade: selecione-a, click com o botão direito do mouse, "deletar".
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_delete.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_deleted.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Ocultar, Reexibir Todos
-                </para>
+            <listitem><para>
                 Permite ao usuários ocultar a entidade selecionada e reexibir todas as entidades ocultas.
-                <para>
-                    Para ocultar uma entidade: selecione-a, click com o botao direito do mouse, "ocultar".
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_hide.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_hidden.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Undo / Redo
-                </para>
+            <listitem><para>
                 Quase todas as ações feitas com o editor podem ser desfeitas/refeitas.
-                <para>
-                    Para desfazer ou refazer uma ação, click com o botão direito, "desfaze" ou "refazer"
-                </para>
-                <para>
-                    Observação: O editor armazana um número limitado de ações
-                </para>
-            </para></listitem>
+                </para></listitem>
 
             <listitem><para>
                     Rotulos
@@ -174,29 +91,11 @@
                 </inlinemediaobject>
             </listitem>
 
-            <listitem><para><para>
-                    Limpar
-                </para>
+            <listitem><para>
                 Limpa o eixo.
-                <para>
-                    A ação limpar remove todos as entidades presentes no eixo.
-                </para>
-                <para>
-                    Observação: Não é possivel desfazer/refazer a ação limpar.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_clear.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_clean.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Abrir GED(Janela de Propriedades)
-                </para>
+            <listitem><para>
                 Com o simples click do botão direito o usuario pode abrir a ged com as
                 propriedades da entidade selecionada.
             </para></listitem>

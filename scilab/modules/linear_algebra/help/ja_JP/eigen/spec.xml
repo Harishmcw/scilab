@@ -37,29 +37,25 @@
                 <term>A, B</term>
                 <listitem><para>
                     AとBは、同じサイズの実数または複素数の正方行列です.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>evals</term>
                 <listitem><para>
                     実数または複素ベクトル, 固有値.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>diagevals</term>
                 <listitem><para>
                     実数または(対角項に固有値を有する)複素対角行列.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>R</term>
                 <listitem><para>
                     可逆な実数または複素正方行列, 行列右固有ベクトル.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>alpha, beta</term>
@@ -69,22 +65,19 @@
                      alpha./betaは通常の固有値を与えます.
                      <varname>alpha</varname>は実数値または複素数値です.
                      <varname>beta</varname>は実数値です.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Q</term>
                 <listitem><para>
                     可逆な実数または複素正方行列 :　ペンシル左固有ベクトル.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Z</term>
                 <listitem><para>
                     可逆な実数または複素正方行列 :　ペンシル右固有ベクトル.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

@@ -33,50 +33,43 @@
                 <term>expr</term>
                 <listitem><para>
                     символьная строка, определяющая Scilab-выражение.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>v</term>
                 <listitem><para>
                     символьная строка, имя переменной по которой производится интегрирование.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>x0</term>
                 <listitem><para>
                     вещественное число, нижний предел интегрирования.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>x1</term>
                 <listitem><para>
                     вектор вещественных чисел, верхние пределы интегрирования.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>atol</term>
                 <listitem><para>
                     вещественное число (предел абсолютной ошибки). Значение по умолчанию: 1e-13.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rtol</term>
                 <listitem><para>
                     вещественное число (предел относительной ошибки). Значение по умолчанию: 1e-8.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
                 <listitem><para>
                     вектор вещественных чисел, значение интеграла для каждого <literal>x1(i)</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

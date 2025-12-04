@@ -37,20 +37,16 @@
         <para>
             The following definitions are used:
             <itemizedlist>
-                <listitem>
-                    <literal>ng = size(g,1)</literal>: number of fitting criteria (= of
+                <listitem><para><literal>ng = size(g,1)</literal>: number of fitting criteria (= of
                     gap definitions).
-                </listitem>
-                <listitem>
-                    <literal>np = size(p,"*")</literal>: total number of fitting parameters.
-                </listitem>
-                <listitem>
-                    <literal>nd = size(Data,2)</literal>: number of data points.
-                </listitem>
-                <listitem>
-                    <literal>ndc = size(Data,1)</literal>: number of coordinates of each
+                </para></listitem>
+                <listitem><para><literal>np = size(p,"*")</literal>: total number of fitting parameters.
+                </para></listitem>
+                <listitem><para><literal>nd = size(Data,2)</literal>: number of data points.
+                </para></listitem>
+                <listitem><para><literal>ndc = size(Data,1)</literal>: number of coordinates of each
                     data point.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <variablelist>
@@ -58,8 +54,7 @@
                 <term>p0</term>
                 <listitem><para>
                     Matrix of initial guess of the model parameters (np elements).
-                  <para/>
-                </para></listitem>
+                  </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>"b"</term>
@@ -69,30 +64,26 @@
                     with the <literal>p0</literal> shape and sizes.
                     <literal>p_inf</literal> is the vector of lower bounds of respective
                     <literal>p</literal> components. <literal>p_sup</literal> are upper bounds.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>p</term>
                 <listitem><para>
                     Matrix of the best fitting model parameters, with the <varname>p0</varname> sizes.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Data</term>
                 <listitem><para>
                     (ndc × nd) matrix of experimental data points, where <literal>Data(:,i)</literal>
                     are the ndc coordinates of the ith measurement.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Wd</term>
                 <listitem><para>
                     Data weights (optional). Row vector with nd elements.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>G</term>
@@ -162,8 +153,7 @@
                     Its syntax must be like <literal>S = DG(p, Data)</literal>. The expected sizes
                     of the result are (ng × np × 1) (Data-unvectorized) or (ng × np × nd)
                     (Data-vectorized).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Wg</term>
@@ -173,8 +163,7 @@
                     Most often, a unique gap will be computed -- most often the vertical one --,
                     but other ones can be computed (horizontal, nearest distance, etc).
                     This matrix allows to weight the different types.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>algo</term>
@@ -185,8 +174,7 @@
                     and <varname>p_sup</varname> parameters bounds are not accepted).
                     Selects the algorithm used to perform the fitting.
                     See <function>optim()</function> for more details.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>stop</term>
@@ -255,8 +243,7 @@
                     <literal>sqrt(fmin/ng/nd)</literal> or
                     <literal>sqrt(fmin/ng/sum(Wd))</literal>, where fmin is the quadratic residue
                     of the cost function <literal>f</literal> (see the description).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>iprint</term>
@@ -316,9 +303,7 @@
                       <td/>
                       <th>10</th><td>: Linear search fails.</td>
                     </tr>
-                  </table>
-                  <para/>
-                </para></listitem>
+                  </table></para></listitem>
             </varlistentry>
         </variablelist>
         <para>
@@ -607,7 +592,7 @@ gca().x_ticks.labels = emptystr(size(gca().x_ticks.labels,"*"),1);
 ylabel("Model - Data")
 xgrid(color("grey70"))
      ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             // Basic gaussian component:
             function Y = gauss(X, average, stDev, ymax)
             Y = ymax * exp(-(X-average).^2 / (2*stDev*stDev))
@@ -644,7 +629,7 @@ xgrid(color("grey70"))
 
             // FITTING
             // -------
-            // Fitting parameters: initial values and bounds (amplitudes must be &gt; 0)
+            // Fitting parameters: initial values and bounds (amplitudes must be > 0)
             Po = [ linspace(xmin,xmax,Nc) ; ones(1,Nc)*0.5 ; ones(1,Nc)*max(Y)/2];
             Pinf = [ones(1,Nc)*-2 ; ones(1,Nc)*0.1 ; ones(1,Nc)*1];
             Psup = [ones(1,Nc)*12 ; ones(1,Nc)*3   ; ones(1,Nc)*max(Y)*1.2];
@@ -671,7 +656,7 @@ xgrid(color("grey70"))
             xgrid(color("grey70"))
             // ===============
             gcf().axes_size = [520 400];
-        </scilab:image>
+        ]]></scilab:image>
         <para/>
         <para>
             <emphasis role="bold">With a parametric curve: Fitting a off-centered tilted 2D elliptical arc (5 parameters)</emphasis>.

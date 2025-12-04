@@ -46,25 +46,21 @@
                             <td>≥ 1970</td><td>[1,12]</td><td>[1,53]</td><td>[1,366]</td><td>[1,7] 1=sunday</td>
                             <td>[1,31]</td><td>[0,23]</td><td>[0,59]</td><td>[0,59]</td><td>[0,999]</td>
                         </tr>
-                    </table>
-                    <para/>
-                </para></listitem>
+                    </table></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>timeStamp</term>
                 <listitem><para>
                     integer number of seconds elapsed since 1970-01-01 00:00:00 UTC,
                     excluding leap seconds, as defined by the POSIX standard (see description).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>timeStamps</term>
                 <listitem><para>
                     Array of positive decimal numbers representing POSIX timestamps.
                     Negative timestamps are not accepted.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>dateTimes</term>
@@ -74,8 +70,7 @@
                     except that <literal>dateTimes(:,10)</literal> are fractions of second in [0,1)
                     instead of milliseconds. dateTimes are expressed in the current computer's time
                     zone.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

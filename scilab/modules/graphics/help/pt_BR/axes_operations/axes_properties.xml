@@ -285,23 +285,13 @@
                                                 Quando o número de grandes formaturas não tem que ser mudado, a sua localização pode ser definida ou alterada através
                                                 a sintaxe (por exemplo, ao longo de x) <literal>Haxes.x_ticks.locations = Locations</literal>, onde
                                                 <literal>Haxes = gca ();</literal> e <literal>Locations</literal> é o vetor completo de posições atualizados formaturas.
-                                                Para alterar apenas a localização om, basta usar: <literal>Haxes.x_ticks.locations(i) = newLoc</literal>
-                                            </para></listitem>
+                                                Para alterar apenas a localização om, basta usar: <literal>Haxes.x_ticks.locations(i) = newLoc</literal></para></listitem>
                                         </varlistentry>
                                         <varlistentry>
                                             <term>Labels</term>
                                             <listitem><para>
                                                 é um vetor de textos contendo as etiquetas a serem exibidos na frente de cada um dos principais graduação relacionados. Quanto aos locais de formaturas, Locations podem ser tratadas com (por exemplo, ao longo de y)
-                                                <literal>Haxes.y_ticks.labels = Labels</literal> ou <literal>Haxes.y_ticks.labels(j) = newLabelJ</literal>
-                                                <para>
-                                                    Vertical or tilted ticks labels can be yielded
-                                                    using LaTeX formating with
-                                                    <literal>\rotatebox{angle}{text}</literal>.
-                                                    See the
-                                                    <link linkend="axes_properties_vertical_xticks">example</link>
-                                                    below.
-                                                </para>
-                                            </para></listitem>
+                                                <literal>Haxes.y_ticks.labels = Labels</literal> ou <literal>Haxes.y_ticks.labels(j) = newLabelJ</literal></para></listitem>
                                         </varlistentry>
                                         <varlistentry>
                                             <term>Interpreters</term>
@@ -310,12 +300,7 @@
                                                  As for Locations of ticks, Interperters can be addressed with (e.g. along y)
                                                 <literal>Haxes.y_ticks.interpreters = Interpreters</literal> or
                                                 <literal>Haxes.y_ticks.interpreters(j) = newInterpretersJ</literal>.
-                                                <para>
-                                                Allowed values: <literal>"auto"</literal> (the default), <literal>"latex"</literal>, 
-                                                <literal>"mathml"</literal>, <literal>"none"</literal>. 
-                                                See <link linkend="math_rendering_features_in_graphic">LaTeX expressions</link>.
-                                                </para>
-                                            </para></listitem>
+                                                </para></listitem>
                                         </varlistentry>
                                     </variablelist>
                                     <warning>
@@ -444,7 +429,7 @@
                                     desenhados também. Se a propriedade for
                                     <literal>"on"</literal> , a caixa toda é desenhada.
                                 </para>
-                                <scilab:image>
+                                <scilab:image><![CDATA[
                                     box = ["on" "back_half" "hidden_axes" "off"];
                                     for i = 1:4
                                         subplot(1,4,i)
@@ -455,7 +440,7 @@
                                         title(msprintf("%s", box(i)), "fontsize",3)
                                     end
                                     gcf().axes_size = [840 222];
-                                </scilab:image>
+                                ]]></scilab:image>
                             </listitem>
                         </varlistentry>
                         <varlistentry>
@@ -569,8 +554,7 @@
                                     Coordenadas esféricas <literal>[alpha, theta]</literal> =
                                     <literal>[polAngle, azimuth]</literal> de obsevação (em graus):
                                     <itemizedlist>
-                                        <listitem>
-                                            <emphasis role="bold">theta</emphasis>: azimuth angle
+                                        <listitem><para><emphasis role="bold">theta</emphasis>: azimuth angle
                                             in the (x,y) plane. Particular angles, for (x,y) seen
                                             from (O,z):
                                             <table>
@@ -578,8 +562,7 @@
                                                 <tr><td>0 </td><td>: (O,x) to bottom</td></tr>
                                                 <tr><td>90 </td><td>: (O,x) to left</td></tr>
                                                 <tr><td>180 </td><td>: (O,x) to top</td></tr>
-                                            </table>
-                                            <scilab:image>
+                                            </table><scilab:image><![CDATA[
                                             // gca().rotation_angles:
                                             // Azimuth:
                                             // --------
@@ -599,17 +582,14 @@
                                                 i = i + 1;
                                             end
                                             gcf().axes_size = [810 200];
-                                            </scilab:image>
-                                        </listitem>
-                                        <listitem>
-                                            <emphasis role="bold">alpha</emphasis>: polar angle from
+                                            ]]></scilab:image></para></listitem>
+                                        <listitem><para><emphasis role="bold">alpha</emphasis>: polar angle from
                                             (Oz), in planes orthogonal to (x,y). Particular values:
                                             <table>
                                                 <tr><td>0</td><td>= North pole (O,z)</td><td> view from above</td></tr>
                                                 <tr><td>90</td><td>= Equator (x,y)</td><td> view from side</td></tr>
                                                 <tr><td>180</td><td>= South pole (O,-z)</td><td> view from below</td></tr>
-                                            </table>
-                                            <scilab:image>
+                                            </table><scilab:image><![CDATA[
                                             // gca().rotation_angles:
                                             // polar angle
                                             // -----------
@@ -628,8 +608,7 @@
                                                 i = i + 1;
                                             end
                                             gcf().axes_size = [810 220];
-                                            </scilab:image>
-                                        </listitem>
+                                            ]]></scilab:image></para></listitem>
                                     </itemizedlist>
                                 </para>
                             </listitem>
@@ -645,7 +624,7 @@
                                     <literal>'l'</literal> para escala
                                     <emphasis role="bold">l</emphasis>ogarítmica.
                                 </para>
-                                <scilab:image>
+                                <scilab:image><![CDATA[
                                     x = linspace(0,10,100)(2:$);
                                     m = ["nn" "ln" "nl" "ll"];
                                     clf
@@ -662,7 +641,7 @@
                                         end
                                     end
                                     gcf().axes_size = [800 220];
-                                </scilab:image>
+                                ]]></scilab:image>
                             </listitem>
                         </varlistentry>
                         <varlistentry>
@@ -726,17 +705,15 @@
                                     four decimal numbers in [0, 1] specifying the portion of figure
                                     or frame used by this axes:
                                     <itemizedlist>
-                                        <listitem>
-                                            <literal>x_left</literal> and <literal>y_top</literal>
+                                        <listitem><para><literal>x_left</literal> and <literal>y_top</literal>
                                             set the position of the top-left corner of the axes area,
                                             with respect to the top-left corner of the embedding
                                             figure or frame.
-                                        </listitem>
-                                        <listitem>
-                                            <literal>width</literal> and <literal>height</literal>
+                                        </para></listitem>
+                                        <listitem><para><literal>width</literal> and <literal>height</literal>
                                             set the dimensions of the axes area. 1 stands for the
                                             full width or height of the embedding figure or frame.
-                                        </listitem>
+                                        </para></listitem>
                                     </itemizedlist>
                                 </para>
                                 <para>
@@ -1183,7 +1160,7 @@ ylabel("[mm]")
 gca().x_ticks.labels = "$\rotatebox{90}{\mathsf{"+months'+"}}$";
 set(gca(), "tight_limits", "on", "font_size", 2);
 ]]></programlisting>
-    <scilab:image localized="true">
+    <scilab:image localized="true"><![CDATA[
 rain_Nice  = [51  45  39 69 45 34 12 18 73 133 104 93 ];
 months = _(["January" "February" "March" "April" "May" "June" "July" ..
             "August" "September" "October" "November" "December"]);
@@ -1194,7 +1171,7 @@ ylabel("[mm]");
 gca().x_ticks.labels = "$\rotatebox{90}{\mathsf{"+months'+"}}$";
 set(gca(), "tight_limits", "on", "font_size", 2);
 gcf().axes_size = [420 320];
-    </scilab:image>
+    ]]></scilab:image>
     </refsection>
     <refsection>
         <title>Ver Também </title>

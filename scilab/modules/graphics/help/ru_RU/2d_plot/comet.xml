@@ -39,16 +39,14 @@
                     что это вектор <literal>1:np</literal>, где <literal>np</literal> -
                     это количество точек кривой (см. ниже). В качестве матрицы каждый столбец
                     определяет абсциссы следа отдельной кометы.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
                 <listitem><para>
                     вещественный вектор или матрица. В качестве матрицы каждый столбец
                     определяет ординаты следа отдельной кометы.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Lf</term>
@@ -57,27 +55,23 @@
                     умолчанию <literal>0.1</literal>. Он определяет ведущую часть следа кометы.
                     Самые последние точки <literal>k=Lf*np</literal> отображаются в более
                     толстой строке.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>fun</term>
                 <listitem><para>
                     Scilab-функция с последовательностью вызова <literal>y=fun(x)</literal>.
                     <varname>fun</varname> также может быть полиномом или рациональной дробью.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>c</term>
-                <listitem>
-                    <literal>nc</literal> цвета <literal>nc</literal> хвостов комет.
+                <listitem><para><literal>nc</literal> цвета <literal>nc</literal> хвостов комет.
                     Они могут определяться в виде вектора <literal>nc</literal> индексов цветов или
                     <link linkend="color_list">названий цветов</link> либо шестнадцатеричных кодов
                     цветов "#RRGGBB". Либо матрицей (ncx3) из векторов <literal>[r,g,b]</literal>
                     интенсивности Красного-Зелёного-Синего в интервале [0,1].
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

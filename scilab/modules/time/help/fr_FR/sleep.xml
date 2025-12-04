@@ -53,8 +53,7 @@
                         <warning>L'interruption avec CTRL-C est prise en compte mais
                             est exécutée uniquement au terme de la période de sommeil
                             programmée.
-                        </warning>
-                    </para></listitem>
+                        </warning></para></listitem>
                 </varlistentry>
                 <varlistentry>
                     <term>Scripts et functions :</term>
@@ -65,8 +64,7 @@
                         dans le script ou la function. Pendant ce temps, la console
                         est bloquée. L'interruption CTRL-C est prise en compte mais
                         exécutée uniquement au terme du sommeil programmé.
-                        <para/>
-                    </para></listitem>
+                        </para></listitem>
                 </varlistentry>
                 <varlistentry>
                     <term>callbacks :</term>
@@ -77,13 +75,11 @@
                         <literal>uicontrol</literal> sont possibles : les
                         instructions/actions associées sont prises en compte et mémorisées,
                         mais leur exécution est différée au terme du sommeil.
-                        <para/>
-                    </para></listitem>
+                        </para></listitem>
                 </varlistentry>
                 <varlistentry>
                     <term>Interactions graphiques :</term>
-                    <listitem>
-                        <function>sleep(..)</function>
+                    <listitem><para><function>sleep(..)</function>
                         n'empêche pas les interactions avec les graphiques (courbes,
                         titres,...), pour peu que le mode graphique interactif soit activé
                         avant la mise en sommeil.
@@ -91,7 +87,7 @@
                         titres des axes, ou d'éditer les points d'une courbe (si cela a
                         été activé). Le réveil ne remet pas en cause le résultat de ces
                         actions.
-                    </listitem>
+                    </para></listitem>
                 </varlistentry>
             </variablelist>
             <note>Résolution temporelle :

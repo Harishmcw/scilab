@@ -37,31 +37,27 @@
                 <term>A, B</term>
                 <listitem><para>
                     Квадратные матрицы вещественных или комплексных чисел одинаковых размеров.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>evals</term>
                 <listitem><para>
                     Вещественный или комплексный вектор: собственные значения.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>diagevals</term>
                 <listitem><para>
                     Вещественная или комплексная диагональная матрица: собственные
                     значения расположены по диагонали.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>R</term>
                 <listitem><para>
                     Вещественная или комплексная обратимая квадратная матрица:
                     матрица правых собственных векторов.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>alpha, beta</term>
@@ -72,24 +68,21 @@
                     <literal>alpha./beta</literal> даёт обычные собственные значения.
                     <varname>alpha</varname> - это вещественные или комплексные значения.
                     <varname>beta</varname> - это вещественные значения.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Q</term>
                 <listitem><para>
                     Вещественная или комплексная обратимая квадратная матрица:
                     обобщённые левые собственные векторы пучка.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Z</term>
                 <listitem><para>
                     Вещественная или комплексная обратимая квадратная матрица:
                     обобщённые правые собственные векторы пучка.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

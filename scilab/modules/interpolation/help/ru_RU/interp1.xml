@@ -43,9 +43,7 @@
                             если <varname>y</varname> является матрицей или гиперматрицей:
                             <literal>x=1:size(y,1)</literal>.
                         </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
@@ -65,9 +63,7 @@
                             значений оси абсцисс <varname>x</varname>, для указанного
                             <varname>xp</varname>.
                         </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>xp</term>
@@ -75,8 +71,7 @@
                     скаляр, вектор, матрица или гиперматрица десятичных чисел:
                     ось абсцисс точек, чьи значения <varname>yp</varname> должны быть
                     вычислены в соответствии с данными узлов интерполяции.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>yp</term>
@@ -87,33 +82,26 @@
                         <listitem><para>
                             если <varname>y</varname> является вектором:
                             <varname>yp</varname> имеет размер <varname>xp</varname>.
-                            <para/>
-                        </para></listitem>
+                            </para></listitem>
                         <listitem><para>
                             если <varname>y</varname> является матрицей или гиперматрицей:
                             <itemizedlist>
                                 <listitem><para>
                                     если <varname>xp</varname> является скаляром или вектором:
                                     <literal>size(yp)</literal> равен
-                                    <literal>[length(xp) size(y)(2:$)]</literal>
-                                </para></listitem>
+                                    <literal>[length(xp) size(y)(2:$)]</literal></para></listitem>
                                 <listitem><para>
                                     если <varname>xp</varname> является матрицей или
                                     гиперматрицей: <literal>size(yp)</literal> равен
-                                    <literal>[size(xp) size(y)(2:$)]</literal>
-                                </para></listitem>
-                            </itemizedlist>
-                        </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                                    <literal>[size(xp) size(y)(2:$)]</literal></para></listitem>
+                            </itemizedlist></para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>method</term>
                 <listitem><para>
                     строковое значение, определяющее метод интерполяции. Возможными
                     значениями и обработкой являются:
-                    <para/>
                     <table>
                         <tr>
                             <td><emphasis role="bold">"linear"</emphasis>:</td>
@@ -139,9 +127,7 @@
                                 </para>
                             </td>
                         </tr>
-                    </table>
-                    <para/>
-                </para></listitem>
+                    </table></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>extrapolation</term>
@@ -151,7 +137,6 @@
                     <literal>[x(1)=min(x),x($)=max(x)]</literal>. Мы полагаем здесь и далее,
                     что <varname>x</varname> и <varname>y</varname> уже соответственно
                     отсортированы.
-                    <para/>
                     <table>
                         <tr>
                             <td><emphasis role="bold">"extrap"</emphasis>:</td>
@@ -207,8 +192,7 @@
                                 линейна или по "ближайшему" узлу.
                             </td>
                         </tr>
-                    </table>
-                </para></listitem>
+                    </table></para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -285,7 +269,7 @@ h(1).mark_size = 8;
 title "Interpolation of a poorly sampled sin() function" fontsize 3
 legend(['nearest','linear','spline','nodes'], "in_lower_left");
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x = linspace(0, 10, 11)';
             y = sin(x);
             xx = linspace(0,10,1000)';
@@ -298,7 +282,7 @@ legend(['nearest','linear','spline','nodes'], "in_lower_left");
             title "Interpolation of a poorly sampled sin() function" fontsize 3
             legend(['nearest','linear','spline','nodes'], "in_lower_left");
             gcf().axes_size = [600 400];
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>Смотрите также</title>

@@ -103,10 +103,9 @@
                                         <listitem>
                                             <literal>degree(p)==length(vec)</literal>
                                         </listitem>
-                                        <listitem>
-                                          <literal>poly()</literal> et <literal>roots()</literal>
+                                        <listitem><para><literal>poly()</literal> et <literal>roots()</literal>
                                           sont réciproques.
-                                        </listitem>
+                                        </para></listitem>
                                         <listitem><para>
                                           Toute racine infinie produit un coefficient de haut degré
                                           nul. Dans ce cas, le degré effectif de <varname>p</varname>

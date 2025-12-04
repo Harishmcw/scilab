@@ -53,8 +53,7 @@
         <para>これらの要素の意味を以下に示します.</para>
         <para>
             <itemizedlist>
-                <listitem>
-                    <literal>itask</literal> sets the integration mode:
+                <listitem><para><literal>itask</literal> sets the integration mode:
                     <itemizedlist>
                         <listitem><para>1: 指定した時間で通常の計算を行う</para></listitem>
                         <listitem><para>2 :
@@ -67,23 +66,18 @@
                         <listitem><para>
                             5 : <literal>tcrit</literal>を指定せずに,1ステップ進め,戻る
                         </para></listitem>
-                    </itemizedlist>
-                </listitem>
+                    </itemizedlist></para></listitem>
                 <listitem><para>
                     判定時間 <literal>tcrit</literal> は上記のように
                     <literal>itask</literal>が 4または5の場合のみ使用されます.
                 </para></listitem>
-                <listitem>
-                    <literal>h0</literal> 最初に試すステップ
-                </listitem>
-                <listitem>
-                    <literal>hmax</literal> ステップの最大値
-                </listitem>
-                <listitem>
-                    <literal>hmin</literal> ステップの最小値
-                </listitem>
-                <listitem>
-                    <literal>jactype</literal> やヤコビアンのプロパティを以下のように設定します:
+                <listitem><para><literal>h0</literal> 最初に試すステップ
+                </para></listitem>
+                <listitem><para><literal>hmax</literal> ステップの最大値
+                </para></listitem>
+                <listitem><para><literal>hmin</literal> ステップの最小値
+                </para></listitem>
+                <listitem><para><literal>jactype</literal> やヤコビアンのプロパティを以下のように設定します:
                     <itemizedlist>
                         <listitem><para>0: 関数反復, ヤコビアンを用いない
                             (<literal>"adams"</literal> または <literal>"stiff"</literal>
@@ -102,44 +96,15 @@
                             (以下の<literal>ml</literal> および <literal>mu</literal>
                             参照)
                         </para></listitem>
-                    </itemizedlist>
-                </listitem>
-                <listitem>
-                    <literal>maxordn</literal> は非スティッフの最大次数で, 最大
+                    </itemizedlist></para></listitem>
+                <listitem><para><literal>maxordn</literal> は非スティッフの最大次数で, 最大
                     12です.
-                </listitem>
-                <listitem>
-                    <literal>maxords</literal> はスティッフの最大次数で, 最大5です.
-                </listitem>
-                <listitem>
-                    <literal>ixpr</literal> は出力レベルで, 0 または 1です.
-                </listitem>
-                <listitem>
-                    <literal>ml</literal>,<literal>mu</literal>
-                    <para>
-                        <literal>jactype</literal> が 4 または 5の場合,
-                        <literal>ml</literal> および
-                        <literal>mu</literal> はバンド行列のヤコビアンの
-                        上部および下部の半分のバンド幅です:
-                        このバンドは,
-                        <literal>i-ml</literal> &lt;= <literal>j</literal> &lt;=
-                        <literal>ny-1</literal>となる<literal>i,j</literal>で定義されます.
-                    </para>
-                    <para>
-                        <literal>jactype</literal> が 4の場合,ヤコビアン関数は
-                        <literal>ml+mu+1 x ny</literal>
-                        (ただし,<literal>y</literal>の<literal>ny=dim</literal>,
-                        <literal>ydot=f(t,y)</literal>)の行列<literal>J</literal>
-                        を返す必要があります.
-                        <literal>J</literal>の1列目は<literal>mu</literal>個のゼロの後に
-                        <literal>df1/dy1</literal>, <literal>df2/dy1</literal>,
-                        <literal>df3/dy1</literal>, ...
-                        (<literal>1+ml</literal>個のゼロでないエントリ)が続きます.
-                        2列目は, <literal>mu-1</literal>個のゼロの後に
-                        <literal>df1/dx2</literal>,
-                        <literal>df2/dx2</literal>, などが続きます.
-                    </para>
-                </listitem>
+                </para></listitem>
+                <listitem><para><literal>maxords</literal> はスティッフの最大次数で, 最大5です.
+                </para></listitem>
+                <listitem><para><literal>ixpr</literal> は出力レベルで, 0 または 1です.
+                </para></listitem>
+                <listitem><para><literal>ml</literal>,<literal>mu</literal></para></listitem>
             </itemizedlist>
         </para>
     </refsection>
@@ -160,7 +125,7 @@ y = ode(0, 0, %pi, f);
 plot(y(1,:), y(2,:))
 clear %ODEOPTIONS
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             function ydot=f(t,y)
             ydot=y^2-y*sin(t)+cos(t)
             endfunction
@@ -168,7 +133,7 @@ clear %ODEOPTIONS
             y=ode(0,0,%pi,f);
             plot(y(1,:),y(2,:))
             clear %ODEOPTIONS
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>参照</title>

@@ -111,10 +111,9 @@ atanh(x.')
                 <revnumber>6.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>atanh(-1)</literal> теперь всегда <literal>-Inf</literal>, а
+                        <listitem><para><literal>atanh(-1)</literal> теперь всегда <literal>-Inf</literal>, а
                             <literal>atanh(1)</literal> всегда <literal>Inf</literal>.
-                        </listitem>
+                        </para></listitem>
                         <listitem><para>
                             Теперь для любого вещественного x&gt;1 imag(atanh(x)) &gt; 0.
                         </para></listitem>

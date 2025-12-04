@@ -59,11 +59,9 @@
         <para>This replication scheme can be generalized to any number of dimensions, as well to any type of uniform data. Let's for instance consider 2 attributes:
             <orderedlist>
                 <listitem><para>
-                    The first is a number, to be chosen from the vector say <literal>n= [ 3 7 ]</literal>
-                </para></listitem>
+                    The first is a number, to be chosen from the vector say <literal>n= [ 3 7 ]</literal></para></listitem>
                 <listitem><para>
-                    The second is a letter, to be chosen from the vector say <literal>c= ["a" "e" "i" "o" "u" "y"]</literal>
-                </para></listitem>
+                    The second is a letter, to be chosen from the vector say <literal>c= ["a" "e" "i" "o" "u" "y"]</literal></para></listitem>
             </orderedlist>
             Then we want to build the set of all {n,c} possible pairs. It will just be the 2D grid:
         </para>
@@ -100,7 +98,7 @@ Z = X - 3*X.*sin(X).*cos(Y-4) ;
 clf()
 plot3d(x,y,Z, flag=[color("green") 2 4], alpha=7, theta=60); show_window()
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
 x = linspace(-10,2,40);
 y = linspace(-5,5,40);
 
@@ -109,7 +107,7 @@ Z = X - 3*X.*sin(X).*cos(Y-4) ;
 
 clf()
 plot3d(x,y,Z, flag=[color("green") 2 4], alpha=7, theta=60); show_window()
-</scilab:image>
+]]></scilab:image>
         <para>
             <emphasis role="bold">Example #2:</emphasis>
         </para>
@@ -140,7 +138,7 @@ clf()
 plot3d(XF,YF,ZF, flag=[0 6 3], 66, 61,leg="X@Y@Z")
 xtitle("A 3d grid !"); show_window()
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
 nx = 10; ny = 6; nz = 4;
 x = linspace(0,2,nx);
 y = linspace(0,1,ny);
@@ -164,7 +162,7 @@ end
 
 plot3d(XF,YF,ZF, flag=[0 6 3], 66, 61, leg="X@Y@Z")
 xtitle("A 3d grid !");
-         </scilab:image>
+         ]]></scilab:image>
         <para>
             <emphasis role="bold">Example #3: Creates a table of digrams:</emphasis>
         </para>

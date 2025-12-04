@@ -44,8 +44,7 @@
 					deseja ajustar, <literal>h</literal> pode ser um vetor de
 					manipuladores, em tal caso, serão ajustados valores de propriedades
 					para todos os objetos identificados por h
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>tagsPath</term>
@@ -59,16 +58,14 @@
                     to target one of its children (as for an axes, a main uimenu item, a
                     block of legends,..), or <literal>"figuretag/entity1tag/entity2tag"</literal>,
                     etc. Wildcards can also be used for multi-paths search.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>prop, prop2, ...</term>
                 <listitem><para>
                     Escalares strings : nome que não diferencia maiúsculas de minúsculas das
                     propriedades a serem ajustadas.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>val, val2, ...</term>
@@ -76,22 +73,19 @@
                     value to assign to the property. Its type depends on the considered property.
                     If <varname>h</varname> and <varname>val</varname> are vectors or matrices
                     of same size, the multiple settings are done in an element-wise way.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>fig</term>
                 <listitem><para>
                     Handle of a graphical figure.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>axes</term>
                 <listitem><para>
                     Handle of an axes.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -135,8 +129,7 @@
                         <literal>set([gcf() gca()], "user_data", {"Text", 1})</literal> will do
                         <literal>gcf().user_data = {"Text", 1}, gca().user_data = {"Text", 1}</literal>,
                         not <literal>gcf().user_data = "Text", gca().user_data = 1</literal>.
-                    </warning>
-                </para></listitem>
+                    </warning></para></listitem>
             </itemizedlist>
         </para>
         <para>

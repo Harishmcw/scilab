@@ -55,12 +55,10 @@
                 <listitem><para>
                     OSからのエラーメッセージがScilabコンソールに表示されます
                 </para></listitem>
-                <listitem>
-                    <literal>unix_w</literal>が停止し、独自のエラーメッセージが表示されます。
-                </listitem>
-                <listitem>
-                    <varname>commands</varname>の残りの命令は無視されます。
-                </listitem>
+                <listitem><para><literal>unix_w</literal>が停止し、独自のエラーメッセージが表示されます。
+                </para></listitem>
+                <listitem><para><varname>commands</varname>の残りの命令は無視されます。
+                </para></listitem>
             </itemizedlist>
             <warning>
               誤った命令の前に処理された有効な命令の効果は、実際に残っている（例えば、ファイルを削除する）。

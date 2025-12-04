@@ -39,19 +39,15 @@
                             <varname>b</varname> peuvent être distincts mais compatibles pour la
                             concaténation.
                         </para></listitem>
-                        <listitem>
-                            <link linkend="table">table</link> et <link linkend="timeseries">timeseries</link>:  
+                        <listitem><para><link linkend="table">table</link> et <link linkend="timeseries">timeseries</link>:  
                             <varname>a</varname> et <varname>b</varname> doivent avoir les mêmes noms de variable. 
-                        </listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                        </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>orient</term>
                 Orientation du traitement :
-                <listitem>
-                    <itemizedlist>
+                <listitem><para><itemizedlist>
                         <listitem><para>
                             1 or "r": union des lignes de <varname>a</varname> et de
                             <varname>b</varname>.
@@ -62,8 +58,7 @@
                         </para></listitem>
                     </itemizedlist>
                     Cette option n'est pas supportée pour les types table et timeseries.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>v</term>
@@ -77,9 +72,7 @@
                         <listitem><para>
                             table ou timeseries
                         </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>ka</term>
@@ -87,8 +80,7 @@
                     vecteur ligne d'entiers : rangs dans <varname>a</varname> des
                     éléments/lignes/colonnes de <varname>v</varname> présents dans
                     <varname>a</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>kb</term>
@@ -96,8 +88,7 @@
                     vecteur ligne d'entiers : rangs dans <varname>b</varname> des
                     éléments/lignes/colonnes de <varname>v</varname> restants issus de
                     <varname>b</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

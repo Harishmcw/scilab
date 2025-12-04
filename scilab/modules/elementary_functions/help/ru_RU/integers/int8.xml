@@ -103,12 +103,10 @@
                 Значения элемнтов <varname>X</varname>, которые вне целевого интервала, заворачиваются
                 (не ограничиваются). Например:
                 <itemizedlist>
-                    <listitem>
-                        <literal>int8([127 128 129 130])  // = [127 -128 -127 -126]</literal>.
-                    </listitem>
-                    <listitem>
-                        <literal>uint8([254 255 256 257]) // = [254 255 0 1]</literal>.
-                    </listitem>
+                    <listitem><para><literal>int8([127 128 129 130])  // = [127 -128 -127 -126]</literal>.
+                    </para></listitem>
+                    <listitem><para><literal>uint8([254 255 256 257]) // = [254 255 0 1]</literal>.
+                    </para></listitem>
                 </itemizedlist>
             </para>
             <para>-%inf всегда преобразуется в нижний предел интервала (см. ниже).</para>

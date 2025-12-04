@@ -79,12 +79,10 @@
                         rational)
                     </para>
                     <itemizedlist>
-                        <listitem>
-                            <literal>sz = size(x)</literal> returns a <literal>1</literal>-by-<literal>ndims(x)</literal> vector. Each entry gives the corresponding dimension value.
-                        </listitem>
-                        <listitem>
-                            <literal>[n1, n2, ...] = size(x)</literal>, the function returns in each argument the corresponding dimension value.
-                        </listitem>
+                        <listitem><para><literal>sz = size(x)</literal> returns a <literal>1</literal>-by-<literal>ndims(x)</literal> vector. Each entry gives the corresponding dimension value.
+                        </para></listitem>
+                        <listitem><para><literal>[n1, n2, ...] = size(x)</literal>, the function returns in each argument the corresponding dimension value.
+                        </para></listitem>
                         <listitem><para>
                             The syntax <literal>n = size(x, sel)</literal>
                             may be used to specify what dimension to get:
@@ -107,10 +105,7 @@
                                     Set <literal>sel</literal> to <literal>'*'</literal> to get the product of
                                     the dimensions.
                                 </para></listitem>
-                            </itemizedlist>
-
-
-                        </para></listitem>
+                            </itemizedlist></para></listitem>
                     </itemizedlist>
                 </listitem>
             </varlistentry>

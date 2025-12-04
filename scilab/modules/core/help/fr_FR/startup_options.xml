@@ -664,29 +664,20 @@ echo $? ]]></screen>
                             Options pour l'utilisateur :
                             <itemizedlist>
                                 <listitem><para>
-                                    Ajoutées : <literal>--help</literal>, <literal>-quit</literal>
-                                </para></listitem>
+                                    Ajoutées : <literal>--help</literal>, <literal>-quit</literal></para></listitem>
                                 <listitem><para>
-                                    Supprimée : <literal>-mem</literal>
-                                </para></listitem>
-                            </itemizedlist>
-                        </para></listitem>
+                                    Supprimée : <literal>-mem</literal></para></listitem>
+                            </itemizedlist></para></listitem>
                         <listitem><para>
                             Options ajoutées pour les développeurs :
                             <itemizedlist>
-                                <listitem>
-                                    <literal>--parse-trace</literal>, <literal>--AST-trace</literal>,
-                                    <literal>--pretty-print</literal>
-                                </listitem>
-                                <listitem>
-                                    <literal>--AST-timed</literal>, <literal>--timed</literal>
-                                </listitem>
-                                <listitem>
-                                    <literal>--no-exec</literal>, <literal>--exec-verbose</literal>,
+                                <listitem><para><literal>--parse-trace</literal>, <literal>--AST-trace</literal>,
+                                    <literal>--pretty-print</literal></para></listitem>
+                                <listitem><para><literal>--AST-timed</literal>, <literal>--timed</literal></para></listitem>
+                                <listitem><para><literal>--no-exec</literal>, <literal>--exec-verbose</literal>,
                                     <literal>--timeout delay</literal>, <literal>--context-dump</literal>.
-                                </listitem>
-                            </itemizedlist>
-                        </para></listitem>
+                                </para></listitem>
+                            </itemizedlist></para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

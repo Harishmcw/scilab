@@ -49,8 +49,7 @@
             </varlistentry>
             <varlistentry>
                 <term>U</term>
-                <listitem>
-                    <itemizedlist>
+                <listitem><para><itemizedlist>
                         <listitem>
                             <para>
                               If <varname>orient</varname> is not used: Vector of extracted
@@ -65,10 +64,8 @@
                           <varname>M</varname> rows or columns, sorted in lexicographic ascending order.
                         </para></listitem>
                     </itemizedlist>
-                    <para/>
                     If <varname>M</varname> is sparse, then <varname>U</varname> is always sparse.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>km</term>
@@ -76,11 +73,9 @@
                     Vector of indices of first encountered occurrences, such that
                     <literal>U = M(km)</literal> or <literal>U = M(km,:)</literal>
                     or <literal>U = M(:,km)</literal>.
-                    <para/>
                     <varname>km</varname> is a row if <varname>M</varname> is a row or if
                     <literal>orient="c"</literal> is used. Otherwise it's a column.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>ku</term>
@@ -88,21 +83,15 @@
                     Array of indices in U, such that, according to the <varname>orient</varname> option
                     <itemizedlist>
                         <listitem><para>
-                            "*": <varname>ku</varname> is of size size(M), and <literal>U(ku) = M</literal>
-                        </para></listitem>
+                            "*": <varname>ku</varname> is of size size(M), and <literal>U(ku) = M</literal></para></listitem>
                         <listitem><para>
-                            "r": <varname>ku</varname> is of size [size(M,1), 1], and <literal>U(ku,:) = M</literal>
-                        </para></listitem>
+                            "r": <varname>ku</varname> is of size [size(M,1), 1], and <literal>U(ku,:) = M</literal></para></listitem>
                         <listitem><para>
-                            "c": <varname>ku</varname> is of size [1, size(M,2)], and <literal>U(:,ku) = M</literal>
-                        </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                    <warning>
+                            "c": <varname>ku</varname> is of size [1, size(M,2)], and <literal>U(:,ku) = M</literal></para></listitem>
+                    </itemizedlist><warning>
                         <varname>ku</varname> is dense, even when <varname>M</varname> is sparse and the
                         overall "*" mode is used.
-                    </warning>
-                </para></listitem>
+                    </warning></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>nb</term>

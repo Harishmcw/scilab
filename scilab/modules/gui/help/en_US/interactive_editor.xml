@@ -25,109 +25,32 @@
             </inlinemediaobject>
         </para>
         <itemizedlist>
-            <listitem><para><para>
-                    Graphic entity selection
-                </para>
+            <listitem><para>
                 The user can select curves, surfaces and legends on the plot window.
-                <para>
-                    To select an entity, you need just click on it.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_selected.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
-            <listitem><para><para>
-                    Copy, Cut, Paste
-                </para>
+                </para></listitem>
+            <listitem><para>
                 Selected entities can be copied/cutted and be pasted to others figures (except legends).
-                <para>
-                    To copy/cut an entity: select it, right click copy/cut.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_paste.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Copy axes style
-                </para>
+            <listitem><para>
                 The axes properties can be copied and pasted to ease formatting between figures.
-                <para>
-                    To copy the axes style: right click in the figure and "copy style".
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy_style.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_paste_style.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Copy to clipboard
-                </para>
+            <listitem><para>
                 The figure can be copied to the system clipboard, and pasted to others programs (like Word).
-                <para>
-                    To copy the figure to the clipboard: right click, copy to clipboard
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy_clipboard.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Delete
-                </para>
+            <listitem><para>
                 Deletes the selected entity.
-                <para>
-                    To delete an entity: select it, right click, delete
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_delete.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_deleted.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Hide, Unhide
-                </para>
+            <listitem><para>
                 Enables the user to hide the selected entity and unhide all hidden entities.
-                <para>
-                    To hide an entity: select it, right click, hide.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_hide.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_hidden.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Undo / Redo
-                </para>
+            <listitem><para>
                 Almost any action done with the editor can be undone/ redone.
-                <para>
-                    To undo/redo an action, right click, "undo"/redo.
-                </para>
-            </para></listitem>
+                </para></listitem>
 
             <listitem><para>
                     Labels
@@ -161,26 +84,11 @@
                 </inlinemediaobject>
             </listitem>
 
-            <listitem><para><para>
-                    Clear
-                </para>
+            <listitem><para>
                 Clears the figure.
-                <para>
-                    Clear action isn't added to the undo/redo history.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_clear.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_clean.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </para></listitem>
+                </para></listitem>
 
-            <listitem><para><para>
-                    Open GED
-                </para>
+            <listitem><para>
                 With a simply right click the user can open the ged with the properties from the selected/right clicked entity.
             </para></listitem>
 

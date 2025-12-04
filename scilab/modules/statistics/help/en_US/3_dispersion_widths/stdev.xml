@@ -98,9 +98,8 @@
                     If <varname>m</varname> is a scalar, then it is expanded to match the size of
                     <code>mean(x)</code> along the <literal>n</literal>-th dimension.
                 </para></listitem>
-                <listitem>
-                    <literal>stdev()</literal> can be overloaded.
-                </listitem>
+                <listitem><para><literal>stdev()</literal> can be overloaded.
+                </para></listitem>
             </itemizedlist>
         </note>
     </refsection>

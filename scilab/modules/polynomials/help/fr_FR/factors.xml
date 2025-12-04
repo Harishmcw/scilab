@@ -35,36 +35,31 @@
                 <term>pol  </term>
                 <listitem><para>
                     polynôme réel.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rat  </term>
                 <listitem><para>
                     fraction rationnelle (<literal>rat=pol1/pol2</literal>).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>lnum, lden  </term>
                 <listitem><para>
                     listes de polynômes (de degrés 1 ou 2).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>gain  </term>
                 <listitem><para>
                     nombre réel.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>flag  </term>
                 <listitem><para>
                     chaîne de caractères, <literal>'c'</literal> ou <literal>'d'</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

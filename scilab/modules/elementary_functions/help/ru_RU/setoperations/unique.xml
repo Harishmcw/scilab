@@ -92,24 +92,17 @@
                 <term>ku</term>
                 <listitem><para>
                     Массив индексов в <varname>U</varname>, таких что в соответствии с опцией
-                    <varname>orient</varname>
-                    <itemizedlist>
+                    <varname>orient</varname><itemizedlist>
                         <listitem><para>
-                          "*": <varname>ku</varname> имеет размер <literal>size(M)</literal>, и <literal>U(ku) = M</literal>
-                        </para></listitem>
+                          "*": <varname>ku</varname> имеет размер <literal>size(M)</literal>, и <literal>U(ku) = M</literal></para></listitem>
                         <listitem><para>
-                            "r": <varname>ku</varname> имеет размер <literal>[size(M,1), 1]</literal>, и <literal>U(ku,:) = M</literal>
-                        </para></listitem>
+                            "r": <varname>ku</varname> имеет размер <literal>[size(M,1), 1]</literal>, и <literal>U(ku,:) = M</literal></para></listitem>
                         <listitem><para>
-                            "c": <varname>ku</varname> имеет размер <literal>[1, size(M,2)]</literal>, и <literal>U(:,ku) = M</literal>
-                        </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                    <warning>
+                            "c": <varname>ku</varname> имеет размер <literal>[1, size(M,2)]</literal>, и <literal>U(:,ku) = M</literal></para></listitem>
+                    </itemizedlist><warning>
                         <varname>ku</varname> является плотной, даже когда <varname>M</varname>
                         является разрежённой и используется всеобщий режим "*".
-                    </warning>
-                </para></listitem>
+                    </warning></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>nb</term>

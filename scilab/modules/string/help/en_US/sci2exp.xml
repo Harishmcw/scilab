@@ -39,16 +39,14 @@
                     <itemizedlist>
                         <listitem><para>booleans</para></listitem>
                         <listitem><para>
-                            encoded integers of any <link linkend="inttype">inttype</link>
-                        </para></listitem>
+                            encoded integers of any <link linkend="inttype">inttype</link></para></listitem>
                         <listitem><para>real or complex numbers</para></listitem>
                         <listitem><para>sparse matrices</para></listitem>
                         <listitem><para>polynomials</para></listitem>
                         <listitem><para>strings, that may include some NewLine (ascii(10)) sequences</para></listitem>
                         <listitem><para>a structures array or cells array with any number of dimensions</para></listitem>
                         <listitem><para>a simple list whose components types are supported by
-                            <literal>sci2exp</literal>
-                        </para></listitem>
+                            <literal>sci2exp</literal></para></listitem>
                         <listitem><para>a typed list tlist() and mlist()</para></listitem>
                         <listitem><para>a single graphic handle (only of figure or uicontrol).</para></listitem>
                     </itemizedlist>

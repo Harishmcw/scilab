@@ -36,8 +36,7 @@
                     Массив логических (плотных или разреженных), закодированных целых чисел,
                     действительных или комплексных чисел (плотных или разреженных),
                     полиномов или рациональных чисел.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>orientation</term>
@@ -46,31 +45,24 @@
                     <itemizedlist>
                         <listitem><para>
                             строкой с возможными значениями <literal>"*"</literal> ("естественное"),
-                            <literal>"r"</literal>, <literal>"c"</literal> или  <literal>"m"</literal>
-                            <para/>
-                        </para></listitem>
+                            <literal>"r"</literal>, <literal>"c"</literal> или  <literal>"m"</literal></para></listitem>
                         <listitem><para>
                             или целым положительным числом
-                            <para/>
-                        </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                            </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>outtype</term>
                 <listitem><para>
                     строка с возможными значениями <literal>"native"</literal> ("естественное")
                     или <literal>"double"</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
                 <listitem><para>
                     скаляр или массив
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

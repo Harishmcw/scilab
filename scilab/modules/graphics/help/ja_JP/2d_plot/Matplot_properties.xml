@@ -276,11 +276,11 @@ nbcolors = size(gcf().color_map, 1);
 e = Matplot(1:nbcolors)
 e.data = e.data($:-1:1) // 逆順
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             nbcolors = size(gcf().color_map, 1);
             h = Matplot(1:nbcolors)
             h.data = h.data($:-1:1);
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>参照</title>

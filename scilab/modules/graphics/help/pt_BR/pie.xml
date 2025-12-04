@@ -52,12 +52,10 @@
                     <para>This optional output contains a handle to a <literal>Compound</literal> entity whose children
                       are:
                       <itemizedlist>
-                        <listitem>
-                        <literal>h.children(1)</literal>: A <literal>Compound</literal> whose children are the labels of the slices (Text entities)
-                        </listitem>
-                        <listitem>
-                        <literal>h.children(2)</literal>: A <literal>Compound</literal> whose children are the slices (Polyline entities)
-                        </listitem>
+                        <listitem><para><literal>h.children(1)</literal>: A <literal>Compound</literal> whose children are the labels of the slices (Text entities)
+                        </para></listitem>
+                        <listitem><para><literal>h.children(2)</literal>: A <literal>Compound</literal> whose children are the slices (Polyline entities)
+                        </para></listitem>
                       </itemizedlist>
                       Use <literal>h</literal> to modify properties
                       of a specific or all Text or Polyline entites after they are created. For a list of

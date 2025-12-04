@@ -61,10 +61,9 @@
                     A mensagem de erro do interpretador do sistema operacional é exibida no console
                     do Scilab
                 </para></listitem>
-                <listitem>
-                    <literal>unix_w</literal> para e exibe sua própria mensagem de erro no console
+                <listitem><para><literal>unix_w</literal> para e exibe sua própria mensagem de erro no console
                     do Scilab.
-                </listitem>
+                </para></listitem>
                 <listitem><para>
                     As instruções restantes nos <varname>commands</varname> são então ignoradas.
                 </para></listitem>

@@ -37,30 +37,26 @@
                 <term>A, B</term>
                 <listitem><para>
                     Matrizes quadradas de números reais ou complexos, de mesmos tamanhos.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>evals</term>
                 <listitem><para>
                     Vetor de reais ou complexos : os autovalores.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>diagevals</term>
                 <listitem><para>
                     Matriz diagonal de reais ou complexos : autovalores ao longo da diagonal.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>R</term>
                 <listitem><para>
                     Matriz quadrada de reais ou complexos invertível : autovetores
                     direitos da matriz.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>alpha, beta</term>
@@ -70,24 +66,21 @@
                     alpha./beta fornece os autovalores usuais.
                     <varname>alpha</varname> são valores reais ou complexos.
                     <varname>beta</varname> são valores reais.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Q</term>
                 <listitem><para>
                     Matriz quadrada de reais ou complexos invertível : autovetores
                     esquerdos do feixe de matriz.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Z</term>
                 <listitem><para>
                     Matriz quadrada de reais ou complexos invertível : autovetores
                     direitos do feixe de matriz.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

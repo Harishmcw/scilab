@@ -32,8 +32,7 @@
                 <listitem><para>
                     строки: имена полей структуры с учётом регистра. Разрешены
                     расширенные не-ascii UTF-символы.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>value1, value2, ...</term>
@@ -44,16 +43,14 @@
                     любого cell-скаляра cell-контейнер удаляется и его содержимое
                     рассматривается и присваивается полю как единое целое. Обработка
                     cell-массивов описана ниже.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>st</term>
                 <listitem><para>
                     скалярная структура или массив структур, если хотя бы одно
                     значение является нескалярным cell-массивом.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

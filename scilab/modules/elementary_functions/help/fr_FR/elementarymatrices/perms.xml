@@ -84,10 +84,9 @@
                     l'algorithme sans "unique" est automatiquement utilisé pour effectuer
                     les calculs plus rapidement.
                 </para></listitem>
-                <listitem>
-                    <varname>x</varname> est préalablement trié en ordre croissant, et
+                <listitem><para><varname>x</varname> est préalablement trié en ordre croissant, et
                     <varname>y</varname> est construite en ordre lexicographique croissant.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
             Sinon : l'ordre initial des éléments de <varname>x</varname> est conservé, et l'ordre
             des permutations dans <varname>y</varname> en tient compte. Ainsi <varname>x</varname>

@@ -114,17 +114,15 @@
                     <variablelist>
                         <varlistentry>
                             <term>"index"</term>
-                            <listitem>
-                                  <varname>data</varname> are colors indices in the colormap.
-                            </listitem>
+                            <listitem><para><varname>data</varname> are colors indices in the colormap.
+                            </para></listitem>
                         </varlistentry>
                         <varlistentry>
                             <term>"gray"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int8 or uint8 provides Gray level color (R-G-B=GRAY-GRAY-GRAY).
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int8 or uint8 provides Gray level color (R-G-B=GRAY-GRAY-GRAY).
+                                    </para></listitem>
                                     <listitem><para>
                                         Otherwise, <varname>data</varname> is considered as RGB levels and converted into gray colors (0.299*R+0.587*G+0.114*B).
                                     </para></listitem>
@@ -136,21 +134,16 @@
                             <term>"rgb"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as an hypermatrix of int8 or uint8 provides the RGB components ;
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> as an hypermatrix of doubles provides normalized RGB components (values between 0 and 1) ;
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int8 or uint8 with a number of rows multiple of 3 provides the RGB components ;
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int32 provides RGB colors ;
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of uint32 provides RGBA colors where the alpha channel will be set to 0xFF.
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as an hypermatrix of int8 or uint8 provides the RGB components ;
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> as an hypermatrix of doubles provides normalized RGB components (values between 0 and 1) ;
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int8 or uint8 with a number of rows multiple of 3 provides the RGB components ;
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int32 provides RGB colors ;
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of uint32 provides RGBA colors where the alpha channel will be set to 0xFF.
+                                    </para></listitem>
                                 </itemizedlist>
                             </listitem>
                         </varlistentry>
@@ -158,18 +151,14 @@
                             <term>"rgba"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as an hypermatrix of int8 or uint8 provides the RGBA components ;
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> as an hypermatrix of doubles provides normalized RGBA components (values between 0 and 1) ;
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int8 or uint8 with a number of rows multiple of 4 provides the RGBA components ;
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int32 or uint32 provides RGBA colors.
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as an hypermatrix of int8 or uint8 provides the RGBA components ;
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> as an hypermatrix of doubles provides normalized RGBA components (values between 0 and 1) ;
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int8 or uint8 with a number of rows multiple of 4 provides the RGBA components ;
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int32 or uint32 provides RGBA colors.
+                                    </para></listitem>
                                 </itemizedlist>
                             </listitem>
                         </varlistentry>
@@ -177,18 +166,14 @@
                             <term>"argb"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as an hypermatrix of int8 or uint8 provides the ARGB components ;
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> as an hypermatrix of doubles provides normalized ARGB components (values between 0 and 1) ;
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int8 or uint8 with a number of rows multiple of 4 provides the ARGB components ;
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int32 or uint32 provides ARGB colors.
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as an hypermatrix of int8 or uint8 provides the ARGB components ;
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> as an hypermatrix of doubles provides normalized ARGB components (values between 0 and 1) ;
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int8 or uint8 with a number of rows multiple of 4 provides the ARGB components ;
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int32 or uint32 provides ARGB colors.
+                                    </para></listitem>
                                 </itemizedlist>
                             </listitem>
                         </varlistentry>
@@ -196,12 +181,10 @@
                             <term>"red"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int8 or uint8 provides Red level color (R-G-B=RED-00-00).
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> of another type is considered as RGB intensities. They are then converted into red levels (a mask is applied to keep the Red component).
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int8 or uint8 provides Red level color (R-G-B=RED-00-00).
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> of another type is considered as RGB intensities. They are then converted into red levels (a mask is applied to keep the Red component).
+                                    </para></listitem>
                                 </itemizedlist>
                             </listitem>
                         </varlistentry>
@@ -209,12 +192,10 @@
                             <term>"green"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int8 or uint8 provides Green level color (R-G-B=00-GREEN-00).
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> of another type is considered as RGB intensities. They are then converted into green levels (a mask is applied to keep the Green component).
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int8 or uint8 provides Green level color (R-G-B=00-GREEN-00).
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> of another type is considered as RGB intensities. They are then converted into green levels (a mask is applied to keep the Green component).
+                                    </para></listitem>
                                 </itemizedlist>
                             </listitem>
                         </varlistentry>
@@ -222,12 +203,10 @@
                             <term>"blue"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int8 or uint8 provides Blue level color (R-G-B=00-00-BLUE) ;
-                                    </listitem>
-                                    <listitem>
-                                        <varname>data</varname> of another type is considered as RGB intensities. They are then converted into blue levels (a mask is applied to keep the Blue component).
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int8 or uint8 provides Blue level color (R-G-B=00-00-BLUE) ;
+                                    </para></listitem>
+                                    <listitem><para><varname>data</varname> of another type is considered as RGB intensities. They are then converted into blue levels (a mask is applied to keep the Blue component).
+                                    </para></listitem>
                                 </itemizedlist>
                             </listitem>
                         </varlistentry>
@@ -235,9 +214,8 @@
                             <term>"rgb332"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int8 or uint8 provides RGB colors where R component is wrote on 3 bits, G component on 3 bits and B component on 2 bits.
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int8 or uint8 provides RGB colors where R component is wrote on 3 bits, G component on 3 bits and B component on 2 bits.
+                                    </para></listitem>
                                     <listitem><para>
                                         For other <varname>data</varname> types, RGB (8-8-8) data are converted into RGB (3-3-2).
                                     </para></listitem>
@@ -248,9 +226,8 @@
                             <term>"rgb444"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int16 or uint16 provides RGB colors where each components is wrote on 4 bits.
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int16 or uint16 provides RGB colors where each components is wrote on 4 bits.
+                                    </para></listitem>
                                     <listitem><para>
                                         For other <varname>data</varname> types, RGB (8-8-8) data are converted into RGB (4-4-4).
                                     </para></listitem>
@@ -261,9 +238,8 @@
                             <term>"rgb555"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int16 or uint16 provides RGB colors where each components is wrote on 5 bits.
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int16 or uint16 provides RGB colors where each components is wrote on 5 bits.
+                                    </para></listitem>
                                     <listitem><para>
                                         For other <varname>data</varname> types, RGB (8-8-8) data are converted into RGB (5-5-5).
                                     </para></listitem>
@@ -274,9 +250,8 @@
                             <term>"rgb4444"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int16 or uint16 provides RGBA colors where each components is wrote on 4 bits.
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int16 or uint16 provides RGBA colors where each components is wrote on 4 bits.
+                                    </para></listitem>
                                     <listitem><para>
                                         For other <varname>data</varname> types, RGBA (8-8-8-8) data are converted into RGBA (4-4-4-4).
                                     </para></listitem>
@@ -287,9 +262,8 @@
                             <term>"rgb5551"</term>
                             <listitem>
                                 <itemizedlist>
-                                    <listitem>
-                                        <varname>data</varname> as a matrix of int16 or uint16 provides RGBA colors where each non-alpha components is wrote on 5 bits and the alpha component on 1 bit.
-                                    </listitem>
+                                    <listitem><para><varname>data</varname> as a matrix of int16 or uint16 provides RGBA colors where each non-alpha components is wrote on 5 bits and the alpha component on 1 bit.
+                                    </para></listitem>
                                     <listitem><para>
                                         For other <varname>data</varname> types, RGBA (8-8-8-8) data are converted into RGBA (5-5-5-1).
                                     </para></listitem>
@@ -307,20 +281,17 @@
                         its parent <literal>Axes</literal> box. Possible values are:
                     </para>
                     <itemizedlist>
-                        <listitem>
-                                <literal>"off"</literal>: The Matplot patch is not clipped.
+                        <listitem><para><literal>"off"</literal>: The Matplot patch is not clipped.
                                 Setting <literal>.clip_state = "off"</literal>
                                 automatically resets <literal>.clip_box = []</literal>.
-                        </listitem>
-                        <listitem>
-                                <literal>"clipgrf"</literal>: The Matplot patch is clipped outside
+                        </para></listitem>
+                        <listitem><para><literal>"clipgrf"</literal>: The Matplot patch is clipped outside
                               its parent axes. Setting <literal>.clip_state = "clipgrf"</literal>
                               automatically resets <literal>.clip_box = []</literal>.
-                        </listitem>
-                        <listitem>
-                                <literal>"on"</literal>: The Matplot patch is clipped outside the
+                        </para></listitem>
+                        <listitem><para><literal>"on"</literal>: The Matplot patch is clipped outside the
                                 rectangle defined by the <varname>clip_box</varname> property.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </listitem>
             </varlistentry>
@@ -363,11 +334,11 @@ nbcolors = size(gcf().color_map, 1);
 h = Matplot(1:nbcolors)
 h.data = h.data($:-1:1) // reverse order
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             nbcolors = size(gcf().color_map, 1);
             h = Matplot(1:nbcolors)
             h.data = h.data($:-1:1);
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

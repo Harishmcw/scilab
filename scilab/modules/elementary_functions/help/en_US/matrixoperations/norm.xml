@@ -37,24 +37,9 @@
             </varlistentry>
             <varlistentry>
                 <term>normType</term>
-                <listitem>
-                    <para>
-                        <itemizedlist>
-                            <listitem><para>
-                                For a matrix <literal>x</literal>: a number among
-                                <literal>1, 2, %inf, -%inf</literal>, or a word among
-                                <literal>"inf"</literal> (or <literal>"i"</literal>) or
-                                <literal>"fro"</literal> (or <literal>"f"</literal>).
-                            </para></listitem>
-                            <listitem><para>
-                                For a vector <literal>x</literal>: any number or <literal>%inf</literal>,
-                                <literal>-%inf</literal>; or a word <literal>"inf"</literal>
-                                (<literal>"i"</literal>), <literal>"fro"</literal> (<literal>"f"</literal>).
-                            </para></listitem>
-                        </itemizedlist>
-                    </para>
+                <listitem><para>
                     Default value = 2.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>

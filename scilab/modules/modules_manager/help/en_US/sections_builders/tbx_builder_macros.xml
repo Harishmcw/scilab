@@ -73,8 +73,7 @@
                     All these <literal>*.bin</literal> are then bundled into a library of macros recorded
                     in the file <literal>toolbox_path/macros/lib</literal>.
                   </para></listitem>
-              </itemizedlist>
-              </para></listitem>
+              </itemizedlist></para></listitem>
               <listitem><para>
                  Otherwise, <function>tbx_builder_macros</function> exits silently.
               </para></listitem>

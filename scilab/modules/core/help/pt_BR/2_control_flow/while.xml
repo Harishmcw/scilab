@@ -149,10 +149,9 @@ e,k
                       <listitem><para>
                         The <literal>[,else instructions]</literal> syntax is no longer supported.
                       </para></listitem>
-                      <listitem>
-                        <literal>while</literal> is now protected:
+                      <listitem><para><literal>while</literal> is now protected:
                         Assignments like <literal>while=1</literal> are no longer possible.
-                      </listitem>
+                      </para></listitem>
                   </itemizedlist>
                 </revremark>
             </revision>

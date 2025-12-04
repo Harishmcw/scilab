@@ -87,12 +87,10 @@
             If <varname>X</varname> is sparse-encoded, then
             <itemizedlist>
                 <listitem><para>it is reencoded in full format before being processed.</para></listitem>
-                <listitem>
-                    <varname>gm</varname> is always full-encoded.
-                </listitem>
-                <listitem>
-                    <varname>GM</varname> is sparse-encoded as well.
-                </listitem>
+                <listitem><para><varname>gm</varname> is always full-encoded.
+                </para></listitem>
+                <listitem><para><varname>GM</varname> is sparse-encoded as well.
+                </para></listitem>
             </itemizedlist>
         </note>
     </refsection>

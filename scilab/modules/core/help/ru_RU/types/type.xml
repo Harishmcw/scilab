@@ -66,15 +66,13 @@
             </varlistentry>
             <varlistentry>
                 <term>5</term>
-                <listitem>
-                    <link linkend="sparse">разрежённая</link> матрица.
-                </listitem>
+                <listitem><para><link linkend="sparse">разрежённая</link> матрица.
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>6</term>
-                <listitem>
-                    <link linkend="sparse">разрежённая</link> матрица логических значений.
-                </listitem>
+                <listitem><para><link linkend="sparse">разрежённая</link> матрица логических значений.
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>7</term>
@@ -110,9 +108,8 @@
             </varlistentry>
             <varlistentry>
                 <term>14</term>
-                <listitem>
-                    <link linkend="library">библиотека</link> функций.
-                </listitem>
+                <listitem><para><link linkend="library">библиотека</link> функций.
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>15</term>

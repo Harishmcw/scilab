@@ -72,15 +72,7 @@
                 <listitem><para>
                     a vector of positive numbers with integer values, or a
                     vector of positive integers.  See the Description part for details.
-                    <para>
-                        Each element must be a divisor
-                        of the total number of elements of <literal>A</literal>.
-                    </para>
-                    <para>
-                        The product of the elements must be less than the total
-                        number of elements of <literal>A</literal>.
-                    </para>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>incr</term>
@@ -88,19 +80,7 @@
                     a vector of positive numbers with integer values, or a
                     vector of positive integers.  See the Description part for
                     details.
-                    <para>
-                        <literal>incr</literal> must have the same number of
-                        elements than <literal>dims</literal>.
-                    </para>
-                    <para>
-                        Each element must be a divisor of the total number of
-                        elements of <literal>A</literal>.
-                    </para>
-                    <para>
-                        The <literal>incr</literal> elements must be in strictly
-                        increasing order.
-                    </para>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>option</term>

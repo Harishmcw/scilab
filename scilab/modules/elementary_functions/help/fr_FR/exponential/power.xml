@@ -33,16 +33,14 @@
                 <listitem><para>
                     scalaire, vecteur, ou matrice de nombres entiers encodés, de nombres
                     ou polynômes ou fractions rationnelles à coefficients réels ou complexes.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>b  </term>
                 <listitem><para>
                     scalaire, vecteur, ou matrice d'entiers encodés, de nombres décimaux,
                     ou de nombres complexes.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
         <para>

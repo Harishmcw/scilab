@@ -33,19 +33,13 @@
                 <term>modules</term>
                 <listitem><para>
                     実数ベクトル: モジュール (単位: dB). Default values:
-                    <para/>
-                    <literal>[-30:-10:Modmin -20 -15 -12 -9 -6 -3 -2 -1 -.5 -0.2 -0.1 0 0.1 0.2 0.5 1 2 3 6 12]</literal>
-                    <para/>
-                </para></listitem>
+                    <literal>[-30:-10:Modmin -20 -15 -12 -9 -6 -3 -2 -1 -.5 -0.2 -0.1 0 0.1 0.2 0.5 1 2 3 6 12]</literal></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>args</term>
                 <listitem><para>
                     r実数ベクトル: 位相 (単位: 度). Default values:
-                    <para/>
-                    <literal>-[1 2 5 10 20 30 50 70 90 120 140 160 180]°</literal>
-                    <para/>
-                </para></listitem>
+                    <literal>-[1 2 5 10 20 30 50 70 90 120 140 160 180]°</literal></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>colors</term>
@@ -67,9 +61,7 @@
                         <listitem><para>
                             A 1x3 or 2x3 matrix of [r g b] intensities with 0 &lt;= r,g,b &lt;= 1.
                         </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>sh</term>
@@ -77,21 +69,18 @@
                     <para>
                         Structure with 3 fields:
                         <itemizedlist>
-                            <listitem>
-                                <literal>.phaseLines</literal>: vector of handles of isophase lines.
+                            <listitem><para><literal>.phaseLines</literal>: vector of handles of isophase lines.
                                 <literal>.phaseLines(i)</literal> is the line for
                                 <literal>args(i)</literal>.
-                            </listitem>
-                            <listitem>
-                                <literal>.gainLines</literal>: vector of handles of isogain lines.
+                            </para></listitem>
+                            <listitem><para><literal>.gainLines</literal>: vector of handles of isogain lines.
                                 <literal>.gainLines(i)</literal> is the line for
                                 <literal>modules(i)</literal>.
-                            </listitem>
-                            <listitem>
-                                <literal>.gainLabels</literal>: vector of handles of isogain labels.
+                            </para></listitem>
+                            <listitem><para><literal>.gainLabels</literal>: vector of handles of isogain labels.
                                 <literal>.gainLabels(i)</literal> is the label for
                                 <literal>modules(i)</literal>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -121,7 +110,7 @@
     nicholschart(mod, -[1 20 40 80 160 180],["khaki" "paleturquoise"]);
     ]]></programlisting>
         <para>
-            <scilab:image localized="true">
+            <scilab:image localized="true"><![CDATA[
                 clf()
                 subplot(1,2,1)
                 nicholschart()
@@ -129,7 +118,7 @@
                 mod = [-35:5:-10 -6 -3 -1 -0.2 1 2 3 6];
                 nicholschart(mod, -[1 20 40 80 160 180],["khaki" "paleturquoise"]);
                 gcf().axes_size = [700 350];
-            </scilab:image>
+            ]]></scilab:image>
         </para>
         <programlisting role="example"><![CDATA[
     //ニコルス線図のグリッドを付けたブラック図
@@ -153,7 +142,7 @@
     h.gainLabels.font_foreground = color("orange");
     ]]></programlisting>
         <para>
-            <scilab:image localized="true">
+            <scilab:image localized="true"><![CDATA[
                 //Black diagram with Nichols chart as a grid
                 s = poly(0,'s');
                 Plant = syslin('c',16000/((s+1)*(s+10)*(s+100)));
@@ -169,7 +158,7 @@
                 h.phaseFrame.foreground = color("wheat");
                 h.gainFrame.foreground = color("wheat");
                 h.gainLabels.font_foreground = color("orange");
-            </scilab:image>
+            ]]></scilab:image>
         </para>
     </refsection>
     <refsection role="see also">

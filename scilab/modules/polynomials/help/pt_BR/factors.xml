@@ -35,36 +35,31 @@
                 <term>pol</term>
                 <listitem><para>
                     polinômio real
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rat</term>
                 <listitem><para>
                     razão de polinômios reais (<literal>rat=pol1/pol2</literal>).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>lnum, lden</term>
                 <listitem><para>
                     listas de polinômios (de graus 1 ou 2).
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>gain</term>
                 <listitem><para>
                     número real
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>flag</term>
                 <listitem><para>
                     string <literal>'c'</literal> ou <literal>'d'</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

@@ -41,9 +41,7 @@
                     быть отсортированы.
                     <note>
                         Разрешена перегрузка необрабатываемых типов.
-                    </note>
-                    <para/>
-                </para></listitem>
+                    </note></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>method</term>
@@ -85,9 +83,7 @@
                                 (не для гиперматриц).
                             </td>
                         </tr>
-                    </informaltable>
-                    <para/>
-                </para></listitem>
+                    </informaltable></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>direction</term>
@@ -95,8 +91,7 @@
                     направление сортировки:
                     "d": в порядке уменьшения (по умолчанию);
                     "i": в порядке увеличения.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>directions</term>
@@ -105,8 +100,7 @@
                     элементов имеет <varname>rankFuncs</varname>.
                     <literal>directions(k)</literal> используется для
                     <varname>rankFuncs(k)</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rankFuncs</term>
@@ -124,51 +118,21 @@
                         <listitem><para>
                             список <literal>list(fun, param1, param2,..)</literal>, в котором
                             <itemizedlist>
-                                <listitem>
-                                    <literal>fun</literal> - это идентификатор функции Scilab или
+                                <listitem><para><literal>fun</literal> - это идентификатор функции Scilab или
                                     встроенной функции.
-                                </listitem>
-                                <listitem>
-                                    <literal>param1, param2,..</literal> - это параметры.
-                                </listitem>
+                                </para></listitem>
+                                <listitem><para><literal>param1, param2,..</literal> - это параметры.
+                                </para></listitem>
                             </itemizedlist>
                             так что будет вызываться <literal>fun(A, param1, param2, ..)</literal>.
                         </para></listitem>
-                    </itemizedlist>
-                    <para>
-                        Функции <literal>fun</literal> должны удовлетворять следующим условиям:
-                        <itemizedlist>
-                            <listitem><para>
-                                должны поддерживаться <literal>R=fun(A)</literal> или
-                                <literal>R=fun(A, param1, param2,..)</literal>.
-                            </para></listitem>
-                            <listitem>
-                                <literal>fun</literal> должна работать поэлементно, то есть:
-                                <literal>size(R)==size(A)</literal> и <literal>R(k)</literal>
-                                по сути равно <literal>A(k)</literal>
-                            </listitem>
-                            <listitem>
-                                <literal>R</literal> должен быть простым сортируемым типом:
-                                логические значения, целые числа, вещественные значения, строковое значение.
-                            </listitem>
-                        </itemizedlist>
-                    </para>
-                    <para>
-                        <note>
-                            Если <literal>A</literal> содержит комплексные числа, то можно
-                            определить обычные функции <literal>real, imag, abs, atan</literal>.
-                            Тогда <literal>atan(imag(A),real(A))</literal> будет вызываться
-                            вместо <literal>atan(A)</literal>.
-                        </note>
-                    </para>
-                </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>B</term>
                 <listitem><para>
                     Сортированный массив того же типа, кодирования и размера, что и <literal>A</literal>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>k</term>
@@ -215,9 +179,7 @@
                             такая, что <literal>B = A(:,k)</literal>.
                         </td>
                     </tr>
-                    </table>
-                    <para/>
-                </para></listitem>
+                    </table></para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -312,24 +274,15 @@
                 <emphasis role="bold">Применимые примеры</emphasis> (смотрите также раздел
                 Примеры):
                 <orderedlist>
-                    <listitem>
-                        <emphasis>Сортировка матрицы <literal>C</literal> комплексных чисел,
+                    <listitem><para><emphasis>Сортировка матрицы <literal>C</literal> комплексных чисел,
                             сначала в порядке увеличения модуля, затем в порядке увеличения
                             фазы</emphasis>:
-                        <para/>
-                        <literal>gsort(C, "g", ["i" "i"], list(abs, atan))</literal>
-                        <para/>
-                    </listitem>
-                    <listitem>
-                        <emphasis>Сортировка столбцов матрицы <literal>T</literal> строковых значений,
+                        <literal>gsort(C, "g", ["i" "i"], list(abs, atan))</literal></para></listitem>
+                    <listitem><para><emphasis>Сортировка столбцов матрицы <literal>T</literal> строковых значений,
                         сначала в порядке увеличения длины, затем в обратном алфавитном
                         порядке</emphasis>:
-                        <para/>
-                        <literal>gsort(T, "c", ["i" "d"], list(length, :))</literal>
-                        <para/>
-                    </listitem>
-                    <listitem>
-                        <emphasis>Сортировка матрицы <literal>P</literal> полиномов,
+                        <literal>gsort(T, "c", ["i" "d"], list(length, :))</literal></para></listitem>
+                    <listitem><para><emphasis>Сортировка матрицы <literal>P</literal> полиномов,
                         сначала в порядке увеличения степени, затем в порядке уменьшения значения
                         постоянного коэффициента 0-й степени</emphasis>:
                         <screen><![CDATA[
@@ -343,10 +296,8 @@ gsort(P, "c", ["i" "d"], list(degree, list(get_coef,0)))
                         В этом примере функция второго ранжирования позволяет определить степень
                         <literal>i</literal> того коэффициента, который рассматривается в
                         качестве значения вторичной сортировки.
-                    <para/>
-                    </listitem>
-                    <listitem>
-                        <emphasis>Сортировка матрицы <literal>D</literal> десятичных чисел,
+                    </para></listitem>
+                    <listitem><para><emphasis>Сортировка матрицы <literal>D</literal> десятичных чисел,
                         сначала в порядке возрастания целых частей, затем в порядке уменьшения дробных частей</emphasis>:
                         <screen><![CDATA[
 function r = get_frac(numbers)
@@ -354,8 +305,7 @@ function r = get_frac(numbers)
 endfunction
 
 gsort(D, "g", ["i" "d"], list(int, get_frac))
-]]></screen>
-                    </listitem>
+]]></screen></para></listitem>
                     <para/>
                 </orderedlist>
             </para>

@@ -34,8 +34,7 @@
                 <listitem><para>
                     arrays (from scalars to hypermatrices) of polynomials with real or complex
                     coefficients, of same size.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Const</term>
@@ -58,9 +57,7 @@
                             Then <literal>Const(i)</literal> is used for the i<superscript>th</superscript>
                             antiderivatives. Undefined elements are equivalent to 0.
                         </para></listitem>
-                    </itemizedlist>
-                    <para/>
-                </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

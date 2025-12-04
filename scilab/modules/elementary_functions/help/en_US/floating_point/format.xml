@@ -74,12 +74,10 @@
                     <para>vector returning the current formatting parameters:
                         <itemizedlist>
                           <listitem><para><literal>mw(1)</literal> is the formatting mode:
-                            0 for <literal>'e'</literal> and 1 for <literal>'v'</literal>
-                          </para></listitem>
-                          <listitem>
-                            <literal>mw(2)</literal> is the width:
+                            0 for <literal>'e'</literal> and 1 for <literal>'v'</literal></para></listitem>
+                          <listitem><para><literal>mw(2)</literal> is the width:
                             Number of characters used to output each number.
-                          </listitem>
+                          </para></listitem>
                          </itemizedlist>
                      </para>
                  </listitem>

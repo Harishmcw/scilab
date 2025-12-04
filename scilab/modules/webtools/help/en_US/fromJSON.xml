@@ -32,22 +32,19 @@
                 <term>jsonData</term>
                 <listitem><para>
                     A string containing JSON data.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>jsonFilename</term>
                 <listitem><para>
                     A JSON file path.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>result</term>
                 <listitem><para>
                     If the string is a correct JSON, the result contains the Scilab variable.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

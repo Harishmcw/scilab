@@ -265,10 +265,8 @@ b = chol(a);
                 <revnumber>6.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>bench_run()</literal> peut maintenant retourner les résultats des tests de performance via les nouveaux paramètres de sortie
-                            <literal>modutests_names</literal>, <literal>elapsed_time</literal> et <literal>nb_iterations</literal>
-                        </listitem>
+                        <listitem><para><literal>bench_run()</literal> peut maintenant retourner les résultats des tests de performance via les nouveaux paramètres de sortie
+                            <literal>modutests_names</literal>, <literal>elapsed_time</literal> et <literal>nb_iterations</literal></para></listitem>
                         <listitem><para>
                             L'export des résultats au format XML est désormais possible
                         </para></listitem>

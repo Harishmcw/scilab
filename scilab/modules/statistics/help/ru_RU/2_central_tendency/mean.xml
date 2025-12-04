@@ -35,8 +35,7 @@
                 <listitem><para>
                     вектор, матрица или гиперматрица вещественных или комплексных чисел.
                     Допускаются разрежённые матрицы.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>orientation</term>

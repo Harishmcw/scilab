@@ -45,15 +45,13 @@
                     a real matrix or vector of abscissae. If omitted, abscissae are assumed to
                     be  <literal>1:n</literal> for all curves, where <literal>n</literal> is the
                     number of points in curves, as given by <varname>y</varname>.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
                 <listitem><para>
                     real matrix or vector: Ordinates
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>key1=value1, key2=value2, ...</term>
@@ -102,8 +100,7 @@
                             if <literal>style(i)</literal> is negative or zero, the
                             given curve points are drawn using marks. Then
                             <literal>abs(style(i))</literal> is the mark's id.
-                            <para/>
-                        </para></listitem>
+                            </para></listitem>
                     </itemizedlist>
                     <para>
                         Note that all curves properties -- like also their color,
@@ -119,7 +116,6 @@
                     together if legends must be displayed, and the values of
                     <varname>frameflag</varname> and <varname>axesflag</varname>.
                     By default, <literal>strf= "081"</literal>. "a", "b" and "c" are:
-                    <para/>
                     <table cellpadding="0">
                         <tr valign="top">
                             <th>a :</th>
@@ -149,9 +145,7 @@
                                 as described below.
                             </td>
                         </tr>
-                    </table>
-                    <para/>
-                </para></listitem>
+                    </table></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>leg</term>
@@ -383,39 +377,39 @@ x=[0:0.1:2*%pi]';
 //simple plot
 plot2d(sin(x));
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot2d(sin(x));
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 clf();
 x=[0:0.1:2*%pi]';
 plot2d(x,sin(x));
 //multiple plot
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot2d(x,sin(x));
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 clf();
 x=[0:0.1:2*%pi]';
 plot2d(x,[sin(x) sin(2*x) sin(3*x)])
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot2d(x,[sin(x) sin(2*x) sin(3*x)])
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 // multiple plot giving the dimensions of the frame
 clf();
 x=[0:0.1:2*%pi]';
 plot2d(x,[sin(x) sin(2*x) sin(3*x)],rect=[0,0,6,0.5]);
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot2d(x,[sin(x) sin(2*x) sin(3*x)],rect=[0,0,6,0.5]);
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 //multiple plot with captions and given tics + style
 clf();
@@ -423,31 +417,31 @@ x=[0:0.1:2*%pi]';
 plot2d(x,[sin(x) sin(2*x) sin(3*x)],..
        [1,2,3],leg="L1@L2@L3",nax=[2,10,2,10],rect=[0,-2,2*%pi,2]);
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot2d(x,[sin(x) sin(2*x) sin(3*x)],..
             [1,2,3],leg="L1@L2@L3",nax=[2,10,2,10],rect=[0,-2,2*%pi,2]);
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 // isoview
 clf();
 x=[0:0.1:2*%pi]';
 plot2d(x,sin(x),1,frameflag= 4);
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot2d(x,sin(x),1,frameflag= 4);
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 // scale
 clf();
 x=[0:0.1:2*%pi]';
 plot2d(x,sin(x),1,frameflag= 6);
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot2d(x,sin(x),1,frameflag= 6);
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 // auto scaling with previous plots + style
 clf();
@@ -456,12 +450,12 @@ plot2d(x,sin(x),-1);
 plot2d(x,2*sin(x),12);
 plot2d(2*x,cos(x),3);
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot2d(x,sin(x),-1);
             plot2d(x,2*sin(x),12);
             plot2d(2*x,cos(x),3);
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 // axis on the right
 clf();
@@ -470,12 +464,12 @@ plot2d(x,sin(x),leg="sin(x)");
 a=gca(); // Handle on axes entity
 a.y_location ="right";
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot2d(x,sin(x),leg="sin(x)");
             a=gca(); // Handle on axes entity
             a.y_location ="right";
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
             // axis centered at (0,0)
             clf();
@@ -496,7 +490,7 @@ a.y_location ="right";
             leg.line_mode = "on";
             isoview("off")
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             // axis centered at (0,0)
             clf();
             x = [0:0.1:2*%pi]';
@@ -515,7 +509,7 @@ a.y_location ="right";
             leg.font_style = 9;
             leg.line_mode = "on";
             isoview("off")
-        </scilab:image>
+        ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

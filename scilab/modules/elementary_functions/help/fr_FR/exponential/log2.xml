@@ -62,10 +62,9 @@
             <literal>u(k) = m(k) .* 2.^e(k)</literal> avec <literal>0.5 ≤ |m(k)| &lt; 1</literal>.
             <note>
                 <itemizedlist>
-                    <listitem>
-                        <literal>[m, e] = log2([0 %nan -%inf %inf])</literal> donne
+                    <listitem><para><literal>[m, e] = log2([0 %nan -%inf %inf])</literal> donne
                         <literal>m=[0  NaN -Inf Inf]</literal> et <literal>e=[0 0 0 0]</literal>.
-                    </listitem>
+                    </para></listitem>
                     <listitem><para>
                         Cette syntaxe correspond à la fonction nommée frexp() en langage C ANSI.
                     </para></listitem>

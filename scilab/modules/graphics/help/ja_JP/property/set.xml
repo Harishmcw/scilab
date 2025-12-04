@@ -44,8 +44,7 @@
                     <literal>h</literal> はハンドルのベクトルとすることができ,
                     この場合,プロパティを修正すると,hに含まれる全てのエンティティに
                     適用されます.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>tagsPath</term>
@@ -56,20 +55,17 @@
                     <literal>"figuretag/entitytag"</literal> (エンティティが図の子の場合)形式による
                     グラフィック階層におけるその親の<literal>"Tag"</literal>プロパティ
                     から構成されます.
-                    <para/>
                     <literal>"figuretag/entity1tag/entity2tag/entityntag/entitytag"</literal>のように
                     より深い階層レベルも使用できます.
                     複数のパスを検索する際にワイルドカードも使用できます.
                     パスに一致した最初のエンティティが使用されます.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>prop, prop2, ...</term>
                 <listitem><para>
                     大文字と小文字を区別しない文字列：設定するプロパティの名前.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>val, val2, ...</term>
@@ -77,22 +73,19 @@
                     value to assign to the property. Its type depends on the considered property.
                     If <varname>h</varname> and <varname>val</varname> are vectors or matrices
                     of same size, the multiple settings are done in an element-wise way.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>fig</term>
                 <listitem><para>
                     Handle of a graphical figure.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>axes</term>
                 <listitem><para>
                     Handle of an axes.
-                    <para/>
-                </para></listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -136,8 +129,7 @@
                         <literal>set([gcf() gca()], "user_data", {"Text", 1})</literal> will do
                         <literal>gcf().user_data = {"Text", 1}, gca().user_data = {"Text", 1}</literal>,
                         not <literal>gcf().user_data = "Text", gca().user_data = 1</literal>.
-                    </warning>
-                </para></listitem>
+                    </warning></para></listitem>
             </itemizedlist>
         </para>
         <para>

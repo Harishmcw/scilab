@@ -156,8 +156,7 @@ close editvar
                         <listitem><para>
                             Extension to <literal>close help</literal>, <literal>close xcos</literal>,
                             <literal>close xcos!</literal>, <literal>close browsevar</literal>,
-                            and <literal>close editvar</literal>
-                        </para></listitem>
+                            and <literal>close editvar</literal></para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

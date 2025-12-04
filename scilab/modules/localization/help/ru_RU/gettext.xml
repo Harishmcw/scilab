@@ -419,39 +419,30 @@ gettext(["item#1" ;
                         When a <emphasis role="bold">trailing \n</emphasis> is used in the
                         <literal>msgid</literal>, it must also end the <literal>msgstr</literal>
                         translated message.
-                        <para/>
-                    </para></listitem>
-                    <listitem>
-                        <emphasis role="bold">' single quotes</emphasis> are regular characters in
+                        </para></listitem>
+                    <listitem><para><emphasis role="bold">' single quotes</emphasis> are regular characters in
                         <literal>msgstr</literal> strings. They do NOT need any special care or
                         protection.
-                        <para/>
-                    </listitem>
-                    <listitem>
-                        <emphasis role="bold">" double quotes</emphasis> must be protected with \".
-                        <para/>
-                    </listitem>
-                    <listitem>
-                        <emphasis role="bold">
+                        </para></listitem>
+                    <listitem><para><emphasis role="bold">" double quotes</emphasis> must be protected with \".
+                        </para></listitem>
+                    <listitem><para><emphasis role="bold">
                         When some C-like placeholders like %s, %d, %f, or some C-like escaped
                         sequences \n, \r, or \t</emphasis> are used in the <literal>msgid</literal>
                         string, this means that later in the code the corresponding
-                        <varname>translated</varname>
-                        <literal>msgstr</literal> string is processed with <literal>msprintf()</literal>
+                        <varname>translated</varname><literal>msgstr</literal> string is processed with <literal>msprintf()</literal>
                         to replace placeholders with actual values, and/or to interpret \n as a
                         new_line character, \r as a carriage-return, \t as a tabulation, etc.
                         Hence, all the <link linkend="printf_conversion">C-like printf</link> rules
                         apply on the considered <literal>msgstr</literal>, and translaters must take
                         a major care to them.
                         <itemizedlist>
-                            <listitem>
-                                <emphasis>All and Only</emphasis> the placeholders used in the
+                            <listitem><para><emphasis>All and Only</emphasis> the placeholders used in the
                                 <literal>msgid</literal> must also appear in the <literal>msgstr</literal>.
-                                <para/>
-                            </listitem>
+                                </para></listitem>
                             <listitem><para>
                                 If placeholders are not numbered: they must appear in the same order
-                                in the <varname>translated</varname> <literal>msgstr</literal>
+                                in the <varname>translated</varname><literal>msgstr</literal>
                                 message than in the <varname>msgid</varname> message.
                                 Example (english to french):
                                 <screen><![CDATA[
@@ -464,9 +455,7 @@ gettext("%s is %d year old.\n") // => "%s a %d ans.\n"
 // и                                     первый v      v второй
 t = msprintf(gettext("%s is %d year old.\n"), "Peter", 18)
 // => "Peter a 18 ans."
-]]></screen>
-                                <para/>
-                            </para></listitem>
+]]></screen></para></listitem>
                             <listitem>
                                 <para>
                                 В противном случае, <emphasis>ВСЕ</emphasis> заменители должны быть пронумерованы
@@ -488,17 +477,13 @@ msprintf(gettext("%s: Wrong number of input argument: %d to %d expected.\n"), "m
 ]]></screen>
                                 </para>
                             </listitem>
-                        </itemizedlist>
-                    </listitem>
-                    <listitem>
-                        <emphasis role="bold">\n, \r, \t</emphasis> sequences fortuitously appearing
+                        </itemizedlist></para></listitem>
+                    <listitem><para><emphasis role="bold">\n, \r, \t</emphasis> sequences fortuitously appearing
                         in a <literal>msgid</literal> ending with "\n" should be considered as prone
                         to issues, due to a lack of care from the programmer. This can occur for
                         instance when some literal paths are part of the <literal>msgid</literal>,
                         like in
-                        <para/>
                         <literal>msgid "Please use the file C:\users\you\net\record\time.txt instead.\n"</literal>
-                        <para/>
                         The trailing <literal>\n</literal> suggests that the corresponding
                         <literal>msgstr</literal>
                         will be processed by <literal>msprintf()</literal> or so. Being done,
@@ -508,10 +493,8 @@ msprintf(gettext("%s: Wrong number of input argument: %d to %d expected.\n"), "m
                         -- unexpectedly -- interpreted. These <literal>\</literal> will have
                         to be protected in the <literal>msgstr</literal>, even in the reference
                         version (often english):
-                        <para/>
                         <literal>msgstr "Please use the file C:\users\you\\net\\record\\time.txt instead.\n"</literal>:
-                        <para/>
-                    </listitem>
+                        </para></listitem>
                 </orderedlist>
             </para>
         </refsect3>
