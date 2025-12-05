@@ -283,7 +283,8 @@ includes/parsecommand.h \
 includes/getfunctionsname.h \
 includes/getmacrosname.h \
 includes/getvariablesname.h \
-includes/commandwords.h
+includes/commandwords.h \
+includes/inlinehelp.hxx
 
 
 if GUI
