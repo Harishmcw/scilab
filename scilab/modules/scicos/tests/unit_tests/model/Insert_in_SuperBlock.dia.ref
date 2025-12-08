@@ -50,7 +50,7 @@ l = scicos_link();
 Xcos info:    objectCreated( 3 , LINK )
 Xcos trace:   propertyUpdated( 3 , LINK , CONTROL_POINTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , LINK , CONTROL_POINTS ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 3 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 3 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , LINK , THICK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , LINK , KIND ) : NO_CHANGES
@@ -1784,6 +1784,7 @@ Xcos info:    objectCloned( 3 , 54 , LINK )
 Xcos trace:   propertyUpdated( 54 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 54 , LINK , KIND ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 54 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 54 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 54 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 54 , LINK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 54 , LINK , CONTROL_POINTS ) : NO_CHANGES
@@ -2061,6 +2062,7 @@ Xcos info:    objectCloned( 54 , 61 , LINK )
 Xcos trace:   propertyUpdated( 61 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 61 , LINK , KIND ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 61 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 61 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 61 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 61 , LINK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 61 , LINK , CONTROL_POINTS ) : NO_CHANGES
@@ -2240,6 +2242,7 @@ Xcos info:    objectCloned( 61 , 62 , LINK )
 Xcos trace:   propertyUpdated( 62 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 62 , LINK , KIND ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 62 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 62 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 62 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 62 , LINK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 62 , LINK , CONTROL_POINTS ) : NO_CHANGES
@@ -2512,6 +2515,7 @@ Xcos info:    objectCloned( 61 , 72 , LINK )
 Xcos trace:   propertyUpdated( 72 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 72 , LINK , KIND ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 72 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 72 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 72 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 72 , LINK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 72 , LINK , CONTROL_POINTS ) : NO_CHANGES
@@ -2978,6 +2982,7 @@ Xcos info:    objectCloned( 62 , 85 , LINK )
 Xcos trace:   propertyUpdated( 85 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 85 , LINK , KIND ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 85 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 85 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 85 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 85 , LINK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 85 , LINK , CONTROL_POINTS ) : NO_CHANGES
@@ -3147,6 +3152,7 @@ Xcos info:    objectCloned( 85 , 86 , LINK )
 Xcos trace:   propertyUpdated( 86 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 86 , LINK , KIND ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 86 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 86 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 86 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 86 , LINK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 86 , LINK , CONTROL_POINTS ) : NO_CHANGES
@@ -3419,6 +3425,7 @@ Xcos info:    objectCloned( 85 , 96 , LINK )
 Xcos trace:   propertyUpdated( 96 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 96 , LINK , KIND ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 96 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 96 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 96 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 96 , LINK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 96 , LINK , CONTROL_POINTS ) : NO_CHANGES
@@ -3889,6 +3896,7 @@ Xcos info:    objectCloned( 86 , 109 , LINK )
 Xcos trace:   propertyUpdated( 109 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 109 , LINK , KIND ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 109 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 109 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 109 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 109 , LINK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 109 , LINK , CONTROL_POINTS ) : NO_CHANGES

@@ -492,7 +492,7 @@ void LoggerView::propertyUpdated(const ScicosID& uid, kind_t k, object_propertie
 {
     auto to_chars_fun = [=](char* first, char* last) -> std::to_chars_result {
         to_chars_t io(first, last);
-        
+
         io = io + "propertyUpdated( " + id(uid) + " , " + k + " , " + p + " ) : " + u;
 
         Controller controller;
@@ -508,13 +508,13 @@ void LoggerView::propertyUpdated(const ScicosID& uid, kind_t k, object_propertie
         // DEBUG     controller.getObjectProperty(uid, k, p, end);
         // DEBUG     io = io + " " + id(end);
         // DEBUG }
-        
-        if (p == DESCRIPTION || p == NAME)
-        {
-            std::string v;
-            controller.getObjectProperty(uid, k, p, v);
-            io = io + " " + v;
-        }
+
+        // if (p == DESCRIPTION || p == NAME)
+        // {
+        //     std::string v;
+        //    controller.getObjectProperty(uid, k, p, v);
+        //     io = io + " " + v;
+        // }
 
         return io + "\n";
     };
@@ -527,7 +527,7 @@ void LoggerView::propertyUpdated(const ScicosID& uid, kind_t k, object_propertie
     {
         log(LOG_DEBUG, to_chars_fun);
     }
-    
+
     // DEBUG if (u == SUCCESS && p == NAME)
     // DEBUG {
     // DEBUG     log(LOG_INFO, [=](char* first, char* last) -> std::to_chars_result {;
@@ -540,7 +540,7 @@ void LoggerView::propertyUpdated(const ScicosID& uid, kind_t k, object_propertie
     // DEBUG         return io + "\n";
     // DEBUG     });
     // DEBUG }
-    // DEBUG 
+    // DEBUG
     // DEBUG if (u == SUCCESS && p == DESCRIPTION)
     // DEBUG {
     // DEBUG     log(LOG_INFO, [=](char* first, char* last) -> std::to_chars_result {;
@@ -553,7 +553,7 @@ void LoggerView::propertyUpdated(const ScicosID& uid, kind_t k, object_propertie
     // DEBUG         return io + "\n";
     // DEBUG     });
     // DEBUG }
-    // DEBUG 
+    // DEBUG
     // DEBUG if (u == SUCCESS && p == GEOMETRY)
     // DEBUG {
     // DEBUG     log(LOG_INFO, [=](char* first, char* last) -> std::to_chars_result {;

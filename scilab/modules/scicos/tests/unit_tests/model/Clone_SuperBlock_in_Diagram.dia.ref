@@ -510,7 +510,7 @@ Xcos trace:   objectUnreferenced( 11 , BLOCK ) : 0
 Xcos info:    objectCreated( 16 , LINK )
 Xcos debug:   propertyUpdated( 16 , LINK , CONTROL_POINTS ) : SUCCESS
 Xcos debug:   propertyUpdated( 16 , LINK , CONTROL_POINTS ) : SUCCESS
-Xcos trace:   propertyUpdated( 16 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 16 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 16 , LINK , THICK ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 16 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 16 , LINK , KIND ) : SUCCESS
@@ -521,6 +521,7 @@ Xcos info:    objectCloned( 16 , 17 , LINK )
 Xcos debug:   propertyUpdated( 17 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 17 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 17 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 17 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 17 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 17 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 17 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -660,7 +661,7 @@ Xcos trace:   objectUnreferenced( 17 , LINK ) : 0
 Xcos info:    objectCreated( 22 , LINK )
 Xcos debug:   propertyUpdated( 22 , LINK , CONTROL_POINTS ) : SUCCESS
 Xcos debug:   propertyUpdated( 22 , LINK , CONTROL_POINTS ) : SUCCESS
-Xcos trace:   propertyUpdated( 22 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 22 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 22 , LINK , THICK ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 22 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 22 , LINK , KIND ) : SUCCESS
@@ -673,6 +674,7 @@ Xcos info:    objectCloned( 22 , 23 , LINK )
 Xcos debug:   propertyUpdated( 23 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 23 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 23 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 23 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 23 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 23 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 23 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -704,7 +706,7 @@ Xcos info:    objectDeleted( 22 , LINK )
 Xcos info:    objectCreated( 24 , LINK )
 Xcos debug:   propertyUpdated( 24 , LINK , CONTROL_POINTS ) : SUCCESS
 Xcos debug:   propertyUpdated( 24 , LINK , CONTROL_POINTS ) : SUCCESS
-Xcos trace:   propertyUpdated( 24 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 24 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 24 , LINK , THICK ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 24 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 24 , LINK , KIND ) : SUCCESS
@@ -718,6 +720,7 @@ Xcos info:    objectCloned( 24 , 25 , LINK )
 Xcos debug:   propertyUpdated( 25 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 25 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 25 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 25 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 25 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 25 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 25 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -1082,6 +1085,7 @@ Xcos info:    objectCloned( 17 , 33 , LINK )
 Xcos debug:   propertyUpdated( 33 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 33 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 33 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 33 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 33 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 33 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 33 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -1191,6 +1195,7 @@ Xcos info:    objectCloned( 23 , 38 , LINK )
 Xcos debug:   propertyUpdated( 38 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 38 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 38 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 38 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 38 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 38 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 38 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -1207,6 +1212,7 @@ Xcos info:    objectCloned( 25 , 39 , LINK )
 Xcos debug:   propertyUpdated( 39 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 39 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 39 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 39 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 39 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 39 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 39 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -1630,6 +1636,7 @@ Xcos info:    objectCloned( 33 , 48 , LINK )
 Xcos debug:   propertyUpdated( 48 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 48 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 48 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 48 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 48 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 48 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 48 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -1739,6 +1746,7 @@ Xcos info:    objectCloned( 38 , 53 , LINK )
 Xcos debug:   propertyUpdated( 53 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 53 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 53 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 53 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 53 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 53 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 53 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -1755,6 +1763,7 @@ Xcos info:    objectCloned( 39 , 54 , LINK )
 Xcos debug:   propertyUpdated( 54 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 54 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 54 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 54 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 54 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 54 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 54 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -2051,6 +2060,7 @@ Xcos info:    objectCloned( 48 , 63 , LINK )
 Xcos debug:   propertyUpdated( 63 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 63 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 63 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 63 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 63 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 63 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 63 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -2160,6 +2170,7 @@ Xcos info:    objectCloned( 53 , 68 , LINK )
 Xcos debug:   propertyUpdated( 68 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 68 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 68 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 68 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 68 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 68 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 68 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -2176,6 +2187,7 @@ Xcos info:    objectCloned( 54 , 69 , LINK )
 Xcos debug:   propertyUpdated( 69 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 69 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 69 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 69 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 69 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 69 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 69 , LINK , CONTROL_POINTS ) : SUCCESS
