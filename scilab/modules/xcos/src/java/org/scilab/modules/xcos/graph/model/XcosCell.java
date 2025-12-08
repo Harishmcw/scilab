@@ -142,7 +142,7 @@ public class XcosCell extends mxCell {
 
     /**
      * Store the value on the C++ model.
-     * 
+     *
      * @param controller the controller
      * @param value      the value to store
      */
@@ -159,8 +159,15 @@ public class XcosCell extends mxCell {
         }
         else
         {
-            // use the value as the variable name on SSP
-            controller.setObjectProperty(getUID(), getKind(), ObjectProperties.NAME, name);
+            if (isValidCIdentifier(name))
+            {
+                // use the value as the variable name on SSP
+                controller.setObjectProperty(getUID(), getKind(), ObjectProperties.NAME, name);
+            }
+            else
+            {
+                controller.setObjectProperty(getUID(), getKind(), ObjectProperties.NAME, "");
+            }
         }
     }
 
@@ -581,7 +588,7 @@ public class XcosCell extends mxCell {
 
     private void insertLabel(XcosCell c) {
         JavaController controller = new JavaController();
-        
+
         controller.setObjectProperty(getUID(), getKind(), ObjectProperties.LABEL, c.getUID());
     }
 
