@@ -19,14 +19,14 @@ extern "C"
 
 #include "struct.hxx"
 
-CORE_IMPEXP int inlineHelp(const std::wstring& key, std::wstring& content);
+CORE_IMPEXP int inlineHelp(const std::wstring& key, std::wstring& content, bool* isScilab = nullptr);
 CORE_IMPEXP int generate_inline_links(const std::wstring& lang, const std::wstring& path);
 CORE_IMPEXP std::vector<std::wstring> listModuleXmlForLanguage(const std::string& lang);
 CORE_IMPEXP void clearInlineHelpLinks();
 CORE_IMPEXP int loadToolboxHelp(const std::wstring& path);
 
 CORE_IMPEXP bool loadStyleSheet(const std::string& sciPath);
-CORE_IMPEXP std::string buildAbsolutePath(const std::string& sciPath, std::string stored);
+CORE_IMPEXP std::string buildAbsolutePath(const std::string& sciPath, std::string stored, bool* isScilab = nullptr);
 
 void ensureLibxmlInitialized();
 

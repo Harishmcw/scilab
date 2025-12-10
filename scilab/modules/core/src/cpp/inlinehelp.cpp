@@ -78,14 +78,22 @@ std::string getSciPathUtf8()
     return result;
 }
 
-std::string buildAbsolutePath(const std::string& sciPath, std::string stored)
+std::string buildAbsolutePath(const std::string& sciPath, std::string stored, bool* isScilab)
 {
     std::string normalizedSci = normalizeSeparators(sciPath);
     std::string normalizedStored = normalizeSeparators(std::move(stored));
+    if(isScilab)
+    {
+        *isScilab = false;
+    }
 
     if (normalizedStored.rfind("SCI/", 0) == 0)
     {
         normalizedStored.erase(0, 4);
+        if(isScilab)
+        {
+            *isScilab = true;
+        }
     }
     else if (normalizedStored.rfind("${SCI}", 0) == 0)
     {
@@ -93,6 +101,11 @@ std::string buildAbsolutePath(const std::string& sciPath, std::string stored)
         if (!normalizedStored.empty() && normalizedStored[0] == '/')
         {
             normalizedStored.erase(0, 1);
+        }
+
+        if(isScilab)
+        {
+            *isScilab = true;
         }
     }
 
@@ -123,8 +136,6 @@ std::string buildInlineFilePath(const std::string& sciPath, const std::string& l
     std::string relative = "modules/core/inline/" + lang + "/" + fileName;
     return buildAbsolutePath(sciPath, relative);
 }
-
-std::string replaceSciRoot(const std::string& path, const std::string& sciRoot);
 
 std::vector<std::wstring> listToolboxXmlForLanguage(const std::string& lang, const std::filesystem::path& path)
 {
@@ -272,7 +283,7 @@ bool ensureLinks(const std::string& sciPath, const std::string& lang, types::Str
     return true;
 }
 
-bool resolveXmlPath(const std::string& sciPath, const std::string& lang, const std::wstring& page, std::string& xmlPath, std::string& error)
+bool resolveXmlPath(const std::string& sciPath, const std::string& lang, const std::wstring& page, std::string& xmlPath, std::string& error, bool* isScilab)
 {
     types::Struct* links = nullptr;
     if (ensureLinks(sciPath, lang, links, error))
@@ -280,7 +291,7 @@ bool resolveXmlPath(const std::string& sciPath, const std::string& lang, const s
         if (links->exists(page))
         {
             char* p = wide_string_to_UTF8(links->get(0)->get(page)->getAs<types::String>()->get(0));
-            xmlPath = buildAbsolutePath(sciPath, p);
+            xmlPath = buildAbsolutePath(sciPath, p, isScilab);
             FREE(p);
             return true;
         }
@@ -290,30 +301,13 @@ bool resolveXmlPath(const std::string& sciPath, const std::string& lang, const s
         return false;
     }
 
-    const char* defaultLang = "en_US"; //getlanguage();
-    if (defaultLang && lang != defaultLang)
+    // fallback default language
+    if(lang != "en_US")
     {
-        std::string defaultLangStr(defaultLang);
-        types::Struct* defaultLinks = nullptr;
-        std::string defaultError;
-        if (!ensureLinks(sciPath, defaultLangStr, defaultLinks, defaultError))
-        {
-            error = defaultError;
-            return false;
-        }
-
-        
-        
-        if (defaultLinks->exists(page))
-        {
-            char* p = wide_string_to_UTF8(defaultLinks->get(0)->get(page)->getAs<types::String>()->get(0));
-            xmlPath = buildAbsolutePath(sciPath, p);
-            FREE(p);
-            return true;
-        }
+        error.clear();
+        return resolveXmlPath(sciPath, "en_US", page, xmlPath, error, isScilab);
     }
 
-    error.clear();
     return false;
 }
 
@@ -714,7 +708,7 @@ void clearInlineHelpLinks()
     g_linksByLanguage.clear();
 }
 
-int inlineHelp(const std::wstring& key, std::wstring& content)
+int inlineHelp(const std::wstring& key, std::wstring& content, bool* isScilab)
 {
     wchar_t* langW = getlanguage();
     if (langW == nullptr)
@@ -737,7 +731,7 @@ int inlineHelp(const std::wstring& key, std::wstring& content)
     std::string sciPath = getSciPathUtf8();
     std::string xmlPath;
     std::string lookupError;
-    if (!resolveXmlPath(sciPath, language, key, xmlPath, lookupError))
+    if (!resolveXmlPath(sciPath, language, key, xmlPath, lookupError, isScilab))
     {
         if (!lookupError.empty())
         {
