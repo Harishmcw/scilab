@@ -13,6 +13,10 @@ Xcos trace:   objectReferenced( 1 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 1 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , EXPRS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 1 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 1 , BLOCK , OUTPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 1 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 1 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , DESCRIPTION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , STYLE ) : NO_CHANGES
 Xcos trace:   objectUnreferenced( 1 , BLOCK ) : 0
@@ -38,7 +42,7 @@ d = scicos_diagram( objs=list(scicos_link(from=[3 3 0],to=[5 2 1]) ));
 Xcos info:    objectCreated( 2 , LINK )
 Xcos trace:   propertyUpdated( 2 , LINK , CONTROL_POINTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , LINK , CONTROL_POINTS ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 2 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 2 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , LINK , THICK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , LINK , KIND ) : NO_CHANGES
@@ -72,6 +76,7 @@ Xcos info:    objectCloned( 2 , 4 , LINK )
 Xcos trace:   propertyUpdated( 4 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , LINK , KIND ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , LINK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , LINK , CONTROL_POINTS ) : NO_CHANGES
@@ -82,6 +87,7 @@ Xcos trace:   propertyUpdated( 4 , LINK , PARENT_DIAGRAM ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , LINK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , LINK , SOURCE_PORT ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , LINK , DESTINATION_PORT ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 4 , LINK , LABEL ) : NO_CHANGES
 Xcos trace:   objectReferenced( 4 , LINK ) : 1
 Xcos trace:   propertyUpdated( 4 , LINK , PARENT_DIAGRAM ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 4 , LINK , PARENT_BLOCK ) : SUCCESS
@@ -96,6 +102,7 @@ Xcos trace:   objectReferenced( 1 , BLOCK ) : 3
 Xcos debug:   propertyUpdated( 1 , BLOCK , NAME ) : SUCCESS
 Xcos trace:   propertyUpdated( 1 , BLOCK , DIAGRAM_CONTEXT ) : NO_CHANGES
 Xcos trace:   objectUnreferenced( 1 , BLOCK ) : 2
+Xcos info:    Ignored "version" field for block 1.
 Xcos trace:   objectUnreferenced( 1 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 1 , BLOCK , IPAR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , OPAR ) : NO_CHANGES
@@ -151,11 +158,13 @@ Xcos trace:   objectReferenced( 1 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 1 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 1 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos debug:   propertyUpdated( 1 , BLOCK , EXPRS ) : SUCCESS
+Xcos trace:   propertyUpdated( 1 , BLOCK , INPUTS ) : NO_CHANGES
 Xcos info:    objectCreated( 2 , PORT )
 Xcos debug:   propertyUpdated( 2 , PORT , SOURCE_BLOCK ) : SUCCESS
 Xcos debug:   propertyUpdated( 2 , PORT , PORT_KIND ) : SUCCESS
-Xcos trace:   propertyUpdated( 2 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 1 , BLOCK , OUTPUTS ) : SUCCESS
+Xcos trace:   propertyUpdated( 1 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 1 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , DESCRIPTION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , PORT , IMPLICIT ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 2 , PORT , STYLE ) : NO_CHANGES
@@ -190,13 +199,13 @@ Xcos debug:   propertyUpdated( 3 , BLOCK , EXPRS ) : SUCCESS
 Xcos info:    objectCreated( 4 , PORT )
 Xcos debug:   propertyUpdated( 4 , PORT , SOURCE_BLOCK ) : SUCCESS
 Xcos debug:   propertyUpdated( 4 , PORT , PORT_KIND ) : SUCCESS
-Xcos trace:   propertyUpdated( 4 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 3 , BLOCK , INPUTS ) : SUCCESS
+Xcos trace:   propertyUpdated( 3 , BLOCK , OUTPUTS ) : NO_CHANGES
 Xcos info:    objectCreated( 5 , PORT )
 Xcos debug:   propertyUpdated( 5 , PORT , SOURCE_BLOCK ) : SUCCESS
 Xcos debug:   propertyUpdated( 5 , PORT , PORT_KIND ) : SUCCESS
-Xcos trace:   propertyUpdated( 5 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 3 , BLOCK , EVENT_INPUTS ) : SUCCESS
+Xcos trace:   propertyUpdated( 3 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 3 , BLOCK , DESCRIPTION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , PORT , IMPLICIT ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 4 , PORT , STYLE ) : NO_CHANGES
@@ -228,15 +237,15 @@ Xcos trace:   objectReferenced( 6 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 6 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 6 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos debug:   propertyUpdated( 6 , BLOCK , EXPRS ) : SUCCESS
+Xcos trace:   propertyUpdated( 6 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 6 , BLOCK , OUTPUTS ) : NO_CHANGES
 Xcos info:    objectCreated( 7 , PORT )
 Xcos debug:   propertyUpdated( 7 , PORT , SOURCE_BLOCK ) : SUCCESS
 Xcos debug:   propertyUpdated( 7 , PORT , PORT_KIND ) : SUCCESS
-Xcos trace:   propertyUpdated( 7 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 6 , BLOCK , EVENT_INPUTS ) : SUCCESS
 Xcos info:    objectCreated( 8 , PORT )
 Xcos debug:   propertyUpdated( 8 , PORT , SOURCE_BLOCK ) : SUCCESS
 Xcos debug:   propertyUpdated( 8 , PORT , PORT_KIND ) : SUCCESS
-Xcos trace:   propertyUpdated( 8 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 6 , BLOCK , EVENT_OUTPUTS ) : SUCCESS
 Xcos trace:   propertyUpdated( 6 , BLOCK , DESCRIPTION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 6 , BLOCK , STYLE ) : NO_CHANGES
@@ -268,6 +277,8 @@ Xcos trace:   objectReferenced( 6 , BLOCK ) : 1
 Xcos debug:   propertyUpdated( 6 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos trace:   propertyUpdated( 6 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 6 , BLOCK , EXPRS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 6 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 6 , BLOCK , OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 6 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 6 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 6 , BLOCK , DESCRIPTION ) : NO_CHANGES
@@ -374,11 +385,13 @@ Xcos trace:   objectReferenced( 9 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 9 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 9 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos debug:   propertyUpdated( 9 , BLOCK , EXPRS ) : SUCCESS
+Xcos trace:   propertyUpdated( 9 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 9 , BLOCK , OUTPUTS ) : NO_CHANGES
 Xcos info:    objectCreated( 10 , PORT )
 Xcos debug:   propertyUpdated( 10 , PORT , SOURCE_BLOCK ) : SUCCESS
 Xcos debug:   propertyUpdated( 10 , PORT , PORT_KIND ) : SUCCESS
-Xcos trace:   propertyUpdated( 10 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 9 , BLOCK , EVENT_INPUTS ) : SUCCESS
+Xcos trace:   propertyUpdated( 9 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 9 , BLOCK , DESCRIPTION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 9 , BLOCK , STYLE ) : NO_CHANGES
 Xcos trace:   objectUnreferenced( 9 , BLOCK ) : 0
@@ -407,6 +420,8 @@ Xcos trace:   objectReferenced( 9 , BLOCK ) : 1
 Xcos debug:   propertyUpdated( 9 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos trace:   propertyUpdated( 9 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 9 , BLOCK , EXPRS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 9 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 9 , BLOCK , OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 9 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 9 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 9 , BLOCK , DESCRIPTION ) : NO_CHANGES
@@ -476,19 +491,18 @@ Xcos trace:   objectReferenced( 11 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 11 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 11 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos trace:   propertyUpdated( 11 , BLOCK , EXPRS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 11 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 11 , BLOCK , OUTPUTS ) : NO_CHANGES
 Xcos info:    objectCreated( 12 , PORT )
 Xcos debug:   propertyUpdated( 12 , PORT , SOURCE_BLOCK ) : SUCCESS
 Xcos debug:   propertyUpdated( 12 , PORT , PORT_KIND ) : SUCCESS
-Xcos trace:   propertyUpdated( 12 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 11 , BLOCK , EVENT_INPUTS ) : SUCCESS
 Xcos info:    objectCreated( 13 , PORT )
 Xcos debug:   propertyUpdated( 13 , PORT , SOURCE_BLOCK ) : SUCCESS
 Xcos debug:   propertyUpdated( 13 , PORT , PORT_KIND ) : SUCCESS
-Xcos trace:   propertyUpdated( 13 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos info:    objectCreated( 14 , PORT )
 Xcos debug:   propertyUpdated( 14 , PORT , SOURCE_BLOCK ) : SUCCESS
 Xcos debug:   propertyUpdated( 14 , PORT , PORT_KIND ) : SUCCESS
-Xcos trace:   propertyUpdated( 14 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 11 , BLOCK , EVENT_OUTPUTS ) : SUCCESS
 Xcos trace:   propertyUpdated( 11 , BLOCK , DESCRIPTION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 11 , BLOCK , STYLE ) : NO_CHANGES
@@ -522,6 +536,8 @@ Xcos trace:   objectReferenced( 11 , BLOCK ) : 1
 Xcos debug:   propertyUpdated( 11 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos trace:   propertyUpdated( 11 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 11 , BLOCK , EXPRS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 11 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 11 , BLOCK , OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 11 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 11 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 11 , BLOCK , DESCRIPTION ) : NO_CHANGES
@@ -577,7 +593,7 @@ Xcos trace:   propertyUpdated( 16 , BLOCK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 16 , BLOCK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 16 , BLOCK , DSTATE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 16 , BLOCK , EQUATIONS ) : NO_CHANGES
-Xcos debug:   propertyUpdated( 16 , BLOCK , EXPRS ) : SUCCESS
+Xcos trace:   propertyUpdated( 16 , BLOCK , EXPRS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 16 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos trace:   propertyUpdated( 16 , BLOCK , ODSTATE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 16 , BLOCK , OPAR ) : NO_CHANGES
@@ -622,6 +638,7 @@ Xcos debug:   propertyUpdated( 16 , BLOCK , EVENT_INPUTS ) : SUCCESS
 Xcos trace:   propertyUpdated( 16 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 16 , BLOCK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 16 , BLOCK , CHILDREN ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 16 , BLOCK , LABEL ) : NO_CHANGES
 Xcos trace:   objectReferenced( 16 , BLOCK ) : 1
 Xcos debug:   propertyUpdated( 16 , BLOCK , PARENT_DIAGRAM ) : SUCCESS
 Xcos trace:   propertyUpdated( 16 , BLOCK , PARENT_BLOCK ) : NO_CHANGES
@@ -634,7 +651,6 @@ Xcos info:    objectCloned( 6 , 18 , BLOCK )
 Xcos trace:   propertyUpdated( 18 , BLOCK , DEBUG_LEVEL ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 18 , BLOCK , SIM_FUNCTION_API ) : SUCCESS
 Xcos trace:   propertyUpdated( 18 , BLOCK , DESCRIPTION ) : NO_CHANGES
-Xcos debug:   propertyUpdated( 18 , BLOCK , EXPRS ) : SUCCESS
 Xcos debug:   propertyUpdated( 18 , BLOCK , INTERFACE_FUNCTION ) : SUCCESS
 Xcos trace:   propertyUpdated( 18 , BLOCK , NAME ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 18 , BLOCK , SIM_BLOCKTYPE ) : SUCCESS
@@ -705,6 +721,7 @@ Xcos trace:   propertyUpdated( 20 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 18 , BLOCK , EVENT_OUTPUTS ) : SUCCESS
 Xcos trace:   propertyUpdated( 18 , BLOCK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 18 , BLOCK , CHILDREN ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 18 , BLOCK , LABEL ) : NO_CHANGES
 Xcos trace:   objectReferenced( 18 , BLOCK ) : 1
 Xcos debug:   propertyUpdated( 18 , BLOCK , PARENT_DIAGRAM ) : SUCCESS
 Xcos trace:   propertyUpdated( 18 , BLOCK , PARENT_BLOCK ) : NO_CHANGES
@@ -716,7 +733,7 @@ Xcos trace:   objectUnreferenced( 16 , BLOCK ) : 0
 Xcos info:    objectCreated( 21 , LINK )
 Xcos debug:   propertyUpdated( 21 , LINK , CONTROL_POINTS ) : SUCCESS
 Xcos debug:   propertyUpdated( 21 , LINK , CONTROL_POINTS ) : SUCCESS
-Xcos trace:   propertyUpdated( 21 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 21 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 21 , LINK , THICK ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 21 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 21 , LINK , KIND ) : SUCCESS
@@ -727,6 +744,7 @@ Xcos info:    objectCloned( 21 , 22 , LINK )
 Xcos debug:   propertyUpdated( 22 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 22 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 22 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 22 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 22 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 22 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 22 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -737,6 +755,7 @@ Xcos trace:   propertyUpdated( 22 , LINK , PARENT_DIAGRAM ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 22 , LINK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 22 , LINK , SOURCE_PORT ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 22 , LINK , DESTINATION_PORT ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 22 , LINK , LABEL ) : NO_CHANGES
 Xcos trace:   objectReferenced( 22 , LINK ) : 1
 Xcos debug:   propertyUpdated( 22 , LINK , PARENT_DIAGRAM ) : SUCCESS
 Xcos trace:   propertyUpdated( 22 , LINK , PARENT_BLOCK ) : NO_CHANGES
@@ -845,6 +864,7 @@ Xcos trace:   propertyUpdated( 26 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 23 , BLOCK , EVENT_OUTPUTS ) : SUCCESS
 Xcos trace:   propertyUpdated( 23 , BLOCK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 23 , BLOCK , CHILDREN ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 23 , BLOCK , LABEL ) : NO_CHANGES
 Xcos trace:   objectReferenced( 23 , BLOCK ) : 1
 Xcos debug:   propertyUpdated( 23 , BLOCK , PARENT_DIAGRAM ) : SUCCESS
 Xcos trace:   propertyUpdated( 23 , BLOCK , PARENT_BLOCK ) : NO_CHANGES
@@ -864,7 +884,7 @@ Xcos trace:   objectUnreferenced( 22 , LINK ) : 0
 Xcos info:    objectCreated( 27 , LINK )
 Xcos debug:   propertyUpdated( 27 , LINK , CONTROL_POINTS ) : SUCCESS
 Xcos debug:   propertyUpdated( 27 , LINK , CONTROL_POINTS ) : SUCCESS
-Xcos trace:   propertyUpdated( 27 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 27 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 27 , LINK , THICK ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 27 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 27 , LINK , KIND ) : SUCCESS
@@ -877,6 +897,7 @@ Xcos info:    objectCloned( 27 , 28 , LINK )
 Xcos debug:   propertyUpdated( 28 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 28 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 28 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 28 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 28 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 28 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 28 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -887,6 +908,7 @@ Xcos trace:   propertyUpdated( 28 , LINK , PARENT_DIAGRAM ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 28 , LINK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 28 , LINK , SOURCE_PORT ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 28 , LINK , DESTINATION_PORT ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 28 , LINK , LABEL ) : NO_CHANGES
 Xcos trace:   objectReferenced( 28 , LINK ) : 1
 Xcos debug:   propertyUpdated( 28 , LINK , PARENT_DIAGRAM ) : SUCCESS
 Xcos trace:   propertyUpdated( 28 , LINK , PARENT_BLOCK ) : NO_CHANGES
@@ -907,7 +929,7 @@ Xcos info:    objectDeleted( 27 , LINK )
 Xcos info:    objectCreated( 29 , LINK )
 Xcos debug:   propertyUpdated( 29 , LINK , CONTROL_POINTS ) : SUCCESS
 Xcos debug:   propertyUpdated( 29 , LINK , CONTROL_POINTS ) : SUCCESS
-Xcos trace:   propertyUpdated( 29 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 29 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 29 , LINK , THICK ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 29 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 29 , LINK , KIND ) : SUCCESS
@@ -921,6 +943,7 @@ Xcos info:    objectCloned( 29 , 30 , LINK )
 Xcos debug:   propertyUpdated( 30 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 30 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 30 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 30 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 30 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 30 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 30 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -931,6 +954,7 @@ Xcos trace:   propertyUpdated( 30 , LINK , PARENT_DIAGRAM ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 30 , LINK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 30 , LINK , SOURCE_PORT ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 30 , LINK , DESTINATION_PORT ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 30 , LINK , LABEL ) : NO_CHANGES
 Xcos trace:   objectReferenced( 30 , LINK ) : 1
 Xcos debug:   propertyUpdated( 30 , LINK , PARENT_DIAGRAM ) : SUCCESS
 Xcos trace:   propertyUpdated( 30 , LINK , PARENT_BLOCK ) : NO_CHANGES
@@ -954,6 +978,10 @@ Xcos trace:   objectReferenced( 31 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 31 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , EXPRS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , OUTPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , DESCRIPTION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , STYLE ) : NO_CHANGES
 Xcos trace:   objectUnreferenced( 31 , BLOCK ) : 0
@@ -982,6 +1010,10 @@ Xcos trace:   objectReferenced( 31 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 31 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 31 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos trace:   propertyUpdated( 31 , BLOCK , EXPRS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , OUTPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , DESCRIPTION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , STYLE ) : NO_CHANGES
 Xcos trace:   objectUnreferenced( 31 , BLOCK ) : 0
@@ -991,6 +1023,10 @@ Xcos trace:   objectReferenced( 31 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 31 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , EXPRS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , OUTPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , DESCRIPTION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , STYLE ) : NO_CHANGES
 Xcos trace:   objectUnreferenced( 31 , BLOCK ) : 0
@@ -1000,10 +1036,12 @@ Xcos trace:   objectReferenced( 31 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 31 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , GEOMETRY ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , EXPRS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , INPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , OUTPUTS ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 31 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
 Xcos info:    objectCreated( 32 , PORT )
 Xcos debug:   propertyUpdated( 32 , PORT , SOURCE_BLOCK ) : SUCCESS
 Xcos debug:   propertyUpdated( 32 , PORT , PORT_KIND ) : SUCCESS
-Xcos trace:   propertyUpdated( 32 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 31 , BLOCK , EVENT_OUTPUTS ) : SUCCESS
 Xcos trace:   propertyUpdated( 31 , BLOCK , DESCRIPTION ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , STYLE ) : NO_CHANGES
@@ -1143,7 +1181,7 @@ Xcos trace:   propertyUpdated( 33 , BLOCK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 33 , BLOCK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 33 , BLOCK , DSTATE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 33 , BLOCK , EQUATIONS ) : NO_CHANGES
-Xcos debug:   propertyUpdated( 33 , BLOCK , EXPRS ) : SUCCESS
+Xcos trace:   propertyUpdated( 33 , BLOCK , EXPRS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 33 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos trace:   propertyUpdated( 33 , BLOCK , ODSTATE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 33 , BLOCK , OPAR ) : NO_CHANGES
@@ -1188,12 +1226,12 @@ Xcos debug:   propertyUpdated( 33 , BLOCK , EVENT_INPUTS ) : SUCCESS
 Xcos trace:   propertyUpdated( 33 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 33 , BLOCK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 33 , BLOCK , CHILDREN ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 33 , BLOCK , LABEL ) : NO_CHANGES
 Xcos info:    objectCreated( 35 , BLOCK )
 Xcos info:    objectCloned( 18 , 35 , BLOCK )
 Xcos trace:   propertyUpdated( 35 , BLOCK , DEBUG_LEVEL ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 35 , BLOCK , SIM_FUNCTION_API ) : SUCCESS
 Xcos trace:   propertyUpdated( 35 , BLOCK , DESCRIPTION ) : NO_CHANGES
-Xcos debug:   propertyUpdated( 35 , BLOCK , EXPRS ) : SUCCESS
 Xcos debug:   propertyUpdated( 35 , BLOCK , INTERFACE_FUNCTION ) : SUCCESS
 Xcos trace:   propertyUpdated( 35 , BLOCK , NAME ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 35 , BLOCK , SIM_BLOCKTYPE ) : SUCCESS
@@ -1264,11 +1302,13 @@ Xcos trace:   propertyUpdated( 37 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 35 , BLOCK , EVENT_OUTPUTS ) : SUCCESS
 Xcos trace:   propertyUpdated( 35 , BLOCK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 35 , BLOCK , CHILDREN ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 35 , BLOCK , LABEL ) : NO_CHANGES
 Xcos info:    objectCreated( 38 , LINK )
 Xcos info:    objectCloned( 22 , 38 , LINK )
 Xcos debug:   propertyUpdated( 38 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 38 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 38 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 38 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 38 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 38 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 38 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -1279,6 +1319,7 @@ Xcos trace:   propertyUpdated( 38 , LINK , PARENT_DIAGRAM ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 38 , LINK , PARENT_BLOCK ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 38 , LINK , SOURCE_PORT ) : SUCCESS
 Xcos trace:   propertyUpdated( 38 , LINK , DESTINATION_PORT ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 38 , LINK , LABEL ) : NO_CHANGES
 Xcos info:    objectCreated( 39 , BLOCK )
 Xcos info:    objectCloned( 23 , 39 , BLOCK )
 Xcos trace:   propertyUpdated( 39 , BLOCK , DEBUG_LEVEL ) : NO_CHANGES
@@ -1371,11 +1412,13 @@ Xcos trace:   propertyUpdated( 42 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 39 , BLOCK , EVENT_OUTPUTS ) : SUCCESS
 Xcos trace:   propertyUpdated( 39 , BLOCK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 39 , BLOCK , CHILDREN ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 39 , BLOCK , LABEL ) : NO_CHANGES
 Xcos info:    objectCreated( 43 , LINK )
 Xcos info:    objectCloned( 28 , 43 , LINK )
 Xcos debug:   propertyUpdated( 43 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 43 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 43 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 43 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 43 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 43 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 43 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -1386,11 +1429,13 @@ Xcos trace:   propertyUpdated( 43 , LINK , PARENT_DIAGRAM ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 43 , LINK , PARENT_BLOCK ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 43 , LINK , SOURCE_PORT ) : SUCCESS
 Xcos debug:   propertyUpdated( 43 , LINK , DESTINATION_PORT ) : SUCCESS
+Xcos trace:   propertyUpdated( 43 , LINK , LABEL ) : NO_CHANGES
 Xcos info:    objectCreated( 44 , LINK )
 Xcos info:    objectCloned( 30 , 44 , LINK )
 Xcos debug:   propertyUpdated( 44 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 44 , LINK , KIND ) : SUCCESS
 Xcos trace:   propertyUpdated( 44 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 44 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 44 , LINK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 44 , LINK , UID ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 44 , LINK , CONTROL_POINTS ) : SUCCESS
@@ -1401,6 +1446,7 @@ Xcos trace:   propertyUpdated( 44 , LINK , PARENT_DIAGRAM ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 44 , LINK , PARENT_BLOCK ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 44 , LINK , SOURCE_PORT ) : SUCCESS
 Xcos debug:   propertyUpdated( 44 , LINK , DESTINATION_PORT ) : SUCCESS
+Xcos trace:   propertyUpdated( 44 , LINK , LABEL ) : NO_CHANGES
 Xcos trace:   objectReferenced( 33 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 33 , BLOCK , PARENT_DIAGRAM ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 33 , BLOCK , PARENT_BLOCK ) : SUCCESS
@@ -1468,6 +1514,7 @@ Xcos trace:   objectReferenced( 31 , BLOCK ) : 3
 Xcos debug:   propertyUpdated( 31 , BLOCK , NAME ) : SUCCESS
 Xcos trace:   propertyUpdated( 31 , BLOCK , DIAGRAM_CONTEXT ) : NO_CHANGES
 Xcos trace:   objectUnreferenced( 31 , BLOCK ) : 2
+Xcos info:    Ignored "version" field for block 31.
 Xcos trace:   objectUnreferenced( 31 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 31 , BLOCK , IPAR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 31 , BLOCK , OPAR ) : NO_CHANGES
@@ -1605,14 +1652,14 @@ Xcos info:    objectDeleted( 11 , BLOCK )
 Xcos info:    objectCreated( 45 , LINK )
 Xcos trace:   propertyUpdated( 45 , LINK , CONTROL_POINTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 45 , LINK , CONTROL_POINTS ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 45 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 45 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 45 , LINK , THICK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 45 , LINK , COLOR ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 45 , LINK , KIND ) : NO_CHANGES
 Xcos info:    objectCreated( 46 , LINK )
 Xcos trace:   propertyUpdated( 46 , LINK , CONTROL_POINTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 46 , LINK , CONTROL_POINTS ) : NO_CHANGES
-Xcos trace:   propertyUpdated( 46 , LINK , DESCRIPTION ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 46 , LINK , NAME ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 46 , LINK , THICK ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 46 , LINK , COLOR ) : SUCCESS
 Xcos debug:   propertyUpdated( 46 , LINK , KIND ) : SUCCESS
@@ -1682,7 +1729,7 @@ Xcos trace:   propertyUpdated( 48 , BLOCK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 48 , BLOCK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 48 , BLOCK , DSTATE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 48 , BLOCK , EQUATIONS ) : NO_CHANGES
-Xcos debug:   propertyUpdated( 48 , BLOCK , EXPRS ) : SUCCESS
+Xcos trace:   propertyUpdated( 48 , BLOCK , EXPRS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 48 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos trace:   propertyUpdated( 48 , BLOCK , ODSTATE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 48 , BLOCK , OPAR ) : NO_CHANGES
@@ -1727,6 +1774,7 @@ Xcos trace:   propertyUpdated( 48 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 48 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 48 , BLOCK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 48 , BLOCK , CHILDREN ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 48 , BLOCK , LABEL ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 49 , PORT , CONNECTED_SIGNALS ) : NO_CHANGES
 Xcos trace:   objectReferenced( 48 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 48 , BLOCK , GEOMETRY ) : NO_CHANGES
@@ -1838,7 +1886,7 @@ Xcos trace:   propertyUpdated( 50 , BLOCK , STYLE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 50 , BLOCK , UID ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 50 , BLOCK , DSTATE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 50 , BLOCK , EQUATIONS ) : NO_CHANGES
-Xcos debug:   propertyUpdated( 50 , BLOCK , EXPRS ) : SUCCESS
+Xcos trace:   propertyUpdated( 50 , BLOCK , EXPRS ) : NO_CHANGES
 Xcos debug:   propertyUpdated( 50 , BLOCK , GEOMETRY ) : SUCCESS
 Xcos trace:   propertyUpdated( 50 , BLOCK , ODSTATE ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 50 , BLOCK , OPAR ) : NO_CHANGES
@@ -1883,6 +1931,7 @@ Xcos trace:   propertyUpdated( 50 , BLOCK , EVENT_INPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 50 , BLOCK , EVENT_OUTPUTS ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 50 , BLOCK , PARENT_BLOCK ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 50 , BLOCK , CHILDREN ) : NO_CHANGES
+Xcos trace:   propertyUpdated( 50 , BLOCK , LABEL ) : NO_CHANGES
 Xcos trace:   objectReferenced( 50 , BLOCK ) : 1
 Xcos trace:   propertyUpdated( 1 , BLOCK , LABEL ) : NO_CHANGES
 Xcos trace:   propertyUpdated( 1 , BLOCK , INPUTS ) : NO_CHANGES

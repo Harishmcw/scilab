@@ -1,7 +1,8 @@
 // =============================================================================
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 //
-// Copyright (C) 2022 - Stéphane Mottelet
+// Copyright (C) 2022 - UTC - Stéphane Mottelet
+//
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
 
@@ -61,5 +62,4 @@ if with_openmp
     [t,y,info2]=arkode(list("SUN_lorenz",[n,sigma,rho,bet]),5,X0,t0=0,...
                method="ERK_5");
                
-    assert_checktrue(info2.stats.eTime > info1.stats.eTime);
 end

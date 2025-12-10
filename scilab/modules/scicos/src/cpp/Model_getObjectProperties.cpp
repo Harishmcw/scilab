@@ -38,6 +38,7 @@ namespace org_scilab_modules_scicos
 
 bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, double& v) const
 {
+    v = {};
     model::BaseObject* baseObject = object;
     if (baseObject == nullptr)
     {
@@ -94,6 +95,7 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
 
 bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, int& v) const
 {
+    v = {};
     model::BaseObject* baseObject = object;
     if (baseObject == nullptr)
     {
@@ -177,6 +179,7 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
 
 bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, bool& v) const
 {
+    v = {};
     model::BaseObject* baseObject = object;
     if (baseObject == nullptr)
     {
@@ -233,6 +236,7 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
 
 bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, std::string& v) const
 {
+    v = {};
     model::BaseObject* baseObject = object;
     if (baseObject == nullptr)
     {
@@ -283,25 +287,31 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
                 std::vector<double> exprs;
                 o->getExprs(exprs);
 
-                //  * type
-                //  * number of dims
-                //  * scalar 1x1
-                //  * string length
-                //  * utf8 content \0 terminated
+                //  [0] type
+                //  [1] number of dims
+                //  [2] scalar 1x1
+                //  [3] scalar 1x1
+                //  [4] string length
+                //  [5] utf8 content \0 terminated
                 if (exprs.size() < 6)
                     return false;
                 if (exprs[0] != sci_strings)
                     return false;
-                if (exprs[1] < 2)
+                if (exprs[1] != 2)
                     return false;
-                if (exprs[2] < 1)
+                if (exprs[2] != 1)
                     return false;
-                if (exprs[3] < 1)
+                if (exprs[3] != 1)
                     return false;
                 size_t len = (size_t)exprs[4] * sizeof(double) / sizeof(char);
 
-                char* data = (char*)&(exprs[5]);
-                v.assign((char*)data, len);
+                const char* first = (const char*)&(exprs[5]);
+                const char* last = std::char_traits<char>::find(first, len, '\0');
+                if (last == nullptr || first[len -1] != '\0')
+                    // there is no \0 ending the string, ignore
+                    return false;
+                // this is a \0 terminated string, assign
+                v.assign(first, (size_t)(last - first + 1));
                 return true;
             }
             case STYLE:
@@ -364,6 +374,9 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
         model::Link* o = static_cast<model::Link*>(baseObject);
         switch (p)
         {
+            case NAME:
+                o->getName(v);
+                return true;
             case DESCRIPTION:
                 o->getDescription(v);
                 return true;
@@ -406,6 +419,7 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
 
 bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, ScicosID& v) const
 {
+    v = {};
     model::BaseObject* baseObject = object;
     if (baseObject == nullptr)
     {
@@ -499,6 +513,7 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
 
 bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, model::BaseObject*& v) const
 {
+    v = {};
     ScicosID id;
     if (getObjectProperty(object, p, id))
     {
@@ -514,6 +529,7 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
 
 bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, std::vector<double>& v) const
 {
+    v = {};
     model::BaseObject* baseObject = object;
     if (baseObject == nullptr)
     {
@@ -609,6 +625,7 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
 
 bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, std::vector<int>& v) const
 {
+    v = {};
     model::BaseObject* baseObject = object;
     if (baseObject == nullptr)
     {
@@ -688,8 +705,9 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
     return false;
 }
 
-bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, std::vector<bool>& /*v*/) const
+bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, std::vector<bool>& v) const
 {
+    v = {};
     model::BaseObject* baseObject = object;
     if (baseObject == nullptr)
     {
@@ -742,6 +760,7 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
 
 bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, std::vector<std::string>& v) const
 {
+    v = {};
     model::BaseObject* baseObject = object;
     if (baseObject == nullptr)
     {
@@ -907,6 +926,7 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
 
 bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, std::vector<ScicosID>& v) const
 {
+    v = {};
     model::BaseObject* baseObject = object;
     if (baseObject == nullptr)
     {
@@ -983,8 +1003,7 @@ bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, 
 
 bool Model::getObjectProperty(model::BaseObject* object, object_properties_t p, std::vector<model::BaseObject*>& v) const
 {
-    v.clear();
-
+    v = {};
     std::vector<ScicosID> ids;
     if (!getObjectProperty(object, p, ids))
     {

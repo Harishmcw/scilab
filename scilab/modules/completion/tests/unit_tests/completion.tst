@@ -6,13 +6,15 @@
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
 
+// <-- NO CHECK REF -->
+
 //===============================
 // unit tests completion
 //===============================
 
 function [] = check_completion(actual, expected)
     for i = 1 : size(actual, "r")
-        [start,end,match] = regexp(actual(i,1), "/(?i)^(" + expected + ")/");
+        [_, _, match] = regexp(actual(i,1), "/(?i)^(" + expected + ")/");
         assert_checktrue(match <> "");
     end
 endfunction
@@ -122,7 +124,7 @@ assert_checkequal(r, ["FUNCTION_COMPLETION"; "function_completion"]);
 // Filter argument
 
 r = completion("ho");
-assert_checkequal(r, ["home"; "horizontalalignment"; "horner"; "host"; "hot"; "hotcolormap"; "hours"; "householder"]);
+assert_checkequal(r, ["home"; "horizontalalignment"; "horner"; "host"; "hot"; "hours"; "householder"]);
 
 r = completion("ho", "functions");
 assert_checkequal(r, "host");
@@ -131,7 +133,7 @@ r = completion("ho", "commands");
 assert_checkequal(r, []);
 
 r = completion("ho", "macros");
-assert_checkequal(r, ["horner"; "hot"; "hotcolormap"; "hours"; "householder"]);
+assert_checkequal(r, ["horner"; "hot"; "hours"; "householder"]);
 
 r = completion("ho", "variables");
 assert_checkequal(r, "home");
@@ -170,7 +172,7 @@ assert_checkequal(r, []);
 assert_checkequal(functions, ["host"]);
 assert_checkequal(commands, []);
 assert_checkequal(variables, ["home"]);
-assert_checkequal(macros, ["horner"; "hot"; "hotcolormap"; "hours"; "householder"]);
+assert_checkequal(macros, ["horner"; "hot"; "hours"; "householder"]);
 assert_checkequal(graphic_properties, ["horizontalalignment"]);
 assert_checkequal(files, []);
 
