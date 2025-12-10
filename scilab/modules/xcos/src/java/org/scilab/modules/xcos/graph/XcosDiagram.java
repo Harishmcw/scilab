@@ -840,6 +840,36 @@ public class XcosDiagram extends ScilabGraph {
     }
 
     /**
+     * On clone, regenerate UID for cloned SuperBlock to ensure sub-system (eg. independant graph) does not have the same UID
+     */
+    @Override
+    public Object[] cloneCells(Object[] cells, boolean allowInvalidEdges) {
+        Object[] clonedCells = super.cloneCells(cells, allowInvalidEdges);
+        // share controller and children vector
+        JavaController controller = null;
+        VectorOfScicosID children = null;
+
+        for (Object cell : clonedCells) {
+            if (cell instanceof XcosCell) {
+                XcosCell superBlock = (XcosCell) cell;
+                if (controller == null) {
+                    controller = new JavaController();
+                }
+                if (children == null) {
+                    children = new VectorOfScicosID();
+                }
+                controller.getObjectProperty(superBlock.getUID(),superBlock.getKind(), ObjectProperties.CHILDREN, children);
+                for (int i = 0; i < children.size(); i++) {
+                    long id = children.get(i);
+                    controller.setObjectProperty(id, controller.getKind(id), ObjectProperties.UID, new UID().toString());
+                }
+            }
+        }
+
+        return clonedCells;
+    }
+
+    /**
      * Add an edge from a source to the target.
      *
      * @param cell the edge to add (may be null)
