@@ -1,4 +1,4 @@
-/*
+﻿/*
 *  Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 *  Copyright (C) 2008-2008 - DIGITEO - Antoine ELIAS
 *  Copyright (C) 2010-2010 - DIGITEO - Bruno JOFRET
@@ -829,19 +829,22 @@ InternalType* GenericMinus(InternalType* _pLeftOperand, InternalType* _pRightOpe
 template<class T, class U, class O>
 InternalType* sub_M_M(T *_pL, U *_pR)
 {
-    int iDimsL = _pL->getDims();
-    int iDimsR = _pR->getDims();
-
-    if (iDimsL != iDimsR)
-    {
-        // call overload
-        return nullptr;
-    }
-
     std::wstring error = checkSameSize(_pL, _pR, op);
     if (error.empty() == false)
     {
-        throw ast::InternalError(error);
+        O* pOut = nullptr;
+        auto plan = makeExpandPlan(_pL, _pR, pOut, error);
+
+        auto l = _pL->get();
+        auto r = _pR->get();
+        auto o = pOut->get();
+
+        expandApply(plan, [&](int iL, int iR, int iO)
+        {
+            sub(l[iL], r[iR], o + iO);
+        });
+
+        return pOut;
     }
 
     O* pOut = new O(_pL->getDims(), _pR->getDimsArray());
@@ -853,21 +856,28 @@ InternalType* sub_M_M(T *_pL, U *_pR)
 template<class T, class U, class O>
 InternalType* sub_M_MC(T *_pL, U *_pR)
 {
-    int iDimsL = _pL->getDims();
-    int iDimsR = _pR->getDims();
-
-    if (iDimsL != iDimsR)
-    {
-        // call overload
-        return nullptr;
-    }
-
     std::wstring error = checkSameSize(_pL, _pR, op);
     if (error.empty() == false)
     {
-        throw ast::InternalError(error);
+        O* pOut = nullptr;
+        auto plan = makeExpandPlan(_pL, _pR, pOut, error);
+
+        auto l = _pL->get();
+        auto r = _pR->get();
+        auto ri = _pR->getImg();
+        auto o = pOut->get();
+        auto oi = pOut->getImg();
+
+        double li = 0;
+        expandApply(plan, [&](int iL, int iR, int iO)
+        {
+            sub(l[iL], li, r[iR], ri[iR], o + iO, oi + iO);
+        });
+
+        return pOut;
     }
 
+    int iDimsL = _pL->getDims();
     O* pOut = new O(iDimsL, _pL->getDimsArray(), true);
 
     sub(_pL->get(), (size_t)_pL->getSize(), _pR->get(), _pR->getImg(), pOut->get(), pOut->getImg());
@@ -909,21 +919,28 @@ InternalType* sub_M_E(T *_pL, U * /*_pR*/)
 template<class T, class U, class O>
 InternalType* sub_MC_M(T *_pL, U *_pR)
 {
-    int iDimsL = _pL->getDims();
-    int iDimsR = _pR->getDims();
-
-    if (iDimsL != iDimsR)
-    {
-        //call overload
-        return nullptr;
-    }
-
     std::wstring error = checkSameSize(_pL, _pR, op);
     if (error.empty() == false)
     {
-        throw ast::InternalError(error);
+        O* pOut = nullptr;
+        auto plan = makeExpandPlan(_pL, _pR, pOut, error);
+
+        auto l = _pL->get();
+        auto li = _pL->getImg();
+        auto r = _pR->get();
+        auto o = pOut->get();
+        auto oi = pOut->getImg();
+
+        double ri = 0;
+        expandApply(plan, [&](int iL, int iR, int iO)
+        {
+            sub(l[iL], li[iL], r[iR], ri, o + iO, oi + iO);
+        });
+
+        return pOut;
     }
 
+    int iDimsL = _pL->getDims();
     O* pOut = new O(iDimsL, _pL->getDimsArray(), true);
 
     sub(_pL->get(), _pL->getImg(), (size_t)_pL->getSize(), _pR->get(), pOut->get(), pOut->getImg());
@@ -933,22 +950,28 @@ InternalType* sub_MC_M(T *_pL, U *_pR)
 template<class T, class U, class O>
 InternalType* sub_MC_MC(T *_pL, U *_pR)
 {
-    int iDimsL = _pL->getDims();
-    int iDimsR = _pR->getDims();
-
-    if (iDimsL != iDimsR)
-    {
-        return nullptr;
-    }
-
     std::wstring error = checkSameSize(_pL, _pR, op);
     if (error.empty() == false)
     {
-        throw ast::InternalError(error);
+        O* pOut = nullptr;
+        auto plan = makeExpandPlan(_pL, _pR, pOut, error);
+
+        auto l = _pL->get();
+        auto li = _pL->getImg();
+        auto r = _pR->get();
+        auto ri = _pR->getImg();
+        auto o = pOut->get();
+        auto oi = pOut->getImg();
+
+        expandApply(plan, [&](int iL, int iR, int iO)
+        {
+            sub(l[iL], li[iL], r[iR], ri[iR], o + iO, oi + iO);
+        });
+
+        return pOut;
     }
 
-    O* pOut = new O(iDimsL, _pL->getDimsArray(), true);
-
+    O* pOut = new O(_pL->getDims(), _pL->getDimsArray(), true);
     sub(_pL->get(), _pL->getImg(), (size_t)_pL->getSize(), _pR->get(), _pR->getImg(), pOut->get(), pOut->getImg());
     return pOut;
 }
@@ -1737,20 +1760,70 @@ template<> InternalType* sub_M_M<Polynom, Polynom, Polynom>(Polynom* _pL, Polyno
         return pOut;
     }
 
-    //check dimension compatibilities
-    int iDims1  = _pL->getDims();
-    int iDims2  = _pR->getDims();
-
-    if (iDims1 != iDims2)
-    {
-        // call overload
-        return nullptr;
-    }
-
     std::wstring error = checkSameSize(_pL, _pR, op);
     if (error.empty() == false)
     {
-        throw ast::InternalError(error);
+        Polynom* pOut = nullptr;
+        auto plan = makeExpandPlan(_pL, _pR, pOut, error);
+        pOut->setVariableName(_pL->getVariableName());
+
+        auto l = _pL->get();
+        auto r = _pR->get();
+
+        expandApply(plan, [&](int iL, int iR, int iO)
+        {
+            SinglePoly* valL = l[iL];
+            SinglePoly* valR = r[iR];
+            int iRank = std::max(valL->getRank(), valR->getRank());
+            SinglePoly* valO = nullptr;
+            double* pValOutR = nullptr;
+            double* pValOutI = nullptr;
+
+            bool complexL = valL->isComplex();
+            bool complexR = valR->isComplex();
+            if (complexL || complexR)
+            {
+                valO = new SinglePoly(&pValOutR, &pValOutI, iRank);
+            }
+            else
+            {
+                valO = new SinglePoly(&pValOutR, iRank);
+            }
+
+            if (complexL == false && complexR == false)
+            {
+                iSubtractScilabPolynomToScilabPolynom(
+                    valL->get(), valL->getRank() + 1,
+                    valR->get(), valR->getRank() + 1,
+                    valO->get(), valO->getRank() + 1);
+            }
+            else if (complexL == false && complexR == true)
+            {
+                iAddScilabPolynomToComplexPoly(
+                    valL->get(), valL->getRank() + 1,
+                    valR->get(), valR->getImg(), valR->getRank() + 1,
+                    valO->get(), valO->getImg(), valO->getRank() + 1);
+            }
+            else if (complexL == true && complexR == false)
+            {
+                iAddScilabPolynomToComplexPoly(
+                    valR->get(), valR->getRank() + 1,
+                    valL->get(), valL->getImg(), valL->getRank() + 1,
+                    valO->get(), valO->getImg(), valO->getRank() + 1);
+            }
+            else if (complexL == true && complexR == true)
+            {
+                iAddComplexPolyToComplexPoly(
+                    valL->get(), valL->getImg(), valL->getRank() + 1,
+                    valR->get(), valR->getImg(), valR->getRank() + 1,
+                    valO->get(), valO->getImg(), valO->getRank() + 1);
+            }
+
+            valO->updateRank();
+            pOut->set(iO, valO);
+            valO->killMe(); });
+
+        return pOut;
     }
 
     int *pRankOut   = new int[_pL->getSize()];
@@ -1764,7 +1837,7 @@ template<> InternalType* sub_M_M<Polynom, Polynom, Polynom>(Polynom* _pL, Polyno
         pRankOut[i] = std::max(pRank1[i], pRank2[i]);
     }
 
-    pOut = new Polynom(_pR->getVariableName(), iDims1, _pL->getDimsArray(), pRankOut);
+    pOut = new Polynom(_pR->getVariableName(), _pL->getDims(), _pL->getDimsArray(), pRankOut);
     bool isOutComplex =  _pL->isComplex() || _pR->isComplex();
 
     //Result P1(i) - P2(i)
