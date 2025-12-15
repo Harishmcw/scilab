@@ -247,7 +247,7 @@ libscicore_la_etc_DATA = etc/core.quit etc/core.start
 
 #### core : xsl files ####
 libscicore_la_xsldir = $(mydatadir)/etc
-libscicore_la_xsl_DATA = etc/help_md.xsl etc/help_proto.xsl etc/help_text.xsl
+libscicore_la_xsl_DATA = etc/help_text.xsl
 
 #### core :  dtd files ####
 libscicore_la_xmldir = $(mydatadir)/xml
