@@ -20,7 +20,7 @@
 #include "dynlib_ast.h"
 
 EXTERN_AST void initOperationArray();
-EXTERN_AST std::wstring checkSameSize(types::GenericType*, types::GenericType*, std::wstring op);
+EXTERN_AST bool checkSameSize(types::GenericType*, types::GenericType*);
 EXTERN_AST std::wstring errorSameSize(types::GenericType*, types::GenericType*, std::wstring op);
 EXTERN_AST std::wstring errorMultiplySize(types::GenericType*, types::GenericType*);
 
@@ -47,7 +47,7 @@ struct BroadcastPlan
 };
 
 template<class T, class U, class O>
-inline BroadcastPlan makeExpandPlan(T* l, U* r, O*& o, const std::wstring& error)
+inline BroadcastPlan makeExpandPlan(T* l, U* r, O*& o, const std::wstring& op)
 {
     std::vector<int> dimsL(l->getDimsArray(), l->getDimsArray() + l->getDims());
     std::vector<int> dimsR(r->getDimsArray(), r->getDimsArray() + r->getDims());
@@ -65,7 +65,7 @@ inline BroadcastPlan makeExpandPlan(T* l, U* r, O*& o, const std::wstring& error
     {
         if (dimsL[i] != dimsR[i] && dimsL[i] != 1 && dimsR[i] != 1)
         {
-            throw ast::InternalError(error);
+            throw ast::InternalError(errorSameSize(l, r, op));
         }
 
         plan.dimsO.push_back(std::max(dimsL[i], dimsR[i]));

@@ -1090,11 +1090,10 @@ int AddDoubleToSparse(Double* d, Sparse* sp, GenericType** pDRes)
 template<class T, class U, class O>
 InternalType* add_M_M(T *_pL, U *_pR)
 {
-    std::wstring error = checkSameSize(_pL, _pR, op);
-    if (error.empty() == false)
+    if (checkSameSize(_pL, _pR) == false)
     {
         O* pOut = nullptr;
-        auto plan = makeExpandPlan(_pL, _pR, pOut, error);
+        auto plan = makeExpandPlan(_pL, _pR, pOut, op);
 
         auto l = _pL->get();
         auto r = _pR->get();
@@ -1115,11 +1114,10 @@ InternalType* add_M_M(T *_pL, U *_pR)
 template<class T, class U, class O>
 InternalType* add_M_MC(T *_pL, U *_pR)
 {
-    std::wstring error = checkSameSize(_pL, _pR, op);
-    if (error.empty() == false)
+    if (checkSameSize(_pL, _pR) == false)
     {
         O* pOut = nullptr;
-        auto plan = makeExpandPlan(_pL, _pR, pOut, error);
+        auto plan = makeExpandPlan(_pL, _pR, pOut, op);
 
         auto l = _pL->get();
         auto r = _pR->get();
@@ -1181,11 +1179,10 @@ InternalType* add_MC_M(T *_pL, U *_pR)
 template<class T, class U, class O>
 InternalType* add_MC_MC(T *_pL, U *_pR)
 {
-    std::wstring error = checkSameSize(_pL, _pR, op);
-    if (error.empty() == false)
+    if (checkSameSize(_pL, _pR) == false)
     {
         O* pOut = nullptr;
-        auto plan = makeExpandPlan(_pL, _pR, pOut, error);
+        auto plan = makeExpandPlan(_pL, _pR, pOut, op);
 
         auto l = _pL->get();
         auto li = _pL->getImg();
@@ -1660,11 +1657,10 @@ template<class T, class U, class O> types::InternalType* add_E_IC(T * /*_pL*/, U
 template<>
 InternalType* add_M_M<String, String, String>(String* _pL, String* _pR)
 {
-    std::wstring error = checkSameSize(_pL, _pR, op);
-    if (error.empty() == false)
+    if (checkSameSize(_pL, _pR) == false)
     {
         String* pOut = nullptr;
-        auto plan = makeExpandPlan(_pL, _pR, pOut, error);
+        auto plan = makeExpandPlan(_pL, _pR, pOut, op);
 
         auto l = _pL->get();
         auto r = _pR->get();
@@ -2062,11 +2058,10 @@ template<> InternalType* add_M_M<Polynom, Polynom, Polynom>(Polynom* _pL, Polyno
         return pOut;
     }
 
-    std::wstring error = checkSameSize(_pL, _pR, op);
-    if (error.empty() == false)
+    if (checkSameSize(_pL, _pR) == false)
     {
         Polynom* pOut = nullptr;
-        auto plan = makeExpandPlan(_pL, _pR, pOut, error);
+        auto plan = makeExpandPlan(_pL, _pR, pOut, op);
         pOut->setVariableName(_pL->getVariableName());
 
         auto l = _pL->get();
@@ -2323,11 +2318,10 @@ template<> InternalType* add_M_M<Double, Polynom, Polynom>(Double* _pL, Polynom*
         return pOut;
     }
 
-    std::wstring error = checkSameSize(_pL, _pR, op);
-    if (error.empty() == false)
+    if (checkSameSize(_pL, _pR) == false)
     {
         Polynom* pOut = nullptr;
-        auto plan = makeExpandPlan(_pL, _pR, pOut, error);
+        auto plan = makeExpandPlan(_pL, _pR, pOut, op);
 
         pOut->setVariableName(_pR->getVariableName());
 
@@ -2501,10 +2495,9 @@ template<> InternalType* add_M_M<Sparse, Sparse, Sparse>(Sparse* _pL, Sparse* _p
         return NULL;
     }
 
-    std::wstring error = checkSameSize(_pL, _pR, op);
-    if (error.empty() == false)
+    if (checkSameSize(_pL, _pR) == false)
     {
-        throw ast::InternalError(error);
+        throw ast::InternalError(errorSameSize(_pL, _pR, op));
     }
 
     types::Sparse* pOut = _pL->add(*_pR);
