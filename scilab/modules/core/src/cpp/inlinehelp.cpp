@@ -296,10 +296,6 @@ bool resolveXmlPath(const std::string& sciPath, const std::string& lang, const s
             return true;
         }
     }
-    else
-    {
-        return false;
-    }
 
     // fallback default language
     if(lang != "en_US")
