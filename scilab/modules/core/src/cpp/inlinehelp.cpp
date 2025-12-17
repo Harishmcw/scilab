@@ -346,11 +346,6 @@ bool transformXmlToText(const std::string& xmlPath, std::string& output, std::st
     return true;
 }
 
-std::string toUtf8(const std::wstring& value)
-{
-    return scilab::UTF8::toUTF8(value);
-}
-
 std::string trimTrailingSeparators(std::string path)
 {
     while (!path.empty() && (path.back() == '/' || path.back() == '\\'))
@@ -575,18 +570,16 @@ bool writeJsonFile(const std::filesystem::path& filePath, const std::map<std::st
 
 int generate_inline_links(const std::wstring& lang, const std::wstring& path)
 {
-    std::error_code ec;
-    std::wstring sciW = ConfigVariable::getSCIPath();
-    std::string sci = scilab::UTF8::toUTF8(sciW);
-    std::filesystem::path sciPath(sciW);
+    std::string sci = scilab::UTF8::toUTF8(ConfigVariable::getSCIPath());
+    std::filesystem::path sciPath(sci);
     std::filesystem::path modulePath(path);
 
-    bool isMainModule = normalizeSeparators(toUtf8(path)) == normalizeSeparators(toUtf8(sciW));
+    bool isMainModule = normalizeSeparators(scilab::UTF8::toUTF8(path)) == normalizeSeparators(sci);
 
     std::filesystem::path outputPath;
     std::filesystem::path toolboxBase;
     std::vector<std::wstring> xmlPaths;
-    bool toolboxValid = true;
+
     if (isMainModule)
     {
         outputPath = sciPath / "modules" / "core" / "inline" / lang;
@@ -596,7 +589,7 @@ int generate_inline_links(const std::wstring& lang, const std::wstring& path)
     {
         if (!computeToolboxBase(modulePath, toolboxBase))
         {
-            // Scierror(999, _("%s: Cannot determine toolbox location from path '%s'.\n"), fname, toUtf8(path).c_str());
+            // Scierror(999, _("%s: Cannot determine toolbox location from path '%s'.\n"), fname, scilab::UTF8::toUTF8(path).c_str());
             return -1;
         }
 
@@ -604,14 +597,14 @@ int generate_inline_links(const std::wstring& lang, const std::wstring& path)
         xmlPaths = listToolboxXmlForLanguage(scilab::UTF8::toUTF8(lang), toolboxBase);
     }
 
-    std::string sciUtf8 = normalizeSeparators(toUtf8(sciW));
-    std::string displayPath = replaceSciRoot(normalizeSeparators(toUtf8(outputPath.wstring())), sciUtf8);
+    std::string sciUtf8 = normalizeSeparators(sci);
+    std::string displayPath = replaceSciRoot(normalizeSeparators(outputPath.string()), sciUtf8);
     sciprint(_("\nBuilding the links file [%s] in %s.\n"), "inline", displayPath.c_str());
 
     std::map<std::string, std::string> links;
     for (const std::wstring& xmlPathW : xmlPaths)
     {
-        std::string xmlUtf8 = toUtf8(xmlPathW);
+        std::string xmlUtf8 = scilab::UTF8::toUTF8(xmlPathW);
         std::string normalizedXmlPath = normalizeSeparators(xmlUtf8);
 
         xmlDocPtr doc = xmlParseFile(normalizedXmlPath.c_str());
@@ -680,14 +673,14 @@ int generate_inline_links(const std::wstring& lang, const std::wstring& path)
     std::filesystem::create_directories(outputPath, mkdirEc);
     if (mkdirEc)
     {
-        // Scierror(999, _("%s: Cannot create directory: %s.\n"), fname, toUtf8(outputPath.wstring()).c_str());
+        // Scierror(999, _("%s: Cannot create directory: %s.\n"), fname, scilab::UTF8::toUTF8(outputPath.wstring()).c_str());
         return -5;
     }
 
     std::filesystem::path linksPath = outputPath / "links.json";
     if (!writeJsonFile(linksPath, links))
     {
-        // Scierror(999, _("%s: Cannot write file: %s.\n"), fname, toUtf8(linksPath.wstring()).c_str());
+        // Scierror(999, _("%s: Cannot write file: %s.\n"), fname, scilab::UTF8::toUTF8(linksPath.wstring()).c_str());
         return -6;
     }
 
@@ -766,7 +759,7 @@ int loadToolboxHelp(const std::wstring& path)
 
     const std::string sciPath = getSciPathUtf8();
     bool hadError = false;
-    std::string toolboxRoot = trimTrailingSeparators(normalizeSeparators(toUtf8(path)));
+    std::string toolboxRoot = trimTrailingSeparators(normalizeSeparators(scilab::UTF8::toUTF8(path)));
 
     std::filesystem::directory_iterator end;
     for (std::filesystem::directory_iterator langIt(inlinePath, ec); !ec && langIt != end; langIt.increment(ec))

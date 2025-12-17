@@ -17,6 +17,6 @@
 // inline doc fails for non existing language documentation
 //
 
-setlanguage ("en_PH");
+setlanguage("en_PH");
 err = execstr("help cos", "errcatch");
 assert_checkequal(err, 0);
