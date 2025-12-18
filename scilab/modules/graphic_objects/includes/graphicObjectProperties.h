@@ -431,9 +431,17 @@
 #define __GO_MARK_BACKGROUNDS__ 409
 #define __GO_NUM_MARK_BACKGROUNDS__ 410
 #define __GO_UI_FOCUS__ 411
-
 #define __GO_UI_BROWSER__ 412
 #define __GO_UI_DATA__ 413
 #define __GO_UI_DEBUG__ 414
+#define __GO_ROOT__ 415
+#define __GO_POINTER_LOCATION__ 416
+#define __GO_SCREENSIZE_PX__ 417
+#define __GO_SCREENSIZE_PT__ 418
+#define __GO_SCREENSIZE_MM__ 419
+#define __GO_SCREENSIZE_CM__ 420
+#define __GO_SCREENSIZE_IN__ 421
+#define __GO_SCREENSIZE_NORM__ 422
+#define __GO_SCREENDEPTH__ 423
 
 #endif /* !__GRAPHIC_OBJECT_PROPERTIES_H__ */

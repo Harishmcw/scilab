@@ -22,5 +22,6 @@
 ** Retrieve Scilab Console identifier.
 */
 GRAPHIC_OBJECTS_IMPEXP int getConsoleIdentifier(void);
+GRAPHIC_OBJECTS_IMPEXP int getRootIdentifier(void);
 
 #endif /* !__GETCONSOLEIDENTIFIER_H__ */

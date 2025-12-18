@@ -432,9 +432,17 @@ public class GraphicObjectProperties {
     public static final int __GO_MARK_BACKGROUNDS__ = 409;
     public static final int __GO_NUM_MARK_BACKGROUNDS__ = 410;
     public static final int __GO_UI_FOCUS__ = 411;
-
-    /* UI BROWSER */
     public static final int __GO_UI_BROWSER__ = 412;
     public static final int __GO_UI_DATA__ = 413;
     public static final int __GO_UI_DEBUG__ = 414;
+    public static final int __GO_ROOT__ = 415;
+    public static final int __GO_POINTER_LOCATION__ = 416;
+    public static final int __GO_SCREENSIZE_PX__ = 417;
+    public static final int __GO_SCREENSIZE_PT__ = 418;
+    public static final int __GO_SCREENSIZE_MM__ = 419;
+    public static final int __GO_SCREENSIZE_CM__ = 420;
+    public static final int __GO_SCREENSIZE_IN__ = 421;
+    public static final int __GO_SCREENSIZE_NORM__ = 422;
+    public static final int __GO_SCREENDEPTH__ = 423;
+
 }
