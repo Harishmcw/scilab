@@ -110,7 +110,17 @@ SLICOT_FORTRAN_SOURCES= \
     src/slicot/ssxmc.f \
     src/slicot/ZB03OD.f \
     src/slicot/riccpack.f \
-    src/slicot/Ex-schur.f \
+    src/slicot/ma02hd.f \
+    src/slicot/mb01rb.f \
+    src/slicot/mb01uy.f \
+    src/slicot/sb02mv.f \
+    src/slicot/sb02mw.f \
+    src/slicot/sb02ox.f \
+    src/slicot/sb02ow.f \
+    src/slicot/ZB02MV.f \
+    src/slicot/ZB02MW.f \
+    src/slicot/ZB02OX.f \
+    src/slicot/ZB02OW.f \
     src/fortran/voiddummy.f
 
 CACSD_FORTRAN_SOURCES = \
@@ -216,6 +226,9 @@ if IS_MACOSX
 src/fortran/sszer.lo: src/fortran/sszer.f
 	$(LIBTOOL) $(AM_V_lt)  --tag=F77 $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(F77) $(AM_FFLAGS) $(FFLAGS) -O0 -c -o src/fortran/sszer.lo src/fortran/sszer.f
 endif
+
+src/slicot/sb02sd.lo: src/slicot/sb02sd.f
+	$(LIBTOOL) $(AM_V_lt)  --tag=F77 $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(F77) $(AM_FFLAGS) $(FFLAGS) -fallow-argument-mismatch -c -o src/slicot/sb02sd.lo src/slicot/sb02sd.f
 
 libscicacsd_la_LDFLAGS = $(AM_LDFLAGS)
 

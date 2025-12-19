@@ -1,38 +1,36 @@
       SUBROUTINE MB01RU( UPLO, TRANS, M, N, ALPHA, BETA, R, LDR, A, LDA,
      $                   X, LDX, DWORK, LDWORK, INFO )
 C
-C     RELEASE 3.0, WGS COPYRIGHT 1997.
-C
 C     PURPOSE
 C
 C     To compute the matrix formula
 C        _
 C        R = alpha*R + beta*op( A )*X*op( A )',
-C                                                 _     
-C     where alpha and beta are scalars, R, X, and R are symmetric 
+C                                                 _
+C     where alpha and beta are scalars, R, X, and R are symmetric
 C     matrices, A is a general matrix, and op( A ) is one of
-C     
+C
 C        op( A ) = A   or   op( A ) = A'.
-C     
-C     The result is overwritten on R. 
+C
+C     The result is overwritten on R.
 C
 C     ARGUMENTS
 C
 C     Mode Parameters
 C
-C     UPLO    CHARACTER*1                                         
-C             Specifies which triangles of the symmetric matrices R 
+C     UPLO    CHARACTER*1
+C             Specifies which triangles of the symmetric matrices R
 C             and X are given as follows:
 C             = 'U':  the upper triangular part is given;
 C             = 'L':  the lower triangular part is given.
-C            
+C
 C     TRANS   CHARACTER*1
 C             Specifies the form of op( A ) to be used in the matrix
 C             multiplication as follows:
 C             = 'N':  op( A ) = A;
 C             = 'T':  op( A ) = A';
 C             = 'C':  op( A ) = A'.
-C            
+C
 C     Input/Output Parameters
 C
 C     M       (input) INTEGER           _
@@ -44,14 +42,14 @@ C             The order of the matrix X and the number of columns of the
 C             the matrix op( A ).  N >= 0.
 C
 C     ALPHA   (input) DOUBLE PRECISION
-C             The scalar alpha. When alpha is zero then R need not be  
+C             The scalar alpha. When alpha is zero then R need not be
 C             set before entry, except when R is identified with X in
 C             the call.
-C            
+C
 C     BETA    (input) DOUBLE PRECISION
 C             The scalar beta. When beta is zero then A and X are not
 C             referenced.
-C            
+C
 C     R       (input/output) DOUBLE PRECISION array, dimension (LDR,M)
 C             On entry with UPLO = 'U', the leading M-by-M upper
 C             triangular part of this array must contain the upper
@@ -59,11 +57,13 @@ C             triangular part of the symmetric matrix R.
 C             On entry with UPLO = 'L', the leading M-by-M lower
 C             triangular part of this array must contain the lower
 C             triangular part of the symmetric matrix R.
-C             On exit, the leading M-by-M upper triangular part (if 
-C             UPLO = 'U'), or lower triangular part (if UPLO = 'L'), of 
+C             On exit, the leading M-by-M upper triangular part (if
+C             UPLO = 'U'), or lower triangular part (if UPLO = 'L'), of
 C             this array contains the corresponding triangular part of
 C                                 _
-C             the computed matrix R.
+C             the computed matrix R. When R is identified with X in
+C             the call, after exit, the diagonal entries of R must be
+C             divided by 2.
 C
 C     LDR     INTEGER
 C             The leading dimension of array R.  LDR >= MAX(1,M).
@@ -116,25 +116,25 @@ C     METHOD
 C
 C     The matrix expression is efficiently evaluated taking the symmetry
 C     into account. Specifically, let X = T + T', with T an upper or
-C     lower triangular matrix, defined by 
+C     lower triangular matrix, defined by
 C
 C        T = triu( X ) - (1/2)*diag( X ),  if UPLO = 'U',
 C        T = tril( X ) - (1/2)*diag( X ),  if UPLO = 'L',
-C     
+C
 C     where triu, tril, and diag denote the upper triangular part, lower
 C     triangular part, and diagonal part of X, respectively. Then,
 C
 C        A*X*A' = ( A*T )*A' + A*( A*T )',  for TRANS = 'N',
 C        A'*X*A = A'*( T*A ) + ( T*A )'*A,  for TRANS = 'T', or 'C',
-C     
+C
 C     which involve BLAS 3 operations (DTRMM and DSYR2K).
 C
 C     NUMERICAL ASPECTS
 C
 C     The algorithm requires approximately
 C
-C                   2         2
-C        3/2 x M x N + 1/2 x M 
+C         2             2
+C        M x N + 1/2 x N x M
 C
 C     operations.
 C
@@ -148,7 +148,9 @@ C     V. Sima, Katholieke Univ. Leuven, Belgium, Jan. 1999.
 C
 C     REVISIONS
 C
-C     -
+C     A. Varga, German Aerospace Center, Oberpfaffenhofen, March 2004.
+C     V. Sima, Research Institute for Informatics, Bucharest, Mar. 2004,
+C     Sep. 2013, Dec. 2013.
 C
 C     KEYWORDS
 C
@@ -158,7 +160,7 @@ C     ******************************************************************
 C
 C     .. Parameters ..
       DOUBLE PRECISION  ZERO, ONE, TWO, HALF
-      PARAMETER         ( ZERO = 0.0D0, ONE = 1.0D0, TWO = 2.0D0, 
+      PARAMETER         ( ZERO = 0.0D0, ONE = 1.0D0, TWO = 2.0D0,
      $                  HALF = 0.5D0 )
 C     .. Scalar Arguments ..
       CHARACTER         TRANS, UPLO
@@ -172,7 +174,7 @@ C     .. External Functions ..
       LOGICAL           LSAME
       EXTERNAL          LSAME
 C     .. External Subroutines ..
-      EXTERNAL          DLACPY, DLASCL, DLASET, DSCAL, DSYR2K, DTRMM, 
+      EXTERNAL          DLACPY, DLASCL, DLASET, DSCAL, DSYR2K, DTRMM,
      $                  XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC         MAX
@@ -192,14 +194,14 @@ C
          INFO = -3
       ELSE IF( N.LT.0 ) THEN
          INFO = -4
-      ELSE IF( LDR.LT.M ) THEN
+      ELSE IF( LDR.LT.MAX( 1, M ) ) THEN
          INFO = -8
       ELSE IF( LDA.LT.1 .OR. ( LTRANS .AND. LDA.LT.N ) .OR.
      $                  ( .NOT.LTRANS .AND. LDA.LT.M ) ) THEN
-         INFO = -10    
+         INFO = -10
       ELSE IF( LDX.LT.MAX( 1, N ) ) THEN
          INFO = -12
-      ELSE IF( ( BETA.NE.ZERO .AND. LDWORK.LT.M*N ) 
+      ELSE IF( ( BETA.NE.ZERO .AND. LDWORK.LT.M*N )
      $     .OR.( BETA.EQ.ZERO .AND. LDWORK.LT.0 ) ) THEN
          INFO = -14
       END IF
@@ -214,28 +216,25 @@ C
 C
 C     Quick return if possible.
 C
-      IF ( M.EQ.0 ) 
+      IF ( M.EQ.0 )
      $   RETURN
 C
-      IF ( BETA.EQ.ZERO ) THEN
+      IF ( BETA.EQ.ZERO .OR. N.EQ.0 ) THEN
          IF ( ALPHA.EQ.ZERO ) THEN
 C
-C           Special case when both alpha = 0 and beta = 0.
+C           Special case alpha = 0.
 C
             CALL DLASET( UPLO, M, M, ZERO, ZERO, R, LDR )
          ELSE
 C
-C           Special case beta = 0.
+C           Special case beta = 0 or N = 0.
 C
-            IF ( ALPHA.NE.ONE ) 
+            IF ( ALPHA.NE.ONE )
      $         CALL DLASCL( UPLO, 0, 0, ONE, ALPHA, M, M, R, LDR, INFO )
          END IF
          RETURN
       END IF
 C
-      IF ( N.EQ.0 ) 
-     $   RETURN
-C     
 C     General case: beta <> 0.
 C     Compute W = op( A )*T or W = T*op( A ) in DWORK, and apply the
 C     updating formula (see METHOD section).
@@ -248,7 +247,6 @@ C
          CALL DLACPY( 'Full', N, M, A, LDA, DWORK, N )
          CALL DTRMM(  'Left', UPLO, 'NoTranspose', 'Non-unit', N, M,
      $                ONE, X, LDX, DWORK, N )
-         CALL DSCAL( N, TWO, X, LDX+1 )
          CALL DSYR2K( UPLO, TRANS, M, N, BETA, DWORK, N, A, LDA, ALPHA,
      $                R, LDR )
 C
@@ -257,11 +255,12 @@ C
          CALL DLACPY( 'Full', M, N, A, LDA, DWORK, M )
          CALL DTRMM(  'Right', UPLO, 'NoTranspose', 'Non-unit', M, N,
      $                ONE, X, LDX, DWORK, M )
-         CALL DSCAL( N, TWO, X, LDX+1 )
          CALL DSYR2K( UPLO, TRANS, M, N, BETA, DWORK, M, A, LDA, ALPHA,
      $                R, LDR )
 C
       END IF
+C
+      CALL DSCAL( N, TWO, X, LDX+1 )
 C
       RETURN
 C *** Last line of MB01RU ***

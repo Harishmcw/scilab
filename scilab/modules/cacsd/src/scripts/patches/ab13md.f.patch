@@ -1,0 +1,94 @@
+--- SLICOT-Reference-5.9/src/AB13MD.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/ab13md.f	2025-07-25 11:30:51.530502894 +0200
+@@ -196,8 +196,8 @@
+ C     ..
+ C     .. External Functions
+       DOUBLE PRECISION   DDOT, DLAMCH, DLANGE, ZLANGE
+-      LOGICAL            LSAME, SELECT
+-      EXTERNAL           DDOT, DLAMCH, DLANGE, LSAME, SELECT, ZLANGE
++      LOGICAL            LSAME, SELECT1
++      EXTERNAL           DDOT, DLAMCH, DLANGE, LSAME, SELECT1, ZLANGE
+ C     ..
+ C     .. External Subroutines ..
+       EXTERNAL           DCOPY, DGEMV, DLACPY, DLASET, DSCAL, DSYCON,
+@@ -687,7 +687,7 @@
+ C
+ C        Compute eig( Binv*A ).
+ C
+-         CALL ZGEES( 'N', 'N', SELECT, N, ZWORK( IZ11+1 ), N, SDIM,
++         CALL ZGEES( 'N', 'N', SELECT1, N, ZWORK( IZ11+1 ), N, SDIM,
+      $               ZWORK( IZ12+1 ), ZWORK, N, ZWORK( IZWRK+1 ),
+      $               LZWORK-IZWRK, DWORK( IWRK+1 ), BWORK, INFO2 )
+          IF( INFO2.GT.0 ) THEN
+@@ -772,7 +772,7 @@
+ C
+ C           Compute eig( W ).
+ C
+-            CALL ZGEES( 'N', 'N', SELECT, N, ZWORK( IZ13+1 ), N, SDIM,
++            CALL ZGEES( 'N', 'N', SELECT1, N, ZWORK( IZ13+1 ), N, SDIM,
+      $                  ZWORK( IZ14+1 ), ZWORK, N, ZWORK( IZWRK+1 ),
+      $                  LZWORK-IZWRK, DWORK( IWRK+1 ), BWORK, INFO2 )
+             IF( INFO2.GT.0 ) THEN
+@@ -881,7 +881,7 @@
+ C
+ C           Compute det( F ).
+ C
+-            CALL ZGEES( 'N', 'N', SELECT, N, ZWORK( IZ15+1 ), N, SDIM,
++            CALL ZGEES( 'N', 'N', SELECT1, N, ZWORK( IZ15+1 ), N, SDIM,
+      $                  ZWORK( IZ16+1 ), ZWORK, N, ZWORK( IZWRK+1 ),
+      $                  LZWORK-IZWRK, DWORK( IWRK+1 ), BWORK, INFO2 )
+             IF( INFO2.GT.0 ) THEN
+@@ -1089,7 +1089,7 @@
+ C
+ C              Compute eig( lambda*diag(B)-A ).
+ C
+-               CALL ZGEES( 'N', 'N', SELECT, N, ZWORK( IZ15+1 ), N,
++               CALL ZGEES( 'N', 'N', SELECT1, N, ZWORK( IZ15+1 ), N,
+      $                     SDIM, ZWORK( IZ16+1 ), ZWORK, N,
+      $                     ZWORK( IZWRK+1 ), LZWORK-IZWRK,
+      $                     DWORK( IWRK+1 ), BWORK, INFO2 )
+@@ -1177,7 +1177,7 @@
+ C
+ C           Compute det( F ).
+ C
+-            CALL ZGEES( 'N', 'N', SELECT, N, ZWORK( IZ15+1 ), N, SDIM,
++            CALL ZGEES( 'N', 'N', SELECT1, N, ZWORK( IZ15+1 ), N, SDIM,
+      $                  ZWORK( IZ16+1 ), ZWORK, N, ZWORK( IZWRK+1 ),
+      $                  LZWORK-IZWRK, DWORK( IWRK+1 ), BWORK, INFO2 )
+             IF( INFO2.GT.0 ) THEN
+@@ -1378,7 +1378,7 @@
+ C
+ C           Compute eig( lambda*diag(B)-A ).
+ C
+-            CALL ZGEES( 'N', 'N', SELECT, N, ZWORK( IZ15+1 ), N, SDIM,
++            CALL ZGEES( 'N', 'N', SELECT1, N, ZWORK( IZ15+1 ), N, SDIM,
+      $                  ZWORK( IZ16+1 ), ZWORK, N, ZWORK( IZWRK+1 ),
+      $                  LZWORK-IZWRK, DWORK( IWRK+1 ), BWORK, INFO2 )
+             IF( INFO2.GT.0 ) THEN
+@@ -1526,7 +1526,7 @@
+ C
+ C        Compute eig( y(1)*diag(B)-A ).
+ C
+-         CALL ZGEES( 'N', 'N', SELECT, N, ZWORK( IZ15+1 ), N, SDIM,
++         CALL ZGEES( 'N', 'N', SELECT1, N, ZWORK( IZ15+1 ), N, SDIM,
+      $               ZWORK( IZ16+1 ), ZWORK, N, ZWORK( IZWRK+1 ),
+      $               LZWORK-IZWRK, DWORK( IWRK+1 ), BWORK, INFO2 )
+          IF( INFO2.GT.0 ) THEN
+@@ -1616,7 +1616,7 @@
+ C
+ C           Compute eig( y(1)*diag(B)-A ).
+ C
+-            CALL ZGEES( 'N', 'N', SELECT, N, ZWORK( IZ15+1 ), N, SDIM,
++            CALL ZGEES( 'N', 'N', SELECT1, N, ZWORK( IZ15+1 ), N, SDIM,
+      $                  ZWORK( IZ16+1 ), ZWORK, N, ZWORK( IZWRK+1 ),
+      $                  LZWORK-IZWRK, DWORK( IWRK+1 ), BWORK, INFO2 )
+             IF( INFO2.GT.0 ) THEN
+@@ -1699,7 +1699,7 @@
+ C
+ C        Compute eig( y1(1)*diag(B)-A ).
+ C
+-         CALL ZGEES( 'N', 'N', SELECT, N, ZWORK( IZ15+1 ), N, SDIM,
++         CALL ZGEES( 'N', 'N', SELECT1, N, ZWORK( IZ15+1 ), N, SDIM,
+      $               ZWORK( IZ16+1 ), ZWORK, N, ZWORK( IZWRK+1 ),
+      $               LZWORK-IZWRK, DWORK( IWRK+1 ), BWORK, INFO2 )
+          IF( INFO2.GT.0 ) THEN

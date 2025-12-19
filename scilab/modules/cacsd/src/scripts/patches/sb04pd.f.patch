@@ -1,0 +1,31 @@
+--- SLICOT-Reference-5.9/src/SB04PD.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/sb04pd.f	2025-07-25 10:37:53.078254822 +0200
+@@ -306,8 +306,8 @@
+       LOGICAL            BWORK( 1 )
+ C     ..
+ C     .. External Functions ..
+-      LOGICAL            LSAME, SELECT
+-      EXTERNAL           LSAME, SELECT
++      LOGICAL            LSAME, SELECT1
++      EXTERNAL           LSAME, SELECT1
+ C     ..
+ C     .. External Subroutines ..
+       EXTERNAL           DCOPY, DGEES, DGEMM, DGEMV, DLACPY, DTRSYL,
+@@ -419,7 +419,7 @@
+          JWORK  = 2*M + 2
+          IA     = JWORK
+          AVAILW = LDWORK - JWORK + 1
+-         CALL DGEES( 'Vectors', 'Not ordered', SELECT, M, A, LDA, SDIM,
++         CALL DGEES( 'Vectors', 'Not ordered', SELECT1, M, A, LDA, SDIM,
+      $               DWORK( 2 ), DWORK( M+2 ), U, LDU, DWORK( JWORK ),
+      $               AVAILW, BWORK, IERR )
+          IF( IERR.GT.0 ) THEN
+@@ -487,7 +487,7 @@
+ C
+          JWORK  = IA + 2*N
+          AVAILW = LDWORK - JWORK + 1
+-         CALL DGEES( 'Vectors', 'Not ordered', SELECT, N, B, LDB, SDIM,
++         CALL DGEES( 'Vectors', 'Not ordered', SELECT1, N, B, LDB, SDIM,
+      $               DWORK( IA ), DWORK( N+IA ), V, LDV, DWORK( JWORK ),
+      $               AVAILW, BWORK, IERR )
+          IF( IERR.GT.0 ) THEN

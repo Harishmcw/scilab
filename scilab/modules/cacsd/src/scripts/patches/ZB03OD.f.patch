@@ -1,0 +1,235 @@
+--- SLICOT-Reference-5.9/src/MB03OD.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/ZB03OD.f	2025-07-25 15:10:57.542542337 +0200
+@@ -1,12 +1,12 @@
+-      SUBROUTINE MB03OD( JOBQR, M, N, A, LDA, JPVT, RCOND, SVLMAX, TAU,
+-     $                   RANK, SVAL, DWORK, LDWORK, INFO )
++      SUBROUTINE ZB03OD( JOBQR, M, N, A, LDA, JPVT, RCOND, SVLMAX, TAU,
++     $                   RANK, SVAL, WORK, LWORK, RWORK, INFO )
+ C
+ C     PURPOSE
+ C
+ C     To compute (optionally) a rank-revealing QR factorization of a
+ C     real general M-by-N matrix  A,  which may be rank-deficient,
+ C     and estimate its effective rank using incremental condition
+-C     estimation.
++C     estimation (complex version of MB03OD).
+ C
+ C     The routine uses a QR factorization with column pivoting:
+ C        A * P = Q * R,  where  R = [ R11 R12 ],
+@@ -15,7 +15,7 @@
+ C     condition number is less than 1/RCOND.  The order of R11, RANK,
+ C     is the effective rank of A.
+ C
+-C     MB03OD  does not perform any scaling of the matrix A.
++C     ZB03OD  does not perform any scaling of the matrix A.
+ C
+ C     ARGUMENTS
+ C
+@@ -34,7 +34,7 @@
+ C     N       (input) INTEGER
+ C             The number of columns of the matrix A.  N >= 0.
+ C
+-C     A       (input/output) DOUBLE PRECISION array, dimension
++C     A       (input/output) COMPLEX*16 array, dimension
+ C             ( LDA, N )
+ C             On entry with JOBQR = 'Q', the leading M by N part of this
+ C             array must contain the given matrix A.
+@@ -81,7 +81,7 @@
+ C             the case, the input value SVLMAX = 0 should work.
+ C             SVLMAX >= 0.
+ C
+-C     TAU     (output) DOUBLE PRECISION array, dimension ( MIN( M, N ) )
++C     TAU     (output) COMPLEX*16 array, dimension ( MIN( M, N ) )
+ C             On exit with JOBQR = 'Q', the leading min(M,N) elements of
+ C             TAU contain the scalar factors of the elementary
+ C             reflectors.
+@@ -112,25 +112,27 @@
+ C
+ C     Workspace
+ C
+-C     DWORK   DOUBLE PRECISION array, dimension ( LDWORK )
++C     WORK    COMPLEX*16 array, dimension ( LWORK )
+ C             On exit, if  INFO = 0,  DWORK(1) returns the optimal value
+-C             of LDWORK.
++C             of LWORK.
+ C
+-C     LDWORK  INTEGER
++C     LWORK   INTEGER
+ C             The length of the array DWORK.
+-C             LDWORK >= 3*N + 1,                 if JOBQR = 'Q';
+-C             LDWORK >= max( 1, 2*min( M, N ) ), if JOBQR = 'N'.
+-C             For good performance when JOBQR = 'Q', LDWORK should be
+-C             larger. Specifically, LDWORK >= 2*N + ( N + 1 )*NB, where
++C             LWORK >= 3*N + 1,                 if JOBQR = 'Q';
++C             LWORK >= max( 1, 2*min( M, N ) ), if JOBQR = 'N'.
++C             For good performance when JOBQR = 'Q', LWORK should be
++C             larger. Specifically, LWORK >= 2*N + ( N + 1 )*NB, where
+ C             NB is the optimal block size for the LAPACK Library
+ C             routine DGEQP3.
+ C
+-C             If LDWORK = -1, then a workspace query is assumed;
++C             If LWORK = -1, then a workspace query is assumed;
+ C             the routine only calculates the optimal size of the
+ C             DWORK array, returns this value as the first entry of
+-C             the DWORK array, and no error message related to LDWORK
++C             the DWORK array, and no error message related to LWORK
+ C             is issued by XERBLA.
+ C
++C     RWORK   DOUBLE PRECISION array, dimension (2*N)
++C
+ C     Error Indicator
+ C
+ C     INFO    INTEGER
+@@ -164,25 +166,32 @@
+       PARAMETER          ( IMAX = 1, IMIN = 2 )
+       DOUBLE PRECISION   ZERO, ONE
+       PARAMETER          ( ZERO = 0.0D0, ONE = 1.0D0 )
++      COMPLEX*16         CZERO, CONE
++      PARAMETER          ( CZERO = ( 0.0D0, 0.0D0 ),
++     $                   CONE = ( 1.0D0, 0.0D0 ) )
+ C     .. Scalar Arguments ..
+       CHARACTER          JOBQR
+-      INTEGER            INFO, LDA, LDWORK, M, N, RANK
++      INTEGER            INFO, LDA, LWORK, M, N, RANK
+       DOUBLE PRECISION   RCOND, SVLMAX
+ C     .. Array Arguments ..
+       INTEGER            JPVT( * )
+-      DOUBLE PRECISION   A( LDA, * ), SVAL( 3 ), TAU( * ), DWORK( * )
++      DOUBLE PRECISION   SVAL( 3 ), RWORK( * )
++      COMPLEX*16         A( LDA, * ), TAU( * ), WORK( * )
+ C     .. Local Scalars ..
+       LOGICAL            LJOBQR, LQUERY
+-      INTEGER            I, ISMAX, ISMIN, MAXWRK, MINWRK, MN
+-      DOUBLE PRECISION   C1, C2, S1, S2, SMAX, SMAXPR, SMIN, SMINPR
++      INTEGER            I, ISMAX, ISMIN, LWKOPT, MAXWRK, MINWRK,
++     $                   MN, NB, NB1, NB2
++      DOUBLE PRECISION   SMAX, SMAXPR, SMIN, SMINPR
++      COMPLEX*16         C1, C2, S1, S2
+ C     ..
+ C     .. External Functions ..
+       LOGICAL            LSAME
+-      EXTERNAL           LSAME
++      INTEGER            ILAENV
++      EXTERNAL           ILAENV, LSAME
+ C     .. External Subroutines ..
+-      EXTERNAL           DGEQP3, DLAIC1, XERBLA
++      EXTERNAL           ZGEQP3, ZLAIC1, XERBLA
+ C     .. Intrinsic Functions ..
+-      INTRINSIC          ABS, INT, MAX, MIN
++      INTRINSIC          ABS, DCMPLX, INT, MAX, MIN
+ C     ..
+ C     .. Executable Statements ..
+ C
+@@ -198,6 +207,12 @@
+ C     Test the input scalar arguments.
+ C
+       INFO = 0
++      NB1 = ILAENV( 1, 'ZGEQRF', ' ', M, N, -1, -1 )
++      NB2 = ILAENV( 1, 'ZUNMQR', ' ', M, N, NRHS, -1 )
++      NB = MAX( NB1, NB2 )
++      LWKOPT = MAX( 1, 2*N+NB*( N+1 ) )
++      WORK( 1 ) = DCMPLX( LWKOPT )
++C
+       IF( .NOT.LJOBQR .AND. .NOT.LSAME( JOBQR, 'N' ) ) THEN
+          INFO = -1
+       ELSE IF( M.LT.0 ) THEN
+@@ -211,20 +226,21 @@
+       ELSE IF( SVLMAX.LT.ZERO ) THEN
+          INFO = -8
+       ELSE 
+-         LQUERY = LDWORK.EQ.-1
++         LQUERY = LWORK.EQ.-1
+          IF ( LJOBQR ) THEN
+-            CALL DGEQP3( M, N, A, LDA, JPVT, TAU, DWORK, -1, INFO )
+-            MAXWRK = MAX( MAXWRK, INT( DWORK(1) ) )
++            CALL ZGEQP3( M, N, A, LDA, JPVT, TAU, WORK, -1,
++     $                   RWORK, INFO )
++            MAXWRK = MAX( MAXWRK, INT( WORK(1) ) )
+          END IF
+          IF( LDWORK.LT.MINWRK .AND. .NOT.LQUERY )
+      $      INFO = -13
+       END IF
+ C
+       IF( INFO.NE.0 ) THEN
+-         CALL XERBLA( 'MB03OD', -INFO )
++         CALL XERBLA( 'ZB03OD', -INFO )
+          RETURN
+       ELSE IF( LQUERY ) THEN
+-         DWORK( 1 ) = MAXWRK
++         WORK( 1 ) = DCMPLX( LWKOPT )
+          RETURN
+       END IF
+ C
+@@ -235,7 +251,7 @@
+          SVAL(  1 ) = ZERO
+          SVAL(  2 ) = ZERO
+          SVAL(  3 ) = ZERO
+-         DWORK( 1 ) = ONE
++         WORK( 1 )  = CONE
+          RETURN
+       END IF
+ C
+@@ -243,19 +259,21 @@
+ C
+ C        Compute QR factorization with column pivoting of A:
+ C           A * P = Q * R
+-C        Workspace need   3*N + 1;
+-C                  prefer 2*N + (N+1)*NB.
++C        Real workspace 2*N.
++C        Complex workspace: MN+NB*(N+1).
++C
+ C        Details of Householder rotations stored in TAU.
+ C
+-         CALL DGEQP3( M, N, A, LDA, JPVT, TAU, DWORK, LDWORK, INFO )
++         CALL ZGEQP3( M, N, A, LDA, JPVT, TAU, WORK, LWORK,
++     $                RWORK, INFO )
+       END IF
+ C
+ C     Determine RANK using incremental condition estimation
+ C
+       ISMIN = 1
+       ISMAX = MN + 1
+-      DWORK( ISMIN ) = ONE
+-      DWORK( ISMAX ) = ONE
++      WORK( ISMIN ) = CONE
++      WORK( ISMAX ) = CONE
+       SMAX = ABS( A( 1, 1 ) )
+       SMIN = SMAX
+       IF( SMAX.EQ.ZERO .OR. SVLMAX*RCOND.GT.SMAX ) THEN
+@@ -270,20 +288,20 @@
+    10    CONTINUE
+          IF( RANK.LT.MN ) THEN
+             I = RANK + 1
+-            CALL DLAIC1( IMIN, RANK, DWORK( ISMIN ), SMIN, A( 1, I ),
++            CALL ZLAIC1( IMIN, RANK, WORK( ISMIN ), SMIN, A( 1, I ),
+      $                   A( I, I ), SMINPR, S1, C1 )
+-            CALL DLAIC1( IMAX, RANK, DWORK( ISMAX ), SMAX, A( 1, I ),
++            CALL ZLAIC1( IMAX, RANK, WORK( ISMAX ), SMAX, A( 1, I ),
+      $                   A( I, I ), SMAXPR, S2, C2 )
+ C
+             IF( SVLMAX*RCOND.LE.SMAXPR ) THEN
+                IF( SVLMAX*RCOND.LE.SMINPR ) THEN
+                   IF( SMAXPR*RCOND.LE.SMINPR ) THEN
+                      DO 20 I = 1, RANK
+-                        DWORK( ISMIN+I-1 ) = S1*DWORK( ISMIN+I-1 )
+-                        DWORK( ISMAX+I-1 ) = S2*DWORK( ISMAX+I-1 )
++                        WORK( ISMIN+I-1 ) = S1*WORK( ISMIN+I-1 )
++                        WORK( ISMAX+I-1 ) = S2*WORK( ISMAX+I-1 )
+    20                CONTINUE
+-                     DWORK( ISMIN+RANK ) = C1
+-                     DWORK( ISMAX+RANK ) = C2
++                     WORK( ISMIN+RANK ) = C1
++                     WORK( ISMAX+RANK ) = C2
+                      SMIN = SMINPR
+                      SMAX = SMAXPR
+                      RANK = RANK + 1
+@@ -297,7 +315,7 @@
+          SVAL( 3 ) = SMINPR
+       END IF
+ C
+-      DWORK( 1 ) = MAXWRK
++      WORK( 1 ) = DCMPLX( LWKOPT )
+       RETURN
+-C *** Last line of MB03OD ***
++C *** Last line of ZB03OD ***
+       END

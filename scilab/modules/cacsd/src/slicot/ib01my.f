@@ -1,13 +1,11 @@
       SUBROUTINE IB01MY( METH, BATCH, CONCT, NOBR, M, L, NSMP, U, LDU,
-     $                   Y, LDY, R, LDR, IWORK, DWORK, LDWORK, IWARN, 
+     $                   Y, LDY, R, LDR, IWORK, DWORK, LDWORK, IWARN,
      $                   INFO )
-C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
 C
 C     PURPOSE
 C
 C     To construct an upper triangular factor  R  of the concatenated
-C     block Hankel matrices using input-output data, via a fast QR 
+C     block Hankel matrices using input-output data, via a fast QR
 C     algorithm based on displacement rank.  The input-output data can,
 C     optionally, be processed sequentially.
 C
@@ -101,7 +99,7 @@ C             The leading dimension of the array Y.  LDY >= NSMP.
 C
 C     R       (output) DOUBLE PRECISION array, dimension
 C             ( LDR,2*(M+L)*NOBR )
-C             If INFO = 0 and BATCH = 'L' or 'O', the leading 
+C             If INFO = 0 and BATCH = 'L' or 'O', the leading
 C             2*(M+L)*NOBR-by-2*(M+L)*NOBR upper triangular part of this
 C             array contains the upper triangular factor R from the
 C             QR factorization of the concatenated block Hankel
@@ -113,7 +111,19 @@ C             LDR >= 2*(M+L)*NOBR.
 C
 C     Workspace
 C
-C     IWORK   INTEGER array, dimension (M+L)
+C     IWORK   INTEGER array, dimension MAX(3,M+L)
+C             On entry with  BATCH = 'I'  or  BATCH = 'L',  IWORK(1:3)
+C             must contain the values of ICYCLE, MAXWRK, and NSMPSM
+C             set by the previous call of this routine.
+C             On exit with  BATCH = 'F'  or  BATCH = 'I',  IWORK(1:3)
+C             contains the values of ICYCLE, MAXWRK, and NSMPSM to be
+C             used by the next call of the routine.
+C             ICYCLE  counts the cycles for  BATCH = 'I'.
+C             MAXWRK  stores the current optimal workspace.
+C             NSMPSM  sums up the  NSMP  values for  BATCH <> 'O'.
+C             The first three elements of  IWORK  should be preserved
+C             during successive calls of the routine with  BATCH = 'F'
+C             or  BATCH = 'I',  till the final call with   BATCH = 'L'.
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDWORK)
 C             On exit, if  INFO = 0,  DWORK(1)  returns the optimal
@@ -122,8 +132,8 @@ C             On exit, if  INFO = -16,  DWORK(1)  returns the minimum
 C             value of LDWORK.
 C             The first (M+L)*2*NOBR*(M+L+c) elements of  DWORK  should
 C             be preserved during successive calls of the routine
-C             with  BATCH = 'F'  or  'I',  till the final call with 
-C             BATCH = 'L',  where 
+C             with  BATCH = 'F'  or  'I',  till the final call with
+C             BATCH = 'L',  where
 C             c = 1,  if the successive data blocks do not belong to a
 C                     single experiment  (CONCT = 'N');
 C             c = 2,  if the successive data blocks belong to a single
@@ -135,9 +145,17 @@ C             LDWORK >= (M+L)*2*NOBR*(M+L+3),
 C                              if BATCH <> 'O' and CONCT = 'C';
 C             LDWORK >= (M+L)*2*NOBR*(M+L+1),
 C                              if BATCH = 'F' or 'I' and CONCT = 'N';
-C             LDWORK >= (M+L)*4*NOBR*(M+L+1)+(M+L)*2*NOBR,  
+C             LDWORK >= (M+L)*4*NOBR*(M+L+1)+(M+L)*2*NOBR,
 C                              if BATCH = 'L' and CONCT = 'N',
 C                              or BATCH = 'O'.
+C
+C             If LDWORK = -1, then a workspace query is assumed;
+C             the routine only calculates the optimal size of the
+C             DWORK array, returns this value as the first entry of
+C             the DWORK array, and no error message related to LDWORK
+C             is issued by XERBLA. The workspace query should be done
+C             for BATCH = 'L' or BATCH = 'O'. To get it in advance, use
+C             BATCH = 'O'.
 C
 C     Warning Indicator
 C
@@ -155,11 +173,11 @@ C             < 0:  if INFO = -i, the i-th argument had an illegal
 C                   value;
 C             = 1:  the fast QR factorization algorithm failed. The
 C                   matrix H'*H is not (numerically) positive definite.
-C                   
+C
 C     METHOD
 C
 C     Consider the  t x 2(m+l)s  matrix H of concatenated block Hankel
-C     matrices 
+C     matrices
 C
 C          H = [ Uf'         Up'      Y'      ],  for METH = 'M',
 C                  s+1,2s,t    1,s,t   1,2s,t
@@ -170,13 +188,13 @@ C
 C     where  Up     , Uf        , U      , and  Y        are block
 C              1,s,t    s+1,2s,t   1,2s,t        1,2s,t
 C     Hankel matrices defined in terms of the input and output data [3].
-C     The fast QR algorithm uses a factorization of H'*H which exploits 
+C     The fast QR algorithm uses a factorization of H'*H which exploits
 C     the block-Hankel structure, via a displacement rank technique [5].
 C
 C     REFERENCES
 C
 C     [1] Verhaegen M., and Dewilde, P.
-C         Subspace Model Identification. Part 1: The output-error 
+C         Subspace Model Identification. Part 1: The output-error
 C         state-space model identification class of algorithms.
 C         Int. J. Control, 56, pp. 1187-1210, 1992.
 C
@@ -200,31 +218,32 @@ C     [5] Kressner, D., Mastronardi, N., Sima, V., Van Dooren, P., and
 C         Van Huffel, S.
 C         A Fast Algorithm for Subspace State-space System
 C         Identification via Exploitation of the Displacement Structure.
-C         J. Comput. Appl. Math., 2000 (submitted).
+C         J. Comput. Appl. Math., Vol.132, No.1, pp. 71-81, 2001.
 C
 C     NUMERICAL ASPECTS
 C
 C     The implemented method is reliable and efficient. Numerical
-C     difficulties are possible when the matrix H'*H is nearly rank 
+C     difficulties are possible when the matrix H'*H is nearly rank
 C     defficient. The method cannot be used if the matrix H'*H is not
 C     numerically positive definite.
-C                                     2           3 2 
+C                                     2           3 2
 C     The algorithm requires 0(2t(m+l) s)+0(4(m+l) s ) floating point
 C     operations.
 C
 C     CONTRIBUTORS
 C
 C     V. Sima, Katholieke Universiteit Leuven, June 2000.
-C     Partly based on Matlab codes developed by N. Mastronardi, 
+C     Partly based on Matlab codes developed by N. Mastronardi,
 C     Katholieke Universiteit Leuven, February 2000.
 C
 C     REVISIONS
 C
-C     V. Sima, July 2000, August 2000.
+C     V. Sima, July 2000, August 2000, Feb. 2004, May 2009, May 2011,
+C     May 2020.
 C
 C     KEYWORDS
 C
-C     Displacement rank, Hankel matrix, Householder transformation, 
+C     Displacement rank, Hankel matrix, Householder transformation,
 C     identification methods, multivariable systems.
 C
 C     ******************************************************************
@@ -243,30 +262,25 @@ C     .. Array Arguments ..
       DOUBLE PRECISION   DWORK(*), R(LDR, *), U(LDU, *), Y(LDY, *)
 C     .. Local Scalars ..
       DOUBLE PRECISION   BETA, CS, SN, UPD, TAU
-      INTEGER            I, ICJ, ICOL, ICONN, ICYCLE, IERR, IMAX, ING, 
+      INTEGER            I, ICJ, ICOL, ICONN, ICYCLE, IERR, IMAX, ING,
      $                   INGC, INGP, IPG, IPGC, IPY, IREV, ITAU, J, JD,
      $                   JDS, JWORK, K, LDRWRK, LLNOBR, LNOBR, LNRG,
      $                   MAXWRK, MINWRK, MMNOBR, MNOBR, MNRG, NOBR2,
      $                   NOBR21, NR, NRG, NS, NSM, NSMPSM
-      LOGICAL            CONNEC, FIRST, INTERM, LAST, MOESP, N4SID,
-     $                   ONEBCH
+      LOGICAL            CONNEC, FIRST, INTERM, LAST, LQUERY, MOESP,
+     $                   N4SID, ONEBCH
 C     .. Local Arrays ..
       DOUBLE PRECISION   DUM(1)
 C     .. External Functions ..
-      LOGICAL            LSAME 
+      LOGICAL            LSAME
       INTEGER            IDAMAX
       EXTERNAL           IDAMAX, LSAME
 C     .. External Subroutines ..
       EXTERNAL           DCOPY, DGEMM, DGEQRF, DLACPY, DLARF, DLARFG,
-     $                   DLASET, DORMQR, DSCAL, DSWAP, DSYRK, MA02ED, 
+     $                   DLASET, DORMQR, DSCAL, DSWAP, DSYRK, MA02ED,
      $                   MA02FD, MB04ID, MB04OD, XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC          ABS, INT, MAX, SQRT
-C     .. Save Statement ..
-C        ICYCLE  is used to count the cycles for  BATCH = 'I'.
-C        MAXWRK  is used to store the optimal workspace.
-C        NSMPSM  is used to sum up the  NSMP  values for  BATCH <> 'O'.
-      SAVE               ICYCLE, MAXWRK, NSMPSM
 C     ..
 C     .. Executable Statements ..
 C
@@ -287,7 +301,7 @@ C
       LNOBR  = L*NOBR
       MMNOBR = MNOBR + MNOBR
       LLNOBR = LNOBR + LNOBR
-      NOBR2  = 2*NOBR 
+      NOBR2  = 2*NOBR
       NOBR21 = NOBR2 - 1
       IWARN  = 0
       INFO   = 0
@@ -295,6 +309,10 @@ C
          ICYCLE = 1
          MAXWRK = 1
          NSMPSM = 0
+      ELSE IF( .NOT.ONEBCH ) THEN
+         ICYCLE = IWORK(1)
+         MAXWRK = IWORK(2)
+         NSMPSM = IWORK(3)
       END IF
       NSMPSM = NSMPSM + NSMP
       NR     = MMNOBR + LLNOBR
@@ -339,44 +357,78 @@ C
                MINWRK = 2*NR*NRG + NR
             END IF
             MAXWRK = MAX( MINWRK, MAXWRK )
+            LQUERY = LDWORK.EQ.-1
 C
-            IF( LDWORK.LT.MINWRK ) 
-     $         INFO = -16
+            IF ( LQUERY ) THEN
+               I = NRG*2*NR
+               IF ( M.GT.0 ) THEN
+                  I = I + M
+                  CALL DGEQRF( NRG, M, DWORK, NRG, DWORK, DWORK, -1,
+     $                         IERR )
+                  MAXWRK = MAX( MAXWRK, I + INT( DWORK(1) ) )
+                  CALL DORMQR( 'Left', 'Transpose', NRG, NR-M, M, DWORK,
+     $                         NRG, DWORK, DWORK, NRG, DWORK, -1, IERR )
+                  MAXWRK = MAX( MAXWRK, I + INT( DWORK(1) ) )
+                  I = I - M
+               END IF
+               I = I + L
+               CALL DGEQRF( NRG, L, DWORK, NRG, DWORK, DWORK, -1, IERR )
+               MAXWRK = MAX( MAXWRK, I + INT( DWORK(1) ) )
+               CALL DORMQR( 'Left', 'Transpose', NRG, LLNOBR-L, L,
+     $                      DWORK, NRG, DWORK, DWORK, NRG, DWORK, -1,
+     $                      IERR )
+               MAXWRK = MAX( MAXWRK, I + INT( DWORK(1) ) )
+               IF ( MOESP .AND. M.GT.0 ) THEN
+                  CALL MB04ID( MMNOBR, MMNOBR, MNOBR-1, LLNOBR, R, LDR,
+     $                         R, LDR, DWORK, DWORK, -1, IERR )
+                  MAXWRK = MAX( MAXWRK, MMNOBR + INT( DWORK(1) ) )
+               END IF
+            ELSE IF( LDWORK.LT.MINWRK ) THEN
+               INFO = -16
+            END IF
          END IF
-      END IF       
+      END IF
 C
 C     Return if there are illegal arguments.
 C
       IF( INFO.NE.0 ) THEN
          NSMPSM = 0
-         IF ( INFO.EQ.-16 ) 
-     $      DWORK( 1 ) = MINWRK
+         IF( .NOT.ONEBCH ) THEN
+            IWORK(1) = 1
+            IWORK(2) = MAXWRK
+            IWORK(3) = NSMPSM
+         END IF
+         IF ( INFO.EQ.-16 )
+     $      DWORK(1) = MINWRK
          CALL XERBLA( 'IB01MY', -INFO )
+         RETURN
+      ELSE IF( LQUERY ) THEN
+         DWORK(1) = MAXWRK
          RETURN
       END IF
 C
 C     Compute the  R  factor from a fast QR factorization of the
 C     matrix  H,  a concatenation of two block Hankel matrices.
 C     Specifically, a displacement rank technique is applied to
-C     the block Toeplitz matrix,  G = (P*H)'*(P*H),  where  P  is a 
+C     the block Toeplitz matrix,  G = (P*H)'*(P*H),  where  P  is a
 C     2-by-2 block diagonal matrix, having as diagonal blocks identity
 C     matrices with columns taken in the reverse order.
-C     The technique builds and processes the generators of  G.  The 
+C     The technique builds and processes the generators of  G.  The
 C     matrices  G  and  G1 = H'*H  have the same  R  factor.
-C     
-C     Set the parameters for constructing the correlations of the 
-C     current block. 
+C
+C     Set the parameters for constructing the correlations of the
+C     current block.
 C     NSM is the number of processed samples in U and Y, t - 2s.
-C     IPG and ING are pointers to the "positive" and "negative" 
-C     generators, stored row-wise in the workspace. All "positive" 
+C     IPG and ING are pointers to the "positive" and "negative"
+C     generators, stored row-wise in the workspace. All "positive"
 C     generators are stored before any "negative" generators.
 C     If BATCH <> 'O' and CONCT = 'C', the "connection" elements of
 C     two successive batches are stored in the same workspace as the
 C     "negative" generators (which will be computed later on).
-C     IPY is a pointer to the Y part of the "positive" generators. 
+C     IPY is a pointer to the Y part of the "positive" generators.
 C     LDRWRK is used as a leading dimension for the workspace part used
-C     to store the "connection" elements. 
-C     
+C     to store the "connection" elements.
+C
       NS   = NSMP - NOBR21
       NSM  = NS - 1
       MNRG = M*NRG
@@ -389,79 +441,79 @@ C
          UPD = ONE
       END IF
       DUM(1) = ZERO
-C     
+C
       IPG   = 1
       IPY   = IPG + M
       ING   = IPG + NRG*NR
       ICONN = ING
 C
       IF( .NOT.FIRST .AND. CONNEC ) THEN
-C     
+C
 C        Restore the saved (M+L)*2*NOBR "connection" elements of
 C        U  and  Y  into their appropriate position in sequential
 C        processing. The process is performed column-wise, in
 C        reverse order, first for  Y  and then for  U.
-C        ICONN is a pointer to the first saved "connection" element. 
+C        ICONN is a pointer to the first saved "connection" element.
 C        Workspace: need   (M+L)*2*NOBR*(M+L+3).
-C     
+C
          IREV = ICONN +   NR
          ICOL = ICONN + 2*NR
-C     
-         DO 10 I = 1, M + L
+C
+         DO 10 I = 2, M + L
             IREV = IREV - NOBR2
             ICOL = ICOL - LDRWRK
-            CALL DCOPY( NOBR2, DWORK(IREV), -1, DWORK(ICOL), -1 )
+            CALL DCOPY( NOBR2, DWORK(IREV), 1, DWORK(ICOL), 1 )
    10    CONTINUE
-C     
-         IF ( M.GT.0 ) 
+C
+         IF ( M.GT.0 )
      $      CALL DLACPY( 'Full', NOBR2, M, U, LDU, DWORK(ICONN+NOBR2),
      $                   LDRWRK )
-         CALL DLACPY( 'Full', NOBR2, L, Y, LDY, 
+         CALL DLACPY( 'Full', NOBR2, L, Y, LDY,
      $                DWORK(ICONN+LDRWRK*M+NOBR2), LDRWRK )
       END IF
-C     
+C
       IF ( M.GT.0 ) THEN
-C     
+C
 C        Let  Guu(i,j) = Guu0(i,j) + u_i*u_j' + u_(i+1)*u_(j+1)' +
 C                              ... + u_(i+NSM-1)*u_(j+NSM-1)',
-C        where  u_i'  is the i-th row of  U,  j = 1 : 2s,  i = 1 : j,  
-C        NSM = NSMP - 2s,  and  Guu0(i,j)  is a zero matrix for 
+C        where  u_i'  is the i-th row of  U,  j = 1 : 2s,  i = 1 : j,
+C        NSM = NSMP - 2s,  and  Guu0(i,j)  is a zero matrix for
 C        BATCH = 'O' or 'F', and it is the matrix Guu(i,j) computed
 C        till the current block for BATCH = 'I' or 'L'. The matrix
-C        Guu(i,j)  is  m-by-m,  and  Guu(j,j)  is symmetric. The 
+C        Guu(i,j)  is  m-by-m,  and  Guu(j,j)  is symmetric. The
 C        submatrices of the first block-row, Guu(1,j), are needed only.
-C     
-C        Compute/update  Guu(1,1). 
-C     
+C
+C        Compute/update  Guu(1,1).
+C
          IF( .NOT.FIRST .AND. CONNEC )
      $      CALL DSYRK( 'Upper', 'Transpose', M, NOBR2, ONE,
      $                  DWORK(ICONN), LDRWRK, UPD, DWORK(IPG), NRG )
          CALL DSYRK( 'Upper', 'Transpose', M, NSM, ONE, U, LDU, UPD,
      $               DWORK(IPG), NRG )
          CALL MA02ED( 'Upper', M, DWORK(IPG), NRG )
-C     
+C
          JD = 1
-C     
+C
          IF( FIRST .OR. .NOT.CONNEC ) THEN
-C     
+C
             DO 20 J = 2, NOBR2
                JD = JD + M
-C     
-C              Compute/update  Guu(1,j). 
-C     
+C
+C              Compute/update  Guu(1,j).
+C
                CALL DGEMM( 'Transpose', 'NoTranspose', M, M, NSM, ONE,
      $                     U, LDU, U(J,1), LDU, UPD,
      $                     DWORK(IPG+(JD-1)*NRG), NRG )
    20       CONTINUE
-C     
+C
          ELSE
-C     
+C
             DO 30 J = 2, NOBR2
                JD = JD + M
-C     
+C
 C              Compute/update  Guu(1,j)  for sequential processing
-C              with connected blocks. 
-C     
+C              with connected blocks.
+C
                CALL DGEMM( 'Transpose', 'NoTranspose', M, M, NOBR2,
      $                     ONE, DWORK(ICONN), LDRWRK, DWORK(ICONN+J-1),
      $                     LDRWRK, UPD, DWORK(IPG+(JD-1)*NRG), NRG )
@@ -469,152 +521,152 @@ C
      $                     U, LDU, U(J,1), LDU, ONE,
      $                     DWORK(IPG+(JD-1)*NRG), NRG )
    30       CONTINUE
-C     
+C
          END IF
-C     
+C
 C        Let  Guy(i,j) = Guy0(i,j) + u_i*y_j' + u_(i+1)*y_(j+1)' +
 C                              ... + u_(i+NSM-1)*y_(j+NSM-1)',
-C        where  u_i'  is the i-th row of  U,  y_j'  is the j-th row 
+C        where  u_i'  is the i-th row of  U,  y_j'  is the j-th row
 C        of  Y,  j = 1 : 2s,  i = 1 : 2s,  NSM = NSMP - 2s,  and
 C        Guy0(i,j)  is a zero matrix for  BATCH = 'O' or 'F', and it
-C        is the matrix Guy(i,j) computed till the current block for 
-C        BATCH = 'I' or 'L'.  Guy(i,j) is m-by-L. The submatrices 
-C        of the first block-row, Guy(1,j), as well as the transposes 
+C        is the matrix Guy(i,j) computed till the current block for
+C        BATCH = 'I' or 'L'.  Guy(i,j) is m-by-L. The submatrices
+C        of the first block-row, Guy(1,j), as well as the transposes
 C        of the submatrices of the first block-column, i.e., Gyu(1,j),
 C        are needed only.
-C     
+C
          JD = MMNOBR + 1
 C
          IF( FIRST .OR. .NOT.CONNEC ) THEN
-C     
+C
             DO 40 J = 1, NOBR2
-C     
-C              Compute/update  Guy(1,j). 
-C     
+C
+C              Compute/update  Guy(1,j).
+C
                CALL DGEMM( 'Transpose', 'NoTranspose', M, L, NSM, ONE,
-     $                     U, LDU, Y(J,1), LDY, UPD, 
+     $                     U, LDU, Y(J,1), LDY, UPD,
      $                     DWORK(IPG+(JD-1)*NRG), NRG )
                JD = JD + L
    40       CONTINUE
-C     
+C
          ELSE
-C     
+C
             DO 50 J = 1, NOBR2
-C     
+C
 C              Compute/update  Guy(1,j)  for sequential processing
-C              with connected blocks. 
-C     
+C              with connected blocks.
+C
                CALL DGEMM( 'Transpose', 'NoTranspose', M, L, NOBR2,
-     $                     ONE, DWORK(ICONN), LDRWRK, 
-     $                     DWORK(ICONN+LDRWRK*M+J-1), LDRWRK, UPD, 
+     $                     ONE, DWORK(ICONN), LDRWRK,
+     $                     DWORK(ICONN+LDRWRK*M+J-1), LDRWRK, UPD,
      $                     DWORK(IPG+(JD-1)*NRG), NRG )
                CALL DGEMM( 'Transpose', 'NoTranspose', M, L, NSM, ONE,
-     $                     U, LDU, Y(J,1), LDY, ONE, 
+     $                     U, LDU, Y(J,1), LDY, ONE,
      $                     DWORK(IPG+(JD-1)*NRG), NRG )
                JD = JD + L
    50       CONTINUE
-C     
+C
          END IF
-C        
-C        Now, the first M "positive" generators have been built. 
+C
+C        Now, the first M "positive" generators have been built.
 C        Transpose  Guy(1,1)  in the first block of the  Y  part of the
 C        "positive" generators.
 C
          DO 60 J = 1, L
-            CALL DCOPY( M, DWORK(IPG+(MMNOBR+J-1)*NRG), 1, 
+            CALL DCOPY( M, DWORK(IPG+(MMNOBR+J-1)*NRG), 1,
      $                  DWORK(IPY+J-1), NRG )
    60    CONTINUE
 C
          JD = 1
-C     
+C
          IF( FIRST .OR. .NOT.CONNEC ) THEN
-C     
+C
             DO 70 J = 2, NOBR2
                JD = JD + M
-C     
-C              Compute/update  Gyu(1,j). 
-C     
+C
+C              Compute/update  Gyu(1,j).
+C
                CALL DGEMM( 'Transpose', 'NoTranspose', L, M, NSM, ONE,
-     $                     Y, LDY, U(J,1), LDU, UPD, 
+     $                     Y, LDY, U(J,1), LDU, UPD,
      $                     DWORK(IPY+(JD-1)*NRG), NRG )
    70       CONTINUE
-C     
+C
          ELSE
-C     
+C
             DO 80 J = 2, NOBR2
                JD = JD + M
-C     
+C
 C              Compute/update  Gyu(1,j)  for sequential processing
-C              with connected blocks. 
-C     
+C              with connected blocks.
+C
                CALL DGEMM( 'Transpose', 'NoTranspose', L, M, NOBR2,
-     $                     ONE, DWORK(ICONN+LDRWRK*M), LDRWRK, 
-     $                     DWORK(ICONN+J-1), LDRWRK, UPD, 
+     $                     ONE, DWORK(ICONN+LDRWRK*M), LDRWRK,
+     $                     DWORK(ICONN+J-1), LDRWRK, UPD,
      $                     DWORK(IPY+(JD-1)*NRG), NRG )
                CALL DGEMM( 'Transpose', 'NoTranspose', L, M, NSM, ONE,
-     $                     Y, LDY, U(J,1), LDU, ONE, 
+     $                     Y, LDY, U(J,1), LDU, ONE,
      $                     DWORK(IPY+(JD-1)*NRG), NRG )
    80       CONTINUE
-C     
+C
          END IF
-C     
+C
       END IF
-C     
+C
 C     Let  Gyy(i,j) = Gyy0(i,j) + y_i*y_i' + y_(i+1)*y_(i+1)' + ... +
 C                                 y_(i+NSM-1)*y_(i+NSM-1)',
-C     where  y_i'  is the i-th row of  Y,  j = 1 : 2s,  i = 1 : j,  
-C     NSM = NSMP - 2s,  and  Gyy0(i,j)  is a zero matrix for 
+C     where  y_i'  is the i-th row of  Y,  j = 1 : 2s,  i = 1 : j,
+C     NSM = NSMP - 2s,  and  Gyy0(i,j)  is a zero matrix for
 C     BATCH = 'O' or 'F', and it is the matrix Gyy(i,j) computed till
-C     the current block for BATCH = 'I' or 'L'.  Gyy(i,j) is L-by-L, 
+C     the current block for BATCH = 'I' or 'L'.  Gyy(i,j) is L-by-L,
 C     and  Gyy(j,j)  is symmetric. The submatrices of the first
-C     block-row, Gyy(1,j), are needed only. 
-C     
+C     block-row, Gyy(1,j), are needed only.
+C
       JD = MMNOBR + 1
 C
-C     Compute/update  Gyy(1,1). 
-C     
+C     Compute/update  Gyy(1,1).
+C
       IF( .NOT.FIRST .AND. CONNEC )
      $   CALL DSYRK( 'Upper', 'Transpose', L, NOBR2, ONE,
-     $               DWORK(ICONN+LDRWRK*M), LDRWRK, UPD, 
+     $               DWORK(ICONN+LDRWRK*M), LDRWRK, UPD,
      $               DWORK(IPY+MMNOBR*NRG), NRG )
       CALL DSYRK( 'Upper', 'Transpose', L, NSM, ONE, Y, LDY, UPD,
      $            DWORK(IPY+MMNOBR*NRG), NRG )
       CALL MA02ED( 'Upper', L, DWORK(IPY+MMNOBR*NRG), NRG )
-C     
+C
       IF( FIRST .OR. .NOT.CONNEC ) THEN
-C     
+C
          DO 90 J = 2, NOBR2
             JD = JD + L
-C     
-C           Compute/update  Gyy(1,j). 
-C     
-            CALL DGEMM( 'Transpose', 'NoTranspose', L, L, NSM, ONE, Y, 
-     $                  LDY, Y(J,1), LDY, UPD, DWORK(IPY+(JD-1)*NRG), 
+C
+C           Compute/update  Gyy(1,j).
+C
+            CALL DGEMM( 'Transpose', 'NoTranspose', L, L, NSM, ONE, Y,
+     $                  LDY, Y(J,1), LDY, UPD, DWORK(IPY+(JD-1)*NRG),
      $                  NRG )
    90    CONTINUE
-C     
+C
       ELSE
-C     
+C
          DO 100 J = 2, NOBR2
             JD = JD + L
-C     
+C
 C           Compute/update  Gyy(1,j)  for sequential processing with
-C           connected blocks. 
-C     
+C           connected blocks.
+C
             CALL DGEMM( 'Transpose', 'NoTranspose', L, L, NOBR2, ONE,
-     $                  DWORK(ICONN+LDRWRK*M), LDRWRK, 
+     $                  DWORK(ICONN+LDRWRK*M), LDRWRK,
      $                  DWORK(ICONN+LDRWRK*M+J-1), LDRWRK, UPD,
      $                  DWORK(IPY+(JD-1)*NRG), NRG )
             CALL DGEMM( 'Transpose', 'NoTranspose', L, L, NSM, ONE, Y,
-     $                  LDY, Y(J,1), LDY, ONE, DWORK(IPY+(JD-1)*NRG), 
+     $                  LDY, Y(J,1), LDY, ONE, DWORK(IPY+(JD-1)*NRG),
      $                  NRG )
   100    CONTINUE
-C     
+C
       END IF
-C     
+C
       IF ( .NOT.LAST ) THEN
          IF ( FIRST ) THEN
-C     
+C
 C           For sequential processing, save the first 2*NOBR-1 rows of
 C           the first block of  U  and  Y  in the appropriate
 C           (M+L)*(2*NOBR-1) locations of  DWORK  starting at (1+M)*NRG.
@@ -637,41 +689,44 @@ C
                JD = JD + LNRG
                CALL DCOPY( L, Y(J,1), LDY, DWORK(JD), NRG )
   120       CONTINUE
-C      
+C
          END IF
 C
          IF ( CONNEC ) THEN
-C     
-C           For sequential processing with connected data blocks, 
+C
+C           For sequential processing with connected data blocks,
 C           save the remaining ("connection") elements of  U  and  Y
 C           in (M+L)*2*NOBR locations of  DWORK  starting at ICONN.
-C     
+C
             IF ( M.GT.0 )
      $         CALL DLACPY( 'Full', NOBR2, M, U(NS,1), LDU,
      $                      DWORK(ICONN), NOBR2 )
             CALL DLACPY( 'Full', NOBR2, L, Y(NS,1), LDY,
      $                   DWORK(ICONN+MMNOBR), NOBR2 )
          END IF
-C     
+C
 C        Return to get new data.
-C     
+C
          ICYCLE = ICYCLE + 1
+         IWORK(1) = ICYCLE
+         IWORK(2) = MAXWRK
+         IWORK(3) = NSMPSM
          IF ( ICYCLE.GT.MAXCYC )
      $      IWARN = 1
          RETURN
       END IF
-C     
+C
       IF ( LAST ) THEN
 C
-C        Try to compute the R factor. 
-C 
-C        Scale the first M+L positive generators and set the first 
+C        Try to compute the R factor.
+C
+C        Scale the first M+L positive generators and set the first
 C        M+L negative generators.
 C        Workspace: need   (M+L)*4*NOBR*(M+L+1)+M+L.
 C
          JWORK = NRG*2*NR + 1
          CALL DCOPY( M, DWORK(IPG), NRG+1, DWORK(JWORK), 1 )
-         CALL DCOPY( L, DWORK(IPY+MMNOBR*NRG), NRG+1, DWORK(JWORK+M), 
+         CALL DCOPY( L, DWORK(IPY+MMNOBR*NRG), NRG+1, DWORK(JWORK+M),
      $               1 )
 C
          DO 130 I = 1, M + L
@@ -690,12 +745,12 @@ C
             IF ( BETA.EQ.ZERO ) THEN
 C
 C              Error exit.
-C 
+C
                INFO = 1
                RETURN
-            END IF  
+            END IF
             CALL DSCAL( NR, ONE / BETA, DWORK(IPG+IMAX-1), NRG )
-            CALL DCOPY( NR, DWORK(IPG+IMAX-1), NRG, DWORK(ING+IMAX-1), 
+            CALL DCOPY( NR, DWORK(IPG+IMAX-1), NRG, DWORK(ING+IMAX-1),
      $                  NRG )
             DWORK(IPG+IMAX-1+(ICOL-1)*NRG) = BETA
             DWORK(ING+IMAX-1+(ICOL-1)*NRG) = ZERO
@@ -703,19 +758,19 @@ C
             DO 140 J = I + 1, M + L
                DWORK(IPG+IWORK(J)-1+(ICOL-1)*NRG) = ZERO
   140       CONTINUE
-C 
+C
   150    CONTINUE
-C 
+C
 C        Compute the last two generators.
 C
          IF ( .NOT.FIRST ) THEN
-C 
-C           For sequential processing, move the stored last negative 
+C
+C           For sequential processing, move the stored last negative
 C           generator.
 C
             CALL DCOPY( NR, DWORK(NRG), NRG, DWORK(ING+NRG-1), NRG )
          END IF
-C 
+C
          JD = NRG
          IF ( M.GT.0 ) THEN
 C
@@ -748,22 +803,22 @@ C
                JD = JD + LNRG
                CALL DCOPY( L, Y(J,1), LDY, DWORK(JD), NRG )
   190       CONTINUE
-C     
+C
          END IF
-C 
+C
          ITAU = JWORK
          IPGC = IPG + MMNOBR*NRG
 C
          IF ( M.GT.0 ) THEN
 C
-C           Process the input part of the generators.     
-C 
+C           Process the input part of the generators.
+C
             JWORK = ITAU + M
 C
-C           Reduce the first M columns of the matrix G1 of positive 
+C           Reduce the first M columns of the matrix G1 of positive
 C           generators to an upper triangular form.
 C           Workspace: need   (M+L)*4*NOBR*(M+L+1)+2*M;
-C                   prefer (M+L)*4*NOBR*(M+L+1)+M+M*NB.
+C                      prefer (M+L)*4*NOBR*(M+L+1)+M+M*NB.
 C
             INGC = ING
             CALL DGEQRF( NRG, M, DWORK(IPG), NRG, DWORK(ITAU),
@@ -779,10 +834,10 @@ C
      $                   DWORK(JWORK), LDWORK-JWORK+1, IERR )
             MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
 C
-C           Annihilate, column by column, the first M columns of the 
-C           matrix G2 of negative generators, using Householder 
+C           Annihilate, column by column, the first M columns of the
+C           matrix G2 of negative generators, using Householder
 C           transformations and modified hyperbolic plane rotations.
-C           In the DLARF calls, ITAU is a pointer to the workspace 
+C           In the DLARF calls, ITAU is a pointer to the workspace
 C           array.
 C
             DO 210 J = 1, M
@@ -796,20 +851,20 @@ C
 C
 C              Compute the coefficients of the modified hyperbolic
 C              rotation.
-C 
-               CALL MA02FD( DWORK(IPG+(J-1)*(NRG+1)), DWORK(INGC), CS, 
+C
+               CALL MA02FD( DWORK(IPG+(J-1)*(NRG+1)), DWORK(INGC), CS,
      $                      SN, IERR )
                IF( IERR.NE.0 ) THEN
-C      
-C                 Error return: the matrix H'*H is not (numerically) 
-C                 positive definite.     
-C    
+C
+C                 Error return: the matrix H'*H is not (numerically)
+C                 positive definite.
+C
                   INFO = 1
                   RETURN
                END IF
 C
                DO 200 I = J*NRG, ( NR - 1 )*NRG, NRG
-                  DWORK(IPG+J-1+I) =     ( DWORK(IPG+J-1+I) - 
+                  DWORK(IPG+J-1+I) =     ( DWORK(IPG+J-1+I) -
      $                                SN * DWORK(ING+I) ) / CS
                   DWORK(ING+I)     = -SN * DWORK(IPG+J-1+I) +
      $                                CS * DWORK(ING+I)
@@ -819,12 +874,12 @@ C
   210       CONTINUE
 C
 C           Save one block row of R, and shift the generators for the
-C           calculation of the following row.     
-C 
+C           calculation of the following row.
+C
             CALL DLACPY( 'Upper', M, NR, DWORK(IPG), NRG, R, LDR )
 C
             DO 220 I = ( MMNOBR - M )*NRG, MNRG, -MNRG
-               CALL DLACPY( 'Full', M, M, DWORK(IPG+I-MNRG), NRG, 
+               CALL DLACPY( 'Full', M, M, DWORK(IPG+I-MNRG), NRG,
      $                      DWORK(IPG+I), NRG )
   220       CONTINUE
 C
@@ -837,14 +892,14 @@ C
 C
 C           Update the input part of generators using Schur algorithm.
 C           Workspace: need   (M+L)*4*NOBR*(M+L+1)+2*NOBR*(M+L)-M.
-C     
+C
             JDS  = MNRG
             ICOL = M
 C
             DO 280 K = 2, NOBR2
                CALL MB04OD( 'Full', M, NR-ICOL-M, L+1, DWORK(IPG+JDS),
-     $                      NRG, DWORK(IPY+JDS), NRG, 
-     $                      DWORK(IPG+JDS+MNRG), NRG, 
+     $                      NRG, DWORK(IPY+JDS), NRG,
+     $                      DWORK(IPG+JDS+MNRG), NRG,
      $                      DWORK(IPY+JDS+MNRG), NRG, DWORK(ITAU),
      $                      DWORK(JWORK) )
 C
@@ -860,20 +915,20 @@ C
 C
 C                 Compute the coefficients of the modified hyperbolic
 C                 rotation.
-C 
-                  CALL MA02FD( DWORK(IPG+J-1+(ICJ-1)*NRG), DWORK(INGC), 
+C
+                  CALL MA02FD( DWORK(IPG+J-1+(ICJ-1)*NRG), DWORK(INGC),
      $                         CS, SN, IERR )
                   IF( IERR.NE.0 ) THEN
-C      
-C                    Error return: the matrix H'*H is not (numerically) 
-C                    positive definite.     
-C 
+C
+C                    Error return: the matrix H'*H is not (numerically)
+C                    positive definite.
+C
                      INFO = 1
                      RETURN
                   END IF
 C
                   DO 240 I = ICJ*NRG, ( NR - 1 )*NRG, NRG
-                     DWORK(IPG+J-1+I) =     ( DWORK(IPG+J-1+I) - 
+                     DWORK(IPG+J-1+I) =     ( DWORK(IPG+J-1+I) -
      $                                   SN * DWORK(ING+I) ) / CS
                      DWORK(ING+I)     = -SN * DWORK(IPG+J-1+I) +
      $                                   CS * DWORK(ING+I)
@@ -883,14 +938,14 @@ C
   250          CONTINUE
 C
 C              Save one block row of R, and shift the generators for the
-C              calculation of the following row.     
-C 
+C              calculation of the following row.
+C
                CALL DLACPY( 'Upper', M, NR-ICOL, DWORK(IPG+JDS), NRG,
      $                      R(ICOL+1,ICOL+1), LDR )
                ICOL = ICOL + M
 C
                DO 260 I = ( MMNOBR - M )*NRG, ICOL*NRG, -MNRG
-                  CALL DLACPY( 'Full', M, M, DWORK(IPG+I-MNRG), NRG, 
+                  CALL DLACPY( 'Full', M, M, DWORK(IPG+I-MNRG), NRG,
      $                         DWORK(IPG+I), NRG )
   260          CONTINUE
 C
@@ -904,8 +959,8 @@ C
   280       CONTINUE
 C
          END IF
-C     
-C        Process the output part of the generators.     
+C
+C        Process the output part of the generators.
 C
          JWORK = ITAU + L
 C
@@ -922,13 +977,13 @@ C
 C        Workspace: need   (M+L)*4*NOBR*(M+L+1)+L*2*NOBR;
 C                   prefer (M+L)*4*NOBR*(M+L+1)+L+(L*2*NOBR-L)*NB.
 C
-         CALL DORMQR( 'Left', 'Transpose', NRG, LLNOBR-L, L, 
-     $                DWORK(IPGC), NRG, DWORK(ITAU), DWORK(IPGC+LNRG), 
+         CALL DORMQR( 'Left', 'Transpose', NRG, LLNOBR-L, L,
+     $                DWORK(IPGC), NRG, DWORK(ITAU), DWORK(IPGC+LNRG),
      $                NRG, DWORK(JWORK), LDWORK-JWORK+1, IERR )
          MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
 C
-C        Annihilate, column by column, the first L columns of the 
-C        output part of the matrix G2 of negative generators, using 
+C        Annihilate, column by column, the first L columns of the
+C        output part of the matrix G2 of negative generators, using
 C        Householder transformations and modified hyperbolic rotations.
 C
          DO 300 J = 1, L
@@ -942,20 +997,20 @@ C
 C
 C           Compute the coefficients of the modified hyperbolic
 C           rotation.
-C 
+C
             CALL MA02FD( DWORK(IPGC+(J-1)*(NRG+1)), DWORK(INGC), CS, SN,
-     $                   IERR ) 
+     $                   IERR )
             IF( IERR.NE.0 ) THEN
-C      
-C              Error return: the matrix H'*H is not (numerically) 
-C              positive definite.     
-C 
+C
+C              Error return: the matrix H'*H is not (numerically)
+C              positive definite.
+C
                INFO = 1
                RETURN
             END IF
 C
             DO 290 I = ( J + MMNOBR )*NRG, ( NR - 1 )*NRG, NRG
-               DWORK(IPG+J-1+I) =     ( DWORK(IPG+J-1+I) - 
+               DWORK(IPG+J-1+I) =     ( DWORK(IPG+J-1+I) -
      $                             SN * DWORK(ING+I) ) / CS
                DWORK(ING+I)     = -SN * DWORK(IPG+J-1+I) +
      $                             CS * DWORK(ING+I)
@@ -965,8 +1020,8 @@ C
   300    CONTINUE
 C
 C        Save one block row of R, and shift the generators for the
-C        calculation of the following row.     
-C 
+C        calculation of the following row.
+C
          CALL DLACPY( 'Upper', L, LLNOBR, DWORK(IPGC), NRG,
      $                 R(MMNOBR+1,MMNOBR+1), LDR )
 C
@@ -977,15 +1032,15 @@ C
 C
 C        Update the output part of generators using the Schur algorithm.
 C        Workspace: need   (M+L)*4*NOBR*(M+L+1)+2*NOBR*L-L.
-C     
+C
          JDS  = LNRG
          ICOL = L
 C
          DO 350 K = 2, NOBR2
             CALL MB04OD( 'Full', L, LLNOBR-ICOL-L, M+1, DWORK(IPGC+JDS),
      $                   NRG, DWORK(IPGC+L+JDS), NRG,
-     $                   DWORK(IPGC+JDS+LNRG),   NRG, 
-     $                   DWORK(IPGC+L+JDS+LNRG), NRG, DWORK(ITAU), 
+     $                   DWORK(IPGC+JDS+LNRG),   NRG,
+     $                   DWORK(IPGC+L+JDS+LNRG), NRG, DWORK(ITAU),
      $                   DWORK(JWORK) )
 C
             DO 330 J = 1, L
@@ -1000,20 +1055,20 @@ C
 C
 C              Compute the coefficients of the modified hyperbolic
 C              rotation.
-C 
-               CALL MA02FD( DWORK(IPGC+J-1+(ICJ-1)*NRG), DWORK(INGC), 
+C
+               CALL MA02FD( DWORK(IPGC+J-1+(ICJ-1)*NRG), DWORK(INGC),
      $                      CS, SN, IERR )
                IF( IERR.NE.0 ) THEN
-C      
-C                 Error return: the matrix H'*H is not (numerically) 
-C                 positive definite.     
-C 
+C
+C                 Error return: the matrix H'*H is not (numerically)
+C                 positive definite.
+C
                   INFO = 1
                   RETURN
                END IF
 C
                DO 320 I = ( ICJ + MMNOBR )*NRG, ( NR - 1 )*NRG, NRG
-                  DWORK(IPG+J-1+I) =     ( DWORK(IPG+J-1+I) - 
+                  DWORK(IPG+J-1+I) =     ( DWORK(IPG+J-1+I) -
      $                                SN * DWORK(ING+I) ) / CS
                   DWORK(ING+I)     = -SN * DWORK(IPG+J-1+I) +
      $                                CS * DWORK(ING+I)
@@ -1023,8 +1078,8 @@ C
   330       CONTINUE
 C
 C           Save one block row of R, and shift the generators for the
-C           calculation of the following row.     
-C 
+C           calculation of the following row.
+C
             CALL DLACPY( 'Upper', L, LLNOBR-ICOL, DWORK(IPGC+JDS), NRG,
      $                    R(MMNOBR+ICOL+1,MMNOBR+ICOL+1), LDR )
 C
@@ -1039,12 +1094,12 @@ C
 C
          IF ( MOESP .AND. M.GT.0 ) THEN
 C
-C           For the MOESP algorithm, interchange the past and future 
+C           For the MOESP algorithm, interchange the past and future
 C           input parts of the R factor, and compute the new R factor
 C           using a specialized QR factorization.  A tailored fast
 C           QR factorization for the MOESP algorithm could be slightly
 C           more efficient.
-C     
+C
             DO 360 J = 1, MNOBR
                CALL DSWAP( J, R(1,J), 1, R(1,MNOBR+J), 1 )
                CALL DCOPY( MNOBR, R(J+1,MNOBR+J), 1, R(J+1,J), 1 )
@@ -1072,6 +1127,11 @@ C     Return optimal workspace in  DWORK(1).
 C
       DWORK( 1 ) = MAXWRK
       MAXWRK = 1
+      IF( .NOT.ONEBCH ) THEN
+         IWORK(1) = ICYCLE
+         IWORK(2) = MAXWRK
+         IWORK(3) = NSMPSM
+      END IF
       RETURN
 C
 C *** Last line of IB01MY ***

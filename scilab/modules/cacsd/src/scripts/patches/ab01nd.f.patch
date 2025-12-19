@@ -1,0 +1,12 @@
+--- SLICOT-Reference-5.9/src/AB01ND.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/ab01nd.f	2025-07-25 10:27:20.635901473 +0200
+@@ -256,6 +256,9 @@
+          INFO = -7
+       ELSE IF( LDZ.LT.1 .OR. ( LJOBZ .AND. LDZ.LT.N ) ) THEN
+          INFO = -12
++C     Scilab: Additionnal test on TOL (see MB03OY) / S. STEER
++      ELSE IF( TOL.LT.ZERO .OR. TOL.GT.ONE ) THEN
++         INFO = -14
+       ELSE IF( LDWORK.LT.MAX( 1, N, 3*M ) ) THEN
+          INFO = -17
+       END IF

@@ -1,20 +1,18 @@
       SUBROUTINE MB01RD( UPLO, TRANS, M, N, ALPHA, BETA, R, LDR, A, LDA,
      $                   X, LDX, DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To compute the matrix formula
 C        _
 C        R = alpha*R + beta*op( A )*X*op( A )',
-C                                                 _     
-C     where alpha and beta are scalars, R, X, and R are symmetric 
+C                                                 _
+C     where alpha and beta are scalars, R, X, and R are symmetric
 C     matrices, A is a general matrix, and op( A ) is one of
-C     
+C
 C        op( A ) = A   or   op( A ) = A'.
-C     
-C     The result is overwritten on R. 
+C
+C     The result is overwritten on R.
 C
 C     ARGUMENTS
 C
@@ -25,14 +23,14 @@ C             Specifies which triangles of the symmetric matrices R, R,
 C             and X are given as follows:
 C             = 'U':  the upper triangular part is given;
 C             = 'L':  the lower triangular part is given.
-C            
+C
 C     TRANS   CHARACTER*1
 C             Specifies the form of op( A ) to be used in the matrix
 C             multiplication as follows:
 C             = 'N':  op( A ) = A;
 C             = 'T':  op( A ) = A';
 C             = 'C':  op( A ) = A'.
-C            
+C
 C     Input/Output Parameters
 C
 C     M       (input) INTEGER           _
@@ -44,14 +42,14 @@ C             The order of the matrix X and the number of columns of the
 C             the matrix op( A ).  N >= 0.
 C
 C     ALPHA   (input) DOUBLE PRECISION
-C             The scalar alpha. When alpha is zero then R need not be  
+C             The scalar alpha. When alpha is zero then R need not be
 C             set before entry, except when R is identified with X in
 C             the call (which is possible only in this case).
-C            
+C
 C     BETA    (input) DOUBLE PRECISION
 C             The scalar beta. When beta is zero then A and X are not
 C             referenced.
-C            
+C
 C     R       (input/output) DOUBLE PRECISION array, dimension (LDR,M)
 C             On entry with UPLO = 'U', the leading M-by-M upper
 C             triangular part of this array must contain the upper
@@ -61,13 +59,13 @@ C             On entry with UPLO = 'L', the leading M-by-M lower
 C             triangular part of this array must contain the lower
 C             triangular part of the symmetric matrix R; the strictly
 C             upper triangular part of the array is used as workspace.
-C             On exit, the leading M-by-M upper triangular part (if 
-C             UPLO = 'U'), or lower triangular part (if UPLO = 'L'), of 
+C             On exit, the leading M-by-M upper triangular part (if
+C             UPLO = 'U'), or lower triangular part (if UPLO = 'L'), of
 C             this array contains the corresponding triangular part of
 C                                 _
 C             the computed matrix R. If beta <> 0, the remaining
-C             strictly triangular part of this array contains the 
-C             corresponding part of the matrix expression 
+C             strictly triangular part of this array contains the
+C             corresponding part of the matrix expression
 C             beta*op( A )*T*op( A )', where T is the triangular matrix
 C             defined in the Method section.
 C
@@ -126,22 +124,22 @@ C     METHOD
 C
 C     The matrix expression is efficiently evaluated taking the symmetry
 C     into account. Specifically, let X = T + T', with T an upper or
-C     lower triangular matrix, defined by 
+C     lower triangular matrix, defined by
 C
 C        T = triu( X ) - (1/2)*diag( X ),  if UPLO = 'U',
 C        T = tril( X ) - (1/2)*diag( X ),  if UPLO = 'L',
-C     
+C
 C     where triu, tril, and diag denote the upper triangular part, lower
 C     triangular part, and diagonal part of X, respectively. Then,
 C
 C        op( A )*X*op( A )' = B + B',
-C     
+C
 C     where B := op( A )*T*op( A )'. Matrix B is not symmetric, but it
 C     can be written as tri( B ) + stri( B ), where tri denotes the
 C     triangular part specified by UPLO, and stri denotes the remaining
 C     strictly triangular part. Let R = V + V', with V defined as T
 C     above. Then, the required triangular part of the result can be
-C     written as 
+C     written as
 C
 C        alpha*V + beta*tri( B )  + beta*(stri( B ))' +
 C                 alpha*diag( V ) + beta*diag( tri( B ) ).
@@ -154,8 +152,8 @@ C     NUMERICAL ASPECTS
 C
 C     The algorithm requires approximately
 C
-C                   2         2
-C        3/2 x M x N + 1/2 x M 
+C         2             2
+C        M x N + 1/2 x N x M
 C
 C     operations.
 C
@@ -165,7 +163,8 @@ C     V. Sima, Katholieke Univ. Leuven, Belgium, Feb. 1997.
 C
 C     REVISIONS
 C
-C     -
+C     V. Sima, Research Institute for Informatics, Bucharest, Mar. 2004,
+C     Apr. 2004, Sep. 2013.
 C
 C     KEYWORDS
 C
@@ -177,7 +176,7 @@ C     .. Parameters ..
       DOUBLE PRECISION  ZERO, ONE, HALF
       PARAMETER         ( ZERO = 0.0D0, ONE = 1.0D0, HALF = 0.5D0 )
 C     .. Scalar Arguments ..
-      CHARACTER*1       TRANS, UPLO
+      CHARACTER         TRANS, UPLO
       INTEGER           INFO, LDA, LDR, LDWORK, LDX, M, N
       DOUBLE PRECISION  ALPHA, BETA
 C     .. Array Arguments ..
@@ -223,10 +222,10 @@ C
       ELSE IF( LDR.LT.LDW ) THEN
          INFO = -8
       ELSE IF( LDA.LT.MAX( 1, NROWA ) ) THEN
-         INFO = -10    
+         INFO = -10
       ELSE IF( LDX.LT.MAX( 1, N ) ) THEN
          INFO = -12
-      ELSE IF( ( BETA.NE.ZERO .AND. LDWORK.LT.MAX( 1, M*N ) ) 
+      ELSE IF( ( BETA.NE.ZERO .AND. LDWORK.LT.MAX( 1, M*N ) )
      $     .OR.( BETA.EQ.ZERO .AND. LDWORK.LT.1 ) ) THEN
          INFO = -14
       END IF
@@ -241,26 +240,27 @@ C
 C
 C     Quick return if possible.
 C
-      IF ( MAX( N, M ).EQ.0 ) 
+      CALL DSCAL( N, HALF, X, LDX+1 )
+      IF ( M.EQ.0 )
      $   RETURN
 C
-      IF ( BETA.EQ.ZERO ) THEN
+      IF ( BETA.EQ.ZERO .OR. N.EQ.0 ) THEN
          IF ( ALPHA.EQ.ZERO ) THEN
 C
-C           Special case when both alpha = 0 and beta = 0.
+C           Special case alpha = 0.
 C
             CALL DLASET( UPLO, M, M, ZERO, ZERO, R, LDR )
          ELSE
 C
-C           Special case beta = 0.
+C           Special case beta = 0 or N = 0.
 C
-            IF ( ALPHA.NE.ONE ) 
+            IF ( ALPHA.NE.ONE )
      $         CALL DLASCL( UPLO, 0, 0, ONE, ALPHA, M, M, R, LDR, INFO )
          END IF
          RETURN
       END IF
-C     
-C     General case: beta <> 0. Efficiently compute 
+C
+C     General case: beta <> 0. Efficiently compute
 C        _
 C        R = alpha*R + beta*op( A )*X*op( A )',
 C
@@ -280,12 +280,11 @@ C
             CALL DCOPY( M, A(J,1), LDA, DWORK(JWORK), 1 )
             JWORK = JWORK + LDW
  10      CONTINUE
-C    
+C
       ELSE
          CALL DLACPY( 'Full', M, N, A, LDA, DWORK, LDW )
       END IF
 C
-      CALL DSCAL( N, HALF, X, LDX+1 )
       CALL DTRMM( 'Right', UPLO, 'No transpose', 'Non-unit', M, N, BETA,
      $            X, LDX, DWORK, LDW )
 C
@@ -312,15 +311,15 @@ C
       IF( LUPLO ) THEN
 C
          DO 20 J = 1, M
-            CALL DAXPY( J, ONE, R(J,1), LDR, R(1,J), 1 ) 
+            CALL DAXPY( J, ONE, R(J,1), LDR, R(1,J), 1 )
    20    CONTINUE
 C
       ELSE
 C
          DO 30 J = 1, M
-            CALL DAXPY( J, ONE, R(1,J), 1, R(J,1), LDR ) 
+            CALL DAXPY( J, ONE, R(1,J), 1, R(J,1), LDR )
  30      CONTINUE
-C    
+C
       END IF
 C
       RETURN

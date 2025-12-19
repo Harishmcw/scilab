@@ -1,8 +1,6 @@
       SUBROUTINE MB01RY( SIDE, UPLO, TRANS, M, ALPHA, BETA, R, LDR, H,
      $                   LDH, B, LDB, DWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To compute either the upper or lower triangular part of one of the
@@ -11,52 +9,52 @@ C        _
 C        R = alpha*R + beta*op( H )*B,                               (1)
 C        _
 C        R = alpha*R + beta*B*op( H ),                               (2)
-C                                                    _     
+C                                                    _
 C     where alpha and beta are scalars, H, B, R, and R are m-by-m
 C     matrices, H is an upper Hessenberg matrix, and op( H ) is one of
-C     
+C
 C        op( H ) = H   or   op( H ) = H',  the transpose of H.
-C     
-C     The result is overwritten on R. 
+C
+C     The result is overwritten on R.
 C
 C     ARGUMENTS
 C
 C     Mode Parameters
 C
 C     SIDE    CHARACTER*1
-C             Specifies whether the Hessenberg matrix H appears on the 
+C             Specifies whether the Hessenberg matrix H appears on the
 C             left or right in the matrix product as follows:
-C                     _                           
+C                     _
 C             = 'L':  R = alpha*R + beta*op( H )*B;
-C                     _                           
+C                     _
 C             = 'R':  R = alpha*R + beta*B*op( H ).
-C            
+C
 C     UPLO    CHARACTER*1                               _
 C             Specifies which triangles of the matrices R and R are
 C             computed and given, respectively, as follows:
 C             = 'U':  the upper triangular part;
 C             = 'L':  the lower triangular part.
-C            
+C
 C     TRANS   CHARACTER*1
 C             Specifies the form of op( H ) to be used in the matrix
 C             multiplication as follows:
 C             = 'N':  op( H ) = H;
 C             = 'T':  op( H ) = H';
 C             = 'C':  op( H ) = H'.
-C            
+C
 C     Input/Output Parameters
 C
 C     M       (input) INTEGER           _
 C             The order of the matrices R, R, H and B.  M >= 0.
 C
 C     ALPHA   (input) DOUBLE PRECISION
-C             The scalar alpha. When alpha is zero then R need not be  
+C             The scalar alpha. When alpha is zero then R need not be
 C             set before entry.
-C            
+C
 C     BETA    (input) DOUBLE PRECISION
 C             The scalar beta. When beta is zero then H and B are not
 C             referenced.
-C            
+C
 C     R       (input/output) DOUBLE PRECISION array, dimension (LDR,M)
 C             On entry with UPLO = 'U', the leading M-by-M upper
 C             triangular part of this array must contain the upper
@@ -66,11 +64,11 @@ C             On entry with UPLO = 'L', the leading M-by-M lower
 C             triangular part of this array must contain the lower
 C             triangular part of the matrix R; the strictly upper
 C             triangular part of the array is not referenced.
-C             On exit, the leading M-by-M upper triangular part (if 
+C             On exit, the leading M-by-M upper triangular part (if
 C             UPLO = 'U'), or lower triangular part (if UPLO = 'L') of
 C             this array contains the corresponding triangular part of
 C                                 _
-C             the computed matrix R. 
+C             the computed matrix R.
 C
 C     LDR     INTEGER
 C             The leading dimension of array R.  LDR >= MAX(1,M).
@@ -120,7 +118,7 @@ C
 C     The main application of this routine is when the result should
 C     be a symmetric matrix, e.g., when B = X*op( H )', for (1), or
 C     B = op( H )'*X, for (2), where B is already available and X = X'.
-C     
+C
 C     CONTRIBUTORS
 C
 C     V. Sima, Katholieke Univ. Leuven, Belgium, Feb. 1999.
@@ -176,7 +174,7 @@ C
       ELSE IF( LDR.LT.MAX( 1, M ) ) THEN
          INFO = -8
       ELSE IF( LDH.LT.MAX( 1, M ) ) THEN
-         INFO = -10    
+         INFO = -10
       ELSE IF( LDB.LT.MAX( 1, M ) ) THEN
          INFO = -12
       END IF
@@ -191,7 +189,7 @@ C
 C
 C     Quick return if possible.
 C
-      IF ( M.EQ.0 ) 
+      IF ( M.EQ.0 )
      $   RETURN
 C
       IF ( BETA.EQ.ZERO ) THEN
@@ -204,30 +202,30 @@ C
 C
 C           Special case beta = 0.
 C
-            IF ( ALPHA.NE.ONE ) 
+            IF ( ALPHA.NE.ONE )
      $         CALL DLASCL( UPLO, 0, 0, ONE, ALPHA, M, M, R, LDR, INFO )
          END IF
          RETURN
       END IF
-C     
+C
 C     General case: beta <> 0.
-C     Compute the required triangle of (1) or (2) using BLAS 2 
-C     operations. 
+C     Compute the required triangle of (1) or (2) using BLAS 2
+C     operations.
 C
       IF( LSIDE ) THEN
 C
-C        To avoid repeated references to the subdiagonal elements of H, 
+C        To avoid repeated references to the subdiagonal elements of H,
 C        these are swapped with the corresponding elements of H in the
 C        first column, and are finally restored.
-C 
-         IF( M.GT.2 ) 
+C
+         IF( M.GT.2 )
      $      CALL DSWAP( M-2, H( 3, 2 ), LDH+1, H( 3, 1 ), 1 )
 C
          IF( LUPLO ) THEN
             IF ( LTRANS ) THEN
 C
                DO 20 J = 1, M
-C              
+C
 C                 Multiply the transposed upper triangle of the leading
 C                 j-by-j submatrix of H by the leading part of the j-th
 C                 column of B.
@@ -235,10 +233,10 @@ C
                   CALL DCOPY( J, B( 1, J ), 1, DWORK, 1 )
                   CALL DTRMV( 'Upper', TRANS, 'Non-unit', J, H, LDH,
      $                        DWORK, 1 )
-C              
+C
 C                 Add the contribution of the subdiagonal of H to
 C                 the j-th column of the product.
-C              
+C
                   DO 10 I = 1, MIN( J, M - 1 )
                      R( I, J ) = ALPHA*R( I, J ) + BETA*( DWORK( I ) +
      $                           H( I+1, 1 )*B( I+1, J ) )
@@ -247,11 +245,11 @@ C
    20          CONTINUE
 C
                R( M, M ) = ALPHA*R( M, M ) + BETA*DWORK( M )
-C     
+C
             ELSE
-C     
+C
                DO 40 J = 1, M
-C              
+C
 C                 Multiply the upper triangle of the leading j-by-j
 C                 submatrix of H by the leading part of the j-th column
 C                 of B.
@@ -264,18 +262,18 @@ C
 C                    Multiply the remaining right part of the leading
 C                    j-by-M submatrix of H by the trailing part of the
 C                    j-th column of B.
-C                    
+C
                      CALL DGEMV( TRANS, J, M-J, BETA, H( 1, J+1 ), LDH,
      $                           B( J+1, J ), 1, ALPHA, R( 1, J ), 1 )
                   ELSE
-                     CALL DSCAL( M, ALPHA, R( 1, M ), 1 ) 
+                     CALL DSCAL( M, ALPHA, R( 1, M ), 1 )
                   END IF
-C              
+C
 C                 Add the contribution of the subdiagonal of H to
 C                 the j-th column of the product.
 C
                   R( 1, J ) = R( 1, J ) + BETA*DWORK( 1 )
-C              
+C
                   DO 30 I = 2, J
                      R( I, J ) = R( I, J ) + BETA*( DWORK( I ) +
      $                           H( I, 1 )*B( I-1, J ) )
@@ -290,7 +288,7 @@ C
             IF ( LTRANS ) THEN
 C
                DO 60 J = M, 1, -1
-C              
+C
 C                 Multiply the transposed upper triangle of the trailing
 C                 (M-j+1)-by-(M-j+1) submatrix of H by the trailing part
 C                 of the j-th column of B.
@@ -300,17 +298,17 @@ C
      $                        H( J, J ), LDH, DWORK( J ), 1 )
                   IF( J.GT.1 ) THEN
 C
-C                    Multiply the remaining left part of the trailing 
+C                    Multiply the remaining left part of the trailing
 C                    (M-j+1)-by-(j-1) submatrix of H' by the leading
 C                    part of the j-th column of B.
-C                    
+C
                      CALL DGEMV( TRANS, J-1, M-J+1, BETA, H( 1, J ),
-     $                           LDH, B( 1, J ), 1, ALPHA, R( J, J ), 
+     $                           LDH, B( 1, J ), 1, ALPHA, R( J, J ),
      $                           1 )
                   ELSE
-                     CALL DSCAL( M, ALPHA, R( 1, 1 ), 1 ) 
+                     CALL DSCAL( M, ALPHA, R( 1, 1 ), 1 )
                   END IF
-C              
+C
 C                 Add the contribution of the subdiagonal of H to
 C                 the j-th column of the product.
 C
@@ -321,11 +319,11 @@ C
 C
                   R( M, J ) = R( M, J ) + BETA*DWORK( M )
    60          CONTINUE
-C              
+C
             ELSE
 C
                DO 80 J = M, 1, -1
-C              
+C
 C                 Multiply the upper triangle of the trailing
 C                 (M-j+1)-by-(M-j+1) submatrix of H by the trailing
 C                 part of the j-th column of B.
@@ -333,10 +331,10 @@ C
                   CALL DCOPY( M-J+1, B( J, J ), 1, DWORK( J ), 1 )
                   CALL DTRMV( 'Upper', TRANS, 'Non-unit', M-J+1,
      $                        H( J, J ), LDH, DWORK( J ), 1 )
-C              
+C
 C                 Add the contribution of the subdiagonal of H to
 C                 the j-th column of the product.
-C                 
+C
                   DO 70 I = MAX( J, 2 ), M
                      R( I, J ) = ALPHA*R( I, J ) + BETA*( DWORK( I )
      $                               + H( I, 1 )*B( I-1, J ) )
@@ -348,18 +346,18 @@ C
 C
             END IF
          END IF
-C     
-         IF( M.GT.2 ) 
+C
+         IF( M.GT.2 )
      $      CALL DSWAP( M-2, H( 3, 2 ), LDH+1, H( 3, 1 ), 1 )
 C
       ELSE
-C     
-C        Row-wise calculations are used for H, if SIDE = 'R' and 
+C
+C        Row-wise calculations are used for H, if SIDE = 'R' and
 C        TRANS = 'T'.
-C           
+C
          IF( LUPLO ) THEN
             IF( LTRANS ) THEN
-               R( 1, 1 ) = ALPHA*R( 1, 1 ) + 
+               R( 1, 1 ) = ALPHA*R( 1, 1 ) +
      $                     BETA*DDOT( M, B, LDB, H, LDH )
 C
                DO 90 J = 2, M
@@ -377,7 +375,7 @@ C
 C
                CALL DGEMV( 'NoTranspose', M, M, BETA, B, LDB,
      $                     H( 1, M ), 1, ALPHA, R( 1, M ), 1 )
-C     
+C
             END IF
 C
          ELSE
@@ -392,18 +390,18 @@ C
      $                        B( J, J-1 ), LDB, H( J, J-1 ), LDH, ALPHA,
      $                        R( J, J ), 1 )
   110          CONTINUE
-C     
+C
             ELSE
-C     
+C
                DO 120 J = 1, M - 1
                   CALL DGEMV( 'NoTranspose', M-J+1, J+1, BETA,
      $                        B( J, 1 ), LDB, H( 1, J ), 1, ALPHA,
      $                        R( J, J ), 1 )
   120          CONTINUE
 C
-               R( M, M ) = ALPHA*R( M, M ) + 
+               R( M, M ) = ALPHA*R( M, M ) +
      $                     BETA*DDOT( M, B( M, 1 ), LDB, H( 1, M ), 1 )
-C     
+C
             END IF
          END IF
       END IF

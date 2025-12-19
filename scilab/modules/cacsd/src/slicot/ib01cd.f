@@ -2,8 +2,6 @@
      $                   LDB, C, LDC, D, LDD, U, LDU, Y, LDY, X0, V,
      $                   LDV, TOL, IWORK, DWORK, LDWORK, IWARN, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To estimate the initial state and, optionally, the system matrices
@@ -26,7 +24,7 @@ C
 C     Mode Parameters
 C
 C     JOBX0   CHARACTER*1
-C             Specifies whether or not the initial state should be 
+C             Specifies whether or not the initial state should be
 C             computed, as follows:
 C             = 'X':  compute the initial state x(0);
 C             = 'N':  do not compute the initial state (possibly,
@@ -54,7 +52,7 @@ C             = 'D':  compute/use the matrices B and D.
 C             The value of  JOB  is irrelevant if  COMUSE = 'N'  or if
 C             JOBX0 = 'N'  and  COMUSE = 'U'.
 C             The combinations of options, the data used, and the
-C             returned results, are given in the table below, where  
+C             returned results, are given in the table below, where
 C             '*'  denotes an irrelevant value.
 C
 C              JOBX0   COMUSE    JOB     Data used    Returned results
@@ -64,12 +62,12 @@ C                X       C        D       A,C,u,y          x,B,D
 C                N       C        B       A,C,u,y          x=0,B
 C                N       C        D       A,C,u,y          x=0,B,D
 C             ----------------------------------------------------------
-C                X       U        B      A,B,C,u,y            x 
-C                X       U        D      A,B,C,D,u,y          x 
-C                N       U        *          -               x=0 
+C                X       U        B      A,B,C,u,y            x
+C                X       U        D      A,B,C,D,u,y          x
+C                N       U        *          -               x=0
 C             ----------------------------------------------------------
-C                X       N        *        A,C,y              x 
-C                N       N        *          -                - 
+C                X       N        *        A,C,y              x
+C                N       N        *          -                -
 C             ----------------------------------------------------------
 C
 C             For  JOBX0 = 'N'  and  COMUSE = 'N',  the routine just
@@ -146,12 +144,12 @@ C             If  JOBX0 = 'X',  COMUSE = 'U',  and  JOB = 'D',  D  is an
 C             input parameter and, on entry, the leading L-by-M part of
 C             this array must contain the system input-output matrix  D.
 C             If  COMUSE = 'C'  and  JOB = 'D',  D  is an output
-C             parameter and, on exit, if  INFO = 0,  the leading 
+C             parameter and, on exit, if  INFO = 0,  the leading
 C             L-by-M part of this array contains the estimated system
 C             input-output matrix  D.
 C             If  M = 0,  or  JOBX0 = 'N'  and  COMUSE = 'U',  or
-C             COMUSE = 'N',  or  JOB = 'B',  this array is not 
-C             referenced.  
+C             COMUSE = 'N',  or  JOB = 'B',  this array is not
+C             referenced.
 C
 C     LDD     INTEGER
 C             The leading dimension of the array D.
@@ -171,7 +169,7 @@ C             NSMP  values of the j-th input component for consecutive
 C             time increments.
 C             On exit, if  COMUSE = 'C'  and  JOB = 'D',  the leading
 C             NSMP-by-M part of this array contains details of the
-C             QR factorization of the t-by-m matrix  U,  possibly 
+C             QR factorization of the t-by-m matrix  U,  possibly
 C             computed sequentially (see METHOD).
 C             If  COMUSE = 'C'  and  JOB = 'B',  or  COMUSE = 'U',  this
 C             array is unchanged on exit.
@@ -229,7 +227,7 @@ C             The tolerance to be used for estimating the rank of
 C             matrices. If the user sets  TOL > 0,  then the given value
 C             of  TOL  is used as a lower bound for the reciprocal
 C             condition number;  a matrix whose estimated condition
-C             number is less than  1/TOL  is considered to be of full  
+C             number is less than  1/TOL  is considered to be of full
 C             rank.  If the user sets  TOL <= 0,  then  EPS  is used
 C             instead, where  EPS  is the relative machine precision
 C             (see LAPACK Library routine DLAMCH).  TOL <= 1.
@@ -249,7 +247,7 @@ C             On exit, if  INFO = 0,  DWORK(1) returns the optimal value
 C             of LDWORK;  DWORK(2)  contains the reciprocal condition
 C             number of the triangular factor of the QR factorization of
 C             the matrix  W2,  if  COMUSE = 'C',  or of the matrix
-C             Gamma,  if  COMUSE = 'U'  (see METHOD); if  JOBX0 = 'N'  
+C             Gamma,  if  COMUSE = 'U'  (see METHOD); if  JOBX0 = 'N'
 C             and  COMUSE <> 'C',  DWORK(2)  is set to one;
 C             if  COMUSE = 'C',  M > 0,  and  JOB = 'D',   DWORK(3)
 C             contains the reciprocal condition number of the triangular
@@ -257,9 +255,9 @@ C             factor of the QR factorization of  U;  denoting
 C                g = 2,  if  JOBX0  = 'X'  and  COMUSE <> 'C'  or
 C                            COMUSE = 'C'  and  M = 0  or   JOB = 'B',
 C                g = 3,  if  COMUSE = 'C'  and  M > 0  and  JOB = 'D',
-C             then  DWORK(i), i = g+1:g+N*N,  
+C             then  DWORK(i), i = g+1:g+N*N,
 C                   DWORK(j), j = g+1+N*N:g+N*N+L*N,  and
-C                   DWORK(k), k = g+1+N*N+L*N:g+N*N+L*N+N*M,   
+C                   DWORK(k), k = g+1+N*N+L*N:g+N*N+L*N+N*M,
 C             contain the transformed system matrices  At, Ct, and Bt,
 C             respectively, corresponding to the real Schur form of the
 C             given system state matrix  A,  i.e.,
@@ -274,19 +272,19 @@ C             The length of the array DWORK.
 C             LDWORK >= 2,  if  JOBX0 = 'N'  and  COMUSE <> 'C',  or
 C                           if  max( N, M ) = 0.
 C             Otherwise,
-C             LDWORK >= LDW1 + N*( N + M + L ) + 
+C             LDWORK >= LDW1 + N*( N + M + L ) +
 C                              max( 5*N, LDW1, min( LDW2, LDW3 ) ),
 C             where, if  COMUSE = 'C',  then
 C             LDW1 = 2,          if  M = 0  or   JOB = 'B',
 C             LDW1 = 3,          if  M > 0  and  JOB = 'D',
 C             LDWa = t*L*(r + 1) + max( N + max( d, f ), 6*r ),
 C             LDW2 = LDWa,       if  M = 0  or  JOB = 'B',
-C             LDW2 = max( LDWa, t*L*(r + 1) + 2*M*M + 6*M ),  
+C             LDW2 = max( LDWa, t*L*(r + 1) + 2*M*M + 6*M ),
 C                                if  M > 0  and JOB = 'D',
-C             LDWb = (b + r)*(r + 1) + 
+C             LDWb = (b + r)*(r + 1) +
 C                     max( q*(r + 1) + N*N*M + c + max( d, f ), 6*r ),
 C             LDW3 = LDWb,       if  M = 0  or  JOB = 'B',
-C             LDW3 = max( LDWb, (b + r)*(r + 1) + 2*M*M + 6*M ),  
+C             LDW3 = max( LDWb, (b + r)*(r + 1) + 2*M*M + 6*M ),
 C                                if  M > 0  and JOB = 'D',
 C                r = N*M + a,
 C                a = 0,                  if  JOBX0 = 'N',
@@ -311,8 +309,8 @@ C             If  LDWORK >= LDW2,  or if  COMUSE = 'C'  and
 C                 LDWORK >= t*L*(r + 1) + (b + r)*(r + 1) + N*N*M + c +
 C                           max( d, f ),
 C             then standard QR factorizations of the matrices  U  and/or
-C             W2,  if  COMUSE = 'C',  or of the matrix  Gamma,  if  
-C             JOBX0 = 'X'  and  COMUSE <> 'C'  (see METHOD), are used. 
+C             W2,  if  COMUSE = 'C',  or of the matrix  Gamma,  if
+C             JOBX0 = 'X'  and  COMUSE <> 'C'  (see METHOD), are used.
 C             Otherwise, the QR factorizations are computed sequentially
 C             by performing  NCYCLE  cycles, each cycle (except possibly
 C             the last one) processing  s < t  samples, where  s  is
@@ -334,7 +332,7 @@ C                   rank-deficient coefficient matrix;
 C             = 6:  the matrix  A  is unstable;  the estimated  x(0)
 C                   and/or  B and D  could be inaccurate.
 C             NOTE: the value 4 of  IWARN  has no significance for the
-C                   identification problem. 
+C                   identification problem.
 C
 C     Error Indicator
 C
@@ -345,8 +343,8 @@ C                   value;
 C             = 1:  if the QR algorithm failed to compute all the
 C                   eigenvalues of the matrix A (see LAPACK Library
 C                   routine DGEES); the locations  DWORK(i),  for
-C                   i = g+1:g+N*N,  contain the partially converged  
-C                   Schur form;  
+C                   i = g+1:g+N*N,  contain the partially converged
+C                   Schur form;
 C             = 2:  the singular value decomposition (SVD) algorithm did
 C                   not converge.
 C
@@ -361,9 +359,9 @@ C
 C           X = [ vec(D')' vec(B)' x0' ]',
 C
 C     where  vec(M)  is the vector obtained by stacking the columns of
-C     the matrix  M,  then  X  is the least squares solution of the 
-C     system  S*X = vec(Y),  with the matrix  S = [ diag(U)  W ], 
-C     defined by 
+C     the matrix  M,  then  X  is the least squares solution of the
+C     system  S*X = vec(Y),  with the matrix  S = [ diag(U)  W ],
+C     defined by
 C
 C           ( U         |     | ... |     |     | ... |     |         )
 C           (   U       |  11 | ... |  n1 |  12 | ... |  nm |         )
@@ -371,8 +369,8 @@ C       S = (     :     | y   | ... | y   | y   | ... | y   | P*Gamma ),
 C           (       :   |     | ... |     |     | ... |     |         )
 C           (         U |     | ... |     |     | ... |     |         )
 C                                                                     ij
-C     diag(U)  having  L  block rows and columns.  In this formula,  y 
-C     are the outputs of the system for zero initial state computed 
+C     diag(U)  having  L  block rows and columns.  In this formula,  y
+C     are the outputs of the system for zero initial state computed
 C     using the following model, for j = 1:m, and for i = 1:n,
 C            ij          ij                    ij
 C           x  (k+1) = Ax  (k) + e_i u_j(k),  x  (0) = 0,
@@ -390,36 +388,36 @@ C                (     :     )
 C                ( C*A^(t-1) )
 C
 C     and  P  is a permutation matrix that groups together the rows of
-C     Gamma  depending on the same row of  C,  namely  
+C     Gamma  depending on the same row of  C,  namely
 C     [ c_j;  c_j*A;  c_j*A^2; ...  c_j*A^(t-1) ],  for j = 1:L.
 C     The first block column,  diag(U),  is not explicitly constructed,
 C     but its structure is exploited. The last block column is evaluated
 C     using powers of A with exponents 2^k. No interchanges are applied.
-C     A special QR decomposition of the matrix  S  is computed. Let 
+C     A special QR decomposition of the matrix  S  is computed. Let
 C     U = q*[ r' 0 ]'  be the QR decomposition of  U,  if  M > 0,  where
-C     r  is  M-by-M.   Then,  diag(q')  is applied to  W  and  vec(Y).  
+C     r  is  M-by-M.   Then,  diag(q')  is applied to  W  and  vec(Y).
 C     The block-rows of  S  and  vec(Y)  are implicitly permuted so that
 C     matrix  S  becomes
 C
 C        ( diag(r)  W1 )
 C        (    0     W2 ),
-C        
-C     where  W1  has L*M rows. Then, the QR decomposition of  W2 is 
+C
+C     where  W1  has L*M rows. Then, the QR decomposition of  W2 is
 C     computed (sequentially, if  M > 0) and used to obtain  B  and  x0.
-C     The intermediate results and the QR decomposition of  U  are 
+C     The intermediate results and the QR decomposition of  U  are
 C     needed to find  D.  If a triangular factor is too ill conditioned,
-C     then singular value decomposition (SVD) is employed. SVD is not 
+C     then singular value decomposition (SVD) is employed. SVD is not
 C     generally needed if the input sequence is sufficiently
-C     persistently exciting and  NSMP  is large enough. 
-C     If the matrix  W  cannot be stored in the workspace (i.e.,  
-C     LDWORK < LDW2),  the QR decompositions of  W2  and  U  are 
+C     persistently exciting and  NSMP  is large enough.
+C     If the matrix  W  cannot be stored in the workspace (i.e.,
+C     LDWORK < LDW2),  the QR decompositions of  W2  and  U  are
 C     computed sequentially.
 C     For  JOBX0 = 'N'  and  COMUSE = 'C',  or  JOB = 'B',  a simpler
 C     problem is solved efficiently.
 C
 C     For  JOBX0 = 'X'  and  COMUSE <> 'C',  a simpler method is used.
 C     Specifically, the output y0(k) of the system for zero initial
-C     state is computed for k = 0, 1, ...,  t-1 using the given model. 
+C     state is computed for k = 0, 1, ...,  t-1 using the given model.
 C     Then the following least squares problem is solved for x(0)
 C
 C                         (   y(0) - y0(0)   )
@@ -445,7 +443,7 @@ C         Report TR R165-94, DLR Oberpfaffenhofen, 1994.
 C
 C     [2] Sima, V., and Varga, A.
 C         RASP-IDENT : Subspace Model Identification Programs.
-C         Deutsche Forschungsanstalt fur Luft- und Raumfahrt e. V., 
+C         Deutsche Forschungsanstalt fur Luft- und Raumfahrt e. V.,
 C         Report TR R888-94, DLR Oberpfaffenhofen, Oct. 1994.
 C
 C     NUMERICAL ASPECTS
@@ -454,10 +452,10 @@ C     The implemented method is numerically stable.
 C
 C     FURTHER COMMENTS
 C
-C     The algorithm for computing the system matrices  B  and  D  is 
+C     The algorithm for computing the system matrices  B  and  D  is
 C     less efficient than the MOESP or N4SID algorithms implemented in
 C     SLICOT Library routines IB01BD/IB01PD, because a large least
-C     squares problem has to be solved, but the accuracy is better, as 
+C     squares problem has to be solved, but the accuracy is better, as
 C     the computed matrices  B  and  D  are fitted to the input and
 C     output trajectories. However, if matrix  A  is unstable, the
 C     computed matrices  B  and  D  could be inaccurate.
@@ -479,7 +477,7 @@ C     ******************************************************************
 C
 C     .. Parameters ..
       DOUBLE PRECISION   ZERO, ONE, TWO, THREE
-      PARAMETER          ( ZERO  = 0.0D0, ONE = 1.0D0, TWO = 2.0D0, 
+      PARAMETER          ( ZERO  = 0.0D0, ONE = 1.0D0, TWO = 2.0D0,
      $                     THREE = 3.0D0 )
 C     .. Scalar Arguments ..
       DOUBLE PRECISION   TOL
@@ -488,16 +486,16 @@ C     .. Scalar Arguments ..
       CHARACTER          COMUSE, JOB, JOBX0
 C     .. Array Arguments ..
       DOUBLE PRECISION   A(LDA, *), B(LDB, *), C(LDC, *), D(LDD, *),
-     $                   DWORK(*),  U(LDU, *), V(LDV, *), X0(*), 
+     $                   DWORK(*),  U(LDU, *), V(LDV, *), X0(*),
      $                   Y(LDY, *)
       INTEGER            IWORK(*)
 C     .. Local Scalars ..
       DOUBLE PRECISION   RCOND, RCONDU
-      INTEGER            I, IA, IB, IC, IERR, IQ, ISIZE, ITAU, IWARNL, 
+      INTEGER            I, IA, IB, IC, IERR, IQ, ISIZE, ITAU, IWARNL,
      $                   IWI, IWR, JWORK, LDW, LDW2, LDW3, LM, LN,
      $                   MAXWRK, MINSMP, MINWLS, MINWRK, MTMP, N2M,
      $                   NCOL, NCP1, NM, NN, NSMPL
-      LOGICAL            COMPBD, USEBD, MAXDIA, MAXDIM, WITHB, WITHD, 
+      LOGICAL            COMPBD, USEBD, MAXDIA, MAXDIM, WITHB, WITHD,
      $                   WITHX0
       CHARACTER          JOBD
 C     .. Local Arrays ..
@@ -505,10 +503,10 @@ C     .. Local Arrays ..
 C     .. External Functions ..
       LOGICAL            LSAME
       INTEGER            ILAENV
-      DOUBLE PRECISION   DLAPY2
-      EXTERNAL           DLAPY2, ILAENV, LSAME
+      DOUBLE PRECISION   DLAMCH, DLAPY2
+      EXTERNAL           DLAMCH, DLAPY2, ILAENV, LSAME
 C     .. External Subroutines ..
-      EXTERNAL           DCOPY, DGEMM, DGEMV, DLACPY, IB01QD, IB01RD, 
+      EXTERNAL           DCOPY, DGEMM, DGEMV, DLACPY, IB01QD, IB01RD,
      $                   TB01WD, XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC          INT, MAX, MIN
@@ -618,7 +616,7 @@ C
          END IF
          MINWLS = NCOL*NCP1
          IF ( COMPBD ) THEN
-            IF ( WITHD ) 
+            IF ( WITHD )
      $         MINWLS = MINWLS + LM*NCP1
             IF ( M.GT.0 .AND. WITHD ) THEN
                IA = M + MAX( 2*NCOL, M )
@@ -646,10 +644,10 @@ C
          MINWRK = IA + NN + NM + LN + MAX( 5*N, IA, MIN( LDW2, LDW3 ) )
 C
          IF ( INFO.EQ.0 .AND. LDWORK.GE.MINWRK ) THEN
-            MAXWRK = MAX( 5*N, IA ) 
+            MAXWRK = MAX( 5*N, IA )
             IF ( COMPBD ) THEN
                IF ( M.GT.0 .AND. WITHD ) THEN
-                  MAXWRK = MAX( MAXWRK, ISIZE + N + M + 
+                  MAXWRK = MAX( MAXWRK, ISIZE + N + M +
      $                          MAX( M*ILAENV( 1, 'DGEQRF', ' ', NSMP,
      $                                         M, -1, -1 ),
      $                               NCOL + NCOL*ILAENV( 1, 'DGEQRF',
@@ -748,14 +746,14 @@ C
       JWORK = IWR
 C
 C     Estimate  x(0)  and/or the system matrices  B and D.
-C     Workspace: need   g + N*N + L*N + N*M + 
+C     Workspace: need   g + N*N + L*N + N*M +
 C                           max( g, min( LDW2, LDW3 ) ) (see LDWORK);
 C                prefer larger.
 C
       IF ( COMPBD ) THEN
          CALL IB01QD( JOBX0, JOB, N, M, L, NSMP, DWORK(IA), LDW,
      $                DWORK(IC), L, U, LDU, Y, LDY, X0, DWORK(IB), LDW,
-     $                D, LDD, TOL, IWORK, DWORK(JWORK), LDWORK-JWORK+1, 
+     $                D, LDD, TOL, IWORK, DWORK(JWORK), LDWORK-JWORK+1,
      $                IWARNL, INFO )
 C
          IF( INFO.EQ.0 ) THEN
@@ -763,16 +761,16 @@ C
      $         RCONDU = DWORK(JWORK+2)
 C
 C           Compute the system input matrix  B  corresponding to the
-C           original system.  
+C           original system.
 C
             CALL DGEMM( 'NoTranspose', 'NoTranspose', N, M, N, ONE,
      $                  V, LDV, DWORK(IB), LDW, ZERO, B, LDB )
          END IF
       ELSE
          IF ( WITHD ) THEN
-            JOBD = 'N' 
+            JOBD = 'N'
          ELSE
-            JOBD = 'Z' 
+            JOBD = 'Z'
          END IF
 C
          CALL IB01RD( JOBD, N, MTMP, L, NSMP, DWORK(IA), LDW, DWORK(IB),

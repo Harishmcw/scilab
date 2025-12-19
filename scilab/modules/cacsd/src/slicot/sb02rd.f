@@ -3,8 +3,6 @@
      $                   LDQ, X, LDX, SEP, RCOND, FERR, WR, WI, S, LDS,
      $                   IWORK, DWORK, LDWORK, BWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve for X either the continuous-time algebraic Riccati
@@ -32,7 +30,7 @@ C        Q + op(A)'*X*(I_n + G*X)  *op(A) - X = 0,                   (4)
 C
 C     are solved, where G is an N-by-N symmetric matrix. SLICOT Library
 C     routine SB02MT should be used to compute G, given B and R. SB02MT
-C     also enables to solve Riccati equations corresponding to optimal 
+C     also enables to solve Riccati equations corresponding to optimal
 C     problems with coupling terms.
 C
 C     The routine also returns the computed values of the closed-loop
@@ -232,8 +230,13 @@ C             If JOB = 'C' or JOB = 'A', and INFO = 0 or INFO = 7, the
 C             estimated quantity
 C                sep(op(Ac),-op(Ac)'), if DICO = 'C', or
 C                sepd(op(Ac),op(Ac)'), if DICO = 'D'. (See METHOD.)
-C             If N = 0, or X = 0, or JOB = 'X', or JOB = 'E', SEP is not
-C             referenced.
+C             If JOB = 'C' or JOB = 'A' and X = 0, or JOB = 'E', SEP is
+C             not referenced.
+C             If JOB = 'X', and INFO = 0, INFO = 5 or INFO = 7,
+C             SEP contains the scaling factor used, which should
+C             multiply the (2,1) submatrix of U to recover X from the
+C             first N columns of U (see METHOD). If SCAL = 'N', SEP is
+C             set to 1.
 C
 C     RCOND   (output) DOUBLE PRECISION
 C             If JOB = 'C' or JOB = 'A', and INFO = 0 or INFO = 7, an
@@ -318,7 +321,7 @@ C             transformation matrix  U  which reduced the Hamiltonian or
 C             symplectic matrix  H  to the ordered real Schur form  S.
 C
 C     LDWORK  INTEGER
-C             The length of the array DWORK.  
+C             The length of the array DWORK.
 C             LDWORK >= 5+MAX(1,4*N*N+8*N), if JOB = 'X' or JOB = 'A';
 C             This may also be used for JOB = 'C' or JOB = 'E', but
 C             exact bounds are as follows:
@@ -489,7 +492,7 @@ C         DGRSVX and DMSRIC: Fortran 77 subroutines for solving
 C         continuous-time matrix algebraic Riccati equations with
 C         condition and accuracy estimates.
 C         Preprint SFB393/98-16, Fak. f. Mathematik, Tech. Univ.
-C         Chemnitz, May 1998. 
+C         Chemnitz, May 1998.
 C
 C     NUMERICAL ASPECTS
 C                               3
@@ -503,8 +506,8 @@ C     equation for DICO = 'D', set SORT = 'U', if HINV = 'D', or set
 C     SORT = 'S', if HINV = 'I'.
 C
 C     The routine can also compute the anti-stabilizing solutions of
-C     the algebraic Riccati equations, by specifying 
-C         SORT = 'U' if DICO = 'D' and HINV = 'I', or DICO = 'C', or 
+C     the algebraic Riccati equations, by specifying
+C         SORT = 'U' if DICO = 'D' and HINV = 'I', or DICO = 'C', or
 C         SORT = 'S' if DICO = 'D' and HINV = 'D'.
 C
 C     Usually, the combinations HINV = 'D' and SORT = 'U', or HINV = 'I'
@@ -526,7 +529,8 @@ C     V. Sima, Research Institute for Informatics, Bucharest, Apr. 1999.
 C
 C     REVISIONS
 C
-C     -
+C     V. Sima, Research Institute for Informatics, Bucharest, Oct. 2001,
+C     Dec. 2002, Oct. 2004.
 C
 C     KEYWORDS
 C
@@ -561,8 +565,8 @@ C     .. Local Scalars ..
      $                  WRKOPT
 C     .. External Functions ..
       LOGICAL           LSAME, SB02MR, SB02MS, SB02MV, SB02MW
-      DOUBLE PRECISION  DLANSY
-      EXTERNAL          DLANSY, LSAME, SB02MR, SB02MS, 
+      DOUBLE PRECISION  DLAMCH, DLANGE, DLANSY
+      EXTERNAL          DLAMCH, DLANGE, DLANSY, LSAME, SB02MR, SB02MS,
      $                  SB02MV, SB02MW
 C     .. External Subroutines ..
       EXTERNAL          DAXPY, DCOPY, DGEES, DGESV, DLACPY, DLASCL,
@@ -598,7 +602,7 @@ C
 C     Test the input scalar arguments.
 C
       IF( .NOT.( JBXA .OR. JOBC .OR. JOBE ) ) THEN
-         INFO = -1           
+         INFO = -1
       ELSE IF( .NOT.( DISCR .OR. LSAME( DICO, 'C' ) ) ) THEN
          INFO = -2
       ELSE IF( DISCR .AND. JBXA ) THEN
@@ -698,6 +702,8 @@ C
 C     Quick return if possible.
 C
       IF ( N.EQ.0 ) THEN
+         IF( JOBX )
+     $      SEP = ONE
          IF( JOBC .OR. JOBA )
      $      RCOND = ONE
          IF( JOBE .OR. JOBA )
@@ -756,6 +762,8 @@ C
                CALL DLASCL( 'G', 0, 0, GNORM, QNORM, N, N, S(1,NP1),
      $                      LDS, IERR )
             END IF
+         ELSE
+            LSCL = .FALSE.
          END IF
 C
 C        Find the ordered Schur factorization of S,  S = U*H*U'.
@@ -903,6 +911,8 @@ C
       END IF
 C
       IF ( .NOT.JOBX ) THEN
+         IF ( .NOT.JOBA )
+     $      WRKOPT = 0
 C
 C        Estimate the conditioning and compute an error bound on the
 C        solution of the algebraic Riccati equation.
@@ -991,6 +1001,7 @@ C
      $         CALL DLACPY( 'Full', N, N, X, LDX, S(NP1,1), LDS )
             CALL MB01RU( UPLO, TRANAT, N, N, ZERO, ONE, X, LDX, V, LDV,
      $                   X, LDX, DWORK(IW), NN, IERR )
+            CALL DSCAL( N, HALF, X, LDX+1 )
             CALL MA02ED( UPLO, N, X, LDX )
             IF( .NOT.DISCR ) THEN
                CALL MA02ED( UPLO, N, G, LDG )
@@ -998,8 +1009,10 @@ C
             END IF
             CALL MB01RU( UPLO, TRANAT, N, N, ZERO, ONE, G, LDG, V, LDV,
      $                   G, LDG, DWORK(IW), NN, IERR )
+            CALL DSCAL( N, HALF, G, LDG+1 )
             CALL MB01RU( UPLO, TRANAT, N, N, ZERO, ONE, Q, LDQ, V, LDV,
      $                   Q, LDQ, DWORK(IW), NN, IERR )
+            CALL DSCAL( N, HALF, Q, LDQ+1 )
          END IF
 C
 C        Estimate the conditioning and/or the error bound.
@@ -1010,7 +1023,7 @@ C               = 5*N,     if FACT = 'N' and LYAPUN = 'O' and DICO = 'C'
 C                                                         and JOB = 'C';
 C               = 5*N+N*N, if FACT = 'N' and LYAPUN = 'O' and DICO = 'C'
 C                                          and (JOB = 'E' or JOB = 'A');
-C               = 5*N+N*N, if FACT = 'N' and LYAPUN = 'O' and 
+C               = 5*N+N*N, if FACT = 'N' and LYAPUN = 'O' and
 C                                                         DICO = 'D';
 C           LWE = 2*N*N,                if DICO = 'C' and  JOB = 'C';
 C               = 4*N*N,                if DICO = 'C' and (JOB = 'E' or
@@ -1059,6 +1072,7 @@ C
             ELSE
                CALL MB01RU( UPLO, TRANA, N, N, ZERO, ONE, X, LDX, V,
      $                      LDV, X, LDX, DWORK(IW), NN, IERR )
+               CALL DSCAL( N, HALF, X, LDX+1 )
                CALL MA02ED( UPLO, N, X, LDX )
             END IF
             IF ( LUPLO ) THEN
@@ -1086,6 +1100,13 @@ C
          IF ( DISCR ) THEN
             DWORK(4) = RCONDA
             DWORK(5) = PIVOTA
+         END IF
+         IF( JOBX ) THEN
+            IF ( LSCL ) THEN
+               SEP = QNORM / GNORM
+            ELSE
+               SEP = ONE
+            END IF
          END IF
       END IF
 C

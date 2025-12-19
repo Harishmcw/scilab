@@ -2,8 +2,6 @@
      $                   D, LDD, TU, LDTU, TY, LDTY, RCOND, TOL, DWORK,
      $                   LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To reduce the matrices D12 and D21 of the linear time-invariant
@@ -11,11 +9,11 @@ C     system
 C
 C                   | A  | B1  B2  |   | A | B |
 C               P = |----|---------| = |---|---|
-C                   | C1 | D11 D12 |   | C | D | 
+C                   | C1 | D11 D12 |   | C | D |
 C                   | C2 | D21 D22 |
 C
 C     to unit diagonal form, to transform the matrices B, C, and D11 to
-C     satisfy the formulas in the computation of an H2 and H-infinity 
+C     satisfy the formulas in the computation of an H2 and H-infinity
 C     (sub)optimal controllers and to check the rank conditions.
 C
 C     ARGUMENTS
@@ -73,7 +71,7 @@ C             array contains the transformed submatrix D11.
 C             The transformed submatrices D12 = [ 0  Im2 ]' and
 C             D21 = [ 0  Inp2 ] are not stored. The corresponding part
 C             of this array contains no useful information.
-C           
+C
 C     LDD     INTEGER
 C             The leading dimension of the array D.  LDD >= max(1,NP).
 C
@@ -91,11 +89,11 @@ C
 C     LDTY    INTEGER
 C             The leading dimension of the array TY.
 C             LDTY >= max(1,NP2).
-C  
+C
 C     RCOND   (output) DOUBLE PRECISION array, dimension (2)
-C             RCOND(1) contains the reciprocal condition number of the 
+C             RCOND(1) contains the reciprocal condition number of the
 C                      control transformation matrix TU;
-C             RCOND(2) contains the reciprocal condition number of the 
+C             RCOND(2) contains the reciprocal condition number of the
 C                      measurement transformation matrix TY.
 C             RCOND is set even if INFO = 3 or INFO = 4; if INFO = 3,
 C             then RCOND(2) was not computed, but it is set to 0.
@@ -153,7 +151,7 @@ C     METHOD
 C
 C     The routine performs the transformations described in [2].
 C
-C     REFERENCES 
+C     REFERENCES
 C
 C     [1] Glover, K. and Doyle, J.C.
 C         State-space formulae for all stabilizing controllers that
@@ -218,7 +216,7 @@ C     ..
 C     .. Intrinsic Functions ..
       INTRINSIC          DBLE, INT, MAX, SQRT
 C     ..
-C     .. Executable Statements ..      
+C     .. Executable Statements ..
 C
 C     Decode and Test input parameters.
 C
@@ -265,7 +263,7 @@ C
      $                                     5*NP2 ) )
          IF( LDWORK.LT.MINWRK )
      $      INFO = -21
-      END IF       
+      END IF
       IF( INFO.NE.0 ) THEN
          CALL XERBLA( 'SB10PD', -INFO )
          RETURN
@@ -290,7 +288,7 @@ C
 C        Set the default value of the tolerance for condition tests.
 C
          TOLL = SQRT( EPS )
-      END IF      
+      END IF
 C
 C     Determine if |A-jwI  B2 | has full column rank at w = 0.
 C                  |  C1   D12|
@@ -329,9 +327,9 @@ C
       IWRK = IEXT + ( N + NP2 )*( N + M1 )
       CALL DLACPY( 'Full', N, N, A, LDA, DWORK( IEXT ), N+NP2 )
       CALL DLACPY( 'Full', NP2, N, C( NP1+1, 1), LDC, DWORK( IEXT+N ),
-     $             N+NP2 )     
+     $             N+NP2 )
       CALL DLACPY( 'Full', N, M1, B, LDB, DWORK( IEXT+(N+NP2)*N ),
-     $             N+NP2 )      
+     $             N+NP2 )
       CALL DLACPY( 'Full', NP2, M1, D( NP1+1, 1 ), LDD,
      $             DWORK( IEXT+(N+NP2)*N+N ), N+NP2 )
       CALL DGESVD( 'N', 'N', N+NP2, N+M1, DWORK( IEXT ), N+NP2, DWORK,
@@ -394,7 +392,7 @@ C
 C
 C     Determine C1 =: Q12'*C1.
 C     Workspace:  M2 + NP1*NP1 + NP1*N.
-C  
+C
       CALL DGEMM( 'T', 'N', NP1, N, NP1, ONE, DWORK( IQ ), NP1, C, LDC,
      $            ZERO, DWORK( IWRK ), NP1 )
       CALL DLACPY( 'Full', NP1, N, DWORK( IWRK ), NP1, C, LDC )
@@ -402,7 +400,7 @@ C
 C
 C     Determine D11 =: Q12'*D11.
 C     Workspace:  M2 + NP1*NP1 + NP1*M1.
-C 
+C
       CALL DGEMM( 'T', 'N', NP1, M1, NP1, ONE, DWORK( IQ ), NP1, D, LDD,
      $            ZERO, DWORK( IWRK ), NP1 )
       CALL DLACPY( 'Full', NP1, M1, DWORK( IWRK ), NP1, D, LDD )
@@ -462,7 +460,7 @@ C
 C
 C     Determine D11 =: D11*Q21'.
 C     Workspace:  NP2 + M1*M1 + NP1*M1.
-C 
+C
       CALL DGEMM( 'N', 'T', NP1, M1, M1, ONE, D, LDD, DWORK( IQ ), M1,
      $            ZERO, DWORK( IWRK ), NP1 )
       CALL DLACPY( 'Full', NP1, M1, DWORK( IWRK ), NP1, D, LDD )

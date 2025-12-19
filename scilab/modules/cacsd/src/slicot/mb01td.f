@@ -1,7 +1,5 @@
       SUBROUTINE MB01TD( N, A, LDA, B, LDB, DWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To compute the matrix product A * B, where A and B are upper

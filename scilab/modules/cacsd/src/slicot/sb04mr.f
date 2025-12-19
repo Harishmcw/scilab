@@ -1,12 +1,10 @@
       SUBROUTINE SB04MR( M, D, IPR, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve a linear algebraic system of order M whose coefficient
-C     matrix has zeros below the second subdiagonal. The matrix is 
-C     stored compactly, row-wise. 
+C     matrix has zeros below the second subdiagonal. The matrix is
+C     stored compactly, row-wise.
 C
 C     ARGUMENTS
 C
@@ -17,7 +15,7 @@ C             The order of the system.  M >= 0.
 C             Note that parameter M should have twice the value in the
 C             original problem (see SLICOT Library routine SB04MU).
 C
-C     D       (input/output) DOUBLE PRECISION array, dimension 
+C     D       (input/output) DOUBLE PRECISION array, dimension
 C             (M*(M+1)/2+3*M)
 C             On entry, the first M*(M+1)/2 + 2*M elements of this array
 C             must contain the coefficient matrix, stored compactly,
@@ -25,8 +23,8 @@ C             row-wise, and the next M elements must contain the right
 C             hand side of the linear system, as set by SLICOT Library
 C             routine SB04MU.
 C             On exit, the content of this array is updated, the last M
-C             elements containing the solution with components 
-C             interchanged (see IPR). 
+C             elements containing the solution with components
+C             interchanged (see IPR).
 C
 C     IPR     (output) INTEGER array, dimension (2*M)
 C             The leading M elements contain information about the
@@ -53,7 +51,7 @@ C         A Hessenberg-Schur method for the problem AX + XB = C.
 C         IEEE Trans. Auto. Contr., AC-24, pp. 909-913, 1979.
 C
 C     NUMERICAL ASPECTS
-C     
+C
 C     None.
 C
 C     CONTRIBUTORS
@@ -104,11 +102,11 @@ C
          IPR(MPI) = I1
          IPR(I) = IPRM
          I1 = I1 + M1
-         IF ( I.GE.3 ) M1 = M1 - 1 
+         IF ( I.GE.3 ) M1 = M1 - 1
    20 CONTINUE
 C
       M1   = M - 1
-      MPI1 = M + 1 
+      MPI1 = M + 1
 C
 C     Reduce to upper triangular form.
 C
@@ -130,7 +128,7 @@ C
                DMAX = D3
                D1 = D2
                L = J - MPI
-            END IF 
+            END IF
    40    CONTINUE
 C
 C        Check singularity.
@@ -155,7 +153,7 @@ C
             IPR(I2) = K
          END IF
          IPRM = IPRM + 1
-C 
+C
 C        Annihilate the subdiagonal elements of the matrix.
 C
          I2 = I

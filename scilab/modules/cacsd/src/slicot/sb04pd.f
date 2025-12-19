@@ -2,8 +2,6 @@
      $                   A, LDA, U, LDU, B, LDB, V, LDV, C, LDC, SCALE,
      $                   DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To solve for X either the real continuous-time Sylvester equation
@@ -80,7 +78,7 @@ C     N       (input) INTEGER
 C             The order of the matrix B, and the number of columns in
 C             the matrices X and C.  N >= 0.
 C
-C     A       (input or input/output) DOUBLE PRECISION array, 
+C     A       (input or input/output) DOUBLE PRECISION array,
 C             dimension (LDA,M)
 C             On entry, the leading M-by-M part of this array must
 C             contain the matrix A. If FACTA = 'S', then A contains
@@ -88,9 +86,9 @@ C             a quasi-triangular matrix, and if FACTA = 'F', then A
 C             is in Schur canonical form; the elements below the upper
 C             Hessenberg part of the array A are not referenced.
 C             On exit, if FACTA = 'N', and INFO = 0 or INFO >= M+1, the
-C             leading M-by-M upper Hessenberg part of this array 
+C             leading M-by-M upper Hessenberg part of this array
 C             contains the upper quasi-triangular matrix in Schur
-C             canonical form from the Schur factorization of A. The 
+C             canonical form from the Schur factorization of A. The
 C             contents of array A is not modified if FACTA = 'F' or 'S'.
 C
 C     LDA     INTEGER
@@ -111,7 +109,7 @@ C             The leading dimension of array U.
 C             LDU >= MAX(1,M), if FACTA = 'F' or 'N';
 C             LDU >= 1,        if FACTA = 'S'.
 C
-C     B       (input or input/output) DOUBLE PRECISION array, 
+C     B       (input or input/output) DOUBLE PRECISION array,
 C             dimension (LDB,N)
 C             On entry, the leading N-by-N part of this array must
 C             contain the matrix B. If FACTB = 'S', then B contains
@@ -119,9 +117,9 @@ C             a quasi-triangular matrix, and if FACTB = 'F', then B
 C             is in Schur canonical form; the elements below the upper
 C             Hessenberg part of the array B are not referenced.
 C             On exit, if FACTB = 'N', and INFO = 0 or INFO = M+N+1,
-C             the leading N-by-N upper Hessenberg part of this array 
+C             the leading N-by-N upper Hessenberg part of this array
 C             contains the upper quasi-triangular matrix in Schur
-C             canonical form from the Schur factorization of B. The 
+C             canonical form from the Schur factorization of B. The
 C             contents of array B is not modified if FACTB = 'F' or 'S'.
 C
 C     LDB     (input) INTEGER
@@ -143,7 +141,7 @@ C             LDV >= MAX(1,N), if FACTB = 'F' or 'N';
 C             LDV >= 1,        if FACTB = 'S'.
 C
 C     C       (input/output) DOUBLE PRECISION array, dimension (LDC,N)
-C             On entry, the leading M-by-N part of this array must  
+C             On entry, the leading M-by-N part of this array must
 C             contain the right hand side matrix C.
 C             On exit, if INFO = 0 or INFO = M+N+1, the leading M-by-N
 C             part of this array contains the solution matrix X.
@@ -169,7 +167,7 @@ C             eigenvalues of B.
 C
 C     LDWORK  INTEGER
 C             The length of the array DWORK.
-C             LDWORK >= MAX( 1, a+MAX( c, b+d, b+e ) ), 
+C             LDWORK >= MAX( 1, a+MAX( c, b+d, b+e ) ),
 C             where a = 1+2*M, if FACTA =  'N',
 C                   a = 0,     if FACTA <> 'N',
 C                   b = 2*N,   if FACTB =  'N', FACTA =  'N',
@@ -184,10 +182,10 @@ C                   d = 0,     if FACTB =  'S',
 C                   e = M,     if DICO  =  'C', FACTA <> 'S',
 C                   e = 0,     if DICO  =  'C', FACTA =  'S',
 C                   e = 2*M,   if DICO  =  'D'.
-C             An upper bound is  
-C             LDWORK = 1+2*M+MAX( 3*M, 5*N, 2*N+2*M ). 
+C             An upper bound is
+C             LDWORK = 1+2*M+MAX( 3*M, 5*N, 2*N+2*M ).
 C             For good performance, LDWORK should be larger, e.g.,
-C             LDWORK = 1+2*M+MAX( 3*M, 5*N, 2*N+2*M, 2*N+M*N ). 
+C             LDWORK = 1+2*M+MAX( 3*M, 5*N, 2*N+2*M, 2*N+M*N ).
 C
 C     Error Indicator
 C
@@ -202,19 +200,19 @@ C                   2+i:1+M and 2+i+M:1+2*M of DWORK contain the real
 C                   and imaginary parts, respectively, of the
 C                   eigenvalues of A which have converged, and the
 C                   array A contains the partially converged Schur form;
-C             = M+j:  if INFO = M+j, j = 1,...,N, the QR algorithm 
+C             = M+j:  if INFO = M+j, j = 1,...,N, the QR algorithm
 C                   failed to compute all the eigenvalues of the matrix
 C                   B (see LAPACK Library routine DGEES); the elements
 C                   2+f+j:1+f+N and 2+f+j+N:1+f+2*N of DWORK contain the
 C                   real and imaginary parts, respectively, of the
 C                   eigenvalues of B which have converged, and the
 C                   array B contains the partially converged Schur form;
-C                   as defined for the parameter DWORK, 
+C                   as defined for the parameter DWORK,
 C                   f = 2*M, if FACTA =  'N',
 C                   f = 0,   if FACTA <> 'N';
 C             = M+N+1:  if DICO = 'C', and the matrices A and -ISGN*B
 C                   have common or very close eigenvalues, or
-C                   if DICO = 'D', and the matrices A and -ISGN*B have 
+C                   if DICO = 'D', and the matrices A and -ISGN*B have
 C                   almost reciprocal eigenvalues (that is, if lambda(i)
 C                   and mu(j) are eigenvalues of A and -ISGN*B, then
 C                   lambda(i) = 1/mu(j) for some i and j);
@@ -229,7 +227,7 @@ C     they are reduced to Schur canonical form
 C
 C        A = U*S*U',  B = V*T*V',
 C
-C     where U, V are orthogonal, and S, T are block upper triangular 
+C     where U, V are orthogonal, and S, T are block upper triangular
 C     with 1-by-1 and 2-by-2 blocks on their diagonal. The right hand
 C     side matrix C is updated accordingly,
 C
@@ -240,13 +238,13 @@ C     (with A and B in (1) or (2) replaced by S and T, respectively),
 C     is computed column-wise via a back substitution scheme. A set of
 C     equivalent linear algebraic systems of equations of order at most
 C     four are formed and solved using Gaussian elimination with
-C     complete pivoting. Finally, the solution X of the original 
+C     complete pivoting. Finally, the solution X of the original
 C     equation is obtained from the updating formula
 C
 C        X = U*X*V'.
 C
 C     If A and/or B are already quasi-triangular (or in Schur form), the
-C     initial factorizations and the corresponding updating steps are 
+C     initial factorizations and the corresponding updating steps are
 C     omitted.
 C
 C     REFERENCES
@@ -264,7 +262,7 @@ C
 C     NUMERICAL ASPECTS
 C
 C     The algorithm is stable and reliable, since orthogonal
-C     transformations and Gaussian elimination with complete pivoting 
+C     transformations and Gaussian elimination with complete pivoting
 C     are used. If INFO = M+N+1, the Sylvester equation is numerically
 C     singular.
 C
@@ -279,7 +277,7 @@ C     -
 C
 C     KEYWORDS
 C
-C     Matrix algebra, orthogonal transformation, real Schur form, 
+C     Matrix algebra, orthogonal transformation, real Schur form,
 C     Sylvester equation.
 C
 C     ******************************************************************
@@ -333,10 +331,10 @@ C
       INFO = 0
       IF( .NOT.CONT .AND. .NOT.LSAME( DICO, 'D' ) ) THEN
          INFO = -1
-      ELSE IF( .NOT.NOFACA .AND. .NOT.LSAME( FACTA, 'F' ) .AND. 
+      ELSE IF( .NOT.NOFACA .AND. .NOT.LSAME( FACTA, 'F' ) .AND.
      $         .NOT.SCHURA ) THEN
          INFO = -2
-      ELSE IF( .NOT.NOFACB .AND. .NOT.LSAME( FACTB, 'F' ) .AND. 
+      ELSE IF( .NOT.NOFACB .AND. .NOT.LSAME( FACTB, 'F' ) .AND.
      $         .NOT.SCHURB ) THEN
          INFO = -3
       ELSE IF( .NOT.NOTRNA .AND. .NOT.LSAME( TRANA, 'T' ) .AND.
@@ -361,12 +359,12 @@ C
          INFO = -16
       ELSE IF( LDC.LT.MAX( 1, M ) ) THEN
          INFO = -18
-      ELSE 
+      ELSE
          IF ( NOFACA ) THEN
-            IA = 1 + 2*M 
-            MINWRK = 3*M 
+            IA = 1 + 2*M
+            MINWRK = 3*M
          ELSE
-            IA = 0 
+            IA = 0
          END IF
          IF ( SCHURA ) THEN
             MINWRK = 0
@@ -378,15 +376,15 @@ C
             IB = 2*N
             IF ( .NOT.NOFACA )
      $         IB = IB + 1
-            MINWRK = MAX( MINWRK, IB + 3*N ) 
+            MINWRK = MAX( MINWRK, IB + 3*N )
          ELSE IF ( .NOT.SCHURB ) THEN
-            MINWRK = MAX( MINWRK, N ) 
+            MINWRK = MAX( MINWRK, N )
          END IF
          IF ( CONT ) THEN
-            IF ( .NOT.SCHURA ) 
-     $         MINWRK = MAX( MINWRK, IB + M ) 
+            IF ( .NOT.SCHURA )
+     $         MINWRK = MAX( MINWRK, IB + M )
          ELSE
-            MINWRK = MAX( MINWRK, IB + 2*M ) 
+            MINWRK = MAX( MINWRK, IB + 2*M )
          END IF
          MINWRK = MAX( 1, IA + MINWRK )
          IF( LDWORK.LT.MINWRK )
@@ -449,7 +447,7 @@ C
 C
          IF ( BLAS3A ) THEN
 C
-C           Enough workspace for a fast BLAS 3 algorithm. 
+C           Enough workspace for a fast BLAS 3 algorithm.
 C
             CALL DLACPY( 'Full', M, N, C, LDC, DWORK( JWORK ), M )
             CALL DGEMM( 'Transpose', 'NoTranspose', M, N, M, ONE,
@@ -523,7 +521,7 @@ C
 C
          IF ( BLAS3B ) THEN
 C
-C           Enough workspace for a fast BLAS 3 algorithm. 
+C           Enough workspace for a fast BLAS 3 algorithm.
 C
             CALL DLACPY( 'Full', M, N, C, LDC, DWORK( JWORK ), M )
             CALL DGEMM( 'NoTranspose', 'NoTranspose', M, N, N, ONE,
@@ -561,7 +559,7 @@ C
       IF ( CONT ) THEN
          CALL DTRSYL( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB, C, LDC,
      $                SCALE, IERR )
-      ELSE                   
+      ELSE
          CALL SB04PY( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB, C, LDC,
      $                SCALE, DWORK( JWORK ), IERR )
          MAXWRK = MAX( MAXWRK, JWORK + 2*M - 1 )
@@ -579,7 +577,7 @@ C                    prefer a+b+M*N.
 C
          IF ( BLAS3A ) THEN
 C
-C           Enough workspace for a fast BLAS 3 algorithm. 
+C           Enough workspace for a fast BLAS 3 algorithm.
 C
             CALL DLACPY( 'Full', M, N, C, LDC, DWORK( JWORK ), M )
             CALL DGEMM( 'NoTranspose', 'NoTranspose', M, N, M, ONE,
@@ -618,7 +616,7 @@ C                    prefer a+b+M*N.
 C
          IF ( BLAS3B ) THEN
 C
-C           Enough workspace for a fast BLAS 3 algorithm. 
+C           Enough workspace for a fast BLAS 3 algorithm.
 C
             CALL DLACPY( 'Full', M, N, C, LDC, DWORK( JWORK ), M )
             CALL DGEMM( 'NoTranspose', 'Transpose', M, N, N, ONE,

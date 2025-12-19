@@ -1,8 +1,6 @@
       SUBROUTINE SB03OU( DISCR, LTRANS, N, M, A, LDA, B, LDB, TAU, U,
      $                   LDU, SCALE, DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve for X = op(U)'*op(U) either the stable non-negative
@@ -30,7 +28,7 @@ C     is, all the eigenvalues of A must have negative real parts),
 C     and for equation (2) the matrix A must be convergent (that is,
 C     all the eigenvalues of A must lie inside the unit circle).
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Mode Parameters
 C
@@ -126,11 +124,17 @@ C     LDWORK  INTEGER
 C             The length of the array DWORK. LDWORK >= MAX(1,4*N).
 C             For optimum performance LDWORK should sometimes be larger.
 C
+C             If LDWORK = -1, then a workspace query is assumed; the
+C             routine only calculates the optimal size of the DWORK
+C             array, returns this value as the first entry of the DWORK
+C             array, and no error message related to LDWORK is issued by
+C             XERBLA.
+C
 C     Error Indicator
 C
 C     INFO    INTEGER
 C             = 0:  successful exit;
-C             < 0:  if INFO = -i, the i-th argument had an illegal 
+C             < 0:  if INFO = -i, the i-th argument had an illegal
 C                   value;
 C             = 1:  if the Lyapunov equation is (nearly) singular
 C                   (warning indicator);
@@ -164,7 +168,7 @@ C     Stewart method [1], except that it finds the upper triangular
 C     matrix U directly without first finding X and without the need
 C     to form the normal matrix op(B)'*op(B) [2].
 C
-C     If LTRANS = .FALSE., the matrix B is factored as 
+C     If LTRANS = .FALSE., the matrix B is factored as
 C
 C        B = P ( R ),  M >= N,   B = P ( R  Z ),  M < N,
 C              ( 0 )
@@ -172,12 +176,12 @@ C
 C     (QR factorization), where P is an M-by-M orthogonal matrix and
 C     R is a square upper triangular matrix.
 C
-C     If LTRANS = .TRUE., the matrix B is factored as 
+C     If LTRANS = .TRUE., the matrix B is factored as
 C
 C        B = ( 0  R ) P,  M >= N,  B = ( Z ) P,  M < N,
 C                                      ( R )
 C
-C     (RQ factorization), where P is an M-by-M orthogonal matrix and 
+C     (RQ factorization), where P is an M-by-M orthogonal matrix and
 C     R is a square upper triangular matrix.
 C
 C     These factorizations are used to solve the continuous-time
@@ -235,7 +239,7 @@ C     May 1992.
 C
 C     REVISIONS
 C
-C     Dec. 1997, April 1998, May 1999.
+C     Dec. 1997, April 1998, May 1999, July 2011.
 C
 C     KEYWORDS
 C
@@ -253,12 +257,13 @@ C     .. Scalar Arguments ..
 C     .. Array Arguments ..
       DOUBLE PRECISION  A(LDA,*), B(LDB,*), DWORK(*), TAU(*), U(LDU,*)
 C     .. Local Scalars ..
-      INTEGER           I, J, K, L, MN, WRKOPT
+      LOGICAL           LQUERY
+      INTEGER           I, J, K, L, MINWRK, MN, WRKOPT
 C     .. External Subroutines ..
       EXTERNAL          DCOPY, DGEQRF, DGERQF, DLACPY, DLASET, SB03OT,
      $                  XERBLA
 C     .. Intrinsic Functions ..
-      INTRINSIC         MAX, MIN
+      INTRINSIC         INT, MAX, MIN
 C     .. Executable Statements ..
 C
       INFO = 0
@@ -271,20 +276,34 @@ C
          INFO = -4
       ELSE IF( LDA.LT.MAX( 1, N ) ) THEN
          INFO = -6
-      ELSE IF( ( LDB.LT.MAX( 1, M ) .AND. .NOT.LTRANS ) .OR. 
+      ELSE IF( ( LDB.LT.MAX( 1, M ) .AND. .NOT.LTRANS ) .OR.
      $         ( LDB.LT.MAX( 1, N ) .AND.      LTRANS ) ) THEN
          INFO = -8
       ELSE IF( LDU.LT.MAX( 1, N ) ) THEN
          INFO = -11
-      ELSE IF( LDWORK.LT.MAX( 1, 4*N ) ) THEN
-         INFO = -14
+      ELSE
+         MINWRK = MAX( 1, 4*N )
+         LQUERY = LDWORK.EQ.-1
+         IF( LQUERY ) THEN
+            IF ( LTRANS ) THEN
+               CALL DGERQF( N, M, B, LDB, TAU, DWORK, -1, INFO )
+            ELSE
+               CALL DGEQRF( M, N, B, LDB, TAU, DWORK, -1, INFO )
+            END IF
+            WRKOPT = MAX( MINWRK, INT( DWORK(1) ) )
+         ELSE IF( LDWORK.LT.MINWRK ) THEN
+            INFO = -14
+         END IF
       END IF
 C
-      IF ( INFO.NE.0 ) THEN      
+      IF ( INFO.NE.0 ) THEN
 C
 C        Error return.
 C
          CALL XERBLA( 'SB03OU', -INFO )
+         RETURN
+      ELSE IF( LQUERY ) THEN
+         DWORK(1) = WRKOPT
          RETURN
       END IF
 C
@@ -313,7 +332,7 @@ C                   prefer N*NB.
 C
          CALL DGERQF( N, M, B, LDB, TAU, DWORK, LDWORK, INFO )
 C
-C        The triangular matrix F is constructed in the array U so that 
+C        The triangular matrix F is constructed in the array U so that
 C        U can share the same memory as B.
 C
          IF ( M.GE.N ) THEN

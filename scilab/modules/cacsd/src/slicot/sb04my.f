@@ -1,8 +1,6 @@
       SUBROUTINE SB04MY( N, M, IND, A, LDA, B, LDB, C, LDC, D, IPR,
      $                   INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To construct and solve a linear algebraic system of order M whose
@@ -71,7 +69,7 @@ C         A Hessenberg-Schur method for the problem AX + XB = C.
 C         IEEE Trans. Auto. Contr., AC-24, pp. 909-913, 1979.
 C
 C     NUMERICAL ASPECTS
-C     
+C
 C     None.
 C
 C     CONTRIBUTORS

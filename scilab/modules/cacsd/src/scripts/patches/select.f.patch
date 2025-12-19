@@ -1,0 +1,16 @@
+--- SLICOT-Reference-5.9/src/select.f	2025-07-25 10:09:48.518467694 +0200
++++ ../slicot/select.f	2025-07-25 10:22:46.506343392 +0200
+@@ -1,4 +1,4 @@
+-      LOGICAL FUNCTION  SELECT( PAR1, PAR2 )
++      LOGICAL FUNCTION  SELECT1( PAR1, PAR2 )
+ C
+ C     PURPOSE
+ C
+@@ -6,6 +6,6 @@
+ C
+       DOUBLE PRECISION  PAR1, PAR2
+ C
+-      SELECT = .TRUE.
++      SELECT1 = .TRUE.
+       RETURN
+       END

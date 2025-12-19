@@ -2,8 +2,6 @@
      $                   LDD, U, LDU, Y, LDY, X0, TOL, IWORK, DWORK,
      $                   LDWORK, IWARN, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To estimate the initial state of a linear time-invariant (LTI)
@@ -46,7 +44,7 @@ C             samples used,  t).  NSMP >= N.
 C
 C     A       (input) DOUBLE PRECISION array, dimension (LDA,N)
 C             The leading N-by-N part of this array must contain the
-C             system state matrix  A  in a real Schur form. 
+C             system state matrix  A  in a real Schur form.
 C
 C     LDA     INTEGER
 C             The leading dimension of the array A.  LDA >= MAX(1,N).
@@ -73,7 +71,7 @@ C
 C     D       (input) DOUBLE PRECISION array, dimension (LDD,M)
 C             The leading L-by-M part of this array must contain the
 C             system input-output matrix.
-C             If  M = 0  or  JOB = 'Z',  this array is not referenced.  
+C             If  M = 0  or  JOB = 'Z',  this array is not referenced.
 C
 C     LDD     INTEGER
 C             The leading dimension of the array D.
@@ -113,7 +111,7 @@ C             The tolerance to be used for estimating the rank of
 C             matrices. If the user sets  TOL > 0,  then the given value
 C             of  TOL  is used as a lower bound for the reciprocal
 C             condition number;  a matrix whose estimated condition
-C             number is less than  1/TOL  is considered to be of full  
+C             number is less than  1/TOL  is considered to be of full
 C             rank.  If the user sets  TOL <= 0,  then  EPS  is used
 C             instead, where  EPS  is the relative machine precision
 C             (see LAPACK Library routine DLAMCH).  TOL <= 1.
@@ -126,20 +124,20 @@ C     DWORK   DOUBLE PRECISION array, dimension (LDWORK)
 C             On exit, if  INFO = 0,  DWORK(1) returns the optimal value
 C             of LDWORK and  DWORK(2)  contains the reciprocal condition
 C             number of the triangular factor of the QR factorization of
-C             the matrix  Gamma  (see METHOD).   
+C             the matrix  Gamma  (see METHOD).
 C             On exit, if  INFO = -22,  DWORK(1)  returns the minimum
 C             value of LDWORK.
 C
 C     LDWORK  INTEGER
 C             The length of the array DWORK.
 C             LDWORK >= max( 2, min( LDW1, LDW2 ) ),  where
-C             LDW1 = t*L*(N + 1) + 2*N + max( 2*N*N, 4*N ), 
-C             LDW2 =   N*(N + 1) + 2*N + 
+C             LDW1 = t*L*(N + 1) + 2*N + max( 2*N*N, 4*N ),
+C             LDW2 =   N*(N + 1) + 2*N +
 C                      max( q*(N + 1) + 2*N*N + L*N, 4*N ),
 C                q = N*L.
 C             For good performance,  LDWORK  should be larger.
 C             If  LDWORK >= LDW1,  then standard QR factorization of
-C             the matrix  Gamma  (see METHOD) is used. Otherwise, the 
+C             the matrix  Gamma  (see METHOD) is used. Otherwise, the
 C             QR factorization is computed sequentially by performing
 C             NCYCLE  cycles, each cycle (except possibly the last one)
 C             processing  s  samples, where  s  is chosen by equating
@@ -167,7 +165,7 @@ C                   not converge.
 C
 C     METHOD
 C
-C     An extension and refinement of the method in [1] is used. 
+C     An extension and refinement of the method in [1] is used.
 C     Specifically, the output y0(k) of the system for zero initial
 C     state is computed for k = 0, 1, ...,  t-1 using the given model.
 C     Then the following least squares problem is solved for x(0)
@@ -203,7 +201,7 @@ C     V. Sima, Research Institute for Informatics, Bucharest, Apr. 2000.
 C
 C     REVISIONS
 C
-C     -
+C     V. Sima, Research Institute for Informatics, Bucharest, Feb. 2004.
 C
 C     KEYWORDS
 C
@@ -214,7 +212,7 @@ C     ******************************************************************
 C
 C     .. Parameters ..
       DOUBLE PRECISION   ZERO, ONE, TWO, THREE
-      PARAMETER          ( ZERO  = 0.0D0, ONE = 1.0D0, TWO = 2.0D0, 
+      PARAMETER          ( ZERO  = 0.0D0, ONE = 1.0D0, TWO = 2.0D0,
      $                     THREE = 3.0D0 )
 C     IBLOCK is a threshold value for switching to a block algorithm
 C     for  U  (to avoid row by row passing through  U).
@@ -247,7 +245,7 @@ C     .. External Functions ..
       EXTERNAL           DLAMCH, ILAENV, LSAME
 C     .. External Subroutines ..
       EXTERNAL           DAXPY, DCOPY, DGELSS, DGEMV, DGEQRF, DLACPY,
-     $                   DLASET, DORMQR, DTRCON, DTRMM, DTRMV, DTRSV, 
+     $                   DLASET, DORMQR, DTRCON, DTRMM, DTRMV, DTRSV,
      $                   MA02AD, MB01TD, MB04OD, XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC          DBLE, INT, LOG, MAX, MIN, MOD
@@ -358,7 +356,7 @@ C
          NOBS   = LDDW/L
          LDDW   = L*NOBS
          NCYCLE = NSMP/NOBS
-         IF ( MOD( NSMP, NOBS ).NE.0 ) 
+         IF ( MOD( NSMP, NOBS ).NE.0 )
      $      NCYCLE = NCYCLE + 1
          INIH   = INIR + NN
          INIGAM = INIH + N
@@ -416,27 +414,28 @@ C        Compute the extended observability matrix  Gamma.
 C        Workspace: need   s*L*(N + 1) + 2*N*N + 2*N + a + w,
 C                   where  s = NOBS,
 C                          a = 0,   w = 0,          if NCYCLE = 1,
-C                          a = L*N, w = N*(N + 1),  if NCYCLE > 1; 
+C                          a = L*N, w = N*(N + 1),  if NCYCLE > 1;
 C                   prefer as above, with  s = t,  a = w = 0.
 C
          JWORK  = IAS + NN
          IEXPON = INT( LOG( DBLE( NOBS ) )/LOG( TWO ) )
          IREM   = L*( NOBS - 2**IEXPON )
          POWER2 = IREM.EQ.0
-         IF ( .NOT.POWER2 ) 
+         IF ( .NOT.POWER2 )
      $      IEXPON = IEXPON + 1
 C
          IF ( FIRST ) THEN
             CALL DLACPY( 'Full', L, N, C, LDC, DWORK(INIGAM), LDDW )
          ELSE
-            CALL DLACPY( 'Full', L, N, DWORK(IC), L, DWORK(INIGAM), 
+            CALL DLACPY( 'Full', L, N, DWORK(IC), L, DWORK(INIGAM),
      $                   LDDW )
          END IF
 C                                       p
 C        Use powers of the matrix  A:  A ,  p = 2**(J-1).
 C
          CALL DLACPY( 'Upper', N, N, A, LDA, DWORK(IA), N )
-         CALL DCOPY( N-1, A(2,1), LDA+1, DWORK(IA+1), N+1 )
+         IF ( N.GT.1 )
+     $      CALL DCOPY( N-1, A(2,1), LDA+1, DWORK(IA+1), N+1 )
          I2   = L
          NROW = 0
 C
@@ -444,7 +443,7 @@ C
             IG = INIGAM
             IF ( J.LT.IEXPON .OR. POWER2 ) THEN
                NROW = I2
-            ELSE 
+            ELSE
                NROW = IREM
             END IF
 C
@@ -462,7 +461,7 @@ C
      $                     1, DWORK(IG+I2), 1 )
                IG = IG + LDDW
    10       CONTINUE
-C  
+C
             IF ( J.LT.IEXPON ) THEN
                CALL DLACPY( 'Upper', N, N, DWORK(IA), N, DWORK(IAS), N )
                CALL DCOPY(  N-1, DWORK(IA+1), N+1, DWORK(IAS+1), N+1 )
@@ -482,7 +481,7 @@ C           Compute the contribution of the subdiagonal of  A  to the
 C           product.
 C
             DO 30 IX = 1, N - 1
-               CALL DAXPY( L, A(IX+1,IX), DWORK(IG+LDDW), 1,  
+               CALL DAXPY( L, A(IX+1,IX), DWORK(IG+LDDW), 1,
      $                     DWORK(IC+(IX-1)*L), 1 )
                IG = IG + LDDW
    30       CONTINUE
@@ -492,9 +491,9 @@ C
 C        Setup (part of) the right hand side of the least squares
 C        problem starting from  DWORK(IRHS);  use the estimated output
 C        trajectory for zero initial state, or for the saved final state
-C        value of the previous cycle.  
+C        value of the previous cycle.
 C        A specialization of SLICOT Library routine TF01ND is used.
-C        For large input sets  (NSMP*M >= IBLOCK),  chunks of  U  are 
+C        For large input sets  (NSMP*M >= IBLOCK),  chunks of  U  are
 C        transposed, to reduce the number of row-wise passes.
 C        Workspace: need   s*L*(N + 1) + N + w;
 C                   prefer as above, with  s = t,  w = 0.
@@ -548,7 +547,7 @@ C
    60             CONTINUE
 C
                ELSE
-C 
+C
                   DO 80 K = 1, NOBS
                      CALL DGEMV( 'No transpose', L, N, -ONE, C, LDC, X0,
      $                           1, ONE, DWORK(IY), 1 )
@@ -604,7 +603,7 @@ C
   100             CONTINUE
 C
                ELSE
-C 
+C
                   DO 120 K = 1, NOBS
                      CALL DGEMV( 'No transpose', L, N, -ONE, C, LDC, X0,
      $                           1, ONE, DWORK(IY), 1 )
@@ -623,7 +622,7 @@ C
   120             CONTINUE
 C
                END IF
-C 
+C
             END IF
 C
          ELSE
@@ -645,21 +644,21 @@ C
          END IF
 C
 C        Compress the data using (sequential) QR factorization.
-C        Workspace: need   v + 2*N;  
+C        Workspace: need   v + 2*N;
 C                   where  v = s*L*(N + 1) + N + a + w.
 C
          JWORK = ITAU + N
          IF ( FIRST ) THEN
 C
 C           Compress the first data segment of  Gamma.
-C           Workspace: need   v + 2*N, 
+C           Workspace: need   v + 2*N,
 C                      prefer v + N + N*NB.
 C
             CALL DGEQRF( LDDW, N, DWORK(INIGAM), LDDW, DWORK(ITAU),
      $                   DWORK(JWORK), LDWORK-JWORK+1, IERR )
 C
 C           Apply the transformation to the right hand side part.
-C           Workspace: need   v + N + 1, 
+C           Workspace: need   v + N + 1,
 C                      prefer v + N + NB.
 C
             CALL DORMQR( 'Left', 'Transpose', LDDW, 1, N, DWORK(INIGAM),
@@ -667,11 +666,11 @@ C
      $                   DWORK(JWORK), LDWORK-JWORK+1, IERR )
 C
             IF ( NCYC ) THEN
-C                                                  
+C
 C              Save the triangular factor of  Gamma  and the
 C              corresponding right hand side.
 C
-               CALL DLACPY( 'Upper', N, NCP1, DWORK(INIGAM), LDDW, 
+               CALL DLACPY( 'Upper', N, NCP1, DWORK(INIGAM), LDDW,
      $                      DWORK(INIR), LDR )
             END IF
          ELSE
@@ -714,7 +713,7 @@ C
          ISV   = IE
          JWORK = ISV + N
          CALL DGELSS( N, N, 1, DWORK(INIR), LDR, DWORK(INIH), LDR,
-     $                DWORK(ISV), TOLL, RANK, DWORK(JWORK), 
+     $                DWORK(ISV), TOLL, RANK, DWORK(JWORK),
      $                LDWORK-JWORK+1, IERR )
          IF ( IERR.GT.0 ) THEN
 C

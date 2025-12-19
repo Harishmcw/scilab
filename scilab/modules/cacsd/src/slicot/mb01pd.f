@@ -1,15 +1,13 @@
       SUBROUTINE MB01PD( SCUN, TYPE, M, N, KL, KU, ANRM, NBL, NROWS, A,
      $                   LDA, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
-C     To scale a matrix or undo scaling.  Scaling is performed, if 
-C     necessary, so that the matrix norm will be in a safe range of 
-C     representable numbers.  
+C     To scale a matrix or undo scaling.  Scaling is performed, if
+C     necessary, so that the matrix norm will be in a safe range of
+C     representable numbers.
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Mode Parameters
 C
@@ -17,7 +15,7 @@ C     SCUN    CHARACTER*1
 C             SCUN indicates the operation to be performed.
 C             = 'S':  scale the matrix.
 C             = 'U':  undo scaling of the matrix.
-C            
+C
 C     TYPE    CHARACTER*1
 C             TYPE indicates the storage type of the input matrix.
 C             = 'G':  A is a full matrix.
@@ -32,74 +30,78 @@ C                     KL and upper bandwidth KU and with the only the
 C                     upper half stored.
 C             = 'Z':  A is a band matrix with lower bandwidth KL and
 C                     upper bandwidth KU.
-C            
+C
 C     Input/Output Parameters
 C
 C     M       (input) INTEGER
-C             The number of rows of the matrix A. M >= 0. 
-C            
+C             The number of rows of the matrix A. M >= 0.
+C
 C     N       (input) INTEGER
-C             The number of columns of the matrix A. N >= 0. 
-C            
+C             The number of columns of the matrix A. N >= 0.
+C
 C     KL      (input) INTEGER
 C             The lower bandwidth of A.  Referenced only if TYPE = 'B',
 C             'Q' or 'Z'.
-C            
+C
 C     KU      (input) INTEGER
 C             The upper bandwidth of A.  Referenced only if TYPE = 'B',
 C             'Q' or 'Z'.
-C            
+C
 C     ANRM    (input) DOUBLE PRECISION
 C             The norm of the initial matrix A.  ANRM >= 0.
 C             When  ANRM = 0  then an immediate return is effected.
 C             ANRM should be preserved between the call of the routine
 C             with SCUN = 'S' and the corresponding one with SCUN = 'U'.
-C            
+C
 C     NBL     (input) INTEGER
 C             The number of diagonal blocks of the matrix A, if it has a
 C             block structure.  To specify that matrix A has no block
 C             structure, set NBL = 0.  NBL >= 0.
 C
 C     NROWS   (input) INTEGER array, dimension max(1,NBL)
-C             NROWS(i) contains the number of rows and columns of the 
+C             NROWS(i) contains the number of rows and columns of the
 C             i-th diagonal block of matrix A.  The sum of the values
 C             NROWS(i),  for  i = 1: NBL,  should be equal to min(M,N).
 C             The elements of the array  NROWS  are not referenced if
 C             NBL = 0.
-C            
+C
 C     A       (input/output) DOUBLE PRECISION array, dimension (LDA,N)
 C             On entry, the leading M by N part of this array must
-C             contain the matrix to be scaled/unscaled. 
-C             On exit, the leading M by N part of A will contain 
+C             contain the matrix to be scaled/unscaled.
+C             On exit, the leading M by N part of A will contain
 C             the modified matrix.
 C             The storage mode of A is specified by TYPE.
-C            
+C
 C     LDA     (input) INTEGER
 C             The leading dimension of the array A.  LDA  >= max(1,M).
-C            
+C
 C     Error Indicator
 C
 C     INFO    (output) INTEGER
 C             = 0:  successful exit
-C             < 0:  if INFO = -i, the i-th argument had an illegal 
+C             < 0:  if INFO = -i, the i-th argument had an illegal
 C                   value.
 C
 C     METHOD
 C
-C     Denote by ANRM the norm of the matrix, and by SMLNUM and BIGNUM, 
+C     Denote by ANRM the norm of the matrix, and by SMLNUM and BIGNUM,
 C     two positive numbers near the smallest and largest safely
 C     representable numbers, respectively.  The matrix is scaled, if
-C     needed, such that the norm of the result is in the range 
+C     needed, such that the norm of the result is in the range
 C     [SMLNUM, BIGNUM].  The scaling factor is represented as a ratio
-C     of two numbers, one of them being ANRM, and the other one either 
-C     SMLNUM or BIGNUM, depending on ANRM being less than SMLNUM or 
-C     larger than BIGNUM, respectively.  For undoing the scaling, the 
+C     of two numbers, one of them being ANRM, and the other one either
+C     SMLNUM or BIGNUM, depending on ANRM being less than SMLNUM or
+C     larger than BIGNUM, respectively.  For undoing the scaling, the
 C     norm is again compared with SMLNUM or BIGNUM, and the reciprocal
-C     of the previous scaling factor is used. 
+C     of the previous scaling factor is used.
 C
 C     CONTRIBUTOR
 C
 C     V. Sima, Katholieke Univ. Leuven, Belgium, Nov. 1996.
+C
+C     REVISIONS
+C
+C     V. Sima, Oct. 2001, June 2022.
 C
 C    ******************************************************************
 C
@@ -107,14 +109,14 @@ C     .. Parameters ..
       DOUBLE PRECISION   ZERO, ONE
       PARAMETER          ( ZERO = 0.0D0, ONE = 1.0D0 )
 C     .. Scalar Arguments ..
-      CHARACTER*1        SCUN, TYPE
+      CHARACTER          SCUN, TYPE
       INTEGER            INFO, KL, KU, LDA, M, MN, N, NBL
       DOUBLE PRECISION   ANRM
 C     .. Array Arguments ..
       INTEGER            NROWS ( * )
       DOUBLE PRECISION   A( LDA, * )
 C     .. Local Scalars ..
-      LOGICAL            FIRST, LSCALE
+      LOGICAL            LSCALE
       INTEGER            I, ISUM, ITYPE
       DOUBLE PRECISION   BIGNUM, SMLNUM
 C     .. External Functions ..
@@ -126,10 +128,6 @@ C     .. External Subroutines ..
       EXTERNAL           DLABAD, MB01QD, XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC          MAX, MIN
-C     .. Save statement ..
-      SAVE               BIGNUM, FIRST, SMLNUM
-C     .. Data statements ..
-      DATA               FIRST/.TRUE./
 C     ..
 C     .. Executable Statements ..
 C
@@ -137,9 +135,7 @@ C     Test the input scalar arguments.
 C
       INFO = 0
       LSCALE = LSAME( SCUN, 'S' )
-      IF( .NOT.LSCALE .AND. .NOT.LSAME( SCUN, 'U' ) ) THEN
-         INFO = -1
-      ELSE IF( LSAME( TYPE, 'G' ) ) THEN
+      IF( LSAME( TYPE, 'G' ) ) THEN
          ITYPE = 0
       ELSE IF( LSAME( TYPE, 'L' ) ) THEN
          ITYPE = 1
@@ -159,18 +155,20 @@ C
 C
       MN = MIN( M, N )
 C
+      ISUM = 0
       IF( NBL.GT.0 ) THEN
-         ISUM = 0
          DO 10 I = 1, NBL
             ISUM = ISUM + NROWS(I)
- 10      CONTINUE       
+ 10      CONTINUE
       END IF
 C
-      IF( ITYPE.EQ.-1 ) THEN
+      IF( .NOT.LSCALE .AND. .NOT.LSAME( SCUN, 'U' ) ) THEN
+         INFO = -1
+      ELSE IF( ITYPE.EQ.-1 ) THEN
          INFO = -2
       ELSE IF( M.LT.0 ) THEN
          INFO = -3
-      ELSE IF( N.LT.0 .OR. 
+      ELSE IF( N.LT.0 .OR.
      $         ( ( ITYPE.EQ.4 .OR. ITYPE.EQ.5 ) .AND. N.NE.M ) ) THEN
          INFO = -4
       ELSE IF( ANRM.LT.ZERO ) THEN
@@ -202,18 +200,14 @@ C
 C
 C     Quick return if possible.
 C
-      IF( MN.EQ.0 .OR. ANRM.EQ.ZERO ) 
+      IF( MN.EQ.0 .OR. ANRM.EQ.ZERO )
      $   RETURN
 C
-      IF ( FIRST ) THEN
+C     Get machine parameters.
 C
-C        Get machine parameters.
-C
-         SMLNUM = DLAMCH( 'S' ) / DLAMCH( 'P' )
-         BIGNUM = ONE / SMLNUM
-         CALL DLABAD( SMLNUM, BIGNUM )
-         FIRST = .FALSE.
-      END IF
+      SMLNUM = DLAMCH( 'S' ) / DLAMCH( 'P' )
+      BIGNUM = ONE / SMLNUM
+      CALL DLABAD( SMLNUM, BIGNUM )
 C
       IF ( LSCALE ) THEN
 C
@@ -233,7 +227,7 @@ C
      $                   A, LDA, INFO )
          END IF
 C
-      ELSE  
+      ELSE
 C
 C        Undo scaling.
 C

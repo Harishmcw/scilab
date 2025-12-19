@@ -1,9 +1,7 @@
       SUBROUTINE SB02OY( TYPE, DICO, JOBB, FACT, UPLO, JOBL, JOBE, N, M,
      $                   P, A, LDA, B, LDB, Q, LDQ, R, LDR, L, LDL, E,
-     $                   LDE, AF, LDAF, BF, LDBF, TOL, IWORK, DWORK, 
+     $                   LDE, AF, LDAF, BF, LDBF, TOL, IWORK, DWORK,
      $                   LDWORK, INFO )
-C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
 C
 C     PURPOSE
 C
@@ -15,17 +13,17 @@ C     These matrix pairs, of dimension 2N + M, are given by
 C
 C           discrete-time                   continuous-time
 C
-C     |A   0   B|     |E   0   0|    |A   0   B|     |E   0   0| 
+C     |A   0   B|     |E   0   0|    |A   0   B|     |E   0   0|
 C     |Q  -E'  L| - z |0  -A'  0|,   |Q   A'  L| - s |0  -E'  0|.   (1)
-C     |L'  0   R|     |0  -B'  0|    |L'  B'  R|     |0   0   0| 
+C     |L'  0   R|     |0  -B'  0|    |L'  B'  R|     |0   0   0|
 C
-C     After construction, these pencils are compressed to a form 
+C     After construction, these pencils are compressed to a form
 C     (see [1])
 C
 C        lambda x A  - B ,
 C                  f    f
 C
-C     where A  and B  are 2N-by-2N matrices. 
+C     where A  and B  are 2N-by-2N matrices.
 C            f      f
 C                              -1
 C     Optionally, matrix G = BR  B' may be given instead of B and R;
@@ -33,16 +31,18 @@ C     then, for L = 0, 2N-by-2N matrix pairs are directly constructed as
 C
 C         discrete-time            continuous-time
 C
-C     |A   0 |     |E   G |    |A  -G |     |E   0 | 
-C     |      | - z |      |,   |      | - s |      |.               (2) 
-C     |Q  -E'|     |0  -A'|    |Q   A'|     |0  -E'| 
+C     |A   0 |     |E   G |    |A  -G |     |E   0 |
+C     |      | - z |      |,   |      | - s |      |.               (2)
+C     |Q  -E'|     |0  -A'|    |Q   A'|     |0  -E'|
 C
 C     Similar pairs are obtained for non-zero L, if SLICOT Library
 C     routine SB02MT is called before SB02OY.
 C     Other options include the case with E identity matrix, L a zero
-C     matrix, or Q and/or R given in a factored form, Q = C'C, R = D'D. 
+C     matrix, or Q and/or R given in a factored form, Q = C'C, R = D'D.
 C     For spectral factorization problems, there are minor differences
-C     (e.g., B is replaced by C'). 
+C     (e.g., B is replaced by C').
+C     The second matrix in (2) is not constructed in the continuous-time
+C     case if E is specified as being an identity matrix.
 C
 C     ARGUMENTS
 C
@@ -67,18 +67,19 @@ C             For JOBB = 'G', a 2N-by-2N matrix pair is directly
 C             obtained assuming L = 0 (see the description of JOBL).
 C
 C     FACT    CHARACTER*1
-C             Specifies whether or not the matrices Q and/or R (if 
+C             Specifies whether or not the matrices Q and/or R (if
 C             JOBB = 'B') are factored, as follows:
 C             = 'N':  Not factored, Q and R are given;
 C             = 'C':  C is given, and Q = C'C;
-C             = 'D':  D is given, and R = D'D (if TYPE = 'O'), or 
+C             = 'D':  D is given, and R = D'D (if TYPE = 'O'), or
 C                     R = D + D' (if TYPE = 'S');
-C             = 'B':  Both factors C and D are given, Q = C'C, R = D'D 
+C             = 'B':  Both factors C and D are given, Q = C'C, R = D'D
 C                     (or R = D + D').
 C
 C     UPLO    CHARACTER*1
 C             If JOBB = 'G', or FACT = 'N', specifies which triangle of
-C             the matrices G, or Q and R, is stored, as follows:
+C             the matrices G and Q (if FACT = 'N'), or Q and R (if
+C             JOBB = 'B'), is stored, as follows:
 C             = 'U':  Upper triangle is stored;
 C             = 'L':  Lower triangle is stored.
 C
@@ -109,9 +110,9 @@ C             number of columns of the matrix B.  M >= 0.
 C             M is not used if JOBB = 'G'.
 C
 C     P       (input) INTEGER
-C             If FACT = 'C' or 'D' or 'B', or if TYPE = 'S', P is the 
-C             number of rows of the matrix C and/or D, respectively. 
-C             P >= 0, and if JOBB = 'B' and TYPE = 'S', then P = M. 
+C             If FACT = 'C' or 'D' or 'B', or if TYPE = 'S', P is the
+C             number of rows of the matrix C and/or D, respectively.
+C             P >= 0, and if JOBB = 'B' and TYPE = 'S', then P = M.
 C             Otherwise, P is not used.
 C
 C     A       (input) DOUBLE PRECISION array, dimension (LDA,N)
@@ -125,12 +126,12 @@ C     B       (input) DOUBLE PRECISION array, dimension (LDB,*)
 C             If JOBB = 'B', the leading N-by-M part of this array must
 C             contain the input matrix B of the system.
 C             If JOBB = 'G', the leading N-by-N upper triangular part
-C             (if UPLO = 'U') or lower triangular part (if UPLO = 'L') 
+C             (if UPLO = 'U') or lower triangular part (if UPLO = 'L')
 C             of this array must contain the upper triangular part or
 C             lower triangular part, respectively, of the matrix
 C                   -1
-C             G = BR  B'. The stricly lower triangular part (if 
-C             UPLO = 'U') or stricly upper triangular part (if 
+C             G = BR  B'. The strictly lower triangular part (if
+C             UPLO = 'U') or strictly upper triangular part (if
 C             UPLO = 'L') is not referenced.
 C
 C     LDB     INTEGER
@@ -141,8 +142,8 @@ C             If FACT = 'N' or 'D', the leading N-by-N upper triangular
 C             part (if UPLO = 'U') or lower triangular part (if UPLO =
 C             'L') of this array must contain the upper triangular part
 C             or lower triangular part, respectively, of the symmetric
-C             output weighting matrix Q. The stricly lower triangular 
-C             part (if UPLO = 'U') or stricly upper triangular part (if 
+C             output weighting matrix Q. The strictly lower triangular
+C             part (if UPLO = 'U') or strictly upper triangular part (if
 C             UPLO = 'L') is not referenced.
 C             If FACT = 'C' or 'B', the leading P-by-N part of this
 C             array must contain the output matrix C of the system.
@@ -157,14 +158,14 @@ C             If FACT = 'N' or 'C', the leading M-by-M upper triangular
 C             part (if UPLO = 'U') or lower triangular part (if UPLO =
 C             'L') of this array must contain the upper triangular part
 C             or lower triangular part, respectively, of the symmetric
-C             input weighting matrix R. The stricly lower triangular 
-C             part (if UPLO = 'U') or stricly upper triangular part (if 
+C             input weighting matrix R. The strictly lower triangular
+C             part (if UPLO = 'U') or strictly upper triangular part (if
 C             UPLO = 'L') is not referenced.
 C             If FACT = 'D' or 'B', the leading P-by-M part of this
 C             array must contain the direct transmission matrix D of the
 C             system.
 C             If JOBB = 'G', this array is not referenced.
-C             
+C
 C     LDR     INTEGER
 C             The leading dimension of array R.
 C             LDR >= MAX(1,M) if JOBB = 'B' and FACT = 'N' or 'C';
@@ -205,15 +206,21 @@ C             LDAF >= MAX(1,2*N+M) if JOBB = 'B',
 C             LDAF >= MAX(1,2*N)   if JOBB = 'G'.
 C
 C     BF      (output) DOUBLE PRECISION array, dimension (LDBF,2*N)
-C             The leading 2N-by-2N part of this array contains the
-C             matrix B  in the matrix pencil.
-C                     f
-C             The last M zero columns are never constucted. 
+C             If DICO = 'D' or JOBB = 'B' or JOBE = 'N', the leading
+C             2N-by-2N part of this array contains the matrix B  in the
+C                                                              f
+C             matrix pencil.
+C             The last M zero columns are never constructed.
+C             If DICO = 'C' and JOBB = 'G' and JOBE = 'I', this array
+C             is not referenced.
 C
 C     LDBF    INTEGER
 C             The leading dimension of array BF.
 C             LDBF >= MAX(1,2*N+M) if JOBB = 'B',
-C             LDBF >= MAX(1,2*N)   if JOBB = 'G'.
+C             LDBF >= MAX(1,2*N)   if JOBB = 'G' and ( DICO = 'D' or
+C                                                      JOBE = 'N' ),
+C             LDBF >= 1            if JOBB = 'G' and ( DICO = 'C' and
+C                                                      JOBE = 'I' ).
 C
 C     Tolerances
 C
@@ -243,7 +250,7 @@ C             of the condition number of the M-by-M lower triangular
 C             matrix obtained after compression.
 C
 C     LDWORK  INTEGER
-C             The length of the array DWORK.  
+C             The length of the array DWORK.
 C             LDWORK >= 1                  if JOBB = 'G',
 C             LDWORK >= MAX(1,2*N + M,3*M) if JOBB = 'B'.
 C             For optimum performance LDWORK should be larger.
@@ -259,7 +266,7 @@ C                   possibly due to rounding errors.
 C
 C     METHOD
 C
-C     The extended matrix pairs are constructed, taking various options 
+C     The extended matrix pairs are constructed, taking various options
 C     into account. If JOBB = 'B', the problem order is reduced from
 C     2N+M to 2N (see [1]).
 C
@@ -271,7 +278,7 @@ C         Equations.
 C         SIAM J. Sci. Stat. Comp., 2, pp. 121-135, 1981.
 C
 C     [2] Mehrmann, V.
-C         The Autonomous Linear Quadratic Control Problem. Theory and 
+C         The Autonomous Linear Quadratic Control Problem. Theory and
 C         Numerical Solution.
 C         Lect. Notes in Control and Information Sciences, vol. 163,
 C         Springer-Verlag, Berlin, 1991.
@@ -294,13 +301,13 @@ C     Research Laboratory, Brussels, Belgium.
 C
 C     REVISIONS
 C
-C     -
+C     V. Sima, Research Institute for Informatics, Bucharest, Dec. 2002.
 C
 C     KEYWORDS
 C
 C     Algebraic Riccati equation, closed loop system, continuous-time
 C     system, discrete-time system, optimal regulator, Schur form.
-C     
+C
 C     ******************************************************************
 C
       DOUBLE PRECISION  ZERO, ONE
@@ -317,15 +324,15 @@ C     .. Array Arguments ..
 C     .. Local Scalars ..
       LOGICAL           DISCR, LFACB, LFACN, LFACQ, LFACR, LJOBB, LJOBE,
      $                  LJOBL, LUPLO, OPTC
-      INTEGER           I, ITAU, J, JWORK, N2, N2P1, NM, NNM, NP1, 
+      INTEGER           I, ITAU, J, JWORK, N2, N2P1, NM, NNM, NP1,
      $                  WRKOPT
       DOUBLE PRECISION  RCOND, TOLDEF
 C     .. External Functions ..
       LOGICAL           LSAME
-      DOUBLE PRECISION  DLAMCH  
+      DOUBLE PRECISION  DLAMCH
       EXTERNAL          DLAMCH, LSAME
 C     .. External Subroutines ..
-      EXTERNAL          DCOPY, DGEQLF, DLACPY, DLASET, DORMQL, DSYRK, 
+      EXTERNAL          DCOPY, DGEQLF, DLACPY, DLASET, DORMQL, DSYRK,
      $                  DTRCON, XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC         INT, MAX
@@ -334,7 +341,7 @@ C
       INFO  = 0
       OPTC  = LSAME( TYPE, 'O' )
       DISCR = LSAME( DICO, 'D' )
-      LJOBB = LSAME( JOBB, 'B' )      
+      LJOBB = LSAME( JOBB, 'B' )
       LFACN = LSAME( FACT, 'N' )
       LFACQ = LSAME( FACT, 'C' )
       LFACR = LSAME( FACT, 'D' )
@@ -344,10 +351,10 @@ C
       N2 = N + N
       IF ( LJOBB ) THEN
          LJOBL = LSAME( JOBL, 'Z' )
-         NM  = N + M 
+         NM  = N + M
          NNM = N2 + M
       ELSE
-         NM = N 
+         NM = N
          NNM = N2
       END IF
       NP1  = N + 1
@@ -365,7 +372,7 @@ C
      $                                     .AND. .NOT.LFACN ) THEN
          INFO = -4
       ELSE IF( .NOT.LJOBB .OR. LFACN ) THEN
-         IF( .NOT.LUPLO .AND. .NOT.LSAME( UPLO, 'L' ) ) 
+         IF( .NOT.LUPLO .AND. .NOT.LSAME( UPLO, 'L' ) )
      $      INFO = -5
       ELSE IF( LJOBB ) THEN
          IF( .NOT.LJOBL .AND. .NOT.LSAME( JOBL, 'N' ) )
@@ -375,7 +382,7 @@ C
       ELSE IF( N.LT.0 ) THEN
          INFO = -8
       ELSE IF( LJOBB ) THEN
-         IF( M.LT.0 ) 
+         IF( M.LT.0 )
      $      INFO = -9
       ELSE IF( .NOT.LFACN .OR. .NOT.OPTC ) THEN
          IF( P.LT.0 ) THEN
@@ -407,9 +414,10 @@ C
          INFO = -22
       ELSE IF( LDAF.LT.MAX( 1, NNM ) ) THEN
          INFO = -24
-      ELSE IF( LDBF.LT.MAX( 1, NNM ) ) THEN
+      ELSE IF( ( ( LJOBB .OR. DISCR .OR. .NOT.LJOBE ) .AND.
+     $           LDBF.LT.NNM ) .OR. ( LDBF.LT.1 ) ) THEN
          INFO = -26
-      ELSE IF( ( LJOBB .AND. LDWORK.LT.MAX( NNM, 3*M ) ) .OR. 
+      ELSE IF( ( LJOBB .AND. LDWORK.LT.MAX( NNM, 3*M ) ) .OR.
      $                       LDWORK.LT.1 ) THEN
          INFO = -30
       END IF
@@ -425,7 +433,7 @@ C
 C     Quick return if possible.
 C
       DWORK(1) = ONE
-      IF ( N.EQ.0 ) 
+      IF ( N.EQ.0 )
      $   RETURN
 C
 C     Construct the extended matrices in AF and BF, by block-columns.
@@ -435,17 +443,17 @@ C
       IF ( .NOT.LFACQ .AND. .NOT.LFACB ) THEN
          CALL DLACPY( UPLO, N, N, Q, LDQ, AF(NP1,1), LDAF )
          IF ( LUPLO ) THEN
-C        
+C
 C           Construct the lower triangle of Q.
-C           
+C
             DO 20 J = 1, N - 1
                CALL DCOPY( N-J, Q(J,J+1), LDQ, AF(NP1+J,J), 1 )
    20       CONTINUE
-C        
+C
          ELSE
-C        
+C
 C           Construct the upper triangle of Q.
-C           
+C
             DO 40 J = 2, N
                CALL DCOPY( J-1, Q(J,1), LDQ, AF(NP1,J), 1 )
    40       CONTINUE
@@ -477,9 +485,9 @@ C
          CALL DLASET( 'Full', N, N, ZERO, ZERO, AF(1,NP1), LDAF )
       ELSE
          IF ( LUPLO ) THEN
-C        
+C
 C           Construct (1,2) block of AF using the upper triangle of G.
-C           
+C
             DO 140 J = 1, N
 C
                DO 100 I = 1, J
@@ -491,11 +499,11 @@ C
   120          CONTINUE
 C
   140       CONTINUE
-C        
+C
          ELSE
-C        
+C
 C           Construct (1,2) block of AF using the lower triangle of G.
-C           
+C
             DO 200 J = 1, N
 C
                DO 160 I = 1, J - 1
@@ -507,7 +515,7 @@ C
   180          CONTINUE
 C
   200       CONTINUE
-C        
+C
          END IF
       END IF
 C
@@ -517,32 +525,32 @@ C
          ELSE
 C
             DO 240 J = 1, N
-C           
+C
                DO 220 I = 1, N
                   AF(N+I,N+J)= -E(J,I)
   220          CONTINUE
-C           
+C
   240       CONTINUE
 C
-            IF ( LJOBB ) 
+            IF ( LJOBB )
      $         CALL DLASET( 'Full', M, N, ZERO, ZERO, AF(N2P1,NP1),
      $                      LDAF )
          END IF
       ELSE
 C
          DO 280 J = 1, N
-C        
+C
             DO 260 I = 1, N
                AF(N+I,N+J)= A(J,I)
   260       CONTINUE
-C        
+C
   280    CONTINUE
 C
          IF ( LJOBB ) THEN
             IF ( OPTC ) THEN
 C
                DO 300 J = 1, N
-                  CALL DCOPY ( M, B(J,1), LDB, AF(N2P1,N+J), 1 ) 
+                  CALL DCOPY ( M, B(J,1), LDB, AF(N2P1,N+J), 1 )
   300          CONTINUE
 C
             ELSE
@@ -572,21 +580,21 @@ C
          IF ( .NOT.LFACR .AND. .NOT.LFACB ) THEN
             CALL DLACPY( UPLO, M, M, R, LDR, AF(N2P1,N2P1), LDAF )
             IF ( LUPLO ) THEN
-C           
+C
 C              Construct the lower triangle of R.
-C              
+C
                DO 340 J = 1, M - 1
                   CALL DCOPY( M-J, R(J,J+1), LDR, AF(N2P1+J,N2+J), 1 )
   340          CONTINUE
-C           
+C
             ELSE
-C           
+C
 C              Construct the upper triangle of R.
-C              
+C
                DO 360 J = 2, M
                   CALL DCOPY( J-1, R(J,1), LDR, AF(N2P1,N2+J), 1 )
   360          CONTINUE
-C           
+C
             END IF
          ELSE IF ( OPTC ) THEN
             CALL DSYRK( 'Upper', 'Transpose', M, P, ONE, R, LDR, ZERO,
@@ -599,15 +607,18 @@ C
          ELSE
 C
             DO 420 J = 1, M
-C           
+C
                DO 400 I = 1, P
                   AF(N2+I,N2+J) = R(I,J) + R(J,I)
   400          CONTINUE
-C           
+C
   420       CONTINUE
 C
          END IF
       END IF
+C
+      IF ( .NOT.LJOBB .AND. .NOT.DISCR .AND. LJOBE )
+     $   RETURN
 C
 C     Construct the first two block columns of BF.
 C
@@ -622,9 +633,9 @@ C
          CALL DLASET( 'Full', N, N, ZERO, ZERO, BF(1,NP1), LDBF )
       ELSE
          IF ( LUPLO ) THEN
-C        
+C
 C           Construct (1,2) block of BF using the upper triangle of G.
-C           
+C
             DO 480 J = 1, N
 C
                DO 440 I = 1, J
@@ -636,11 +647,11 @@ C
   460          CONTINUE
 C
   480       CONTINUE
-C        
+C
          ELSE
-C        
+C
 C           Construct (1,2) block of BF using the lower triangle of G.
-C           
+C
             DO 540 J = 1, N
 C
                DO 500 I = 1, J - 1
@@ -652,42 +663,42 @@ C
   520          CONTINUE
 C
   540       CONTINUE
-C        
+C
          END IF
       END IF
 C
       IF ( DISCR ) THEN
-C     
+C
          DO 580 J = 1, N
-C        
+C
             DO 560 I = 1, N
                BF(N+I,N+J)= -A(J,I)
   560       CONTINUE
-C           
+C
   580    CONTINUE
 C
          IF ( LJOBB ) THEN
-C        
+C
             IF ( OPTC ) THEN
-C        
+C
                DO 620 J = 1, N
-C              
+C
                   DO 600 I = 1, M
                      BF(N2+I,N+J)= -B(J,I)
   600             CONTINUE
-C              
+C
   620          CONTINUE
-C        
+C
             ELSE
-C        
+C
                DO 660 J = 1, N
-C              
+C
                   DO 640 I = 1, P
                      BF(N2+I,N+J) = -Q(I,J)
   640             CONTINUE
-C        
+C
   660          CONTINUE
-C              
+C
             END IF
          END IF
 C
@@ -695,22 +706,22 @@ C
          IF ( LJOBE ) THEN
             CALL DLASET( 'Full', NM, N, ZERO, -ONE, BF(NP1,NP1), LDBF )
          ELSE
-C        
+C
             DO 700 J = 1, N
-C           
+C
                DO 680 I = 1, N
                   BF(N+I,N+J)= -E(J,I)
   680          CONTINUE
-C        
+C
   700       CONTINUE
-C        
-            IF ( LJOBB ) 
-     $         CALL DLASET( 'Full', M, N, ZERO, ZERO, BF(N2P1,NP1), 
+C
+            IF ( LJOBB )
+     $         CALL DLASET( 'Full', M, N, ZERO, ZERO, BF(N2P1,NP1),
      $                      LDBF )
          END IF
       END IF
 C
-      IF ( .NOT.LJOBB ) 
+      IF ( .NOT.LJOBB )
      $   RETURN
 C
 C     Compress the pencil lambda x BF - AF, using QL factorization.
@@ -719,39 +730,39 @@ C     minimal amount of real workspace needed at that point in the
 C     code, as well as the preferred amount for good performance.
 C     NB refers to the optimal block size for the immediately
 C     following subroutine, as returned by ILAENV.)
-C     
+C
 C     Workspace: need 2*M;  prefer M + M*NB.
 C
-      ITAU  = 1 
-      JWORK = ITAU + M 
-      CALL DGEQLF( NNM, M, AF(1,N2P1), LDAF, DWORK(ITAU), DWORK(JWORK), 
+      ITAU  = 1
+      JWORK = ITAU + M
+      CALL DGEQLF( NNM, M, AF(1,N2P1), LDAF, DWORK(ITAU), DWORK(JWORK),
      $             LDWORK-JWORK+1, INFO )
       WRKOPT = DWORK(JWORK)
 C
 C     Workspace: need 2*N+M;  prefer M + 2*N*NB.
 C
       CALL DORMQL( 'Left', 'Transpose', NNM, N2, M, AF(1,N2P1), LDAF,
-     $             DWORK(ITAU), AF, LDAF, DWORK(JWORK), LDWORK-JWORK+1, 
+     $             DWORK(ITAU), AF, LDAF, DWORK(JWORK), LDWORK-JWORK+1,
      $             INFO )
       WRKOPT = MAX( WRKOPT, INT( DWORK(JWORK) )+JWORK-1 )
 C
-      CALL DORMQL( 'Left', 'Transpose', NNM, N2, M, AF(1,N2P1), LDAF, 
+      CALL DORMQL( 'Left', 'Transpose', NNM, N2, M, AF(1,N2P1), LDAF,
      $             DWORK(ITAU), BF, LDBF, DWORK(JWORK), LDWORK-JWORK+1,
      $             INFO )
 C
-C     Check the singularity of the L factor in the QL factorization: 
+C     Check the singularity of the L factor in the QL factorization:
 C     if singular, then the extended matrix pencil is also singular.
 C     Workspace 3*M.
-C       
+C
       TOLDEF = TOL
       IF ( TOLDEF.LE.ZERO )
      $   TOLDEF = DLAMCH( 'Epsilon' )
 C
-      CALL DTRCON( '1-norm', 'Lower', 'Non unit', M, AF(N2P1,N2P1), 
+      CALL DTRCON( '1-norm', 'Lower', 'Non unit', M, AF(N2P1,N2P1),
      $             LDAF, RCOND, DWORK, IWORK, INFO )
       WRKOPT = MAX( WRKOPT, 3*M )
-C     
-      IF ( RCOND.LE.TOLDEF ) 
+C
+      IF ( RCOND.LE.TOLDEF )
      $   INFO = 1
 C
       DWORK(1) = WRKOPT

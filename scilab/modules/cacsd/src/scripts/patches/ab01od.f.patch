@@ -1,0 +1,21 @@
+--- SLICOT-Reference-5.9/src/AB01OD.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/ab01od.f	2025-07-25 10:29:57.233730225 +0200
+@@ -325,6 +325,9 @@
+          ELSE IF( LDV.LT.1 .OR. ( LJOBVI .AND. LDV.LT.M ) ) THEN
+             INFO = -13
+          END IF
++      ELSE IF( .NOT.LSTAGB .AND. (TOL.LT.ZERO .OR.  TOL.GT.ONE) ) THEN
++C     Scilab: Additionnal test on TOL (see MB03OY) / S. STEER
++         INFO = -17
+       END IF
+ C
+       IF ( INFO.NE.0 ) THEN
+@@ -371,6 +374,8 @@
+          CALL AB01ND( JOBU, N, M, A, LDA, B, LDB, NCONT, INDCON,
+      $                KSTAIR, U, LDU, DWORK(ITAU), TOL, IWORK,
+      $                DWORK(JWORK), LDWORK-JWORK+1, INFO )
++C     Scilab: Additionnal test on TOL (see MB03OY) / S. STEER
++      IF(INFO.LT.0) RETURN
+ C
+          WRKOPT = INT( DWORK(JWORK) ) + JWORK - 1
+       END IF

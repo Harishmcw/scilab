@@ -1,8 +1,6 @@
       SUBROUTINE SB04ND( ABSCHU, ULA, ULB, N, M, A, LDA, B, LDB, C,
      $                   LDC, TOL, IWORK, DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve for X the continuous-time Sylvester equation
@@ -84,17 +82,17 @@ C             nonsingular. If the user sets TOL <= 0, then a default
 C             tolerance, defined by TOLDEF = EPS, is used instead, where
 C             EPS is the machine precision (see LAPACK Library routine
 C             DLAMCH).
-C             This parameter is not referenced if ABSCHU = 'S', 
+C             This parameter is not referenced if ABSCHU = 'S',
 C             ULA = 'U', and ULB = 'U'.
 C
 C     Workspace
 C
 C     IWORK   INTEGER array, dimension (2*MAX(M,N))
-C             This parameter is not referenced if ABSCHU = 'S', 
+C             This parameter is not referenced if ABSCHU = 'S',
 C             ULA = 'U', and ULB = 'U'.
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDWORK)
-C             This parameter is not referenced if ABSCHU = 'S', 
+C             This parameter is not referenced if ABSCHU = 'S',
 C             ULA = 'U', and ULB = 'U'.
 C
 C     LDWORK  INTEGER
@@ -178,7 +176,7 @@ C     .. External Functions ..
       DOUBLE PRECISION  DLAMCH
       EXTERNAL          DLAMCH, LSAME
 C     .. External Subroutines ..
-      EXTERNAL          DCOPY, DTRSYL, SB04NV, SB04NW, SB04NX, SB04NY, 
+      EXTERNAL          DCOPY, DTRSYL, SB04NV, SB04NW, SB04NX, SB04NY,
      $                  XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC         MAX
@@ -234,8 +232,8 @@ C        If both matrices are in a real Schur form, use DTRSYL.
 C
          CALL DTRSYL( 'NoTranspose', 'NoTranspose', 1, N, M, A, LDA, B,
      $                LDB, C, LDC, SCALE, INFO )
-         IF ( SCALE.NE.ONE ) 
-     $      INFO = 1 
+         IF ( SCALE.NE.ONE )
+     $      INFO = 1
          RETURN
       END IF
 C
@@ -358,7 +356,7 @@ C
             END IF
 C
             IF ( ISTEP.EQ.1 ) THEN
-               CALL SB04NW( ABSCHR, ULA, N, M, C, LDC, I, A, LDA, 
+               CALL SB04NW( ABSCHR, ULA, N, M, C, LDC, I, A, LDA,
      $                      DWORK(JWORK) )
                CALL SB04NY( 'C', ULB, M, B, LDB, A(I,I), DWORK(JWORK),
      $                      TOL1, IWORK, DWORK, LDW, INFO )

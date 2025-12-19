@@ -1,12 +1,10 @@
       SUBROUTINE SB04RX( RC, UL, M, A, LDA, LAMBD1, LAMBD2, LAMBD3,
      $                   LAMBD4, D, TOL, IWORK, DWORK, LDDWOR, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To solve a system of equations in quasi-Hessenberg form
-C     (Hessenberg form plus two consecutive offdiagonals) with two 
+C     (Hessenberg form plus two consecutive offdiagonals) with two
 C     right-hand sides.
 C
 C     ARGUMENTS
@@ -37,13 +35,13 @@ C     LDA     INTEGER
 C             The leading dimension of array A.  LDA >= MAX(1,M).
 C
 C     LAMBD1, (input) DOUBLE PRECISION
-C     LAMBD2, These variables must contain the 2-by-2 block to be 
+C     LAMBD2, These variables must contain the 2-by-2 block to be
 C     LAMBD3, multiplied to the elements of A.
 C     LAMBD4
 C
 C     D       (input/output) DOUBLE PRECISION array, dimension (2*M)
 C             On entry, this array must contain the two right-hand
-C             side vectors of the quasi-Hessenberg system, stored 
+C             side vectors of the quasi-Hessenberg system, stored
 C             row-wise.
 C             On exit, if INFO = 0, this array contains the two solution
 C             vectors of the quasi-Hessenberg system, stored row-wise.
@@ -62,7 +60,7 @@ C     IWORK   INTEGER array, dimension (2*M)
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDDWOR,2*M+3)
 C             The leading 2*M-by-2*M part of this array is used for
-C             computing the triangular factor of the QR decomposition 
+C             computing the triangular factor of the QR decomposition
 C             of the quasi-Hessenberg matrix. The remaining 6*M elements
 C             are used as workspace for the computation of the
 C             reciprocal condition estimate.
@@ -132,7 +130,7 @@ C     .. External Functions ..
       LOGICAL           LSAME
       EXTERNAL          LSAME
 C     .. External Subroutines ..
-      EXTERNAL          DCOPY, DLARTG, DLASET, DROT, DSCAL, DTRCON, 
+      EXTERNAL          DCOPY, DLARTG, DLASET, DROT, DSCAL, DTRCON,
      $                  DTRSV
 C     .. Intrinsic Functions ..
       INTRINSIC         MAX, MIN, MOD
@@ -183,7 +181,7 @@ C
      $                          DWORK(J+3,J+1), LDDWOR, C, S )
                      CALL DROT( 1, D(J+2), 1, D(J+3), 1, C, S )
                   END IF
-               END IF                
+               END IF
                IF ( J.LT.M2-1 ) THEN
                   IF ( DWORK(J+2,J).NE.ZERO ) THEN
                      CALL DLARTG( DWORK(J+1,J), DWORK(J+2,J), C, S, R )
@@ -217,7 +215,7 @@ C
      $                            S, R )
                      DWORK(MJ+1,MJ-1) = R
                      DWORK(MJ+1,MJ-2) = ZERO
-                     CALL DROT( MJ, DWORK(1,MJ-1), 1, DWORK(1,MJ-2), 1, 
+                     CALL DROT( MJ, DWORK(1,MJ-1), 1, DWORK(1,MJ-2), 1,
      $                          C, S )
                      CALL DROT( 1, D(MJ-1), 1, D(MJ-2), 1, C, S )
                   END IF
@@ -279,7 +277,7 @@ C
      $                            S, R )
                      DWORK(MJ-1,MJ+1) = R
                      DWORK(MJ-2,MJ+1) = ZERO
-                     CALL DROT( MJ, DWORK(MJ-1,1), LDDWOR, 
+                     CALL DROT( MJ, DWORK(MJ-1,1), LDDWOR,
      $                          DWORK(MJ-2,1), LDDWOR, C, S )
                      CALL DROT( 1, D(MJ-1), 1, D(MJ-2), 1, C, S )
                   END IF

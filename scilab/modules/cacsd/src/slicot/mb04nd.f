@@ -1,8 +1,6 @@
       SUBROUTINE MB04ND( UPLO, N, M, P, R, LDR, A, LDA, B, LDB, C, LDC,
      $                   TAU, DWORK )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To calculate an RQ factorization of the first block row and
@@ -70,7 +68,7 @@ C             The leading dimension of array A.  LDA >= MAX(1,N).
 C
 C     B       (input/output) DOUBLE PRECISION array, dimension (LDB,N)
 C             On entry, the leading M-by-N part of this array must
-C             contain the matrix B. 
+C             contain the matrix B.
 C             On exit, the leading M-by-N part of this array contains
 C                                 _
 C             the computed matrix B.
@@ -102,9 +100,9 @@ C     pattern of the block matrix.  A Householder matrix has the form
 C
 C                                     ( 1 )
 C        H  = I - tau *u *u',    u  = ( v ),
-C         i          i  i  i      i   (  i)  
-C                                     
-C     where v  is a P-vector, if UPLO = 'F', or a min(N-i+1,P)-vector, 
+C         i          i  i  i      i   (  i)
+C
+C     where v  is a P-vector, if UPLO = 'F', or a min(N-i+1,P)-vector,
 C            i
 C     if UPLO = 'U'.  The components of v  are stored in the i-th row
 C                                        i
@@ -112,7 +110,7 @@ C     of A, and tau  is stored in TAU(i), i = N,N-1,...,1.
 C                  i
 C     In-line code for applying Householder transformations is used
 C     whenever possible (see MB04NY routine).
-C  
+C
 C     NUMERICAL ASPECTS
 C
 C     The algorithm is backward stable.
@@ -131,9 +129,6 @@ C     Elementary reflector, RQ factorization, orthogonal transformation.
 C
 C     ******************************************************************
 C
-C     .. Parameters ..
-      DOUBLE PRECISION  ZERO, ONE
-      PARAMETER         ( ZERO = 0.0D0, ONE = 1.0D0 )
 C     .. Scalar Arguments ..
       CHARACTER         UPLO
       INTEGER           LDA, LDB, LDC, LDR, M, N, P
@@ -157,7 +152,7 @@ C
       IF( MIN( N, P ).EQ.0 )
      $   RETURN
 C
-      LUPLO = LSAME( UPLO, 'U' ) 
+      LUPLO = LSAME( UPLO, 'U' )
       IF ( LUPLO ) THEN
 C
          DO 10 I = N, 1, -1

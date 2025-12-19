@@ -1,0 +1,32 @@
+--- SLICOT-Reference-5.9/src/SB02QD.f	2024-02-05 13:03:37.000000000 +0100
++++ ../slicot/sb02qd.f	2025-07-25 10:31:38.760584384 +0200
+@@ -320,9 +320,9 @@
+       INTEGER            ISAVE( 3 )
+ C     ..
+ C     .. External Functions ..
+-      LOGICAL            LSAME, SELECT
++      LOGICAL            LSAME, SELECT1
+       DOUBLE PRECISION   DLAMCH, DLANGE, DLANHS, DLANSY
+-      EXTERNAL           DLAMCH, DLANGE, DLANHS, DLANSY, LSAME, SELECT
++      EXTERNAL           DLAMCH, DLANGE, DLANHS, DLANSY, LSAME, SELECT1
+ C     ..
+ C     .. External Subroutines ..
+       EXTERNAL           DAXPY, DCOPY, DGEES, DLACN2, DLACPY, DSCAL,
+@@ -402,7 +402,7 @@
+             SJOB = 'N'
+          END IF
+          IF( LQUERY .AND. NOFACT ) THEN
+-            CALL DGEES( SJOB, 'Not ordered', SELECT, N, T, LDT, SDIM,
++            CALL DGEES( SJOB, 'Not ordered', SELECT1, N, T, LDT, SDIM,
+      $                  DWORK, DWORK, U, LDU, DWORK, -1, BWORK, INFO )
+             WRKOPT = MAX( 1, LDW, INT( DWORK( 1 ) ) + LWA + 2*N )
+          END IF
+@@ -491,7 +491,7 @@
+ C        minimal amount of real workspace needed at that point in the
+ C        code, as well as the preferred amount for good performance.)
+ C
+-         CALL DGEES( SJOB, 'Not ordered', SELECT, N, T, LDT, SDIM,
++         CALL DGEES( SJOB, 'Not ordered', SELECT1, N, T, LDT, SDIM,
+      $               DWORK( LWA+1 ), DWORK( LWA+N+1 ), U, LDU,
+      $               DWORK( LWA+2*N+1 ), LDWORK-LWA-2*N, BWORK, INFO )
+          IF( INFO.GT.0 ) THEN

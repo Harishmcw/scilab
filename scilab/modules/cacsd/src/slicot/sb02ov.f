@@ -1,7 +1,5 @@
       LOGICAL FUNCTION SB02OV( ALPHAR, ALPHAI, BETA )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To select the unstable generalized eigenvalues for solving the
@@ -12,15 +10,15 @@ C
 C     Input/Output Parameters
 C
 C     ALPHAR  (input) DOUBLE PRECISION
-C             The real part of the numerator of the current eigenvalue 
+C             The real part of the numerator of the current eigenvalue
 C             considered.
 C
 C     ALPHAI  (input) DOUBLE PRECISION
-C             The imaginary part of the numerator of the current 
+C             The imaginary part of the numerator of the current
 C             eigenvalue considered.
 C
 C     BETA    (input) DOUBLE PRECISION
-C             The (real) denominator of the current eigenvalue 
+C             The (real) denominator of the current eigenvalue
 C             considered.
 C
 C     METHOD
@@ -54,8 +52,6 @@ C     system, optimal regulator, Schur form.
 C
 C     ******************************************************************
 C
-      DOUBLE PRECISION   ONE
-      PARAMETER          ( ONE = 1.0D0 )
 C     .. Scalar Arguments ..
       DOUBLE PRECISION   ALPHAR, ALPHAI, BETA
 C     .. External Functions ..

@@ -1,9 +1,7 @@
       SUBROUTINE IB01PY( METH, JOB, NOBR, N, M, L, RANKR1, UL, LDUL,
-     $                   R1, LDR1, TAU1, PGAL, LDPGAL, K, LDK, R, LDR, 
+     $                   R1, LDR1, TAU1, PGAL, LDPGAL, K, LDK, R, LDR,
      $                   H, LDH, B, LDB, D, LDD, TOL, IWORK, DWORK,
      $                   LDWORK, IWARN, INFO )
-C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
 C
 C     PURPOSE
 C
@@ -34,10 +32,10 @@ C               [   -L_1|1    ]          [ M_i-1 - L_1|i ]
 C        Q_11 = [             ],  Q_1i = [               ],  i = 2:s,
 C               [ I_L - L_2|1 ]          [     -L_2|i    ]
 C
-C     are  (n+L)-by-L  matrices, and   
+C     are  (n+L)-by-L  matrices, and
 C     K_i = K(:,(i-1)*m+1:i*m),  i = 1:s,  is  (n+L)-by-m.
-C     The given matrices are:  
-C     For  METH = 'M',  u2 = Un(1:L*s,n+1:L*s),  
+C     The given matrices are:
+C     For  METH = 'M',  u2 = Un(1:L*s,n+1:L*s),
 C                       K(1:Ls-n,1:m*s);
 C
 C                           [ L_1|1  ...  L_1|s ]
@@ -47,7 +45,7 @@ C
 C                       M = [ M_1  ...  M_s-1 ],  n-by-L*(s-1),  and
 C                       K,                        (n+L)-by-m*s.
 C                       Matrix M is the pseudoinverse of the matrix GaL,
-C                       built from the first  n  relevant singular 
+C                       built from the first  n  relevant singular
 C                       vectors,  GaL = Un(1:L(s-1),1:n),  and computed
 C                       by SLICOT Library routine IB01PD for METH = 'N'.
 C
@@ -55,9 +53,9 @@ C     Matrix  Q  is triangularized  (in  R),  exploiting its structure,
 C     and the transformations are applied from the left to  Kexpand.
 C
 C     2. To estimate the matrices B and D of a linear time-invariant
-C     (LTI) state space model, using the factor  R,  transformed matrix 
+C     (LTI) state space model, using the factor  R,  transformed matrix
 C     Kexpand, and the singular value decomposition information provided
-C     by other routines. 
+C     by other routines.
 C
 C     IB01PY  routine is intended for speed and efficient use of the
 C     memory space. It is generally not recommended for  METH = 'N',  as
@@ -97,14 +95,14 @@ C     L       (input) INTEGER
 C             The number of system outputs.  L > 0.
 C
 C     RANKR1  (input) INTEGER
-C             The effective rank of the upper triangular matrix  r1,  
-C             i.e., the triangular QR factor of the matrix  GaL,  
+C             The effective rank of the upper triangular matrix  r1,
+C             i.e., the triangular QR factor of the matrix  GaL,
 C             computed by SLICOT Library routine IB01PD. It is also
 C             the effective rank of the matrix  GaL.  0 <= RANKR1 <= N.
-C             If  JOB = 'N',  or  M = 0,  or  METH = 'N',  this 
-C             parameter is not used. 
+C             If  JOB = 'N',  or  M = 0,  or  METH = 'N',  this
+C             parameter is not used.
 C
-C     UL      (input/workspace) DOUBLE PRECISION array, dimension 
+C     UL      (input/workspace) DOUBLE PRECISION array, dimension
 C             ( LDUL,L*NOBR )
 C             On entry, if  METH = 'M',  the leading  L*NOBR-by-L*NOBR
 C             part of this array must contain the matrix  Un  of
@@ -113,7 +111,7 @@ C             need not be specified for this routine.
 C             On entry, if  METH = 'N',  the leading  (N+L)-by-L*NOBR
 C             part of this array must contain the given matrix  L.
 C             On exit, the leading  LDF-by-L*(NOBR-1) part of this array
-C             is overwritten by the matrix  F  of the algorithm in [4], 
+C             is overwritten by the matrix  F  of the algorithm in [4],
 C             where  LDF = MAX( 1, L*NOBR-N-L ), if  METH = 'M';
 C                    LDF = N,                    if  METH = 'N'.
 C
@@ -123,12 +121,12 @@ C             LDUL >= L*NOBR, if  METH = 'M';
 C             LDUL >= N+L,    if  METH = 'N'.
 C
 C     R1      (input) DOUBLE PRECISION array, dimension ( LDR1,N )
-C             If  JOB <> 'N',  M > 0,  METH = 'M',  and  RANKR1 = N, 
-C             the leading  L*(NOBR-1)-by-N  part of this array must 
+C             If  JOB <> 'N',  M > 0,  METH = 'M',  and  RANKR1 = N,
+C             the leading  L*(NOBR-1)-by-N  part of this array must
 C             contain details of the QR factorization of the matrix
 C             GaL,  as computed by SLICOT Library routine IB01PD.
-C             Specifically, the leading N-by-N upper triangular part 
-C             must contain the upper triangular factor  r1  of  GaL, 
+C             Specifically, the leading N-by-N upper triangular part
+C             must contain the upper triangular factor  r1  of  GaL,
 C             and the lower  L*(NOBR-1)-by-N  trapezoidal part, together
 C             with array TAU1, must contain the factored form of the
 C             orthogonal matrix  Q1  in the QR factorization of  GaL.
@@ -137,44 +135,44 @@ C             and  RANKR1 < N,  this array is not referenced.
 C
 C     LDR1    INTEGER
 C             The leading dimension of the array  R1.
-C             LDR1 >= L*(NOBR-1), if  JOB <> 'N',  M > 0,  METH = 'M', 
+C             LDR1 >= L*(NOBR-1), if  JOB <> 'N',  M > 0,  METH = 'M',
 C                                 and  RANKR1 = N;
 C             LDR1 >= 1,          otherwise.
-C            
+C
 C     TAU1    (input) DOUBLE PRECISION array, dimension ( N )
-C             If  JOB <> 'N',  M > 0,  METH = 'M',  and  RANKR1 = N, 
+C             If  JOB <> 'N',  M > 0,  METH = 'M',  and  RANKR1 = N,
 C             this array must contain the scalar factors of the
-C             elementary reflectors used in the QR factorization of the 
+C             elementary reflectors used in the QR factorization of the
 C             matrix  GaL,  computed by SLICOT Library routine IB01PD.
 C             If  JOB = 'N',  or  M = 0,  or  METH = 'N', or  METH = 'M'
-C             and  RANKR1 < N,  this array is not referenced. 
+C             and  RANKR1 < N,  this array is not referenced.
 C
-C     PGAL    (input) DOUBLE PRECISION array, dimension 
+C     PGAL    (input) DOUBLE PRECISION array, dimension
 C             ( LDPGAL,L*(NOBR-1) )
 C             If  METH = 'N',  or  JOB <> 'N',  M > 0,  METH = 'M'  and
 C             RANKR1 < N,  the leading  N-by-L*(NOBR-1)  part of this
 C             array must contain the pseudoinverse of the matrix  GaL,
 C             as computed by SLICOT Library routine IB01PD.
-C             If  METH = 'M'  and  JOB = 'N',  or  M = 0,  or  
-C             RANKR1 = N,  this array is not referenced. 
+C             If  METH = 'M'  and  JOB = 'N',  or  M = 0,  or
+C             RANKR1 = N,  this array is not referenced.
 C
 C     LDPGAL  INTEGER
-C             The leading dimension of the array  PGAL.  
+C             The leading dimension of the array  PGAL.
 C             LDPGAL >= N,  if   METH = 'N',  or  JOB <> 'N',  M > 0,
 C                           and  METH = 'M'  and RANKR1 < N;
 C             LDPGAL >= 1,  otherwise.
 C
-C     K       (input/output) DOUBLE PRECISION array, dimension 
+C     K       (input/output) DOUBLE PRECISION array, dimension
 C             ( LDK,M*NOBR )
 C             On entry, the leading  (p/s)-by-M*NOBR  part of this array
 C             must contain the given matrix  K  defined above.
 C             On exit, the leading  (p/s)-by-M*NOBR  part of this array
 C             contains the transformed matrix  K.
-C            
+C
 C     LDK     INTEGER
 C             The leading dimension of the array  K.  LDK >= p/s.
 C
-C     R       (output) DOUBLE PRECISION array, dimension ( LDR,L*NOBR ) 
+C     R       (output) DOUBLE PRECISION array, dimension ( LDR,L*NOBR )
 C             If  JOB = 'N',  or  M = 0,  or  Q  has full rank, the
 C             leading  L*NOBR-by-L*NOBR  upper triangular part of this
 C             array contains the  R  factor of the QR factorization of
@@ -184,17 +182,17 @@ C             leading  L*NOBR-by-L*NOBR  upper trapezoidal part of this
 C             array contains details of the complete orhogonal
 C             factorization of the matrix  Q,  as constructed by SLICOT
 C             Library routines MB03OD and MB02QY.
-C            
+C
 C     LDR     INTEGER
 C             The leading dimension of the array  R.  LDR >= L*NOBR.
-C            
-C     H       (output) DOUBLE PRECISION array, dimension ( LDH,M ) 
+C
+C     H       (output) DOUBLE PRECISION array, dimension ( LDH,M )
 C             If  JOB = 'N'  or  M = 0,  the leading  L*NOBR-by-M  part
-C             of this array contains the updated part of the matrix 
+C             of this array contains the updated part of the matrix
 C             Kexpand  corresponding to the upper triangular factor  R
 C             in the QR factorization of the matrix  Q.
-C             If  JOB <> 'N',  M > 0,  and  METH = 'N'  or  METH = 'M' 
-C             and  RANKR1 < N,  the leading  L*NOBR-by-M  part of this 
+C             If  JOB <> 'N',  M > 0,  and  METH = 'N'  or  METH = 'M'
+C             and  RANKR1 < N,  the leading  L*NOBR-by-M  part of this
 C             array contains the minimum norm least squares solution of
 C             the linear system  Q*X = Kexpand,  from which the matrices
 C             B  and  D  are found. The first  NOBR-1  row blocks of  X
@@ -202,16 +200,16 @@ C             appear in the reverse order in  H.
 C             If  JOB <> 'N',  M > 0,  METH = 'M'  and  RANKR1 = N,  the
 C             leading  L*(NOBR-1)-by-M  part of this array contains the
 C             matrix product  Q1'*X,  and the subarray
-C             L*(NOBR-1)+1:L*NOBR-by-M  contains the  corresponding 
+C             L*(NOBR-1)+1:L*NOBR-by-M  contains the  corresponding
 C             submatrix of  X,  with  X  defined in the phrase above.
-C            
+C
 C     LDH     INTEGER
 C             The leading dimension of the array  H.  LDH >= L*NOBR.
-C            
+C
 C     B       (output) DOUBLE PRECISION array, dimension ( LDB,M )
 C             If  M > 0,  JOB = 'B' or 'D'  and  INFO = 0,  the leading
-C             N-by-M part of this array contains the system input 
-C             matrix.  
+C             N-by-M part of this array contains the system input
+C             matrix.
 C             If  M = 0  or  JOB = 'N',  this array is not referenced.
 C
 C     LDB     INTEGER
@@ -222,9 +220,9 @@ C
 C     D       (output) DOUBLE PRECISION array, dimension ( LDD,M )
 C             If  M > 0,  JOB = 'D'  and  INFO = 0,  the leading
 C             L-by-M part of this array contains the system input-output
-C             matrix.  
+C             matrix.
 C             If  M = 0  or  JOB = 'B'  or  'N',  this array is not
-C             referenced.  
+C             referenced.
 C
 C     LDD     INTEGER
 C             The leading dimension of the array D.
@@ -238,11 +236,11 @@ C             The tolerance to be used for estimating the rank of
 C             matrices. If the user sets  TOL > 0,  then the given value
 C             of  TOL  is used as a lower bound for the reciprocal
 C             condition number;  an m-by-n matrix whose estimated
-C             condition number is less than  1/TOL  is considered to  
-C             be of full rank.  If the user sets  TOL <= 0,  then an 
-C             implicitly computed, default tolerance, defined by 
-C             TOLDEF = m*n*EPS,  is used instead, where  EPS  is the 
-C             relative machine precision (see LAPACK Library routine 
+C             condition number is less than  1/TOL  is considered to
+C             be of full rank.  If the user sets  TOL <= 0,  then an
+C             implicitly computed, default tolerance, defined by
+C             TOLDEF = m*n*EPS,  is used instead, where  EPS  is the
+C             relative machine precision (see LAPACK Library routine
 C             DLAMCH).
 C             This parameter is not used if  M = 0  or  JOB = 'N'.
 C
@@ -254,7 +252,7 @@ C                    LIWORK >= L*NOBR,  if  JOB <> 'N',  and  M > 0.
 C
 C     DWORK   DOUBLE PRECISION array, dimension ( LDWORK )
 C             On exit, if  INFO = 0,  DWORK(1) returns the optimal value
-C             of  LDWORK,  and, if  JOB <> 'N',  and  M > 0,  DWORK(2)  
+C             of  LDWORK,  and, if  JOB <> 'N',  and  M > 0,  DWORK(2)
 C             contains the reciprocal condition number of the triangular
 C             factor of the matrix  R.
 C             On exit, if  INFO = -28,  DWORK(1)  returns the minimum
@@ -262,9 +260,9 @@ C             value of LDWORK.
 C
 C     LDWORK  INTEGER
 C             The length of the array DWORK.
-C             LDWORK >= MAX( 2*L, L*NOBR, L+M*NOBR ), 
+C             LDWORK >= MAX( 2*L, L*NOBR, L+M*NOBR ),
 C                                         if  JOB = 'N',  or  M = 0;
-C             LDWORK >= MAX( L+M*NOBR, L*NOBR + MAX( 3*L*NOBR, M ) ),  
+C             LDWORK >= MAX( L+M*NOBR, L*NOBR + MAX( 3*L*NOBR+1, M ) ),
 C                                         if  JOB <> 'N',  and  M > 0.
 C             For good performance,  LDWORK  should be larger.
 C
@@ -273,7 +271,7 @@ C
 C     IWARN   INTEGER
 C             = 0:  no warning;
 C             = 4:  the least squares problem to be solved has a
-C                   rank-deficient coefficient matrix. 
+C                   rank-deficient coefficient matrix.
 C
 C     Error Indicator
 C
@@ -285,15 +283,15 @@ C             = 3:  a singular upper triangular matrix was found.
 C
 C     METHOD
 C
-C     The QR factorization is computed exploiting the structure, 
-C     as described in [4]. 
+C     The QR factorization is computed exploiting the structure,
+C     as described in [4].
 C     The matrices  B  and  D  are then obtained by solving certain
 C     linear systems in a least squares sense.
 C
 C     REFERENCES
 C
 C     [1] Verhaegen M., and Dewilde, P.
-C         Subspace Model Identification. Part 1: The output-error 
+C         Subspace Model Identification. Part 1: The output-error
 C         state-space model identification class of algorithms.
 C         Int. J. Control, 56, pp. 1187-1210, 1992.
 C
@@ -309,7 +307,7 @@ C         Ph. D. Thesis, Department of Electrical Engineering,
 C         Katholieke Universiteit Leuven, Belgium, Feb. 1995.
 C
 C     [4] Sima, V.
-C         Subspace-based Algorithms for Multivariable System 
+C         Subspace-based Algorithms for Multivariable System
 C         Identification.
 C         Studies in Informatics and Control, 5, pp. 335-344, 1996.
 C
@@ -323,7 +321,7 @@ C
 C     The computed matrices B and D are not the least squares solutions
 C     delivered by either MOESP or N4SID algorithms, except for the
 C     special case n = s - 1, L = 1. However, the computed B and D are
-C     frequently good enough estimates, especially for  METH = 'M'. 
+C     frequently good enough estimates, especially for  METH = 'M'.
 C     Better estimates could be obtained by calling SLICOT Library
 C     routine IB01PX, but it is less efficient, and requires much more
 C     workspace.
@@ -334,7 +332,7 @@ C     V. Sima, Research Institute for Informatics, Bucharest, Oct. 1999.
 C
 C     REVISIONS
 C
-C     Feb. 2000.
+C     Feb. 2000, Sep. 2001, March 2005.
 C
 C     KEYWORDS
 C
@@ -345,16 +343,16 @@ C     ******************************************************************
 C
 C     .. Parameters ..
       DOUBLE PRECISION   ZERO, ONE, TWO, THREE
-      PARAMETER          ( ZERO  = 0.0D0, ONE = 1.0D0, TWO = 2.0D0, 
+      PARAMETER          ( ZERO  = 0.0D0, ONE = 1.0D0, TWO = 2.0D0,
      $                     THREE = 3.0D0 )
 C     .. Scalar Arguments ..
       DOUBLE PRECISION   TOL
-      INTEGER            INFO, IWARN, L, LDB, LDD, LDH, LDK, LDPGAL, 
+      INTEGER            INFO, IWARN, L, LDB, LDD, LDH, LDK, LDPGAL,
      $                   LDR, LDR1, LDUL, LDWORK, M, N, NOBR, RANKR1
       CHARACTER          JOB, METH
 C     .. Array Arguments ..
-      DOUBLE PRECISION   B(LDB, *), D(LDD, *), DWORK(*), H(LDH, *), 
-     $                   K(LDK, *), PGAL(LDPGAL, *), R(LDR, *), 
+      DOUBLE PRECISION   B(LDB, *), D(LDD, *), DWORK(*), H(LDH, *),
+     $                   K(LDK, *), PGAL(LDPGAL, *), R(LDR, *),
      $                   R1(LDR1, *), TAU1(*), UL(LDUL, *)
       INTEGER            IWORK( * )
 C     .. Local Scalars ..
@@ -411,18 +409,18 @@ C
          INFO = -5
       ELSE IF( L.LE.0 ) THEN
          INFO = -6
-      ELSE IF( ( MOESP .AND. WITHB .AND. M.GT.0 ) .AND. 
+      ELSE IF( ( MOESP .AND. WITHB .AND. M.GT.0 ) .AND.
      $         ( RANKR1.LT.ZERO .OR. RANKR1.GT.N ) ) THEN
          INFO = -7
-      ELSE IF( ( MOESP .AND. LDUL.LT.LNOBR ) .OR. 
+      ELSE IF( ( MOESP .AND. LDUL.LT.LNOBR ) .OR.
      $         ( N4SID .AND. LDUL.LT.NROW ) ) THEN
          INFO = -9
-      ELSE IF( LDR1.LT.1 .OR. ( M.GT.0 .AND. WITHB .AND. MOESP .AND. 
+      ELSE IF( LDR1.LT.1 .OR. ( M.GT.0 .AND. WITHB .AND. MOESP .AND.
      $         LDR1.LT.LDUN2 .AND. RANKR1.EQ.N ) ) THEN
          INFO = -11
-      ELSE IF( LDPGAL.LT.1 .OR. 
-     $       ( LDPGAL.LT.N .AND. ( N4SID .OR. ( WITHB .AND. M.GT.0 
-     $                     .AND. ( MOESP .AND. RANKR1.LT.N ) ) ) ) ) 
+      ELSE IF( LDPGAL.LT.1 .OR.
+     $       ( LDPGAL.LT.N .AND. ( N4SID .OR. ( WITHB .AND. M.GT.0
+     $                     .AND. ( MOESP .AND. RANKR1.LT.N ) ) ) ) )
      $      THEN
          INFO = -14
       ELSE IF( LDK.LT.NROW ) THEN
@@ -431,13 +429,13 @@ C
          INFO = -18
       ELSE IF( LDH.LT.LNOBR ) THEN
          INFO = -20
-      ELSE IF( LDB.LT.1 .OR. ( M.GT.0 .AND. WITHB .AND. LDB.LT.N ) ) 
+      ELSE IF( LDB.LT.1 .OR. ( M.GT.0 .AND. WITHB .AND. LDB.LT.N ) )
      $      THEN
          INFO = -22
-      ELSE IF( LDD.LT.1 .OR. ( M.GT.0 .AND. WITHD .AND. LDD.LT.L ) )  
+      ELSE IF( LDD.LT.1 .OR. ( M.GT.0 .AND. WITHD .AND. LDD.LT.L ) )
      $      THEN
          INFO = -24
-      ELSE IF( LDWORK.GE.1 ) THEN
+      ELSE
 C
 C        Compute workspace.
 C        (Note: Comments in the code beginning "Workspace:" describe the
@@ -455,10 +453,10 @@ C
          MAXWRK = MAX( MAXWRK, L + MNOBR*ILAENV( 1, 'DORMQR', 'LT',
      $                                           NROW, MNOBR, L, -1 ) )
 C
-         IF( M.GT.0 .AND. WITHB ) THEN  
-            MINWRK = MAX( MINWRK, 4*LNOBR, LNOBR + M )
+         IF( M.GT.0 .AND. WITHB ) THEN
+            MINWRK = MAX( MINWRK, 4*LNOBR+1, LNOBR + M )
             MAXWRK = MAX( MINWRK, MAXWRK, LNOBR +
-     $                    M*ILAENV( 1, 'DORMQR', 'LT', LNOBR, M, LNOBR, 
+     $                    M*ILAENV( 1, 'DORMQR', 'LT', LNOBR, M, LNOBR,
      $                              -1 ) )
          END IF
 C
@@ -525,7 +523,7 @@ C
       ITAU  = 1
       JWORK = ITAU + L
 C
-      CALL DGEQRF( NROW, L, R, LDR, DWORK(ITAU), DWORK(JWORK), 
+      CALL DGEQRF( NROW, L, R, LDR, DWORK(ITAU), DWORK(JWORK),
      $             LDWORK-JWORK+1, IERR )
 C
 C     Apply the transformation  S'  to the matrix
@@ -550,7 +548,7 @@ C     (G_i  is in  K(L+1:p/s,(i-1)*m+1:i*m),  i = 1:s.)
 C     Workspace: need L+M*NOBR, prefer L+M*NOBR*NB.
 C
       CALL DORMQR( 'Left', 'Transpose', NROW, MNOBR, L, R, LDR,
-     $             DWORK(ITAU), K, LDK, DWORK(JWORK), LDWORK-JWORK+1, 
+     $             DWORK(ITAU), K, LDK, DWORK(JWORK), LDWORK-JWORK+1,
      $             IERR )
 C
 C     Put the rows to be annihilated (matrix F) in  UL(1:p/s-L,1:L*s-L).
@@ -588,7 +586,7 @@ C
 C        Copy part of the preceding block-row and then annihilate the
 C        current submatrix  F_s-i  using an orthogonal matrix modifying
 C        the corresponding submatrix  R.  Simultaneously, apply the
-C        transformation to the corresponding block-rows of the matrices 
+C        transformation to the corresponding block-rows of the matrices
 C        R  and  F.
 C
          CALL DLACPY( 'Upper', L, LNOBR-L*I, R(L*(I-1)+1,L*(I-1)+1),
@@ -602,7 +600,7 @@ C        Apply the transformation to the corresponding block-rows of
 C        the matrix  G  and copy  H_(i+1)  in  H(L*i+1:L*(i+1),1:m).
 C
          DO 80 J = 1, L
-            CALL MB04OY( NROWML, M*(NOBR-I), UL(1,L*(I-1)+J), DWORK(J), 
+            CALL MB04OY( NROWML, M*(NOBR-I), UL(1,L*(I-1)+J), DWORK(J),
      $                   K(J,M*I+1), LDK, K(LP1,1), LDK, DWORK(JWORK) )
    80    CONTINUE
 C
@@ -617,17 +615,17 @@ C
       END IF
 C
 C     Set the precision parameters. A threshold value  EPS**(2/3)  is
-C     used for deciding to use pivoting or not, where  EPS  is the 
+C     used for deciding to use pivoting or not, where  EPS  is the
 C     relative machine precision (see LAPACK Library routine DLAMCH).
 C
       EPS    = DLAMCH( 'Precision' )
       THRESH = EPS**( TWO/THREE )
       TOLL   = TOL
-      IF( TOLL.LE.ZERO ) 
+      IF( TOLL.LE.ZERO )
      $   TOLL = LNOBR*LNOBR*EPS
       SVLMAX = ZERO
 C
-C     Compute the reciprocal of the condition number of the triangular 
+C     Compute the reciprocal of the condition number of the triangular
 C     factor  R  of  Q.
 C     Workspace: need 3*L*NOBR.
 C
@@ -651,12 +649,15 @@ C
             IWORK(I) = 0
   100    CONTINUE
 C
-C        Workspace: need 4*L*NOBR.
+C        Workspace: need   4*L*NOBR+1;
+C                   prefer 3*L*NOBR+(L*NOBR+1)*NB.
 C
          JWORK = ITAU + LNOBR
          CALL DLASET( 'Lower', LNOBR-1, LNOBR, ZERO, ZERO, R(2,1), LDR )
          CALL MB03OD( 'QR', LNOBR, LNOBR, R, LDR, IWORK, TOLL, SVLMAX,
-     $                DWORK(ITAU), RANK, SVAL, DWORK(JWORK), IERR )
+     $                DWORK(ITAU), RANK, SVAL, DWORK(JWORK),
+     $                LDWORK-JWORK+1, IERR )
+         MAXWRK = MAX( MAXWRK, INT( DWORK(JWORK) ) + JWORK - 1 )
 C
 C        Workspace: need L*NOBR+M; prefer L*NOBR+M*NB.
 C
@@ -709,7 +710,7 @@ C
       IF ( MOESP .AND. RANKR1.EQ.N ) THEN
 C
 C        The triangular factor  r1  of  GaL  is considered to be of
-C        full rank. Compute  Q1'*H  in  H  and then solve for  B,  
+C        full rank. Compute  Q1'*H  in  H  and then solve for  B,
 C        r1*B = H(1:n,:)  in  B,  where  Q1  is the orthogonal matrix
 C        in the QR factorization of  GaL.
 C        Workspace: need M; prefer M*NB.
@@ -729,7 +730,7 @@ C
             RETURN
          END IF
       ELSE
-C 
+C
 C        Rank-deficient triangular factor  r1.  Use the available
 C        pseudoinverse of  GaL  for computing  B  from  GaL*B = H.
 C

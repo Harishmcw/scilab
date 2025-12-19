@@ -1,8 +1,6 @@
       SUBROUTINE SB04RW( ABSCHR, UL, N, M, C, LDC, INDX, AB, LDAB, BA,
      $                   LDBA, D, DWORK )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To construct the right-hand side D for a system of equations in
@@ -32,7 +30,7 @@ C     M       (input) INTEGER
 C             The order of the matrix B.  M >= 0.
 C
 C     C       (input) DOUBLE PRECISION array, dimension (LDC,M)
-C             The leading N-by-M part of this array must contain both 
+C             The leading N-by-M part of this array must contain both
 C             the not yet modified part of the coefficient matrix C of
 C             the Sylvester equation X + AXB = C, and both the currently
 C             computed part of the solution of the Sylvester equation.

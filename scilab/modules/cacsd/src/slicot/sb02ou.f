@@ -1,7 +1,5 @@
       LOGICAL FUNCTION SB02OU( ALPHAR, ALPHAI, BETA )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To select the unstable generalized eigenvalues for solving the
@@ -12,15 +10,15 @@ C
 C     Input/Output Parameters
 C
 C     ALPHAR  (input) DOUBLE PRECISION
-C             The real part of the numerator of the current eigenvalue 
+C             The real part of the numerator of the current eigenvalue
 C             considered.
 C
 C     ALPHAI  (input) DOUBLE PRECISION
-C             The imaginary part of the numerator of the current 
+C             The imaginary part of the numerator of the current
 C             eigenvalue considered.
 C
 C     BETA    (input) DOUBLE PRECISION
-C             The (real) denominator of the current eigenvalue 
+C             The (real) denominator of the current eigenvalue
 C             considered. It is assumed that BETA <> 0 (regular case).
 C
 C     METHOD
@@ -60,7 +58,7 @@ C     .. Scalar Arguments ..
 C     .. Executable Statements ..
 C
       SB02OU = ( ALPHAR.LT.ZERO .AND. BETA.LT.ZERO ) .OR.
-     $         ( ALPHAR.GT.ZERO .AND. BETA.GT.ZERO ) 
+     $         ( ALPHAR.GT.ZERO .AND. BETA.GT.ZERO )
 C
       RETURN
 C *** Last line of SB02OU ***

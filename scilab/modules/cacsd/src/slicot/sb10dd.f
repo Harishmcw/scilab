@@ -1,9 +1,7 @@
-      SUBROUTINE SB10DD( N, M, NP, NCON, NMEAS, GAMMA, A, LDA, B, LDB, 
+      SUBROUTINE SB10DD( N, M, NP, NCON, NMEAS, GAMMA, A, LDA, B, LDB,
      $                   C, LDC, D, LDD, AK, LDAK, BK, LDBK, CK, LDCK,
      $                   DK, LDDK, X, LDX, Z, LDZ, RCOND, TOL, IWORK,
      $                   DWORK, LDWORK, BWORK, INFO )
-C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
 C
 C     PURPOSE
 C
@@ -18,29 +16,29 @@ C     for the discrete-time system
 C
 C                   | A  | B1  B2  |   | A | B |
 C               P = |----|---------| = |---|---|
-C                   | C1 | D11 D12 |   | C | D | 
+C                   | C1 | D11 D12 |   | C | D |
 C                   | C2 | D21 D22 |
 C
 C     and for a given value of gamma, where B2 has as column size the
 C     number of control inputs (NCON) and C2 has as row size the number
 C     of measurements (NMEAS) being provided to the controller.
 C
-C     It is assumed that 
+C     It is assumed that
 C
 C     (A1) (A,B2) is stabilizable and (C2,A) is detectable,
 C
 C     (A2) D12 is full column rank and D21 is full row rank,
 C
-C               j*Theta 
-C     (A3) | A-e       *I  B2  | has full column rank for all 
+C               j*Theta
+C     (A3) | A-e       *I  B2  | has full column rank for all
 C          |    C1         D12 |
 C
 C          0 <= Theta < 2*Pi ,
 C
 C               j*Theta
 C     (A4) | A-e       *I  B1  |  has full row rank for all
-C          |    C2         D21 |  
-C          
+C          |    C2         D21 |
+C
 C          0 <= Theta < 2*Pi .
 C
 C     ARGUMENTS
@@ -93,7 +91,7 @@ C
 C     D       (input) DOUBLE PRECISION array, dimension (LDD,M)
 C             The leading NP-by-M part of this array must contain the
 C             system input/output matrix D.
-C           
+C
 C     LDD     INTEGER
 C             The leading dimension of the array D.  LDD >= max(1,NP).
 C
@@ -140,29 +138,29 @@ C             Z, solution of the Z-Riccati equation.
 C
 C     LDZ     INTEGER
 C             The leading dimension of the array Z.  LDZ >= max(1,N).
-C  
+C
 C     RCOND   (output) DOUBLE PRECISION array, dimension (8)
 C             RCOND contains estimates of the reciprocal condition
-C             numbers of the matrices which are to be inverted and 
+C             numbers of the matrices which are to be inverted and
 C             estimates of the reciprocal condition numbers of the
 C             Riccati equations which have to be solved during the
 C             computation of the controller. (See the description of
 C             the algorithm in [2].)
-C             RCOND(1) contains the reciprocal condition number of the 
+C             RCOND(1) contains the reciprocal condition number of the
 C                      matrix R3;
-C             RCOND(2) contains the reciprocal condition number of the 
+C             RCOND(2) contains the reciprocal condition number of the
 C                      matrix R1 - R2'*inv(R3)*R2;
-C             RCOND(3) contains the reciprocal condition number of the 
+C             RCOND(3) contains the reciprocal condition number of the
 C                      matrix V21;
-C             RCOND(4) contains the reciprocal condition number of the 
+C             RCOND(4) contains the reciprocal condition number of the
 C                      matrix St3;
-C             RCOND(5) contains the reciprocal condition number of the 
+C             RCOND(5) contains the reciprocal condition number of the
 C                      matrix V12;
-C             RCOND(6) contains the reciprocal condition number of the 
+C             RCOND(6) contains the reciprocal condition number of the
 C                      matrix Im2 + DKHAT*D22
-C             RCOND(7) contains the reciprocal condition number of the 
+C             RCOND(7) contains the reciprocal condition number of the
 C                      X-Riccati equation;
-C             RCOND(8) contains the reciprocal condition number of the 
+C             RCOND(8) contains the reciprocal condition number of the
 C                      Z-Riccati equation.
 C
 C     Tolerances
@@ -175,7 +173,7 @@ C             machine precision.
 C
 C     Workspace
 C
-C     IWORK   INTEGER array, dimension max(2*max(M2,N),M,M2+NP2,N*N)
+C     IWORK   INTEGER array, dimension (max(2*max(M2,N),M,M2+NP2,N*N))
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDWORK)
 C             On exit, if INFO = 0, DWORK(1) contains the optimal
@@ -186,14 +184,14 @@ C             The dimension of the array DWORK.
 C             LDWORK >= max(LW1,LW2,LW3,LW4), where
 C             LW1 = (N+NP1+1)*(N+M2) + max(3*(N+M2)+N+NP1,5*(N+M2));
 C             LW2 = (N+NP2)*(N+M1+1) + max(3*(N+NP2)+N+M1,5*(N+NP2));
-C             LW3 = 13*N*N + 2*M*M + N*(8*M+NP2) + M1*(M2+NP2) + 6*N + 
+C             LW3 = 13*N*N + 2*M*M + N*(8*M+NP2) + M1*(M2+NP2) + 6*N +
 C                   max(14*N+23,16*N,2*N+M,3*M);
 C             LW4 = 13*N*N + M*M + (8*N+M+M2+2*NP2)*(M2+NP2) + 6*N +
 C                   N*(M+NP2) + max(14*N+23,16*N,2*N+M2+NP2,3*(M2+NP2));
 C             For good performance, LDWORK must generally be larger.
 C             Denoting Q = max(M1,M2,NP1,NP2), an upper bound is
 C             max((N+Q)*(N+Q+6),13*N*N + M*M + 2*Q*Q + N*(M+Q) +
-C                 max(M*(M+7*N),2*Q*(8*N+M+2*Q)) + 6*N + 
+C                 max(M*(M+7*N),2*Q*(8*N+M+2*Q)) + 6*N +
 C                 max(14*N+23,16*N,2*N+max(M,2*Q),3*max(M,2*Q)).
 C
 C     BWORK   LOGICAL array, dimension (2*N)
@@ -232,14 +230,14 @@ C     METHOD
 C
 C     The routine implements the method presented in [1].
 C
-C     REFERENCES 
+C     REFERENCES
 C
 C     [1] Green, M. and Limebeer, D.J.N.
 C         Linear Robust Control.
 C         Prentice-Hall, Englewood Cliffs, NJ, 1995.
 C
 C     [2] Petkov, P.Hr., Gu, D.W., and Konstantinov, M.M.
-C         Fortran 77 routines for Hinf and H2 design of linear 
+C         Fortran 77 routines for Hinf and H2 design of linear
 C         discrete-time control systems.
 C         Report 99-8, Department of Engineering, Leicester University,
 C         April 1999.
@@ -247,11 +245,11 @@ C
 C     NUMERICAL ASPECTS
 C
 C     With approaching the minimum value of gamma some of the matrices
-C     which are to be inverted tend to become ill-conditioned and 
+C     which are to be inverted tend to become ill-conditioned and
 C     the X- or Z-Riccati equation may also become ill-conditioned
 C     which may deteriorate the accuracy of the result. (The
-C     corresponding reciprocal condition numbers are given in 
-C     the output array RCOND.) 
+C     corresponding reciprocal condition numbers are given in
+C     the output array RCOND.)
 C
 C     CONTRIBUTORS
 C
@@ -306,7 +304,7 @@ C     ..
 C     .. Intrinsic Functions ..
       INTRINSIC          DBLE, INT, MAX
 C     ..
-C     .. Executable Statements ..      
+C     .. Executable Statements ..
 C
 C     Decode and Test input parameters.
 C
@@ -331,7 +329,7 @@ C
       ELSE IF( LDA.LT.MAX( 1, N ) ) THEN
          INFO = -8
       ELSE IF( LDB.LT.MAX( 1, N ) ) THEN
-         INFO = -10  
+         INFO = -10
       ELSE IF( LDC.LT.MAX( 1, NP ) ) THEN
          INFO = -12
       ELSE IF( LDD.LT.MAX( 1, NP ) ) THEN
@@ -347,24 +345,24 @@ C
       ELSE IF( LDX.LT.MAX( 1, N ) ) THEN
          INFO = -24
       ELSE IF( LDZ.LT.MAX( 1, N ) ) THEN
-         INFO = -26 
+         INFO = -26
       ELSE
 C
 C        Compute workspace.
 C
-         IWB = ( N + NP1 + 1 )*( N + M2 ) + 
+         IWB = ( N + NP1 + 1 )*( N + M2 ) +
      $         MAX( 3*( N + M2 ) + N + NP1, 5*( N + M2 ) )
-         IWC = ( N + NP2 )*( N + M1 + 1 ) +  
+         IWC = ( N + NP2 )*( N + M1 + 1 ) +
      $         MAX( 3*( N + NP2 ) + N + M1, 5*( N + NP2 ) )
-         IWD = 13*N*N + 2*M*M + N*( 8*M + NP2 ) + M1*( M2 + NP2 ) + 
+         IWD = 13*N*N + 2*M*M + N*( 8*M + NP2 ) + M1*( M2 + NP2 ) +
      $         6*N + MAX( 14*N + 23, 16*N, 2*N + M, 3*M )
          IWG = 13*N*N + M*M + ( 8*N + M + M2 + 2*NP2 )*( M2 + NP2 ) +
-     $         6*N + N*( M + NP2 ) + 
+     $         6*N + N*( M + NP2 ) +
      $         MAX( 14*N + 23, 16*N, 2*N + M2 + NP2, 3*( M2 + NP2 ) )
          MINWRK = MAX( IWB, IWC, IWD, IWG )
          IF( LDWORK.LT.MINWRK )
      $      INFO = -31
-      END IF       
+      END IF
       IF( INFO.NE.0 ) THEN
          CALL XERBLA( 'SB10DD', -INFO )
          RETURN
@@ -434,15 +432,15 @@ C                      jTheta
 C     Determine if |A-e      I   B1 | has full row rank at
 C                  |     C2      D21|
 C     Theta = Pi/2 .
-C     Workspace: need   (N+NP2)*(N+M1+1) + 
+C     Workspace: need   (N+NP2)*(N+M1+1) +
 C                       MAX(3*(N+NP2)+N+M1,5*(N+NP2));
 C                prefer larger.
 C
       CALL DLACPY( 'Full', N, N, A, LDA, DWORK, N+NP2 )
       CALL DLACPY( 'Full', NP2, N, C( NP1+1, 1), LDC, DWORK( N+1 ),
-     $             N+NP2 )     
+     $             N+NP2 )
       CALL DLACPY( 'Full', N, M1, B, LDB, DWORK( (N+NP2)*N+1 ),
-     $             N+NP2 )      
+     $             N+NP2 )
       CALL DLACPY( 'Full', NP2, M1, D( NP1+1, 1 ), LDD,
      $             DWORK( (N+NP2)*N+N+1 ), N+NP2 )
       CALL DGESVD( 'N', 'N', N+NP2, N+M1, DWORK, N+NP2, DWORK( IWS ),
@@ -508,14 +506,14 @@ C
       IWB  = IWV + M*M
       IWC  = IWB + N*M1
       IWD  = IWC + ( M2 + NP2 )*N
-      IWQ  = IWD + ( M2 + NP2 )*M1 
+      IWQ  = IWD + ( M2 + NP2 )*M1
       IWL  = IWQ + N*N
       IWR  = IWL + N*M
       IWI  = IWR + 2*N
       IWH  = IWI + 2*N
       IWS  = IWH + 2*N
       IWT  = IWS + ( 2*N + M )*( 2*N + M )
-      IWU  = IWT + ( 2*N + M )*2*N 
+      IWU  = IWT + ( 2*N + M )*2*N
       IWRK = IWU + 4*N*N
       IR2  = IWV + M1
       IR3  = IR2 + M*M1
@@ -531,16 +529,16 @@ C
 C
 C     Compute C1'*C1 .
 C
-      CALL DSYRK( 'Lower', 'Transpose', N, NP1, ONE, C, LDC, ZERO, 
+      CALL DSYRK( 'Lower', 'Transpose', N, NP1, ONE, C, LDC, ZERO,
      $            DWORK( IWQ ), N )
 C
 C     Compute C1'*|D11 D12| .
 C
-      CALL DGEMM( 'Transpose', 'NoTranspose', N, M, NP1, ONE, C, LDC, 
+      CALL DGEMM( 'Transpose', 'NoTranspose', N, M, NP1, ONE, C, LDC,
      $            D, LDD, ZERO, DWORK( IWL ), N )
 C
 C     Solution of the X-Riccati equation.
-C     Workspace: need   13*N*N + 2*M*M + N*(8*M+NP2) + M1*(M2+NP2) + 
+C     Workspace: need   13*N*N + 2*M*M + N*(8*M+NP2) + M1*(M2+NP2) +
 C                       6*N + max(14*N+23,16*N,2*N+M,3*M);
 C                prefer larger.
 C
@@ -564,8 +562,8 @@ C
       IWS  = IWR
       IWH  = IWS + M*M
       IWT  = IWH + N*M
-      IWU  = IWT + N*N 
-      IWG  = IWU + N*N 
+      IWU  = IWT + N*N
+      IWG  = IWU + N*N
       IWRK = IWG + N*N
       CALL DLACPY( 'Lower', M, M, DWORK, M, DWORK( IWS ), M )
       CALL DSYTRF( 'Lower', M, DWORK( IWS ), M, IWORK, DWORK( IWRK ),
@@ -577,7 +575,7 @@ C
       LWAMAX = MAX( INT( DWORK( IWRK ) ) + IWRK - 1, LWAMAX )
 C
       CALL MA02AD( 'Full', N, M, B, LDB, DWORK( IWH ), M )
-      CALL DSYTRS( 'Lower', M, N, DWORK( IWS ), M, IWORK, DWORK( IWH ), 
+      CALL DSYTRS( 'Lower', M, N, DWORK( IWS ), M, IWORK, DWORK( IWH ),
      $             M, INFO2 )
       CALL MB01RX( 'Left', 'Lower', 'NoTranspose', N, M, ZERO, ONE,
      $             DWORK( IWG ), N, B, LDB, DWORK( IWH ), M, INFO2 )
@@ -615,7 +613,7 @@ C
       IF( RCOND( 1 ).LT.TOLL ) THEN
          INFO = 5
          RETURN
-      END IF     
+      END IF
 C
       CALL DTRCON( '1', 'Lower', 'NonUnit', M2, DWORK( IR3 ), M,
      $             RCOND( 5 ), DWORK( IWRK ), IWORK, INFO2 )
@@ -625,13 +623,13 @@ C
       IF( RCOND( 5 ).LT.TOLL ) THEN
          INFO = 5
          RETURN
-      END IF     
+      END IF
 C
 C     Compute R2 <- inv(V12')*R2 .
 C
       CALL DTRSM( 'Left', 'Lower', 'NoTranspose', 'NonUnit', M2, M1,
      $            ONE, DWORK( IR3 ), M, DWORK( IR2 ), M )
-C                   
+C
 C     Compute -Nabla = R2'*inv(R3)*R2 - R1 .
 C
       CALL DSYRK( 'Lower', 'Transpose', M1, M2, ONE, DWORK( IR2 ), M,
@@ -654,7 +652,7 @@ C
       IF( RCOND( 2 ).LT.TOLL ) THEN
          INFO = 5
          RETURN
-      END IF     
+      END IF
 C
       CALL DTRCON( '1', 'Lower', 'NonUnit', M1, DWORK, M, RCOND( 3 ),
      $             DWORK( IWRK ), IWORK, INFO2 )
@@ -664,7 +662,7 @@ C
       IF( RCOND( 3 ).LT.TOLL ) THEN
          INFO = 5
          RETURN
-      END IF     
+      END IF
 C
 C     Compute X*A .
 C
@@ -672,11 +670,11 @@ C
      $            A, LDA, ZERO, DWORK( IWQ ), N )
 C
 C     Compute |L1| = |D11'|*C1 + B'*X*A .
-C             |L2| = |D12'| 
-C 
+C             |L2| = |D12'|
+C
       CALL MA02AD( 'Full', N, M, DWORK( IWL ), N, DWORK( IWRK ), M )
       CALL DLACPY( 'Full', M, N, DWORK( IWRK ), M, DWORK( IWL ), M )
-      CALL DGEMM( 'Transpose', 'NoTranspose', M, N, N, ONE, B, LDB, 
+      CALL DGEMM( 'Transpose', 'NoTranspose', M, N, N, ONE, B, LDB,
      $            DWORK( IWQ ), N, ONE, DWORK( IWL ), M )
 C
 C     Compute L2 <- inv(V12')*L2 .
@@ -687,7 +685,7 @@ C
 C     Compute L_Nabla = L1 - R2'*inv(R3)*L2 .
 C
       CALL DGEMM( 'Transpose', 'NoTranspose', M1, N, M2, -ONE,
-     $            DWORK( IR2 ), M, DWORK( IWL+M1 ), M, ONE, 
+     $            DWORK( IR2 ), M, DWORK( IWL+M1 ), M, ONE,
      $            DWORK( IWL ), M )
 C
 C     Compute L_Nabla <- inv(V21t')*L_Nabla .
@@ -714,22 +712,22 @@ C
 C     Compute |Dt11| = |R2 |*inv(V21t) .
 C             |Dt21|   |D21|
 C
-      CALL DLACPY( 'Full', M2, M1, DWORK( IR2 ), M, DWORK( IWD ), 
+      CALL DLACPY( 'Full', M2, M1, DWORK( IR2 ), M, DWORK( IWD ),
      $             M2+NP2 )
       CALL DLACPY( 'Full', NP2, M1, D( NP1+1, 1 ), LDD, DWORK( IWD+M2 ),
-     $             M2+NP2 )     
+     $             M2+NP2 )
       CALL DTRSM( 'Right', 'Lower', 'Transpose', 'NonUnit', M2+NP2,
      $            M1, ONE, DWORK, M, DWORK( IWD ), M2+NP2 )
 C
 C     Compute Ct = |Ct1| = |L2| + |Dt11|*inv(V21t')*L_Nabla .
 C                  |Ct2| = |C2| + |Dt21|
 C
-      CALL DLACPY( 'Full', M2, N, DWORK( IWL+M1 ), M, DWORK( IWC ), 
+      CALL DLACPY( 'Full', M2, N, DWORK( IWL+M1 ), M, DWORK( IWC ),
      $             M2+NP2 )
       CALL DLACPY( 'Full', NP2, N, C( NP1+1, 1 ), LDC, DWORK( IWC+M2 ),
-     $             M2+NP2 )     
+     $             M2+NP2 )
       CALL DGEMM( 'NoTranspose', 'NoTranspose', M2+NP2, N, M1, ONE,
-     $            DWORK( IWD ), M2+NP2, DWORK( IWL ), M, ONE, 
+     $            DWORK( IWD ), M2+NP2, DWORK( IWL ), M, ONE,
      $            DWORK( IWC ), M2+NP2 )
 C
 C     Scale |Dt11| .
@@ -739,7 +737,7 @@ C
 C
 C     Workspace usage.
 C
-      IWW  = IWD + ( M2 + NP2 )*M1  
+      IWW  = IWD + ( M2 + NP2 )*M1
       IWQ  = IWW + ( M2 + NP2 )*( M2 + NP2 )
       IWL  = IWQ + N*N
       IWR  = IWL + N*( M2 + NP2 )
@@ -747,7 +745,7 @@ C
       IWH  = IWI + 2*N
       IWS  = IWH + 2*N
       IWT  = IWS + ( 2*N + M2 + NP2 )*( 2*N + M2 + NP2 )
-      IWU  = IWT + ( 2*N + M2 + NP2 )*2*N 
+      IWU  = IWT + ( 2*N + M2 + NP2 )*2*N
       IWG  = IWU + 4*N*N
       IWRK = IWG + ( M2 + NP2 )*N
       IS2  = IWW + ( M2 + NP2 )*M2
@@ -777,20 +775,20 @@ C     Transpose At in situ (in AK) .
 C
       DO 30 J = 2, N
          CALL DSWAP( J-1, AK( J, 1 ), LDAK, AK( 1, J ), 1 )
-   30 CONTINUE 
+   30 CONTINUE
 C
 C     Transpose Ct .
 C
-      CALL MA02AD( 'Full', M2+NP2, N, DWORK( IWC ), M2+NP2, 
+      CALL MA02AD( 'Full', M2+NP2, N, DWORK( IWC ), M2+NP2,
      $             DWORK( IWG ), N )
 C
 C     Solution of the Z-Riccati equation.
 C     Workspace: need   13*N*N + M*M + (8*N+M+M2+2*NP2)*(M2+NP2) +
-C                       N*(M+NP2) + 6*N + 
+C                       N*(M+NP2) + 6*N +
 C                       max(14*N+23,16*N,2*N+M2+NP2,3*(M2+NP2));
 C                prefer larger.
 C
-      CALL SB02OD( 'D', 'B', 'N', 'U', 'N', 'S', N, M2+NP2, NP, AK, 
+      CALL SB02OD( 'D', 'B', 'N', 'U', 'N', 'S', N, M2+NP2, NP, AK,
      $             LDAK, DWORK( IWG ), N, DWORK( IWQ ), N, DWORK( IWW ),
      $             M2+NP2, DWORK( IWL ), N, RCOND2, Z, LDZ, DWORK( IWR),
      $             DWORK( IWI ), DWORK( IWH ), DWORK( IWS ), 2*N+M2+NP2,
@@ -811,8 +809,8 @@ C
       IWS  = IWR
       IWH  = IWS + ( M2 + NP2 )*( M2 + NP2 )
       IWT  = IWH + N*( M2 + NP2 )
-      IWU  = IWT + N*N 
-      IWG  = IWU + N*N 
+      IWU  = IWT + N*N
+      IWG  = IWU + N*N
       IWRK = IWG + N*N
       CALL DLACPY( 'Upper', M2+NP2, M2+NP2, DWORK( IWW ), M2+NP2,
      $             DWORK( IWS ), M2+NP2 )
@@ -824,7 +822,7 @@ C
       END IF
       LWAMAX = MAX( INT( DWORK( IWRK ) ) + IWRK - 1, LWAMAX )
 C
-      CALL DLACPY( 'Full', M2+NP2, N, DWORK( IWC ), M2+NP2, 
+      CALL DLACPY( 'Full', M2+NP2, N, DWORK( IWC ), M2+NP2,
      $             DWORK( IWH ), M2+NP2 )
       CALL DSYTRS( 'Upper', M2+NP2, N, DWORK( IWS ), M2+NP2, IWORK,
      $             DWORK( IWH ), M2+NP2, INFO2 )
@@ -847,12 +845,12 @@ C             |St1   St2| = S0 + |Ct1|*Z*|Ct1' Ct2'| .
 C             |St2'  St3|        |Ct2|
 C
       CALL MB01RU( 'Upper', 'NoTranspose', M2+NP2, N, ONE, ONE,
-     $             DWORK( IWW ), M2+NP2, DWORK( IWC ), M2+NP2, Z, LDZ, 
+     $             DWORK( IWW ), M2+NP2, DWORK( IWC ), M2+NP2, Z, LDZ,
      $             DWORK( IWRK ), (M2+NP2)*N, INFO2 )
 C
 C     Compute the Cholesky factorization of St3, St3 = U12'*U12 .
 C
-      ANORM = DLANSY( '1', 'Upper', NP2, DWORK( IS3 ), M2+NP2, 
+      ANORM = DLANSY( '1', 'Upper', NP2, DWORK( IS3 ), M2+NP2,
      $                DWORK( IWRK ) )
       CALL DPOTRF( 'Upper', NP2, DWORK( IS3 ), M2+NP2, INFO2 )
       IF( INFO2.GT.0 ) THEN
@@ -870,25 +868,25 @@ C
       END IF
 C
 C     Compute St2 <- St2*inv(U12) .
-C 
+C
       CALL DTRSM( 'Right', 'Upper', 'NoTranspose', 'NonUnit', M2, NP2,
      $            ONE, DWORK( IS3 ), M2+NP2, DWORK( IS2 ), M2+NP2 )
 C
 C     Check the negative definiteness of St1 - St2*inv(St3)*St2' .
 C
-      CALL DSYRK( 'Upper', 'NoTranspose', M2, NP2, ONE, DWORK( IS2 ), 
+      CALL DSYRK( 'Upper', 'NoTranspose', M2, NP2, ONE, DWORK( IS2 ),
      $            M2+NP2, -ONE, DWORK( IWW ), M2+NP2 )
       CALL DPOTRF( 'Upper', M2, DWORK( IWW ), M2+NP2, INFO2 )
       IF( INFO2.GT.0 ) THEN
          INFO = 5
          RETURN
-      END IF     
+      END IF
 C
 C     Restore At in situ .
 C
       DO 40 J = 2, N
          CALL DSWAP( J-1, AK( J, 1 ), LDAK, AK( 1, J ), 1 )
-   40 CONTINUE 
+   40 CONTINUE
 C
 C     Compute At*Z .
 C
@@ -909,15 +907,15 @@ C
 C
 C     Compute DKHAT = -inv(V12)*St2 in DK .
 C
-      CALL DLACPY( 'Full', M2, NP2, DWORK( IS2 ), M2+NP2, DK, LDDK ) 
+      CALL DLACPY( 'Full', M2, NP2, DWORK( IS2 ), M2+NP2, DK, LDDK )
       CALL DTRSM( 'Left', 'Lower', 'Transpose', 'NonUnit', M2, NP2,
      $            -ONE, DWORK( IR3 ), M, DK, LDDK )
 C
 C     Compute CKHAT = -inv(V12)*(Ct1 - St2*inv(St3)*Ct2) in CK .
 C
-      CALL DLACPY( 'Full', M2, N, DWORK( IWC ), M2+NP2, CK, LDCK ) 
+      CALL DLACPY( 'Full', M2, N, DWORK( IWC ), M2+NP2, CK, LDCK )
       CALL DGEMM( 'NoTranspose', 'NoTranspose', M2, N, NP2, -ONE,
-     $            DWORK( IS2 ), M2+NP2, DWORK( IWC+M2 ), M2+NP2, ONE, 
+     $            DWORK( IS2 ), M2+NP2, DWORK( IWC+M2 ), M2+NP2, ONE,
      $            CK, LDCK )
       CALL DTRSM( 'Left', 'Lower', 'Transpose', 'NonUnit', M2, N, -ONE,
      $            DWORK( IR3 ), M, CK, LDCK )
@@ -933,12 +931,12 @@ C     Compute AKHAT in AK .
 C
       CALL DGEMM( 'NoTranspose', 'NoTranspose', N, N, M2, ONE,
      $            B( 1, M1+1 ), LDB, CK, LDCK, ONE, AK, LDAK )
-      CALL DGEMM( 'NoTranspose', 'NoTranspose', N, N, NP2, -ONE, BK, 
+      CALL DGEMM( 'NoTranspose', 'NoTranspose', N, N, NP2, -ONE, BK,
      $            LDBK, DWORK( IWC+M2 ), M2+NP2, ONE, AK, LDAK )
 C
 C     Compute BKHAT in BK .
 C
-      CALL DGEMM( 'NoTranspose', 'NoTranspose', N, NP2, M2, ONE, 
+      CALL DGEMM( 'NoTranspose', 'NoTranspose', N, NP2, M2, ONE,
      $            B( 1, M1+1 ), LDB, DK, LDDK, ONE, BK, LDBK )
 C
 C     Compute Im2 + DKHAT*D22 .
@@ -965,7 +963,7 @@ C
 C
 C     Compute CK .
 C
-      CALL DGETRS( 'NoTranspose', M2, N, DWORK, M2, IWORK, CK, LDCK, 
+      CALL DGETRS( 'NoTranspose', M2, N, DWORK, M2, IWORK, CK, LDCK,
      $             INFO2 )
 C
 C     Compute DK .
@@ -975,13 +973,13 @@ C
 C
 C     Compute AK .
 C
-      CALL DGEMM( 'NoTranspose', 'NoTranspose', N, M2, NP2, ONE, BK, 
+      CALL DGEMM( 'NoTranspose', 'NoTranspose', N, M2, NP2, ONE, BK,
      $            LDBK, D( NP1+1, M1+1 ), LDD, ZERO, DWORK, N )
-      CALL DGEMM( 'NoTranspose', 'NoTranspose', N, N, M2, -ONE, DWORK, 
+      CALL DGEMM( 'NoTranspose', 'NoTranspose', N, N, M2, -ONE, DWORK,
      $            N, CK, LDCK, ONE, AK, LDAK )
 C
 C     Compute BK .
-C 
+C
       CALL DGEMM( 'NoTranspose', 'NoTranspose', N, NP2, M2, -ONE, DWORK,
      $            N, DK, LDDK, ONE, BK, LDBK )
 C

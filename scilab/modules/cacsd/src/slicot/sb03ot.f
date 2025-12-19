@@ -1,8 +1,6 @@
       SUBROUTINE SB03OT( DISCR, LTRANS, N, S, LDS, R, LDR, SCALE, DWORK,
      $                   INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve for X = op(U)'*op(U) either the stable non-negative
@@ -26,7 +24,7 @@ C     is, all the eigenvalues of S must have negative real parts),
 C     and for equation (2) the matrix S must be convergent (that is,
 C     all the eigenvalues of S must lie inside the unit circle).
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Mode Parameters
 C
@@ -79,7 +77,7 @@ C     Error Indicator
 C
 C     INFO    INTEGER
 C             = 0:  successful exit;
-C             < 0:  if INFO = -i, the i-th argument had an illegal 
+C             < 0:  if INFO = -i, the i-th argument had an illegal
 C                   value;
 C             = 1:  if the Lyapunov equation is (nearly) singular
 C                   (warning indicator);
@@ -94,7 +92,7 @@ C                   circle, it is nevertheless only just convergent, in
 C                   the sense that small perturbations in S can make one
 C                   or more of the eigenvalues lie outside the unit
 C                   circle;
-C                   perturbed values were used to solve the equation 
+C                   perturbed values were used to solve the equation
 C                   (but the matrix S is unchanged);
 C             = 2:  if the matrix S is not stable (that is, one or more
 C                   of the eigenvalues of S has a non-negative real
@@ -159,7 +157,7 @@ C     Bochum, May 1992.
 C
 C     REVISIONS
 C
-C     Dec. 1997, April 1998, May 1999.
+C     Dec. 1997, April 1998, May 1999, Feb. 2004, Jan. - Feb. 2022.
 C
 C     KEYWORDS
 C
@@ -178,7 +176,7 @@ C     .. Array Arguments ..
       DOUBLE PRECISION  DWORK(*), R(LDR,*), S(LDS,*)
 C     .. Local Scalars ..
       LOGICAL           CONT, TBYT
-      INTEGER           INFOM, ISGN, J, J1, J2, J3, K, K1, K2, K3, 
+      INTEGER           INFOM, ISGN, J, J1, J2, J3, K, K1, K2, K3,
      $                  KOUNT, KSIZE
       DOUBLE PRECISION  ABSSKK, ALPHA, BIGNUM, D1, D2, DR, EPS, SCALOC,
      $                  SMIN, SMLNUM, SUM, T1, T2, T3, T4, TAU1, TAU2,
@@ -208,7 +206,7 @@ C
          INFO = -7
       END IF
 C
-      IF ( INFO.NE.0 ) THEN      
+      IF ( INFO.NE.0 ) THEN
 C
 C        Error return.
 C
@@ -304,7 +302,7 @@ C              If we are not at the end of S then set up and solve
 C              equation (6.2) or (10.20).
 C
 C              Note that  SB03OY  returns  ( u11*s11*inv( u11 ) ) in  B
-C              and returns scaled alpha in  A.  ksize is the order of 
+C              and returns scaled alpha in  A.  ksize is the order of
 C              the remainder of  S.  k1, k2 and k3  point to the start
 C              of vectors in  DWORK.
 C
@@ -474,7 +472,8 @@ C
 C                 Now update  R1  to give  Rhat.
 C
                   CALL DCOPY( KSIZE, DWORK, 1, DWORK(K2), 1 )
-                  CALL DCOPY( KSIZE, DWORK(K1), 1, DWORK(2), 2 )
+                  CALL DCOPY( KSIZE, DWORK(K1), 1, DWORK(K3), 1 )
+                  CALL DCOPY( KSIZE, DWORK(K3), 1, DWORK(2), 2 )
                   CALL DCOPY( KSIZE, DWORK(K2), 1, DWORK(1), 2 )
                   CALL MB04OD( 'Full', KSIZE, 0, 2, R(K+2,K+2), LDR,
      $                         DWORK, 2, DWORK, 1, DWORK, 1, DWORK(K2),
@@ -503,10 +502,6 @@ C
                END IF
 C
                SCALOC = ONE
-               IF( TEMP.LT.SMIN ) THEN
-                  TEMP  = SMIN
-                  INFOM = 1
-               END IF
                DR = ABS( R(K,K) )
                IF( TEMP.LT.ONE .AND. DR.GT.ONE ) THEN
                   IF( DR.GT.BIGNUM*TEMP )
@@ -691,7 +686,7 @@ C
                   IF ( CONT ) THEN
                      CALL DAXPY( KSIZE, -R(K,K), S(1,K), 1, DWORK, 1 )
                      CALL DAXPY( KSIZE, -R(K,K+1), S(1,K), 1, DWORK(K1),
-     $                           1)
+     $                           1 )
                      CALL DAXPY( KSIZE, -R(K+1,K+1), S(1,K+1), 1,
      $                           DWORK(K1), 1 )
                   ELSE

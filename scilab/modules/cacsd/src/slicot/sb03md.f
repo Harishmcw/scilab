@@ -2,8 +2,6 @@
      $                   LDC, SCALE, SEP, FERR, WR, WI, IWORK, DWORK,
      $                   LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To solve for X either the real continuous-time Lyapunov equation
@@ -104,7 +102,7 @@ C             If JOB = 'S' or JOB = 'B', and INFO = 0 or INFO = N+1, SEP
 C             contains the estimated separation of the matrices op(A)
 C             and -op(A)', if DICO = 'C' or of op(A) and op(A)', if
 C             DICO = 'D'.
-C             If JOB = 'X' or N = 0, SEP is not referenced.
+C             If JOB = 'X', SEP is not referenced.
 C
 C     FERR    (output) DOUBLE PRECISION
 C             If JOB = 'B', and INFO = 0 or INFO = N+1, FERR contains an
@@ -142,6 +140,12 @@ C                               LDWORK >= 2*N*N + 2*N, for DICO = 'D'.
 C                If FACT = 'N', LDWORK >= MAX(2*N*N, 3*N), DICO = 'C';
 C                               LDWORK >= 2*N*N + 2*N, for DICO = 'D'.
 C             For optimum performance LDWORK should be larger.
+C
+C             If LDWORK = -1, then a workspace query is assumed; the
+C             routine only calculates the optimal size of the DWORK
+C             array, returns this value as the first entry of the DWORK
+C             array, and no error message related to LDWORK is issued by
+C             XERBLA.
 C
 C     Error Indicator
 C
@@ -308,6 +312,8 @@ C
 C     REVISIONS
 C
 C     V. Sima, Katholieke Univ. Leuven, Belgium, May 1999.
+C     V. Sima, Research Institute for Informatics, Bucharest, July 2011,
+C     Dec. 2016, May 2020.
 C
 C     KEYWORDS
 C
@@ -328,18 +334,20 @@ C     .. Array Arguments ..
       DOUBLE PRECISION  A( LDA, * ), C( LDC, * ), DWORK( * ),
      $                  U( LDU, * ), WI( * ), WR( * )
 C     .. Local Scalars ..
-      LOGICAL           CONT, NOFACT, NOTA, WANTBH, WANTSP, WANTX
+      LOGICAL           CONT, LQUERY, NOFACT, NOTA, WANTBH, WANTSP,
+     $                  WANTX
       CHARACTER         NOTRA, NTRNST, TRANST, UPLO
       INTEGER           I, IERR, KASE, LWA, MINWRK, NN, NN2, SDIM
       DOUBLE PRECISION  EPS, EST, SCALEF
 C     .. Local Arrays ..
       LOGICAL           BWORK( 1 )
+      INTEGER           ISAVE( 3 )
 C     .. External Functions ..
       LOGICAL           LSAME, SELECT1
       DOUBLE PRECISION  DLAMCH, DLANHS
       EXTERNAL          DLAMCH, DLANHS, LSAME, SELECT1
 C     .. External Subroutines ..
-      EXTERNAL          DCOPY, DGEES, DLACON, MB01RD, SB03MX, SB03MY, 
+      EXTERNAL          DCOPY, DGEES, DLACN2, MB01RD, SB03MX, SB03MY,
      $                  XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC         DBLE, INT, MAX
@@ -353,6 +361,7 @@ C
       WANTBH = LSAME( JOB,   'B' )
       NOFACT = LSAME( FACT,  'N' )
       NOTA   = LSAME( TRANA, 'N' )
+      LQUERY = LDWORK.EQ.-1
       NN  = N*N
       NN2 = 2*NN
 C
@@ -395,8 +404,19 @@ C
                MINWRK = NN2 + 2*N
             END IF
          END IF
-         IF( LDWORK.LT.MAX( 1, MINWRK ) )
-     $      INFO = -19
+         MINWRK = MAX( 1, MINWRK )
+         IF( LQUERY ) THEN
+            IF( NOFACT ) THEN
+               CALL DGEES( 'Vectors', 'Not ordered', SELECT1, N, A, LDA,
+     $                     SDIM, WR, WI, U, LDU, DWORK, -1, BWORK,
+     $                     INFO )
+               LWA = MAX( MINWRK, INT( DWORK( 1 ) ) )
+            ELSE
+               LWA = MINWRK
+            END IF
+         ELSE IF( LDWORK.LT.MINWRK ) THEN
+            INFO = -19
+         END IF
       END IF
 C
       IF ( INFO.NE.0 ) THEN
@@ -405,12 +425,17 @@ C        Error return.
 C
          CALL XERBLA( 'SB03MD', -INFO )
          RETURN
+      ELSE IF( LQUERY ) THEN
+         DWORK(1) = LWA
+         RETURN
       END IF
 C
 C     Quick return if possible.
 C
       IF( N.EQ.0 ) THEN
          SCALE = ONE
+         IF( .NOT.WANTX )
+     $      SEP   = ZERO
          IF( WANTBH )
      $      FERR  = ZERO
          DWORK(1) = ONE
@@ -450,7 +475,7 @@ C
 C
          DO 10 I = 2, N
             CALL DCOPY( I-1, C(1,I), 1, C(I,1), LDC )
-   10    CONTINUE    
+   10    CONTINUE
 C
          LWA = MAX( LWA, NN )
 C
@@ -459,7 +484,7 @@ C        Workspace for DICO = 'D':  2*N.
 C
          IF ( CONT ) THEN
             CALL SB03MY( TRANA, N, A, LDA, C, LDC, SCALE, INFO )
-         ELSE                   
+         ELSE
             CALL SB03MX( TRANA, N, A, LDA, C, LDC, SCALE, DWORK, INFO )
          END IF
          IF( INFO.GT.0 )
@@ -473,7 +498,7 @@ C
 C
          DO 20 I = 2, N
             CALL DCOPY( I-1, C(1,I), 1, C(I,1), LDC )
-   20    CONTINUE    
+   20    CONTINUE
 C
       END IF
 C
@@ -493,13 +518,13 @@ C
          KASE = 0
 C        REPEAT
    30    CONTINUE
-         CALL DLACON( NN, DWORK(NN+1), DWORK, IWORK, EST, KASE )
+         CALL DLACN2( NN, DWORK(NN+1), DWORK, IWORK, EST, KASE, ISAVE )
          IF( KASE.NE.0 ) THEN
             IF( KASE.EQ.1 ) THEN
                IF( CONT ) THEN
                   CALL SB03MY( TRANA, N, A, LDA, DWORK, N, SCALEF,
      $                         IERR )
-               ELSE                   
+               ELSE
                   CALL SB03MX( TRANA, N, A, LDA, DWORK, N, SCALEF,
      $                         DWORK(NN2+1), IERR )
                END IF
@@ -507,7 +532,7 @@ C        REPEAT
                IF( CONT ) THEN
                   CALL SB03MY( NOTRA, N, A, LDA, DWORK, N, SCALEF,
      $                         IERR )
-               ELSE                   
+               ELSE
                   CALL SB03MX( NOTRA, N, A, LDA, DWORK, N, SCALEF,
      $                         DWORK(NN2+1), IERR )
                END IF
@@ -532,7 +557,7 @@ C
                FERR = EPS*DLANHS( 'Frobenius', N, A, LDA, DWORK )**2/SEP
             END IF
          END IF
-      END IF 
+      END IF
 C
       DWORK( 1 ) = DBLE( MAX( LWA, MINWRK ) )
       RETURN

@@ -1,8 +1,6 @@
       SUBROUTINE MB04ID( N, M, P, L, A, LDA, B, LDB, TAU, DWORK, LDWORK,
      $                   INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To compute a QR factorization of an n-by-m matrix A (A = Q * R),
@@ -21,7 +19,7 @@ C
 C     and optionally apply the transformations to an n-by-l matrix B
 C     (from the left). The problem structure is exploited. This
 C     computation is useful, for instance, in combined measurement and
-C     time update of one iteration of the time-invariant Kalman filter 
+C     time update of one iteration of the time-invariant Kalman filter
 C     (square root information filter).
 C
 C     ARGUMENTS
@@ -44,7 +42,7 @@ C     A       (input/output) DOUBLE PRECISION array, dimension (LDA,M)
 C             On entry, the leading N-by-M part of this array must
 C             contain the matrix A. The elements corresponding to the
 C             zero P-by-MIN(P,M) lower trapezoidal/triangular part
-C             (if P > 0) are not referenced. 
+C             (if P > 0) are not referenced.
 C             On exit, the elements on and above the diagonal of this
 C             array contain the MIN(N,M)-by-M upper trapezoidal matrix
 C             R (R is upper triangular, if N >= M) of the QR
@@ -58,7 +56,7 @@ C             The leading dimension of array A.  LDA >= MAX(1,N).
 C
 C     B       (input/output) DOUBLE PRECISION array, dimension (LDB,L)
 C             On entry, the leading N-by-L part of this array must
-C             contain the matrix B.  
+C             contain the matrix B.
 C             On exit, the leading N-by-L part of this array contains
 C             the updated matrix B.
 C             If L = 0, this array is not referenced.
@@ -81,6 +79,12 @@ C     LDWORK  The length of the array DWORK.
 C             LDWORK >= MAX(1,M-1,M-P,L).
 C             For optimum performance LDWORK should be larger.
 C
+C             If LDWORK = -1, then a workspace query is assumed;
+C             the routine only calculates the optimal size of the
+C             DWORK array, returns this value as the first entry of
+C             the DWORK array, and no error message related to LDWORK
+C             is issued by XERBLA.
+C
 C     Error Indicator
 C
 C     INFO    INTEGER
@@ -94,14 +98,14 @@ C     The routine uses min(N,M) Householder transformations exploiting
 C     the zero pattern of the matrix.  A Householder matrix has the form
 C
 C                                     ( 1 ),
-C        H  = I - tau *u *u',    u  = ( v ) 
-C         i          i  i  i      i   (  i)  
-C                                     
+C        H  = I - tau *u *u',    u  = ( v )
+C         i          i  i  i      i   (  i)
+C
 C     where v  is an (N-P+I-2)-vector.  The components of v  are stored
 C            i                                             i
-C     in the i-th column of A, beginning from the location i+1, and 
+C     in the i-th column of A, beginning from the location i+1, and
 C     tau  is stored in TAU(i).
-C        i                                                              
+C        i
 C
 C     NUMERICAL ASPECTS
 C
@@ -113,7 +117,8 @@ C     V. Sima, Katholieke Univ. Leuven, Belgium, Feb. 1997.
 C
 C     REVISIONS
 C
-C     -
+C     V. Sima, Research Institute for Informatics, Bucharest, Jan. 2009,
+C     Apr. 2009, Apr. 2011.
 C
 C     KEYWORDS
 C
@@ -129,17 +134,19 @@ C     .. Scalar Arguments ..
 C     .. Array Arguments ..
       DOUBLE PRECISION  A(LDA,*), B(LDB,*), DWORK(*), TAU(*)
 C     .. Local Scalars ..
-      INTEGER           I
-      DOUBLE PRECISION  FIRST, WRKOPT
+      LOGICAL           LQUERY
+      INTEGER           I, WRKOPT
+      DOUBLE PRECISION  FIRST
 C     .. External Subroutines ..
       EXTERNAL          DGEQRF, DLARF, DLARFG, DORMQR, XERBLA
 C     .. Intrinsic Functions ..
-      INTRINSIC         DBLE, MAX, MIN
+      INTRINSIC         INT, MAX, MIN
 C     .. Executable Statements ..
 C
 C     Test the input scalar arguments.
 C
       INFO = 0
+      LQUERY = LDWORK.EQ.-1
       IF( N.LT.0 ) THEN
          INFO = -1
       ELSE IF( M.LT.0 ) THEN
@@ -150,18 +157,33 @@ C
          INFO = -4
       ELSE IF( LDA.LT.MAX( 1, N ) ) THEN
          INFO = -6
-      ELSE IF( ( L.EQ.0 .AND. LDB.LT.1 ) .OR.
-     $         ( L.GT.0 .AND. LDB.LT.MAX( 1, N ) ) ) THEN
+      ELSE IF( LDB.LT.1 .OR. ( L.GT.0 .AND. LDB.LT.N ) ) THEN
          INFO = -8
-      ELSE IF( LDWORK.LT.MAX( 1, M - 1, M - P, L ) ) THEN
-         INFO = -11
+      ELSE
+         I = MAX( 1, M - 1, M - P, L )
+         IF( LQUERY ) THEN
+            IF( M.GT.P ) THEN
+               CALL DGEQRF( N-P, M-P, A, LDA, TAU, DWORK, -1, INFO )
+               WRKOPT = MAX( I, INT( DWORK( 1 ) ) )
+               IF ( L.GT.0 ) THEN
+                  CALL DORMQR( 'Left', 'Transpose', N-P, L, MIN(N,M)-P,
+     $                         A, LDA, TAU, B, LDB, DWORK, -1, INFO )
+                  WRKOPT = MAX( WRKOPT, INT( DWORK( 1 ) ) )
+               END IF
+            END IF
+         ELSE IF( LDWORK.LT.I ) THEN
+            INFO = -11
+         END IF
       END IF
 C
-      IF ( INFO.NE.0 ) THEN
+      IF( INFO.NE.0 ) THEN
 C
 C        Error return.
 C
          CALL XERBLA( 'MB04ID', -INFO )
+         RETURN
+      ELSE IF( LQUERY ) THEN
+         DWORK(1) = WRKOPT
          RETURN
       END IF
 C
@@ -172,60 +194,60 @@ C
          RETURN
       ELSE IF( N.LE.P+1 ) THEN
          DO 5 I = 1, MIN( N, M )
-            TAU(I) = ZERO  
-    5    CONTINUE   
+            TAU(I) = ZERO
+    5    CONTINUE
          DWORK(1) = ONE
          RETURN
       END IF
 C
-C     Annihilate the subdiagonal elements of A and apply the 
+C     Annihilate the subdiagonal elements of A and apply the
 C     transformations to B, if L > 0.
 C     Workspace: need MAX(M-1,L).
-C     
+C
 C     (Note: Comments in the code beginning "Workspace:" describe the
 C     minimal amount of real workspace needed at that point in the
 C     code, as well as the preferred amount for good performance.
 C     NB refers to the optimal block size for the immediately
 C     following subroutine, as returned by ILAENV.)
-C     
+C
       DO 10 I = 1, MIN( P, M )
-C     
+C
 C        Exploit the structure of the I-th column of A.
-C     
+C
          CALL DLARFG( N-P, A(I,I), A(I+1,I), 1, TAU(I) )
          IF( TAU(I).NE.ZERO ) THEN
-C           
+C
             FIRST = A(I,I)
             A(I,I) = ONE
-C           
+C
             IF ( I.LT.M ) CALL DLARF( 'Left', N-P, M-I, A(I,I), 1,
      $                                TAU(I), A(I,I+1), LDA, DWORK )
             IF ( L.GT.0 ) CALL DLARF( 'Left', N-P, L, A(I,I), 1, TAU(I),
      $                                B(I,1), LDB, DWORK )
-C           
+C
             A(I,I) = FIRST
          END IF
    10 CONTINUE
-C     
-      WRKOPT = MAX( ONE, DBLE( M - 1 ), DBLE( L ) )
-C     
+C
+      WRKOPT = MAX( 1, M - 1, L )
+C
 C     Fast QR factorization of the remaining right submatrix, if any.
 C     Workspace: need M-P;  prefer (M-P)*NB.
-C     
+C
       IF( M.GT.P ) THEN
          CALL DGEQRF( N-P, M-P, A(P+1,P+1), LDA, TAU(P+1), DWORK,
      $                LDWORK, INFO )
-         WRKOPT = MAX( WRKOPT, DWORK(1) )
+         WRKOPT = MAX( WRKOPT, INT( DWORK(1) ) )
 C
          IF ( L.GT.0 ) THEN
 C
 C           Apply the transformations to B.
-C           Workspace: need L;  prefer L*NB. 
+C           Workspace: need L;  prefer L*NB.
 C
             CALL DORMQR( 'Left', 'Transpose', N-P, L, MIN(N,M)-P,
      $                   A(P+1,P+1), LDA, TAU(P+1), B(P+1,1), LDB,
      $                   DWORK, LDWORK, INFO )
-            WRKOPT = MAX( WRKOPT, DWORK(1) )
+            WRKOPT = MAX( WRKOPT, INT( DWORK(1) ) )
          END IF
       END IF
 C

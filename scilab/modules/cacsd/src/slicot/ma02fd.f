@@ -1,11 +1,9 @@
       SUBROUTINE MA02FD( X1, X2, C, S, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
 C     To compute the coefficients c and s (c^2 + s^2 = 1) for a modified
-C     hyperbolic plane rotation, such that, 
+C     hyperbolic plane rotation, such that,
 C
 C         y1 := 1/c * x1 - s/c * x2 = sqrt(x1^2 - x2^2),
 C         y2 :=  -s * y1 +  c  * x2 = 0,
@@ -13,7 +11,7 @@ C
 C     given two real numbers x1 and x2, satisfying either x1 = x2 = 0,
 C     or abs(x2) < abs(x1).
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Input/Output Parameters
 C
@@ -30,7 +28,7 @@ C     C       (output) DOUBLE PRECISION
 C             The cosines c of the modified hyperbolic plane rotation.
 C
 C     S       (output) DOUBLE PRECISION
-C             The sines s of the modified hyperbolic plane rotation. 
+C             The sines s of the modified hyperbolic plane rotation.
 C
 C     Error Indicator
 C
@@ -62,7 +60,7 @@ C     .. Intrinsic Functions ..
       INTRINSIC         ABS, SIGN, SQRT
 C     .. Executable Statements ..
 C
-      IF ( ( X1.NE.ZERO .OR. X2.NE.ZERO ) .AND. 
+      IF ( ( X1.NE.ZERO .OR. X2.NE.ZERO ) .AND.
      $     ABS( X2 ).GE.ABS( X1 ) ) THEN
          INFO = 1
       ELSE
@@ -74,7 +72,7 @@ C
             S = X2 / X1
 C
 C           No overflows could appear in the next statement; underflows
-C           are possible if X2 is tiny and X1 is huge, but then 
+C           are possible if X2 is tiny and X1 is huge, but then
 C              abs(C) = ONE - delta,
 C           where delta is much less than machine precision.
 C

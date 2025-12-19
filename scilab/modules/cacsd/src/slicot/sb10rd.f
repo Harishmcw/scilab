@@ -1,10 +1,8 @@
-      SUBROUTINE SB10RD( N, M, NP, NCON, NMEAS, GAMMA, A, LDA, B, LDB, 
-     $                   C, LDC, D, LDD, F, LDF, H, LDH, TU, LDTU, TY, 
+      SUBROUTINE SB10RD( N, M, NP, NCON, NMEAS, GAMMA, A, LDA, B, LDB,
+     $                   C, LDC, D, LDD, F, LDF, H, LDH, TU, LDTU, TY,
      $                   LDTY, X, LDX, Y, LDY, AK, LDAK, BK, LDBK, CK,
      $                   LDCK, DK, LDDK, IWORK, DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C     
 C     PURPOSE
 C
 C     To compute the matrices of an H-infinity (sub)optimal controller
@@ -66,7 +64,7 @@ C
 C     D       (input) DOUBLE PRECISION array, dimension (LDD,M)
 C             The leading NP-by-M part of this array must contain the
 C             system input/output matrix D.
-C           
+C
 C     LDD     INTEGER
 C             The leading dimension of the array D.  LDD >= max(1,NP).
 C
@@ -142,11 +140,11 @@ C
 C     DK      (output) DOUBLE PRECISION array, dimension (LDDK,NMEAS)
 C             The leading NCON-by-NMEAS part of this array contains the
 C             controller input/output matrix DK.
-C           
+C
 C     LDDK    INTEGER
 C             The leading dimension of the array DK.
 C             LDDK >= max(1,NCON).
-C 
+C
 C     Workspace
 C
 C     IWORK   INTEGER array, dimension (LIWORK), where
@@ -158,14 +156,14 @@ C             LDWORK.
 C
 C     LDWORK  INTEGER
 C             The dimension of the array DWORK.
-C             LDWORK >= max(1, M2*NP2 + NP2*NP2 + M2*M2 + 
+C             LDWORK >= max(1, M2*NP2 + NP2*NP2 + M2*M2 +
 C                           max(D1*D1 + max(2*D1, (D1+D2)*NP2),
-C                               D2*D2 + max(2*D2, D2*M2), 3*N, 
-C                               N*(2*NP2 + M2) + 
-C                               max(2*N*M2, M2*NP2 + 
+C                               D2*D2 + max(2*D2, D2*M2), 3*N,
+C                               N*(2*NP2 + M2) +
+C                               max(2*N*M2, M2*NP2 +
 C                                           max(M2*M2+3*M2, NP2*(2*NP2+
 C                                                  M2+max(NP2,N))))))
-C             where D1 = NP1 - M2, D2 = M1 - NP2, 
+C             where D1 = NP1 - M2, D2 = M1 - NP2,
 C                  NP1 = NP - NP2, M1 = M - M2.
 C             For good performance, LDWORK must generally be larger.
 C             Denoting Q = max(M1,M2,NP1,NP2), an upper bound is
@@ -185,7 +183,7 @@ C     METHOD
 C
 C     The routine implements the Glover's and Doyle's formulas [1],[2].
 C
-C     REFERENCES 
+C     REFERENCES
 C
 C     [1] Glover, K. and Doyle, J.C.
 C         State-space formulae for all stabilizing controllers that
@@ -209,13 +207,13 @@ C
 C     REVISIONS
 C
 C     V. Sima, Research Institute for Informatics, Bucharest, May 1999,
-C     Sept. 1999.
+C     Sept. 1999, Oct. 2001.
 C
 C     KEYWORDS
 C
 C     Algebraic Riccati equation, H-infinity optimal control, robust
 C     control.
-C 
+C
 C  *********************************************************************
 C
 C     .. Parameters ..
@@ -237,10 +235,10 @@ C     .. Array Arguments ..
      $                   TY( LDTY, * ), X( LDX, * ), Y( LDY, * )
 C     ..
 C     .. Local Scalars ..
-      INTEGER            I, ID11, ID12, ID21, IJ, INFO2, IW1, IW2, IW3, 
+      INTEGER            I, ID11, ID12, ID21, IJ, INFO2, IW1, IW2, IW3,
      $                   IW4, IWB, IWC, IWRK, J, LWAMAX, M1, M2, MINWRK,
      $                   ND1, ND2, NP1, NP2
-      DOUBLE PRECISION   ANORM, EPS, RCOND 
+      DOUBLE PRECISION   ANORM, EPS, RCOND
 C     ..
 C     .. External Functions ..
       DOUBLE PRECISION   DLAMCH, DLANGE, DLANSY
@@ -254,14 +252,14 @@ C     ..
 C     .. Intrinsic Functions ..
       INTRINSIC          DBLE, INT, MAX
 C     ..
-C     .. Executable Statements ..      
+C     .. Executable Statements ..
 C
 C     Decode and Test input parameters.
 C
       M1  = M - NCON
       M2  = NCON
       NP1 = NP - NMEAS
-      NP2 = NMEAS   
+      NP2 = NMEAS
 C
       INFO = 0
       IF( N.LT.0 ) THEN
@@ -279,7 +277,7 @@ C
       ELSE IF( LDA.LT.MAX( 1, N ) ) THEN
          INFO = -8
       ELSE IF( LDB.LT.MAX( 1, N ) ) THEN
-         INFO = -10  
+         INFO = -10
       ELSE IF( LDC.LT.MAX( 1, NP ) ) THEN
          INFO = -12
       ELSE IF( LDD.LT.MAX( 1, NP ) ) THEN
@@ -287,7 +285,7 @@ C
       ELSE IF( LDF.LT.MAX( 1, M ) ) THEN
          INFO = -16
       ELSE IF( LDH.LT.MAX( 1, N ) ) THEN
-         INFO = -18 
+         INFO = -18
       ELSE IF( LDTU.LT.MAX( 1, M2 ) ) THEN
          INFO = -20
       ELSE IF( LDTY.LT.MAX( 1, NP2 ) ) THEN
@@ -310,16 +308,16 @@ C        Compute workspace.
 C
          ND1 = NP1 - M2
          ND2 = M1 - NP2
-         MINWRK = MAX( 1, M2*NP2 + NP2*NP2 + M2*M2 + 
+         MINWRK = MAX( 1, M2*NP2 + NP2*NP2 + M2*M2 +
      $                 MAX( ND1*ND1 + MAX( 2*ND1, ( ND1 + ND2 )*NP2 ),
-     $                      ND2*ND2 + MAX( 2*ND2, ND2*M2 ), 3*N, 
-     $                      N*( 2*NP2 + M2 ) + 
-     $                         MAX( 2*N*M2, M2*NP2 + 
+     $                      ND2*ND2 + MAX( 2*ND2, ND2*M2 ), 3*N,
+     $                      N*( 2*NP2 + M2 ) +
+     $                         MAX( 2*N*M2, M2*NP2 +
      $                                MAX( M2*M2 + 3*M2, NP2*( 2*NP2 +
      $                                     M2 + MAX( NP2, N ) ) ) ) ) )
          IF( LDWORK.LT.MINWRK )
      $      INFO = -37
-      END IF       
+      END IF
       IF( INFO.NE.0 ) THEN
          CALL XERBLA( 'SB10RD', -INFO )
          RETURN
@@ -341,7 +339,7 @@ C     Workspace usage.
 C
       ID11 = 1
       ID21 = ID11 + M2*NP2
-      ID12 = ID21 + NP2*NP2         
+      ID12 = ID21 + NP2*NP2
       IW1  = ID12 + M2*M2
       IW2  = IW1  + ND1*ND1
       IW3  = IW2  + ND1*NP2
@@ -355,8 +353,8 @@ C
             DWORK( IJ ) = -D( ND1+I, ND2+J )
             IJ = IJ + 1
    10    CONTINUE
-   20 CONTINUE   
-C     
+   20 CONTINUE
+C
 C     Set D21HAT := Inp2 .
 C
       CALL DLASET( 'Upper', NP2, NP2, ZERO, ONE, DWORK( ID21 ), NP2 )
@@ -367,22 +365,23 @@ C
 C
 C     Compute D11HAT, D21HAT, D12HAT .
 C
+      LWAMAX = 0
       IF( ND1.GT.0 ) THEN
          IF( ND2.EQ.0 ) THEN
 C
 C           Compute D21HAT'*D21HAT = Inp2 - D1112'*D1112/gamma^2 .
-C            
+C
             CALL DSYRK( 'U', 'T', NP2, ND1, -ONE/GAMMA**2, D, LDD, ONE,
      $                  DWORK( ID21 ), NP2 )
          ELSE
 C
 C           Compute gdum = gamma^2*Ind1 - D1111*D1111' .
 C
-            CALL DLASET( 'U', ND1, ND1, ZERO, GAMMA**2, DWORK( IW1 ), 
+            CALL DLASET( 'U', ND1, ND1, ZERO, GAMMA**2, DWORK( IW1 ),
      $                   ND1 )
             CALL DSYRK( 'U', 'N', ND1, ND2, -ONE, D, LDD, ONE,
      $                  DWORK( IW1 ), ND1 )
-            ANORM = DLANSY( 'I', 'U', ND1, DWORK( IW1 ), ND1, 
+            ANORM = DLANSY( 'I', 'U', ND1, DWORK( IW1 ), ND1,
      $                      DWORK( IWRK ) )
             CALL DSYTRF( 'U', ND1, DWORK( IW1 ), ND1, IWORK,
      $                   DWORK( IWRK ), LDWORK-IWRK+1, INFO2 )
@@ -410,15 +409,15 @@ C
 C
 C           Compute D11HAT = -D1121*D1111'*inv(gdum)*D1112 - D1122 .
 C
-            CALL DGEMM( 'T', 'N', ND2, NP2, ND1, ONE, D, LDD, 
+            CALL DGEMM( 'T', 'N', ND2, NP2, ND1, ONE, D, LDD,
      $                  DWORK( IW2 ), ND1, ZERO, DWORK( IW3 ), ND2 )
             CALL DGEMM( 'N', 'N', M2, NP2, ND2, -ONE, D( ND1+1, 1 ),
      $                  LDD, DWORK( IW3 ), ND2, ONE, DWORK( ID11 ), M2 )
 C
 C           Compute D21HAT'*D21HAT = Inp2 - D1112'*inv(gdum)*D1112 .
 C
-            CALL MB01RX( 'Left', 'Upper', 'Transpose', NP2, ND1, ONE, 
-     $                   -ONE, DWORK( ID21 ), NP2, D( 1, ND2+1 ), LDD, 
+            CALL MB01RX( 'Left', 'Upper', 'Transpose', NP2, ND1, ONE,
+     $                   -ONE, DWORK( ID21 ), NP2, D( 1, ND2+1 ), LDD,
      $                   DWORK( IW2 ), ND1, INFO2 )
 C
             IW2  = IW1 + ND2*ND2
@@ -466,7 +465,7 @@ C
          IF( ND2.GT.0 ) THEN
 C
 C           Compute D12HAT*D12HAT' = Im2 - D1121*D1121'/gamma^2 .
-C            
+C
             CALL DSYRK( 'L', 'N', M2, ND2, -ONE/GAMMA**2, D, LDD, ONE,
      $                  DWORK( ID12 ), M2 )
          END IF
@@ -508,7 +507,7 @@ C
       IF( RCOND.LT.EPS ) THEN
          INFO = 1
          RETURN
-      END IF     
+      END IF
 C
       IWB = IW1
       IWC = IWB + N*NP2
@@ -525,7 +524,7 @@ C
 C                                                          _
 C     Compute the transpose of (C2 + F12)*Z , with Z = inv(Z) .
 C
-      CALL DGETRS( 'Transpose', N, NP2, AK, LDAK, IWORK, BK, LDBK, 
+      CALL DGETRS( 'Transpose', N, NP2, AK, LDAK, IWORK, BK, LDBK,
      $             INFO2 )
 C
 C     Compute the transpose of F2*Z .
@@ -535,7 +534,7 @@ C
      $             INFO2 )
 C
 C     Compute the transpose of C1HAT = F2*Z - D11HAT*(C2 + F12)*Z .
-C 
+C
       CALL DGEMM( 'N', 'T', N, M2, NP2, -ONE, BK, LDBK, DWORK( ID11 ),
      $            M2, ONE, DWORK( IW1 ), N )
 C
@@ -560,7 +559,7 @@ C
 C     Compute A + HC in AK .
 C
       CALL DLACPY( 'Full', N, N, A, LDA, AK, LDAK )
-      CALL DGEMM( 'N', 'N', N, N, NP, ONE, H, LDH, C, LDC, ONE, AK, 
+      CALL DGEMM( 'N', 'N', N, N, NP, ONE, H, LDH, C, LDC, ONE, AK,
      $            LDAK )
 C
 C     Compute AHAT = A + HC + (B2 + H12)*C1HAT in AK .
@@ -638,8 +637,8 @@ C
 C     Compute A1 = inv(Q)*D22 and inv(Q) .
 C
       CALL DLACPY( 'Full', NP2, M2, D( NP1+1, M1+1 ), LDD, DWORK( IW3 ),
-     $             NP2 )     
-      CALL DGETRS( 'NoTranspose', NP2, M2, DWORK( IW2 ), NP2, IWORK, 
+     $             NP2 )
+      CALL DGETRS( 'NoTranspose', NP2, M2, DWORK( IW2 ), NP2, IWORK,
      $             DWORK( IW3 ), NP2, INFO2 )
       CALL DGETRI( NP2, DWORK( IW2 ), NP2, IWORK, DWORK( IWRK ),
      $             LDWORK-IWRK+1, INFO2 )
@@ -648,7 +647,7 @@ C
 C     Compute A2 = ( inv(Ty) - inv(Q)*inv(Ty) -
 C                    A1*Tu*D11HAT )*inv(D21HAT) .
 C
-      CALL DLACPY( 'Full', NP2, NP2, TY, LDTY, DWORK( IW4 ), NP2 )	
+      CALL DLACPY( 'Full', NP2, NP2, TY, LDTY, DWORK( IW4 ), NP2 )
       CALL DGETRF( NP2, NP2, DWORK( IW4 ), NP2, IWORK, INFO2 )
       CALL DGETRI( NP2, DWORK( IW4 ), NP2, IWORK, DWORK( IWRK ),
      $             LDWORK-IWRK+1, INFO2 )
@@ -671,7 +670,7 @@ C     Compute AK := AHAT - BHAT1*[ A1  A2 ]*CHAT .
 C
       CALL DGEMM( 'N', 'N', N, N, NP2, -ONE, DWORK( IWB ), N,
      $            DWORK( IWRK ), NP2, ONE, AK, LDAK )
-C           
+C
 C     Compute BK := BHAT1*inv(Q) .
 C
       CALL DGEMM( 'N', 'N', N, NP2, NP2, ONE, DWORK( IWB ), N,
@@ -679,7 +678,7 @@ C
 C
 C     Compute DK := Tu*D11HAT*Ty*inv(Q) .
 C
-      CALL DGEMM( 'N', 'N', M2, NP2, NP2, ONE, DK, LDDK, DWORK( IW2 ), 
+      CALL DGEMM( 'N', 'N', M2, NP2, NP2, ONE, DK, LDDK, DWORK( IW2 ),
      $            NP2, ZERO, DWORK( IW3 ), M2 )
       CALL DLACPY( 'Full', M2, NP2, DWORK( IW3 ), M2, DK, LDDK )
 C

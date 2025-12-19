@@ -1,9 +1,7 @@
-      SUBROUTINE SB10QD( N, M, NP, NCON, NMEAS, GAMMA, A, LDA, B, LDB, 
+      SUBROUTINE SB10QD( N, M, NP, NCON, NMEAS, GAMMA, A, LDA, B, LDB,
      $                   C, LDC, D, LDD, F, LDF, H, LDH, X, LDX, Y, LDY,
      $                   XYCOND, IWORK, DWORK, LDWORK, BWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C     
 C     PURPOSE
 C
 C     To compute the state feedback and the output injection
@@ -12,14 +10,14 @@ C     using Glover's and Doyle's 1988 formulas, for the system
 C
 C                   | A  | B1  B2  |   | A | B |
 C               P = |----|---------| = |---|---|
-C                   | C1 | D11 D12 |   | C | D | 
+C                   | C1 | D11 D12 |   | C | D |
 C                   | C2 | D21 D22 |
 C
 C     and for a given value of gamma, where B2 has as column size the
 C     number of control inputs (NCON) and C2 has as row size the number
 C     of measurements (NMEAS) being provided to the controller.
 C
-C     It is assumed that 
+C     It is assumed that
 C
 C     (A1) (A,B2) is stabilizable and (C2,A) is detectable,
 C
@@ -33,8 +31,8 @@ C          |    C1        D12 |
 C
 C
 C     (A4) | A-j*omega*I  B1  |  has full row rank for all omega.
-C          |    C2        D21 |  
-C          
+C          |    C2        D21 |
+C
 C
 C     ARGUMENTS
 C
@@ -58,7 +56,7 @@ C             The number of measurements (NP2).  NP >= NMEAS >= 0,
 C             M-NCON >= NMEAS.
 C
 C     GAMMA   (input) DOUBLE PRECISION
-C             The value of gamma. It is assumed that gamma is 
+C             The value of gamma. It is assumed that gamma is
 C             sufficiently large so that the controller is admissible.
 C             GAMMA >= 0.
 C
@@ -86,7 +84,7 @@ C
 C     D       (input) DOUBLE PRECISION array, dimension (LDD,M)
 C             The leading NP-by-M part of this array must contain the
 C             system input/output matrix D.
-C           
+C
 C     LDD     INTEGER
 C             The leading dimension of the array D.  LDD >= max(1,NP).
 C
@@ -117,7 +115,7 @@ C             Y, solution of the Y-Riccati equation.
 C
 C     LDY     INTEGER
 C             The leading dimension of the array Y.  LDY >= max(1,N).
-C  
+C
 C     XYCOND  (output) DOUBLE PRECISION array, dimension (2)
 C             XYCOND(1) contains an estimate of the reciprocal condition
 C                       number of the X-Riccati equation;
@@ -126,7 +124,8 @@ C                       number of the Y-Riccati equation.
 C
 C     Workspace
 C
-C     IWORK   INTEGER array, dimension max(2*max(N,M-NCON,NP-NMEAS),N*N)
+C     IWORK   INTEGER array, dimension
+C             (max(2*max(N,M-NCON,NP-NMEAS),N*N))
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDWORK)
 C             On exit, if INFO = 0, DWORK(1) contains the optimal
@@ -199,7 +198,7 @@ C     XYCOND(1) and XYCOND(2) of these equations.
 C
 C     FURTHER COMMENTS
 C
-C     The Riccati equations are solved by the Schur approach 
+C     The Riccati equations are solved by the Schur approach
 C     implementing condition and accuracy estimates.
 C
 C     CONTRIBUTORS
@@ -234,10 +233,10 @@ C     .. Array Arguments ..
      $                   H( LDH, * ), X( LDX, * ), XYCOND( 2 ),
      $                   Y( LDY, * )
       LOGICAL            BWORK( * )
-C      
+C
 C     ..
 C     .. Local Scalars ..
-      INTEGER            INFO2, IW2, IWA, IWG, IWI, IWQ, IWR, IWRK, IWS, 
+      INTEGER            INFO2, IW2, IWA, IWG, IWI, IWQ, IWR, IWRK, IWS,
      $                   IWT, IWV, LWAMAX, M1, M2, MINWRK, N2, ND1, ND2,
      $                   NN, NP1, NP2
       DOUBLE PRECISION   ANORM, EPS, FERR, RCOND, SEP
@@ -254,7 +253,7 @@ C     ..
 C     .. Intrinsic Functions ..
       INTRINSIC          DBLE, INT, MAX
 C     ..
-C     .. Executable Statements ..      
+C     .. Executable Statements ..
 C
 C     Decode and Test input parameters.
 C
@@ -280,7 +279,7 @@ C
       ELSE IF( LDA.LT.MAX( 1, N ) ) THEN
          INFO = -8
       ELSE IF( LDB.LT.MAX( 1, N ) ) THEN
-         INFO = -10  
+         INFO = -10
       ELSE IF( LDC.LT.MAX( 1, NP ) ) THEN
          INFO = -12
       ELSE IF( LDD.LT.MAX( 1, NP ) ) THEN
@@ -288,8 +287,8 @@ C
       ELSE IF( LDF.LT.MAX( 1, M ) ) THEN
          INFO = -16
       ELSE IF( LDH.LT.MAX( 1, N ) ) THEN
-         INFO = -18 
-      ELSE IF( LDX.LT.MAX( 1, N ) ) THEN 
+         INFO = -18
+      ELSE IF( LDX.LT.MAX( 1, N ) ) THEN
          INFO = -20
       ELSE IF( LDY.LT.MAX( 1, N ) ) THEN
          INFO = -22
@@ -303,7 +302,7 @@ C
      $                               MAX( N*NP, 10*NN + 12*N + 5 ) ) )
          IF( LDWORK.LT.MINWRK )
      $      INFO = -26
-      END IF       
+      END IF
       IF( INFO.NE.0 ) THEN
          CALL XERBLA( 'SB10QD', -INFO )
          RETURN
@@ -334,14 +333,14 @@ C
       IW2 = IWG + NN
 C
 C     Compute |D1111'||D1111 D1112| - gamma^2*Im1 .
-C             |D1112'| 
+C             |D1112'|
 C
       CALL DLASET( 'L', M1, M1, ZERO, -GAMMA*GAMMA, DWORK, M )
       IF( ND1.GT.0 )
      $   CALL DSYRK( 'L', 'T', M1, ND1, ONE, D, LDD, ONE, DWORK, M )
 C
 C     Compute inv(|D1111'|*|D1111 D1112| - gamma^2*Im1) .
-C                 |D1112'| 
+C                 |D1112'|
 C
       IWRK = IWA
       ANORM = DLANSY( 'I', 'L', M1, DWORK, M, DWORK( IWRK ) )
@@ -366,19 +365,19 @@ C
 C
 C     Compute -|D1121 D1122|*inv(|D1111'|*|D1111 D1112| - gamma^2*Im1) .
 C                                |D1112'|
-C 
+C
       CALL DSYMM( 'R', 'L', M2, M1, -ONE, DWORK, M, D( ND1+1, 1 ), LDD,
      $            ZERO, DWORK( M1+1 ), M )
 C
-C     Compute |D1121 D1122|*inv(|D1111'|*|D1111 D1112| - 
-C                               |D1112'|                                
+C     Compute |D1121 D1122|*inv(|D1111'|*|D1111 D1112| -
+C                               |D1112'|
 C
 C                  gamma^2*Im1)*|D1121'| + Im2 .
-C                               |D1122'|                                
+C                               |D1122'|
 C
       CALL DLASET( 'Lower', M2, M2, ZERO, ONE, DWORK( M1*(M+1)+1 ), M )
       CALL MB01RX( 'Right', 'Lower', 'Transpose', M2, M1, ONE, -ONE,
-     $             DWORK( M1*(M+1)+1 ), M, D( ND1+1, 1 ), LDD, 
+     $             DWORK( M1*(M+1)+1 ), M, D( ND1+1, 1 ), LDD,
      $             DWORK( M1+1 ), M, INFO2 )
 C
 C     Compute D11'*C1 .
@@ -396,7 +395,7 @@ C
       CALL DSYMM( 'L', 'L', M, N, ONE, DWORK, M, DWORK( IW2 ), M, ZERO,
      $            F, LDF )
 C
-C     Compute Ax = A - B*inv(R)*D1D'*C1 . 
+C     Compute Ax = A - B*inv(R)*D1D'*C1 .
 C
       CALL DLACPY( 'Full', N, N, A, LDA, DWORK( IWA ), N )
       CALL DGEMM( 'N', 'N', N, N, M, -ONE, B, LDB, F, LDF, ONE,
@@ -409,7 +408,7 @@ C
       ELSE
          CALL DSYRK( 'L', 'T', N, NP1, ONE, C, LDC, ZERO,
      $               DWORK( IWQ ), N )
-         CALL MB01RX( 'Left', 'Lower', 'Transpose', N, M, ONE, -ONE, 
+         CALL MB01RX( 'Left', 'Lower', 'Transpose', N, M, ONE, -ONE,
      $                DWORK( IWQ ), N, DWORK( IW2 ), M, F, LDF, INFO2 )
       END IF
 C
@@ -431,9 +430,9 @@ C
       IWS  = IWI + N2
       IWRK = IWS + 4*NN
 C
-      CALL SB02RD( 'All', 'Continuous', 'NotUsed', 'NoTranspose', 
+      CALL SB02RD( 'All', 'Continuous', 'NotUsed', 'NoTranspose',
      $             'Lower', 'GeneralScaling', 'Stable', 'NotFactored',
-     $             'Original', N, DWORK( IWA ), N, DWORK( IWT ), N, 
+     $             'Original', N, DWORK( IWA ), N, DWORK( IWT ), N,
      $             DWORK( IWV ), N, DWORK( IWG ), N, DWORK( IWQ ), N,
      $             X, LDX, SEP, XYCOND( 1 ), FERR, DWORK( IWR ),
      $             DWORK( IWI ), DWORK( IWS ), N2, IWORK, DWORK( IWRK ),
@@ -461,14 +460,14 @@ C
       IW2 = IWG + NN
 C
 C     Compute |D1111|*|D1111' D1121'| - gamma^2*Inp1 .
-C             |D1121| 
+C             |D1121|
 C
       CALL DLASET( 'U', NP1, NP1, ZERO, -GAMMA*GAMMA, DWORK, NP )
       IF( ND2.GT.0 )
      $   CALL DSYRK( 'U', 'N', NP1, ND2, ONE, D, LDD, ONE, DWORK, NP )
 C
 C     Compute inv(|D1111|*|D1111' D1121'| - gamma^2*Inp1) .
-C                 |D1121| 
+C                 |D1121|
 C
       IWRK  = IWA
       ANORM = DLANSY( 'I', 'U', NP1, DWORK, NP, DWORK( IWRK ) )
@@ -485,7 +484,7 @@ C
       IF( RCOND.LT.EPS ) THEN
          INFO = 1
          RETURN
-      END IF  
+      END IF
 C
 C     Compute inv(RT) .
 C
@@ -493,17 +492,17 @@ C
 C
 C     Compute -inv(|D1111||D1111' D1121'| - gamma^2*Inp1)*|D1112| .
 C                  |D1121|                                |D1122|
-C 
+C
       CALL DSYMM( 'L', 'U', NP1, NP2, -ONE, DWORK, NP, D( 1, ND2+1 ),
      $            LDD, ZERO, DWORK( NP1*NP+1 ), NP )
 C
-C     Compute [D1112' D1122']*inv(|D1111||D1111' D1121'| - 
-C                                 |D1121|                              
+C     Compute [D1112' D1122']*inv(|D1111||D1111' D1121'| -
+C                                 |D1121|
 C
 C                gamma^2*Inp1)*|D1112| + Inp2 .
 C                              |D1122|
 C
-      CALL DLASET( 'Full', NP2, NP2, ZERO, ONE, DWORK( NP1*(NP+1)+1 ), 
+      CALL DLASET( 'Full', NP2, NP2, ZERO, ONE, DWORK( NP1*(NP+1)+1 ),
      $             NP )
       CALL MB01RX( 'Left', 'Upper', 'Transpose', NP2, NP1, ONE, -ONE,
      $             DWORK( NP1*(NP+1)+1 ), NP, D( 1, ND2+1 ), LDD,
@@ -524,7 +523,7 @@ C
       CALL DSYMM( 'R', 'U', N, NP, ONE, DWORK, NP, DWORK( IW2 ), N,
      $            ZERO, H, LDH )
 C
-C     Compute Ay = A - B1*DD1'*inv(RT)*C . 
+C     Compute Ay = A - B1*DD1'*inv(RT)*C .
 C
       CALL DLACPY( 'Full', N, N, A, LDA, DWORK( IWA ), N )
       CALL DGEMM( 'N', 'N', N, N, NP, -ONE, H, LDH, C, LDC, ONE,
@@ -558,9 +557,9 @@ C
       IWS  = IWI + N2
       IWRK = IWS + 4*NN
 C
-      CALL SB02RD( 'All', 'Continuous', 'NotUsed', 'Transpose', 
+      CALL SB02RD( 'All', 'Continuous', 'NotUsed', 'Transpose',
      $             'Upper', 'GeneralScaling', 'Stable', 'NotFactored',
-     $             'Original', N, DWORK( IWA ), N, DWORK( IWT ), N, 
+     $             'Original', N, DWORK( IWA ), N, DWORK( IWT ), N,
      $             DWORK( IWV ), N, DWORK( IWG ), N, DWORK( IWQ ), N,
      $             Y, LDY, SEP, XYCOND( 2 ), FERR, DWORK( IWR ),
      $             DWORK( IWI ), DWORK( IWS ), N2, IWORK, DWORK( IWRK ),

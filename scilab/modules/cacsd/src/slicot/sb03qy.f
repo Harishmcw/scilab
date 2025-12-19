@@ -1,8 +1,6 @@
       SUBROUTINE SB03QY( JOB, TRANA, LYAPUN, N, T, LDT, U, LDU, X, LDX,
      $                   SEP, THNORM, IWORK, DWORK, LDWORK, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
-C
 C     PURPOSE
 C
 C     To estimate the separation between the matrices op(A) and -op(A)',
@@ -23,7 +21,7 @@ C     Theta(W) = inv(Omega(op(W)'*X + X*op(W))).
 C
 C     The 1-norm condition estimators are used.
 C
-C     ARGUMENTS 
+C     ARGUMENTS
 C
 C     Mode Parameters
 C
@@ -40,7 +38,7 @@ C             = 'T':  op(A) = A**T (Transpose);
 C             = 'C':  op(A) = A**T (Conjugate transpose = Transpose).
 C
 C     LYAPUN  CHARACTER*1
-C             Specifies whether or not the original Lyapunov equations 
+C             Specifies whether or not the original Lyapunov equations
 C             should be solved, as follows:
 C             = 'O':  Solve the original Lyapunov equations, updating
 C                     the right-hand sides and solutions with the
@@ -67,7 +65,7 @@ C             orthogonal matrix U from a real Schur factorization of A.
 C             If LYAPUN = 'R', the array U is not referenced.
 C
 C     LDU     INTEGER
-C             The leading dimension of array U.  
+C             The leading dimension of array U.
 C             LDU >= 1,        if LYAPUN = 'R';
 C             LDU >= MAX(1,N), if LYAPUN = 'O'.
 C
@@ -105,7 +103,7 @@ C     Error Indicator
 C
 C     INFO    INTEGER
 C             = 0:  successful exit;
-C             < 0:  if INFO = -i, the i-th argument had an illegal 
+C             < 0:  if INFO = -i, the i-th argument had an illegal
 C                   value;
 C             = N+1:  if the matrices T and -T' have common or very
 C                   close eigenvalues; perturbed values were used to
@@ -159,6 +157,8 @@ C
 C     REVISIONS
 C
 C     February 13, 1999, V. Sima, Katholieke Univ. Leuven, Belgium.
+C     V. Sima, Research Institute for Informatics, Bucharest, Oct. 2004,
+C     May 2020.
 C
 C     KEYWORDS
 C
@@ -167,8 +167,8 @@ C
 C     ******************************************************************
 C
 C     .. Parameters ..
-      DOUBLE PRECISION   ZERO, ONE
-      PARAMETER          ( ZERO = 0.0D+0, ONE = 1.0D+0 )
+      DOUBLE PRECISION   ZERO, ONE, HALF
+      PARAMETER          ( ZERO = 0.0D+0, ONE = 1.0D+0, HALF = 0.5D+0 )
 C     ..
 C     .. Scalar Arguments ..
       CHARACTER          JOB, LYAPUN, TRANA
@@ -186,14 +186,17 @@ C     .. Local Scalars ..
       INTEGER            INFO2, ITMP, KASE, NN
       DOUBLE PRECISION   BIGNUM, EST, SCALE
 C     ..
+C     .. Local Arrays ..
+      INTEGER            ISAVE( 3 )
+C     ..
 C     .. External Functions ..
       LOGICAL            LSAME
       DOUBLE PRECISION   DLAMCH, DLANSY
       EXTERNAL           DLAMCH, DLANSY, LSAME
 C     ..
 C     .. External Subroutines ..
-      EXTERNAL           DLACON, DLACPY, DSYR2K, MA02ED, MB01RU, SB03MY,
-     $                   XERBLA
+      EXTERNAL           DLACN2, DLACPY, DSCAL, DSYR2K, MA02ED, MB01RU,
+     $                   SB03MY, XERBLA
 C     ..
 C     .. Intrinsic Functions ..
       INTRINSIC          MAX
@@ -213,9 +216,9 @@ C
          INFO = -1
       ELSE IF( .NOT.( NOTRNA .OR. LSAME( TRANA, 'T' ) .OR.
      $                            LSAME( TRANA, 'C' ) ) ) THEN
-         INFO = -2           
+         INFO = -2
       ELSE IF( .NOT.( UPDATE .OR. LSAME( LYAPUN, 'R' ) ) ) THEN
-         INFO = -3           
+         INFO = -3
       ELSE IF( N.LT.0 ) THEN
          INFO = -4
       ELSE IF( LDT.LT.MAX( 1, N ) ) THEN
@@ -255,12 +258,13 @@ C
 C
 C        REPEAT
    10    CONTINUE
-         CALL DLACON( NN, DWORK( ITMP ), DWORK, IWORK, EST, KASE )
+         CALL DLACN2( NN, DWORK( ITMP ), DWORK, IWORK, EST, KASE, ISAVE
+     $              )
          IF( KASE.NE.0 ) THEN
 C
 C           Select the triangular part of symmetric matrix to be used.
 C
-            IF( DLANSY( '1-norm', 'Upper', N, DWORK, N, DWORK( ITMP ) ) 
+            IF( DLANSY( '1-norm', 'Upper', N, DWORK, N, DWORK( ITMP ) )
      $          .GE.
      $          DLANSY( '1-norm', 'Lower', N, DWORK, N, DWORK( ITMP ) )
      $        ) THEN
@@ -272,10 +276,11 @@ C
             IF( UPDATE ) THEN
 C
 C              Transform the right-hand side: RHS := U'*RHS*U.
-C              
+C
                CALL MB01RU( UPLO, 'Transpose', N, N, ZERO, ONE, DWORK,
-     $                      N, U, LDU, DWORK, N, DWORK( ITMP ), NN, 
+     $                      N, U, LDU, DWORK, N, DWORK( ITMP ), NN,
      $                      INFO2 )
+               CALL DSCAL( N, HALF, DWORK, N+1 )
             END IF
             CALL MA02ED( UPLO, N, DWORK, N )
 C
@@ -302,6 +307,7 @@ C
                CALL MB01RU( UPLO, 'No transpose', N, N, ZERO, ONE,
      $                      DWORK, N, U, LDU, DWORK, N, DWORK( ITMP ),
      $                      NN, INFO2 )
+               CALL DSCAL( N, HALF, DWORK, N+1 )
 C
 C              Fill in the remaining triangle of the symmetric matrix.
 C
@@ -338,12 +344,13 @@ C
 C
 C        REPEAT
    20    CONTINUE
-         CALL DLACON( NN, DWORK( ITMP ), DWORK, IWORK, EST, KASE )
+         CALL DLACN2( NN, DWORK( ITMP ), DWORK, IWORK, EST, KASE, ISAVE
+     $              )
          IF( KASE.NE.0 ) THEN
 C
 C           Select the triangular part of symmetric matrix to be used.
 C
-            IF( DLANSY( '1-norm', 'Upper', N, DWORK, N, DWORK( ITMP ) ) 
+            IF( DLANSY( '1-norm', 'Upper', N, DWORK, N, DWORK( ITMP ) )
      $          .GE.
      $          DLANSY( '1-norm', 'Lower', N, DWORK, N, DWORK( ITMP ) )
      $        ) THEN
@@ -353,7 +360,7 @@ C
             END IF
 C
 C           Fill in the remaining triangle of the symmetric matrix.
-C           
+C
             CALL MA02ED( UPLO, N, DWORK, N )
 C
 C           Compute RHS = op(W)'*X + X*op(W).
@@ -365,10 +372,11 @@ C
             IF( UPDATE ) THEN
 C
 C              Transform the right-hand side: RHS := U'*RHS*U.
-C              
+C
                CALL MB01RU( UPLO, 'Transpose', N, N, ZERO, ONE, DWORK,
      $                      N, U, LDU, DWORK, N, DWORK( ITMP ), NN,
      $                      INFO2 )
+               CALL DSCAL( N, HALF, DWORK, N+1 )
             END IF
             CALL MA02ED( UPLO, N, DWORK, N )
 C
@@ -391,10 +399,11 @@ C
 C
 C              Transform back to obtain the solution: Z := U*Z*U', with
 C              Z = Y or Z = W.
-C              
+C
                CALL MB01RU( UPLO, 'No transpose', N, N, ZERO, ONE,
      $                      DWORK, N, U, LDU, DWORK, N, DWORK( ITMP ),
      $                      NN, INFO2 )
+               CALL DSCAL( N, HALF, DWORK, N+1 )
 C
 C              Fill in the remaining triangle of the symmetric matrix.
 C
@@ -415,7 +424,7 @@ C
                THNORM = BIGNUM
             END IF
          END IF
-      END IF 
+      END IF
 C
       RETURN
 C *** Last line of SB03QY ***

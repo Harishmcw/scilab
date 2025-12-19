@@ -2,12 +2,10 @@
      $                   L, NSMP, U, LDU, Y, LDY, N, R, LDR, SV, RCOND,
      $                   TOL, IWORK, DWORK, LDWORK, IWARN, INFO )
 C
-C     RELEASE 4.0, WGS COPYRIGHT 2000.
-C
 C     PURPOSE
 C
-C     To preprocess the input-output data for estimating the matrices 
-C     of a linear time-invariant dynamical system and to find an 
+C     To preprocess the input-output data for estimating the matrices
+C     of a linear time-invariant dynamical system and to find an
 C     estimate of the system order. The input-output data can,
 C     optionally, be processed sequentially.
 C
@@ -70,7 +68,7 @@ C             system order estimate is desired, as follows:
 C             = 'C':  user's confirmation;
 C             = 'N':  no confirmation.
 C             If  CTRL = 'C',  a reverse communication routine,  IB01OY,
-C             is indirectly called (by SLICOT Library routine IB01OD), 
+C             is indirectly called (by SLICOT Library routine IB01OD),
 C             and, after inspecting the singular values and system order
 C             estimate,  n,  the user may accept  n  or set a new value.
 C             IB01OY  is not called if CTRL = 'N'.
@@ -145,30 +143,30 @@ C             On exit, if INFO = 0, ALG = 'Q', and BATCH = 'F' or 'I',
 C             the leading 2*(M+L)*NOBR-by-2*(M+L)*NOBR upper triangular
 C             part of this array contains the current upper triangular
 C             factor R from the QR factorization of the concatenated
-C             block Hankel matrices. Denote  R_ij, i,j = 1:4,  the 
-C             ij submatrix of  R,  partitioned by M*NOBR,  M*NOBR, 
-C             L*NOBR,  and  L*NOBR  rows and columns. 
+C             block Hankel matrices. Denote  R_ij, i,j = 1:4,  the
+C             ij submatrix of  R,  partitioned by M*NOBR,  M*NOBR,
+C             L*NOBR,  and  L*NOBR  rows and columns.
 C             On exit, if INFO = 0 and BATCH = 'L' or 'O', the leading
 C             2*(M+L)*NOBR-by-2*(M+L)*NOBR upper triangular part of
 C             this array contains the matrix S, the processed upper
 C             triangular factor R from the QR factorization of the
 C             concatenated block Hankel matrices, as required by other
 C             subroutines. Specifically, let  S_ij, i,j = 1:4,  be the
-C             ij submatrix of  S,  partitioned by M*NOBR,  L*NOBR, 
-C             M*NOBR,  and  L*NOBR  rows and columns. The submatrix 
+C             ij submatrix of  S,  partitioned by M*NOBR,  L*NOBR,
+C             M*NOBR,  and  L*NOBR  rows and columns. The submatrix
 C             S_22  contains the matrix of left singular vectors needed
-C             subsequently. Useful information is stored in  S_11  and 
-C             in the block-column  S_14 : S_44.  For METH = 'M' and 
+C             subsequently. Useful information is stored in  S_11  and
+C             in the block-column  S_14 : S_44.  For METH = 'M' and
 C             JOBD = 'M', the upper triangular part of  S_31  contains
 C             the upper triangular factor in the QR factorization of the
-C             matrix  R_1c = [ R_12'  R_22'  R_11' ]',  and  S_12 
+C             matrix  R_1c = [ R_12'  R_22'  R_11' ]',  and  S_12
 C             contains the corresponding leading part of the transformed
 C             matrix  R_2c = [ R_13'  R_23'  R_14' ]'.  For  METH = 'N',
 C             the subarray  S_41 : S_43  contains the transpose of the
-C             matrix contained in  S_14 : S_34. 
+C             matrix contained in  S_14 : S_34.
 C             The details of the contents of R need not be known if this
 C             routine is followed by SLICOT Library routine IB01BD.
-C             On entry, if ALG = 'C', or ALG = 'Q', and BATCH = 'I' or 
+C             On entry, if ALG = 'C', or ALG = 'Q', and BATCH = 'I' or
 C             'L', the leading  2*(M+L)*NOBR-by-2*(M+L)*NOBR  upper
 C             triangular part of this array must contain the upper
 C             triangular matrix R computed at the previous call of this
@@ -192,11 +190,11 @@ C             The tolerance to be used for estimating the rank of
 C             matrices. If the user sets  RCOND > 0,  the given value
 C             of  RCOND  is used as a lower bound for the reciprocal
 C             condition number;  an m-by-n matrix whose estimated
-C             condition number is less than  1/RCOND  is considered to  
-C             be of full rank.  If the user sets  RCOND <= 0,  then an 
-C             implicitly computed, default tolerance, defined by 
-C             RCONDEF = m*n*EPS,  is used instead, where  EPS  is the 
-C             relative machine precision (see LAPACK Library routine 
+C             condition number is less than  1/RCOND  is considered to
+C             be of full rank.  If the user sets  RCOND <= 0,  then an
+C             implicitly computed, default tolerance, defined by
+C             RCONDEF = m*n*EPS,  is used instead, where  EPS  is the
+C             relative machine precision (see LAPACK Library routine
 C             DLAMCH).
 C             This parameter is not used for  METH = 'M'.
 C
@@ -216,15 +214,27 @@ C
 C     Workspace
 C
 C     IWORK   INTEGER array, dimension (LIWORK)
-C             LIWORK >= (M+L)*NOBR, if METH = 'N';
-C             LIWORK >= M+L, if METH = 'M' and ALG = 'F';
-C             LIWORK >= 0,   if METH = 'M' and ALG = 'C' or 'Q'.
+C             LIWORK >= MAX(3,(M+L)*NOBR), if METH = 'N';
+C             LIWORK >= MAX(3,M+L), if METH = 'M' and ALG = 'F';
+C             LIWORK >= 3,   if METH = 'M' and ALG = 'C' or 'Q'.
+C             On entry with  BATCH = 'I'  or  BATCH = 'L',  IWORK(1:3)
+C             must contain the values of ICYCLE, MAXWRK, and NSMPSM
+C             set by the previous call of this routine.
+C             On exit with  BATCH = 'F'  or  BATCH = 'I',  IWORK(1:3)
+C             contains the values of ICYCLE, MAXWRK, and NSMPSM to be
+C             used by the next call of the routine.
+C             ICYCLE  counts the cycles for  BATCH = 'I'.
+C             MAXWRK  stores the current optimal workspace.
+C             NSMPSM  sums up the  NSMP  values for  BATCH <> 'O'.
+C             The first three elements of  IWORK  should be preserved
+C             during successive calls of the routine with  BATCH = 'F'
+C             or  BATCH = 'I',  till the final call with   BATCH = 'L'.
 C
 C     DWORK   DOUBLE PRECISION array, dimension (LDWORK)
 C             On exit, if  INFO = 0,  DWORK(1) returns the optimal value
 C             of LDWORK,  and, for  METH = 'N',  and  BATCH = 'L'  or
-C             'O',  DWORK(2)  and  DWORK(3)  contain the reciprocal 
-C             condition numbers of the triangular factors of the 
+C             'O',  DWORK(2)  and  DWORK(3)  contain the reciprocal
+C             condition numbers of the triangular factors of the
 C             matrices  U_f  and  r_1  [6].
 C             On exit, if  INFO = -23,  DWORK(1)  returns the minimum
 C             value of LDWORK.
@@ -241,18 +251,18 @@ C     LDWORK  INTEGER
 C             The length of the array DWORK.
 C             LDWORK >= (4*NOBR-2)*(M+L), if ALG = 'C', BATCH = 'F' or
 C                             'I' and CONCT = 'C';
-C             LDWORK >= 1, if ALG = 'C', BATCH = 'F' or 'I' and 
+C             LDWORK >= 1, if ALG = 'C', BATCH = 'F' or 'I' and
 C                             CONCT = 'N';
 C             LDWORK >= max((4*NOBR-2)*(M+L), 5*L*NOBR), if METH = 'M',
 C                             ALG = 'C', BATCH = 'L' and CONCT = 'C';
-C             LDWORK >= max((2*M-1)*NOBR, (M+L)*NOBR, 5*L*NOBR), 
+C             LDWORK >= max((2*M-1)*NOBR, (M+L)*NOBR, 5*L*NOBR),
 C                             if METH = 'M', JOBD = 'M', ALG = 'C',
-C                              BATCH = 'O', or 
+C                              BATCH = 'O', or
 C                             (BATCH = 'L' and CONCT = 'N');
 C             LDWORK >= 5*L*NOBR, if METH = 'M', JOBD = 'N', ALG = 'C',
-C                              BATCH = 'O', or 
+C                              BATCH = 'O', or
 C                             (BATCH = 'L' and CONCT = 'N');
-C             LDWORK >= 5*(M+L)*NOBR, if METH = 'N', ALG = 'C', and
+C             LDWORK >= 5*(M+L)*NOBR+1, if METH = 'N', ALG = 'C', and
 C                             BATCH = 'L' or 'O';
 C             LDWORK >= (M+L)*2*NOBR*(M+L+3), if ALG = 'F',
 C                             BATCH <> 'O' and CONCT = 'C';
@@ -261,20 +271,20 @@ C                             BATCH = 'F', 'I' and CONCT = 'N';
 C             LDWORK >= (M+L)*4*NOBR*(M+L+1)+(M+L)*2*NOBR, if ALG = 'F',
 C                             BATCH = 'L' and CONCT = 'N', or
 C                             BATCH = 'O';
-C             LDWORK >= 4*(M+L)*NOBR, if ALG = 'Q', BATCH = 'F', and 
+C             LDWORK >= 4*(M+L)*NOBR, if ALG = 'Q', BATCH = 'F', and
 C                             LDR >= NS = NSMP - 2*NOBR + 1;
 C             LDWORK >= max(4*(M+L)*NOBR, 5*L*NOBR), if METH = 'M',
 C                             ALG = 'Q', BATCH = 'O', and LDR >= NS;
-C             LDWORK >= 5*(M+L)*NOBR, if METH = 'N', ALG = 'Q',
+C             LDWORK >= 5*(M+L)*NOBR+1, if METH = 'N', ALG = 'Q',
 C                             BATCH = 'O', and LDR >= NS;
 C             LDWORK >= 6*(M+L)*NOBR, if ALG = 'Q', (BATCH = 'F' or 'O',
-C                             and LDR < NS), or (BATCH = 'I' or 
+C                             and LDR < NS), or (BATCH = 'I' or
 C                             'L' and CONCT = 'N');
 C             LDWORK >= 4*(NOBR+1)*(M+L)*NOBR, if ALG = 'Q', BATCH = 'I'
 C                             or 'L' and CONCT = 'C'.
-C             The workspace used for ALG = 'Q' is 
-C                       LDRWRK*2*(M+L)*NOBR + 4*(M+L)*NOBR, 
-C             where LDRWRK = LDWORK/(2*(M+L)*NOBR) - 2; recommended 
+C             The workspace used for ALG = 'Q' is
+C                       LDRWRK*2*(M+L)*NOBR + 4*(M+L)*NOBR,
+C             where LDRWRK = LDWORK/(2*(M+L)*NOBR) - 2; recommended
 C             value LDRWRK = NS, assuming a large enough cache size.
 C             For good performance,  LDWORK  should be larger.
 C
@@ -300,7 +310,7 @@ C                   r_1  [6], used for computing the weighted oblique
 C                   projection (for METH = 'N'), has a rank-deficient
 C                   coefficient matrix.
 C             NOTE: the values 4 and 5 of IWARN have no significance
-C                   for the identification problem. 
+C                   for the identification problem.
 C
 C     Error Indicator
 C
@@ -321,7 +331,7 @@ C     The procedure consists in three main steps, the first step being
 C     performed by one of the three algorithms included.
 C
 C     1.a) For non-sequential data processing using QR algorithm, a
-C     t x 2(m+l)s  matrix H is constructed, where  
+C     t x 2(m+l)s  matrix H is constructed, where
 C
 C          H = [ Uf'         Up'      Y'      ],  for METH = 'M',
 C                  s+1,2s,t    1,s,t   1,2s,t
@@ -333,7 +343,7 @@ C     and  Up     , Uf        , U      , and  Y        are block Hankel
 C            1,s,t    s+1,2s,t   1,2s,t        1,2s,t
 C     matrices defined in terms of the input and output data [3].
 C     A QR factorization is used to compress the data.
-C     The fast QR algorithm uses a QR factorization which exploits 
+C     The fast QR algorithm uses a QR factorization which exploits
 C     the block-Hankel structure. Actually, the Cholesky factor of H'*H
 C     is computed.
 C
@@ -364,7 +374,7 @@ C
 C     REFERENCES
 C
 C     [1] Verhaegen M., and Dewilde, P.
-C         Subspace Model Identification. Part 1: The output-error 
+C         Subspace Model Identification. Part 1: The output-error
 C         state-space model identification class of algorithms.
 C         Int. J. Control, 56, pp. 1187-1210, 1992.
 C
@@ -389,15 +399,15 @@ C         Statistical Analysis of Novel Subspace Identification Methods.
 C         Signal Processing, 52, pp. 161-177, 1996.
 C
 C     [6] Sima, V.
-C         Subspace-based Algorithms for Multivariable System 
+C         Subspace-based Algorithms for Multivariable System
 C         Identification.
 C         Studies in Informatics and Control, 5, pp. 335-344, 1996.
 C
 C     [7] Sima, V.
-C         Cholesky or QR Factorization for Data Compression in 
+C         Cholesky or QR Factorization for Data Compression in
 C         Subspace-based Identification ?
-C         Proceedings of the Second NICONET Workshop on ``Numerical 
-C         Control Software: SLICOT, a Useful Tool in Industry'', 
+C         Proceedings of the Second NICONET Workshop on ``Numerical
+C         Control Software: SLICOT, a Useful Tool in Industry'',
 C         December 3, 1999, INRIA Rocquencourt, France, pp. 75-80, 1999.
 C
 C     NUMERICAL ASPECTS
@@ -407,25 +417,25 @@ C     used), reliable and efficient. The fast Cholesky or QR algorithms
 C     are more efficient, but the accuracy could diminish by forming the
 C     correlation matrix.
 C     The most time-consuming computational step is step 1:
-C                                        2 
+C                                        2
 C     The QR algorithm needs 0(t(2(m+l)s) ) floating point operations.
 C                                           2              3
-C     The Cholesky algorithm needs 0(2t(m+l) s)+0((2(m+l)s) ) floating 
+C     The Cholesky algorithm needs 0(2t(m+l) s)+0((2(m+l)s) ) floating
 C     point operations.
-C                                          2           3 2 
-C     The fast QR algorithm needs 0(2t(m+l) s)+0(4(m+l) s ) floating 
+C                                          2           3 2
+C     The fast QR algorithm needs 0(2t(m+l) s)+0(4(m+l) s ) floating
 C     point operations.
 C                                                3
-C     Step 2 of the algorithm requires 0(((m+l)s) ) floating point 
+C     Step 2 of the algorithm requires 0(((m+l)s) ) floating point
 C     operations.
 C
 C     FURTHER COMMENTS
 C
-C     For ALG = 'Q', BATCH = 'O' and LDR < NS, or BATCH <> 'O', the  
+C     For ALG = 'Q', BATCH = 'O' and LDR < NS, or BATCH <> 'O', the
 C     calculations could be rather inefficient if only minimal workspace
 C     (see argument LDWORK) is provided. It is advisable to provide as
-C     much workspace as possible. Almost optimal efficiency can be 
-C     obtained for  LDWORK = (NS+2)*(2*(M+L)*NOBR),  assuming that the 
+C     much workspace as possible. Almost optimal efficiency can be
+C     obtained for  LDWORK = (NS+2)*(2*(M+L)*NOBR),  assuming that the
 C     cache size is large enough to accommodate R, U, Y, and DWORK.
 C
 C     CONTRIBUTOR
@@ -434,12 +444,12 @@ C     V. Sima, Katholieke Universiteit Leuven, Feb. 2000.
 C
 C     REVISIONS
 C
-C     August 2000.
+C     August 2000, March 2005, May 2020.
 C
 C     KEYWORDS
 C
-C     Cholesky decomposition, Hankel matrix, identification methods, 
-C     multivariable systems, QR decomposition, singular value 
+C     Cholesky decomposition, Hankel matrix, identification methods,
+C     multivariable systems, QR decomposition, singular value
 C     decomposition.
 C
 C     ******************************************************************
@@ -451,24 +461,20 @@ C     .. Scalar Arguments ..
       CHARACTER          ALG, BATCH, CONCT, CTRL, JOBD, METH
 C     .. Array Arguments ..
       INTEGER            IWORK(*)
-      DOUBLE PRECISION   DWORK(*), R(LDR, *), SV(*), U(LDU, *), 
+      DOUBLE PRECISION   DWORK(*), R(LDR, *), SV(*), U(LDU, *),
      $                   Y(LDY, *)
 C     .. Local Scalars ..
-      INTEGER            IWARNL, LMNOBR, LNOBR, MAXWRK, MINWRK, MNOBR,
-     $                   NOBR21, NR, NS, NSMPSM
+      INTEGER            ICYCLE, IWARNL, LMNOBR, LNOBR, MAXWRK, MINWRK,
+     $                   MNOBR, NOBR21, NR, NS, NSMPSM
       LOGICAL            CHALG, CONNEC, CONTRL, FIRST, FQRALG, INTERM,
      $                   JOBDM, LAST, MOESP, N4SID, ONEBCH, QRALG
 C     .. External Functions ..
-      LOGICAL            LSAME 
+      LOGICAL            LSAME
       EXTERNAL           LSAME
 C     .. External Subroutines ..
       EXTERNAL           IB01MD, IB01ND, IB01OD, XERBLA
 C     .. Intrinsic Functions ..
       INTRINSIC          MAX
-C     .. Save Statement ..
-C        MAXWRK  is used to store the optimal workspace.
-C        NSMPSM  is used to sum up the  NSMP  values for  BATCH <> 'O'.
-      SAVE               MAXWRK, NSMPSM
 C     ..
 C     .. Executable Statements ..
 C
@@ -500,8 +506,13 @@ C
       IWARN  = 0
       INFO   = 0
       IF( FIRST ) THEN
+         ICYCLE = 1
          MAXWRK = 1
          NSMPSM = 0
+      ELSE IF( .NOT.ONEBCH ) THEN
+         ICYCLE = IWORK(1)
+         MAXWRK = IWORK(2)
+         NSMPSM = IWORK(3)
       END IF
       NSMPSM = NSMPSM + NSMP
 C
@@ -535,7 +546,7 @@ C
             INFO = -12
          ELSE IF( LDY.LT.NSMP ) THEN
             INFO = -14
-         ELSE IF( LDR.LT.NR .OR. ( MOESP .AND. JOBDM .AND. 
+         ELSE IF( LDR.LT.NR .OR. ( MOESP .AND. JOBDM .AND.
      $            LDR.LT.3*MNOBR ) ) THEN
             INFO = -17
          ELSE
@@ -558,27 +569,27 @@ C
                      MINWRK = MAX( 2*( NR - M - L ), 5*LNOBR )
                   ELSE
                      MINWRK = 5*LNOBR
-                     IF ( JOBDM ) 
+                     IF ( JOBDM )
      $                  MINWRK = MAX( 2*MNOBR - NOBR, LMNOBR, MINWRK )
                   END IF
                ELSE
-                  MINWRK = 5*LMNOBR
+                  MINWRK = 5*LMNOBR + 1
                END IF
             ELSE IF ( FQRALG ) THEN
                IF ( .NOT.ONEBCH .AND. CONNEC ) THEN
                   MINWRK = NR*( M + L + 3 )
                ELSE IF ( FIRST .OR. INTERM ) THEN
                   MINWRK = NR*( M + L + 1 )
-               ELSE 
+               ELSE
                   MINWRK = 2*NR*( M + L + 1 ) + NR
                END IF
-            ELSE 
+            ELSE
                MINWRK = 2*NR
                IF ( ONEBCH .AND. LDR.GE.NS ) THEN
                   IF ( MOESP ) THEN
                      MINWRK = MAX( MINWRK, 5*LNOBR )
                   ELSE
-                     MINWRK = 5*LMNOBR
+                     MINWRK = 5*LMNOBR + 1
                   END IF
                END IF
                IF ( FIRST ) THEN
@@ -601,11 +612,16 @@ C
                DWORK( 1 ) = MINWRK
             END IF
          END IF
-      END IF       
+      END IF
 C
 C     Return if there are illegal arguments.
 C
       IF( INFO.NE.0 ) THEN
+         IF( .NOT.ONEBCH ) THEN
+            IWORK(1) = 1
+            IWORK(2) = MAXWRK
+            IWORK(3) = 0
+         END IF
          CALL XERBLA( 'IB01AD', -INFO )
          RETURN
       END IF
@@ -622,7 +638,7 @@ C
       IF ( INFO.EQ.1 ) THEN
 C
 C        Error return: A fast algorithm was requested (ALG = 'C', 'F')
-C        in sequential data processing, but it failed. 
+C        in sequential data processing, but it failed.
 C
          RETURN
       END IF
@@ -633,6 +649,10 @@ C
 C
 C        Return to get new data.
 C
+         ICYCLE = ICYCLE + 1
+         IWORK(1) = ICYCLE
+         IWORK(2) = MAXWRK
+         IWORK(3) = NSMPSM
          RETURN
       END IF
 C
@@ -640,8 +660,8 @@ C     Find the singular value decomposition (SVD) giving the system
 C     order, and perform related preliminary calculations needed for
 C     computing the system matrices.
 C     Workspace: need   max( (2*M-1)*NOBR, (M+L)*NOBR, 5*L*NOBR ),
-C                                          if METH = 'M';
-C                            5*(M+L)*NOBR, if METH = 'N';
+C                                            if METH = 'M';
+C                            5*(M+L)*NOBR+1, if METH = 'N';
 C                prefer larger.
 C
       CALL IB01ND( METH, JOBD, NOBR, M, L, R, LDR, SV, RCOND, IWORK,
@@ -664,6 +684,11 @@ C
 C     Return optimal workspace in  DWORK(1).
 C
       DWORK( 1 ) = MAX( MAXWRK,  INT( DWORK( 1 ) ) )
+      IF( .NOT.ONEBCH ) THEN
+         IWORK(1) = ICYCLE
+         IWORK(2) = MAXWRK
+         IWORK(3) = NSMPSM
+      END IF
       RETURN
 C
 C *** Last line of IB01AD ***

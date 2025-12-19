@@ -1,9 +1,7 @@
-      SUBROUTINE SB10FD( N, M, NP, NCON, NMEAS, GAMMA, A, LDA, B, LDB, 
+      SUBROUTINE SB10FD( N, M, NP, NCON, NMEAS, GAMMA, A, LDA, B, LDB,
      $                   C, LDC, D, LDD, AK, LDAK, BK, LDBK, CK, LDCK,
      $                   DK, LDDK, RCOND, TOL, IWORK, DWORK, LDWORK,
      $                   BWORK, INFO )
-C
-C     RELEASE 4.0, WGS COPYRIGHT 1999.
 C
 C     PURPOSE
 C
@@ -18,14 +16,14 @@ C     using modified Glover's and Doyle's 1988 formulas, for the system
 C
 C                   | A  | B1  B2  |   | A | B |
 C               P = |----|---------| = |---|---|
-C                   | C1 | D11 D12 |   | C | D | 
+C                   | C1 | D11 D12 |   | C | D |
 C                   | C2 | D21 D22 |
 C
 C     and for a given value of gamma, where B2 has as column size the
 C     number of control inputs (NCON) and C2 has as row size the number
 C     of measurements (NMEAS) being provided to the controller.
 C
-C     It is assumed that 
+C     It is assumed that
 C
 C     (A1) (A,B2) is stabilizable and (C2,A) is detectable,
 C
@@ -35,8 +33,8 @@ C     (A3) | A-j*omega*I  B2  | has full column rank for all omega,
 C          |    C1        D12 |
 C
 C     (A4) | A-j*omega*I  B1  |  has full row rank for all omega.
-C          |    C2        D21 |  
-C          
+C          |    C2        D21 |
+C
 C     ARGUMENTS
 C
 C     Input/Output Parameters
@@ -87,7 +85,7 @@ C
 C     D       (input) DOUBLE PRECISION array, dimension (LDD,M)
 C             The leading NP-by-M part of this array must contain the
 C             system input/output matrix D.
-C           
+C
 C     LDD     INTEGER
 C             The leading dimension of the array D.  LDD >= max(1,NP).
 C
@@ -116,15 +114,15 @@ C
 C     DK      (output) DOUBLE PRECISION array, dimension (LDDK,NMEAS)
 C             The leading NCON-by-NMEAS part of this array contains the
 C             controller input/output matrix DK.
-C           
+C
 C     LDDK    INTEGER
 C             The leading dimension of the array DK.
 C             LDDK >= max(1,NCON).
-C 
+C
 C     RCOND   (output) DOUBLE PRECISION array, dimension (4)
-C             RCOND(1) contains the reciprocal condition number of the 
+C             RCOND(1) contains the reciprocal condition number of the
 C                      control transformation matrix;
-C             RCOND(2) contains the reciprocal condition number of the 
+C             RCOND(2) contains the reciprocal condition number of the
 C                      measurement transformation matrix;
 C             RCOND(3) contains an estimate of the reciprocal condition
 C                      number of the X-Riccati equation;
@@ -159,26 +157,26 @@ C             LW1 = (N+NP1+1)*(N+M2) + max(3*(N+M2)+N+NP1,5*(N+M2)),
 C             LW2 = (N+NP2)*(N+M1+1) + max(3*(N+NP2)+N+M1,5*(N+NP2)),
 C             LW3 = M2 + NP1*NP1 + max(NP1*max(N,M1),3*M2+NP1,5*M2),
 C             LW4 = NP2 + M1*M1 + max(max(N,NP1)*M1,3*NP2+M1,5*NP2),
-C             LW5 = 2*N*N + N*(M+NP) + 
+C             LW5 = 2*N*N + N*(M+NP) +
 C                   max(1,M*M + max(2*M1,3*N*N+max(N*M,10*N*N+12*N+5)),
 C                       NP*NP + max(2*NP1,3*N*N +
 C                                   max(N*NP,10*N*N+12*N+5))),
 C             LW6 = 2*N*N + N*(M+NP) +
-C                   max(1, M2*NP2 + NP2*NP2 + M2*M2 + 
+C                   max(1, M2*NP2 + NP2*NP2 + M2*M2 +
 C                       max(D1*D1 + max(2*D1, (D1+D2)*NP2),
-C                           D2*D2 + max(2*D2, D2*M2), 3*N, 
-C                           N*(2*NP2 + M2) + 
-C                           max(2*N*M2, M2*NP2 + 
+C                           D2*D2 + max(2*D2, D2*M2), 3*N,
+C                           N*(2*NP2 + M2) +
+C                           max(2*N*M2, M2*NP2 +
 C                                       max(M2*M2+3*M2, NP2*(2*NP2+
 C                                              M2+max(NP2,N)))))),
-C             with D1 = NP1 - M2, D2 = M1 - NP2, 
+C             with D1 = NP1 - M2, D2 = M1 - NP2,
 C                 NP1 = NP - NP2, M1 = M - M2.
 C             For good performance, LDWORK must generally be larger.
 C             Denoting Q = max(M1,M2,NP1,NP2), an upper bound is
 C             2*Q*(3*Q+2*N)+max(1,(N+Q)*(N+Q+6),Q*(Q+max(N,Q,5)+1),
 C               2*N*(N+2*Q)+max(1,4*Q*Q+
 C                               max(2*Q,3*N*N+max(2*N*Q,10*N*N+12*N+5)),
-C                                 Q*(3*N+3*Q+max(2*N,4*Q+max(N,Q))))). 
+C                                 Q*(3*N+3*Q+max(2*N,4*Q+max(N,Q))))).
 C
 C     BWORK   LOGICAL array, dimension (2*N)
 C
@@ -194,9 +192,9 @@ C                   column rank in respect to the tolerance EPS;
 C             = 2:  if the matrix | A-j*omega*I  B1  |  had not full row
 C                                 |    C2        D21 |
 C                   rank in respect to the tolerance EPS;
-C             = 3:  if the matrix D12 had not full column rank in 
+C             = 3:  if the matrix D12 had not full column rank in
 C                   respect to the tolerance TOL;
-C             = 4:  if the matrix D21 had not full row rank in respect 
+C             = 4:  if the matrix D21 had not full row rank in respect
 C                   to the tolerance TOL;
 C             = 5:  if the singular value decomposition (SVD) algorithm
 C                   did not converge (when computing the SVD of one of
@@ -210,15 +208,15 @@ C                   there are numerical difficulties);
 C             = 8:  if the Y-Riccati equation was not solved
 C                   successfully (the controller is not admissible or
 C                   there are numerical difficulties);
-C             = 9:  if the determinant of Im2 + Tu*D11HAT*Ty*D22 is 
+C             = 9:  if the determinant of Im2 + Tu*D11HAT*Ty*D22 is
 C                   zero [3].
 C
 C     METHOD
 C
 C     The routine implements the Glover's and Doyle's 1988 formulas [1],
 C     [2] modified to improve the efficiency as described in [3].
-C     
-C     REFERENCES 
+C
+C     REFERENCES
 C
 C     [1] Glover, K. and Doyle, J.C.
 C         State-space formulae for all stabilizing controllers that
@@ -239,7 +237,7 @@ C
 C     NUMERICAL ASPECTS
 C
 C     The accuracy of the result depends on the condition numbers of the
-C     input and output transformations and on the condition numbers of 
+C     input and output transformations and on the condition numbers of
 C     the two Riccati equations, as given by the values of RCOND(1),
 C     RCOND(2), RCOND(3) and RCOND(4), respectively.
 C
@@ -256,7 +254,7 @@ C     KEYWORDS
 C
 C     Algebraic Riccati equation, H-infinity optimal control, robust
 C     control.
-C 
+C
 C     ******************************************************************
 C
 C     .. Parameters ..
@@ -292,14 +290,14 @@ C     ..
 C     .. Intrinsic Functions ..
       INTRINSIC          DBLE, INT, MAX, SQRT
 C     ..
-C     .. Executable Statements ..      
+C     .. Executable Statements ..
 C
 C     Decode and Test input parameters.
 C
       M1  = M - NCON
       M2  = NCON
       NP1 = NP - NMEAS
-      NP2 = NMEAS  
+      NP2 = NMEAS
 C
       INFO = 0
       IF( N.LT.0 ) THEN
@@ -317,7 +315,7 @@ C
       ELSE IF( LDA.LT.MAX( 1, N ) ) THEN
          INFO = -8
       ELSE IF( LDB.LT.MAX( 1, N ) ) THEN
-         INFO = -10  
+         INFO = -10
       ELSE IF( LDC.LT.MAX( 1, NP ) ) THEN
          INFO = -12
       ELSE IF( LDD.LT.MAX( 1, NP ) ) THEN
@@ -338,20 +336,20 @@ C
          ND2 = M1 - NP2
          LW1 = ( N + NP1 + 1 )*( N + M2 ) + MAX( 3*( N + M2 ) + N + NP1,
      $                                           5*( N + M2 ) )
-         LW2 = ( N + NP2 )*( N + M1 + 1 ) + MAX( 3*( N + NP2 ) + N + 
+         LW2 = ( N + NP2 )*( N + M1 + 1 ) + MAX( 3*( N + NP2 ) + N +
      $                                           M1, 5*( N + NP2 ) )
          LW3 = M2 + NP1*NP1 + MAX( NP1*MAX( N, M1 ), 3*M2 + NP1, 5*M2 )
          LW4 = NP2 + M1*M1  + MAX( MAX( N, NP1 )*M1, 3*NP2 + M1, 5*NP2 )
-         LW5 = 2*N*N + N*( M + NP ) + 
-     $         MAX( 1, M*M + MAX( 2*M1, 3*N*N + 
+         LW5 = 2*N*N + N*( M + NP ) +
+     $         MAX( 1, M*M + MAX( 2*M1, 3*N*N +
      $                            MAX( N*M, 10*N*N + 12*N + 5 ) ),
      $              NP*NP + MAX( 2*NP1, 3*N*N +
      $                           MAX( N*NP, 10*N*N + 12*N + 5 ) ) )
          LW6 = 2*N*N + N*( M + NP ) +
-     $         MAX( 1, M2*NP2 + NP2*NP2 + M2*M2 + 
+     $         MAX( 1, M2*NP2 + NP2*NP2 + M2*M2 +
      $                 MAX( ND1*ND1 + MAX( 2*ND1, ( ND1 + ND2 )*NP2 ),
-     $                      ND2*ND2 + MAX( 2*ND2, ND2*M2 ), 3*N, 
-     $                      N*( 2*NP2 + M2 ) + 
+     $                      ND2*ND2 + MAX( 2*ND2, ND2*M2 ), 3*N,
+     $                      N*( 2*NP2 + M2 ) +
      $                      MAX( 2*N*M2, M2*NP2 +
      $                              MAX( M2*M2 + 3*M2, NP2*( 2*NP2 +
      $                                   M2 + MAX( NP2, N ) ) ) ) ) )
@@ -359,7 +357,7 @@ C
      $            MAX( 1, LW1, LW2, LW3, LW4, LW5, LW6 )
          IF( LDWORK.LT.MINWRK )
      $      INFO = -27
-      END IF       
+      END IF
       IF( INFO.NE.0 ) THEN
          CALL XERBLA( 'SB10FD', -INFO )
          RETURN
@@ -383,7 +381,7 @@ C
 C        Set the default value of the tolerance.
 C
          TOLL = SQRT( DLAMCH( 'Epsilon' )  )
-      END IF      
+      END IF
 C
 C     Workspace usage.
 C
