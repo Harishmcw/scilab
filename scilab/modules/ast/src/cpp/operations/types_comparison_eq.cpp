@@ -2158,31 +2158,27 @@ InternalType *GenericComparisonEqual(InternalType *_pLeftOperand, InternalType *
 template<class T, class U, class O>
 InternalType* compequal_M_M(T *_pL, U *_pR)
 {
-    if (checkSameSize(_pL, _pR) == false)
+    //check dims
+    int iDimsL = _pL->getDims();
+    int iDimsR = _pR->getDims();
+
+    if (iDimsL != iDimsR)
     {
-        O* pOut = nullptr;
-        try
+        return new Bool(false);
+    }
+
+    int* piDimsL = _pL->getDimsArray();
+    int* piDimsR = _pR->getDimsArray();
+
+    for (int i = 0; i < iDimsL; ++i)
+    {
+        if (piDimsL[i] != piDimsR[i])
         {
-            auto plan = makeExpandPlan(_pL, _pR, pOut, op);
-
-            auto l = _pL->get();
-            auto r = _pR->get();
-            auto o = pOut->get();
-
-            expandApply(plan, [&](int iL, int iR, int iO)
-            {
-                compequal(l[iL], r[iR], o + iO);
-            });
-
-            return pOut;
-        }
-        catch (ast::InternalError& e)
-        {
-            return new types::Bool(false);
+            return new Bool(false);
         }
     }
 
-    O* pOut = new O(_pL->getDims(), _pL->getDimsArray());
+    O* pOut = new O(iDimsL, piDimsL);
     int iSize = pOut->getSize();
 
     compequal(_pL->get(), iSize, _pR->get(), pOut->get());
@@ -2192,32 +2188,27 @@ InternalType* compequal_M_M(T *_pL, U *_pR)
 template<class T, class U, class O>
 InternalType* compequal_M_MC(T *_pL, U *_pR)
 {
-    if (checkSameSize(_pL, _pR) == false)
+    //check dims
+    int iDimsL = _pL->getDims();
+    int iDimsR = _pR->getDims();
+
+    if (iDimsL != iDimsR)
     {
-        O* pOut = nullptr;
-        try
+        return new Bool(false);
+    }
+
+    int* piDimsL = _pL->getDimsArray();
+    int* piDimsR = _pR->getDimsArray();
+
+    for (int i = 0; i < iDimsL; ++i)
+    {
+        if (piDimsL[i] != piDimsR[i])
         {
-            auto plan = makeExpandPlan(_pL, _pR, pOut, op);
-
-            auto l = _pL->get();
-            auto rr = _pR->get();
-            auto ri = _pR->getImg();
-            auto o = pOut->get();
-
-            expandApply(plan, [&](int iL, int iR, int iO)
-            {
-                compequal(l[iL], (T::type)0, rr[iR], ri[iR], o + iO);
-            });
-
-            return pOut;
-        }
-        catch (ast::InternalError& e)
-        {
-            return new types::Bool(false);
+            return new Bool(false);
         }
     }
 
-    O* pOut = new O(_pL->getDims(), _pL->getDimsArray());
+    O* pOut = new O(iDimsL, piDimsL);
     int iSize = pOut->getSize();
 
     compequal(_pL->get(), iSize, _pR->get(), _pR->getImg(), pOut->get());
@@ -2387,32 +2378,27 @@ InternalType* compequal_S_B(T *_pL, U *_pR)
 template<class T, class U, class O>
 InternalType* compequal_MC_M(T *_pL, U *_pR)
 {
-    if (checkSameSize(_pL, _pR) == false)
+    //check dims
+    int iDimsL = _pL->getDims();
+    int iDimsR = _pR->getDims();
+
+    if (iDimsL != iDimsR)
     {
-        O* pOut = nullptr;
-        try
+        return new Bool(false);
+    }
+
+    int* piDimsL = _pL->getDimsArray();
+    int* piDimsR = _pR->getDimsArray();
+
+    for (int i = 0; i < iDimsL; ++i)
+    {
+        if (piDimsL[i] != piDimsR[i])
         {
-            auto plan = makeExpandPlan(_pL, _pR, pOut, op);
-
-            auto lr = _pL->get();
-            auto li = _pL->getImg();
-            auto r = _pR->get();
-            auto o = pOut->get();
-
-            expandApply(plan, [&](int iL, int iR, int iO)
-            {
-                compequal(lr[iL], li[iL], r[iR], (U::type)0, o + iO);
-            });
-
-            return pOut;
-        }
-        catch (ast::InternalError& e)
-        {
-            return new types::Bool(false);
+            return new Bool(false);
         }
     }
 
-    O* pOut = new O(_pL->getDims(), _pL->getDimsArray());
+    O* pOut = new O(iDimsL, piDimsL);
     int iSize = pOut->getSize();
 
     compequal(_pL->get(), _pL->getImg(), iSize, _pR->get(), pOut->get());
@@ -2422,33 +2408,27 @@ InternalType* compequal_MC_M(T *_pL, U *_pR)
 template<class T, class U, class O>
 InternalType* compequal_MC_MC(T *_pL, U *_pR)
 {
-    if (checkSameSize(_pL, _pR) == false)
+    //check dims
+    int iDimsL = _pL->getDims();
+    int iDimsR = _pR->getDims();
+
+    if (iDimsL != iDimsR)
     {
-        O* pOut = nullptr;
-        try
+        return new Bool(false);
+    }
+
+    int* piDimsL = _pL->getDimsArray();
+    int* piDimsR = _pR->getDimsArray();
+
+    for (int i = 0; i < iDimsL; ++i)
+    {
+        if (piDimsL[i] != piDimsR[i])
         {
-            auto plan = makeExpandPlan(_pL, _pR, pOut, op);
-
-            auto lr = _pL->get();
-            auto li = _pL->getImg();
-            auto rr = _pR->get();
-            auto ri = _pR->getImg();
-            auto o = pOut->get();
-
-            expandApply(plan, [&](int iL, int iR, int iO)
-            {
-                compequal(lr[iL], li[iL], rr[iR], ri[iR], o + iO);
-            });
-
-            return pOut;
-        }
-        catch (ast::InternalError& e)
-        {
-            return new types::Bool(false);
+            return new Bool(false);
         }
     }
 
-    O* pOut = new O(_pL->getDims(), _pL->getDimsArray());
+    O* pOut = new O(iDimsL, piDimsL);
     int iSize = pOut->getSize();
 
     compequal(_pL->get(), _pL->getImg(), iSize, _pR->get(), _pR->getImg(), pOut->get());
@@ -3468,7 +3448,7 @@ types::InternalType* compequal_M_M<GraphicHandle, GraphicHandle, Bool>(GraphicHa
     /* check dimension*/
     if (checkSameSize(_pL, _pR) == false)
     {
-        throw ast::InternalError(errorSameSize(_pL, _pR, op));
+        return new Bool(false);
     }
 
     Bool* pOut = new Bool(_pL->getDims(), _pL->getDimsArray());

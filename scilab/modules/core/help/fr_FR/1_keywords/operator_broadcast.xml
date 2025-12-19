@@ -35,7 +35,7 @@
                 <listitem>
                     <para>
                         Scalaires, vecteurs, matrices ou hypermatrices de nombres (réels ou complexes),
-                        entiers codés, polynômes, rationnels ou chaînes, selon l'opérateur appliqué.
+                        entiers codés, polynômes ou chaînes, selon l'opérateur appliqué.
                     </para>
                 </listitem>
             </varlistentry>
@@ -50,25 +50,21 @@
             <literal>1</literal>. La taille obtenue est le maximum des deux formes, dimension par dimension.
         </para>
         <para>
-            Si, après avoir complété avec des <literal>1</literal>, une dimension diffère et qu'aucun
-            opérande n'a <literal>1</literal> sur cet axe, le calcul s'arrête avec l'erreur habituelle
-            <literal>"Mauvaises dimensions pour l'opération"</literal>.
-        </para>
-        <para>
             Un scalaire est un cas particulier où toutes les dimensions valent <literal>1</literal> :
             l'extension des scalaires est donc un sous-cas du broadcast.
         </para>
         <para>
-            Le broadcast est actuellement implémenté pour l'opérateur <literal>+</literal>
-            (addition numérique, concaténation de texte, addition de polynômes et d'entiers codés).
-            Les autres opérateurs requièrent encore des dimensions identiques tant qu'ils
-            n'adoptent pas la même règle.
+            Le broadcast est actuellement implémenté pour les opérateurs suivants :
+            <literal>+</literal> (addition), <literal>-</literal> (soustraction),
+            <literal>.*</literal> (multiplication élément par élément),
+            <literal>./</literal> (division à droite élément par élément),
+            et <literal>.^</literal> (puissance élément par élément).
         </para>
     </refsection>
     <refsection>
         <title>Exemples</title>
         <programlisting role="example"><![CDATA[
-// Doubles
+// Addition avec broadcast
 a = [1; 2];
 b = [10 20 30];
 a + b
@@ -80,6 +76,61 @@ a + b
  ans  =
    11.   21.   31.
    12.   22.   32.
+]]></screen>
+    <programlisting role="example"><![CDATA[
+// Soustraction avec broadcast
+a = [1; 2];
+b = [10 20 30];
+b - a
+ ]]></programlisting>
+    <screen><![CDATA[
+--> b - a
+ ans  =
+   9.    19.   29.
+   8.    18.   28.
+]]></screen>
+    <programlisting role="example"><![CDATA[
+// Multiplication élément par élément avec broadcast
+a = [1; 2; 3];
+b = [10 20];
+a .* b
+ ]]></programlisting>
+    <screen><![CDATA[
+--> a = [1; 2; 3];
+--> b = [10 20];
+--> a .* b
+ ans  =
+   10.   20.
+   20.   40.
+   30.   60.
+]]></screen>
+    <programlisting role="example"><![CDATA[
+// Division élément par élément avec broadcast
+a = [100; 200];
+b = [1 2 4];
+a ./ b
+ ]]></programlisting>
+    <screen><![CDATA[
+--> a = [100; 200];
+--> b = [1 2 4];
+--> a ./ b
+ ans  =
+   100.   50.   25.
+   200.   100.  50.
+]]></screen>
+    <programlisting role="example"><![CDATA[
+// Puissance élément par élément avec broadcast
+a = [2; 3];
+b = [1 2 3];
+a .^ b
+ ]]></programlisting>
+    <screen><![CDATA[
+--> a = [2; 3];
+--> b = [1 2 3];
+--> a .^ b
+ ans  =
+   2.   4.   8.
+   3.   9.   27.
 ]]></screen>
     <programlisting role="example"><![CDATA[
 // Complex doubles
@@ -123,22 +174,22 @@ Operator +: Wrong dimensions for operation [2x2] + [3x2], same dimensions expect
         <title>Voir aussi</title>
         <simplelist type="inline">
             <member>
-                <link linkend="plus">plus</link>
+                <link linkend="plus">addition</link>
             </member>
             <member>
-                <link linkend="minus">minus</link>
+                <link linkend="minus">soustraction</link>
             </member>
             <member>
-                <link linkend="size">size</link>
+                <link linkend="star">multiplication</link>
             </member>
             <member>
-                <link linkend="ndims">ndims</link>
+                <link linkend="slash">division</link>
             </member>
             <member>
-                <link linkend="symbols">symbols</link>
+                <link linkend="hat">puissance</link>
             </member>
             <member>
-                <link linkend="overloading">overloading</link>
+                <link linkend="symbols">opérateurs</link>
             </member>
         </simplelist>
     </refsection>

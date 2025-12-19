@@ -29,8 +29,8 @@
                 <listitem>
                     <para>
                         Scalars, vectors, matrices or hypermatrices of numbers (real or complex),
-                        encoded integers, polynomials, rationals or texts, according to the
-                        operator being applied.
+                        encoded integers, polynomials or texts, according to the operator being
+                        applied.
                     </para>
                 </listitem>
             </varlistentry>
@@ -45,24 +45,21 @@
             The resulting size is the per-dimension maximum of both shapes.
         </para>
         <para>
-            If, after padding with trailing ones, a dimension differs and neither operand has
-            <literal>1</literal> on this axis, the computation stops with the usual
-            <literal>"Wrong dimensions for operation"</literal> error.
-        </para>
-        <para>
             A scalar is just a special case where all dimensions are singletons, so scalar
             expansion is naturally covered by broadcasting.
         </para>
         <para>
-            Broadcasting is currently implemented for the <literal>+</literal> operator
-            (numeric addition, text concatenation, polynomial and encoded integer addition).
-            Other operators still require identical dimensions until they adopt the same rule.
+            Broadcasting is currently implemented for the following operators:
+            <literal>+</literal> (addition), <literal>-</literal> (subtraction),
+            <literal>.*</literal> (element-wise multiplication),
+            <literal>./</literal> (element-wise right division),
+            and <literal>.^</literal> (element-wise power).
         </para>
     </refsection>
     <refsection>
         <title>Examples</title>
-        <programlisting role="example"><![CDATA[
-// Doubles
+    <programlisting role="example"><![CDATA[
+// Addition with broadcasting
 a = [1; 2];
 b = [10 20 30];
 a + b
@@ -74,6 +71,61 @@ a + b
  ans  =
    11.   21.   31.
    12.   22.   32.
+]]></screen>
+    <programlisting role="example"><![CDATA[
+// Subtraction with broadcasting
+a = [1; 2];
+b = [10 20 30];
+b - a
+ ]]></programlisting>
+    <screen><![CDATA[
+--> b - a
+ ans  =
+   9.    19.   29.
+   8.    18.   28.
+]]></screen>
+    <programlisting role="example"><![CDATA[
+// Element-wise multiplication with broadcasting
+a = [1; 2; 3];
+b = [10 20];
+a .* b
+ ]]></programlisting>
+    <screen><![CDATA[
+--> a = [1; 2; 3];
+--> b = [10 20];
+--> a .* b
+ ans  =
+   10.   20.
+   20.   40.
+   30.   60.
+]]></screen>
+    <programlisting role="example"><![CDATA[
+// Element-wise division with broadcasting
+a = [100; 200];
+b = [1 2 4];
+a ./ b
+ ]]></programlisting>
+    <screen><![CDATA[
+--> a = [100; 200];
+--> b = [1 2 4];
+--> a ./ b
+ ans  =
+   100.   50.   25.
+   200.   100.  50.
+]]></screen>
+    <programlisting role="example"><![CDATA[
+// Element-wise power with broadcasting
+a = [2; 3];
+b = [1 2 3];
+a .^ b
+ ]]></programlisting>
+    <screen><![CDATA[
+--> a = [2; 3];
+--> b = [1 2 3];
+--> a .^ b
+ ans  =
+   2.   4.   8.
+   3.   9.   27.
 ]]></screen>
     <programlisting role="example"><![CDATA[
 // Complex doubles
@@ -117,22 +169,22 @@ Operator +: Wrong dimensions for operation [2x2] + [3x2], same dimensions expect
         <title>See also</title>
         <simplelist type="inline">
             <member>
-                <link linkend="plus">plus</link>
+                <link linkend="plus">addition</link>
             </member>
             <member>
-                <link linkend="minus">minus</link>
+                <link linkend="minus">subtraction</link>
             </member>
             <member>
-                <link linkend="size">size</link>
+                <link linkend="star">multiplication</link>
             </member>
             <member>
-                <link linkend="ndims">ndims</link>
+                <link linkend="slash">division</link>
+            </member>
+            <member>
+                <link linkend="hat">power</link>
             </member>
             <member>
                 <link linkend="symbols">operators</link>
-            </member>
-            <member>
-                <link linkend="overloading">overloading</link>
             </member>
         </simplelist>
     </refsection>
