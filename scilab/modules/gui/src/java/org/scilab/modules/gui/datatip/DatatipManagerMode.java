@@ -27,6 +27,12 @@ import java.awt.event.MouseEvent;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Stack;
+import java.util.Locale;
+
+import java.awt.Toolkit;
+import java.awt.datatransfer.Clipboard;
+import java.awt.datatransfer.DataFlavor;
+import java.awt.datatransfer.StringSelection;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -208,15 +214,69 @@ public class DatatipManagerMode {
         return (datatip != null);
     }
 
-    public boolean pickAndDelete(Integer x, Integer y) {
-        Integer pos[] = {x, y};
+    public boolean pickAndCopyOrDelete(MouseEvent e) {
+        Integer pos[] = {e.getX(), e.getY()};
         Integer datatip = (new EntityPicker()).pickDatatip(figureUid, pos);
 
         if (datatip != null) {
-            DatatipDelete.deleteDatatip(datatip);
-            if (datatip.equals(selectedTip)) {
-                selectedTip = null;
+
+            JPopupMenu menu = new JPopupMenu();
+
+            JMenuItem copyxy = new JMenuItem(Messages.gettext("Copy to Clipboard"));
+            copyxy.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent actionEvent) {
+                Double[] tip_pos = (Double[])GraphicController.getController().getProperty(datatip, GraphicObjectProperties.__GO_DATATIP_DATA__);
+                Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+                String retView = (String) GraphicController.getController().getProperty(datatip, GraphicObjectProperties.__GO_DATATIP_DISPLAY_COMPONENTS__);
+                if (retView == "xyz") {
+                    clipboard.setContents(new StringSelection(String.format(Locale.ROOT,"%10.8g\t%10.8g\t%10.8g", tip_pos[0],tip_pos[1],tip_pos[2])), null);
+                } else {
+                    clipboard.setContents(new StringSelection(String.format(Locale.ROOT,"%10.8g\t%10.8g", tip_pos[0],tip_pos[1])), null);
+                }
             }
+            });
+
+            JMenuItem copyxyall = new JMenuItem(Messages.gettext("Copy all to Clipboard"));
+            copyxyall.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent actionEvent) {
+                Integer polyline = (Integer) GraphicController.getController().getProperty(datatip, GraphicObjectProperties.__GO_PARENT__);
+                Integer[] datatips = (Integer[]) GraphicController.getController().getProperty(polyline, GraphicObjectProperties.__GO_DATATIPS__);
+                Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+                String retView = (String) GraphicController.getController().getProperty(datatip, GraphicObjectProperties.__GO_DATATIP_DISPLAY_COMPONENTS__);
+                String datatipText = new String();
+                if (retView == "xyz") {
+                    for (Integer datatip : datatips) {
+                        Double[] tip_pos = (Double[])GraphicController.getController().getProperty(datatip, GraphicObjectProperties.__GO_DATATIP_DATA__);
+                        datatipText = datatipText + String.format(Locale.ROOT,"%10.8g\t%10.8g\t%10.8g\n", tip_pos[0],tip_pos[1],tip_pos[2]);
+                    }
+                } else {
+                    for (Integer datatip : datatips) {
+                        Double[] tip_pos = (Double[])GraphicController.getController().getProperty(datatip, GraphicObjectProperties.__GO_DATATIP_DATA__);
+                        datatipText = datatipText + String.format(Locale.ROOT,"%10.8g\t%10.8g\n", tip_pos[0],tip_pos[1]);
+                    }
+                }
+                System.out.printf("%s",datatipText);
+                clipboard.setContents(new StringSelection(datatipText), null);
+            }
+            });
+
+            JMenuItem delete = new JMenuItem(Messages.gettext("Delete"));
+            delete.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent actionEvent) {
+                DatatipDelete.deleteDatatip(datatip);
+                if (datatip.equals(selectedTip)) {
+                    selectedTip = null;
+                }
+            }
+            });
+
+            menu.add(copyxy);
+            menu.add(copyxyall);
+            menu.add(delete);
+
+            menu.show(e.getComponent(), e.getX(), e.getY());
+
+            /**/
         }
         return (datatip != null);
     }
