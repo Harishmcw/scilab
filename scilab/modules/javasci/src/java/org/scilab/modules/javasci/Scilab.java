@@ -21,6 +21,7 @@ package org.scilab.modules.javasci;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.UUID;
 
 import org.scilab.modules.types.ScilabType;
 import org.scilab.modules.types.ScilabTypeEnum;
@@ -30,6 +31,7 @@ import org.scilab.modules.types.ScilabList;
 import org.scilab.modules.types.ScilabMList;
 import org.scilab.modules.types.ScilabTList;
 import org.scilab.modules.types.ScilabString;
+import org.scilab.modules.types.ScilabStruct;
 import org.scilab.modules.types.ScilabBoolean;
 import org.scilab.modules.types.ScilabBooleanSparse;
 import org.scilab.modules.types.ScilabInteger;
@@ -603,7 +605,7 @@ public class Scilab {
      * @return return the variable
      * @throws UnsupportedTypeException Type not managed yet.
      */
-    public static ScilabType getInCurrentScilabSession(String varname) throws JavasciException {
+    public ScilabType getInCurrentScilabSession(String varname) throws JavasciException {
         return getInCurrentScilabSession(varname, false);
     }
 
@@ -625,13 +627,12 @@ public class Scilab {
      * @return return the variable
      * @throws UnsupportedTypeException Type not managed yet.
      */
-    public static ScilabType getInCurrentScilabSession(String varname, boolean byref) throws JavasciException {
+    public ScilabType getInCurrentScilabSession(String varname, boolean byref) throws JavasciException {
         ScilabTypeEnum sciType = getVariableTypeInCurrentScilabSession(varname);
         switch (sciType) {
             case sci_matrix:
             case sci_boolean:
             case sci_strings:
-
             case sci_poly:
             case sci_sparse:
             case sci_boolean_sparse:
@@ -641,7 +642,6 @@ public class Scilab {
                 return ScilabVariablesJavasci.getScilabVariable(varname, true, byref);
             case sci_ints:
                 ScilabIntegerTypeEnum typeInt = Call_Scilab.getIntegerPrecision(varname);
-
                 switch (typeInt) {
                     case sci_int8:
                     case sci_uint8:
@@ -654,9 +654,22 @@ public class Scilab {
                     case sci_uint64:
                         // will be available in Scilab 6
                         throw new UnsupportedTypeException("64 bit (signed and unsigned) integer types not managed in Scilab 5.X");
-
                 }
-
+            case sci_struct:
+            	ScilabStruct newStruct = new ScilabStruct(varname);
+            	String tmpName = "___Javasci__tmpData";
+            	exec(tmpName + " = fieldnames(" + varname + ")");
+            	ScilabString sciFieldNames = (ScilabString) get(tmpName);
+            	//System.out.println(sciFieldNames);
+            	String[][] fieldNames = sciFieldNames.getData();
+            	for (int i = 0 ; i < fieldNames.length ; ++i) {
+            		for (int j = 0 ; j < fieldNames[i].length ; ++j) {
+            			//System.out.println("=== getting " + fieldNames[i][j]);
+            			exec(tmpName + " = " + varname + "." + fieldNames[i][j]);
+            			newStruct.setField(fieldNames[i][j], get(tmpName));
+            		}
+            	}
+            	return newStruct;
             default:
                 throw new UnsupportedTypeException("Type not managed: " + sciType);
         }
@@ -780,6 +793,34 @@ public class Scilab {
                 ScilabMList sciMList = (ScilabMList) theVariable;
                 err = Call_ScilabJNI.putList(varname, sciMList.getSerializedObject(), 'm');
                 break;
+            case sci_struct :
+            	ScilabStruct sciStruct = (ScilabStruct) theVariable;
+            	err = Call_Scilab.putStruct(varname);
+            	if (err != 0) break;
+            	for (String key : sciStruct.getFieldNames()) {
+            		ScilabType fieldValue = sciStruct.getField(key);
+            		if (fieldValue == null) {
+            			err = notHandledError;
+            			break;
+            		}
+            		switch (fieldValue.getType()) {
+            			case sci_matrix :
+            				ScilabDouble dblValue = (ScilabDouble) fieldValue;
+            				err = Call_Scilab.setStructFieldDouble(varname, key, dblValue.getRealPart());
+            				break;
+            			case sci_strings :
+            				ScilabString stringValue = (ScilabString) fieldValue;
+            				err = Call_Scilab.setStructFieldString(varname, key, stringValue.getData());
+            				break;
+            			case sci_boolean :
+            				ScilabBoolean booleanValue = (ScilabBoolean) fieldValue;
+            				err = Call_Scilab.setStructFieldBoolean(varname, key, booleanValue.getData());
+            				break;
+           				default :
+           					err = notHandledError;
+            		}
+            		if (err != 0) break;
+            	}
         }
 
         if (err == notHandledError) {

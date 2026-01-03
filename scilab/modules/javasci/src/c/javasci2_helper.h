@@ -37,6 +37,16 @@
 typedef unsigned char byte;
 
 /**
+ * Return the real type of a scilab variable
+ * struct => sci_sctruct
+ * cell => sci_cell
+ *
+ * @param variableName The name of the variable
+ * @return the type of the variable (see sci_types)
+ */
+sci_types getType(char *variableName);
+
+/**
  * If the variable is complex or not
  *
  * @param variableName The name of the variable
@@ -407,4 +417,41 @@ BOOL isExistingVariable(char* variableName);
  * @return TRUE if the given variable is complex, FALSE otherwise
  */
 BOOL isComplexVar(char *variableName);
+
+/**
+* Set a structure fiel as double
+* 
+* @param _pstVarName The name of the variable
+* @param _pstFieldName The name of the field
+* @param vaiable The double data to set
+* @param iRow Number of rows
+* @param iCol Number of columns
+* @return 0 if successfull, != 0 otherwise
+*/
+int setStructFieldDouble(char* _pstVarName, char* _pstFieldName, double variable[], int iRow, int iCol);
+
+/**
+ * Set a structure fiel as string
+ *
+ * @param _pstVarName The name of the variable
+ * @param _pstFieldName The name of the field
+ * @param data The string data to set
+ * @param iRow Number of rows
+ * @param iCol Number of columns
+ * @return 0 if successfull, != 0 otherwise
+ */
+int setStructFieldString(char* _pstVarName, char* _pstFieldName, char **data, int iRow, int iCol);
+
+/**
+ * Set a structure fiel as boolean
+ *
+ * @param _pstVarName The name of the variable
+ * @param _pstFieldName The name of the field
+ * @param data The boolean data to set
+ * @param iRow Number of rows
+ * @param iCol Number of columns
+ * @return 0 if successfull, != 0 otherwise
+ */
+int setStructFieldBoolean(char* _pstVarName, char* _pstFieldName, BOOL *data, int iRow, int iCol);
+
 #endif /* __JAVASCI2_HELPER_H__ */

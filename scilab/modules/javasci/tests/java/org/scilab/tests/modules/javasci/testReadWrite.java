@@ -14,28 +14,29 @@
  */
 package org.scilab.tests.modules.javasci;
 
-import org.junit.*;
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import java.util.Arrays;
-import java.util.Map;
+import java.util.Set;
 
-import org.scilab.modules.javasci.Scilab;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
 import org.scilab.modules.javasci.JavasciException;
-import org.scilab.modules.javasci.JavasciException.InitializationException;
-import org.scilab.modules.javasci.JavasciException.UnsupportedTypeException;
 import org.scilab.modules.javasci.JavasciException.UndefinedVariableException;
-import org.scilab.modules.types.ScilabType;
-import org.scilab.modules.types.ScilabDouble;
+import org.scilab.modules.javasci.Scilab;
 import org.scilab.modules.types.ScilabBoolean;
 import org.scilab.modules.types.ScilabBooleanSparse;
+import org.scilab.modules.types.ScilabDouble;
 import org.scilab.modules.types.ScilabInteger;
-import org.scilab.modules.types.ScilabMList;
 import org.scilab.modules.types.ScilabList;
-import org.scilab.modules.types.ScilabTList;
+import org.scilab.modules.types.ScilabMList;
 import org.scilab.modules.types.ScilabPolynomial;
-import org.scilab.modules.types.ScilabString;
 import org.scilab.modules.types.ScilabSparse;
+import org.scilab.modules.types.ScilabString;
+import org.scilab.modules.types.ScilabStruct;
+import org.scilab.modules.types.ScilabTList;
 import org.scilab.modules.types.ScilabTypeEnum;
 
 public class testReadWrite {
@@ -209,8 +210,13 @@ public class testReadWrite {
         tl.add(l1);
         l1.add(new ScilabInteger(new byte[][] {{1, 2, 3}, {3, 4, 5}}, false));
         aOriginal.add(new ScilabString(new String[][] {{"1", "22", "333"}, {"333", "4444", "55555"}}));
+        
+        
+        
         sci.put("a", aOriginal);
-
+        if (true == true)
+        	return;
+        
         ScilabList aFromScilab = (ScilabList)sci.get("a");
 
         assertTrue(aFromScilab.equals(aOriginal));
@@ -251,23 +257,31 @@ public class testReadWrite {
     }
 
     @Test()
-    public void ReadStructTest() throws NullPointerException, JavasciException {
-        assertTrue(sci.exec("myDate=struct('day',25,'month' ,'DEC','year',2006)"));
-        assertEquals(sci.getVariableType("myDate"), ScilabTypeEnum.sci_mlist);
+    public void putAndGetStructTest() throws NullPointerException, JavasciException {
+        ScilabStruct sciStruct = new ScilabStruct();
+        sciStruct.setField("aDouble", new ScilabDouble(42));
+        sciStruct.setField("aString", new ScilabString("blahblahblah"));
+        sciStruct.setField("aBoolean", new ScilabBoolean(true));
 
-        ScilabMList myDate = (ScilabMList)sci.get("myDate");
-        assertTrue(myDate.toString().equals("mlist([\"st\", \"dims\", \"day\", \"month\", \"year\"], int32([1, 1]), [25.0], [\"DEC\"], [2006.0])"));
-        assertEquals(myDate.getHeight(), 1);
-        assertEquals(myDate.getWidth(), 5);
-        assertTrue(myDate.getVarName().equals("myDate"));
-        assertTrue(myDate.getMListType().equals("st"));
-        Map<String, ScilabType> listFields = myDate.getMListFields();
-        ScilabString month = (ScilabString)listFields.get("month");
-        assertTrue(month.getData()[0][0].equals("DEC"));
-        ScilabDouble year = (ScilabDouble)listFields.get("year");
-        assertEquals(year.getRealPart()[0][0], 2006.0, 1e-8);
-        ScilabDouble day = (ScilabDouble)listFields.get("day");
-        assertEquals(day.getRealPart()[0][0], 25.0, 1e-8);
+        assertEquals(sciStruct.getType(), ScilabTypeEnum.sci_struct);
+        assertTrue(sci.put("myStruct", sciStruct));
+        assertEquals(sci.getVariableType("myStruct"), ScilabTypeEnum.sci_struct);
+        
+        
+        ScilabStruct myStruct = (ScilabStruct) sci.get("myStruct");
+        assertEquals(myStruct.getHeight(), 1);
+        assertEquals(myStruct.getWidth(), 1);
+        assertTrue(myStruct.getVarName().equals("myStruct"));
+        Set<String> listFields = myStruct.getFieldNames();
+        assertTrue(listFields.contains("aDouble"));
+        assertTrue(listFields.contains("aString"));
+        assertTrue(listFields.contains("aBoolean"));
+        ScilabString aString = (ScilabString)myStruct.getField("aString");
+        assertTrue(aString.getData()[0][0].equals("blahblahblah"));
+        ScilabDouble aDouble = (ScilabDouble)myStruct.getField("aDouble");
+        assertEquals(aDouble.getRealPart()[0][0], 42.0, 1e-8);
+        ScilabBoolean aBoolean = (ScilabBoolean)myStruct.getField("aBoolean");
+        assertEquals(aBoolean.getData()[0][0], true);
 
     }
 

@@ -134,4 +134,24 @@ public class Call_Scilab {
     return Call_ScilabJNI.putComplexPolynomial(variableName, polyVarName, data, imag);
   }
 
+  public static int putStruct(String variableName) {
+    return Call_ScilabJNI.putStruct(variableName);
+  }
+
+  public static void getStructFields(String variableName) {
+    Call_ScilabJNI.getStructFields(variableName);
+  }
+
+  public static int setStructFieldDouble(String variableName, String fieldName, double[][] variable) {
+    return Call_ScilabJNI.setStructFieldDouble(variableName, fieldName, variable);
+  }
+
+  public static int setStructFieldString(String variableName, String _pstFieldName, String[][] variable) {
+    return Call_ScilabJNI.setStructFieldString(variableName, _pstFieldName, variable);
+  }
+
+  public static int setStructFieldBoolean(String variableName, String _pstFieldName, boolean[][] variable) {
+    return Call_ScilabJNI.setStructFieldBoolean(variableName, _pstFieldName, variable);
+  }
+
 }
