@@ -234,8 +234,6 @@ linux_advanced:
 windows_atoms:
   extends: .windows_test
   stage: test_atoms
-  variables:
-    ARCH: "x64"
   parallel:
     matrix:
       - TEST: [atoms]

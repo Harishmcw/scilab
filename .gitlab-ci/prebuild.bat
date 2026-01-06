@@ -1,6 +1,7 @@
-﻿@echo off
+﻿REM Generate prerequirement package
 
-set ARCH=x64
+@echo off
+
 set LOGDIR="%SCI_VERSION_STRING%"
 
 if "%1" == "" (
