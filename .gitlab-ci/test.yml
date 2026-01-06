@@ -11,8 +11,6 @@
 .windows_test:
   stage: test
   tags: [x64_windows, shell, scilab]
-  needs:
-    - windows_install
   variables:
     ARTIFACT_DOWNLOAD_ATTEMPTS: 3
     GET_SOURCES_ATTEMPTS: 3
@@ -53,14 +51,6 @@
   stage: test
   tags: [x86_64-linux-gnu, docker, scilab]
   image: ${SCI_REGISTRY_IMAGE}/ubuntu-22.04:${DOCKER_TAG}
-  needs:
-    - job: linux_build_release
-      optional: true
-    - job: linux_build_nightly
-      optional: true
-    - job: linux_build_mr
-      optional: true
-    - linux_set_env
   variables:
     ARTIFACT_DOWNLOAD_ATTEMPTS: 3
     EXECUTOR_JOB_SECTION_ATTEMPTS: 3
@@ -125,6 +115,8 @@ windows_install:
 
 windows_basic:
   extends: .windows_test
+  needs: &WINDOWS_NEEDS
+    - windows_install
   parallel:
     matrix: &BASIC_TEST_ANCHOR
       - TEST:
@@ -153,6 +145,7 @@ windows_basic:
 
 windows_intermediate:
   extends: .windows_test
+  needs: *WINDOWS_NEEDS
   parallel:
     matrix: &INTERMEDIATE_TEST_ANCHOR
       - TEST:
@@ -188,6 +181,7 @@ windows_intermediate:
 
 windows_advanced:
   extends: .windows_test
+  needs: *WINDOWS_NEEDS
   parallel:
     matrix: &ADVANCED_TEST_ANCHOR
       - TEST:
@@ -207,6 +201,7 @@ windows_advanced:
 
 windows_only:
   extends: .windows_test
+  needs: *WINDOWS_NEEDS
   parallel:
     matrix:
       - TEST:
@@ -215,16 +210,26 @@ windows_only:
 ### Linux Jobs ###
 linux_basic:
   extends: .linux_test
+  needs: &LINUX_NEEDS
+    - job: linux_build_release
+      optional: true
+    - job: linux_build_nightly
+      optional: true
+    - job: linux_build_mr
+      optional: true
+    - linux_set_env
   parallel:
     matrix: *BASIC_TEST_ANCHOR
 
 linux_intermediate:
   extends: .linux_test
+  needs: *LINUX_NEEDS
   parallel:
     matrix: *INTERMEDIATE_TEST_ANCHOR
 
 linux_advanced:
   extends: .linux_test
+  needs: *LINUX_NEEDS
   parallel:
     matrix: *ADVANCED_TEST_ANCHOR
 
