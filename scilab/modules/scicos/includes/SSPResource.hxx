@@ -257,6 +257,8 @@ public:
     Result decode_ipar_or_exprs(Controller& controller, model::BaseObject* o, int& index);
     // Get the associated port
     Result store_port(Controller& controller, model::BaseObject* parent, model::BaseObject* o, object_properties_t p, size_t index, std::string& name, const std::string& prefix);
+    // assign all outter_ports to their corresponding port_index
+    Result assign_outter_ports(Controller& controller, model::BaseObject* parent);
     // fill the categories with all children
     Result load_children(Controller& controller, model::BaseObject* parent, const std::vector<ScicosID>& children);
     // fill the categories with outer ports

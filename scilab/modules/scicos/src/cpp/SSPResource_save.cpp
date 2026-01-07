@@ -520,6 +520,7 @@ SSPResource::Result SSPResource::ChildrenCategories::decode_ipar_or_exprs(Contro
     }
     return Result::Ok();
 }
+
 SSPResource::Result SSPResource::ChildrenCategories::store_port(Controller& controller, model::BaseObject* parent, model::BaseObject* o, object_properties_t p, size_t index, std::string& name, const std::string& prefix)
 {
     SSPResource::Result status = Result::Ok();
@@ -530,20 +531,6 @@ SSPResource::Result SSPResource::ChildrenCategories::store_port(Controller& cont
     if (status.error())
     {
         return status;
-    }
-
-    model::BaseObject* outter_port;
-    if (!controller.getObjectProperty(parent, p, ports))
-    {
-        return Result::Error(parent, p);
-    }
-    if (ports.size() < port_index)
-    {
-        outter_port = nullptr;
-    }
-    else
-    {
-        outter_port = controller.getBaseObject(ports[port_index - 1]);
     }
 
     model::BaseObject* inner_port;
@@ -566,11 +553,71 @@ SSPResource::Result SSPResource::ChildrenCategories::store_port(Controller& cont
     {
         name = prefix;
         generated = true;
+        
+        // use ScicosID for debugging
+        auto logger = get_or_allocate_logger();
+        if (logger->getLevel() <= LOG_DEBUG)
+        {
+            name = name + " ScicosID " + std::to_string(inner_port->id());
+        }
     }
 
     enum portKind port_k = (enum portKind) port_from_property(p);
-    all_ports.push_back({port_k, port_index, generated, inner_port, outter_port, o, index + 1, name});
+    all_ports.push_back({port_k, port_index, generated, inner_port, nullptr, o, index + 1, name});
     max_indexes[port_k] = std::max(max_indexes[port_k], port_index + 1);
+
+    return Result::Ok();
+}
+
+SSPResource::Result SSPResource::ChildrenCategories::assign_outter_ports(Controller& controller, model::BaseObject* parent)
+{
+    if (parent->kind() != BLOCK)
+    {
+        // only blocks have outter ports
+        return Result::Ok();
+    }
+
+    // categorize all_ports per kind
+    std::map<enum portKind, std::vector<size_t>> all_ports_idx = {
+        {PORT_IN, {}},
+        {PORT_OUT, {}},
+        {PORT_EIN, {}},
+        {PORT_EOUT, {}}
+    };
+    for (size_t i = 0; i < all_ports.size(); i++)
+    {
+        all_ports_idx[all_ports[i].kind].push_back(i);
+    }
+
+    // sort by port_index
+    for (auto& pair : all_ports_idx)
+    {
+        std::stable_sort(pair.second.begin(), pair.second.end(), [&](size_t a, size_t b) {
+            return all_ports[a].port_index < all_ports[b].port_index;
+        });
+    }
+
+    // outter ports from parent
+    std::vector<ScicosID> outter_ports_ids;
+    for (auto& pair : all_ports_idx)
+    {
+        if (!controller.getObjectProperty(parent, property_from_port(pair.first), outter_ports_ids))
+        {
+            return Result::Error(parent, property_from_port(pair.first));
+        }
+
+        // assign by increasing port_index ; ignore extra inner blocks or outter ports
+        for (size_t i = 0; i < pair.second.size(); i++)
+        {
+            size_t idx = pair.second[i];
+            if (i >= outter_ports_ids.size())
+            {
+                break;
+            }
+            ScicosID outter_port_id = outter_ports_ids[i];
+            all_ports[idx].outter_port = controller.getBaseObject(outter_port_id);
+        }
+    }
 
     return Result::Ok();
 }
@@ -739,6 +786,13 @@ SSPResource::Result SSPResource::ChildrenCategories::load_children(Controller& c
             default:
                 break;
         }
+    }
+
+    // assign each outter_port to their corresponding inner port
+    status = assign_outter_ports(controller, parent);
+    if (status.error())
+    {
+        return status;
     }
 
     // generate valid names for un-named connectors
