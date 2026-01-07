@@ -47,7 +47,7 @@ extern "C" {
 namespace org_scilab_modules_scicos
 {
 
-namespace 
+namespace
 {
     // helper template: write as value="string value" is only for string vector with one element
     template<typename T>
@@ -143,7 +143,7 @@ public:
         return r;
     }
 
-    // is this result ok or recoverable ? 
+    // is this result ok or recoverable ?
     inline bool ok()
     {
         return code >= 0;
@@ -158,7 +158,7 @@ public:
 };
 
 // Canvas of visible elements, used to handle Y-axis inversion
-struct SystemCanvas {    
+struct SystemCanvas {
     // x coordinate of the lower-left corner of the system canvas.
     double x1;
     // y coordinate of the lower-left corner of the system canvas.
@@ -200,7 +200,7 @@ public:
     // temporary, shared storage with Controller
     std::vector<ScicosID>& _vecIDShared;
 
-    ChildrenCategories(std::string& _strShared, std::vector<double>& _vecDblShared, std::vector<int>& _vecIntShared, std::vector<std::string>& _vecStrShared, std::vector<ScicosID>& _vecIDShared) : 
+    ChildrenCategories(std::string& _strShared, std::vector<double>& _vecDblShared, std::vector<int>& _vecIntShared, std::vector<std::string>& _vecStrShared, std::vector<ScicosID>& _vecIDShared) :
         _strShared(_strShared),
         _vecDblShared(_vecDblShared),
         _vecIntShared(_vecIntShared),
@@ -211,20 +211,29 @@ public:
 
     struct all_port_t
     {
+        // kinf of the port
         enum portKind kind;
-        int index;
+        // index of the port (in the INPUTS, OUTPUTS, EVENT_INPUTS, EVENT_OUTPUTS)
+        int port_index;
+        // true if the name was generated
+        bool generated;
+        // port inside the block
         model::BaseObject* inner_port;
+        // port inside the block
         model::BaseObject* outter_port;
         // inner I/O block or SSPInput, SSPOutput outter block
         model::BaseObject* block;
+        // index of the I/O block 
         size_t block_index;
+        // name, set or generated
+        std::string name;
     };
 
     // All outter ports
     std::vector<all_port_t> all_ports;
     // Count enum portKind in a layer
     std::array<int, 5> max_indexes{1, 1, 1, 1, 1};
-    
+
     // all blocks
     std::vector<model::BaseObject*> elements;
     // all links
@@ -232,7 +241,7 @@ public:
     // all graphical elements
     std::vector<model::BaseObject*> graphical_elements;
 
-    // names for generated blocks/ports
+    // names for generated blocks
     std::map<model::BaseObject*, std::string> names;
     std::unordered_set<std::string> used_names;
 
@@ -247,7 +256,7 @@ public:
     // decode Block IPAR or EXPRS to its index
     Result decode_ipar_or_exprs(Controller& controller, model::BaseObject* o, int& index);
     // Get the associated port
-    Result get_port(Controller& controller, model::BaseObject* o, object_properties_t p, model::BaseObject*& port, int index);
+    Result store_port(Controller& controller, model::BaseObject* parent, model::BaseObject* o, object_properties_t p, size_t index, std::string& name, const std::string& prefix);
     // fill the categories with all children
     Result load_children(Controller& controller, model::BaseObject* parent, const std::vector<ScicosID>& children);
     // fill the categories with outer ports
@@ -464,7 +473,7 @@ private:
     Result writeAnnotationObjectProperty(xmlTextWriterPtr writer, model::BaseObject* o, enum object_properties_t prop, enum xcosNames element, T& shared)
     {
         Result status = Result::Ok();
-    
+
         if (!controller.getObjectProperty(o, prop, shared))
         {
             return Result::Error(o, prop);
@@ -488,7 +497,7 @@ private:
         {
             return status;
         }
-    
+
         if (can_write_to_string(shared))
         {
             status = Result::FromXML(xmlTextWriterWriteAttribute(writer, rawKnownStr[e_value], BAD_CAST(base64::to_string(shared).c_str())));
@@ -517,13 +526,13 @@ private:
                 return status;
             }
         }
-    
+
         status = Result::FromXML(xmlTextWriterEndElement(writer));
         if (status.error())
         {
             return status;
         }
-        
+
         return Result::Ok();
     }
     Result writeElementGeometry(xmlTextWriterPtr writer, model::BaseObject* o);
@@ -588,12 +597,12 @@ private:
                     }
                     return func();
                 }
-    
+
                 default:
                     break;
             }
         }
-        
+
         return 1;
     }
     template<typename T>
@@ -623,7 +632,7 @@ private:
     int loadBinary(xmlTextReaderPtr reader, model::BaseObject* o);
     int loadDimension(xmlTextReaderPtr reader, model::BaseObject* o);
     int loadClock(xmlTextReaderPtr reader, model::BaseObject* o);
-    
+
     int loadSystemGeometry(xmlTextReaderPtr reader, model::BaseObject* o);
     int loadConnectorGeometry(xmlTextReaderPtr reader, model::BaseObject* o);
     int loadElementGeometry(xmlTextReaderPtr reader, model::BaseObject* o);
@@ -637,9 +646,9 @@ private:
     int processText(xmlTextReaderPtr reader);
     int processEndElement(xmlTextReaderPtr reader);
 
-    // intern known string to speedup and simplify comparaison 
+    // intern known string to speedup and simplify comparaison
     void internPredefinedStrings(xmlTextReaderPtr reader);
-    
+
     // copy property from src to dest using shared for intermediate storage
     template<typename T> inline
     update_status_t copy_property(model::BaseObject* src, object_properties_t src_prop, model::BaseObject* dest, object_properties_t dest_prop, T& shared)
@@ -664,7 +673,7 @@ private:
     Controller controller;
     /* id of the diagram */
     ScicosID root;
-        
+
     /* raw string content */
     std::array<const xmlChar*, NB_XCOS_NAMES> rawKnownStr;
 
@@ -672,7 +681,7 @@ private:
     /*
      * load shared variables
      */
-    
+
     /* temporary interned string content (owned by a reader), can be compared by pointer value */
     std::array<const xmlChar*, NB_XCOS_NAMES> readerConstInterned;
 
@@ -716,7 +725,7 @@ private:
     {
         std::string element;
         std::string connector;
-        
+
         double x;
         double y;
         double systemInnerX;
@@ -724,7 +733,7 @@ private:
 
         model::BaseObject* block;
         model::BaseObject* port;
-        
+
         enum portKind kind;
         int index;
 
@@ -736,7 +745,7 @@ private:
         }
     };
     std::vector<std::vector<Reference>> references;
-    
+
     // shared temporary storage to retrieve values with Controller.getObjectProperties
     std::string _strShared;
     std::vector<double> _vecDblShared{0.};
@@ -761,11 +770,10 @@ private:
      */
 
     // temporary storage for the current archive state
-    void* context; 
+    void* context;
 
     // default object values per kind
     std::array<model::BaseObject*, 5> defaultValues{nullptr};
 };
 
 }
-

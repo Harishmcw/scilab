@@ -116,47 +116,54 @@ int ioclose(void* context)
     return 0;
 };
 
-// known port description
-struct known_t
+using all_port_t = SSPResource::ChildrenCategories::all_port_t;
+
+static inline void unique(std::vector<all_port_t>& all_ports)
 {
-    model::BaseObject* o;
-    std::string name;
-    int index;
-    bool generated;
+    std::stable_sort(all_ports.begin(), all_ports.end(), [](const all_port_t& a, const all_port_t& b)
+                        { return a.name < b.name; });
 
-    friend void unique(std::vector<known_t>& all_known)
+    // Ensure port names are unique, number it like foo1, foo2, foo3, etc..
+    // This will ensure multiple unnamed input, with generated "in" label will have increased indexes
+    auto it = all_ports.begin();
+    auto next = it != all_ports.end() ? it + 1 : it;
+    for (; next != all_ports.end(); ++it, ++next)
     {
-        std::stable_sort(all_known.begin(), all_known.end(), [](const known_t& a, const known_t& b)
-                         { return a.name < b.name; });
-
-        // Ensure port names are unique, number it like foo1, foo2, foo3, etc..
-        // This will ensure multiple unamed input, with generated "in" label will have increased indexes
-        auto it = all_known.begin();
-        auto next = it != all_known.end() ? it + 1 : it;
-        for (; next != all_known.end(); ++it, ++next)
+        if (it->name != "" && it->name == next->name)
         {
-            if (it->name != "" && it->name == next->name)
+            std::string shared_name = it->name;
+            int counter = 1;
+
+            it->name = shared_name + std::to_string(counter++);
+            it->generated = true;
+            for (; next != all_ports.end() && shared_name == next->name; next++, counter++)
             {
-                std::string shared_name = it->name;
-                int counter = 1;
+                next->name = shared_name + std::to_string(counter);
+                next->generated = true;
+            }
 
-                it->name = shared_name + std::to_string(counter++);
-                it->generated = true;
-                for (; next != all_known.end() && shared_name == next->name; next++, counter++)
-                {
-                    next->name = shared_name + std::to_string(counter);
-                    next->generated = true;
-                }
-
-                it = next - 1;
-                if (next == all_known.end())
-                {
-                    break;
-                }
+            it = next - 1;
+            if (next == all_ports.end())
+            {
+                break;
             }
         }
     }
-};
+
+    // sort back to keep original id() order
+    std::sort(all_ports.begin(), all_ports.end(), [](const all_port_t& a, const all_port_t& b)
+    {
+        if (a.inner_port != nullptr && b.inner_port != nullptr)
+        {
+            return a.inner_port->id() < b.inner_port->id();
+        }
+        if (a.outter_port != nullptr && b.outter_port != nullptr)
+        {
+            return a.outter_port->id() < b.outter_port->id();
+        }
+        return a.block_index < b.block_index;
+    });
+}
 
 template<typename T>
 inline std::string to_string(T v)
@@ -477,25 +484,6 @@ SSPResource::Result SSPResource::writeSystemStructureFile(void* context)
     return Result::Ok();
 }
 
-SSPResource::Result SSPResource::ChildrenCategories::get_port(Controller& controller, model::BaseObject* o, object_properties_t p, model::BaseObject*& port, int index)
-{
-    std::vector<ScicosID> ports{ScicosID()};
-    if (!controller.getObjectProperty(o, p, ports))
-    {
-        return Result::Error(o, p);
-    }
-    if (ports.size() < index)
-    {
-        return Result::Error(o, p);
-    }
-    port = controller.getBaseObject(ports[index - 1]);
-    if (port == nullptr)
-    {
-        return Result::Error(o, p);
-    }
-    return Result::Ok();
-}
-
 SSPResource::Result SSPResource::ChildrenCategories::decode_ipar_or_exprs(Controller& controller, model::BaseObject* o, int& index)
 {
     if (!controller.getObjectProperty(o, IPAR, _vecIntShared))
@@ -532,6 +520,60 @@ SSPResource::Result SSPResource::ChildrenCategories::decode_ipar_or_exprs(Contro
     }
     return Result::Ok();
 }
+SSPResource::Result SSPResource::ChildrenCategories::store_port(Controller& controller, model::BaseObject* parent, model::BaseObject* o, object_properties_t p, size_t index, std::string& name, const std::string& prefix)
+{
+    SSPResource::Result status = Result::Ok();
+    std::vector<ScicosID> ports = {ScicosID()};
+
+    int port_index;
+    status = decode_ipar_or_exprs(controller, o, port_index);
+    if (status.error())
+    {
+        return status;
+    }
+
+    model::BaseObject* outter_port;
+    if (!controller.getObjectProperty(parent, p, ports))
+    {
+        return Result::Error(parent, p);
+    }
+    if (ports.size() < port_index)
+    {
+        outter_port = nullptr;
+    }
+    else
+    {
+        outter_port = controller.getBaseObject(ports[port_index - 1]);
+    }
+
+    model::BaseObject* inner_port;
+    if (!controller.getObjectProperty(o, opposite_property(p), ports))
+    {
+        return Result::Error(o, opposite_property(p));
+    }
+    if (ports.size() < 1)
+    {
+        return Result::Error(o, opposite_property(p));
+    }
+    inner_port = controller.getBaseObject(ports[0]);
+    if (inner_port == nullptr)
+    {
+        return Result::Error(o, opposite_property(p));
+    }
+
+    bool generated = false;
+    if (name == "")
+    {
+        name = prefix;
+        generated = true;
+    }
+
+    enum portKind port_k = (enum portKind) port_from_property(p);
+    all_ports.push_back({port_k, port_index, generated, inner_port, outter_port, o, index + 1, name});
+    max_indexes[port_k] = std::max(max_indexes[port_k], port_index + 1);
+
+    return Result::Ok();
+}
 
 SSPResource::Result SSPResource::ChildrenCategories::load_children(Controller& controller, model::BaseObject* parent, const std::vector<ScicosID>& children)
 {
@@ -539,10 +581,10 @@ SSPResource::Result SSPResource::ChildrenCategories::load_children(Controller& c
 
     std::string name;
     std::string interfaceFunction;
+    std::vector<ScicosID> ports;
 
     canvas = SystemCanvas::default_xcos_ccordinates();
 
-    std::vector<known_t> all_known;
     for (size_t i = 0; i < children.size(); i++)
     {
         model::BaseObject* o = controller.getBaseObject(children[i]);
@@ -569,38 +611,11 @@ SSPResource::Result SSPResource::ChildrenCategories::load_children(Controller& c
                 else if ((parent->kind() == BLOCK) && (interfaceFunction == "IN_f" || interfaceFunction == "INIMPL_f"))
                 {
                     // on Block containing an IN_f, it is treated as a Connector
-
-                    int index;
-                    status = decode_ipar_or_exprs(controller, o, index);
+                    status = store_port(controller, parent, o, INPUTS, (int) i, name, "#in");
                     if (status.error())
                     {
                         return status;
                     }
-
-                    model::BaseObject* outter_port;
-                    status = get_port(controller, parent, INPUTS, outter_port, index);
-                    if (status.error())
-                    {
-                        return status;
-                    }
-
-                    model::BaseObject* inner_port;
-                    status = get_port(controller, o, OUTPUTS, inner_port, 1);
-                    if (status.error())
-                    {
-                        return status;
-                    }
-
-                    bool generated = false;
-                    if (name == "")
-                    {
-                        name = "#in";
-                        generated = true;
-                    }
-
-                    all_known.push_back({inner_port, name, index, generated});
-                    all_ports.push_back({PORT_IN, index, inner_port, outter_port, o, i+1});
-                    max_indexes[PORT_IN]++;
                 }
                 else if (interfaceFunction == "SSPInputConnector")
                 {
@@ -614,83 +629,38 @@ SSPResource::Result SSPResource::ChildrenCategories::load_children(Controller& c
                         return Result::Error(o, EXPRS);
                     }
                     model::BaseObject* port;
-                    status = get_port(controller, o, OUTPUTS, port, 1);
-                    if (status.error())
+                    if (!controller.getObjectProperty(o, OUTPUTS, ports))
                     {
-                        return status;
+                        return Result::Error(o, OUTPUTS);
+                    }
+                    if (ports.size() < 1)
+                    {
+                        return Result::Error(o, OUTPUTS);
+                    }
+                    port = controller.getBaseObject(ports[0]);
+                    if (port == nullptr)
+                    {
+                        return Result::Error(o, OUTPUTS);
                     }
 
                     index = max_indexes[PORT_IN]++;
-                    all_known.push_back({port, _vecStrShared[0], index, false});
-                    all_ports.push_back({PORT_IN, index, port, nullptr, o, 0});
+                    all_ports.push_back({PORT_IN, index, false, port, nullptr, o, 0, _vecStrShared[0]});
                 }
                 else if ((parent->kind() == BLOCK) && (interfaceFunction == "CLKINV_f" || interfaceFunction == "CLKIN_f"))
                 {
-                    int index;
-                    status = decode_ipar_or_exprs(controller, o, index);
+                    status = store_port(controller, parent, o, EVENT_INPUTS, i, name, "#clkin");
                     if (status.error())
                     {
                         return status;
                     }
-
-                    model::BaseObject* outter_port;
-                    status = get_port(controller, parent, EVENT_INPUTS, outter_port, index);
-                    if (status.error())
-                    {
-                        return status;
-                    }
-
-                    model::BaseObject* inner_port;
-                    status = get_port(controller, o, EVENT_OUTPUTS, inner_port, 1);
-                    if (status.error())
-                    {
-                        return status;
-                    }
-
-                    bool generated = false;
-                    if (name == "")
-                    {
-                        name = "#clkin";
-                        generated = true;
-                    }
-
-                    all_known.push_back({inner_port, name, index, generated});
-                    all_ports.push_back({PORT_EIN, index, inner_port, outter_port, o, i+1});
-                    max_indexes[PORT_EIN]++;
                 }
                 else if ((parent->kind() == BLOCK) && (interfaceFunction == "OUT_f" || interfaceFunction == "OUTIMPL_f"))
                 {
-                    int index;
-                    status = decode_ipar_or_exprs(controller, o, index);
+                    status = store_port(controller, parent, o, OUTPUTS, i, name, "#out");
                     if (status.error())
                     {
                         return status;
                     }
-
-                    model::BaseObject* outter_port;
-                    status = get_port(controller, parent, OUTPUTS, outter_port, index);
-                    if (status.error())
-                    {
-                        return status;
-                    }
-
-                    model::BaseObject* inner_port;
-                    status = get_port(controller, o, INPUTS, inner_port, 1);
-                    if (status.error())
-                    {
-                        return status;
-                    }
-
-                    bool generated = false;
-                    if (name == "")
-                    {
-                        name = "#out";
-                        generated = true;
-                    }
-
-                    all_known.push_back({inner_port, name, index, generated});
-                    all_ports.push_back({PORT_OUT, index, inner_port, outter_port, o, i+1});
-                    max_indexes[PORT_OUT]++;
                 }
                 else if (interfaceFunction == "SSPOutputConnector")
                 {
@@ -704,49 +674,30 @@ SSPResource::Result SSPResource::ChildrenCategories::load_children(Controller& c
                         return Result::Error(o, EXPRS);
                     }
                     model::BaseObject* port;
-                    status = get_port(controller, o, INPUTS, port, 1);
-                    if (status.error())
+                    if (!controller.getObjectProperty(o, INPUTS, ports))
                     {
-                        return status;
+                        return Result::Error(o, INPUTS);
+                    }
+                    if (ports.size() < 1)
+                    {
+                        return Result::Error(o, INPUTS);
+                    }
+                    port = controller.getBaseObject(ports[0]);
+                    if (port == nullptr)
+                    {
+                        return Result::Error(o, INPUTS);
                     }
 
                     index = max_indexes[PORT_OUT]++;
-                    all_known.push_back({port, _vecStrShared[0], index, false});
-                    all_ports.push_back({PORT_OUT, index, port, nullptr, o, 0});
+                    all_ports.push_back({PORT_OUT, index, false, port, nullptr, o, 0, _vecStrShared[0]});
                 }
                 else if ((parent->kind() == BLOCK) && (interfaceFunction == "CLKOUTV_f" || interfaceFunction == "CLKOUT_f"))
                 {
-                    int index;
-                    status = decode_ipar_or_exprs(controller, o, index);
+                    status = store_port(controller, parent, o, EVENT_OUTPUTS, i, name, "#clkout");
                     if (status.error())
                     {
                         return status;
                     }
-
-                    model::BaseObject* outter_port;
-                    status = get_port(controller, parent, EVENT_OUTPUTS, outter_port, index);
-                    if (status.error())
-                    {
-                        return status;
-                    }
-
-                    model::BaseObject* inner_port;
-                    status = get_port(controller, o, EVENT_INPUTS, inner_port, 1);
-                    if (status.error())
-                    {
-                        return status;
-                    }
-
-                    bool generated = false;
-                    if (name == "")
-                    {
-                        name = "#clkout";
-                        generated = true;
-                    }
-
-                    all_known.push_back({inner_port, name, index, generated});
-                    all_ports.push_back({PORT_EOUT, index, inner_port, outter_port, o, i+1});
-                    max_indexes[PORT_EOUT]++;
                 }
                 else
                 {
@@ -791,18 +742,20 @@ SSPResource::Result SSPResource::ChildrenCategories::load_children(Controller& c
     }
 
     // generate valid names for un-named connectors
-    unique(all_known);
+    unique(all_ports);
 
-    // add all ports by name
-    for (auto it = all_known.begin(); it != all_known.end(); ++it)
+    // add all ports with a generated name
+    for (auto it = all_ports.begin(); it != all_ports.end(); ++it)
     {
         if (it->name == "")
         {
-            return Result::Error(it->o, NAME);
+            return Result::Error(it->outter_port, NAME);
         }
-
-        names.insert({it->o, it->name});
-        used_names.insert(it->name);
+        if (it->generated)
+        {
+            names.insert({it->outter_port, it->name});
+            used_names.insert(it->name);
+        }
     }
 
     return Result::Ok();
@@ -811,7 +764,6 @@ SSPResource::Result SSPResource::ChildrenCategories::load_ports(Controller& cont
 {
     int index = 0;
 
-    std::vector<known_t> all_known;
     struct port_t
     {
         object_properties_t block_property;
@@ -849,26 +801,32 @@ SSPResource::Result SSPResource::ChildrenCategories::load_ports(Controller& cont
                 generated = true;
             }
 
-            all_known.push_back({port, _strShared, index, generated});
-            all_ports.push_back({m.kind, index, nullptr, port, o, 0});
+            // use ScicosID for debugging
+            auto logger = get_or_allocate_logger();
+            if (logger->getLevel() <= LOG_DEBUG)
+            {
+                _strShared = _strShared + " ScicosID " + std::to_string(port->id());
+            }
+
+            all_ports.push_back({m.kind, index, generated, nullptr, port, nullptr, 0, _strShared});
         }
 
         max_indexes[m.kind] = index + 1;
     }
 
     // generate valid names for un-named connectors
-    unique(all_known);
+    unique(all_ports);
 
     // add all ports with a generated name
-    for (auto it = all_known.begin(); it != all_known.end(); ++it)
+    for (auto it = all_ports.begin(); it != all_ports.end(); ++it)
     {
         if (it->name == "")
         {
-            return Result::Error(it->o, NAME);
+            return Result::Error(it->outter_port, NAME);
         }
         if (it->generated)
         {
-            names.insert({it->o, it->name});
+            names.insert({it->outter_port, it->name});
         }
     }
 
@@ -1213,22 +1171,20 @@ SSPResource::Result SSPResource::writeConnectors(xmlTextWriterPtr writer, Childr
 
     for (const ChildrenCategories::all_port_t& o : categories.all_ports)
     {
-        _strShared = "";
+        _strShared = o.name;
 
         // look for a generated one, on Component this is always the case, done by load_ports()
-        auto it = categories.names.find(o.outter_port);
-        if (it != categories.names.end())
+        auto it = categories.names.end();
+        if (_strShared == "" && o.outter_port != nullptr && 
+            (it = categories.names.find(o.outter_port)) != categories.names.end())
         {
             _strShared = it->second;
         }
         // if not present, retrieve it from the inner port
-        if (_strShared == "" && o.inner_port != nullptr)
+        if (_strShared == "" && o.inner_port != nullptr && 
+            (it = categories.names.find(o.inner_port)) != categories.names.end())
         {
-            auto it = categories.names.find(o.inner_port);
-            if (it != categories.names.end())
-            {
-                _strShared = it->second;
-            }
+            _strShared = it->second;
         }
 
         bool modelName = false;
@@ -1349,6 +1305,30 @@ SSPResource::Result SSPResource::writeConnector(xmlTextWriterPtr writer, const C
         {
             return status;
         }
+        if (o.block != nullptr)
+        {
+            status = Result::FromXML(xmlTextWriterWriteFormatComment(writer, "block ScicosID %ld", o.block->id()));
+            if (status.error())
+            {
+                return status;
+            }
+        }
+        if (o.inner_port != nullptr)
+        {
+            status = Result::FromXML(xmlTextWriterWriteFormatComment(writer, "inner_port ScicosID %ld", o.inner_port->id()));
+            if (status.error())
+            {
+                return status;
+            }
+        }
+        if (o.outter_port != nullptr)
+        {
+            status = Result::FromXML(xmlTextWriterWriteFormatComment(writer, "outter_port ScicosID %ld", o.outter_port->id()));
+            if (status.error())
+            {
+                return status;
+            }
+        }
     }
 
     status = writeType(writer, o.kind, port);
@@ -1361,7 +1341,7 @@ SSPResource::Result SSPResource::writeConnector(xmlTextWriterPtr writer, const C
     if (status.error())
     {
         return status;
-    }
+    } 
 
     status = writeAnnotations(writer, o);
     if (status.error())
@@ -1550,18 +1530,18 @@ SSPResource::Result SSPResource::writeConnectorGeometry(xmlTextWriterPtr writer,
     {
         case PORT_IN:
             x = 0.;
-            y = 1. - static_cast<double>(o.index) / max_indexes[PORT_IN];
+            y = 1. - static_cast<double>(o.port_index) / max_indexes[PORT_IN];
             break;
         case PORT_OUT:
             x = 1.;
-            y = 1. - static_cast<double>(o.index) / max_indexes[PORT_OUT];
+            y = 1. - static_cast<double>(o.port_index) / max_indexes[PORT_OUT];
             break;
         case PORT_EIN:
-            x = static_cast<double>(o.index) / max_indexes[PORT_EIN];
+            x = static_cast<double>(o.port_index) / max_indexes[PORT_EIN];
             y = 1;
             break;
         case PORT_EOUT:
-            x = static_cast<double>(o.index) / max_indexes[PORT_EOUT];
+            x = static_cast<double>(o.port_index) / max_indexes[PORT_EOUT];
             y = 0;
             break;
         default:
@@ -2269,7 +2249,7 @@ SSPResource::Result SSPResource::writeConnection(xmlTextWriterPtr writer, model:
     if (it != categories.all_ports.end())
     {
         // local ioBlock is resolved, do not need to resolve startElement
-        _strShared = categories.get_name(controller, sourcePort);
+        _strShared = it->name;
     }
     else
     {
@@ -2306,7 +2286,7 @@ SSPResource::Result SSPResource::writeConnection(xmlTextWriterPtr writer, model:
     if (it != categories.all_ports.end())
     {
         // local ioBlock is resolved, do not need to resolve endElement
-        _strShared = categories.get_name(controller, destinationPort);
+        _strShared = it->name;
     }
     else
     {
@@ -2553,6 +2533,17 @@ SSPResource::Result SSPResource::writeGraphicalElements(xmlTextWriterPtr writer,
 SSPResource::Result SSPResource::writeNote(xmlTextWriterPtr writer, model::BaseObject* o, ChildrenCategories& categories)
 {
     Result status = Result::Ok();
+
+    // verbose for debugging
+    auto logger = get_or_allocate_logger();
+    if (logger->getLevel() <= LOG_DEBUG)
+    {
+        status = Result::FromXML(xmlTextWriterWriteFormatComment(writer, "ScicosID %ld", o->id()));
+        if (status.error())
+        {
+            return status;
+        }
+    }
 
     status = Result::FromXML(xmlTextWriterStartElementNS(writer, rawKnownStr[e_ssd], rawKnownStr[e_Note], nullptr));
     if (status.error())
@@ -3174,48 +3165,51 @@ SSPResource::Result SSPResource::writeAnnotations(xmlTextWriterPtr writer, const
     }
 
     // write the Geometry from the inner block
-    status = Result::FromXML(xmlTextWriterStartElementNS(writer, rawKnownStr[e_xcos], rawKnownStr[e_geometry], nullptr));
-    if (status.error())
+    if (all_port_info.block != nullptr)
     {
-        return status;
-    }
-    if (!controller.getObjectProperty(all_port_info.block, GEOMETRY, _vecDblShared))
-    {
-        return Result::Error(all_port_info.block, GEOMETRY);
-    }
-    if (_vecDblShared.size() != 4)
-    {
-        return Result::Error(all_port_info.block, GEOMETRY);
-    }
-    status = Result::FromXML(xmlTextWriterWriteAttribute(writer, rawKnownStr[e_x], BAD_CAST(to_string(_vecDblShared[0]).c_str())));
-    if (status.error())
-    {
-        return status;
-    }
-    status = Result::FromXML(xmlTextWriterWriteAttribute(writer, rawKnownStr[e_y], BAD_CAST(to_string(_vecDblShared[1]).c_str())));
-    if (status.error())
-    {
-        return status;
-    }
-    status = Result::FromXML(xmlTextWriterWriteAttribute(writer, rawKnownStr[e_width], BAD_CAST(to_string(_vecDblShared[2]).c_str())));
-    if (status.error())
-    {
-        return status;
-    }
-    status = Result::FromXML(xmlTextWriterWriteAttribute(writer, rawKnownStr[e_height], BAD_CAST(to_string(_vecDblShared[3]).c_str())));
-    if (status.error())
-    {
-        return status;
-    }
-    status = Result::FromXML(xmlTextWriterEndElement(writer));
-    if (status.error())
-    {
-        return status;
-    }
-    status = writeAnnotationObjectProperty(writer, all_port_info.block, STYLE, e_style, _strShared);
-    if (status.error())
-    {
-        return status;
+        status = Result::FromXML(xmlTextWriterStartElementNS(writer, rawKnownStr[e_xcos], rawKnownStr[e_geometry], nullptr));
+        if (status.error())
+        {
+            return status;
+        }
+        if (!controller.getObjectProperty(all_port_info.block, GEOMETRY, _vecDblShared))
+        {
+            return Result::Error(all_port_info.block, GEOMETRY);
+        }
+        if (_vecDblShared.size() != 4)
+        {
+            return Result::Error(all_port_info.block, GEOMETRY);
+        }
+        status = Result::FromXML(xmlTextWriterWriteAttribute(writer, rawKnownStr[e_x], BAD_CAST(to_string(_vecDblShared[0]).c_str())));
+        if (status.error())
+        {
+            return status;
+        }
+        status = Result::FromXML(xmlTextWriterWriteAttribute(writer, rawKnownStr[e_y], BAD_CAST(to_string(_vecDblShared[1]).c_str())));
+        if (status.error())
+        {
+            return status;
+        }
+        status = Result::FromXML(xmlTextWriterWriteAttribute(writer, rawKnownStr[e_width], BAD_CAST(to_string(_vecDblShared[2]).c_str())));
+        if (status.error())
+        {
+            return status;
+        }
+        status = Result::FromXML(xmlTextWriterWriteAttribute(writer, rawKnownStr[e_height], BAD_CAST(to_string(_vecDblShared[3]).c_str())));
+        if (status.error())
+        {
+            return status;
+        }
+        status = Result::FromXML(xmlTextWriterEndElement(writer));
+        if (status.error())
+        {
+            return status;
+        }
+        status = writeAnnotationObjectProperty(writer, all_port_info.block, STYLE, e_style, _strShared);
+        if (status.error())
+        {
+            return status;
+        }
     }
 
     // write the block_index to load in order CHILDREN using the ipar attribute
@@ -3239,10 +3233,13 @@ SSPResource::Result SSPResource::writeAnnotations(xmlTextWriterPtr writer, const
     }
 
     // write block LABEL
-    status = writeAnnotationLabel(writer, all_port_info.block);
-    if (status.error())
+    if (all_port_info.block != nullptr)
     {
-        return status;
+        status = writeAnnotationLabel(writer, all_port_info.block);
+        if (status.error())
+        {
+            return status;
+        }
     }
 
     status = Result::FromXML(xmlTextWriterEndElement(writer));

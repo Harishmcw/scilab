@@ -15,6 +15,7 @@
 
 package org.scilab.modules.xcos.io.sax;
 
+import java.nio.LongBuffer;
 import java.util.ArrayList;
 
 import org.scilab.modules.xcos.Kind;
@@ -24,6 +25,7 @@ import org.scilab.modules.xcos.VectorOfScicosID;
 import org.scilab.modules.xcos.graph.model.ScicosObjectOwner;
 import org.scilab.modules.xcos.graph.model.XcosCell;
 import org.scilab.modules.xcos.io.HandledElement;
+import org.scilab.modules.xcos.io.ScilabTypeCoder;
 import org.scilab.modules.xcos.io.sax.XcosSAXHandler.UnresolvedReference;
 import org.scilab.modules.xcos.port.BasicPort;
 import org.scilab.modules.xcos.port.command.CommandPort;
@@ -159,7 +161,7 @@ class PortHandler implements ScilabHandler {
          * Associate to the parent block : now or later
          */
 
-        int ordering = 0;
+        Integer ordering = null;
         Long parent = 0l;
 
         v = atts.getValue("ordering");
@@ -176,8 +178,44 @@ class PortHandler implements ScilabHandler {
                 VectorOfScicosID associatedPorts = new VectorOfScicosID();
                 shared.controller.getObjectProperty(parent, Kind.BLOCK, relatedProperty, associatedPorts);
 
-                associatedPorts.resize(Math.max(associatedPorts.size(), ordering + 1));
-                associatedPorts.set(ordering, uid);
+                // 
+                LongBuffer buffer = associatedPorts.asByteBuffer(0, associatedPorts.size()).asLongBuffer();
+                boolean contained = false;
+                while (buffer.hasRemaining()) {
+                    if (buffer.get() == uid) {
+                        contained = true;
+                        break;
+                    }
+                }
+
+                String before = ScilabTypeCoder.toString(associatedPorts);
+                int ports = associatedPorts.size();
+                if (contained)
+                {
+                    // do not reinsert if already present
+                }
+                else if (ordering != null && ordering > ports - 1)
+                {
+                    // set at ordering (filling with 0)
+                    associatedPorts.resize(ordering + 1);
+                    associatedPorts.set(ordering, uid);
+                }
+                else
+                {
+                    // append at ordering (shifting right)
+                    associatedPorts.resize(ports + 1);
+                    if (ordering != null) {
+                        // shift right
+                        for (int i = ports; i > ordering; i--) {
+                            associatedPorts.set(i, associatedPorts.get(i - 1));
+                        }
+                        associatedPorts.set(ordering, uid);
+                    } else {
+                        // append
+                        associatedPorts.set(ports, uid);
+                    }
+                }
+                String after = ScilabTypeCoder.toString(associatedPorts);
 
                 shared.controller.setObjectProperty(uid, Kind.PORT, ObjectProperties.SOURCE_BLOCK, parent);
                 shared.controller.setObjectProperty(parent, Kind.BLOCK, relatedProperty, associatedPorts);
