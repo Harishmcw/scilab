@@ -14,6 +14,7 @@
  */
 
 #include "types.hxx"
+#include "Double.hxx"
 #include "opexp.hxx"
 #include <functional>
 
@@ -77,9 +78,9 @@ inline BroadcastPlan makeExpandPlan(T* l, U* r, O*& o, const std::wstring& op)
     o = new O(plan.dimsO.size(), plan.dimsO.data());
     if (l->isDouble() && r->isDouble() && o->isDouble())
     {
-        if (l->getAs<types::Double>()->isComplex() || r->getAs<types::Double>()->isComplex())
+        if (l->template getAs<types::Double>()->isComplex() || r->template getAs<types::Double>()->isComplex())
         {
-            o->getAs<types::Double>()->setComplex(true);
+            o->template getAs<types::Double>()->setComplex(true);
         }
     }
 
