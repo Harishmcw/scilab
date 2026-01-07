@@ -887,7 +887,6 @@ InternalType* dotdiv_M_MC(T *_pL, U *_pR)
         auto o = pOut->get();
         auto oi = pOut->getImg();
 
-        double li = 0;
         expandApply(plan, [&](int iL, int iR, int iO) {
             dotdiv(l[iL], 0, r[iR], ri[iR], o + iO, oi + iO);
         });

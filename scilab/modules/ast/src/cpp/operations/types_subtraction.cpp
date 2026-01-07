@@ -2103,10 +2103,8 @@ template<> InternalType* sub_M_M<Polynom, Double, Polynom>(Polynom* _pL, Double*
 
         pOut->setVariableName(_pL->getVariableName());
 
-        auto pOutData = pOut->get();
         auto pLRData = _pL->get();
         auto pRRData = _pR->get();
-        auto pRIData = _pR->getImg();
         bool complexL = _pR->isComplex();
 
         expandApply(plan, [&](int iL, int iR, int iO)
@@ -2138,7 +2136,6 @@ template<> InternalType* sub_M_M<Polynom, Double, Polynom>(Polynom* _pL, Double*
             // imag part
             if (pValOutI)
             {
-                auto valI = complexR ? pRIData[iR] : 0;
                 pValOutI[0] = (complexL ? pValLI[0] : 0) + (complexR ? pValLI[iR] : 0);
                 for (int j = 1 ; j < valL->getSize() ; j++)
                 {
@@ -2481,14 +2478,11 @@ template<> InternalType* sub_M_M<Double, Polynom, Polynom>(Double* _pL, Polynom*
 
         pOut->setVariableName(_pR->getVariableName());
 
-        auto pOutData = pOut->get();
-        auto pLData = _pL->get();
         auto pRData = _pR->get();
         bool complexL = _pL->isComplex();
 
         expandApply(plan, [&](int iL, int iR, int iO)
                     {
-            auto valL = pLData[iL];
             SinglePoly* valR = pRData[iR];
             double* pValRR = valR->get();
             double* pValRI = valR->getImg();

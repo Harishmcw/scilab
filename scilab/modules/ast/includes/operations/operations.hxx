@@ -14,7 +14,7 @@
  */
 
 #include "types.hxx"
-#include "Double.hxx"
+#include "double.hxx"
 #include "opexp.hxx"
 #include <functional>
 

@@ -2325,13 +2325,10 @@ template<> InternalType* add_M_M<Double, Polynom, Polynom>(Double* _pL, Polynom*
 
         pOut->setVariableName(_pR->getVariableName());
 
-        auto pOutData = pOut->get();
-        auto pLData = _pL->get();
         auto pRData = _pR->get();
         bool complexL = _pL->isComplex();
 
         expandApply(plan, [&](int iL, int iR, int iO) {
-            auto valL = pLData[iL];
             SinglePoly* valR = pRData[iR];
             double* pValRR = valR->get();
             double* pValRI = valR->getImg();
