@@ -926,8 +926,8 @@ fi
 
 AC_SUBST(XCOS_ENABLE)
 
-AM_CONDITIONAL(OCAMLFIND, test "$OCAMLFIND" = no)
-AM_CONDITIONAL(OCAML, test "$with_modelica" != no -a "$OCAMLC" != no -a "$OCAMLOPT" != no)
+AM_CONDITIONAL(OCAMLFIND, test "x$OCAMLFIND" != "xno")
+AM_CONDITIONAL(OCAML, test "$with_modelica" != no -a "x$OCAMLC" != "xno" -a "x$OCAMLOPT" != "xno")
 AM_CONDITIONAL(XCOS, test "$XCOS_ENABLE" != no)
 
 ###########################
@@ -2180,6 +2180,12 @@ WARNING_CFLAGS="$WARNING_CFLAGS -Werror=implicit"
 WARNING_CFLAGS="$WARNING_CFLAGS -Werror=incompatible-pointer-types"
 if test "$enable_stop_on_warning" = yes; then
     WARNING_CFLAGS="$WARNING_CFLAGS -Werror"
+    # FIXME: swig generated code contains unused static functions
+    WARNING_CFLAGS="$WARNING_CFLAGS -Wno-error=unused-function"
+    # FIXME: swig generated code break strict-aliasing rules
+    WARNING_CFLAGS="$WARNING_CFLAGS -Wno-error=strict-aliasing"
+    # FIXME: sundials arkode.c is calling N_VSpace, which sundials now marked as deprecated
+    WARNING_CFLAGS="$WARNING_CFLAGS -Wno-error=deprecated-declarations"
 
     WARNING_CXXFLAGS="$WARNING_CXXFLAGS -Werror"
     # Scilab indexes are int, standard containers are size_t: do not error when comparing them
@@ -2188,6 +2194,8 @@ if test "$enable_stop_on_warning" = yes; then
     WARNING_CXXFLAGS="$WARNING_CXXFLAGS -Wno-error=int-to-pointer-cast"
     # FIXME: sundials contains unused static functions
     WARNING_CXXFLAGS="$WARNING_CXXFLAGS -Wno-error=unused-function"
+    # FIXME: swig generated code break strict-aliasing rules
+    WARNING_CXXFLAGS="$WARNING_CXXFLAGS -Wno-error=strict-aliasing"
     # FIXME: Eigen/src/Core/AssignEvaluator.h:86:63: error: enum constant in boolean context
     WARNING_CXXFLAGS="$WARNING_CXXFLAGS -Wno-error=int-in-bool-context"
 fi
@@ -2405,7 +2413,7 @@ if test $XCOS_ENABLE = yes; then
    echo "Xcos enable"
    echo "Build modelica compiler (--without-modelica) ....... = $with_modelica"
    echo ""
-   if test "$with_modelica" != no -a "$OCAMLC" != no -a "$OCAMLOPT" != no; then
+   if test "$with_modelica" != no -a "x$OCAMLC" != "xno" -a "x$OCAMLOPT" != "xno"; then
      echo "Ocaml Configuration (for Modelica compiler):"
      echo "  OCAMLC ............. = $OCAMLC"
      echo "  OCAMLCFLAGS ........ = $OCAMLCFLAGS"

@@ -62,25 +62,51 @@ Object::~Object()
         prop.second->DecreaseRef();
         prop.second->killMe();
     }
+
+    def->removeObject(this);
 }
 
 void Object::loadClassdef(Classdef* def, int level)
 {
-    for (auto&& prop : def->getProperties())
+    def->addObject(this);
+    auto props = def->getProperties();
+
+    //remove properties from previous classdef that not exist in current classdef
+    std::vector<std::wstring> toRemove;
+    for (auto&& prop : properties)
+    {
+        if (props.find(prop.first) == props.end())
+        {
+            properties[prop.first]->IncreaseRef();
+            properties[prop.first]->killMe();
+            toRemove.push_back(prop.first);
+        }
+    }
+
+    for (auto&& r : toRemove)
+    {
+        properties.erase(r);
+    }
+
+
+    for (auto&& prop :props)
     {
         if (std::get<0>(prop.second).isStatic == false)
         {
-            // remove previous instance from superclass
-            if (properties.find(prop.first) != properties.end())
+            //do not replace variable from previous classdef (override of classdef)
+            if (properties.find(prop.first) == properties.end())
             {
-                properties[prop.first]->DecreaseRef();
-                properties[prop.first]->killMe();
+                properties[prop.first] = def->instantiateProperty(prop.first, std::get<0>(prop.second));
+                properties[prop.first]->IncreaseRef();
             }
-
-            properties[prop.first] = def->instantiateProperty(prop.first, std::get<0>(prop.second));
-            properties[prop.first]->IncreaseRef();
         }
     }
+}
+
+void Object::updateClassdef(Classdef* classdef)
+{
+    def = classdef;
+    loadClassdef(classdef);
 }
 
 bool Object::toString(std::wostringstream& ostr)
@@ -141,7 +167,7 @@ bool Object::extract(const std::wstring& name, InternalType*& out)
         {
             out = getProperty(name);
             //static
-            /* 
+            /*
             if (out == nullptr)
             {
                 out = def->getStatic(name);
@@ -250,7 +276,7 @@ bool Object::setProperty(const std::wstring& prop, InternalType* value)
 
                 properties[prop] = value;
                 value->IncreaseRef();
-                return this;
+                return true;
             }
             else
             {
@@ -280,6 +306,7 @@ bool Object::setProperty(const std::wstring& prop, InternalType* value)
         os_swprintf(szError, 128, _W("Wrong insertion: property '%ls' does not exist.\n").c_str(), prop.data());
         throw ast::InternalError(szError);
     }
+    return false;
 }
 
 Function::ReturnValue Object::callConstructor(typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e)
@@ -349,7 +376,7 @@ Function::ReturnValue Object::callMethod(const std::wstring& method, typed_list&
 
     return callMethod(method, call, in, opt, _iRetCount, out, e);
 }
- 
+
 Function::ReturnValue Object::callMethod(const std::wstring& method, Callable* call, typed_list& in, optional_list& opt, int _iRetCount, typed_list& out, const ast::Exp& e)
 {
     if (call == nullptr)
@@ -493,11 +520,13 @@ bool Object::deserialize(InternalType* data)
     {
         typed_list in, out;
         IncreaseRef();
-        in.push_back(this);
+        data->IncreaseRef();
+        in.push_back(data);
         optional_list opt;
         auto ret = callMethod(L"loadobj", in, opt, 1, out,ast::CommentExp(Location(), new std::wstring(L"")));
+        data->DecreaseRef();
         DecreaseRef();
-        return true;
+        return ret == Function::OK;
     }
 
     return false;
