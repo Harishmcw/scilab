@@ -25,7 +25,7 @@ EXTERN_AST bool checkSameSize(types::GenericType*, types::GenericType*);
 EXTERN_AST std::wstring errorSameSize(types::GenericType*, types::GenericType*, std::wstring op);
 EXTERN_AST std::wstring errorMultiplySize(types::GenericType*, types::GenericType*);
 
-auto makeStrides = [](const std::vector<int>& dims)
+inline auto makeStrides = [](const std::vector<int>& dims)
 {
     std::vector<int> strides(dims.size(), 1);
     int s = 1;
