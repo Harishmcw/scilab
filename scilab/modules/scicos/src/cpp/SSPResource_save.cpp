@@ -616,6 +616,7 @@ SSPResource::Result SSPResource::ChildrenCategories::assign_outter_ports(Control
             }
             ScicosID outter_port_id = outter_ports_ids[i];
             all_ports[idx].outter_port = controller.getBaseObject(outter_port_id);
+            names.insert({all_ports[idx].outter_port, all_ports[idx].name});
         }
     }
 
@@ -796,11 +797,11 @@ SSPResource::Result SSPResource::ChildrenCategories::load_children(Controller& c
     {
         if (it->name == "")
         {
-            return Result::Error(it->outter_port, NAME);
+            return Result::Error(it->inner_port, NAME);
         }
         if (it->generated)
         {
-            names.insert({it->outter_port, it->name});
+            names.insert({it->inner_port, it->name});
             used_names.insert(it->name);
         }
     }
