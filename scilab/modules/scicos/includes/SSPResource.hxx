@@ -470,7 +470,7 @@ private:
     Result writeParameterBindings(xmlTextWriterPtr writer);
     Result writeElements(xmlTextWriterPtr writer, ChildrenCategories& categories);
     Result writeComponent(xmlTextWriterPtr writer, model::BaseObject* c, ChildrenCategories& categories);
-    Result writeComponentObjectProperties(xmlTextWriterPtr writer, model::BaseObject* component);
+    Result writeComponentObjectProperties(xmlTextWriterPtr writer, model::BaseObject* component, const ChildrenCategories& categories);
     template<typename T>
     Result writeAnnotationObjectProperty(xmlTextWriterPtr writer, model::BaseObject* o, enum object_properties_t prop, enum xcosNames element, T& shared)
     {
@@ -550,7 +550,7 @@ private:
     Result writeUnit(xmlTextWriterPtr writer, model::Datatype* d);
     Result writeBaseUnit(xmlTextWriterPtr writer, model::Datatype* d);
     Result writeAnnotations(xmlTextWriterPtr writer);
-    Result writeAnnotations(xmlTextWriterPtr writer, model::BaseObject* o);
+    Result writeAnnotations(xmlTextWriterPtr writer, model::BaseObject* o, const ChildrenCategories& categories);
     Result writeAnnotationLabel(xmlTextWriterPtr writer, model::BaseObject* o);
     Result writeAnnotations(xmlTextWriterPtr writer, const ChildrenCategories::all_port_t &o);
 

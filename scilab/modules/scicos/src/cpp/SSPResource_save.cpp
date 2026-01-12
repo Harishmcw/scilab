@@ -554,7 +554,7 @@ SSPResource::Result SSPResource::ChildrenCategories::store_port(Controller& cont
         name = prefix;
         generated = true;
         
-        // use ScicosID for debugging
+        // append ScicosID for debugging
         auto logger = get_or_allocate_logger();
         if (logger->getLevel() <= LOG_DEBUG)
         {
@@ -786,13 +786,6 @@ SSPResource::Result SSPResource::ChildrenCategories::load_children(Controller& c
             default:
                 break;
         }
-    }
-
-    // assign each outter_port to their corresponding inner port
-    status = assign_outter_ports(controller, parent);
-    if (status.error())
-    {
-        return status;
     }
 
     // generate valid names for un-named connectors
@@ -1149,6 +1142,11 @@ SSPResource::Result SSPResource::writeSystem(xmlTextWriterPtr writer, model::Bas
     {
         return status;
     }
+    status = c.assign_outter_ports(controller, o);
+    if (status.error())
+    {
+        return status;
+    }
 
     /*
      * Serialize outter ports on sub-systems, the inner I/O blocks will match the interface
@@ -1190,7 +1188,7 @@ SSPResource::Result SSPResource::writeSystem(xmlTextWriterPtr writer, model::Bas
         return status;
     }
 
-    status = writeAnnotations(writer, o);
+    status = writeAnnotations(writer, o, c);
     if (status.error())
     {
         return status;
@@ -1925,7 +1923,7 @@ SSPResource::Result SSPResource::writeComponent(xmlTextWriterPtr writer, model::
         return status;
     }
 
-    status = writeAnnotations(writer, component);
+    status = writeAnnotations(writer, component, c);
     if (status.error())
     {
         return status;
@@ -1943,7 +1941,7 @@ SSPResource::Result SSPResource::writeComponent(xmlTextWriterPtr writer, model::
     return Result::Ok();
 }
 
-SSPResource::Result SSPResource::writeComponentObjectProperties(xmlTextWriterPtr writer, model::BaseObject* component)
+SSPResource::Result SSPResource::writeComponentObjectProperties(xmlTextWriterPtr writer, model::BaseObject* component, const ChildrenCategories& categories)
 {
     Result status = Result::Ok();
 
@@ -2109,7 +2107,17 @@ SSPResource::Result SSPResource::writeComponentObjectProperties(xmlTextWriterPtr
         if (_vecIDShared.size() > 0)
         {
             ChildrenCategories c{_strShared, _vecDblShared, _vecIntShared, _vecStrShared, _vecIDShared};
+            // add inner children
             status = c.load_children(controller, component, _vecIDShared);
+            if (status.error())
+            {
+                return status;
+            }
+
+            // FIXME what to do with parents ports
+
+            // assign each outter_port to their corresponding inner port
+            status = c.assign_outter_ports(controller, component);
             if (status.error())
             {
                 return status;
@@ -2415,7 +2423,7 @@ SSPResource::Result SSPResource::writeConnection(xmlTextWriterPtr writer, model:
         return status;
     }
 
-    status = writeAnnotations(writer, connection);
+    status = writeAnnotations(writer, connection, categories);
     if (status.error())
     {
         return status;
@@ -2653,7 +2661,7 @@ SSPResource::Result SSPResource::writeNote(xmlTextWriterPtr writer, model::BaseO
         }
     }
 
-    status = writeAnnotations(writer, o);
+    status = writeAnnotations(writer, o, categories);
     if (status.error())
     {
         return status;
@@ -2807,7 +2815,7 @@ SSPResource::Result SSPResource::writeAnnotations(xmlTextWriterPtr writer)
     return Result::Ok();
 }
 
-SSPResource::Result SSPResource::writeAnnotations(xmlTextWriterPtr writer, model::BaseObject* o)
+SSPResource::Result SSPResource::writeAnnotations(xmlTextWriterPtr writer, model::BaseObject* o, const ChildrenCategories& categories)
 {
     Result status = Result::Ok();
 
@@ -2894,7 +2902,7 @@ SSPResource::Result SSPResource::writeAnnotations(xmlTextWriterPtr writer, model
 
     if (o->kind() == BLOCK)
     {
-        status = writeComponentObjectProperties(writer, o);
+        status = writeComponentObjectProperties(writer, o, categories);
         if (status.error())
         {
             return status;
