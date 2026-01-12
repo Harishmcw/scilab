@@ -234,18 +234,24 @@ linux_advanced:
     matrix: *ADVANCED_TEST_ANCHOR
 
 ### Atoms Jobs ###
-# ATOMS tests will modify Scilab installation, execute them on a dedicated stage
-# The installer is shared on a common directory for all tests, see windows_install:
+# Windows:
+# The installer is shared on a common directory for all tests (meaning all parallel tests jobs share the same path)
+# Because ATOMS tests will modify Scilab installation, we need to execute them after all tests.
 windows_atoms:
   extends: .windows_test
   stage: test_atoms
+  dependencies: [] # avoid downloading all tests artifacts
   parallel:
     matrix:
       - TEST: [atoms]
 
+# Linux:
+# Tests are runnings in Docker, so there is no needs to wait for the end af all other tests.
+# But, build artifacts needs to be downloaded by the job to be able to install Scilab in Docker and execute tests.
 linux_atoms:
   extends: .linux_test
   stage: test_atoms
+  needs: *LINUX_NEEDS # mandatory to download build artifacts
   parallel:
     matrix:
       - TEST: [atoms]
