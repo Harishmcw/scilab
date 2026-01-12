@@ -123,38 +123,50 @@ host_triplet = @host@
 @GUI_TRUE@bin_PROGRAMS = scilab-bin$(EXEEXT) scilab-cli-bin$(EXEEXT)
 @IS_MACOSX_TRUE@am__append_1 = bin/checkmacosx.applescript
 
+# with devtools, we want to ensure that all symbols are resolved at link time
+
 #
 # using the static system libs might produce linkage issue (eg.
 # std::nothrow for instance) but it seems to be the only acceptable
 # solution for now.
 #
-@USE_STATIC_SYSTEM_LIB_TRUE@am__append_2 = -static-libstdc++ -static-libgcc -static-libgfortran
-@USE_STATIC_SYSTEM_LIB_TRUE@am__append_3 = -static-libstdc++ -static-libgcc -static-libgfortran
+@WITH_DEVTOOLS_TRUE@am__append_2 = -Wl,--no-undefined \
+@WITH_DEVTOOLS_TRUE@	-Wl,--no-allow-shlib-undefined \
+@WITH_DEVTOOLS_TRUE@	usr/lib/libscigfortran.so.5 \
+@WITH_DEVTOOLS_TRUE@	usr/lib/libsciquadmath.so.0 \
+@WITH_DEVTOOLS_TRUE@	usr/lib/libscigcc_s.so.1
+@WITH_DEVTOOLS_TRUE@am__append_3 = -Wl,--no-undefined \
+@WITH_DEVTOOLS_TRUE@	-Wl,--no-allow-shlib-undefined \
+@WITH_DEVTOOLS_TRUE@	usr/lib/libscigfortran.so.5 \
+@WITH_DEVTOOLS_TRUE@	usr/lib/libsciquadmath.so.0 \
+@WITH_DEVTOOLS_TRUE@	usr/lib/libscigcc_s.so.1
+@USE_STATIC_SYSTEM_LIB_TRUE@@WITH_DEVTOOLS_FALSE@am__append_4 = -static-libstdc++ -static-libgcc -static-libgfortran
+@USE_STATIC_SYSTEM_LIB_TRUE@@WITH_DEVTOOLS_FALSE@am__append_5 = -static-libstdc++ -static-libgcc -static-libgfortran
 # Clang (for example) needs an explicit reference to the lib
-@USE_STATIC_SYSTEM_LIB_FALSE@am__append_4 = -lstdc++ -lgfortran
-@USE_STATIC_SYSTEM_LIB_FALSE@am__append_5 = -lstdc++ -lgfortran
-@IS_MACOSX_TRUE@am__append_6 = -framework Cocoa
-@NEED_JAVA_TRUE@am__append_7 = \
+@USE_STATIC_SYSTEM_LIB_FALSE@@WITH_DEVTOOLS_FALSE@am__append_6 = -lstdc++ -lgfortran
+@USE_STATIC_SYSTEM_LIB_FALSE@@WITH_DEVTOOLS_FALSE@am__append_7 = -lstdc++ -lgfortran
+@IS_MACOSX_TRUE@am__append_8 = -framework Cocoa
+@NEED_JAVA_TRUE@am__append_9 = \
 @NEED_JAVA_TRUE@			$(top_builddir)/modules/console/libsciconsole.la \
 @NEED_JAVA_TRUE@			$(top_builddir)/modules/jvm/libscijvm.la \
 @NEED_JAVA_TRUE@			$(top_builddir)/modules/commons/libscicommons.la
 
-@NEED_JAVA_FALSE@am__append_8 = \
+@NEED_JAVA_FALSE@am__append_10 = \
 @NEED_JAVA_FALSE@			$(top_builddir)/modules/console/libsciconsole-minimal.la \
 @NEED_JAVA_FALSE@			$(top_builddir)/modules/jvm/libscijvm-disable.la
 
-@MPI_TRUE@am__append_9 = modules/startup/src/c/initMPI.c
-@MPI_TRUE@am__append_10 = $(OPENMPI_CXXFLAGS)
 @MPI_TRUE@am__append_11 = modules/startup/src/c/initMPI.c
 @MPI_TRUE@am__append_12 = $(OPENMPI_CXXFLAGS)
+@MPI_TRUE@am__append_13 = modules/startup/src/c/initMPI.c
+@MPI_TRUE@am__append_14 = $(OPENMPI_CXXFLAGS)
 
 # Don't do it for scilab_cli_bin. We want to be able to call it without
 # the java libs
-@NEED_JAVA_TRUE@am__append_13 = $(JAVA_JNI_LIBS)
+@NEED_JAVA_TRUE@am__append_15 = $(JAVA_JNI_LIBS)
 
 #  The user wants to compile the localization files
-@GENERATE_LOCALIZATION_FILES_TRUE@am__append_14 = localization
-@COMPILATION_TESTS_TRUE@am__append_15 = check-java
+@GENERATE_LOCALIZATION_FILES_TRUE@am__append_16 = localization
+@COMPILATION_TESTS_TRUE@am__append_17 = check-java
 check_PROGRAMS = call_scilab_c_simple$(EXEEXT) call_scilab_c$(EXEEXT) \
 	call_scilab_c_getlastjob$(EXEEXT) \
 	call_scilab_c_DisableInteractiveMode$(EXEEXT) \
@@ -177,7 +189,7 @@ am__aclocal_m4_deps = $(top_srcdir)/m4/ax_cxx_compile_stdcxx.m4 \
 	$(top_srcdir)/m4/ltoptions.m4 $(top_srcdir)/m4/ltsugar.m4 \
 	$(top_srcdir)/m4/ltversion.m4 $(top_srcdir)/m4/lt~obsolete.m4 \
 	$(top_srcdir)/m4/mpi.m4 $(top_srcdir)/m4/ocaml.m4 \
-	$(top_srcdir)/m4/pcre.m4 $(top_srcdir)/m4/pkg.m4 \
+	$(top_srcdir)/m4/pkg.m4 $(top_srcdir)/m4/rapidjson.m4 \
 	$(top_srcdir)/m4/relocatable.m4 $(top_srcdir)/m4/swig.m4 \
 	$(top_srcdir)/m4/symlinks.m4 $(top_srcdir)/m4/tcltk.m4 \
 	$(top_srcdir)/m4/umfpack.m4 $(top_srcdir)/configure.ac
@@ -279,12 +291,11 @@ am__DEPENDENCIES_1 =
 am__DEPENDENCIES_2 = $(am__DEPENDENCIES_1)
 @NEED_JAVA_TRUE@am__DEPENDENCIES_3 = $(am__DEPENDENCIES_1)
 scilab_bin_DEPENDENCIES = $(top_builddir)/modules/libscilab.la \
-	$(top_builddir)/modules/libscilab-cli.la $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_2) \
-	$(am__DEPENDENCIES_1) $(am__append_7) $(am__append_8) \
-	$(top_builddir)/modules/libscilab.la $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_3)
+	$(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) $(am__append_9) \
+	$(am__append_10) $(top_builddir)/modules/libscilab.la \
+	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
+	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_3)
 scilab_bin_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) \
 	$(LIBTOOLFLAGS) --mode=link $(CXXLD) $(AM_CXXFLAGS) \
 	$(CXXFLAGS) $(scilab_bin_LDFLAGS) $(LDFLAGS) -o $@
@@ -749,6 +760,7 @@ OBJEXT = @OBJEXT@
 OCAMLC = @OCAMLC@
 OCAMLCFLAGS = @OCAMLCFLAGS@
 OCAMLDEP = @OCAMLDEP@
+OCAMLFIND = @OCAMLFIND@
 OCAMLLEX = @OCAMLLEX@
 OCAMLOPT = @OCAMLOPT@
 OCAMLOPTFLAGS = @OCAMLOPTFLAGS@
@@ -772,15 +784,15 @@ PACKAGE_TARNAME = @PACKAGE_TARNAME@
 PACKAGE_URL = @PACKAGE_URL@
 PACKAGE_VERSION = @PACKAGE_VERSION@
 PATH_SEPARATOR = @PATH_SEPARATOR@
-PCRE_CFLAGS = @PCRE_CFLAGS@
-PCRE_CONFIG = @PCRE_CONFIG@
-PCRE_LIBS = @PCRE_LIBS@
-PCRE_VERSION = @PCRE_VERSION@
+PCRE2_CFLAGS = @PCRE2_CFLAGS@
+PCRE2_LDFLAGS = @PCRE2_LDFLAGS@
+PCRE2_LIBS = @PCRE2_LIBS@
 PKG_CONFIG = @PKG_CONFIG@
 POSUB = @POSUB@
 POW_LIB = @POW_LIB@
 PYTHON = @PYTHON@
 RANLIB = @RANLIB@
+RAPIDJSON_CPPFLAGS = @RAPIDJSON_CPPFLAGS@
 RELOCATABLE = @RELOCATABLE@
 RT_LIB = @RT_LIB@
 SAXON = @SAXON@
@@ -908,9 +920,9 @@ AM_LDFLAGS = $(SCI_LDFLAGS)
 @GUI_TRUE@bin_SCRIPTS = bin/scilab bin/scilab-adv-cli bin/scilab-cli \
 @GUI_TRUE@	bin/scinotes bin/xcos $(am__append_1)
 scilab_bin_LDFLAGS = $(AM_LDFLAGS) $(OPENMPI_LIBS) $(am__append_2) \
-	$(am__append_4) $(am__append_6)
+	$(am__append_4) $(am__append_6) $(am__append_8)
 scilab_cli_bin_LDFLAGS = $(AM_LDFLAGS) $(OPENMPI_LIBS) $(am__append_3) \
-	$(am__append_5)
+	$(am__append_5) $(am__append_7)
 scilab_bin_CPPFLAGS = -I$(top_srcdir)/modules/ast/includes/ast/ \
 	-I$(top_srcdir)/modules/ast/includes/exps/ \
 	-I$(top_srcdir)/modules/ast/includes/operations/ \
@@ -931,7 +943,7 @@ scilab_bin_CPPFLAGS = -I$(top_srcdir)/modules/ast/includes/ast/ \
 	-I$(top_srcdir)/modules/core/src/c/ \
 	-I$(top_srcdir)/modules/dynamic_link/includes/ \
 	-I$(top_srcdir)/modules/startup/src/c/ $(AM_CPPFLAGS) \
-	$(am__append_10)
+	$(am__append_12)
 
 # --no-undefined --relax
 
@@ -939,7 +951,7 @@ scilab_bin_CPPFLAGS = -I$(top_srcdir)/modules/ast/includes/ast/ \
 # (causing issues on some platform)
 COMMON_LIBS = $(LTLIBINTL)
 scilab_bin_SOURCES = modules/startup/src/cpp/scilab.cpp \
-	$(am__append_9)
+	$(am__append_11)
 
 # the scilab-bin object file itself uses symbols from at least libscilab-cli.la,
 # libsciconsole-minimal.la and libscijvm-disable.la, so we have to link with these
@@ -950,16 +962,16 @@ scilab_bin_SOURCES = modules/startup/src/cpp/scilab.cpp \
 # lapack at the beginning of the order of the link. This caused some issues with the overload of the
 # xerbla function
 scilab_bin_LDADD = $(top_builddir)/modules/libscilab.la \
-	$(top_builddir)/modules/libscilab-cli.la $(OPENMPI_LIBS) \
-	$(XML_LIBS) $(COMMON_LIBS) $(FLIBS) $(am__append_7) \
-	$(am__append_8) $(top_builddir)/modules/libscilab.la \
-	$(BLAS_LIBS) $(LAPACK_LIBS) $(FLIBS) $(am__append_13)
+	$(OPENMPI_LIBS) $(XML_LIBS) $(COMMON_LIBS) $(FLIBS) \
+	$(am__append_9) $(am__append_10) \
+	$(top_builddir)/modules/libscilab.la $(BLAS_LIBS) \
+	$(LAPACK_LIBS) $(FLIBS) $(am__append_15)
 
 # Match scilab -nwni (ie command line without graphics)
 scilab_cli_bin_SOURCES = modules/startup/src/cpp/scilab.cpp \
-	$(am__append_11)
+	$(am__append_13)
 scilab_cli_bin_CPPFLAGS = -DWITHOUT_GUI $(scilab_bin_CPPFLAGS) \
-	$(am__append_12)
+	$(am__append_14)
 @IS_MACOSX_FALSE@scilab_cli_bin_LDADD = $(COMMON_LIBS) $(top_builddir)/modules/libscilab-cli.la $(BLAS_LIBS) $(LAPACK_LIBS) $(FLIBS)
 
 # See the comment about scilab_bin_LDADD (relative to BLAS_LIBS & LAPACK_LIBS)
@@ -981,7 +993,7 @@ scilab_cli_bin_CPPFLAGS = -DWITHOUT_GUI $(scilab_bin_CPPFLAGS) \
 @IS_MACOSX_TRUE@    $(BLAS_LIBS) $(LAPACK_LIBS) $(FLIBS)
 
 LANG_DOMAIN = scilab
-TARGETS_ALL = macros $(am__append_14) $(am__append_15)
+TARGETS_ALL = macros $(am__append_16) $(am__append_17)
 
 # check is performed with scilab, so use the serial-tests on purpose
 TESTS_ENVIRONMENT = LANG=C HOME=/tmp $(top_builddir)/bin/scilab-cli -nb -noatomsautoload -nouserstartup -f
@@ -1017,7 +1029,8 @@ DOCMASK = scilab_*_help.jar
 DOCIMAGES = scilab_images.jar
 
 # Path to built files
-PATHTOHELPFILES = modules/helptools/jar/
+PATHTODOCFILES = modules/helptools/jar/
+PATHTOHELPFILES = modules/helptools/inline/
 
 # Path to scirenderer jar
 PATHTOSCIRENDERER = modules/scirenderer/jar/
@@ -2296,6 +2309,40 @@ javadoc-all:
 	-sourcepath $$LISTMODULES \
 	$$LISTPKG
 
+doc-inline-fr_FR:
+	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=fr_FR
+
+doc-inline-en_US:
+	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=en_US
+
+doc-inline-pt_BR:
+	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=pt_BR
+
+doc-inline-ru_RU:
+	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=ru_RU
+
+doc-inline-ja_JP:
+	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=ja_JP
+
+doc-inline: $(top_builddir)/scilab-bin $(top_builddir)/bin/scilab-cli
+@BUILD_HELP_TRUE@	@if test -x $(top_builddir)/scilab-bin; then \
+@BUILD_HELP_TRUE@		cd $(top_builddir);\
+@BUILD_HELP_TRUE@		for l in $(ALL_LINGUAS_DOC); do \
+@BUILD_HELP_TRUE@			echo "-- Building help ($$l) --"; \
+@BUILD_HELP_TRUE@			COMMAND="try xmltoinline([],[],'$$l');catch disp(lasterror()); exit(-1);end;exit(0);"; \
+@BUILD_HELP_TRUE@			if test "$(MACOSX)" = "1"; then \
+@BUILD_HELP_TRUE@				echo "LANG=$$l.UTF-8 HOME=/tmp $(top_builddir)/bin/scilab-cli -noatomsautoload -nb -l $$l -nouserstartup -e \"$$COMMAND\"";\
+@BUILD_HELP_TRUE@				LANG=$$l.UTF-8 HOME=/tmp $(top_builddir)/bin/scilab-cli -noatomsautoload -nb -l $$l -nouserstartup -e "$$COMMAND" || exit 1;\
+@BUILD_HELP_TRUE@			else \
+@BUILD_HELP_TRUE@				echo "LANG=$$l.UTF-8 LC_ALL=C HOME=/tmp $(top_builddir)/bin/scilab-cli -noatomsautoload -nb -l $$l -nouserstartup -e \"$$COMMAND\"";\
+@BUILD_HELP_TRUE@				LANG=$$l.UTF-8 LC_ALL=C HOME=/tmp $(top_builddir)/bin/scilab-cli -noatomsautoload -nb -l $$l -nouserstartup -e "$$COMMAND" || exit 1;\
+@BUILD_HELP_TRUE@			fi; \
+@BUILD_HELP_TRUE@		done; \
+@BUILD_HELP_TRUE@	else \
+@BUILD_HELP_TRUE@		echo "Cannot find scilab-cli binary"; \
+@BUILD_HELP_TRUE@	fi
+@BUILD_HELP_FALSE@	@echo "Cannot buid help. Add --enable-build-help to the ./configure if you want to build it."
+
 doc-fr_FR:
 	@$(MAKE) $(AM_MAKEFLAGS) doc ALL_LINGUAS_DOC=fr_FR
 
@@ -2323,16 +2370,11 @@ doc: function-list javadoc $(top_builddir)/scilab-bin $(top_builddir)/bin/scilab
 @BUILD_HELP_TRUE@		for l in $(ALL_LINGUAS_DOC); do \
 @BUILD_HELP_TRUE@			echo "-- Building documentation ($$l) --"; \
 @BUILD_HELP_TRUE@			COMMAND="try xmltojar([],[],'$$l');catch disp(lasterror()); exit(-1);end;exit(0);"; \
-@BUILD_HELP_TRUE@			if test "$(MACOSX)" = "1"; then \
-@BUILD_HELP_TRUE@				echo "LANG=$$l.UTF-8 SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e \"$$COMMAND\"";\
-@BUILD_HELP_TRUE@				LANG=$$l.UTF-8 SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e "$$COMMAND" || exit 1;\
-@BUILD_HELP_TRUE@			else \
-@BUILD_HELP_TRUE@				echo "LANG=$$l.UTF-8 LC_ALL=C SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e \"$$COMMAND\"";\
-@BUILD_HELP_TRUE@				LANG=$$l.UTF-8 LC_ALL=C SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e "$$COMMAND" || exit 1;\
-@BUILD_HELP_TRUE@			fi; \
+@BUILD_HELP_TRUE@			echo "LANG=$$l.UTF-8 LC_ALL=C.UTF-8 SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e \"$$COMMAND\"";\
+@BUILD_HELP_TRUE@			LANG=$$l.UTF-8 LC_ALL=C.UTF-8 SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e "$$COMMAND" || exit 1;\
 @BUILD_HELP_TRUE@		done; \
 @BUILD_HELP_TRUE@	else \
-@BUILD_HELP_TRUE@		echo "Cannot find Scilab-adv-cli binary"; \
+@BUILD_HELP_TRUE@		echo "Cannot find scilab-adv-cli binary"; \
 @BUILD_HELP_TRUE@	fi
 @BUILD_HELP_FALSE@	@echo "Cannot buid help. Add --enable-build-help to the ./configure if you want to build it."
 
@@ -2351,7 +2393,7 @@ doc-web: function-list javadoc $(top_builddir)/scilab-bin $(top_builddir)/bin/sc
 @BUILD_HELP_TRUE@			fi; \
 @BUILD_HELP_TRUE@		done; \
 @BUILD_HELP_TRUE@	else \
-@BUILD_HELP_TRUE@		echo "Cannot find Scilab-adv-cli binary"; \
+@BUILD_HELP_TRUE@		echo "Cannot find scilab-adv-cli binary"; \
 @BUILD_HELP_TRUE@	fi
 @BUILD_HELP_FALSE@	@echo "Cannot buid help. Add --enable-build-help to the ./configure if you want to build it."
 
@@ -2406,9 +2448,20 @@ clean-macros:
 	find $(top_builddir)/modules/*/macros -name "lib" | xargs --no-run-if-empty rm 2> /dev/null
 
 # To ensure previous compatibility
-clean-doc: clean-help
-
 clean-help:
+	-@if test -x $(top_builddir)/scilab-cli-bin; then \
+		COMMAND="try clean_help();catch exit(-1);end;exit(0)"; \
+		for l in $(ALL_LINGUAS_DOC); do \
+			echo "$(top_builddir)/bin/scilab-cli -nb -l $$l -noatomsautoload -nouserstartup -e '$$COMMAND'"; \
+			HOME=/tmp $(top_builddir)/bin/scilab-cli -nb -l $$l -noatomsautoload -nouserstartup -e "$$COMMAND" || exit 1; \
+		done; \
+	else \
+		echo "Cannot find Scilab binary"; \
+	fi; \
+	echo "rmdir $(top_builddir)/modules/helptools/inline/"; \
+	rm -rf $(top_builddir)/modules/helptools/inline/;
+
+clean-doc:
 	-@if test -x $(top_builddir)/scilab-cli-bin; then \
 		COMMAND="try clean_help();catch exit(-1);end;exit(0)"; \
 		for l in $(ALL_LINGUAS_DOC); do \
@@ -2530,14 +2583,26 @@ install-data-local:
 ################ INSTALL DOCUMENTATION #################
 # Starting from Scilab 5, documentation file are provided by Docbook
 # In the Scilab application we are generating a JavaHelp file.
-@BUILD_HELP_TRUE@	@$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
-@BUILD_HELP_TRUE@	echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
-@BUILD_HELP_TRUE@	if ls -lLd $(top_builddir)/$(PATHTOHELPFILES)/$(DOCMASK) >/dev/null 2>&1; then \
-@BUILD_HELP_TRUE@		for file in $(top_builddir)/$(PATHTOHELPFILES)/$(DOCMASK) $(top_builddir)/$(PATHTOHELPFILES)/$(DOCIMAGES); do \
-@BUILD_HELP_TRUE@		    echo "$(INSTALL_DATA) $$file $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)" ; \
-@BUILD_HELP_TRUE@	    	$(INSTALL_DATA) "$$file" $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES) ; \
+# Documentation
+@BUILD_HELP_TRUE@	@$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTODOCFILES); \
+@BUILD_HELP_TRUE@	echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTODOCFILES); \
+@BUILD_HELP_TRUE@	if ls -lLd $(top_builddir)/$(PATHTODOCFILES)/$(DOCMASK) >/dev/null 2>&1; then \
+@BUILD_HELP_TRUE@		for file in $(top_builddir)/$(PATHTODOCFILES)/$(DOCMASK) $(top_builddir)/$(PATHTODOCFILES)/$(DOCIMAGES); do \
+@BUILD_HELP_TRUE@		    echo "$(INSTALL_DATA) $$file $(DESTDIR)$(pkgdatadir)/$(PATHTODOCFILES)" ; \
+@BUILD_HELP_TRUE@	    	$(INSTALL_DATA) "$$file" $(DESTDIR)$(pkgdatadir)/$(PATHTODOCFILES) ; \
 @BUILD_HELP_TRUE@		done; \
 @BUILD_HELP_TRUE@	fi
+# Inline help
+@BUILD_HELP_TRUE@	@$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
+@BUILD_HELP_TRUE@	echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
+@BUILD_HELP_TRUE@	for lang in $(ALL_LINGUAS); do \
+@BUILD_HELP_TRUE@		if test -d $(top_builddir)/$(PATHTOHELPFILES)/$$lang/; then \
+@BUILD_HELP_TRUE@			echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang; \
+@BUILD_HELP_TRUE@			$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang; \
+@BUILD_HELP_TRUE@			echo $(INSTALL_DATA) $(top_builddir)/$(PATHTOHELPFILES)/$$lang/*.* $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang/; \
+@BUILD_HELP_TRUE@			$(INSTALL_DATA) $(top_builddir)/$(PATHTOHELPFILES)/$$lang/*.* $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang/; \
+@BUILD_HELP_TRUE@		fi \
+@BUILD_HELP_TRUE@	done
 @BUILD_HELP_TRUE@	@if test -d $(PATHTOJAVASCIDOC); then \
 @BUILD_HELP_TRUE@	$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOJAVASCIDOC); \
 @BUILD_HELP_TRUE@	echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOJAVASCIDOC); \
@@ -2556,7 +2621,7 @@ install-data-local:
 
 .PHONY: macros localization doc strip-debug
 
-.NOTPARALLEL: macros doc
+.NOTPARALLEL: macros doc help
 
 # Construct the LD_LIBRARY_PATH from the variable detected previously
 # Run the unitary test of call_scilab

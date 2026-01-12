@@ -70,8 +70,9 @@ static void free_string(inputString *s)
     }
 }
 /* ==================================================================== */
-static size_t writefunc(void *ptr, size_t size, size_t nmemb, inputString *s)
+static size_t writefunc(char *ptr, size_t size, size_t nmemb, void* inputStream)
 {
+    inputString *s = (inputString *) inputStream;
     size_t new_len = s->len + size * nmemb;
 
     s->ptr = (char*)REALLOC(s->ptr, new_len + 1);
@@ -106,7 +107,7 @@ static char *getFileNameFromURL(char *url)
     else
     {
         char bname[PATH_MAX] = {0};
-        strncpy(bname, basename(c->path), sizeof(bname));
+        strncpy(bname, basename(c->path), PATH_MAX - 1);
         filename = (char *)MALLOC((strlen(bname) + 1) * sizeof(char));
         strcpy(filename, bname);
     }

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-# Copyright (C) Dassault Systemes - 2022 - Clement DAVID
+# Copyright (C) 2022 - Dassault Systèmes S.E. - Clément DAVID
 #
 #
 # Builder script for building linux version.
@@ -25,48 +25,54 @@ LOG_PATH=$SCI_VERSION_STRING
 # checkout pre-requirements
 OVERRIDE_THIRDPARTY=1
 echo -e "\e[0Ksection_start:$(date +%s):prerequirements[collapsed=true]\r\e[0KGetting prerequirements"
-if [ -f "prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" ]; then
-	# custom build for this commit or tag
-	mv -f "prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" "prereq.tar.xz"
-	OVERRIDE_THIRDPARTY=0
-elif [ -f "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" ]; then
+
+rm -f prereq.tar.xz
+OVERRIDE_THIRDPARTY=0
+
+# custom build for this commit or tag
+mv -f "prerequirements-${SCI_VERSION_STRING}.bin.${ARCH}.tar.xz" "prereq.tar.xz" || true
+if [ ! -f "prereq.tar.xz" ]; then
 	# custom build for this branch
-	cp -a "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" "prereq.tar.xz"
-	OVERRIDE_THIRDPARTY=0
-else
+	cp -a "prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz" "prereq.tar.xz" || true
+fi
+if [ ! -f "prereq.tar.xz" ]; then
 	# download prebuild for the MR branch
 	curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.bin.${ARCH}.tar.xz"
-	OVERRIDE_THIRDPARTY=$(xz -qt "prereq.tar.xz" &>/dev/null && echo 0 || echo "$?")
-	if [ "$OVERRIDE_THIRDPARTY" -ne 0 ]; then
-		# download prebuild for the target branch
-		curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz"
-	fi
-	if ! xz -qt "prereq.tar.xz" ; then
-		# fallback to the default branch
-		curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_DEFAULT_BRANCH}.bin.${ARCH}.tar.xz"
-	fi
-	if ! xz -qt "prereq.tar.xz" ; then
-		# fallback to the default "main" branch
-		curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-main.bin.${ARCH}.tar.xz"
-	fi
+	xz -qt "prereq.tar.xz" &>/dev/null || rm -f "prereq.tar.xz"
 fi
+if [ ! -f "prereq.tar.xz" ]; then
+	# download prebuild for the target branch
+	curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${BRANCH}.bin.${ARCH}.tar.xz"
+	xz -qt "prereq.tar.xz" &>/dev/null || rm -f "prereq.tar.xz"
+	OVERRIDE_THIRDPARTY=1
+fi
+if [ ! -f "prereq.tar.xz" ]; then
+	# fallback to the default branch
+	curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-${CI_DEFAULT_BRANCH}.bin.${ARCH}.tar.xz"
+	xz -qt "prereq.tar.xz" &>/dev/null || rm -f "prereq.tar.xz"
+	OVERRIDE_THIRDPARTY=1
+fi
+if [ ! -f "prereq.tar.xz" ]; then
+	# fallback to the default branch main
+	curl -Lk -o "prereq.tar.xz" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements/prerequirements-scilab-branch-main.bin.${ARCH}.tar.xz"
+	xz -qt "prereq.tar.xz" &>/dev/null || rm -f "prereq.tar.xz"
+	OVERRIDE_THIRDPARTY=1
+fi
+
 # cleanup and extract
 git clean -fxd scilab/java scilab/lib scilab/thirdparty scilab/usr scilab/modules/tclsci/tcl
 rm -f scilab/svn-info.txt scilab/version.txt
-tar -xvf prereq.tar.xz -C scilab >"${LOG_PATH}/build_prereq_${CI_COMMIT_SHORT_SHA}.log"
+tar -xvf prereq.tar.xz -C scilab >"${LOG_PATH}/build_prereq_${CI_COMMIT_SHORT_SHA}.log" || exit 1
 # display svn revision
 cat scilab/svn-info.txt || cat scilab/version.txt || exit 1
 echo -e "\e[0Ksection_end:$(date +%s):prerequirements\r\e[0K"
 
-# patch thirdparty JARs on WIP Merge-Request, without pre-requirements modification
+# patch thirdparty JARs on WIP Merge-Request
 if [ "$OVERRIDE_THIRDPARTY" -ne 0 ]; then
-curl -Lk -o "thirdparty.zip" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
-WITHOUT_CUSTOM_THIRDPARTY=$(unzip -qt "thirdparty.zip" &>/dev/null && echo 0 || echo "$?")
-if [ "$WITHOUT_CUSTOM_THIRDPARTY" -ne 0 ]; then
-	curl -Lk -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${BRANCH}.zip"
-	WITHOUT_CUSTOM_THIRDPARTY=$(unzip -qt "thirdparty.zip" &>/dev/null && echo 0 || echo "$?")
+	curl -Lk -o "thirdparty.zip" "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}.zip"
+	unzip -qt "thirdparty.zip" || rm -f "thirdparty.zip"
 fi
-if unzip -qt "thirdparty.zip"; then
+if [ -f "thirdparty.zip" ]; then
 	rm -rf scilab/thirdparty/
 	mkdir scilab/thirdparty/
 	unzip -o thirdparty.zip -d scilab/thirdparty/
@@ -91,7 +97,7 @@ export LD_LIBRARY_PATH
 # configure (with reconfigure for up to date info)
 echo -e "\e[0Ksection_start:$(date +%s):configure[collapsed=true]\r\e[0KConfigure"
 cd scilab ||exit 1
-./configure --prefix='' | tee -a "../${LOG_PATH}/build_configure_${CI_COMMIT_SHORT_SHA}.log"
+./configure --prefix='' --enable-stop-on-warning | tee -a "../${LOG_PATH}/build_configure_${CI_COMMIT_SHORT_SHA}.log"
 CONFIGURE_STATUS="${PIPESTATUS[0]}"
 cp -a config.log "../${LOG_PATH}/build_config.log_${CI_COMMIT_SHORT_SHA}.log"
 if [ "${CONFIGURE_STATUS}" -ne 0 ]; then
@@ -99,10 +105,11 @@ if [ "${CONFIGURE_STATUS}" -ne 0 ]; then
 fi
 echo -e "\e[0Ksection_end:$(date +%s):configure\r\e[0K"
 
-# make 
+# make
 echo -e "\e[0Ksection_start:$(date +%s):make\r\e[0KMake"
 make --jobs="$(nproc)" all &>>"../${LOG_PATH}/build_make_${CI_COMMIT_SHORT_SHA}.log" ||(tail --lines=100 "../${LOG_PATH}/build_make_${CI_COMMIT_SHORT_SHA}.log"; exit 1)
 make doc &>"../${LOG_PATH}/build_doc_${CI_COMMIT_SHORT_SHA}.log" ||(tail --lines=100 "../$LOG_PATH/build_doc_${CI_COMMIT_SHORT_SHA}.log"; exit 1)
+make doc-inline &>"../${LOG_PATH}/build_help_${CI_COMMIT_SHORT_SHA}.log" ||(tail --lines=100 "../$LOG_PATH/build_help_${CI_COMMIT_SHORT_SHA}.log"; exit 1)
 echo -e "\e[0Ksection_end:$(date +%s):make\r\e[0K"
 
 # install to tmpdir

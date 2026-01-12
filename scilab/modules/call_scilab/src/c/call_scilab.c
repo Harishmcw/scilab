@@ -34,6 +34,7 @@
 #include "scilabRead.h"
 #include "scilabWrite.hxx"
 #include "storeCommand.h"
+#include "fromjava.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -54,7 +55,6 @@ static void TermPrintf(const char* text)
 
 static ScilabEngineInfo* pGlobalSEI = NULL;
 static __threadId threadIdScilab;
-static char stacktrace[4096] = {'\0'};
 
 /*--------------------------------------------------------------------------*/
 static CALL_SCILAB_ENGINE_STATE csEngineState = CALL_SCILAB_ENGINE_STOP;
@@ -104,7 +104,7 @@ int Call_ScilabOpen(char* SCIpath, BOOL advancedMode, char* ScilabStartup, int S
 {
     __threadKey threadKeyScilab;
     char* InitStringToScilab = NULL;
-    static int iflag = -1, ierr = 0;
+    static int ierr = 0;
 
     if (advancedMode == FALSE)
     {
@@ -117,6 +117,7 @@ int Call_ScilabOpen(char* SCIpath, BOOL advancedMode, char* ScilabStartup, int S
     }
 
     SetFromCToON();
+    setAPIMode();
 
     if (SCIpath == NULL) /* No SCIpath provided... */
     {
@@ -200,7 +201,7 @@ BOOL TerminateScilab(char* ScilabQuit)
         setCallScilabEngineState(CALL_SCILAB_ENGINE_STOP);
 
         /* restore default mode */
-        setScilabMode(SCILAB_API);
+        setScilabMode(SCILAB_NW);
 
         FREE(pGlobalSEI);
         pGlobalSEI = NULL;

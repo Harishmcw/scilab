@@ -2,7 +2,7 @@
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  * Copyright (C) 2014-2016 - Scilab Enterprises - Clement DAVID
  * Copyright (C) 2017-2018 - ESI Group - Clement DAVID
- * Copyright (C) 2022-2023 - Dassault Systèmes - Clement DAVID
+ * Copyright (C) 2022-2023 - Dassault Systèmes S.E. - Clément DAVID
  *
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
  *
@@ -187,7 +187,7 @@ struct id
         model::Link* adaptee = adaptor.getAdaptee();
 
         std::string id;
-        controller.getObjectProperty(adaptee, DESCRIPTION, id);
+        controller.getObjectProperty(adaptee, NAME, id);
 
         types::String* o = new types::String(id.data());
         return o;
@@ -214,7 +214,7 @@ struct id
         std::string description(c_str);
         FREE(c_str);
 
-        controller.setObjectProperty(adaptee, DESCRIPTION, description);
+        controller.setObjectProperty(adaptee, NAME, description);
         return true;
     }
 };

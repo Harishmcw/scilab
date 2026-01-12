@@ -1,6 +1,6 @@
 # Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-# Copyright (C) Dassault Systemes - 2022 - Clement DAVID
-# Copyright (C) Dassault Systemes - 2022 - Cedric DELAMARRE
+# Copyright (C) 2022 - Dassault Systèmes S.E. - Clément DAVID
+# Copyright (C) 2022 - Dassault Systèmes S.E. - Cédric DELAMARRE
 #
 #
 # This YAML file describe the build stage of the CI. This stage delegates the
@@ -19,19 +19,6 @@
     - New-Item -ItemType Directory -Force -Path "$SCILAB_COMMON_PATH\$SCI_VERSION_STRING\scihome\"
     - New-Item -ItemType Directory -Force -Path "$SCILAB_COMMON_PATH\$SCI_VERSION_STRING\log\"
     - New-Item -ItemType Directory -Force -Path "$SCILAB_COMMON_PATH\$SCI_VERSION_STRING\test\"
-
-    # $null is used to reset the command status $?
-    - echo "cleaning $CI_PROJECT_DIR"
-    # kill all Scilab older than 4 hours (CI job fails before)
-    - $scilab_to_kill=(Get-Process *scilex* | Where StartTime -lt (Get-Date).AddHours(-4))
-    - if($scilab_to_kill.length) { $scilab_to_kill.kill() }
-    # Uninstall Scilab older than 2 day
-    - Get-ChildItem -Path "$SCILAB_COMMON_PATH\*\install\unins000.exe" -Erroraction 'Continue' | Where-Object {($_.LastWriteTime -lt (Get-Date).AddHours(-48))} | foreach { Start-Process $_ -ArgumentList /VERYSILENT,SP-,/SUPPRESSMSGBOXES,/FORCECLOSEAPPLICATIONS  -NoNewWindow -Wait -Erroraction 'Continue'} ; $null
-    # Remove folder older than 3 day
-    - Get-ChildItem -Path "$SCILAB_COMMON_PATH\*" -Erroraction 'Continue' | Where-Object {($_.LastWriteTime -lt (Get-Date).AddHours(-72))} | Remove-Item -Recurse -Erroraction 'Continue'; $null
-    # Remove TMPDIR older than 3 day
-    - Get-ChildItem -Path "$env:TEMP/SCI_TMP*" -ErrorAction 'Continue' | Where-Object {($_.LastWriteTime -lt (Get-Date).AddHours(-72))} | Remove-Item -Recurse -ErrorAction 'Continue'; $null
-
   script:
     - cmd /C "call .gitlab-ci\build.bat"
   artifacts:
@@ -68,7 +55,7 @@ windows_build_release:
 # build scilab using a linux runner
 .linux_build:
   stage: build
-  image: ${DOCKER_LINUX_BUILDER}:${DOCKER_TAG}
+  image: ${SCI_REGISTRY_IMAGE}/linux-builder:${DOCKER_TAG}
   tags: [x86_64-linux-gnu, docker, scilab, build]
   before_script:
     - echo -e "\e[0Ksection_start:$(date +%s):cleanup\r\e[0KCleaning $CI_PROJECT_DIR"
@@ -122,12 +109,12 @@ linux:
       export DEBIAN_FRONTEND=noninteractive &&
       apt update &&
       apt upgrade -y &&
-      apt install -y gcc g++ gfortran libxml2-dev libhdf5-dev libmatio-dev libfftw3-dev libncurses-dev libeigen3-dev gettext libblas-dev liblapack-dev libarpack2-dev libsuitesparse-dev libpcre3-dev tcl-dev tk-dev libcurl3-dev libarchive-dev >/dev/null
+      apt install -y gcc g++ gfortran libxml2-dev libhdf5-dev libmatio-dev libfftw3-dev libncurses-dev libeigen3-dev gettext libblas-dev liblapack-dev libarpack2-dev libsuitesparse-dev libpcre2-dev tcl-dev tk-dev libcurl3-dev libarchive-dev rapidjson-dev >/dev/null
     - >
       [ -x /usr/bin/dnf ] &&
       dnf update -y &&
       dnf install -y util-linux &&
-      dnf install -y gcc gcc-c++ gcc-fortran libxml2-devel hdf5-devel matio-devel fftw-devel ncurses-devel eigen3-devel gettext blas-devel lapack-devel arpack-devel suitesparse-devel pcre-devel tcl-devel tk-devel libcurl-devel libarchive-devel >/dev/null
+      dnf install -y gcc gcc-c++ gcc-fortran libxml2-devel hdf5-devel matio-devel fftw-devel ncurses-devel eigen3-devel gettext blas-devel lapack-devel arpack-devel suitesparse-devel pcre2-devel tcl-devel tk-devel libcurl-devel libarchive-devel rapidjson-devel >/dev/null
     - useradd scilab
     - cd scilab
     - su -c './configure --without-jdk --without-modelica' scilab
@@ -135,20 +122,22 @@ linux:
   parallel:
     matrix:
       - DISTRO:
-          - ubuntu:20.04
           - ubuntu:22.04
-          - ubuntu:23.10
           - ubuntu:24.04
-          - fedora:39
-          - fedora:40
-          - debian:11
+          - ubuntu:25.04
+          - fedora:42
           - debian:12
   rules:
-    - changes:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /Building Scilab/
+      allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == "push"
+      changes:
         paths:
           - scilab/configure
           - scilab/Makefile.in
           - scilab/modules/Makefile.in
           - scilab/modules/*/Makefile.in
-        compare_to: main
+        compare_to: $CI_DEFAULT_BRANCH
+      allow_failure: true
+    - when: manual
       allow_failure: true

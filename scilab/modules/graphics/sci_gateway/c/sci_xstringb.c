@@ -28,6 +28,9 @@
 #include "localization.h"
 #include "CurrentFigure.h"
 #include "createGraphicObject.h"
+#include "HandleManagement.h"
+#include "CurrentObject.h"
+
 /*--------------------------------------------------------------------------*/
 int sci_xstringb(char *fname, void *pvApiCtx)
 {
@@ -45,7 +48,7 @@ int sci_xstringb(char *fname, void *pvApiCtx)
     int* piAddrl6 = NULL;
     char* l6 = NULL;
 
-    int m1 = 0, n1 = 0, m2 = 0, n2 = 0, m3 = 0, n3 = 0, m4 = 0, n4 = 0, m5 = 0, n5 = 0, m6 = 0, n6 = 0;
+    int m1 = 0, n1 = 0, m2 = 0, n2 = 0, m3 = 0, n3 = 0, m4 = 0, n4 = 0, m5 = 0, n5 = 0;
     BOOL autoSize = TRUE ;
     double x = 0., y = 0., w = 0., hx = 0.;
     char **Str = NULL;
@@ -63,6 +66,7 @@ int sci_xstringb(char *fname, void *pvApiCtx)
     }
 
     CheckInputArgument(pvApiCtx, 5, 6);
+    CheckOutputArgument(pvApiCtx, 0, 1);
 
     sciErr = getVarAddressFromPosition(pvApiCtx, 1, &piAddrl1);
     if (sciErr.iErr)
@@ -245,7 +249,21 @@ int sci_xstringb(char *fname, void *pvApiCtx)
 
     freeArrayOfString(Str, m3 * n3);
 
-    AssignOutputVariable(pvApiCtx, 1) = 0;
+    if (nbOutputArgument(pvApiCtx) == 1)
+    {
+        if (createScalarHandle(pvApiCtx, nbInputArgument(pvApiCtx) + 1, getHandle(getCurrentObject())))
+        {
+            printError(&sciErr, 0);
+            Scierror(999, _("%s: Memory allocation error.\n"), fname);
+            return 1;
+        }
+        AssignOutputVariable(pvApiCtx, 1) = nbInputArgument(pvApiCtx) + 1;
+    }
+    else
+    {
+        AssignOutputVariable(pvApiCtx, 1) = 0;
+    }
+
     ReturnArguments(pvApiCtx);
 
     return 0;

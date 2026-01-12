@@ -1,6 +1,6 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2024 - 3DS - Vincent COUVERT
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Vincent COUVERT
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -18,6 +18,5 @@
 
 plot(1:10);
 for i=[-6:-1 1:5]
-    l = legend([], i);
-    assert_checkequal(l, []);
+    assert_checkerror(msprintf("legend([],%d)",i), msprintf(_("%s: Wrong type for input argument #%d: handle or string expected\n"), "legend", 1));
 end

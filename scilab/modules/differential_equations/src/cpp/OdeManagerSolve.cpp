@@ -19,13 +19,11 @@ void OdeManager::solve()
 {
     solverReturnCode iFlag;
     int iStep = 0;
-    int iNbErrors = 0;
     int iNbSteps = 0;
     int iFirstStep = 0;
     solverTaskCode ODE_MODE;
     double dblTime = 0;
     double dblCurrTime;
-    double dblStep;
     double dblFinalTime;
     bool bTerminalEvent = false;
     char errorMsg[256];
@@ -105,21 +103,30 @@ void OdeManager::solve()
             if (dblTime == dblPrevTime)
             {
                 sprintf(errorMsg,"singularity likely at t = %g\n", dblTime);
-                errHandler(fromODEReturn[dblTime == m_dblT0 ? ODE_CONV_FAILURE : ODE_WARNING], NULL, NULL, errorMsg);
+                solverErrHandler(fromODEReturn[dblTime == m_dblT0 ? ODE_CONV_FAILURE : ODE_WARNING], errorMsg);
                 break;
             }
             if (m_iRetCount > 0)
             {
-                // Refine by interpolation if requested and [t,y,...] output
-                double dblStepRef = (dblTime - dblPrevTime)/((double)m_iNRefine+1.0);
-                double dblRefTime = m_iNRefine == 0 ? dblTime : dblPrevTime + dblStepRef;
-                for (int i=0; i<m_iNRefine+1; i++)
+                // Refine by interpolation if requested
+                if (m_iNRefine>0)
                 {
-                    getDky(m_prob_mem, dblRefTime, 0, m_N_VectorYTemp);
-                    m_vecYOut.push_back(std::vector<double>(N_VGetArrayPointer(m_N_VectorYTemp), N_VGetArrayPointer(m_N_VectorYTemp) + m_iNbRealEq));
-                    m_dblVecTOut.push_back(dblRefTime);
-                    saveAdditionalStates(dblRefTime);
-                    dblRefTime += dblStepRef;
+                    double dblStepRef = (dblTime - dblPrevTime)/((double)m_iNRefine+1.0);
+                    double dblRefTime = m_iNRefine == 0 ? dblTime : dblPrevTime + dblStepRef;
+                    for (int i=0; i<m_iNRefine+1; i++)
+                    {
+                        getDky(m_prob_mem, dblRefTime, 0, m_N_VectorYTemp);
+                        m_vecYOut.push_back(std::vector<double>(N_VGetArrayPointer(m_N_VectorYTemp), N_VGetArrayPointer(m_N_VectorYTemp) + m_iNbRealEq));
+                        m_dblVecTOut.push_back(dblRefTime);
+                        saveAdditionalStates(dblRefTime);
+                        dblRefTime += dblStepRef;
+                    }                    
+                }
+                else
+                {
+                    m_vecYOut.push_back(std::vector<double>(N_VGetArrayPointer(m_N_VectorY), N_VGetArrayPointer(m_N_VectorY) + m_iNbRealEq));
+                    m_dblVecTOut.push_back(dblTime);
+                    saveAdditionalStates(dblTime);                    
                 }
                 // dblCurrTime is solver time (can be greater than user requested dblTime)
                 getCurrentTime(m_prob_mem,&dblCurrTime);
@@ -154,9 +161,9 @@ void OdeManager::solve()
                 saveInterpBasisVectors();
             }
             if (bTerminalEvent == true
-                || iFlag == ODE_TSTOP_RETURN
+                || (iFlag == ODE_TSTOP_RETURN && m_bHas[PROJ] == false) 
                 || (m_bHas[INTCB] && intermediateCallback(dblTime, iFlag == ODE_ROOT_RETURN ? 1 : 0, m_N_VectorY, m_N_VectorYp))
-                || ODE_MODE == ODE_NORMAL && dblNextTime == dblFinalTime)
+                || (ODE_MODE == ODE_NORMAL && dblNextTime == dblFinalTime))
             {
                 break;
             }
@@ -164,7 +171,7 @@ void OdeManager::solve()
         else
         {
             // Errors/Warnings not trapped by SUNDIALS ErrorFunc
-            errHandler(fromODEReturn[iFlag], NULL, NULL, NULL);
+            solverErrHandler(fromODEReturn[iFlag], NULL);
             break;
         }            
     }
@@ -230,7 +237,7 @@ void OdeManager::solve()
     getCurrentStep(m_prob_mem, &m_dblCurrentStep);
 }
 
-void OdeManager::errHandler(int error_code, const char *module, const char *function, char *msg)
+void OdeManager::solverErrHandler(int error_code, const char *msg)
 {
     // as this function is called from the bridge, error_code is a native code (cvode, ida or arkode)
     char errorMsg[256];

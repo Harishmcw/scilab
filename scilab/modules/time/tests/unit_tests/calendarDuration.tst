@@ -1,7 +1,7 @@
 // =============================================================================
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS adeline.carnis@3ds.com
-// Copyright (C) 2022 - 3DS - Antoine ELIAS antoine.elias@3ds.com
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -242,6 +242,12 @@ clear e;
 e = []; e($+1) = caldays(1);
 checkcalendar(e, 0, 0, 1, 0);
 
+// case-insensitive
+d = calendarDuration(1,2,3,"outputformat", "ymdt");
+checkstring(d, " 1y 2m 3d");
+d = calendarDuration(1,2,3,"outputformat", "mdt");
+checkstring(d, " 14m 3d");
+
 // checkerror
 msg = msprintf(_("%s: Wrong number of input argument: %d to %d expected, except to %d and %d.\n"), "calendarDuration", 1, 8, 2, 7);
 assert_checkerror("calendarDuration(1, 2, 3, 4, 5)", msg);
@@ -262,37 +268,38 @@ assert_checkerror("calendarDuration(1, 2, 3, 1)", msg);
 msg = msprintf(_("%s: Wrong type for input arguments #%d, #%d, #%d, #%d, #%d and #%d: reals expected.\n"), "calendarDuration", 1, 2, 3, 4, 5, 6);
 assert_checkerror("calendarDuration(1, ""2"", 3, 1, 15, 30)", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%calendarDuration_a_s", 1, 2);
+str = _("%s: Wrong size for input argument #%d: Must be of the same dimensions of #%d or scalar.\n");
+msg = msprintf(str, "%calendarDuration_a_s", 2, 1);
 assert_checkerror("calendarDuration(0, [10 20 30], 0) + [10 20]", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%s_a_calendarDuration", 1, 2);
+msg = msprintf(str, "%s_a_calendarDuration", 2, 1);
 assert_checkerror("[10 20] + calendarDuration(0, [10 20 30], 0)", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%calendarDuration_a_calendarDuration", 1, 2);
+msg = msprintf(str, "%calendarDuration_a_calendarDuration", 2, 1);
 assert_checkerror("caldays([10 20]) + calendarDuration(0, [10 20 30], 0)", msg);
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_a_calendarDuration", 1, 2);
+msg = msprintf(str, "%duration_a_calendarDuration", 2, 1);
 assert_checkerror("hours([10 20]) + calendarDuration(0, [10 20 30], 0)", msg);
 assert_checkerror("hours([10; 20]) + calendarDuration(0, [10 20 30], 0)", msg);
 assert_checkerror("hours([10; 20]) + calendarDuration(0, [10; 20; 30], 0)", msg);
 assert_checkerror("hours([10 20]) + calendarDuration(0, [10; 20; 30], 0)", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%calendarDuration_a_duration", 1, 2);
+msg = msprintf(str, "%calendarDuration_a_duration", 2, 1);
 assert_checkerror("calendarDuration(0, [10 20 30], 0) + hours([10 20])", msg);
 assert_checkerror("calendarDuration(0, [10 20 30], 0) + hours([10; 20])", msg);
 assert_checkerror("calendarDuration(0, [10; 20; 30], 0) + hours([10; 20])", msg);
 assert_checkerror("calendarDuration(0, [10; 20; 30], 0) + hours([10 20])", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%calendarDuration_2_calendarDuration", 1, 2);
+msg = msprintf(str, "%calendarDuration_2_calendarDuration", 2, 1);
 assert_checkerror("calendarDuration([1 2 3], 0, 0) > calendarDuration([1 2], 0, 0)", msg);
 assert_checkerror("calendarDuration([1 2], 0, 0) > calendarDuration([1 2 3], 0, 0)", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%calendarDuration_4_calendarDuration", 1, 2);
+msg = msprintf(str, "%calendarDuration_4_calendarDuration", 2, 1);
 assert_checkerror("calendarDuration([1 2 3], 0, 0) >= calendarDuration([1 2], 0, 0)", msg);
 assert_checkerror("calendarDuration([1 2], 0, 0) >= calendarDuration([1 2 3], 0, 0)", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%calendarDuration_1_calendarDuration", 1, 2);
+msg = msprintf(str, "%calendarDuration_1_calendarDuration", 2, 1);
 assert_checkerror("calendarDuration([1 2 3], 0, 0) < calendarDuration([1 2], 0, 0)", msg);
 assert_checkerror("calendarDuration([1 2], 0, 0) < calendarDuration([1 2 3], 0, 0)", msg);
 
-msg = msprintf(_("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%calendarDuration_3_calendarDuration", 1, 2);
+msg = msprintf(str, "%calendarDuration_3_calendarDuration", 2, 1);
 assert_checkerror("calendarDuration([1 2 3], 0, 0) <= calendarDuration([1 2], 0, 0)", msg);
 assert_checkerror("calendarDuration([1 2], 0, 0) <= calendarDuration([1 2 3], 0, 0)", msg);
 

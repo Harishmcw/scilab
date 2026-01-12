@@ -175,7 +175,7 @@ res22=[...
 '      YDOT(1) = Y(2)';
 '      YDOT(2) = 100.0D0*(1.0D0 - Y(1)*Y(1))*Y(2) - Y(1)';
 '      RETURN';
-'      END';]
+'      END';];
 
 jac22=[...
 '      SUBROUTINE JAC22 (T, Y, ydot, PD, CJ, RPAR, IPAR)';
@@ -194,7 +194,7 @@ jac22=[...
 '      PD(2,1) =    - PD(2,1)';
 '      PD(2,2) = CJ - PD(2,2)';
 '      RETURN';
-'      END';]
+'      END';];
 
 
 gr22=[...
@@ -205,15 +205,17 @@ gr22=[...
 '      DIMENSION Y(*), GROOT(*)';
 '      GROOT(1) = Y(1)';
 '      RETURN';
-'      END';]
+'      END';];
 
 //Uncomment lines below: link may be machine dependent if some f77 libs are 
 //needed for linking
-//unix_g('cd /tmp;rm -f /tmp/res22.f');unix_g('cd /tmp;rm -f /tmp/gr22.f');
-//unix_g('cd /tmp;rm -f /tmp/jac22.f');
+//host('cd /tmp;rm -f /tmp/res22.f');
+//host('cd /tmp;rm -f /tmp/gr22.f');
+//host('cd /tmp;rm -f /tmp/jac22.f');
 //write('/tmp/res22.f',res22);write('/tmp/gr22.f',gr22);write('/tmp/jac22.f',jac22)
-//unix_g("cd /tmp;make /tmp/res22.o");unix_g('cd /tmp;make /tmp/gr22.o');
-//unix_g('cd /tmp;make /tmp/jac22.o');
+//host("cd /tmp;make /tmp/res22.o");
+//host('cd /tmp;make /tmp/gr22.o');
+//host('cd /tmp;make /tmp/jac22.o');
 //          2  Linking the routines
 //link('/tmp/res22.o','res22');link('/tmp/jac22.o','jac22');link('/tmp/gr22.o','gr22')
 //rtol=[1.d-6;1.d-6];atol=[1.d-6;1.d-4];

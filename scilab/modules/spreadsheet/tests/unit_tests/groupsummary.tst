@@ -1,7 +1,7 @@
 // =============================================================================
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2023 - 3DS - Adeline CARNIS adeline.carnis@3ds.com
-// Copyright (C) 2023 - 3DS - Antoine ELIAS antoine.elias@3ds.com
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -134,6 +134,10 @@ varnames = ["disc_x1", "disc_x2", "GroupCount"];
 expected = ["[-1.5, -0.5]" "[-4, -1.5]" "3"; "(0.5, 1.5]" "[-4, -1.5]" "1"; "(0.5, 1.5]" "(0, 1.5]" "1"];
 assert_checkequal(G.Properties.VariableNames, varnames);
 assert_checkequal(string(G), expected);
+
+// Test case-sensitivity on options
+assert_checktrue(execstr("groupsummary(A, ""x1"", [-1.5 -0.5 0.5 1.5], ""includededge"", ""right"")", "errcatch") == 0);
+assert_checktrue(execstr("groupsummary(A, ""x1"", [-1.5 -0.5 0.5 1.5], ""InClUdededGe"", ""right"")", "errcatch") == 0);
 
 
 timestamp = hours([1 3 2 2 3])';

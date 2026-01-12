@@ -664,7 +664,6 @@ void PolylineDecomposer::fillHorizontalBarsDecompositionVertices(int id, float* 
 void PolylineDecomposer::fillColors(int id, float* buffer, int bufferLength, int elementsSize)
 {
     int parent = 0;
-    int* pparent = &parent;
     int parentFigure = 0;
     int* pparentFigure = &parentFigure;
 
@@ -677,7 +676,6 @@ void PolylineDecomposer::fillColors(int id, float* buffer, int bufferLength, int
     int nPoints = 0;
     int *piNPoints = &nPoints;
     int colormapSize = 0;
-    int* piColormapSize = &colormapSize;
     int bufferOffset = 0;
     int* interpColorVector = NULL;
 
@@ -737,9 +735,8 @@ void PolylineDecomposer::fillColors(int id, float* buffer, int bufferLength, int
         }
 
         getGraphicObjectProperty(id, __GO_INTERP_COLOR_VECTOR__, jni_int_vector, (void**) &interpColorVector);
-        getGraphicObjectProperty(parentFigure, __GO_COLORMAP__, jni_double_vector, (void**) &colormap);
-        getGraphicObjectProperty(parentFigure, __GO_COLORMAP_SIZE__, jni_int, (void**) &piColormapSize);
-
+        colormapSize = ColorComputer::getClosestColormap(id, &colormap);
+        
         if (nPoints > 4)
         {
             nPoints = 4;
@@ -799,10 +796,9 @@ void PolylineDecomposer::fillColors(int id, float* buffer, int bufferLength, int
         }
 
         min = nPoints < numColors ? nPoints : numColors;
-
-        getGraphicObjectProperty(parentFigure, __GO_COLORMAP__, jni_double_vector, (void**) &colormap);
-        getGraphicObjectProperty(parentFigure, __GO_COLORMAP_SIZE__, jni_int, (void**) &piColormapSize);
-
+        
+        colormapSize = ColorComputer::getClosestColormap(id, &colormap);
+        
         for (int i = 0; i < min; i++)
         {
             ColorComputer::getDirectColor(colors[i] - 1.0, colormap, colormapSize, &buffer[bufferOffset]);
@@ -823,7 +819,6 @@ void PolylineDecomposer::fillColors(int id, float* buffer, int bufferLength, int
 void PolylineDecomposer::fillTextureCoordinates(int id, float* buffer, int bufferLength)
 {
     int parent = 0;
-    int* pparent = &parent;
     int parentFigure = 0;
     int* pparentFigure = &parentFigure;
 
@@ -834,7 +829,6 @@ void PolylineDecomposer::fillTextureCoordinates(int id, float* buffer, int buffe
     int nPoints = 0;
     int *piNPoints = &nPoints;
     int colormapSize = 0;
-    int* piColormapSize = &colormapSize;
     int bufferOffset = 0;
     int* interpColorVector = NULL;
 
@@ -891,8 +885,7 @@ void PolylineDecomposer::fillTextureCoordinates(int id, float* buffer, int buffe
     }
 
     getGraphicObjectProperty(id, __GO_INTERP_COLOR_VECTOR__, jni_int_vector, (void**) &interpColorVector);
-    getGraphicObjectProperty(parentFigure, __GO_COLORMAP__, jni_double_vector, (void**) &colormap);
-    getGraphicObjectProperty(parentFigure, __GO_COLORMAP_SIZE__, jni_int, (void**) &piColormapSize);
+    colormapSize = ColorComputer::getClosestColormap(id, &colormap);
 
     if (nPoints > 4)
     {
@@ -1253,14 +1246,8 @@ int PolylineDecomposer::fillArrowTriangleIndices(int id, int* buffer, int buffer
     int closed = 0;
     int* piClosed = &closed;
 
-    int currentValid = 0;
-    int nextValid = 0;
-
     int firstArrowVertex = 0;
     int nArrows = 0;
-
-    int offset = 0;
-    int numberValidIndices = 0;
 
     /* At least 2 points needed to form segments */
     if (nPoints < 2)
@@ -1572,13 +1559,6 @@ int PolylineDecomposer::fillSegmentsDecompositionSegmentIndices(int id, int* buf
 int PolylineDecomposer::fillStairDecompositionSegmentIndices(int id, int* buffer, int bufferLength,
         int logMask, double* coordinates, int nPoints, double* xshift, double* yshift, double* zshift, int lineMode, int closed)
 {
-    int currentValid = 0;
-    int middleVertexValid = 0;
-    int nextValid = 0;
-
-    int offset = 0;
-    int numberValidIndices = 0;
-
     /* If less than 2 points, no segments */
     if (nPoints < 2)
     {

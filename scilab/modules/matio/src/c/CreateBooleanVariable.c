@@ -3,7 +3,7 @@
  * Copyright (C) 2010 - DIGITEO - Vincent COUVERT
  * Copyright (C) 2010 - DIGITEO - Yann COLLETTE
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
- * Copyright (C) 2023 - 3DS - Vincent COUVERT
+ * Copyright (C) 2023 - Dassault Systèmes S.E. - Vincent COUVERT
  *
  * This file is hereby licensed under the terms of the GNU GPL v2.0,
  * pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -85,7 +85,7 @@ int CreateBooleanVariable(void* pvApiCtx, int iVar, int integerType, matvar_t* m
         }
         else
         {
-            if ((dblPtr = (double *)MALLOC(sizeof(double) * nbRow * nbCol)) == NULL)
+            if ((dblPtr = (double *)CALLOC(nbRow * nbCol, sizeof(double))) == NULL)
             {
                 Scierror(999, _("%s: No more memory.\n"), "CreateBooleanVariable");
                 return FALSE;

@@ -11,10 +11,15 @@
 // For more information, see the COPYING file which you should have received
 // along with this program.
 
-function c=legend(varargin)
+function varargout=legend(varargin)
 
     if size(varargin)<1 then
         error(msprintf(gettext("%s: Wrong number of input argument(s): At least %d expected.\n"), "legend", 1));
+    end
+
+    if argn(1) > 1 then
+        msg = gettext("%s: Wrong number of output argument(s): at most %d expected.\n")
+        error(msprintf(msg, "legend", 1));
     end
 
     options_names=["in_upper_right";"in_upper_left";"in_lower_left";
@@ -67,19 +72,30 @@ function c=legend(varargin)
         end
     end
 
-    while type(varargin(k0))==9 then //a handle that could be an Axes, Agreg. or Polyline handle.
-        tmpH=varargin(k0)
-        if tmpH.type=="Axes" then
-            A = tmpH;
+    if type(varargin(k0))==9 then //a handle that could be an Axes or array of Polyline handle.
+        tmpH=varargin(k0);
+        if size(tmpH,"*") == 1 && tmpH.type=="Axes"
+            H = getvalidchildren(tmpH)($:-1:1);
+        elseif tmpH.type=="Compound"
+            for k=1:size(tmpH,"*")
+                H = [H; getvalidchildren(tmpH(k))($:-1:1)];
+            end
+            msg = msprintf(_("%s: using a Compound or a Compound array as first argument is obsolete. "),"legend");
+            msg = [msg, msprintf(_("This feature will be permanently removed in Scilab %s"), "2026.0.0")]
+            warning(msg);
+        elseif  tmpH.type == "Polyline"
+            H = tmpH;
+        else
+            error(msprintf(_("%s: Wrong type for input argument #%d: single Axes handle or array of Polyline handles expected\n"), "legend", k0))     
         end
-        tmpH=tmpH($:-1:1);
-        H=[getvalidchildren(tmpH);H];
         k0 = k0+1;
+    elseif type(varargin(k0)) <> 10
+         error(msprintf(_("%s: Wrong type for input argument #%d: handle or string expected\n"), "legend", k0));
     end
 
     if H==[] then
         //walk subtree to get all proper children
-        H=getvalidchildren(A)
+        H = getvalidchildren(A)($:-1:1);
     end
 
     if H==[] then
@@ -112,14 +128,17 @@ function c=legend(varargin)
     end
     // the number of labels might be lower than the number of polylines
     nbLeg = min(size(H, "*"), size(leg, "*"));
-    first_handle=size(H, "*")-nbLeg+1;
-    H = H(first_handle:size(H, "*"));
+    H = H(1:nbLeg);
     leg = leg(1:nbLeg);
 
 
     drawlater()
-    c=captions(H,leg)
+
+    c = %_legend(H,leg)
     if c == [] then
+        if argn(1) == 1
+            varargout(1) = c;
+        end    
         // return immediately (to avoid to return a struct see issue #17275)
         return
     end
@@ -159,6 +178,9 @@ function c=legend(varargin)
         end
     end
     if vis_on then drawnow(); end       // draw if figure status allows it (otherwise standbye)
+    if argn(1) == 1
+        varargout(1) = c;
+    end    
 endfunction
 
 function h=getvalidchildren(A)

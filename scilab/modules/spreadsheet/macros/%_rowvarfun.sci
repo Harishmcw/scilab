@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -271,10 +271,12 @@ function out = %_rowvarfun(fname, t, groupingVariables, opts, varargin)
                     execstr("tmp"+string(k) +" = [tmp" + string(k) + "; a" + string(k)+ "]");
                 end
                 if m == 1 then
+                    [ma1, na1] = size(a1);
+                    o = ones(ma1, na1);
                     for k = 1:size(val)
-                        newval(k) = [newval(k); val(k)(i)(ones(a1))];
+                        newval(k) = [newval(k); val(k)(i)(o)];
                     end
-                    newcount = [newcount; count(i)(ones(a1))]
+                    newcount = [newcount; count(i)(o)]
                 end
             end
 

@@ -62,14 +62,13 @@ int sci_drawaxis(char *fname, void* pvApiCtx)
         { -1, NULL, -1, 0, 0, NULL}
     };
 
-    int iSubwinUID = 0;
+    SciErr sciErr;
     int minrhs = -1, maxrhs = 0, minlhs = 0, maxlhs = 1, nopt = 0;
     char dir = 'l', *format = NULL, tics = 'v', **val = NULL;
     int fontsize = -1, sub_int = 2, seg_flag = 1, textcolor = -1, ticscolor = -1;
     double *x = NULL, *y = NULL;
     int nx = 0, ny = 0, ntics;
     int nb_tics_labels = -1;
-    int iRhs = nbInputArgument(pvApiCtx);
 
     nopt = NumOpt(pvApiCtx);
 
@@ -82,7 +81,7 @@ int sci_drawaxis(char *fname, void* pvApiCtx)
         return 0;
     }
 
-    iSubwinUID = getOrCreateDefaultSubwin();
+    getOrCreateDefaultSubwin();
 
     if (opts[0].iPos != -1)
     {
@@ -334,8 +333,22 @@ int sci_drawaxis(char *fname, void* pvApiCtx)
     {
         freeAllocatedMatrixOfString(opts[8].iRows, opts[8].iCols, val);
     }
-    createScalarHandle(pvApiCtx, iRhs + 1, getHandle(getCurrentObject()));
-    AssignOutputVariable(pvApiCtx, 1) = iRhs + 1;
+
+    if (nbOutputArgument(pvApiCtx) == 1)
+    {
+        if (createScalarHandle(pvApiCtx, nbInputArgument(pvApiCtx) + 1, getHandle(getCurrentObject())))
+        {
+            printError(&sciErr, 0);
+            Scierror(999, _("%s: Memory allocation error.\n"), fname);
+            return 1;
+        }
+        AssignOutputVariable(pvApiCtx, 1) = nbInputArgument(pvApiCtx) + 1;
+    }
+    else
+    {
+        AssignOutputVariable(pvApiCtx, 1) = 0;
+    }
+
     ReturnArguments(pvApiCtx);
     return 0;
 }

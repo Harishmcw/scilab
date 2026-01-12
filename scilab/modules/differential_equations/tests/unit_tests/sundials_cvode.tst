@@ -3,11 +3,8 @@
 //
 // Copyright (C) 2021-2023 - UTC - Stéphane Mottelet
 //
-// This file must be used under the terms of GPL License
-// This source file is licensed as described in the file COPYING, which
-// you should have received as part of this distribution.  The terms
-// are also available at
-// https://www.gnu.org/licenses/gpl-3.0.txt
+// This file is hereby licensed under the terms of the GNU GPL v2.0,
+// For more information, see the COPYING file which you should have received
 
 // <-- CLI SHELL MODE -->
 // <-- NO CHECK REF -->
@@ -229,7 +226,6 @@ t1=timer()
 v2=ode("stiff",v0,0,t,1e-5,1e-7,list(f_chaleur,dx,lambda,c,rhoLin));
 t2 = timer()
 assert_checktrue(max(abs(v-v2)) < 1e-6);
-//assert_checktrue(t2>t1);
 
 //POSITIVENESS
 function out=fp(t,y);

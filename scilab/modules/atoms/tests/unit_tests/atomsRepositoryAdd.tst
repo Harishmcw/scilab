@@ -1,7 +1,7 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 // Copyright (C) 2009 - DIGITEO - Pierre MARECHAL <pierre.marechal@scilab.org>
-// Copyright (C) 2023 - Dassault Systemes - Bruno JOFRET <bruno.jofret@3ds.com>
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Bruno JOFRET
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -9,12 +9,7 @@
 // <-- ENGLISH IMPOSED -->
 // <-- CLI SHELL MODE -->
 // <-- NO CHECK REF -->
-
-load("SCI/modules/atoms/macros/atoms_internals/lib");
-exec("SCI/modules/atoms/tests/unit_tests/atomsTestUtils.sce");
-
-// Backup config file
-atomsSaveConfig(%T);
+// <-- TEST WITH ATOMS -->
 
 // Override official repository for test purpose
 rep = atomsCreateLocalRepositoryFromDescription(SCI+"/modules/atoms/tests/unit_tests/sample.DESCRIPTION", "sample");
@@ -44,7 +39,3 @@ if isempty([ atomsRepositoryList("user") ; atomsRepositoryList("allusers")]) the
 
     if ~isempty([ atomsRepositoryList("user") ; atomsRepositoryList("allusers")]) then pause, end
 end
-
-// Restore Config
-atomsRestoreConfig(%T);
-atomsRepositorySetOfl(mgetl(SCI+"/modules/atoms/tests/unit_tests/repositories.orig"));

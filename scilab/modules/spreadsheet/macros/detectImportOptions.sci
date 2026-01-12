@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -26,14 +26,7 @@ function opts = detectImportOptions(filename, varargin)
 
     if isscalar(filename) then
         if isfile(filename) then
-            // get extension from the filename
-            extension = fileext(filename);
-            // .txt, .dat or .csv for delimited text files
-            if or(convstr(extension) == [".txt", ".dat", ".csv"]) then
-                f = mgetl(filename);
-            else
-                return
-            end
+            f = mgetl(filename);
         else
             f = filename;
         end
@@ -51,8 +44,8 @@ function opts = detectImportOptions(filename, varargin)
                 error(msprintf(_("%s: Wrong type for input argument #%d: A string expected.\n"), fname, i));
             end
 
-            select varargin(i)
-            case "Delimiter"
+            select convstr(varargin(i), "l")
+            case "delimiter"
                 delim = varargin(i+1);
                 if type(delim) <> 10 then
                     error(msprintf(_("%s: Wrong type for %s argument #%d: A string expected.\n"), fname, "Delimiter", i+1));
@@ -61,7 +54,7 @@ function opts = detectImportOptions(filename, varargin)
                     error(msprintf(_("%s: Wrong value for %s argument #%d: A non-empty string expected.\n"), fname, "Delimiter", i+1));
                 end
 
-            case "Decimal"
+            case "decimal"
                 decimal = varargin(i+1);
                 if type(decimal) <> 10 then
                     error(msprintf(_("%s: Wrong type for %s argument #%d: A string expected.\n"), fname, "Decimal", i+1));
@@ -70,7 +63,7 @@ function opts = detectImportOptions(filename, varargin)
                     error(msprintf(_("%s: Wrong value for %s argument #%d: A non-empty string expected.\n"), fname, "Decimal", i+1));
                 end
 
-            case "NumHeaderLines"
+            case "numheaderlines"
                 numHeaderLines = varargin(i+1);
                 if type(numHeaderLines) <> 1 then
                     error(msprintf(_("%s: Wrong type for %s argument #%d: A double expected.\n"), fname, "NumHeaderLines", i+1));

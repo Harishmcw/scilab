@@ -21,16 +21,10 @@
     xmlns:ns5="http://www.w3.org/1999/xhtml"
     xmlns:mml="http://www.w3.org/1998/Math/MathML"
     xmlns:db="http://docbook.org/ns/docbook">
-    <info>
-        <pubdate>$LastChangedDate$</pubdate>
-    </info>
 
     <refnamediv>
         <refname>mexlib</refname>
-
-        <refpurpose>
-            Mexlib provides a C MEX API for Scilab. This module is based on the <ulink url="https://en.wikipedia.org/wiki/MEX_file">MEX specification</ulink>.
-        </refpurpose>
+        <refpurpose>Mexlib provides a C MEX API for Scilab. This module is based on the <link xlink:href="https://en.wikipedia.org/wiki/MEX_file">MEX specification</link>.</refpurpose>
     </refnamediv>
 
     <refsection>
@@ -135,19 +129,19 @@
             ]]></programlisting>
 
         <programlisting role="example"><![CDATA[
-            
+
             #include "mex.h"
             void mexFunction(int nlhs, mxArray *plhs[], int nrhs, mxArray *prhs[])
-            
+
             {
             mexPrintf("\nThis is an example Mex function.\n");
             int n = 0;
             mxArray* pOut = NULL;
             n = mxGetNumberOfDimensions(prhs[0]);
-            
+
             pOut = mxCreateDoubleScalar((double)n);
             plhs[0] = pOut;
-            
+
             }
 
             ]]></programlisting>
@@ -160,7 +154,7 @@
             --> mexexamp(a)
             This is an example Mex function.
              ans  =
-                
+
              4.
             ]]></programlisting>
     </refsection>
@@ -173,14 +167,14 @@
                 <link linkend="ilib_mex_build">ilib_mex_build</link>
             </member>
             <member>
-              <ulink url="https://www.mathworks.com/help/matlab/call-mex-files-1.html">MEX-files guide from Matlab</ulink>
+                <link xlink:href="https://www.mathworks.com/help/matlab/call-mex-files-1.html">MEX-files guide from Matlab</link>
             </member>
             <member>
-              <ulink url="https://www.gnu.org/software/octave/doc/interpreter/Mex_002dFiles.html">MEX-files in the GNU Octave manual</ulink>
+                <link xlink:href="https://www.gnu.org/software/octave/doc/interpreter/Mex_002dFiles.html">MEX-files in the GNU Octave manual</link>
             </member>
         </simplelist>
     </refsection>
-    
+
     <refsection>
         <title>History</title>
         <revhistory>

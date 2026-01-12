@@ -40,6 +40,7 @@ static BOOL IsAScicosFileCOS(char *chainefichier);
 static BOOL IsAScicosFileCOSF(char *chainefichier);
 static BOOL IsAScicosFileXCOS(char *chainefichier);
 static BOOL IsAScicosFileZCOS(char *chainefichier);
+static BOOL IsAScicosFileSSP(char *chainefichier);
 static BOOL IsASciNotesFileSCE(char *chainefichier);
 static BOOL IsASciNotesFileSCI(char *chainefichier);
 static BOOL IsASciNotesFileTST(char *chainefichier);
@@ -67,19 +68,19 @@ BOOL IsABinOrSavFile(char *chainefichier)
 /*--------------------------------------------------------------------------*/
 BOOL IsAScicosFile(char *chainefichier)
 {
-    if (IsAScicosFileCOS(chainefichier) ||
-            IsAScicosFileCOSF(chainefichier) ||
+    if (    IsAScicosFileCOSF(chainefichier) ||
             IsAScicosFileXCOS(chainefichier) ||
-            IsAScicosFileZCOS(chainefichier))
+            IsAScicosFileZCOS(chainefichier) ||
+            IsAScicosFileSSP(chainefichier))
     {
         return TRUE;
     }
     return FALSE;
 }
 /*--------------------------------------------------------------------------*/
-BOOL IsAScicosFileCOS(char *chainefichier)
+BOOL IsAScicosFileSSP(char *chainefichier)
 {
-    return isGoodExtension(chainefichier, ".COS");
+    return isGoodExtension(chainefichier, ".SSP");
 }
 /*--------------------------------------------------------------------------*/
 BOOL IsAScicosFileCOSF(char *chainefichier)

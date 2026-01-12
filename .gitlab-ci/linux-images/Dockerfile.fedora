@@ -1,5 +1,5 @@
 # Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-# Copyright (C) Dassault Systemes - 2023 - Clement DAVID
+# Copyright (C) 2023 - Dassault Systèmes S.E. - Clément DAVID
 #
 #
 # This Dockerfile describe the configuration of a Linux Fedora image base system
@@ -13,10 +13,9 @@ RUN dnf install -y \
   libXft \
   util-linux \
   xz \
+  libXtst \
   && dnf clean all \
   && rm -fr /var/cache/*
-
-ENV SCI_JAVA_ENABLE_HEADLESS 1
 
 RUN useradd --create-home scilab
 USER scilab

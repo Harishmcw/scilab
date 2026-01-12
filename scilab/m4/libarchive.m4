@@ -1,6 +1,6 @@
 dnl
 dnl Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-dnl Copyright (C) Dassault Systèmes - 2023 - Clément DAVID
+dnl Copyright (C) 2023 - Dassault Systèmes S.E. - Clément DAVID
 dnl
 dnl
 dnl libarchive  - https://www.libarchive.org detection
@@ -24,7 +24,7 @@ if test "$with_libarchive_include" != '' -a "$libarchive_library" != 'no'; then
     LIBARCHIVE_VERSION=""
 elif $WITH_DEVTOOLS; then # Scilab thirdparties
     LIBARCHIVE_CFLAGS="-I$DEVTOOLS_INCDIR"
-    LIBARCHIVE_LIBS="-L$DEVTOOLS_LIBDIR -larchive"
+    LIBARCHIVE_LIBS="-L$DEVTOOLS_LIBDIR -larchive -lcrypto -lscixml2 -lscilzma -lsciz"
     LIBARCHIVE_VERSION=""
 fi
 

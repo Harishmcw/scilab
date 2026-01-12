@@ -28,8 +28,8 @@ Building sources...
    Generate a loader file
    Generate a Makefile
    Running the Makefile
-   Compilation of csum.c
    Compilation of csub.c
+   Compilation of csum.c
    Compilation of multiplybypi.c
    Building shared library (be patient)
    Generate a cleaner file
@@ -99,8 +99,6 @@ Start Toolbox Skeleton
 	Load Java libraries
 	Load help
 	Load demos
-Building the master document:
-	TMPDIR\toolbox_skeleton\help\en_US
 Building the manual file [javaHelp] in TMPDIR\toolbox_skeleton\help\en_US.
 Generate image ./c_multiplybypi_en_US_1.png from Scilab code from file c_multiplybypi.xml
 Generate image ./c_sub_1.png from Scilab code from file c_sub.xml
@@ -111,8 +109,6 @@ Start Toolbox Skeleton
 	Load Java libraries
 	Load help
 	Load demos
-Building the master document:
-	TMPDIR\toolbox_skeleton\help\fr_FR
 Building the manual file [javaHelp] in TMPDIR\toolbox_skeleton\help\fr_FR.
 Generate image ./c_sub_1.png from Scilab code from file c_sub.xml
 Generate image ./c_sub_fr_FR_2.png from Scilab code from file c_sub.xml
@@ -128,10 +124,10 @@ Start Toolbox Skeleton
 	Load demos
 test_run("TMPDIR/toolbox_skeleton/", [], "short_summary");
  Module  001/001 - [TMPDIR/toolbox_skeleton/] : 
-   001/004 - [TMPDIR/toolbox_skeleton/] c_sum ................. passed
-   002/004 - [TMPDIR/toolbox_skeleton/] fortran_sum ........... passed
-   003/004 - [TMPDIR/toolbox_skeleton/] java_sum .............. passed
-   004/004 - [TMPDIR/toolbox_skeleton/] scilab_sum ............ passed
-   --------------------------------------------------------------------------
+   001/004 - [TMPDIR/toolbox_skeleton/] c_sum ........................... passed
+   002/004 - [TMPDIR/toolbox_skeleton/] fortran_sum ..................... passed
+   003/004 - [TMPDIR/toolbox_skeleton/] java_sum ........................ passed
+   004/004 - [TMPDIR/toolbox_skeleton/] scilab_sum ...................... passed
+   -----------------------------------------------------------------------------
    Tests:    4,    Passed:    4,    Failed:    0,    Skipped:    0
-   --------------------------------------------------------------------------
+   -----------------------------------------------------------------------------

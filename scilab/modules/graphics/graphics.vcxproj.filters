@@ -221,9 +221,6 @@
     <ClCompile Include="src\c\getHandleProperty\get_figure_size_property.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\c\getHandleProperty\get_figure_style_property.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="src\c\getHandleProperty\get_figures_id_property.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -380,6 +377,9 @@
     <ClCompile Include="src\c\getHandleProperty\get_text_property.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\c\getHandleProperty\get_interpreter_property.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\c\getHandleProperty\get_thickness_property.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -393,6 +393,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\c\getHandleProperty\get_tics_label_property.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\c\getHandleProperty\get_tics_interpreters_property.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\c\getHandleProperty\get_tics_segment_property.c">
@@ -554,7 +557,7 @@
     <ClCompile Include="sci_gateway\c\sci_is_handle_valid.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="sci_gateway\c\sci_Legend.c">
+    <ClCompile Include="sci_gateway\c\sci_percent_legend.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="sci_gateway\c\sci_move.c">
@@ -818,9 +821,6 @@
     <ClCompile Include="src\c\getHandleProperty\set_figure_size_property.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\c\getHandleProperty\set_figure_style_property.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="src\c\getHandleProperty\set_fill_mode_property.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -974,6 +974,9 @@
     <ClCompile Include="src\c\getHandleProperty\set_text_property.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\c\getHandleProperty\set_interpreter_property.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\c\getHandleProperty\set_thickness_property.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -984,6 +987,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\c\getHandleProperty\set_tics_labels_property.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\c\getHandleProperty\set_tics_interpreters_property.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\c\getHandleProperty\set_tics_segment_property.c">
@@ -1062,9 +1068,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\c\getHandleProperty\set_zoom_state_property.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\c\getHandleProperty\setGetHashTable.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\c\getHandleProperty\SetHashTable.c">
@@ -1331,6 +1334,12 @@
     <ClCompile Include="src\c\getHandleProperty\set_cdata_bounds_property.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\cpp\addColors.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\cpp\setGetHashTable.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="includes\Axes.h">
@@ -1435,13 +1444,13 @@
     <ClInclude Include="includes\sciMatrix.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="includes\setGetHashTable.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\c\scitokenize.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\c\getHandleProperty\set_data_property.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\c\getHandleProperty\setGetHashTable.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\c\getHandleProperty\setHandleProperty.h">

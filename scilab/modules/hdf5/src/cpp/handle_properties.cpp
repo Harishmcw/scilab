@@ -337,6 +337,10 @@ static int import_handle_children(hid_t dataset, int parent, int version)
     {
         hid_t c = getDataSetIdFromName(children, std::to_string(i).data());
         int newChild = import_handle(c, parent, version);
+        if (newChild < 0)
+        {
+            return -1;
+        }
     }
 
     closeList6(children);
@@ -910,6 +914,14 @@ static int import_handle_uicontrol(hid_t dataset, int parent, int version)
     setGraphicObjectProperty(uic, __GO_UI_VALUE__, value, jni_double_vector, row * col);
     delete[] value;
 
+
+    //debug
+    int debug = 0;
+    if (getHandleBool(dataset, "debug", &debug) != -1)
+    {
+        setGraphicObjectProperty(uic, __GO_UI_DEBUG__, &debug, jni_bool, 1);
+    }
+    
     closeList6(dataset);
     return uic;
 }
@@ -958,6 +970,36 @@ static int import_handle_axis(hid_t dataset, int parent, int version)
     return axis;
 }
 
+static int import_handle_label(hid_t dataset, int uid, int version)
+{
+    //import "standards" properties
+    //do not create releationship between parent
+    import_handle_generic(dataset, uid, -1, LabelHandle::getPropertyList(), true, version);
+
+    //text
+    std::vector<int> dims(2);
+    char** data = nullptr;
+    hid_t node = getHandleStringVector(dataset, "text", &dims[0], &dims[1], &data);
+
+    setGraphicObjectProperty(uid, __GO_TEXT_ARRAY_DIMENSIONS__, dims.data(), jni_int_vector, 2);
+    setGraphicObjectProperty(uid, __GO_TEXT_STRINGS__, data, jni_string_vector, dims[0] * dims[1]);
+    freeStringMatrix(node, data);
+    delete[] data;
+
+    //interpreter
+    data = nullptr;
+    node = getHandleStringVector(dataset, "interpreter", &dims[0], &dims[1], &data);
+    if (data)
+    {
+        setGraphicObjectProperty(uid, __GO_TEXT_INTERPRETERS__, data, jni_string_vector, dims[0] * dims[1]);
+        freeStringMatrix(node, data);
+        delete[] data;
+    }
+
+    closeList6(dataset);
+    return uid;
+}
+
 static int import_handle_text(hid_t dataset, int parent, int version)
 {
     int t = createGraphicObject(__GO_TEXT__);
@@ -974,6 +1016,17 @@ static int import_handle_text(hid_t dataset, int parent, int version)
     setGraphicObjectProperty(t, __GO_TEXT_STRINGS__, text, jni_string_vector, dims[0] * dims[1]);
     freeStringMatrix(textnode, text);
     delete[] text;
+
+    //interpreter
+    text = nullptr;
+    textnode = getHandleStringVector(dataset, "interpreter", &dims[0], &dims[1], &text);
+    if (text)
+    {
+        setGraphicObjectProperty(t, __GO_TEXT_INTERPRETERS__, text, jni_string_vector, dims[0] * dims[1]);
+        freeStringMatrix(textnode, text);
+        delete[] text;
+    }
+
     closeList6(dataset);
     return t;
 }
@@ -994,6 +1047,17 @@ static int import_handle_legend(hid_t dataset, int parent, int version)
     setGraphicObjectProperty(legend, __GO_TEXT_STRINGS__, text, jni_string_vector, dims[0] * dims[1]);
     freeStringMatrix(textnode, text);
     delete[] text;
+
+    //interpreter
+    text = nullptr;
+    textnode = getHandleStringVector(dataset, "interpreter", &dims[0], &dims[1], &text);
+    if (text)
+    {
+        setGraphicObjectProperty(legend, __GO_TEXT_INTERPRETERS__, text, jni_string_vector, dims[0] * dims[1]);
+        freeStringMatrix(textnode, text);
+        delete[] text;
+    }
+
     //links
 
     //to retore links we need to have the entire hierarchie loaded.
@@ -1202,21 +1266,48 @@ static int import_handle_compound(hid_t dataset, int parent, int version)
 
 static int import_handle_datatip(hid_t dataset, int parent, int version)
 {
+    int row;
+    int col;
+    double* dblData = nullptr;
+    double dblIndex[2];
+
     int datatip = createGraphicObject(__GO_DATATIP__);
-    //set parent manually, these no real releationship between datatip and parent
+
+
+    //set parent manually, there is no real releationship between datatip and parent
     setGraphicObjectProperty(datatip, __GO_PARENT__, &parent, jni_int, 1);
 
-    //data
-    int index = 0;
-    getHandleInt(dataset, "data_index", &index);
-    double indexes[2];
-    indexes[0] = index;
-    indexes[1] = 0;
+    // data index (integer index and double "ratio")
+    getHandleDoubleVector(dataset, "data_index", &row, &col, &dblData);
+    if (dblData != nullptr)
+    {
+        dblIndex[0]=dblData[0];
+        dblIndex[1]=dblData[1];
+    }
+    else
+    {
+        // legacy 0 "ratio"
+        int index;
+        getHandleInt(dataset, "data_index", &index);        
+        dblIndex[0] = index;
+        dblIndex[1] = 0;
+    }
 
-    setGraphicObjectProperty(datatip, __GO_DATATIP_INDEXES__, indexes, jni_double_vector, 2);
+    setGraphicObjectProperty(datatip, __GO_DATATIP_INDEXES__, dblIndex, jni_double_vector, 2);
 
     //import "standards" properties
     import_handle_generic(dataset, datatip, -1, DatatipHandle::getPropertyList(), true, version);
+
+    //interpreter
+    char **text = nullptr;
+    int dims[2];
+    hid_t textnode = getHandleStringVector(dataset, "interpreter", &dims[0], &dims[1], &text);
+    if (text)
+    {
+        setGraphicObjectProperty(datatip, __GO_TEXT_INTERPRETERS__, text, jni_string_vector, dims[0] * dims[1]);
+        freeStringMatrix(textnode, text);
+        delete[] text;
+    }
 
     closeList6(dataset);
     return datatip;
@@ -1462,6 +1553,10 @@ static int import_handle_plot3d(hid_t dataset, int parent, int version)
     gridSize[3] = yC;
 
     result = setGraphicObjectPropertyAndNoWarn(plot, __GO_DATA_MODEL_GRID_SIZE__, gridSize, jni_int_vector, 4);
+    if (result == FALSE)
+    {
+        return -1;
+    }
 
     setGraphicObjectPropertyAndNoWarn(plot, __GO_DATA_MODEL_X__, dataX, jni_double_vector, xR * xC);
     setGraphicObjectPropertyAndNoWarn(plot, __GO_DATA_MODEL_Y__, dataY, jni_double_vector, yR * yC);
@@ -1591,25 +1686,6 @@ static int import_handle_champ(hid_t dataset, int parent, int version)
 
     closeList6(dataset);
     return champ;
-}
-static int import_handle_label(hid_t dataset, int uid, int version)
-{
-    //import "standards" properties
-    //do not create releationship between parent
-    import_handle_generic(dataset, uid, -1, LabelHandle::getPropertyList(), true, version);
-
-    //text
-    std::vector<int> dims(2);
-    char** data = nullptr;
-    hid_t node = getHandleStringVector(dataset, "text", &dims[0], &dims[1], &data);
-
-    setGraphicObjectProperty(uid, __GO_TEXT_ARRAY_DIMENSIONS__, dims.data(), jni_int_vector, 2);
-    setGraphicObjectProperty(uid, __GO_TEXT_STRINGS__, data, jni_string_vector, dims[0] * dims[1]);
-    freeStringMatrix(node, data);
-    delete[] data;
-
-    closeList6(dataset);
-    return uid;
 }
 
 static int import_handle_axes(hid_t dataset, int parent, int version)
@@ -2610,6 +2686,15 @@ static bool export_handle_uicontrol(hid_t parent, int uid, hid_t xfer_plist_id)
         export_handle_border(ub, border, xfer_plist_id);
     }
 
+    {
+        // debug
+        int debug = 0;
+        ret = getHandleBoolProperty(uid, __GO_UI_DEBUG__, &debug);
+        dims[0] = 1;
+        dims[1] = 1;
+        writeBooleanMatrix6(parent, "debug", 2, dims, &debug, xfer_plist_id);
+    }
+
     closeList6(parent);
     return true;
 }
@@ -2669,8 +2754,12 @@ static bool export_handle_text(hid_t parent, int uid, hid_t xfer_plist_id)
     int* dims = nullptr;
     getHandleIntVectorProperty(uid, __GO_TEXT_ARRAY_DIMENSIONS__, &dims);
     char** text;
+    char** interpreter;
     getHandleStringVectorProperty(uid, __GO_TEXT_STRINGS__, &text);
     writeStringMatrix6(parent, "text", 2, dims, text, xfer_plist_id);
+    getHandleStringVectorProperty(uid, __GO_TEXT_INTERPRETERS__, &interpreter);
+    writeStringMatrix6(parent, "interpreter", 2, dims, interpreter, xfer_plist_id);
+
     closeList6(parent);
     return true;
 }
@@ -2753,6 +2842,12 @@ static bool export_handle_legend(hid_t parent, int uid, hid_t xfer_plist_id)
     char** text;
     getHandleStringVectorProperty(uid, __GO_TEXT_STRINGS__, &text);
     writeStringMatrix6(parent, "text", 2, dims, text, xfer_plist_id);
+
+    //interpreters
+    char** interpreters;
+    getHandleStringVectorProperty(uid, __GO_TEXT_INTERPRETERS__, &interpreters);
+    writeStringMatrix6(parent, "interpreter", 2, dims, interpreters, xfer_plist_id);
+
     closeList6(parent);
     return true;
 }
@@ -2942,6 +3037,17 @@ static bool export_handle_datatip(hid_t parent, int uid, hid_t xfer_plist_id)
         return false;
     }
 
+    double *dblIndex = nullptr;
+    int dims[2] = {1,2};
+    getHandleDoubleVectorProperty(uid, __GO_DATATIP_INDEXES__, &dblIndex);
+    writeDoubleMatrix6(parent,"data_index", 2, dims, dblIndex, xfer_plist_id);    
+
+    int* dims_interp = nullptr;
+    getHandleIntVectorProperty(uid, __GO_TEXT_ARRAY_DIMENSIONS__, &dims_interp);
+    char** interpreters;
+    getHandleStringVectorProperty(uid, __GO_TEXT_INTERPRETERS__, &interpreters);
+    writeStringMatrix6(parent, "interpreter", 2, dims_interp, interpreters, xfer_plist_id);
+
     closeList6(parent);
     return true;
 }
@@ -3068,7 +3174,6 @@ static bool export_handle_plot3d(hid_t parent, int uid, hid_t xfer_plist_id)
     bool ret = export_handle_surface(parent, uid, xfer_plist_id);
     if (ret)
     {
-        double* colors = NULL;
         double* dataX = NULL;
         double* dataY = NULL;
         double* dataZ = NULL;
@@ -3255,15 +3360,19 @@ static bool export_handle_label(hid_t parent, int uid, hid_t xfer_plist_id)
     //text
     int* dimensions = nullptr;
     char** text = nullptr;
+    char** interpreters = nullptr;
 
     getHandleIntVectorProperty(uid, __GO_TEXT_ARRAY_DIMENSIONS__, &dimensions);
     getHandleStringVectorProperty(uid, __GO_TEXT_STRINGS__, &text);
+    getHandleStringVectorProperty(uid, __GO_TEXT_INTERPRETERS__, &interpreters);
 
     std::vector<int> dims = {dimensions[0], dimensions[1]};
     releaseGraphicObjectProperty(__GO_TEXT_ARRAY_DIMENSIONS__, dimensions, jni_int_vector, 2);
 
     writeStringMatrix6(parent, "text", 2, dims.data(), text, xfer_plist_id);
     releaseGraphicObjectProperty(__GO_TEXT_STRINGS__, text, jni_string_vector, dims[0] * dims[1]);
+    writeStringMatrix6(parent, "interpreter", 2, dims.data(), interpreters, xfer_plist_id);
+    releaseGraphicObjectProperty(__GO_TEXT_INTERPRETERS__, interpreters, jni_string_vector, dims[0] * dims[1]);
 
     closeList6(parent);
     return true;

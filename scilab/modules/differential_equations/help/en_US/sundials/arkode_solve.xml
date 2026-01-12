@@ -3,7 +3,7 @@
 * Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 * Copyright (C) 2021 - UTC - Stéphane MOTTELET
 *
-* This file is hereby licensed under the terms of the GNU GPL v3.0,
+* This file is hereby licensed under the terms of the GNU GPL v2.0,
 * For more information, see the COPYING file which you should have received
 * along with this program.
 *
@@ -23,69 +23,66 @@
             arkode(...)
     </synopsis>
     </refsynopsisdiv>
+
     <refsection role="parameters">
         <title>Arguments</title>
-        <informaltable border='0'>
-          <tbody>
-            <tr>
-              <td><term>f</term></td>
-              <td>    
-                  <para>a function, a string or a list, the right hand side of the differential equation</para>
-                </td>
-            </tr>
-            <tr>
-               <td><term>tspan</term></td>
-                <td>
+        <variablelist>
+            <varlistentry>
+                <term>f</term>
+                <listitem>    
+                    <para>a function, a string or a list, the right hand side of the differential equation</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>tspan</term>
+                <listitem>    
                     <para>double vector, time interval or time points</para>
-                </td>
-            </tr>
-            <tr>
-                <td><term>y0</term></td>
-                <td>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>y0</term>
+                <listitem>    
                     <para>a double array: initial state of the ode</para>
-                </td>
-            </tr>
-            <tr>
-                <td><term>options</term></td>
-                <td>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>options</term>
+                <listitem>
                     <para>a sequence of optional named arguments, see the <link linkend="sundials_options">solvers options</link></para>
-                </td>
-            </tr>
-            <tr>
-               <td><term>t</term></td>
-                <td>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>t</term>
+                <listitem>
                     <para>vector of time points used by the solver</para>
-                </td>
-            </tr>
-            <tr>
-               <td><term>y</term></td>
-                <td>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>y</term>
+                <listitem>
                     <para>array of solution at time values in <term>t</term></para>
-                </td>
-            </tr>
-            <tr>
-                <td><term>sol, solext</term></td>
-                <td>
-                    <para>MList of <literal>_odeSolution</literal> type, see the
-                <link linkend="sundials_solution">solution output</link> help page</para>
-                </td>
-            </tr>
-            <tr>
-                <td><term>info</term></td>
-                <td>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>sol, solext</term>
+                <listitem>    
+                    <para>MList of <literal>_odeSolution</literal> type, see the <link linkend="sundials_solution">solution output</link> help page</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>info</term>
+                <listitem>    
                     <para>MList of <literal>_odeSolution</literal> type with solver information,
                     user events information (if applicable) and statistics</para>
-                </td>
-            </tr>
-            <tr>
-                <td><term>tfinal</term></td>
-                <td>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>tfinal</term>
+                <listitem>    
                     <para>final time of extended solution</para>
-                </td>
-            </tr>
-        </tbody>
-    </informaltable>
-
+                </listitem>
+            </varlistentry>
+        </variablelist>
     </refsection>
 
     <refsection role="description">
@@ -295,16 +292,34 @@
                   </tr>
                   <tr><td/><td/><td/><td/></tr>
                 <tr>
+                    <td>FORWARD_EULER_1_1</td> <td>explicit</td> <td align="center">1</td>
+                </tr>
+                <tr>
                     <td>HEUN_EULER_2_1_2</td> <td>explicit</td> <td align="center">2</td> <td>ERK_2</td>
+                </tr>
+                <tr>
+                    <td>RALSTON_EULER_2_1_2</td> <td>explicit</td> <td align="center">2</td> <td>ERK_2</td>
+                </tr>
+                <tr>
+                    <td>RALSTON_3_1_2</td> <td>explicit</td> <td align="center">2</td> 
+                </tr>
+                <tr>
+                    <td>EXPLICIT_MIDPOINT_EULER_2_1_2</td> <td>explicit</td> <td align="center">2</td> 
                 </tr>
                 <tr>
                     <td>BOGACKI_SHAMPINE_4_2_3</td> <td>explicit</td> <td align="center">3</td> <td>ERK_3</td>
                 </tr>
                 <tr>
-                    <td>ARK324L2SA_ERK_4_2_3</td> <td>explicit</td> <td align="center">3</td> 
+                    <td>SHU_OSHER_3_2_3</td> <td>explicit</td> <td align="center">3</td>
+                </tr>
+                <tr>
+                    <td>ARK324L2SA_ERK_4_2_3</td> <td>explicit</td> <td align="center">3</td>
                 </tr>
                 <tr>
                     <td>ZONNEVELD_5_3_4</td> <td>explicit</td> <td align="center">4</td> <td>ERK, ERK_4</td>
+                </tr>
+                <tr>
+                    <td>SOFRONIOU_SPALETTA_5_3_4</td> <td>explicit</td> <td align="center">4</td> <td>ERK, ERK_4</td>
                 </tr>
                 <tr>
                     <td>ARK436L2SA_ERK_6_3_4</td> <td>explicit</td>  <td align="center">4</td>
@@ -316,7 +331,10 @@
                     <td>ARK437L2SA_ERK_7_3_4</td> <td>explicit</td>  <td align="center">4</td>
                 </tr>
                 <tr>
-                    <td>CASH_KARP_6_4_5</td> <td>explicit</td>  <td align="center">5</td> <td>ERK_5</td>
+                    <td>TSITOURAS_7_4_5</td> <td>explicit</td>  <td align="center">5</td> <td>ERK_5</td>
+                </tr>
+                <tr>
+                    <td>CASH_KARP_6_4_5</td> <td>explicit</td>  <td align="center">5</td> 
                 </tr>
                 <tr>
                     <td>FEHLBERG_6_4_5</td> <td>explicit</td>  <td align="center">5</td>
@@ -331,11 +349,35 @@
                     <td>VERNER_8_5_6</td> <td>explicit</td>  <td align="center">6</td> <td>ERK_6</td>
                 </tr>
                 <tr>
+                    <td>VERNER_9_5_6</td> <td>explicit</td>  <td align="center">6</td>
+                </tr>
+                <tr>
+                    <td>VERNER_10_6_7</td> <td>explicit</td>  <td align="center">7</td> <td>ERK_7</td>
+                </tr>
+                <tr>
                     <td>FEHLBERG_13_7_8</td> <td>explicit</td>  <td align="center">8</td> <td>ERK_8</td>
+                </tr>
+                <tr>
+                    <td>VERNER_13_7_8</td> <td>explicit</td>  <td align="center">8</td>
+                </tr>
+                <tr>
+                    <td>VERNER_16_8_9</td> <td>explicit</td>  <td align="center">9</td>
                 </tr>
                 <tr><td/><td/><td/><td/></tr>
                 <tr>
-                    <td>SDIRK_2_1_2</td> <td>implicit</td>  <td align="center">2</td> <td>DIRK_2</td>
+                    <td>BACKWARD_EULER_1_1</td> <td>implicit</td>  <td align="center">1</td> 
+                </tr>
+                <tr>
+                    <td>IMPLICIT_MIDPOINT_1_2</td> <td>implicit</td>  <td align="center">2</td> 
+                </tr>
+                <tr>
+                    <td>IMPLICIT_TRAPEZOIDAL_2_2</td> <td>implicit</td>  <td align="center">2</td> 
+                </tr>
+                <tr>
+                    <td>ARK2_DIRK_3_1_2</td> <td>implicit</td>  <td align="center">2</td> <td>DIRK_2</td>
+                </tr>
+                <tr>
+                    <td>SDIRK_2_1_2</td> <td>implicit</td>  <td align="center">2</td> 
                 </tr>
                 <tr>
                     <td>BILLINGTON_3_3_2</td> <td>implicit</td>  <td align="center">2</td>
@@ -353,10 +395,10 @@
                     <td>ESDIRK325L2SA_5_2_3</td> <td>implicit</td>  <td align="center">3</td>
                 </tr>
                 <tr>
-                    <td>ESDIRK32I5L2SA_5_2_3</td> <td>implicit</td>  <td align="center">3</td>
+                    <td>ESDIRK32I5L2SA_5_2_3</td> <td>implicit</td>  <td align="center">3</td> <td>DIRK_3</td>
                 </tr>
                 <tr>
-                    <td>ARK324L2SA_DIRK_4_2_3</td> <td>implicit</td>  <td align="center">3</td> <td>DIRK_3</td>
+                    <td>ARK324L2SA_DIRK_4_2_3</td> <td>implicit</td>  <td align="center">3</td> 
                 </tr>
                 <tr>
                     <td>CASH_5_2_4</td> <td>implicit</td>  <td align="center">4</td>
@@ -371,7 +413,7 @@
                     <td>CASH_5_3_4</td> <td>implicit</td>  <td align="center">4</td>
                 </tr>
                 <tr>
-                    <td>SDIRK_5_3_4</td> <td>implicit</td>  <td align="center">4</td> <td>DIRK, DIRK_4</td>
+                    <td>SDIRK_5_3_4</td> <td>implicit</td>  <td align="center">4</td>
                 </tr>
                 <tr>
                     <td>KVAERNO_5_3_4</td> <td>implicit</td>  <td align="center">4</td>
@@ -386,7 +428,7 @@
                     <td>ESDIRK436L2SA_6_3_4</td> <td>implicit</td>  <td align="center">4</td>
                 </tr>
                 <tr>
-                    <td>ESDIRK43I6L2SA_6_3_4</td> <td>implicit</td>  <td align="center">4</td>
+                    <td>ESDIRK43I6L2SA_6_3_4</td> <td>implicit</td>  <td align="center">4</td> <td>DIRK, DIRK_4</td>
                 </tr>
                 <tr>
                     <td>QESDIRK436L2SA_6_3_4</td> <td>implicit</td>  <td align="center">4</td>
@@ -398,7 +440,7 @@
                     <td>KVAERNO_7_4_5</td> <td>implicit</td>  <td align="center">5</td>
                 </tr>
                 <tr>
-                    <td>ARK548L2SA_DIRK_8_4_5</td> <td>implicit</td>  <td align="center">5</td>  <td>DIRK_5</td>
+                    <td>ARK548L2SA_DIRK_8_4_5</td> <td>implicit</td>  <td align="center">5</td>  
                 </tr>
                 <tr>
                     <td>ARK548L2SAb_DIRK_8_4_5</td> <td>implicit</td>  <td align="center">5</td>
@@ -407,7 +449,7 @@
                     <td>ESDIRK547L2SA_7_4_5</td> <td>implicit</td>  <td align="center">5</td>
                 </tr>
                 <tr>
-                    <td>ESDIRK547L2SA2_7_4_5</td> <td>implicit</td>  <td align="center">5</td>
+                    <td>ESDIRK547L2SA2_7_4_5</td> <td>implicit</td>  <td align="center">5</td> <td>DIRK_5</td>
                 </tr>
                 <tr><td/><td/><td/><td/></tr>
                 <tr>

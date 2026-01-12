@@ -1,7 +1,7 @@
 // =============================================================================
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS adeline.carnis@3ds.com
-// Copyright (C) 2022 - 3DS - Antoine ELIAS antoine.elias@3ds.com
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -101,6 +101,15 @@ assert_checkequal(tscomputed.Properties.VariableContinuity, ["" "" "" ""]);
 assert_checkequal(tscomputed.Properties.StartTime, minutes(0));
 assert_checkequal(tscomputed.Properties.SampleRate, Fs);
 assert_checkequal(tscomputed.Properties.TimeStep, minutes(15));
+
+
+// -----------------------------------------------------------------------
+// Test case-sensitivity on options
+// -----------------------------------------------------------------------
+assert_checktrue(execstr("timeseries(v1, v2, v3, ""roWtiMeS"", time)", "errcatch") == 0);
+assert_checktrue(execstr("timeseries(v1, v2, v3, ""TiMeSTeP"", step)", "errcatch") == 0);
+assert_checktrue(execstr("timeseries(v1, v2, v3, ""sAmplErAtE"", Fs)", "errcatch") == 0);
+assert_checktrue(execstr("timeseries(v1, v2, v3, ""timestep"", minutes(15), ""StaRTTime"", minutes(0), ""variableNAMES"", [""Time"", ""a"", ""b"", ""c""])", "errcatch") == 0);
 
 // -----------------------------------------------------------------------
 // Extraction - Insertion
@@ -224,6 +233,28 @@ checkstring(ts, expected);
 ts.Time = hours(1:5);
 expected = [string(hours(1:5)'), string([1 2 3].*. ones(5,1))];
 checkstring(ts, expected);
+
+dt = datetime(2025, 1:3, 1)';
+ts = timeseries(dt, [1; 2; 3]);
+ts.Time = datetime(2025, 5, 1:3)';
+assert_checkequal(ts.Properties.TimeStep, days(1));
+assert_checkequal(ts.Properties.StartTime, ts.Time(1));
+assert_checkequal(ts.Properties.SampleRate, seconds(1)/days(1));
+
+// with integers
+inttyp = ["int8", "int16", "int32", "int64", "uint8", "uint16", "uint32", "uint64"];
+mat = [1 2;3 4];
+for i = inttyp
+    execstr("m = " + i + "(mat)");
+    t = timeseries(hours([1;2]), m);
+    assert_checkequal(typeof(t("Var1")), i);
+    assert_checkequal(typeof(t.Var2), i);
+
+    execstr("b = t(""Var1"") == " + i + "([1; 3])");
+    assert_checktrue(b);
+    execstr("b = t.Var2 == " + i + "([2; 4])");
+    assert_checktrue(b);
+end
 
 // -----------------------------------------------------------------------
 // Errors

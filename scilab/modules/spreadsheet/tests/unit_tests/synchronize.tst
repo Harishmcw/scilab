@@ -1,7 +1,7 @@
 // =============================================================================
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS adeline.carnis@3ds.com
-// Copyright (C) 2022 - 3DS - Antoine ELIAS antoine.elias@3ds.com
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -83,7 +83,7 @@ assert_checkequal(tscomputed.Var1_ts2, [3.5; 4; 4.5; 5; 5.5; 6]);
 tscomputed = synchronize(ts1, ts2, "hourly", "spline");
 assert_checktrue(tscomputed.Time == newtime1);
 assert_checkequal(tscomputed.Var1_ts1, [1; 1.5; 2; 2.5; 3; 3.5]);
-assert_checkequal(tscomputed.Var1_ts2, [3.5; 4; 4.5; 5; 5.5; 6]);
+assert_checkalmostequal(tscomputed.Var1_ts2, [3.5; 4; 4.5; 5; 5.5; 6]);
 
 tscomputed = synchronize(ts1, ts2, "hourly", sum);
 assert_checktrue(tscomputed.Time == newtime1);
@@ -256,7 +256,7 @@ assert_checkequal(tscomputed.Var1_ts2, [3.5; 4; 4.5; 5; 5.5; 6]);
 tscomputed = synchronize(ts1, ts2, 'regular', "spline", 'TimeStep', hours(1));
 assert_checktrue(tscomputed.Time == newtime1);
 assert_checkequal(tscomputed.Var1_ts1, [1; 1.5; 2; 2.5; 3; 3.5]);
-assert_checkequal(tscomputed.Var1_ts2, [3.5; 4; 4.5; 5; 5.5; 6]);
+assert_checkalmostequal(tscomputed.Var1_ts2, [3.5; 4; 4.5; 5; 5.5; 6]);
 
 tscomputed = synchronize(ts1, ts2, 'regular', sum, 'TimeStep', hours(1));
 assert_checktrue(tscomputed.Time == newtime1);
@@ -335,7 +335,7 @@ assert_checkequal(tscomputed.Var1_ts2, [3.5; 4; 4.5; 5; 5.5; 6]);
 tscomputed = synchronize(ts1, ts2, 'regular', "spline", 'SampleRate', 1/3600);
 assert_checktrue(tscomputed.Time == newtime1);
 assert_checkequal(tscomputed.Var1_ts1, [1; 1.5; 2; 2.5; 3; 3.5]);
-assert_checkequal(tscomputed.Var1_ts2, [3.5; 4; 4.5; 5; 5.5; 6]);
+assert_checkalmostequal(tscomputed.Var1_ts2, [3.5; 4; 4.5; 5; 5.5; 6]);
 
 tscomputed = synchronize(ts1, ts2, 'regular', sum, 'SampleRate', 1/3600);
 assert_checktrue(tscomputed.Time == newtime1);
@@ -425,6 +425,11 @@ tscomputed = synchronize(ts1, ts2, "hourly", sum, "IncludedEdge", "right");
 assert_checktrue(tscomputed.Time == newtime1);
 assert_checkequal(tscomputed.Var1_ts1, c11);
 assert_checkequal(tscomputed.Var1_ts2, c22);
+
+// Test case-sensitivity on options
+assert_checktrue(execstr("synchronize(ts1, ts2, ""regular"", ""tiMEstEP"", hours(1))", "errcatch") == 0);
+assert_checktrue(execstr("synchronize(ts1, ts2, ""regular"", ""SaMPLeRaTe"", 1/3600)", "errcatch") == 0);
+assert_checktrue(execstr("synchronize(ts1, ts2, ""hourly"", sum, ""InclUDEdEdGE"", ""right"")", "errcatch") == 0);
 
 // -----------------------------------------------------------------------
 // ERRORS

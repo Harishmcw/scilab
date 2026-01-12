@@ -1,7 +1,7 @@
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 //
-// Copyright (C) 2023 - Dassault Systemes - Bruno JOFRET
-// Copyright (C) 2024 - Dassault Systemes - Vincent COUVERT
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Bruno JOFRET
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Vincent COUVERT
 //
 // For more information, see the COPYING file which you should have received
 // along with this program.
@@ -42,10 +42,10 @@ function varargout = colormap(varargin)
     end
 
     // Test h value
-    if type(h) <> 9 | h.type <> "Figure" then
-        error(msprintf(gettext("%s: Wrong type for input argument #%d: a ''Figure'' handle expected.\n"), "colormap", hPos));
+    if type(h) <> 9 | (h.type <> "Figure" && h.type <> "Axes") then
+        error(msprintf(gettext("%s: Wrong type for input argument #%d: a ''Figure'' or an ''Axes'' handle expected.\n"), "colormap", hPos));
     elseif size(h, "*") <> 1 then
-        error(msprintf(gettext("%s: Wrong size for input argument #%d: a ''Figure'' handle expected.\n"), "colormap", hPos));
+        error(msprintf(gettext("%s: Wrong size for input argument #%d: a ''Figure'' or an ''Axes'' handle expected.\n"), "colormap", hPos));
     end
 
     if setCmap then

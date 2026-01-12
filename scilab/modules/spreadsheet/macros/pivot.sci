@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -37,7 +37,7 @@ function out = pivot(t, Columns, Rows, DataVariable, Method, ColumnsBinMethod, R
         groupvars = [groupvars, Rows];
 
         if isdef("RowsBinMethod", "l") then
-            if or(typeof(RowsBinMethod) == ["string", "constant", "ce"]) then
+            if or(typeof(RowsBinMethod) == ["string", "constant", "duration", "calendarDuration", "datetime"]) then
                 RowsBinMethod = {RowsBinMethod};
             end
         else
@@ -55,7 +55,7 @@ function out = pivot(t, Columns, Rows, DataVariable, Method, ColumnsBinMethod, R
         groupvars = [groupvars, Columns];
 
         if isdef("ColumnsBinMethod", "l") then
-            if or(typeof(ColumnsBinMethod) == ["string", "constant", "ce"]) then
+            if or(typeof(ColumnsBinMethod) == ["string", "constant", "duration", "calendarDuration", "datetime"]) then
                 ColumnsBinMethod = {ColumnsBinMethod};
             end
         else
@@ -139,7 +139,7 @@ function out = pivot(t, Columns, Rows, DataVariable, Method, ColumnsBinMethod, R
 
     if ~isdef("Columns", "l") then
         // pivot(t, Rows = ["var1", "var2"], ...) but not Columns
-        if includePercent then
+        if Method <> "" then
             g.GroupCount = [];
         end
         if or(IncludeTotals) then
@@ -194,7 +194,7 @@ function out = pivot(t, Columns, Rows, DataVariable, Method, ColumnsBinMethod, R
         r = size(Rows, "*");
         uv = list(u(1:r));
         if r <> 1 then
-            rownames = %_allCombinations(uv, [], []);
+            rownames = %_combinations(uv);
         else
             rownames = uv;
         end
@@ -203,11 +203,11 @@ function out = pivot(t, Columns, Rows, DataVariable, Method, ColumnsBinMethod, R
         if size(uc) == 1 then
             colnames = string(uc(1));
         else
-            combinationsCol = %_allCombinations(uc, [], []);
+            combinationsCol = %_combinations(uc);
 
             colnames = [];
             for i = r+1:size(u)
-                colnames = [colnames, string(combinationsCol(i))];
+                colnames = [colnames, string(combinationsCol(i-r))];
             end
             colnames = strcat(colnames, "_", "c")
         end        
@@ -217,9 +217,10 @@ function out = pivot(t, Columns, Rows, DataVariable, Method, ColumnsBinMethod, R
             mat = matrix(count, size(colnames, "*"), size(rownames(1), "*"));
             idx = sum(mat, "c")==0
             mat(idx, :) = [];
-            for i = 1:r
-                rownames(i)(idx) = []
-            end
+            colnames(idx) = [];
+            // for i = 1:r
+            //     rownames(i)(idx) = []
+            // end
             mat(mat <> 0) = res;
             mat = mat';
         else

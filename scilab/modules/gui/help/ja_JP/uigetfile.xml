@@ -118,29 +118,13 @@
         </para>
     </refsection>
     <refsection>
-        <title>コメント</title>
-        <para>
-            Windowsでは, uigetfileで使用されるjava要素は
-            .zipアーカイブもブラウズするため,
-            大きな.zipファイルの場合は非常に遅くなります.
-        </para>
-        <para>この機能を無効にするには以下のようにします:</para>
-        <para>if getos() == 'Windows' then unix("REGSVR32 /u %WINDIR%\System32\zipfldr.dll")
-            ;end
-        </para>
-        <para>再度有効にするには以下のようにします,</para>
-        <para>if getos() == 'Windows' then unix("REGSVR32 %WINDIR%\System32\zipfldr.dll")
-            ;end
-        </para>
-    </refsection>
-    <refsection>
         <title>例</title>
         <programlisting role="example">
-            uigetfile(["*.bin"; "*.sce"; "*.cos*"])
+            uigetfile(["*.bin"; "*.sce"; "*.cosf"])
             uigetfile(["*.tst|*.dia.ref","Tests files"])
             uigetfile(["*.sci"; "*.bin"], "SCI/modules/gui/macros/")
             uigetfile(["*.sc*"; "*.bin"], "SCI/modules/gui/macros/")
-            uigetfile(["*.xcos|*.zcos","Xcos files"; "*.bin","BIN files"], "SCI/modules/gui/macros/")
+            uigetfile(["*.ssp|*.xcos|*.zcos","Xcos files"; "*.bin","BIN files"], "SCI/modules/gui/macros/")
             uigetfile(["*.sce"; "*.bin"], "SCI/modules/gui/macros/", "Choose a file name", %t);
             uigetfile(["*.sce"; "*.bin"], "SCI/modules/gui/macros/", "Choose a file name", %f);
         </programlisting>

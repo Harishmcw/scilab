@@ -1,6 +1,6 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2024 - 3DS - Vincent COUVERT
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Vincent COUVERT
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -23,7 +23,7 @@ else
 end
 
 // Run another Scilab with Java to be sure there is no Java process/thread which locks TMPDIR
-rep = unix_g(scilabBin + " -nw -e ""disp(TMPDIR)"" -quit");
+[_, rep] = host(scilabBin + " -nw -e ""disp(TMPDIR)"" -quit");
 rep(rep=="") = []; // Remove empty lines to be sure TMPDIR value is on last line
 
 // Extract root of TMPDIR of Scilab launched using unix_g()

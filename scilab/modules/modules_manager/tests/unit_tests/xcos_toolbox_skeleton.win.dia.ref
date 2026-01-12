@@ -56,8 +56,6 @@ Start Xcos toolbox skeleton
 	Load gateways
 	Load help
 	Load demos
-Building the master document:
-	TMPDIR\xcos_toolbox_skeleton\help\en_US
 Building the manual file [javaHelp] in TMPDIR\xcos_toolbox_skeleton\help\en_US.
 Generating loader.sce...
 Generating unloader.sce...
@@ -72,7 +70,7 @@ Start Xcos toolbox skeleton
 	Load demos
 test_run("TMPDIR/xcos_toolbox_skeleton/", [], "short_summary");
  Module  001/001 - [TMPDIR/xcos_toolbox_skeleton/] : 
-   001/001 - [TMPDIR/xcos_toolbox_skeleton/] tbx_sum .......... passed
-   --------------------------------------------------------------------------
+   001/001 - [TMPDIR/xcos_toolbox_skeleton/] tbx_sum .................... passed
+   -----------------------------------------------------------------------------
    Tests:    1,    Passed:    1,    Failed:    0,    Skipped:    0
-   --------------------------------------------------------------------------
+   -----------------------------------------------------------------------------

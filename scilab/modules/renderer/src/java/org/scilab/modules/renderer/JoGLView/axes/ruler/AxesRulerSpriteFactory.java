@@ -24,7 +24,6 @@ import org.scilab.modules.graphic_objects.axes.Axes;
 import org.scilab.modules.graphic_objects.axes.AxesContainer;
 import org.scilab.modules.graphic_objects.axes.AxisProperty;
 import org.scilab.modules.graphic_objects.figure.ColorMap;
-import org.scilab.modules.graphic_objects.figure.Figure;
 import org.scilab.modules.graphic_objects.graphicController.GraphicController;
 import org.scilab.modules.graphic_objects.textObject.FormattedText;
 import org.scilab.modules.renderer.JoGLView.util.ColorFactory;
@@ -35,6 +34,8 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.util.IllegalFormatConversionException;
+import java.util.UnknownFormatConversionException;
 
 /**
  * This implementation of {@see RulerSpriteFactory} create ruler labels for the given {@see Axes}.
@@ -92,7 +93,28 @@ public class AxesRulerSpriteFactory implements RulerSpriteFactory {
             if (axisProperty.getLogFlag()) {
                 return createScientificStyleSprite(value, textureManager);
             } else {
-                return createSimpleSprite(adaptedFormat.format(value), textureManager);
+                String text = null;
+                if (axisProperty.getFormat().isEmpty()) {
+                	text = adaptedFormat.format(value);
+                } else {
+                	// x_s*(X-x_t)
+                    // default [x_s, x_t] = {1., 0.}
+                    Double[] x_st = axisProperty.getSTFactors();
+                    double displayValue = x_st[0] * (value - x_st[1]);
+                    try {
+                        text = String.format(axisProperty.getFormat(), displayValue);
+                    } catch (IllegalFormatConversionException e) {
+                        // Try to convert value to int as C-printf() supports %d for double values (but Java String.format() does not)
+                        try {
+                            text = String.format(axisProperty.getFormat(), (int) displayValue);
+                        } catch (IllegalFormatConversionException ee) {
+                            text = adaptedFormat.format(value); // Illegal format => Use default format
+                        }
+                    } catch (UnknownFormatConversionException e) {
+                        text = adaptedFormat.format(value); // Unknown format => Use default format
+                    }
+                }
+                return createSimpleSprite(text, textureManager);
             }
         } else {
             FormattedText formattedText = getTextAtValue(value);
@@ -197,15 +219,6 @@ public class AxesRulerSpriteFactory implements RulerSpriteFactory {
      * @return a simple texture representing the given value with the adapted format.
      */
     private Texture createSimpleSprite(String text, TextureManager textureManager) {
-        if (FormattedTextSpriteDrawer.isLatex(text) || FormattedTextSpriteDrawer.isMathML(text)) {
-            FormattedTextSpriteDrawer textObjectSpriteDrawer = new FormattedTextSpriteDrawer(colorMap, text, axisProperty.getTicks().getDefaultFont());
-            Texture texture = textureManager.createTexture();
-            texture.setMagnificationFilter(Texture.Filter.LINEAR);
-            texture.setMinifyingFilter(Texture.Filter.LINEAR);
-            texture.setDrawer(textObjectSpriteDrawer);
-
-            return texture;
-        }
 
         Font font = FontManager.getSciFontManager().getFontFromIndex(axisProperty.getFontStyle(), axisProperty.getFontSize());
         final TextEntity textEntity = new TextEntity(text);

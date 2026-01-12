@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -98,7 +98,7 @@ function out = %generic_i_timeseries(varargin)
 
                 s = size(out.vars(i).data)
                 if isscalar(val) then
-                    val = val * ones(s(1), s(2));
+                    val = repmat(val, s(1), s(2));
                 end
 
                 out.vars(i).data = val;
@@ -205,7 +205,7 @@ function out = %generic_i_timeseries(varargin)
                 return
             end
 
-            j = find(j);
+            j = find(j) + 1;
         case "polynomial"
             j = coeff(j) * (c ^ [0:degree(j)]');
         case "implicitlist"

@@ -1,13 +1,10 @@
 // =============================================================================
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 //
-// Copyright (C) 2022 - Stéphane Mottelet
+// Copyright (C) 2022 - UTC - Stéphane Mottelet
 //
-// This file must be used under the terms of GPL License
-// This source file is licensed as described in the file COPYING, which
-// you should have received as part of this distribution.  The terms
-// are also available at
-// https://www.gnu.org/licenses/gpl-3.0.txt
+// This file is hereby licensed under the terms of the GNU GPL v2.0,
+// For more information, see the COPYING file which you should have received
 
 // <-- CLI SHELL MODE -->
 // <-- NO CHECK REF -->
@@ -69,8 +66,8 @@ jc=spCompJacobian(fun,sp+grady*gradx);
 [f,val,info,s3]=kinsol(fun,ones(n*n,1),jacobian=sp,method="Picard");
 [f,val,info,s4]=kinsol(fun,ones(n*n,1),jacobian=list(jacColor,spCompJacobian(fun,sp+grady*gradx)));
 
-assert_checktrue(s3.stats.eTime < s1.stats.eTime)
-assert_checktrue(s4.stats.eTime < s1.stats.eTime)
+assert_checktrue(s1.stats.nRhsEvals < s3.stats.nRhsEvals)
+assert_checktrue(s4.stats.nRhsEvals < s1.stats.nRhsEvals)
 
-    
-
+assert_checktrue(s1.stats.nJacEvals < s3.stats.nJacEvals)
+assert_checkequal(s1.stats.nJacEvals, s4.stats.nJacEvals)

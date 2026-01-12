@@ -1,8 +1,8 @@
 /*
  * Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
- * Copyright (C) 2021-2022 - Stéphane MOTTELET
+ * Copyright (C) 2021-2022 - UTC - Stéphane MOTTELET
  *
- * This file is hereby licensed under the terms of the GNU GPL v3.0,
+ * This file is hereby licensed under the terms of the GNU GPL v2.0,
  * For more information, see the COPYING file which you should have received
  * along with this program.
  *
@@ -136,6 +136,7 @@ public class JFXScilabFileChooser implements SimpleFileChooser {
                         filter = getFileFilterFromExtension(extension);
                         if (filter != null) {
                             fileChooser.setSelectedExtensionFilter(filter);
+                            fileChooser.setInitialFileName(fileName.substring(0,index));
                         }
                     }
                     if (filter == null) {

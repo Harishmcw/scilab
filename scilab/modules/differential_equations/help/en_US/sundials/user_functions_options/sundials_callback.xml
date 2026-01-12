@@ -3,7 +3,7 @@
 * Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 * Copyright (C) 2022 - UTC - Stéphane MOTTELET
 *
-* This file is hereby licensed under the terms of the GNU GPL v3.0,
+* This file is hereby licensed under the terms of the GNU GPL v2.0,
 * For more information, see the COPYING file which you should have received
 * along with this program.
 *
@@ -21,18 +21,15 @@
     </refsynopsisdiv>
     <refsection role="parameters">
         <title>Arguments</title>
-        <informaltable border='0'>
-          <tbody>
-            <tr>
-              <td><term>cbFn</term></td>
-              <td>    
-                  <para>A Scilab function, a list or a string</para>
-                </td>
-            </tr>
-        </tbody>
-    </informaltable>
+        <variablelist>
+            <varlistentry>
+                <term>cbFn</term>
+                <listitem>
+                    <para>A Scilab function, a list or a string</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
     </refsection>
-
 
     <refsection role="description" xml:id="cvode_callback">
         <title>Description</title>

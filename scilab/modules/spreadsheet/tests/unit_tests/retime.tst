@@ -1,7 +1,7 @@
 // =============================================================================
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS adeline.carnis@3ds.com
-// Copyright (C) 2022 - 3DS - Antoine ELIAS antoine.elias@3ds.com
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -532,6 +532,12 @@ tscomputed = retime(ts, "monthly", "count", "IncludedEdge", "left");
 assert_checktrue(tscomputed.Time == tsTimeExpected(1:2));
 tscomputed = retime(ts, "monthly", "count", "IncludedEdge", "right");
 assert_checktrue(tscomputed.Time == tsTimeExpected(2:3));
+
+// Test case-sensitivity on options
+assert_checktrue(execstr("retime(ts, ""regular"", ""tIMEstep"", hours(1))", "errcatch") == 0);
+assert_checktrue(execstr("retime(ts, ""regular"", ""sAmplErAtE"", 1/3600)", "errcatch") == 0);
+assert_checktrue(execstr("retime(ts, ""hourly"", ""fillwithconstant"", ""COnSTanT"", 1)", "errcatch") == 0);
+assert_checktrue(execstr("retime(ts, ""hourly"", sum, ""InCLudedeDGe"", ""right"")", "errcatch") == 0);
 
 
 // -----------------------------------------------------------------------

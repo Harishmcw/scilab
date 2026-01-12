@@ -129,7 +129,7 @@ am__aclocal_m4_deps = $(top_srcdir)/m4/ax_cxx_compile_stdcxx.m4 \
 	$(top_srcdir)/m4/ltoptions.m4 $(top_srcdir)/m4/ltsugar.m4 \
 	$(top_srcdir)/m4/ltversion.m4 $(top_srcdir)/m4/lt~obsolete.m4 \
 	$(top_srcdir)/m4/mpi.m4 $(top_srcdir)/m4/ocaml.m4 \
-	$(top_srcdir)/m4/pcre.m4 $(top_srcdir)/m4/pkg.m4 \
+	$(top_srcdir)/m4/pkg.m4 $(top_srcdir)/m4/rapidjson.m4 \
 	$(top_srcdir)/m4/relocatable.m4 $(top_srcdir)/m4/swig.m4 \
 	$(top_srcdir)/m4/symlinks.m4 $(top_srcdir)/m4/tcltk.m4 \
 	$(top_srcdir)/m4/umfpack.m4 $(top_srcdir)/configure.ac
@@ -240,6 +240,7 @@ am__objects_4 = sci_gateway/cpp/libscisparse_la-sparse_gw.lo \
 	sci_gateway/cpp/libscisparse_la-sci_sparse.lo \
 	sci_gateway/cpp/libscisparse_la-sci_spcompack.lo \
 	sci_gateway/cpp/libscisparse_la-sci_spget.lo \
+	sci_gateway/cpp/libscisparse_la-sci_spset.lo \
 	sci_gateway/cpp/libscisparse_la-sci_spzeros.lo \
 	sci_gateway/cpp/libscisparse_la-sci_spones.lo \
 	sci_gateway/cpp/libscisparse_la-sci_lufact.lo \
@@ -301,6 +302,7 @@ am__depfiles_remade =  \
 	sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spcompack.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spget.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spones.Plo \
+	sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spset.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spzeros.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_symfcti.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sparse_gw.Plo \
@@ -611,6 +613,7 @@ OBJEXT = @OBJEXT@
 OCAMLC = @OCAMLC@
 OCAMLCFLAGS = @OCAMLCFLAGS@
 OCAMLDEP = @OCAMLDEP@
+OCAMLFIND = @OCAMLFIND@
 OCAMLLEX = @OCAMLLEX@
 OCAMLOPT = @OCAMLOPT@
 OCAMLOPTFLAGS = @OCAMLOPTFLAGS@
@@ -634,15 +637,15 @@ PACKAGE_TARNAME = @PACKAGE_TARNAME@
 PACKAGE_URL = @PACKAGE_URL@
 PACKAGE_VERSION = @PACKAGE_VERSION@
 PATH_SEPARATOR = @PATH_SEPARATOR@
-PCRE_CFLAGS = @PCRE_CFLAGS@
-PCRE_CONFIG = @PCRE_CONFIG@
-PCRE_LIBS = @PCRE_LIBS@
-PCRE_VERSION = @PCRE_VERSION@
+PCRE2_CFLAGS = @PCRE2_CFLAGS@
+PCRE2_LDFLAGS = @PCRE2_LDFLAGS@
+PCRE2_LIBS = @PCRE2_LIBS@
 PKG_CONFIG = @PKG_CONFIG@
 POSUB = @POSUB@
 POW_LIB = @POW_LIB@
 PYTHON = @PYTHON@
 RANLIB = @RANLIB@
+RAPIDJSON_CPPFLAGS = @RAPIDJSON_CPPFLAGS@
 RELOCATABLE = @RELOCATABLE@
 RT_LIB = @RT_LIB@
 SAXON = @SAXON@
@@ -818,6 +821,7 @@ GATEWAY_CPP_SOURCES = \
     sci_gateway/cpp/sci_sparse.cpp \
     sci_gateway/cpp/sci_spcompack.cpp \
     sci_gateway/cpp/sci_spget.cpp \
+    sci_gateway/cpp/sci_spset.cpp \
     sci_gateway/cpp/sci_spzeros.cpp \
     sci_gateway/cpp/sci_spones.cpp \
     sci_gateway/cpp/sci_lufact.cpp \
@@ -826,12 +830,12 @@ GATEWAY_CPP_SOURCES = \
     sci_gateway/cpp/sci_ludel.cpp \
     sci_gateway/cpp/sci_ordmmd.cpp \
     sci_gateway/cpp/sci_spchol.cpp \
-	sci_gateway/cpp/sci_sfinit.cpp \
-	sci_gateway/cpp/sci_symfcti.cpp \
-	sci_gateway/cpp/sci_bfinit.cpp \
-	sci_gateway/cpp/sci_inpnv.cpp \
-	sci_gateway/cpp/sci_blkfc1i.cpp \
-	sci_gateway/cpp/sci_blkslvi.cpp \
+    sci_gateway/cpp/sci_sfinit.cpp \
+    sci_gateway/cpp/sci_symfcti.cpp \
+    sci_gateway/cpp/sci_bfinit.cpp \
+    sci_gateway/cpp/sci_inpnv.cpp \
+    sci_gateway/cpp/sci_blkfc1i.cpp \
+    sci_gateway/cpp/sci_blkslvi.cpp \
     sci_gateway/cpp/sci_percent_spCompGeneric_clear.cpp \
     sci_gateway/cpp/sci_percent_spCompGeneric_e.cpp \
     sci_gateway/cpp/sci_spCompHessian.cpp \
@@ -1258,6 +1262,9 @@ sci_gateway/cpp/libscisparse_la-sci_spcompack.lo:  \
 sci_gateway/cpp/libscisparse_la-sci_spget.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
+sci_gateway/cpp/libscisparse_la-sci_spset.lo:  \
+	sci_gateway/cpp/$(am__dirstamp) \
+	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/cpp/libscisparse_la-sci_spzeros.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
@@ -1363,6 +1370,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spcompack.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spget.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spones.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spset.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spzeros.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_symfcti.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sparse_gw.Plo@am__quote@ # am--include-marker
@@ -1797,6 +1805,13 @@ sci_gateway/cpp/libscisparse_la-sci_spget.lo: sci_gateway/cpp/sci_spget.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisparse_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscisparse_la-sci_spget.lo `test -f 'sci_gateway/cpp/sci_spget.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_spget.cpp
 
+sci_gateway/cpp/libscisparse_la-sci_spset.lo: sci_gateway/cpp/sci_spset.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisparse_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscisparse_la-sci_spset.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spset.Tpo -c -o sci_gateway/cpp/libscisparse_la-sci_spset.lo `test -f 'sci_gateway/cpp/sci_spset.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_spset.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spset.Tpo sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spset.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='sci_gateway/cpp/sci_spset.cpp' object='sci_gateway/cpp/libscisparse_la-sci_spset.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisparse_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscisparse_la-sci_spset.lo `test -f 'sci_gateway/cpp/sci_spset.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_spset.cpp
+
 sci_gateway/cpp/libscisparse_la-sci_spzeros.lo: sci_gateway/cpp/sci_spzeros.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscisparse_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscisparse_la-sci_spzeros.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spzeros.Tpo -c -o sci_gateway/cpp/libscisparse_la-sci_spzeros.lo `test -f 'sci_gateway/cpp/sci_spzeros.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_spzeros.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spzeros.Tpo sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spzeros.Plo
@@ -2179,6 +2194,7 @@ distclean: distclean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spcompack.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spget.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spones.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spset.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spzeros.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_symfcti.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sparse_gw.Plo
@@ -2292,6 +2308,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spcompack.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spget.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spones.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spset.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_spzeros.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sci_symfcti.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscisparse_la-sparse_gw.Plo
@@ -2536,13 +2553,14 @@ install-data-local:
 	for dir in $(TESTS_DIR) $(TESTS_DIREXT) ; do \
 	  if test -d $(srcdir)/$$dir/; then \
 	    $(mkinstalldirs) $(DESTDIR)$(pkgmacrosdir)/$$dir && \
-		  for file in `find $(srcdir)/$$dir | sed "s|^$(srcdir)/$$dir||" 2>/dev/null`; do \
+		  find $(srcdir)/$$dir -print0 | sed -z "s|^$(srcdir)/$$dir||" 2>/dev/null | \
+		  while IFS= read -r -d '' file; do \
 		    if test -d "$(srcdir)/$$dir/$$file"; then \
 			  echo $(mkinstalldirs) $(DESTDIR)$(pkgmacrosdir)/$$dir/$$file; \
 			  $(mkinstalldirs) "$(DESTDIR)$(pkgmacrosdir)/$$dir/$$file"; \
 		    else \
-		      echo "$(INSTALL_DATA) $(srcdir)/$$dir/$$file $(DESTDIR)$(pkgmacrosdir)/`dirname $$dir/$$file`" ; \
-	    	  $(INSTALL_DATA) "$(srcdir)/$$dir/$$file" "$(DESTDIR)$(pkgmacrosdir)/`dirname $$dir/$$file`" ; \
+		      echo "$(INSTALL_DATA) $(srcdir)/$$dir/$$file $(DESTDIR)$(pkgmacrosdir)/$$(dirname "$$dir/$$file")" ; \
+	    	  $(INSTALL_DATA) "$(srcdir)/$$dir/$$file" "$(DESTDIR)$(pkgmacrosdir)/$$(dirname "$$dir/$$file")" ; \
 		    fi \
 		  done; \
 	  fi; \

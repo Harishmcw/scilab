@@ -43,7 +43,6 @@ static int ExecuteJob(char* job, char** msg, char** stack, int mode)
     if (getCallScilabEngineState() == CALL_SCILAB_ENGINE_STOP)
     {
         fprintf(stderr, mode == 0 ? "SendScilabJob: call_scilab engine is not started.\n" : "ExecScilabCommand: call_scilab engine is not started.\n");
-        fprintf(stderr, "SendScilabJob: call_scilab engine is not started.\n");
         return -1;
     }
 
@@ -54,13 +53,12 @@ static int ExecuteJob(char* job, char** msg, char** stack, int mode)
     }
 
     double Err_Job = 0.;
-    int m = 0, n = 0;
     ScilabEngineInfo* pSEI = InitScilabEngineInfo();
 
     SetLastJob(job);
 
     /* Creation of a temp variable in Scilab which contains the command */
-    sciErr = createNamedMatrixOfString(NULL, "TMP_EXEC_STRING", 1, 1, (char const* const*)&job);
+    sciErr = createNamedMatrixOfString(NULL, "TMP_EXEC_STRING", 1, 1, &job);
     if (sciErr.iErr)
     {
         printError(&sciErr, 0);

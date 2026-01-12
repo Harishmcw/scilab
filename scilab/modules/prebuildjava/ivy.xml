@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
- * Copyright (C) 2024 - 3DS - Vincent COUVERT
+ * Copyright (C) 2024 - Dassault Systèmes S.E. - Vincent COUVERT
  * 
  * For more information, see the COPYING file which you should have received
  * along with this program.
@@ -66,6 +66,8 @@
         <dependency org="org.xmlresolver" name="xmlresolver" rev="6.0.4" conf="*->master"/> <!-- Runtime dependecy for Saxon-HE (See https://saxonica.plan.io/boards/3/topics/8478) -->
 
         <dependency org="com.formdev" name="flatlaf" rev="3.4.1" conf="*->master"/>
+
+        <dependency org="com.google.code.gson" name="gson" rev="2.10.1" conf="*->default"/>
 
         <!-- Not mandatory for ./configure running without failure  -->
         <dependency org="org.eclipse.jdt" name="ecj" rev="3.37.0" conf="*->default"/>

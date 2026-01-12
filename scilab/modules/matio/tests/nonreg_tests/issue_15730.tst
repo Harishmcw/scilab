@@ -1,6 +1,6 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2023 - 3DS - Vincent COUVERT
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Vincent COUVERT
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -10,7 +10,6 @@
 //
 // problem at save with compression since matio 1.5.12
 // also disabled in savematfile.tst
-// <-- NOT FIXED -->
 //
 // <-- Non-regression test for issue 15730 -->
 //

@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
+ * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+ * Copyright (C) 2023 - Dassault Systèmes S.E. - Adeline CARNIS
  *
- * This file is released under the 3-clause BSD license. See COPYING-BSD.
+ * For more information, see the COPYING file which you should have received
+ * along with this program.
  *
  -->
 <refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" 
@@ -19,7 +22,7 @@
             t = table(m)
             t = table(st)
 
-            t = table(..., Name, Value)
+            t = table(..., OptionName, Value, ...)
         </synopsis>
     </refsynopsisdiv>
     <refsection>
@@ -29,14 +32,16 @@
                 <term>var1, ..., varN</term>
                 <listitem>
                     <para>vector or matrix with the same number of rows.</para>
-                    <para>Each var can be different type: double, boolean, string, datetime or duration</para>
+                    <para>Each var can be different type: double, boolean, string, integers, 
+                        <link linkend="datetime">datetime</link>, <link linkend="duration">duration</link>,
+                         <link linkend="calendarDuration">calendarDuration</link> and cell.</para>
                     <para/>
                 </listitem>
             </varlistentry>
             <varlistentry>
                 <term>m</term>
                 <listitem>
-                    <para>double, boolean, string, datetime or duration matrix</para>
+                    <para>double, boolean, string, integers, datetime, duration or calendarDuration matrix</para>
                     <para/>
                 </listitem>
             </varlistentry>
@@ -47,21 +52,33 @@
                     <para/>
                 </listitem>
             </varlistentry>
+            <para>
+                Optional pairs <emphasis role="bold">OptionName, Value</emphasis> are:
+            </para>
+            <para/>
             <varlistentry>
-                <term>Name, Value</term>
+                <term><emphasis role="bold">"VariableNames"</emphasis>, vector of strings</term>
                 <listitem>
-                    <para><emphasis role="bold">'VariableNames'</emphasis>: matrix of strings that contains the name of each column of <literal>t</literal>. Default value: ["Var1", ..., "VarN"]</para>
+                    <para> 
+                        contains the name of each column of <literal>t</literal>. Default value: ["Var1", ..., "VarN"]
+                    </para>
                     <para/>
                 </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term><emphasis role="bold">"RowNames"</emphasis>, vector of strings</term>
                 <listitem>
-                    <para><emphasis role="bold">'RowNames'</emphasis>: indicator for reading the first column as row names</para>
+                    <para>
+                        the row names for t. The names must be unique and their number must be equal to size(m, 1). 
+                        Default value: [].
+                    </para>
                     <para/>
                 </listitem>
             </varlistentry>
             <varlistentry>
                 <term>t</term>
                 <listitem>
-                    <para>table object.</para>
+                    <para>output argument - table object.</para>
                     <para/>
                 </listitem>
             </varlistentry>
@@ -97,7 +114,7 @@
             This syntaxe corresponds to <emphasis role="bold">t = <link linkend="struct2table"></link>(st)</emphasis>.
         </para>
         <para>
-            <emphasis role="bold">t = table(..., Name, Value)</emphasis> can be used to specify the variable names or the row names.
+            <emphasis role="bold">t = table(..., OptionName, Value)</emphasis> can be used to specify the variable names or the row names.
         </para>
         <itemizedlist>
             <listitem>
@@ -181,6 +198,51 @@
             t.Properties
         ]]>
         </programlisting>
+        <screen><![CDATA[
+--> t = table(Code, NameContinent, Area, NumberCountry, LifeExpectancy, ...
+  >     "VariableNames", ["Code", "NameContinent", "Area", "NumberCountry", "LifeExpectancy"])
+
+ t = [7x5 table]
+
+   Code   NameContinent     Area     NumberCountry   LifeExpectancy
+   ____   _____________   ________   _____________   ______________
+                                                                   
+   AF     Africa          30065000   54              60            
+   NA     North America   24256000   23              78            
+   OC     Oceania         7687000    14              75            
+   AN     Antarctica      13209000   Nan             Nan           
+   AS     Asia            44579000   47              72            
+   EU     Europe          9938000    45              75            
+   SA     South America   17819000   12              74            
+
+--> t.Properties
+
+ ans = (props mlist) with fields:
+
+            Description: []
+          VariableNames: ['Code'  'NameContinent'  'Area'  'NumberCountry'  'LifeExpectancy']
+   VariableDescriptions: []
+          VariableUnits: []
+               RowNames: []
+
+--> t.Properties.Description = "table of the 7 continents"
+
+    // Add variableunits to the table
+--> t.Properties.VariableUnits(3) = "km2"
+--> t.Properties.VariableUnits($) = "years"
+
+--> t.Properties
+
+
+ ans = (props mlist) with fields:
+
+            Description: ['table of the 7 continents']
+          VariableNames: ['Code'  'NameContinent'  'Area'  'NumberCountry'  'LifeExpectancy']
+   VariableDescriptions: []
+          VariableUnits: [''  ''  'km2'  ''  'years']
+               RowNames: []
+
+            ]]></screen>
         </para>
         <para><emphasis role="bold">t = table(var1, ..., varN, "VariableNames", Value, "RowNames", Value)</emphasis></para>
         <para>
@@ -206,6 +268,112 @@
             t("NA", ["NameContinent", "NumberCountry"])
         ]]>
         </programlisting>
+        <screen><![CDATA[
+--> t = table(Code, NameContinent, Area, NumberCountry, LifeExpectancy, ...
+  >     "VariableNames", ["Code", "NameContinent", "Area", "NumberCountry", "LifeExpectancy"])
+
+ t = [7x5 table]
+
+   Code   NameContinent     Area     NumberCountry   LifeExpectancy
+   ____   _____________   ________   _____________   ______________
+                                                                   
+   AF     Africa          30065000   54              60            
+   NA     North America   24256000   23              78            
+   OC     Oceania         7687000    14              75            
+   AN     Antarctica      13209000   Nan             Nan           
+   AS     Asia            44579000   47              72            
+   EU     Europe          9938000    45              75            
+   SA     South America   17819000   12              74            
+
+--> t.Row
+
+ ans = 
+
+    []
+
+--> t.Row = Code
+
+ t = [7x5 table]
+
+         Code   NameContinent     Area     NumberCountry   LifeExpectancy
+         ____   _____________   ________   _____________   ______________
+                                                                         
+    AF   AF     Africa          30065000   54              60            
+    NA   NA     North America   24256000   23              78            
+    OC   OC     Oceania         7687000    14              75            
+    AN   AN     Antarctica      13209000   Nan             Nan           
+    AS   AS     Asia            44579000   47              72            
+    EU   EU     Europe          9938000    45              75            
+    SA   SA     South America   17819000   12              74            
+
+--> t.Code = [];
+
+--> t(["NA", "SA"], :)
+
+ ans = [2x4 table]
+
+         NameContinent     Area     NumberCountry   LifeExpectancy
+         _____________   ________   _____________   ______________
+                                                                  
+    NA   North America   24256000   23              78            
+    SA   South America   17819000   12              74            
+
+--> t = table(NameContinent, Area, NumberCountry, LifeExpectancy, ...
+  >     "VariableNames", ["NameContinent", "Area", "NumberCountry", "LifeExpectancy"], "RowNames", Code)
+
+ t = [7x4 table]
+
+         NameContinent     Area     NumberCountry   LifeExpectancy
+         _____________   ________   _____________   ______________
+                                                                  
+    AF   Africa          30065000   54              60            
+    NA   North America   24256000   23              78            
+    OC   Oceania         7687000    14              75            
+    AN   Antarctica      13209000   Nan             Nan           
+    AS   Asia            44579000   47              72            
+    EU   Europe          9938000    45              75            
+    SA   South America   17819000   12              74            
+
+--> t.Properties.RowNames
+
+ ans = [7x1 string]
+
+  "AF"
+  "NA"
+  "OC"
+  "AN"
+  "AS"
+  "EU"
+  "SA"
+
+--> t("NA", ["NameContinent", "NumberCountry"])
+
+ ans = [1x2 table]
+
+         NameContinent   NumberCountry
+         _____________   _____________
+                                      
+    NA   North America   23   
+            ]]></screen>
+        <programlisting role="example"><![CDATA[
+            names = {"a"; "b"; "c"}
+            id = [1;2;3]
+            scores = [50; 89; 65];
+            t = table(names, id, scores, "VariableNames", ["names", "id", "scores"])
+        ]]>
+        </programlisting>
+        <screen><![CDATA[
+--> t = table(names, id, scores, "VariableNames", ["names", "id", "scores"])
+
+ t = [3x3 table]
+
+   names   id    scores
+   _____   ___   ______
+                       
+   "a"     1     50    
+   "b"     2     89    
+   "c"     3     65    
+            ]]></screen>
         </para>
         <para><emphasis role="bold">Access to data in the table</emphasis></para>
         <para>
@@ -223,6 +391,79 @@
             t.x4 = (1:6)'
         ]]>
         </programlisting>
+        <screen><![CDATA[
+--> t = table(x, x1, x2, "VariableNames", ["x", "x1", "x2"])
+
+ t = [5x3 table]
+
+    x     x1     x2 
+   ___   ____   ____
+                    
+   a     -0.5   -2.5
+   b     1.5    -3.5
+   b     -1.5   -2.5
+   c     -0.5   -3.5
+   a     1.5    0.5 
+
+--> t.x1
+
+ ans = [5x1 double]
+
+  -0.5
+   1.5
+  -1.5
+  -0.5
+   1.5
+
+--> t(["x1", "x2"])
+
+ ans = [5x2 double]
+
+  -0.5  -2.5
+   1.5  -3.5
+  -1.5  -2.5
+  -0.5  -3.5
+   1.5   0.5
+
+--> t([1 3 5], 2)
+
+ ans = [3x1 table]
+
+    x1 
+   ____
+       
+   -0.5
+   -1.5
+   1.5 
+
+--> t(6,:) = {"d", 2, -2}
+
+ t = [6x3 table]
+
+    x     x1     x2 
+   ___   ____   ____
+                    
+   a     -0.5   -2.5
+   b     1.5    -3.5
+   b     -1.5   -2.5
+   c     -0.5   -3.5
+   a     1.5    0.5 
+   d     2      -2  
+
+--> t.x4 = (1:6)'
+
+ t = [6x4 table]
+
+    x     x1     x2    x4 
+   ___   ____   ____   ___
+                          
+   a     -0.5   -2.5   1  
+   b     1.5    -3.5   2  
+   b     -1.5   -2.5   3  
+   c     -0.5   -3.5   4  
+   a     1.5    0.5    5  
+   d     2      -2     6  
+            ]]></screen>
         </para>
     </refsection>
     <refsection role="see also">
@@ -246,6 +487,19 @@
                 <revnumber>2024.0.0</revnumber>
                 <revdescription>
                     Introduction in Scilab.
+                </revdescription>
+            </revision>
+            <revision>
+                <revnumber>2026.0.0</revnumber>
+                <revdescription>
+                    <itemizedlist>
+                        <listitem>
+                            Support for integers types added.
+                        </listitem>
+                        <listitem>
+                            <literal>table</literal> now accepts cells for variables.
+                        </listitem>
+                    </itemizedlist>
                 </revdescription>
             </revision>
         </revhistory>

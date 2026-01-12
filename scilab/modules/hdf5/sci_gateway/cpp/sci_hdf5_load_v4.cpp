@@ -1,6 +1,6 @@
-/*
+﻿/*
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
- * Copyright (C) 2023 - 3DS - Antoine ELIAS
+ * Copyright (C) 2023 - Dassault Systèmes S.E. - Antoine ELIAS
  *
  * This file is hereby licensed under the terms of the GNU GPL v2.0,
  * pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -68,7 +68,7 @@ static types::InternalType* import_boolean_sparse(hid_t dataset);
 static types::InternalType* import_macro(hid_t dataset, bool islambda = false);
 static types::InternalType* import_lambda(hid_t dataset);
 static types::InternalType* import_usertype(hid_t dataset);
-
+static types::InternalType* import_object(hid_t dataset);
 
 /*--------------------------------------------------------------------------*/
 static const std::string fname("load");
@@ -282,6 +282,10 @@ types::InternalType* import_data(hid_t dataset)
         return import_usertype(dataset);
     }
 
+    if (type == g_SCILAB_CLASS_OBJECT)
+    {
+        return import_object(dataset);
+    }
 
     return nullptr;
 }
@@ -764,6 +768,11 @@ static types::InternalType* import_sparse(hid_t dataset)
     int complex = 0;
     std::vector<int> pdims;
     int size = getDimsNode(dataset, &complex, pdims);
+    if (size <= 0)
+    {
+        closeList6(dataset);
+        return nullptr;
+    }
 
     //get non zeros count
     int nnz = 0;
@@ -864,6 +873,11 @@ static types::InternalType* import_boolean_sparse(hid_t dataset)
     int complex = 0;
     std::vector<int> pdims;
     int size = getDimsNode(dataset, &complex, pdims);
+    if (size <= 0)
+    {
+        closeList6(dataset);
+        return nullptr;
+    }
 
     //get non zeros count
     int nnz = 0;
@@ -927,8 +941,7 @@ static types::InternalType* import_cell(hid_t dataset)
     int complex = 0;
     std::vector<int> pdims;
     int size = getDimsNode(dataset, &complex, pdims);
-
-    if (size == 0)
+    if (size <= 0)
     {
         closeList6(dataset);
         return new types::Cell();
@@ -1194,11 +1207,18 @@ static types::InternalType* import_usertype(hid_t dataset)
         return nullptr;
     }
 
-    types::String* s = it->getAs<types::String>();
+    types::String* s = itType->getAs<types::String>();
     wchar_t* type = s->get()[0];
 
     types::InternalType* data = ss->get(L"data");
     if (data == nullptr)
+    {
+        delete it;
+        return nullptr;
+    }
+
+    // ensure the stored type is the same as the actual datatype
+    if (data->getShortTypeStr() != std::wstring(type))
     {
         delete it;
         return nullptr;
@@ -1233,4 +1253,58 @@ static types::InternalType* import_usertype(hid_t dataset)
     }
 
     return out[0];
+}
+
+static types::InternalType* import_object(hid_t dataset)
+{
+    types::InternalType* it = import_struct(dataset);
+    if (it == nullptr || it->isStruct() == false)
+    {
+        delete it;
+        return nullptr;
+    }
+
+    types::Struct* str = it->getAs<types::Struct>();
+
+    if (str->isScalar() == false)
+    {
+        delete it;
+        return nullptr;
+    }
+
+    types::SingleStruct* ss = str->get()[0];
+
+    // extract type from struct
+    types::InternalType* itType = ss->get(L"type");
+    if (itType == nullptr || itType->getId() != types::InternalType::IdScalarString)
+    {
+        delete it;
+        return nullptr;
+    }
+
+    types::String* s = itType->getAs<types::String>();
+    std::wstring type = s->get()[0];
+
+    types::InternalType* data = ss->get(L"data");
+    if (data == nullptr)
+    {
+        delete it;
+        return nullptr;
+    }
+
+    types::Classdef* def = symbol::Context::getInstance()->getClassdef(type);
+    if (def != nullptr)
+    {
+        types::Object* obj = def->createEmptyInstance();
+        if (obj->deserialize(data))
+        {
+            delete it;
+            return obj;
+        }
+
+        obj->killMe();
+    }
+
+    delete it;
+    return nullptr;
 }

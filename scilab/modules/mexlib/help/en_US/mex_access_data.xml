@@ -18,10 +18,6 @@
     xmlns:ns5="http://www.w3.org/1999/xhtml"
     xmlns:mml="http://www.w3.org/1998/Math/MathML"
     xmlns:db="http://docbook.org/ns/docbook">
-    <info>
-        <pubdate>$LastChangedDate$</pubdate>
-    </info>
-
     <refnamediv>
         <refname>Access Data</refname>
         <refpurpose>Read or write data to an array</refpurpose>
@@ -89,7 +85,8 @@
             <member>
                 <link linkend="mex_convert_data"></link>
             </member>
-            <member><ulink url="https://www.mathworks.com/help/matlab/cc-matrix-library-api.html">Matlab C Matrix Library API</ulink>
+            <member>
+                <link xlink:href="https://www.mathworks.com/help/matlab/cc-matrix-library-api.html">Matlab C Matrix Library API</link>
             </member>
         </simplelist>
     </refsection>

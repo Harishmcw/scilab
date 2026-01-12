@@ -2,6 +2,7 @@
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  * Copyright (C) 2014-2016 - Scilab Enterprises - Clement DAVID
  * Copyright (C) 2017 - ESI Group - Clement DAVID
+ * Copyright (C) 2023-2024 - Dassault Systèmes S.E. - Clément DAVID
  *
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
  *
@@ -15,21 +16,22 @@
  */
 
 #include <algorithm>
+#include <cstring> // for memcpy
 #include <string>
 #include <vector>
-#include <cstring> // for memcpy
 
 #include "Model.hxx"
 #include "utilities.hxx"
 
-#include "model/BaseObject.hxx"
 #include "model/Annotation.hxx"
-#include "model/Diagram.hxx"
+#include "model/BaseObject.hxx"
 #include "model/Block.hxx"
+#include "model/Diagram.hxx"
 #include "model/Link.hxx"
 #include "model/Port.hxx"
 
-extern "C" {
+extern "C"
+{
 #include "sci_types.h"
 }
 
@@ -118,6 +120,10 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
         {
             case SIM_FUNCTION_API:
                 return o->setSimFunctionApi(v);
+            case DEBUG_LEVEL:
+                return o->setDebugLevel(v);
+            case IPAR:
+                return o->setIpar({v});
             default:
                 break;
         }
@@ -153,6 +159,12 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
         {
             case PORT_KIND:
                 return o->setKind(v);
+            case DATATYPE_COLS:
+                return o->setDataTypeCols(this, v);
+            case DATATYPE_ROWS:
+                return o->setDataTypeRows(this, v);
+            case DATATYPE_TYPE:
+                return o->setDataTypeType(this, v);
             default:
                 break;
         }
@@ -286,7 +298,7 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
                 }
             }
 #endif /* SANITY CHECK */
-            return o->setSourcePort(v);
+                return o->setSourcePort(v);
             case DESTINATION_PORT:
 #if SANITY_CHECK
             {
@@ -298,7 +310,7 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
                 }
             }
 #endif /* SANITY CHECK */
-            return o->setDestinationPort(v);
+                return o->setDestinationPort(v);
             default:
                 break;
         }
@@ -311,12 +323,17 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
             case SOURCE_BLOCK:
                 return o->setSourceBlock(v);
             case CONNECTED_SIGNALS:
-                return o->setConnectedSignals(std::vector<ScicosID> (1, v));
+                return o->setConnectedSignals(std::vector<ScicosID>(1, v));
             default:
                 break;
         }
     }
     return FAIL;
+}
+
+update_status_t Model::setObjectProperty(model::BaseObject* object, object_properties_t p, model::BaseObject* v)
+{
+    return setObjectProperty(object, p, v->id());
 }
 
 update_status_t Model::setObjectProperty(model::BaseObject* object, object_properties_t p, std::string v)
@@ -352,6 +369,32 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
         model::Block* o = static_cast<model::Block*>(baseObject);
         switch (p)
         {
+            case EXPRS:
+            {
+                std::vector<double> exprs;
+                // var2vec encoding for scalar string:
+                //  * type
+                //  * number of dims
+                //  * scalar 1x1
+                //  * string lengths (as double[] needed size)
+                //  * utf8 content \0 terminated
+                exprs.push_back(sci_strings);
+                exprs.push_back(2);
+                exprs.push_back(1);
+                exprs.push_back(1);
+                // Adding the '\0' byte to the length
+                size_t len = v.length() + 1;
+                int offset_cur = static_cast<int>((len * sizeof(char) + sizeof(double) - 1) / sizeof(double));
+                exprs.push_back(offset_cur);
+                // resize
+                size_t size = exprs.size();
+                exprs.resize(size + offset_cur);
+                // assign utf8 content
+                double* data = exprs.data() + size;
+                memcpy(data, v.data(), len * sizeof(char));
+
+                return o->setExprs(exprs);
+            }
             case INTERFACE_FUNCTION:
                 return o->setInterfaceFunction(v);
             case SIM_FUNCTION_NAME:
@@ -360,6 +403,8 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
                 return o->setSimBlocktype(v);
             case STYLE:
                 return o->setStyle(v);
+            case NAME:
+                return o->setName(v);
             case DESCRIPTION:
                 return o->setDescription(v);
             case UID:
@@ -373,8 +418,22 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
         model::Diagram* o = static_cast<model::Diagram*>(baseObject);
         switch (p)
         {
-            case TITLE:
-                return o->setTitle(v);
+            case NAME:
+                return o->setName(v);
+            case DESCRIPTION:
+                return o->setDescription(v);
+            case AUTHOR:
+                return o->setAuthor(v);
+            case FILE_VERSION:
+                return o->setFileVersion(v);
+            case COPYRIGHT:
+                return o->setCopyright(v);
+            case LICENSE:
+                return o->setLicense(v);
+            case GENERATION_TOOL:
+                return o->setGenerationTool(v);
+            case GENERATION_DATE:
+                return o->setGenerationDate(v);
             case PATH:
                 return o->setPath(v);
             case VERSION_NUMBER:
@@ -390,6 +449,8 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
         {
             case STYLE:
                 return o->setStyle(v);
+            case NAME:
+                return o->setName(v);
             case DESCRIPTION:
                 return o->setDescription(v);
             case UID:
@@ -405,10 +466,14 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
         {
             case STYLE:
                 return o->setStyle(v);
-            case LABEL:
-                return o->setLabel(v);
+            case NAME:
+                return o->setName(v);
+            case DESCRIPTION:
+                return o->setDescription(v);
             case UID:
                 return o->setUID(v);
+            case PARAMETER_UNIT:
+                return o->setUnit(v);
             default:
                 break;
         }
@@ -455,6 +520,8 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
                 return o->setRpar(v);
             case OPAR:
                 return o->setOpar(v);
+            case PROPERTIES:
+                return o->setProperties(v);
             case EQUATIONS:
                 return o->setEquations(v);
             default:
@@ -545,8 +612,15 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
     }
     else if (k == LINK)
     {
+        model::Link* o = static_cast<model::Link*>(baseObject);
         switch (p)
         {
+            case COLOR:
+                if (v.size() != 1)
+                {
+                    return FAIL;
+                }
+                return o->setColor(v[0]);
             default:
                 break;
         }
@@ -628,8 +702,11 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
 
     if (k == ANNOTATION)
     {
+        model::Annotation* o = static_cast<model::Annotation*>(baseObject);
         switch (p)
         {
+            case SSP_ANNOTATION:
+                return o->setSSPAnnotation(v);
             default:
                 break;
         }
@@ -639,8 +716,65 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
         model::Block* o = static_cast<model::Block*>(baseObject);
         switch (p)
         {
+            case EXPRS:
+            {
+                if (v.empty())
+                {
+                    return FAIL;
+                }
+
+                std::vector<double> exprs;
+                // var2vec enconding for scalar string:
+                //  * type
+                //  * number of dims
+                //  * scalar 1x1
+                //  * string len as offset
+                //  * utf8 content \0 terminated
+                exprs.push_back(sci_strings);
+                exprs.push_back(2);
+                exprs.push_back((int)v.size());
+                exprs.push_back(1);
+
+                // Adding the '\0' byte to the lengths and compute the needed size
+                size_t content_offset_idx = exprs.size();
+                size_t len = v[0].length() + 1;
+                int len_as_double = static_cast<int>((len * sizeof(char) + sizeof(double) - 1) / sizeof(double));
+                exprs.push_back(len_as_double);
+                for (size_t i = 1; i < v.size(); ++i)
+                {
+                    size_t len = v[i].length() + 1;
+                    size_t len_as_double = static_cast<int>((len * sizeof(char) + sizeof(double) - 1) / sizeof(double));
+                    exprs.push_back(exprs.back() + len_as_double);
+                }
+                // resize
+                size_t header_size = exprs.size();
+                exprs.resize(header_size + (size_t)exprs.back());
+                // assign utf8 content
+                double* data = exprs.data() + header_size;
+                memcpy(data, v[0].data(), v[0].length() * sizeof(char));
+                for (size_t i = 1; i < v.size(); ++i)
+                {
+                    data = exprs.data() + header_size + (size_t)exprs[content_offset_idx + i - 1];
+                    memcpy(data, v[i].data(), v[i].length() * sizeof(char));
+                }
+                return o->setExprs(exprs);
+            }
             case DIAGRAM_CONTEXT:
                 return o->setContext(v);
+            case PARAMETER_NAME:
+                return o->setNamedParameters(v);
+            case PARAMETER_DESCRIPTION:
+                return o->setNamedParametersDescription(v);
+            case PARAMETER_UNIT:
+                return o->setNamedParametersUnit(v);
+            case PARAMETER_TYPE:
+                return o->setNamedParametersTypes(v);
+            case PARAMETER_ENCODING:
+                return o->setNamedParametersEncodings(v);
+            case PARAMETER_VALUE:
+                return o->setNamedParametersValues(v);
+            case SSP_ANNOTATION:
+                return o->setSSPAnnotation(v);
             default:
                 break;
         }
@@ -652,22 +786,46 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
         {
             case DIAGRAM_CONTEXT:
                 return o->setContext(v);
+            case PARAMETER_NAME:
+                return o->setNamedParameters(v);
+            case PARAMETER_DESCRIPTION:
+                return o->setNamedParametersDescription(v);
+            case PARAMETER_UNIT:
+                return o->setNamedParametersUnit(v);
+            case PARAMETER_TYPE:
+                return o->setNamedParametersTypes(v);
+            case PARAMETER_ENCODING:
+                return o->setNamedParametersEncodings(v);
+            case PARAMETER_VALUE:
+                return o->setNamedParametersValues(v);
+            case SSP_ANNOTATION:
+                return o->setSSPAnnotation(v);
+            case GLOBAL_XMLNS:
+                return o->setGlobalXMLNS(v);
+            case GLOBAL_SSP_ANNOTATION:
+                return o->setGlobalSSPAnnotation(v);
             default:
                 break;
         }
     }
     else if (k == LINK)
     {
+        model::Link* o = static_cast<model::Link*>(baseObject);
         switch (p)
         {
+            case SSP_ANNOTATION:
+                return o->setSSPAnnotation(v);
             default:
                 break;
         }
     }
     else if (k == PORT)
     {
+        model::Port* o = static_cast<model::Port*>(baseObject);
         switch (p)
         {
+            case SSP_ANNOTATION:
+                return o->setSSPAnnotation(v);
             default:
                 break;
         }
@@ -778,18 +936,18 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
 
                     ScicosID parentDiagram = ScicosID();
                     getObjectProperty(o, PARENT_DIAGRAM, parentDiagram);
-                    ScicosID parentParentDiagram  = ScicosID();
+                    ScicosID parentParentDiagram = ScicosID();
                     getObjectProperty(parent, BLOCK, PARENT_DIAGRAM, parentParentDiagram);
                     if (parentDiagram != parentParentDiagram)
                     {
                         abort();
                     }
-                    
+
                     // Check port connections
                     if (c->kind() == BLOCK)
                     {
                         std::vector<ScicosID> ports;
-                        for (object_properties_t prop : { INPUTS, OUTPUTS, EVENT_INPUTS, EVENT_OUTPUTS } )
+                        for (object_properties_t prop : {INPUTS, OUTPUTS, EVENT_INPUTS, EVENT_OUTPUTS})
                         {
                             getObjectProperty(c, prop, ports);
                             for (ScicosID port : ports)
@@ -867,12 +1025,12 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
                     {
                         abort();
                     }
-                    
+
                     // Check port connections
                     if (c->kind() == BLOCK)
                     {
                         std::vector<ScicosID> ports;
-                        for (object_properties_t prop : { INPUTS, OUTPUTS, EVENT_INPUTS, EVENT_OUTPUTS } )
+                        for (object_properties_t prop : {INPUTS, OUTPUTS, EVENT_INPUTS, EVENT_OUTPUTS})
                         {
                             getObjectProperty(c, prop, ports);
                             for (ScicosID port : ports)
@@ -944,6 +1102,17 @@ update_status_t Model::setObjectProperty(model::BaseObject* object, object_prope
     return FAIL;
 }
 
+update_status_t Model::setObjectProperty(model::BaseObject* object, object_properties_t p, const std::vector<model::BaseObject*>& v)
+{
+    std::vector<ScicosID> ids;
+    ids.reserve(v.size());
+
+    for (size_t i = 0; i < v.size(); i++)
+    {
+        ids[i] = v[i]->id();
+    }
+
+    return setObjectProperty(object, p, ids);
+}
+
 } /* namespace org_scilab_modules_scicos */
-
-

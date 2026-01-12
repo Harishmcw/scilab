@@ -65,6 +65,7 @@ public final class FileUtils {
         extToIcon.put("cosf", SCILABICON);
         extToIcon.put("xcos", SCILABICON);
         extToIcon.put("zcos", SCILABICON);
+        extToIcon.put("ssp", SCILABICON);
         extToIcon.put("bin", SCILABICON);
         extToIcon.put("sod", SCILABICON);
         extToIcon.put("dem", SCILABICON);
@@ -120,7 +121,9 @@ public final class FileUtils {
 
                 return len != -1 && i != len;
             } catch (IOException e) {
-                e.printStackTrace();
+                // Do not print exception
+                // See https://gitlab.com/scilab/scilab/-/merge_requests/1393#note_2568501274
+                //e.printStackTrace();
             }
         }
         return false;

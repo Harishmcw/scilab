@@ -303,8 +303,8 @@
                             <term>x_ticks, y_ticks, z_ticks: </term>
                             <listitem>
                                 <para>
-                                    Each of these properties is a tlist of type "ticks" with 2 fields named "locations" and "labels":
-                                    <literal>tlist(["ticks", "locations", "labels"], Locations, Labels)</literal> where
+                                    Each of these properties is a tlist of type "ticks" with 3 fields named "locations", "labels" and "interpreters":
+                                    <literal>tlist(["ticks", "locations", "labels", "interperters"], Locations, Labels, Interpreters)</literal> where
                                     <variablelist>
                                         <varlistentry>
                                             <term>Locations</term>
@@ -326,7 +326,7 @@
                                         <varlistentry>
                                             <term>Labels</term>
                                             <listitem>
-                                                is a text vector containing the labels to be displayed
+                                                is a string vector containing the labels to be displayed
                                                 in front of each related graduation. As for Locations
                                                 of ticks, Labels can be addressed with (e.g. along y)
                                                 <literal>Haxes.y_ticks.labels = Labels</literal> or
@@ -340,20 +340,34 @@
                                                 </para>
                                             </listitem>
                                         </varlistentry>
+                                        <varlistentry>
+                                            <term>Interpreters</term>
+                                            <listitem>
+                                                is a string vector containing the interpreters to be used to render the strings.
+                                                 As for Locations of ticks, Interperters can be addressed with (e.g. along y)
+                                                <literal>Haxes.y_ticks.interpreters = Interpreters</literal> or
+                                                <literal>Haxes.y_ticks.interpreters(j) = newInterpretersJ</literal>.
+                                                <para>
+                                                Allowed values: <literal>"auto"</literal> (the default), <literal>"latex"</literal>, 
+                                                <literal>"mathml"</literal>, <literal>"none"</literal>. 
+                                                See <link linkend="math_rendering_features_in_graphic">LaTeX expressions</link>.
+                                                </para>
+                                            </listitem>
+                                        </varlistentry>
                                     </variablelist>
                                     <warning>
                                         <itemizedlist>
                                         <listitem>
-                                            For an axis, <literal>Locations</literal> and
-                                            <literal>Labels</literal> vectors must have the same
-                                            number of components.
+                                            For an axis, <literal>Locations</literal>,
+                                            <literal>Labels</literal> and <literal>Interpreters</literal> 
+                                            vectors must have the same number of components.
                                         </listitem>
                                         <listitem>
-                                            When the number of ticks must be changed, their positions
-                                            AND labels must be changed at once, in order to avoid
+                                            When the number of ticks must be changed, their positions, labels and interpreters 
+                                            must be changed at once, in order to avoid
                                             any mismatch: The syntax (e.g. along x)
-                                            <literal>Haxes.x_ticks = tlist(["ticks" "locations", "labels"], newLocations, newLabels)</literal>
-                                            must then be used.
+                                            <literal>Haxes.x_ticks = tlist(["ticks" "locations", "labels", "interpreters"], newLocations, newLabels, newInterpreters)</literal>
+                                            must then be used. If "interpreters" is not specified in the tlist, the "interpreters" field is automatically set to "auto".
                                         </listitem>
                                         <listitem>
                                             Changing by hand the <literal>Locations</literal> or/and
@@ -392,12 +406,24 @@
                             </listitem>
                         </varlistentry>
                         <varlistentry>
+                            <term>x_ticks.interpreters, y_ticks.interpreters, z_ticks.interpreters: </term>
+                            <listitem>
+                                <para>
+                                  Each of these properties is a text vector containing the interpreters 
+                                  to be used to render the strings.
+                                  <varname>x_ticks.interpreters</varname> must have the same number of
+                                  components as <varname>x_ticks.locations</varname>.
+                                  See <varname>x_ticks</varname> hereabove for more details.
+                                </para>
+                            </listitem>
+                        </varlistentry>
+                        <varlistentry>
                             <term>ticks_format: </term>
                             <listitem>
                                 <para>
                                     This property specifies the format to use for each axes.
                                     It is a row vector with at most 3 columns containing strings
-                                    format (as specified for <link linkend="mprintf">mprintf</link>).
+                                    format as specified in the <link linkend="printf_conversion">printf_conversion</link> page.
                                     Each ticks position will be used to format the string used as label.
                                 </para>
                                 <para>
@@ -405,12 +431,19 @@
                                     in using scientific notation with two decimals.
                                 </para>
                                 <warning>
-                                   Labels are actually updated according to the newly set
-                                   <literal>.ticks_format(i)</literal> only if the
-                                   <literal>.auto_ticks(i)</literal> status of the axis #i is
-                                   <literal>"on"</literal>. Otherwise,
-                                   <literal>.ticks_format(i)</literal> is recorded without being
-                                   immediately used.
+                                    <para>
+                                        Labels are actually updated according to the newly set
+                                        <literal>.ticks_format(i)</literal> only if the
+                                        <literal>.auto_ticks(i)</literal> status of the axis #i is
+                                        <literal>"on"</literal>. Otherwise,
+                                        <literal>.ticks_format(i)</literal> is recorded without being
+                                        immediately used.
+                                    </para>
+                                </warning>
+                                <warning>
+                                    <para>
+                                        If provided value is an invalid C-format, then labels will be displayed using default format.
+                                    </para>
                                 </warning>
                             </listitem>
                         </varlistentry>
@@ -772,6 +805,22 @@
                                     <literal>gca().parent.position(3:4)</literal> [width, height]
                                     dimensions of the figure or of the Uicontrol frame
                                     embedding the axes.
+                                </para>
+                            </listitem>
+                        </varlistentry>
+                        <varlistentry>
+                            <term>color_map: </term>
+                            <listitem>
+                                <para>Property which defines the colormap used by this axes. The
+                                    colormap is a <literal>m</literal> by <literal>3</literal> matrix.
+                                    <literal>m</literal> is the number of colors. Color number i is given as
+                                    a 3-uple <literal>R</literal>, <literal>G</literal>, <literal>B</literal>
+                                    corresponding respectively to red, green and blue intensity
+                                    between 0 and 1.
+                                </para>
+                                <para>
+                                    When this property is not defined (value set to <literal>[]</literal>),
+                                    then the colormap of the parent figure is used.
                                 </para>
                             </listitem>
                         </varlistentry>
@@ -1343,6 +1392,12 @@ gcf().axes_size = [420 320];
                 <revnumber>2023.0.0</revnumber>
                 <revremark>
                     <literal>.auto_stretch</literal> property added.
+                </revremark>
+            </revision>
+            <revision>
+                <revnumber>2026.0.0</revnumber>
+                <revremark>
+                    <literal>.color_map</literal> property added.
                 </revremark>
             </revision>
         </revhistory>

@@ -23,6 +23,7 @@ mkl
 refblas
 fftw
 openBLAS
+jcef/
 
 # linux
 loader.sce

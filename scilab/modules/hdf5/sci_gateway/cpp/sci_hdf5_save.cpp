@@ -1,4 +1,4 @@
-/*
+﻿/*
 * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 * Copyright (C) 2015 - Scilab Enterprises - Antoine ELIAS
 *
@@ -66,6 +66,7 @@ static hid_t export_sparse(hid_t parent, const std::string& name, types::Sparse*
 static hid_t export_cell(hid_t parent, const std::string& name, types::Cell* data, hid_t xfer_plist_id);
 static hid_t export_macro(hid_t parent, const std::string& name, types::Macro* data, hid_t xfer_plist_id);
 static hid_t export_usertype(hid_t parent, const std::string& name, types::UserType* data, hid_t xfer_plist_id);
+static hid_t export_object(hid_t parent, const std::string& name, types::Object* data, hid_t xfer_plist_id);
 
 static hid_t export_boolean_sparse(hid_t parent, const std::string& name, types::SparseBool* data, hid_t xfer_plist_id);
 static hid_t export_handles(hid_t parent, const std::string& name, types::GraphicHandle* data, hid_t xfer_plist_id);
@@ -147,7 +148,9 @@ types::Function::ReturnValue sci_hdf5_save(types::typed_list &in, int _iRetCount
             types::InternalType* pIT = ctx->getAtLevel(symbol::Symbol(wvar), SCOPE_CONSOLE);
 
             //do not save protected variables nor macrofile
-            if (ctx->isprotected(symbol::Symbol(wvar)) || pIT->isMacroFile() || pIT->isFunction() || pIT->isLibrary())
+            if (ctx->isprotected(symbol::Symbol(wvar)) ||  pIT->isMacroFile() ||
+                pIT->isFunction() ||  pIT->isLibrary() ||
+                pIT->isClassdef() || pIT->isObject())
             {
                 continue;
             }
@@ -185,6 +188,22 @@ types::Function::ReturnValue sci_hdf5_save(types::typed_list &in, int _iRetCount
                 if (pIT == NULL)
                 {
                     Scierror(999, _("%s: Wrong value for input argument #%d: Defined variable expected.\n"), fname.data(), i + 1);
+                    return types::Function::Error;
+                }
+
+                if (pIT->isObject())
+                {
+                    types::Object* obj = pIT->getAs<types::Object>();
+                    if (obj->hasMethod(L"saveobj") == false)
+                    {
+                        Scierror(999, _("%s: Object variable must implement \"saveobj\" method to be saved.\n"), fname.data());
+                        return types::Function::Error;
+                    }
+                }
+
+                if (pIT->isClassdef())
+                {
+                    Scierror(999, _("%s: Wrong type for variable \"%ls\", Classdef and Object cannot be saved.\n"), fname.data(), wvar, i + 1);
                     return types::Function::Error;
                 }
 
@@ -243,7 +262,7 @@ types::Function::ReturnValue sci_hdf5_save(types::typed_list &in, int _iRetCount
     CustomXFER xfer;
 
     // export data
-    for (const auto var : vars)
+    for (const auto& var : vars)
     {
         if (isVarExist(iH5File, var.first.data()))
         {
@@ -402,6 +421,9 @@ hid_t export_data(hid_t parent, const std::string& name, types::InternalType* da
         case types::InternalType::ScilabUserType:
             dataset = export_usertype(parent, name, data->getAs<types::UserType>(), xfer_plist_id);
             break;
+        case types::InternalType::ScilabObject:
+            dataset = export_object(parent, name, data->getAs<types::Object>(), xfer_plist_id);
+            break;
         default:
         {
             break;
@@ -552,6 +574,12 @@ static hid_t export_struct(hid_t parent, const std::string& name, types::Struct*
             refname += "_" + std::to_string(j);
             //export data in refs group
             hid_t ref = export_data(refs, refname, val, xfer_plist_id);
+            if (ref < 0)
+            {
+                delete fields;
+                FREE(cfield);
+                return -1;
+            }
             //create reference of data
             ret = addItemStruct6(refs, vrefs.data(), j, refname.data());
             if (ret)
@@ -671,7 +699,6 @@ static hid_t export_poly(hid_t parent, const std::string& name, types::Polynom* 
 static hid_t export_sparse(hid_t parent, const std::string& name, types::Sparse* data, hid_t xfer_plist_id)
 {
     int nnz = static_cast<int>(data->nonZeros());
-    int row = data->getRows();
     //create a group with sparse name
     hid_t dset = openList6(parent, name.data(), g_SCILAB_CLASS_SPARSE);
     //store sparse dimensions
@@ -752,7 +779,6 @@ static hid_t export_sparse(hid_t parent, const std::string& name, types::Sparse*
 static hid_t export_boolean_sparse(hid_t parent, const std::string& name, types::SparseBool* data, hid_t xfer_plist_id)
 {
     int nnz = static_cast<int>(data->nbTrue());
-    int row = data->getRows();
     //create a group with sparse name
     hid_t dset = openList6(parent, name.data(), g_SCILAB_CLASS_BSPARSE);
     //store sparse dimensions
@@ -824,6 +850,10 @@ static hid_t export_cell(hid_t parent, const std::string& name, types::Cell* dat
     {
         std::string refname(std::to_string(i));
         hid_t ref = export_data(refs, refname, it[i], xfer_plist_id);
+        if (ref < 0)
+        {
+            return -1;
+        }
     }
 
 
@@ -842,6 +872,19 @@ static hid_t export_cell(hid_t parent, const std::string& name, types::Cell* dat
 
 static hid_t export_handles(hid_t parent, const std::string& name, types::GraphicHandle* data, hid_t xfer_plist_id)
 {
+    {
+        // check handle valid
+        int size = data->getSize();
+        long long* ll = data->get();
+        std::vector<hobj_ref_t> vrefs(size);
+        for (int i = 0; i < size; ++i)
+        {
+            if (getObjectFromHandle(static_cast<long>(ll[i])) == 0)
+            {
+                return -1;
+            }
+        }
+    }
 
     //create a group with cell name
     hid_t dset = openList6(parent, name.data(), g_SCILAB_CLASS_HANDLE);
@@ -926,7 +969,7 @@ static hid_t export_macro(hid_t parent, const std::string& name, types::Macro* d
             std::string refname(cfield);
             FREE(cfield);
             // export data in refs group
-            hid_t ref = export_data(refs, refname, val, xfer_plist_id);
+            export_data(refs, refname, val, xfer_plist_id);
         }
 
         if (closeList6(refs) == -1)
@@ -1036,5 +1079,31 @@ static hid_t export_usertype(hid_t parent, const std::string& name, types::UserT
     delete str;
     it->DecreaseRef();
 
+    return ret;
+}
+
+static hid_t export_object(hid_t parent, const std::string& name, types::Object* data, hid_t xfer_plist_id)
+{
+    types::InternalType* it = data->serialize();
+    if (it == nullptr)
+    {
+        return -1; //unable to save
+    }
+
+    // create a struct around "object" to be able to restore it.
+    types::Struct* str = new types::Struct(1, 1);
+    types::SingleStruct* ss = str->get()[0];
+
+    // add fields
+    ss->addField(L"type");
+    ss->addField(L"data");
+
+    // assign values to new fields
+    ss->set(L"type", new types::String(data->getShortTypeStr().data()));
+    ss->set(L"data", it);
+
+    hid_t ret = export_struct(parent, name, str, g_SCILAB_CLASS_OBJECT, xfer_plist_id);
+
+    delete str;
     return ret;
 }

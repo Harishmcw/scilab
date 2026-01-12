@@ -1,4 +1,4 @@
-/*
+﻿/*
 * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 * Copyright (C) 2006 - INRIA - Allan CORNET
 *
@@ -84,7 +84,6 @@ types::Function::ReturnValue sci_genlib(types::typed_list &in, int _iRetCount, t
 
     int iNbFile = 0;
     wchar_t *pstParsePath = NULL;
-    int iParsePathLen = 0;
     wchar_t* pstLibName = NULL;
     bool bVerbose = false;
     bool bForce = false;
@@ -297,7 +296,7 @@ types::Function::ReturnValue sci_genlib(types::typed_list &in, int _iRetCount, t
                     wstrErr += errmsg;
 
                     char* str = wide_string_to_UTF8(wstrErr.c_str());
-                    Scierror(999, str);
+                    Scierror(999, "%s", str);
                     FREE(str);
 
                     FREE(pstParsePath);
@@ -352,11 +351,7 @@ types::Function::ReturnValue sci_genlib(types::typed_list &in, int _iRetCount, t
 
         symbol::Context* ctx = symbol::Context::getInstance();
         symbol::Symbol sym = symbol::Symbol(pstLibName);
-        if (ctx->isprotected(sym) == false)
-        {
-            ctx->put(symbol::Symbol(pstLibName), pLib);
-        }
-        else
+        if (ctx->isprotected(sym))
         {
             Scierror(999, _("Redefining permanent variable.\n"));
 

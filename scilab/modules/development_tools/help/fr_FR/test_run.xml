@@ -267,12 +267,13 @@
             <listitem>
                 <para>
                     &lt;-- TEST WITH GRAPHIC --&gt;
-                    Ce test est taggé comme nécessitant les fonctionnalités graphiques de Scilab. Ils sont automatiquement exécutés avec l'option de lancement "-nw" (mode par défaut).
+                    Ce test est taggé comme nécessitant les fonctionnalités graphiques de Scilab. Ils sont automatiquement exécutés avec l'option de lancement <literal>-nw</literal> (mode par défaut).
                 </para>
             </listitem>
             <listitem>
                 <para>
                     &lt;-- NO TRY CATCH --&gt;
+                    Le test n'utilisera pas de bloc try / catch.
                 </para>
             </listitem>
             <listitem>
@@ -290,19 +291,25 @@
             <listitem>
                 <para>
                     &lt;-- ENGLISH IMPOSED --&gt;
-                    Le test est lancé avec l'option <literal>-l en_US</literal>
+                    Le test est lancé avec l'option <literal>-l en_US</literal>.
                 </para>
             </listitem>
             <listitem>
                 <para>
                     &lt;-- FRENCH IMPOSED --&gt;
-                    Le test est lancé avec l'option <literal>-l fr_FR</literal>
+                    Le test est lancé avec l'option <literal>-l fr_FR</literal>.
                 </para>
             </listitem>
             <listitem>
                 <para>
                     &lt;-- CLI SHELL MODE --&gt;
                     Le test est exécuté avec l'option de lancement <literal>-nwni</literal>.
+                </para>
+            </listitem>
+            <listitem>
+                <para>
+                    &lt;-- SHARED SCIHOME --&gt;
+                    Lorsque le répertoire <link linkend="SCIHOME">SCIHOME</link> est partagé par le Scilab appelant.
                 </para>
             </listitem>
             <listitem>

@@ -31,8 +31,6 @@ int sci_chdir(char *fname, void* pvApiCtx)
     int *piAddressVarOne = NULL;
     wchar_t *pStVarOne = NULL;
     int iType1	= 0;
-    int lenStVarOne = 0;
-    int m1 = 0, n1 = 0;
 
     wchar_t *expandedPath = NULL;
 
@@ -147,7 +145,7 @@ int sci_chdir(char *fname, void* pvApiCtx)
             wchar_t *currentDir = scigetcwdW(&ierr);
             if ( (ierr == 0) && currentDir)
             {
-                sciErr = createMatrixOfWideString(pvApiCtx, Rhs + 1, 1, 1, (wchar_t const * const*) &currentDir);
+                sciErr = createMatrixOfWideString(pvApiCtx, Rhs + 1, 1, 1, &currentDir);
             }
             else
             {

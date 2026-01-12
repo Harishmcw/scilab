@@ -42,54 +42,20 @@
                 <term>modules</term>
                 <listitem>
                     <para>
-                        mx1, mx2 Matrix of strings:
+                        m x 1, m x 2 matrix of strings
                     </para>
                     <informaltable border="1">
-                        <!-- Technical name -->
                         <tr>
-                            <td>
-                                <emphasis>1st Col.</emphasis>
-                            </td>
-                            <td>
-                                <emphasis role="strong">Technical name</emphasis>
-                            </td>
-                            <td>
-                                Mandatory
-                            </td>
-                            <td>
-                            </td>
+                            <th>1st Col. (Mandatory)</th>
+                            <th>2nd Col. (Optional)</th>
+                            <th>3rd Col. (Optional)</th>
                         </tr>
-                        <!-- Version -->
                         <tr>
-                            <td>
-                                <emphasis>2nd Col.</emphasis>
-                            </td>
-                            <td>
-                                <emphasis role="strong">Version</emphasis>
-                            </td>
-                            <td>
-                                Optional
-                            </td>
-                            <td>
-                                If this field is empty or is not present,
-                                module's version is ignored.
-                            </td>
-                        </tr>
-                        <!-- Section -->
-                        <tr>
-                            <td>
-                                <emphasis>3rd Col.</emphasis>
-                            </td>
-                            <td>
-                                <emphasis role="strong">Section</emphasis>
-                            </td>
-                            <td>
-                                Optional
-                            </td>
-                            <td>
-                                If this field is empty or is not present,
-                                module's section is ignored.
-                            </td>
+                            <td>Technical name</td>
+                            <td>Version: if this field is empty or is not present,
+                                module's version is ignored.</td>
+                            <td>Section: if this field is empty or is not present,
+                                module's section is ignored.</td>
                         </tr>
                     </informaltable>
                 </listitem>
@@ -133,6 +99,7 @@
                 <term>res</term>
                 <listitem>
                     <para>
+                        a boolean: %T if the modules are installed, %f otherwise.
                     </para>
                 </listitem>
             </varlistentry>
@@ -144,7 +111,8 @@
     <refsection>
         <title>Description</title>
         <para>
-
+            <literal>atomsIsInstalled</literal> returns %t if <literal>module</literal> 
+            is installed, %f otherwise.
         </para>
     </refsection>
     <!-- ===================================================================== -->
@@ -153,29 +121,40 @@
     <refsection>
         <title>Examples</title>
         <programlisting role="example"><![CDATA[
+// Display some additional information
 atomsSetConfig("Verbose","True");
-atomsRepositoryAdd("https://scene1.test.atoms.scilab.org");
+
+// Load the test repository
+exec("SCI/modules/atoms/tests/unit_tests/atomsTestUtils.sce", -1);
+repository = atomsCreateTestRepository("scene10");
 
 // Install the needed module for the purpose of the example
-atomsInstall("toolbox_5","user");
+atomsInstall("toolbox_5V6","user");
 
 // simplest way
-atomsIsInstalled("toolbox_5");
+atomsIsInstalled("toolbox_5V6");
 
 // Check several modules ...
-atomsIsInstalled(["toolbox_5" "toolbox_4"])
+atomsIsInstalled(["toolbox_5V6" "toolbox_4V6"])
 
 // ... with a specific version
-atomsIsInstalled(["toolbox_5" "1.0" ; "toolbox_4" "1.0" ; "toolbox_5" "1.1"])
+atomsIsInstalled(["toolbox_5V6" "1.0" ; "toolbox_4V6" "1.0" ; "toolbox_V65" "1.1"])
 
 // ... installed in a specific section
-atomsIsInstalled(["toolbox_5" "1.0" ; "toolbox_4" "1.0" ; "toolbox_5" "1.1"],"user")
-atomsIsInstalled(["toolbox_5" "1.0" ; "toolbox_4" "1.0" ; "toolbox_5" "1.1"],"allusers")
+atomsIsInstalled(["toolbox_5V6" "1.0" ; "toolbox_4V6" "1.0" ; "toolbox_5V6" "1.1"],"user")
+atomsIsInstalled(["toolbox_5V6" "1.0" ; "toolbox_4V6" "1.0" ; "toolbox_5V6" "1.1"],"allusers")
 
-// Some cleaning ...
-atomsRepositoryDel("https://scene2.test.atoms.scilab.org");
-atomsRemove("toolbox_2");
-]]></programlisting>
+
+// Cleaning
+atomsRemove(["toolbox_1V6"; ..
+             "toolbox_2V6"; ..
+             "toolbox_4V6"; ..
+             "toolbox_5V6"]);
+atomsRepositoryDel(repository);
+atomsSystemUpdate();
+
+// Please restart Scilab to remove installed module
+        ]]></programlisting>
     </refsection>
     <!-- ===================================================================== -->
     <!-- See also -->

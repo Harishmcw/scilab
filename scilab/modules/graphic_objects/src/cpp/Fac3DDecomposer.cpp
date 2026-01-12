@@ -111,7 +111,6 @@ void Fac3DDecomposer::fillTextureCoordinates(int id, float* buffer, int bufferLe
     int parentFigure = 0;
     int* pparentFigure = &parentFigure;
     int parent = 0;
-    int* pparent = &parent;
     int* colorRange = NULL;
 
     double* cData = NULL;
@@ -130,7 +129,6 @@ void Fac3DDecomposer::fillTextureCoordinates(int id, float* buffer, int bufferLe
 
     int colorsNumber = 0.;
     int colormapSize = 0;
-    int* piColormapSize = &colormapSize;
 
     int colorFlag = 0;
     int* piColorFlag = &colorFlag;
@@ -172,9 +170,8 @@ void Fac3DDecomposer::fillTextureCoordinates(int id, float* buffer, int bufferLe
         return;
     }
 
-    getGraphicObjectProperty(parentFigure, __GO_COLORMAP__, jni_double_vector, (void**) &colormap);
-    getGraphicObjectProperty(id, __GO_COLOR_RANGE__, jni_int_vector, (void**) &colorRange);
-    getGraphicObjectProperty(parentFigure, __GO_COLORMAP_SIZE__, jni_int, (void**) &piColormapSize);
+    colormapSize = ColorComputer::getClosestColormap(id, &colormap);
+    getGraphicObjectProperty(id, __GO_COLOR_RANGE__, jni_int_vector, (void**)&colorRange);   
 
     if (colorRange[0] != 0 || colorRange[1] != 0)
     {
@@ -371,7 +368,7 @@ void Fac3DDecomposer::fillDataColorsTextureCoordinates(float* buffer, int buffer
             }
 
             /* The offset corresponding to the black and white colors must added to the index and the colormap size. */
-            buffer[bufferOffset++] = (float) ((index + colorTextureOffset + 2.0) / (double) (colormapSize + 2));
+            buffer[bufferOffset++] = (float) ((index + colorTextureOffset + 1.0) / (double) (colormapSize + 2));
             buffer[bufferOffset++] = 0;
             buffer[bufferOffset++] = 0;
             buffer[bufferOffset++] = 1.0;

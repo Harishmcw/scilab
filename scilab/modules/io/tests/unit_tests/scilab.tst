@@ -1,6 +1,6 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2024 - 3DS - Vincent COUVERT
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Vincent COUVERT
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -21,13 +21,17 @@ assert_checkerror("[a, b, c] = scilab(code=""1+1"", background=%T)", sprintf(_("
 [status, stdout, stderr] = scilab(code="1+1");
 assert_checkequal(status, 0);
 stdout(find(stdout == "")) = [];
-assert_checkequal(stdout, [" ans = ";"   2."]);
-assert_checkequal(stderr, "");
+assert_checkequal(stdout(($-1):$), [" ans = ";"   2."]);
+stderr(find(stderr == "")) = [];
+assert_checkequal(stderr, []);
 
 // Test file execution
 tmp = tempname();
 mputl("1+1", tmp);
 [status, stdout, stderr] = scilab(file=tmp);
 assert_checkequal(status, 0);
+stdout(find(stdout == "")) = [];
+stdout(grep(stdout, "vm3dgl: ")) = []; // Ignore some warnings (when run in VMware environment)
 assert_checkequal(stdout, []);
-assert_checkequal(stderr, "");
+stderr(find(stderr == "")) = [];
+assert_checkequal(stderr, []);

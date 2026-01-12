@@ -678,7 +678,7 @@ if test $IS_SCILAB_BINARY -eq 1; then
 
     case $OS in
         *darwin* | *Darwin*)
-            DYLD_FALLBACK_LIBRARY_PATH=$SCIBINARYBASE/lib/thirdparty
+            DYLD_FALLBACK_LIBRARY_PATH=$SCIBINARYBASE/lib/thirdparty:$SCIBINARYBASE/lib/thirdparty/jcef
             export DYLD_FALLBACK_LIBRARY_PATH
             ;;
     esac
@@ -758,21 +758,12 @@ dialog_try_or_exit()
 
 fail_macosx_version()
 {
-    dialog_try_or_exit "This version of Scilab may fail on this system ($macosxVersion): Scilab is currently supported from macOS 10.13 (High Sierra) to macOS 15 (Sequoia)."
+    dialog_try_or_exit "This version of Scilab may fail on this system ($macosxVersion): Scilab is currently supported from macOS 11 (Big Sur) to macOS 26 (Tahoe)."
 }
 check_macosx_version()
 {
     case $macosxMajorVersion in
-        10)
-            case $macosxMinorVersion in
-                13|14|15)
-                   ;;
-                *)
-                    fail_macosx_version
-                    ;;
-            esac
-            ;;
-        11|12|13|14|15)
+        11|12|13|14|15|26)
             ;;
         *)
             fail_macosx_version
@@ -783,7 +774,7 @@ check_macosx_version()
 # . is used by the dynamic link. The build lib are copied into the PWD
 SCILIB=$SCI/bin:$SCI/lib/scilab/:$SCI/lib64/scilab/:.
 if test -d "$SCI/lib/thirdparty"; then
-    SCILIB=$SCI/lib/thirdparty:$SCILIB;
+    SCILIB=$SCI/lib/thirdparty:$SCI/lib/thirdparty/jcef:$SCILIB;
 fi
 LD_LIBRARY_PATH=$SCILIB${LD_LIBRARY_PATH+:$LD_LIBRARY_PATH}
 if test -d "$SCI/lib/thirdparty/redist"; then
@@ -943,7 +934,7 @@ do_scilex()
                     "$SCILABBIN" "$@"
                 fi
             else
-                "$SCILABBIN" "$@"
+                exec "$SCILABBIN" "$@"
             fi
             exit $?
         fi

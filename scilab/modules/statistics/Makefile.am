@@ -9,9 +9,12 @@ STATISTICS_C_SOURCES = \
 	src/c/ipmpar1.c \
 	src/c/sci_string_matrix.c
 
+STATISTICS_CPP_SOURCES = \
+    src/cpp/pairwise_distances.cpp
+
 STATISTICS_FORTRAN_SOURCES = \
-	src/dcdflib/psi.f \
-	src/dcdflib/alngam.f \
+    src/dcdflib/psi.f \
+    src/dcdflib/alngam.f \
     src/dcdflib/erfc1.f \
     src/dcdflib/cdff.f \
     src/dcdflib/spmpar.f \
@@ -22,6 +25,7 @@ STATISTICS_FORTRAN_SOURCES = \
     src/dcdflib/apser.f \
     src/dcdflib/gamln1.f \
     src/dcdflib/cdft.f \
+    src/dcdflib/cdftnc.f \
     src/dcdflib/gaminv.f \
     src/dcdflib/cumnbn.f \
     src/dcdflib/cdffnc.f \
@@ -47,6 +51,7 @@ STATISTICS_FORTRAN_SOURCES = \
     src/dcdflib/betaln.f \
     src/dcdflib/stvaln.f \
     src/dcdflib/cumt.f \
+    src/dcdflib/cumtnc.f \
     src/dcdflib/esum.f \
     src/dcdflib/bpser.f \
     src/dcdflib/cdfnor.f \
@@ -76,6 +81,7 @@ STATISTICS_FORTRAN_SOURCES = \
 GATEWAY_C_SOURCES = \
 	sci_gateway/c/sci_cdfchi.c \
 	sci_gateway/c/sci_cdft.c \
+	sci_gateway/c/sci_cdftnc.c \
 	sci_gateway/c/sci_cdfgam.c \
 	sci_gateway/c/sci_cdff.c \
 	sci_gateway/c/sci_cdffnc.c \
@@ -85,16 +91,20 @@ GATEWAY_C_SOURCES = \
 	sci_gateway/c/sci_cdfbet.c \
 	sci_gateway/c/sci_cdfnbn.c \
 	sci_gateway/c/sci_cdfnor.c
-	
+
 GATEWAY_CPP_SOURCES = \
+	sci_gateway/cpp/sci_percent_meanshift.cpp \
 	sci_gateway/cpp/sci_percent_cov.cpp \
 	sci_gateway/cpp/sci_nansum.cpp \
 	sci_gateway/cpp/sci_mean.cpp \
-	sci_gateway/cpp/sci_nanmean.cpp
+	sci_gateway/cpp/sci_nanmean.cpp \
+    sci_gateway/cpp/sci_pdist.cpp \
+    sci_gateway/cpp/sci_pdist2.cpp
 
 libscistatistics_la_CPPFLAGS = \
     -I$(srcdir)/includes/ \
     -I$(srcdir)/src/c/ \
+    -I$(srcdir)/src/cpp/ \
     -I$(top_srcdir)/modules/ast/includes/ast/ \
     -I$(top_srcdir)/modules/ast/includes/exps/ \
     -I$(top_srcdir)/modules/ast/includes/operations/ \
@@ -114,9 +124,7 @@ libscistatistics_la_CPPFLAGS = \
 pkglib_LTLIBRARIES = libscistatistics.la
 noinst_LTLIBRARIES = libscistatistics-algo.la
 
-
-
-libscistatistics_algo_la_SOURCES = $(STATISTICS_C_SOURCES) $(STATISTICS_FORTRAN_SOURCES)
+libscistatistics_algo_la_SOURCES = $(STATISTICS_C_SOURCES) $(STATISTICS_CPP_SOURCES) $(STATISTICS_FORTRAN_SOURCES)
 libscistatistics_la_SOURCES = $(GATEWAY_C_SOURCES) $(GATEWAY_CPP_SOURCES)
 libscistatistics_algo_la_CPPFLAGS = $(libscistatistics_la_CPPFLAGS)
 

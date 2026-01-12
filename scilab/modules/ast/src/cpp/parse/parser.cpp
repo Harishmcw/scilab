@@ -231,6 +231,9 @@ char *ParserSingleInstance::getCodeLine(int line, char **codeLine)
 {
     int i = 0;
 
+    // Store position of yyin to avoid side effects
+    // in FLEX
+    long lPos = ftell(yyin);
     rewind(yyin);
     /*
     ** WARNING : *codeLine will be allocated by getline
@@ -238,8 +241,13 @@ char *ParserSingleInstance::getCodeLine(int line, char **codeLine)
     */
     for (i = 1 ; i <= line ; ++i)
     {
-        fgets(*codeLine, 4096, yyin);
+        if(fgets(*codeLine, 4096, yyin) == NULL)
+        {
+            break;
+        }
     }
+
+    fseek(yyin, lPos, SEEK_SET);
     return *codeLine;
 }
 

@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -31,29 +31,29 @@ function out = retime(varargin)
                 break;
             end
 
-            select varargin(i)
-            case "SampleRate"
+            select convstr(varargin(i), "l")
+            case "samplerate"
                 sampleRate = varargin(i + 1);
                 if type(sampleRate) <> 1 || ~isscalar(sampleRate) then
                     error(msprintf(_("%s: Wrong type for input argument #%d: A real scalar expected.\n"), fname, i + 1));
                 end
                 step = duration(0, 0, 1 / sampleRate);
                 //timeStep = step;
-            case "TimeStep"
+            case "timestep"
                 timeStep = varargin(i + 1);
                 if (~isduration(timeStep) && ~iscalendarDuration(timeStep)) || or(size(timeStep) <> [1 1]) then
                     error(msprintf(_("%s: Wrong type for input argument #%d: A duration or calendarDuration expected.\n"), fname, i + 1));
                 end
                 step = timeStep;
                 sampleRate = %nan;//seconds(1) / timeStep;
-            case "Constant"
+            case "constant"
                 constant = varargin(i + 1);
                 if type(constant) <> 1 || ~isscalar(constant) then
                     error(msprintf(_("%s: Wrong type for input argument #%d: A real scalar expected.\n"), fname, i + 1));
                 end
             // case "EndValues"
             //     endValues = varargin(i + 1);
-            case "IncludedEdge"
+            case "includededge"
                 includedEdge = varargin(i + 1);
                 if type(includedEdge) <> 10 || and(includedEdge <> ["left", "right"]) then
                     error(msprintf(_("%s: Wrong type for input argument #%d: %s or %s expected.\n"), fname, i + 1, """left""", """right"""));

@@ -2,7 +2,7 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 // Copyright (C) 2021 - UTC - Stéphane MOTTELET
 //
-// This file is hereby licensed under the terms of the GNU GPL v3.0,
+// This file is hereby licensed under the terms of the GNU GPL v2.0,
 // For more information, see the COPYING file which you should have received
 //
 //--------------------------------------------------------------------------
@@ -82,6 +82,12 @@ types::Function::ReturnValue sci_sundialsode(types::typed_list &in, types::optio
             delete manager;
             throw ast::InternalError(errorMsg);            
         }
+    }
+    else if (in.size() != manager->getMaxNargin())
+    {
+        sprintf(errorMsg, _("%s: Wrong number of input argument(s): %d expected.\n"), manager->getSolverName().c_str(), manager->getMaxNargin());        
+        delete manager;
+        throw ast::InternalError(errorMsg);
     }
 
     try

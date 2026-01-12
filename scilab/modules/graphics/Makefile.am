@@ -34,12 +34,12 @@ MACROSDIRSEXT = macros/datatips \
 GRAPHICS_C_SOURCES = \
     src/c/GetCommandArg.c \
     src/c/loadTextRenderingAPI.c \
+    src/c/getHandleProperty/GetHashTable.c \
     src/c/getHandleProperty/get_figure_position_property.c \
     src/c/getHandleProperty/get_figure_size_property.c \
     src/c/getHandleProperty/get_visible_property.c \
     src/c/getHandleProperty/get_old_style_property.c \
     src/c/getHandleProperty/get_figures_id_property.c \
-    src/c/getHandleProperty/get_figure_style_property.c \
     src/c/getHandleProperty/get_pixel_drawing_mode_property.c \
     src/c/getHandleProperty/get_line_mode_property.c \
     src/c/getHandleProperty/get_axes_size_property.c \
@@ -115,6 +115,7 @@ GRAPHICS_C_SOURCES = \
     src/c/getHandleProperty/get_auto_position_property.c \
     src/c/getHandleProperty/get_closed_property.c \
     src/c/getHandleProperty/get_text_property.c \
+    src/c/getHandleProperty/get_interpreter_property.c \
     src/c/getHandleProperty/get_margins_property.c \
     src/c/getHandleProperty/get_view_property.c \
     src/c/getHandleProperty/get_data_bounds_property.c \
@@ -146,6 +147,7 @@ GRAPHICS_C_SOURCES = \
     src/c/getHandleProperty/get_labels_font_color_property.c \
     src/c/getHandleProperty/get_surface_color_property.c \
     src/c/getHandleProperty/get_tics_label_property.c \
+    src/c/getHandleProperty/get_tics_interpreters_property.c \
     src/c/getHandleProperty/get_labels_font_style_property.c \
     src/c/getHandleProperty/get_axes_visible_property.c \
     src/c/getHandleProperty/get_cube_scaling_property.c \
@@ -161,7 +163,6 @@ GRAPHICS_C_SOURCES = \
     src/c/getHandleProperty/get_x_ticks_property.c \
     src/c/getHandleProperty/get_ticks_format_property.c \
     src/c/getHandleProperty/get_ticks_st_property.c \
-    src/c/getHandleProperty/setGetHashTable.c \
     src/c/getHandleProperty/get_segs_color_property.c \
     src/c/getHandleProperty/get_screen_position_property.c \
     src/c/getHandleProperty/get_event_handler_property.c \
@@ -182,8 +183,8 @@ GRAPHICS_C_SOURCES = \
     src/c/getHandleProperty/get_infobar_property.c \
     src/c/getHandleProperty/get_dockable_property.c \
     src/c/getHandleProperty/get_rect_property.c \
-    src/c/getHandleProperty/GetHashTable.c \
     src/c/graphicModuleLoad.c \
+    src/c/getHandleProperty/SetHashTable.c \
     src/c/getHandleProperty/set_old_style_property.c \
     src/c/getHandleProperty/set_figure_name_property.c \
     src/c/getHandleProperty/getPropertyAssignedValue.c \
@@ -203,7 +204,6 @@ GRAPHICS_C_SOURCES = \
     src/c/getHandleProperty/set_current_axes_property.c \
     src/c/getHandleProperty/set_current_entity_property.c \
     src/c/getHandleProperty/set_figure_id_property.c \
-    src/c/getHandleProperty/set_figure_style_property.c \
     src/c/getHandleProperty/set_mark_size_property.c \
     src/c/getHandleProperty/set_mark_offset_property.c \
     src/c/getHandleProperty/set_mark_stride_property.c \
@@ -213,6 +213,7 @@ GRAPHICS_C_SOURCES = \
     src/c/getHandleProperty/set_auto_dimensionning_property.c \
     src/c/getHandleProperty/set_text_box_property.c \
     src/c/getHandleProperty/set_text_property.c \
+    src/c/getHandleProperty/set_interpreter_property.c \
     src/c/getHandleProperty/set_mark_mode_property.c \
     src/c/getHandleProperty/set_clip_box_property.c \
     src/c/getHandleProperty/set_z_shift_property.c \
@@ -265,7 +266,6 @@ GRAPHICS_C_SOURCES = \
     src/c/getHandleProperty/set_z_ticks_property.c \
     src/c/getHandleProperty/set_axes_bounds_property.c \
     src/c/getHandleProperty/set_tics_style_property.c \
-    src/c/getHandleProperty/SetHashTable.c \
     src/c/getHandleProperty/set_handle_visible_property.c \
     src/c/getHandleProperty/set_labels_font_color_property.c \
     src/c/getHandleProperty/set_parent_property.c \
@@ -292,6 +292,7 @@ GRAPHICS_C_SOURCES = \
     src/c/getHandleProperty/set_color_mode_property.c \
     src/c/getHandleProperty/set_data_bounds_property.c \
     src/c/getHandleProperty/set_tics_labels_property.c \
+    src/c/getHandleProperty/set_tics_interpreters_property.c \
     src/c/getHandleProperty/set_data_mapping_property.c \
     src/c/getHandleProperty/set_rotation_angles_property.c \
     src/c/getHandleProperty/set_callback_type_property.c \
@@ -385,7 +386,6 @@ GRAPHICS_C_SOURCES = \
     src/c/StringBox.c \
     src/c/axesScale.c \
     src/c/TerminateGraphics.c \
-    src/c/periEmpty.c \
     src/c/scitokenize.c \
     src/c/get_ticks_utils.c \
     src/c/getHandleProperty/get_ambient_color_property.c \
@@ -409,7 +409,9 @@ GRAPHICS_C_SOURCES = \
     src/c/DllmainGraphics.c
 
 GRAPHICS_CXX_SOURCES = \
+    src/cpp/addColors.cpp \
     src/cpp/get_tag_property.cpp \
+    src/cpp/setGetHashTable.cpp \
     src/cpp/set_data_property.cpp \
     src/cpp/ContourOnMesh.cpp
 
@@ -462,7 +464,7 @@ GATEWAY_C_SOURCES = \
     sci_gateway/c/sci_rubberbox.c \
     sci_gateway/c/sci_rotate_axes.c \
     sci_gateway/c/sci_is_handle_valid.c \
-    sci_gateway/c/sci_Legend.c \
+    sci_gateway/c/sci_percent_legend.c \
     sci_gateway/c/sci_light.c \
     sci_gateway/c/sci_color.c \
     sci_gateway/c/sci_name2rgb.c \
@@ -504,6 +506,7 @@ libscigraphics_la_CPPFLAGS = \
     -I$(top_srcdir)/modules/threads/includes/ \
     -I$(top_srcdir)/modules/console/includes/ \
     -I$(top_srcdir)/modules/dynamic_link/includes \
+    -I$(top_srcdir)/modules/webtools/includes \
     $(TCL_INC_PATH) \
     $(TK_INC_PATH) \
     $(AM_CPPFLAGS)
@@ -577,7 +580,6 @@ libscigraphics_disable_la_CPPFLAGS = \
     -I$(top_srcdir)/modules/ast/includes/symbol/ \
     -I$(top_srcdir)/modules/ast/includes/system_env/ \
     -I$(top_srcdir)/modules/ast/includes/types/ \
-    -I$(top_srcdir)/libs/hashtable/ \
     -I$(top_srcdir)/modules/api_scilab/includes/ \
     -I$(top_srcdir)/modules/localization/includes/ \
     -I$(top_srcdir)/modules/output_stream/includes/ \

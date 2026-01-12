@@ -49,6 +49,10 @@ void TreeVisitor::visit(const SeqExp  &e)
         {
             continue;
         }
+        if (it->isClassDec())
+        {
+            continue;
+        }
 
         if (it->isAssignExp() ||
                 it->isCommentExp() ||
@@ -633,7 +637,6 @@ void TreeVisitor::visit(const CallExp &e)
         symbol::Context* ctx = symbol::Context::getInstance();
         symbol::Variable* vvar = ((SimpleVar&)var).getStack();
         types::InternalType* pIT = ctx->get(vvar);
-        const std::wstring& name = var.getSymbol().getName();
 
         // Function call
         if (pIT && pIT->isCallable())
@@ -1022,36 +1025,52 @@ void TreeVisitor::visit(const FunctionDec  &e)
 
     //header
     types::String* varstr = new types::String(1, 3);
-    varstr->set(0, L"inline");
-    varstr->set(1, L"prototype");
-    varstr->set(2, L"definition");
-    function->append(varstr);
-    size_t returnSize = e.getReturns().getOriginal()->getAs<ArrayListVar>()->getVars().size();
-    // First ask if there are some return values.
-    if (returnSize > 1)
+    if(e.isLambda())
     {
-        wostr << SCI_OPEN_RETURNS;
+        varstr->set(0, L"lambda");
+        varstr->set(1, L"prototype");
+        varstr->set(2, L"definition");
+        function->append(varstr);
+
+        wostr << SCI_LAMBDA << SCI_OPEN_LAMBDA;
+        e.getArgs().getOriginal()->accept(pv);
+        wostr << SCI_CLOSE_LAMBDA << SCI_LAMBDA_ARROW;
+    }
+    else
+    {
+        varstr->set(0, L"inline");
+        varstr->set(1, L"prototype");
+        varstr->set(2, L"definition");
+        function->append(varstr);
+
+        size_t returnSize = e.getReturns().getOriginal()->getAs<ArrayListVar>()->getVars().size();
+        // First ask if there are some return values.
+        if (returnSize > 1)
+        {
+            wostr << SCI_OPEN_RETURNS;
+        }
+
+        e.getReturns().getOriginal()->accept(pv);
+
+        if (returnSize > 1)
+        {
+            wostr << SCI_CLOSE_RETURNS;
+        }
+
+        if (returnSize > 0)
+        {
+            wostr << L" " << SCI_ASSIGN << L" ";
+        }
+
+        // Then get the function name
+        wostr << e.getSymbol().getName();
+
+        // Then get function args
+        wostr << SCI_OPEN_ARGS;
+        e.getArgs().getOriginal()->accept(pv);
+        wostr << SCI_CLOSE_ARGS << std::endl;
     }
 
-    e.getReturns().getOriginal()->accept(pv);
-
-    if (returnSize > 1)
-    {
-        wostr << SCI_CLOSE_RETURNS;
-    }
-
-    if (returnSize > 0)
-    {
-        wostr << L" " << SCI_ASSIGN << L" ";
-    }
-
-    // Then get the function name
-    wostr << e.getSymbol().getName();
-
-    // Then get function args
-    wostr << SCI_OPEN_ARGS;
-    e.getArgs().getOriginal()->accept(pv);
-    wostr << SCI_CLOSE_ARGS << std::endl;
     wchar_t* pwstFun = os_wcsdup(wostr.str().data());
     function->append(new types::String(os_wcstok(pwstFun, L"\n", &pwstState)));
     FREE(pwstFun);
@@ -1158,12 +1177,12 @@ types::List* TreeVisitor::matrixOrCellExp(const exps_t& lines, TreeVisitor& me, 
     types::List* sub = createOperation();
     types::List* ope = new types::List();
     ast::exps_t::const_iterator	i, j;
-    
+
     int idx = 0;
     for (i = lines.begin() ; i != lines.end() ; )
     {
         (*i)->accept(me);
-        
+
         if (idx >= 2)
         {
             sub->append(ope);
@@ -1196,7 +1215,7 @@ types::List* TreeVisitor::matrixOrCellExp(const exps_t& lines, TreeVisitor& me, 
         {
             ope->append(me.getEOL());
         }
-        ++idx;
+	++idx;
     }
 
     sub->append(ope);

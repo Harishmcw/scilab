@@ -44,11 +44,21 @@ endif
 scilab_bin_LDFLAGS      = $(AM_LDFLAGS) $(OPENMPI_LIBS)
 scilab_cli_bin_LDFLAGS  = $(AM_LDFLAGS) $(OPENMPI_LIBS)
 
+# with devtools, we want to ensure that all symbols are resolved at link time
+if WITH_DEVTOOLS
+scilab_bin_LDFLAGS      += -Wl,--no-undefined -Wl,--no-allow-shlib-undefined
+scilab_cli_bin_LDFLAGS  += -Wl,--no-undefined -Wl,--no-allow-shlib-undefined
+endif
+
 #
 # using the static system libs might produce linkage issue (eg.
 # std::nothrow for instance) but it seems to be the only acceptable
 # solution for now.
 #
+if WITH_DEVTOOLS
+scilab_bin_LDFLAGS += usr/lib/libscigfortran.so.5 usr/lib/libsciquadmath.so.0 usr/lib/libscigcc_s.so.1
+scilab_cli_bin_LDFLAGS += usr/lib/libscigfortran.so.5 usr/lib/libsciquadmath.so.0 usr/lib/libscigcc_s.so.1
+else
 if USE_STATIC_SYSTEM_LIB
 scilab_bin_LDFLAGS += -static-libstdc++ -static-libgcc -static-libgfortran
 scilab_cli_bin_LDFLAGS += -static-libstdc++ -static-libgcc -static-libgfortran
@@ -57,7 +67,7 @@ else
 scilab_bin_LDFLAGS += -lstdc++ -lgfortran
 scilab_cli_bin_LDFLAGS += -lstdc++ -lgfortran
 endif
-
+endif
 
 if IS_MACOSX
 scilab_bin_LDFLAGS 		+= -framework Cocoa
@@ -99,7 +109,6 @@ scilab_bin_SOURCES = modules/startup/src/cpp/scilab.cpp
 # libraries explicitly unless we link with -Wl,--copy-dt-needed-entries
 scilab_bin_LDADD 	= \
 			$(top_builddir)/modules/libscilab.la \
-			$(top_builddir)/modules/libscilab-cli.la \
 			$(OPENMPI_LIBS) $(XML_LIBS) \
 			$(COMMON_LIBS) $(FLIBS)
 
@@ -267,6 +276,43 @@ javadoc-all:
 	-sourcepath $$LISTMODULES \
 	$$LISTPKG
 
+doc-inline-fr_FR:
+	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=fr_FR
+
+doc-inline-en_US:
+	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=en_US
+
+doc-inline-pt_BR:
+	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=pt_BR
+
+doc-inline-ru_RU:
+	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=ru_RU
+
+doc-inline-ja_JP:
+	@$(MAKE) $(AM_MAKEFLAGS) doc-inline ALL_LINGUAS_DOC=ja_JP
+
+doc-inline: $(top_builddir)/scilab-bin $(top_builddir)/bin/scilab-cli
+if BUILD_HELP # Java is not needed for this build but helptools module is disabled when building without Java (xmltoinline function is not available)
+	@if test -x $(top_builddir)/scilab-bin; then \
+		cd $(top_builddir);\
+		for l in $(ALL_LINGUAS_DOC); do \
+			echo "-- Building help ($$l) --"; \
+			COMMAND="try xmltoinline([],[],'$$l');catch disp(lasterror()); exit(-1);end;exit(0);"; \
+			if test "$(MACOSX)" = "1"; then \
+				echo "LANG=$$l.UTF-8 HOME=/tmp $(top_builddir)/bin/scilab-cli -noatomsautoload -nb -l $$l -nouserstartup -e \"$$COMMAND\"";\
+				LANG=$$l.UTF-8 HOME=/tmp $(top_builddir)/bin/scilab-cli -noatomsautoload -nb -l $$l -nouserstartup -e "$$COMMAND" || exit 1;\
+			else \
+				echo "LANG=$$l.UTF-8 LC_ALL=C HOME=/tmp $(top_builddir)/bin/scilab-cli -noatomsautoload -nb -l $$l -nouserstartup -e \"$$COMMAND\"";\
+				LANG=$$l.UTF-8 LC_ALL=C HOME=/tmp $(top_builddir)/bin/scilab-cli -noatomsautoload -nb -l $$l -nouserstartup -e "$$COMMAND" || exit 1;\
+			fi; \
+		done; \
+	else \
+		echo "Cannot find scilab-cli binary"; \
+	fi
+else
+	@echo "Cannot buid help. Add --enable-build-help to the ./configure if you want to build it."
+endif
+
 doc-fr_FR:
 	@$(MAKE) $(AM_MAKEFLAGS) doc ALL_LINGUAS_DOC=fr_FR
 
@@ -295,16 +341,11 @@ if BUILD_HELP
 		for l in $(ALL_LINGUAS_DOC); do \
 			echo "-- Building documentation ($$l) --"; \
 			COMMAND="try xmltojar([],[],'$$l');catch disp(lasterror()); exit(-1);end;exit(0);"; \
-			if test "$(MACOSX)" = "1"; then \
-				echo "LANG=$$l.UTF-8 SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e \"$$COMMAND\"";\
-				LANG=$$l.UTF-8 SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e "$$COMMAND" || exit 1;\
-			else \
-				echo "LANG=$$l.UTF-8 LC_ALL=C SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e \"$$COMMAND\"";\
-				LANG=$$l.UTF-8 LC_ALL=C SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e "$$COMMAND" || exit 1;\
-			fi; \
+			echo "LANG=$$l.UTF-8 LC_ALL=C.UTF-8 SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e \"$$COMMAND\"";\
+			LANG=$$l.UTF-8 LC_ALL=C.UTF-8 SCI_DISABLE_TK=1 SCI_JAVA_ENABLE_HEADLESS=1 _JAVA_OPTIONS='-Djava.awt.headless=true' HOME=/tmp $(top_builddir)/bin/scilab-adv-cli -noatomsautoload -nb -l $$l -nouserstartup -e "$$COMMAND" || exit 1;\
 		done; \
 	else \
-		echo "Cannot find Scilab-adv-cli binary"; \
+		echo "Cannot find scilab-adv-cli binary"; \
 	fi
 else
 	@echo "Cannot buid help. Add --enable-build-help to the ./configure if you want to build it."
@@ -326,7 +367,7 @@ if BUILD_HELP
 			fi; \
 		done; \
 	else \
-		echo "Cannot find Scilab-adv-cli binary"; \
+		echo "Cannot find scilab-adv-cli binary"; \
 	fi
 else
 	@echo "Cannot buid help. Add --enable-build-help to the ./configure if you want to build it."
@@ -388,9 +429,20 @@ clean-macros:
 	find $(top_builddir)/modules/*/macros -name "lib" | xargs --no-run-if-empty rm 2> /dev/null
 
 # To ensure previous compatibility
-clean-doc: clean-help
-
 clean-help:
+	-@if test -x $(top_builddir)/scilab-cli-bin; then \
+		COMMAND="try clean_help();catch exit(-1);end;exit(0)"; \
+		for l in $(ALL_LINGUAS_DOC); do \
+			echo "$(top_builddir)/bin/scilab-cli -nb -l $$l -noatomsautoload -nouserstartup -e '$$COMMAND'"; \
+			HOME=/tmp $(top_builddir)/bin/scilab-cli -nb -l $$l -noatomsautoload -nouserstartup -e "$$COMMAND" || exit 1; \
+		done; \
+	else \
+		echo "Cannot find Scilab binary"; \
+	fi; \
+	echo "rmdir $(top_builddir)/modules/helptools/inline/"; \
+	rm -rf $(top_builddir)/modules/helptools/inline/;
+
+clean-doc:
 	-@if test -x $(top_builddir)/scilab-cli-bin; then \
 		COMMAND="try clean_help();catch exit(-1);end;exit(0)"; \
 		for l in $(ALL_LINGUAS_DOC); do \
@@ -516,7 +568,8 @@ DOCMASK=scilab_*_help.jar
 DOCIMAGES=scilab_images.jar
 
 # Path to built files
-PATHTOHELPFILES = modules/helptools/jar/
+PATHTODOCFILES = modules/helptools/jar/
+PATHTOHELPFILES = modules/helptools/inline/
 
 # Path to scirenderer jar
 PATHTOSCIRENDERER = modules/scirenderer/jar/
@@ -544,14 +597,26 @@ endif
 # Starting from Scilab 5, documentation file are provided by Docbook
 # In the Scilab application we are generating a JavaHelp file.
 if BUILD_HELP
-	@$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
-	echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
-	if ls -lLd $(top_builddir)/$(PATHTOHELPFILES)/$(DOCMASK) >/dev/null 2>&1; then \
-		for file in $(top_builddir)/$(PATHTOHELPFILES)/$(DOCMASK) $(top_builddir)/$(PATHTOHELPFILES)/$(DOCIMAGES); do \
-		    echo "$(INSTALL_DATA) $$file $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)" ; \
-	    	$(INSTALL_DATA) "$$file" $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES) ; \
+# Documentation
+	@$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTODOCFILES); \
+	echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTODOCFILES); \
+	if ls -lLd $(top_builddir)/$(PATHTODOCFILES)/$(DOCMASK) >/dev/null 2>&1; then \
+		for file in $(top_builddir)/$(PATHTODOCFILES)/$(DOCMASK) $(top_builddir)/$(PATHTODOCFILES)/$(DOCIMAGES); do \
+		    echo "$(INSTALL_DATA) $$file $(DESTDIR)$(pkgdatadir)/$(PATHTODOCFILES)" ; \
+	    	$(INSTALL_DATA) "$$file" $(DESTDIR)$(pkgdatadir)/$(PATHTODOCFILES) ; \
 		done; \
 	fi
+# Inline help
+	@$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
+	echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES); \
+	for lang in $(ALL_LINGUAS); do \
+		if test -d $(top_builddir)/$(PATHTOHELPFILES)/$$lang/; then \
+			echo $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang; \
+			$(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang; \
+			echo $(INSTALL_DATA) $(top_builddir)/$(PATHTOHELPFILES)/$$lang/*.* $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang/; \
+			$(INSTALL_DATA) $(top_builddir)/$(PATHTOHELPFILES)/$$lang/*.* $(DESTDIR)$(pkgdatadir)/$(PATHTOHELPFILES)/$$lang/; \
+		fi \
+	done
 ## Install Javasci documentation (javadoc)
 ## See target javadoc in this file to see how it is build
 	@if test -d $(PATHTOJAVASCIDOC); then \
@@ -583,6 +648,6 @@ pkgconfig_DATA = scilab.pc
 
 .PHONY: macros localization doc strip-debug
 
-.NOTPARALLEL: macros doc
+.NOTPARALLEL: macros doc help
 
 include $(top_srcdir)/Makefile.call_scilab.am

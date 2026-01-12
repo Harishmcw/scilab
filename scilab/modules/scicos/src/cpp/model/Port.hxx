@@ -31,13 +31,13 @@ namespace model
 class Port: public BaseObject
 {
 public:
-    Port() : BaseObject(PORT), m_uid(), m_dataType(0), m_sourceBlock(ScicosID()), m_kind(PORT_UNDEF), m_implicit(false),
-        m_style(), m_label(), m_firing(0)
+    Port() : BaseObject(PORT), m_uid(), m_dataType(nullptr), m_sourceBlock(ScicosID()), m_kind(PORT_UNDEF), m_implicit(false),
+        m_style(), m_name(), m_description(), m_unit(), m_firing(0), m_connectedSignals(), m_ssp_annotation()
     {
         m_connectedSignals = {ScicosID()};
     }
     Port(const Port& o) : BaseObject(PORT), m_uid(o.m_uid), m_dataType(o.m_dataType), m_sourceBlock(o.m_sourceBlock), m_kind(o.m_kind), m_implicit(o.m_implicit),
-        m_style(o.m_style), m_label(o.m_label), m_firing(0), m_connectedSignals(o.m_connectedSignals) {};
+        m_style(o.m_style), m_name(o.m_name), m_description(o.m_description), m_unit(o.m_unit), m_firing(0), m_connectedSignals(o.m_connectedSignals), m_ssp_annotation(o.m_ssp_annotation) {};
 
 private:
     friend class ::org_scilab_modules_scicos::Model;
@@ -80,10 +80,10 @@ private:
 
     void getDataType(std::vector<int>& v) const
     {
-        if (m_dataType == 0)
+        if (m_dataType == nullptr)
         {
             // By default, size is set to [-1,1] and type to real (1)
-            v.resize(3, 1);
+            v.assign(3, 1);
             v[0] = -1;
         }
         else
@@ -108,8 +108,92 @@ private:
             return NO_CHANGES;
         }
 
-        this->m_dataType = model->flyweight(datatype);
+        this->m_dataType = model->flyweight(std::move(datatype));
         return SUCCESS;
+    }
+
+    void getDataTypeRows(int& v) const
+    {
+        if (m_dataType == 0)
+        {
+            // By default, size is set to [-1,1] and type to real (1)
+            v = -1;
+        }
+        else
+        {
+            v = m_dataType->m_rows;
+        }
+    }
+
+    update_status_t setDataTypeRows(Model* model, const int& v)
+    {
+        
+        if (this->m_dataType != 0 && this->m_dataType->m_datatype_id == v)
+        {
+            return NO_CHANGES;
+        }
+
+        std::vector<int> d;
+        getDataType(d);
+        d[0] = v;
+
+        return setDataType(model, d);
+    }
+
+    void getDataTypeCols(int& v) const
+    {
+        if (m_dataType == 0)
+        {
+            // By default, size is set to [-1,1] and type to real (1)
+            v = 1;
+        }
+        else
+        {
+            v = m_dataType->m_columns;
+        }
+    }
+
+    update_status_t setDataTypeCols(Model* model, const int& v)
+    {
+        
+        if (this->m_dataType != 0 && this->m_dataType->m_columns == v)
+        {
+            return NO_CHANGES;
+        }
+
+        std::vector<int> d;
+        getDataType(d);
+        d[1] = v;
+
+        return setDataType(model, d);
+    }
+
+    void getDataTypeType(int& v) const
+    {
+        if (m_dataType == 0)
+        {
+            // By default, size is set to [-1,1] and type to real (1)
+            v = 1;
+        }
+        else
+        {
+            v = m_dataType->m_datatype_id;
+        }
+    }
+
+    update_status_t setDataTypeType(Model* model, const int& v)
+    {
+        
+        if (this->m_dataType != 0 && this->m_dataType->m_datatype_id == v)
+        {
+            return NO_CHANGES;
+        }
+
+        std::vector<int> d;
+        getDataType(d);
+        d[2] = v;
+
+        return setDataType(model, d);
     }
 
     void getKind(int& k) const
@@ -178,18 +262,48 @@ private:
         return SUCCESS;
     }
 
-    void getLabel(std::string& l) const
+    void getName(std::string& l) const
     {
-        l = m_label;
+        l = m_name;
     }
 
-    update_status_t setLabel(const std::string& label)
+    update_status_t setName(const std::string& name)
     {
-        if (label == this->m_label)
+        if (name == this->m_name)
         {
             return NO_CHANGES;
         }
-        this->m_label = label;
+        this->m_name = name;
+        return SUCCESS;
+    }
+
+    void getDescription(std::string& description) const
+    {
+        description = m_description;
+    }
+
+    update_status_t setDescription(const std::string& description)
+    {
+        if (description == this->m_description)
+        {
+            return NO_CHANGES;
+        }
+        this->m_description = description;
+        return SUCCESS;
+    }
+
+    void getUnit(std::string& unit) const
+    {
+        unit = m_unit;
+    }
+
+    update_status_t setUnit(const std::string& unit)
+    {
+        if (unit == this->m_unit)
+        {
+            return NO_CHANGES;
+        }
+        this->m_unit = unit;
         return SUCCESS;
     }
 
@@ -208,6 +322,22 @@ private:
         return SUCCESS;
     }
 
+    void getSSPAnnotation(std::vector<std::string>& data) const
+    {
+        data = m_ssp_annotation;
+    }
+
+    update_status_t setSSPAnnotation(const std::vector<std::string>& data)
+    {
+        if (data == m_ssp_annotation)
+        {
+            return NO_CHANGES;
+        }
+
+        m_ssp_annotation = data;
+        return SUCCESS;
+    }
+
 private:
     std::string m_uid;
     Datatype* m_dataType;
@@ -215,10 +345,14 @@ private:
     portKind m_kind;
     bool m_implicit;
     std::string m_style;
-    std::string m_label;
+    std::string m_name;
+    std::string m_description;
+    std::string m_unit;
     double m_firing;
 
     std::vector<ScicosID> m_connectedSignals;
+
+    std::vector<std::string> m_ssp_annotation;
 };
 
 } /* namespace model */

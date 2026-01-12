@@ -1,11 +1,7 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
-// This file is hereby licensed under the terms of the GNU GPL v2.0,
-// pursuant to article 5.3.4 of the CeCILL v.2.1.
-// This file was originally licensed under the terms of the CeCILL v2.1,
-// and continues to be available under such terms.
 // For more information, see the COPYING file which you should have received
 // along with this program.
 
@@ -37,8 +33,8 @@ function t = table(varargin)
                 break;
             end
 
-            select varargin(i)
-            case "VariableNames"
+            select convstr(varargin(i), "l")
+            case "variablenames"
                 variableNames = varargin(i + 1);
                 if type(variableNames) <> 10 then
                     error(msprintf(_("%s: Wrong type for ""%s"" argument: string vector expected.\n"), fname, "VariableNames"));
@@ -58,7 +54,7 @@ function t = table(varargin)
                     error(msprintf(_("%s: Wrong value for ""%s"" argument: unique variable names expected.\n"), fname, "VariableNames"));
                 end
 
-            case "RowNames"
+            case "rownames"
                 rowNames = varargin(i + 1);
 
                 if type(rowNames) <> 10 then
@@ -70,8 +66,7 @@ function t = table(varargin)
                 end
 
             else
-                break; 
-                //error(msprintf(_("%s: Wrong value for input argument #%d: ''%s'' not allowed.\n"), fname, i, varargin(i)));
+                break;
             end
             
             rhs = rhs - 2;
@@ -82,8 +77,9 @@ function t = table(varargin)
     ref_size = size(varargin(1));
     for i = 1:rhs
         tmp = varargin(i);
-        if and(typeof(tmp) <> ["constant", "boolean", "string", "duration", "datetime", "calendarduration"]) then
-            error(msprintf(_("%s: Wrong type for input argument #%d: double, boolean or string matrix expected.\n"), fname, i, varargin(i)));
+        typ = ["constant", "boolean", "string", "duration", "datetime", "calendarduration", "uint8", "uint16", "uint32", "uint64", "int8", "int16", "int32", "int64", "ce"];
+        if and(typeof(tmp) <> typ) then
+            error(msprintf(_("%s: Wrong type for input argument #%d: Must be %s.\n"), fname, i, varargin(i), sci2exp(typ)));
         end
 
         s = size(tmp);
@@ -112,8 +108,12 @@ function t = table(varargin)
     end
 
     if rowNames <> [] then
-        if size(rowNames, 1) <> size(data(1).data, 1) then
-            rowNames = rowNames';
+        if isvector(rowNames) && (size(rowNames, "*") == size(data(1).data, 1)) then
+            if isrow(rowNames) then
+                rowNames = rowNames';
+            end
+        else
+            error(msprintf(_("%s: Wrong size for ""%s"" argument: Must be a vector containing %d elements.\n"), "table", "RowNames", size(data(1).data, 1)));
         end
     end
 

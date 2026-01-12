@@ -1,11 +1,11 @@
 # Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-# Copyright (C) Dassault Systemes - 2023 - Clement DAVID
+# Copyright (C) 2023 - Dassault Systèmes S.E. - Clément DAVID
 #
 #
 # This Dockerfile describe the configuration of a Linux Ubuntu image base system
 #
 
-ARG DISTRO=ubuntu:20.04
+ARG DISTRO=ubuntu:22.04
 FROM $DISTRO
 
 ARG DEBIAN_FRONTEND=noninteractive
@@ -16,6 +16,8 @@ RUN apt-get update && apt-get install -y \
   xz-utils \
   curl \
   unzip \
+  libxi6 \
+  libgtk-3-0 \
   locales gcc g++ gfortran make gettext \
   && rm -rf /var/lib/apt/lists/*
 
@@ -28,8 +30,6 @@ RUN locale-gen  en_US en_US.UTF-8 \
                 zh_TW zh_TW.UTF-8
 
 ENV LANG=en_US.UTF-8
-
-ENV SCI_JAVA_ENABLE_HEADLESS 1
 
 RUN useradd --create-home scilab
 USER scilab

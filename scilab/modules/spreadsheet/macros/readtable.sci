@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -21,13 +21,13 @@ function tt = readtable(varargin)
             if type(varargin(i)) <> 10 then
                 break;
             end
-            select varargin(i)
-            case "VariableNames"
+            select convstr(varargin(i), "l")
+            case "variablenames"
                 names = varargin(i + 1);
                 if type(names) <> 10 then
                     error(msprintf(_("%s: Wrong type for %s argument: string expected.\n"), fname, varargin(i)));
                 end
-            case "ReadRowNames"
+            case "readrownames"
                 readrownames = varargin(i + 1);
                 if type(readrownames) <> 4 then
                     error(msprintf(_("%s: Wrong type for %s argument: boolean expected.\n"), fname, varargin(i)));

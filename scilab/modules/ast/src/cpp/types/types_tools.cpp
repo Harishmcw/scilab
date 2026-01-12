@@ -20,6 +20,7 @@
 #include "types_tools.hxx"
 #include "overload.hxx"
 #include "scilabWrite.hxx"
+#include "commentexp.hxx"
 
 extern "C"
 {
@@ -103,9 +104,9 @@ double getIndex(InternalType* val)
         {
             return getIndex(val->getAs<UInt64>());
         }
+        default:
+            return 0;
     }
-
-    return 0;
 }
 
 //get only scalar index
@@ -290,7 +291,7 @@ bool getScalarImplicitIndex(GenericType* _pRef, typed_list* _pArgsIn, std::vecto
         double step = evalute(pIL->getStep(), sizeRef);
         double end = evalute(pIL->getEnd(), sizeRef);
 
-        if (start < 1 && step > 0 || end < 1 && step < 0)
+        if ((start < 1 && step > 0) || (end < 1 && step < 0))
         {
             wchar_t szError[bsiz];
             os_swprintf(szError, bsiz, _W("Invalid index.\n").c_str());
@@ -388,7 +389,7 @@ bool getImplicitIndex(GenericType* _pRef, typed_list* _pArgsIn, std::vector<int>
 
                 std::vector<int> idx(size);
 
-                if (start < 1 && step > 0 || end < 1 && step < 0)
+                if ((start < 1 && step > 0) || (end < 1 && step < 0))
                 {
                     wchar_t szError[bsiz];
                     os_swprintf(szError, bsiz, _W("Invalid index.\n").c_str());
@@ -559,6 +560,7 @@ int checkIndexesArguments(InternalType* _pRef, typed_list* _pArgsIn, typed_list*
                     bUndefine = true;
                     // compute size using RHS variable
                     _pArgsOut->push_back(NULL);
+                    pIL->killMe();
                     continue;
                 }
 
@@ -624,7 +626,7 @@ int checkIndexesArguments(InternalType* _pRef, typed_list* _pArgsIn, typed_list*
                 double step = getIndex(pIL->getStep());
                 double end = getIndex(pIL->getEnd());
 
-                pCurrentArg = (start < 1 && step > 0 || end < 1 && step < 0) ? NULL : pIL->extractFullMatrix()->getAs<Double>();
+                pCurrentArg = ((start < 1 && step > 0) || (end < 1 && step < 0)) ? NULL : pIL->extractFullMatrix()->getAs<Double>();
             }
 
             pIL->killMe();
@@ -808,6 +810,9 @@ int checkIndexesArguments(InternalType* _pRef, typed_list* _pArgsIn, typed_list*
                     pCurrentArg = convertIndex(pIT->getAs<UInt64>());
                     break;
                 }
+                default:
+                    pCurrentArg = NULL;
+                    break;
             }
         }
 
@@ -943,6 +948,19 @@ types::Function::ReturnValue VariableToString(types::InternalType* pIT, const wc
 {    
     if (pIT->hasToString() == false)
     {
+        if (pIT->isObject())
+        {
+            types::Object* obj = pIT->getAs<types::Object>();
+            if (obj->hasMethod(L"disp"))
+            {
+                types::typed_list in;
+                types::optional_list opt;
+                types::typed_list out;
+                types::Function::ReturnValue ret = obj->callMethod(L"disp", in, opt, 0, out, ast::CommentExp(Location(), new std::wstring(L"")));
+                return ret;
+            }
+        }
+
         types::Function::ReturnValue ret = types::Function::Error;
         //call overload %type_p
         types::typed_list in;

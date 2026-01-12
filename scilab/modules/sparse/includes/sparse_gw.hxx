@@ -3,7 +3,7 @@
  *  Copyright (C) 2013 - Scilab Enterprises - Cedric Delamarre
  *
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
- * Copyright (C) 2023 - UTC - UTC - Stéphane MOTTELET
+ * Copyright (C) 2023 - UTC - Stéphane MOTTELET
  *
  * This file is hereby licensed under the terms of the GNU GPL v2.0,
  * pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -61,5 +61,6 @@ CPP_OPT_GATEWAY_PROTOTYPE_EXPORT(sci_spCompJacobian, SPARSE_GW_IMPEXP);
 CPP_OPT_GATEWAY_PROTOTYPE_EXPORT(sci_spCompHessian, SPARSE_GW_IMPEXP);
 CPP_GATEWAY_PROTOTYPE_EXPORT(sci_percent_spCompGeneric_clear, SPARSE_GW_IMPEXP);
 CPP_GATEWAY_PROTOTYPE_EXPORT(sci_percent_spCompGeneric_e, SPARSE_GW_IMPEXP);
+CPP_GATEWAY_PROTOTYPE(sci_spset);
 
 #endif /* !__SPARSE_GW_HXX__ */

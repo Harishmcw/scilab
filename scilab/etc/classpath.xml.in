@@ -42,7 +42,7 @@ The option is "disableUnderMode" and can be:
 <path value="@JCEF@"/>
 <path value="@GSON@"/>
 
-    <!-- Load when needed -->
+<!-- Load when needed -->
 
 <!-- EMF export -->
 <path value="@FREEHEP_IO@" load="onUse">

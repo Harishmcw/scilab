@@ -5,6 +5,7 @@
  * Copyright (C) 2011-2017 - Scilab Enterprises - Clement DAVID
  * Copyright (C) 2015 - Marcos Cardinot
  * Copyright (C) 2017-2019 - ESI Group - Clement DAVID
+ * Copyright (C) 2022-2025 - Dassault Systèmes S.E. - Clement DAVID
  *
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
  *
@@ -134,11 +135,6 @@ public class XcosDiagram extends ScilabGraph {
     public static final String OUT = "out";
     public static final String EIN = "ein";
     public static final String EOUT = "eout";
-
-    /**
-     * Prefix used to tag text node.
-     */
-    public static final String HASH_IDENTIFIER = "#identifier";
 
     /**
      * Constructor
@@ -356,7 +352,7 @@ public class XcosDiagram extends ScilabGraph {
         /*
          * Prepare validation
          */
-        
+
         Map<String, List<ContextUpdate>> ioblocks = new HashMap<>();
         fillContext(ioblocks, controller);
 
@@ -584,7 +580,7 @@ public class XcosDiagram extends ScilabGraph {
          */
         private static void updatePortNumber(JavaController controller, List<ContextUpdate> updatedIOBlocks, Map<String, List<ContextUpdate>> context) {
             VectorOfInt ipar = new VectorOfInt(1);
-            
+
             // create a local map where IOBlocks are not initially present but are added during the loop
             Map<String, List<ContextUpdate>> inProgressContext = new HashMap<>();
             for (String k : context.keySet())
@@ -611,7 +607,7 @@ public class XcosDiagram extends ScilabGraph {
                         controller.getObjectProperty(blocks.get(i).getUID(), Kind.BLOCK, ObjectProperties.IPAR, ipar);
                         if (ipar.size() < 1)
                             return; // something is buggy in this block avoid editing the diagram
-                        
+
                         int blockIndex = ipar.get(0);
                         if (blockIndex - pre > 1)
                         {
@@ -663,7 +659,7 @@ public class XcosDiagram extends ScilabGraph {
 
             String[] superBlockUID = {""};
             controller.getObjectProperty(diagram.getUID(), diagram.getKind(), ObjectProperties.UID, superBlockUID);
-            
+
             // create a full context
             Map<String, List<ContextUpdate>> context = new HashMap<>();
             diagram.fillContext(context, controller);
@@ -842,6 +838,32 @@ public class XcosDiagram extends ScilabGraph {
         }
 
         return ret;
+    }
+
+    /**
+     * On clone, regenerate UID for cloned SuperBlock to ensure sub-system (eg. independant graph) does not have the same UID
+     */
+    @Override
+    public Object[] cloneCells(Object[] cells, boolean allowInvalidEdges) {
+        Object[] clonedCells = super.cloneCells(cells, allowInvalidEdges);
+        // share controller and children vector
+        JavaController controller = new JavaController();
+        VectorOfScicosID children = new VectorOfScicosID();
+
+        for (Object c : clonedCells) {
+            if (c instanceof XcosCell) {
+                XcosCell cell = (XcosCell) c;
+                controller.setObjectProperty(cell.getUID(), cell.getKind(), ObjectProperties.UID, new UID().toString());
+
+                controller.getObjectProperty(cell.getUID(), cell.getKind(), ObjectProperties.CHILDREN, children);
+                for (int i = 0; i < children.size(); i++) {
+                    long id = children.get(i);
+                    controller.setObjectProperty(id, controller.getKind(id), ObjectProperties.UID, new UID().toString());
+                }
+            }
+        }
+
+        return clonedCells;
     }
 
     /**
@@ -1600,7 +1622,7 @@ public class XcosDiagram extends ScilabGraph {
     }
 
     /**
-     * A cell is deletable if it is not a locked block or an identifier cell
+     * A cell is deletable if it is not a locked block
      *
      * @param cell the cell
      * @return status
@@ -1609,15 +1631,10 @@ public class XcosDiagram extends ScilabGraph {
     @Override
     public boolean isCellDeletable(final Object cell) {
         final boolean isALockedBLock = cell instanceof BasicBlock && ((BasicBlock) cell).isLocked();
-        final boolean isAnIdentifier = cell.getClass().equals(mxCell.class);
 
         if (isALockedBLock) {
             return false;
         }
-        if (isAnIdentifier) {
-            return true;
-        }
-
         return super.isCellDeletable(cell);
     }
 
@@ -1639,23 +1656,34 @@ public class XcosDiagram extends ScilabGraph {
      * @param cell the cell to check
      * @return the identifier cell
      */
-    public mxCell getOrCreateCellIdentifier(final mxCell cell) {
-        if (cell.getId().endsWith(HASH_IDENTIFIER)) {
+    public XcosCell getOrCreateCellIdentifier(final XcosCell cell) {
+        if (cell.getKind() == Kind.ANNOTATION) {
             return cell;
         }
 
+        JavaController controller = new JavaController();
+        long[] label = {0};
+        controller.getObjectProperty(cell.getUID(), cell.getKind(), ObjectProperties.LABEL, label);
+
+        String[] label_uid = {""};
+        if (label[0] != 0) {
+            controller.getObjectProperty(label[0], Kind.ANNOTATION, ObjectProperties.UID, label_uid);
+        }
+
         final mxGraphModel graphModel = (mxGraphModel) getModel();
-
-        final mxCell identifier;
-        final String cellId = cell.getId() + HASH_IDENTIFIER;
-        if (graphModel.getCell(cellId) == null) {
+        XcosCell identifier = (XcosCell) graphModel.getCell(label_uid[0]);
+        if (identifier == null)
+        {
             // create the identifier
-            identifier = createCellIdentifier(cell);
+            label[0] = controller.createObject(Kind.ANNOTATION);
+            controller.setObjectProperty(cell.getUID(), cell.getKind(), ObjectProperties.LABEL, label[0]);
+            identifier = XcosCellFactory.createAnnotation(controller, label[0], Kind.ANNOTATION);
 
-            // add the identifier
-            graphModel.add(cell, identifier, cell.getChildCount());
-        } else {
-            identifier = (mxCell) graphModel.getCell(cellId);
+            // set geometry from the parent cell
+            identifier.setGeometry(controller, deriveIdentifierGeometry(cell));
+
+            // add it to the graph
+            graphModel.add(cell, identifier, 0);
         }
         return identifier;
     }
@@ -1664,13 +1692,30 @@ public class XcosDiagram extends ScilabGraph {
      * Return the identifier for the cell
      *
      * @param cell the cell to check
-     * @return the identifier cell
+     * @return the identifier cell or null if not found
      */
-    public mxCell getCellIdentifier(final mxCell cell) {
-        final mxGraphModel graphModel = (mxGraphModel) getModel();
-        final String cellId = cell.getId() + HASH_IDENTIFIER;
+    public XcosCell getCellIdentifier(final XcosCell cell) {
+        if (cell.getKind() == Kind.ANNOTATION) {
+            return cell;
+        }
 
-        return (mxCell) graphModel.getCell(cellId);
+        JavaController controller = new JavaController();
+        long[] label = {0};
+        controller.getObjectProperty(cell.getUID(), cell.getKind(), ObjectProperties.LABEL, label);
+        if (label[0] == 0) {
+            return null;
+        }
+
+        String[] label_uid = {""};
+        if (label[0] != 0) {
+            controller.getObjectProperty(label[0], Kind.ANNOTATION, ObjectProperties.UID, label_uid);
+        }
+        if (label_uid[0] == "") {
+            return null;
+        }
+
+        final mxGraphModel graphModel = (mxGraphModel) getModel();
+        return (XcosCell) graphModel.getCell(label_uid[0]);
     }
 
     /**
@@ -1679,31 +1724,67 @@ public class XcosDiagram extends ScilabGraph {
      * @param cell the cell
      * @return the cell identifier.
      */
-    public mxCell createCellIdentifier(final mxCell cell) {
+    public XcosCell createCellIdentifier(final XcosCell cell) {
+        if (cell.getKind() == Kind.ANNOTATION) {
+            return cell;
+        }
+
+        final mxGraphModel graphModel = (mxGraphModel) getModel();
         final XcosCell identifier;
-        final String cellId = cell.getId() + HASH_IDENTIFIER;
+        final String cellId = graphModel.createId(null);
 
         JavaController controller = new JavaController();
         long uid = controller.createObject(Kind.ANNOTATION);
 
-        final mxGeometry geom;
-        if (cell.isVertex()) {
-            // the vertex label position is relative to its parent
-            geom = new mxGeometry(cell.getGeometry().getWidth() * 0.5, cell.getGeometry().getHeight() * 1.1, 0., 0.);
-        } else {
-            // the edge label position is absolute, its initial position should be computed
-            mxPoint src = cell.getGeometry().getSourcePoint();
-            mxPoint trgt = cell.getGeometry().getTargetPoint();
-
-            geom = new mxGeometry(src.getX(), src.getY(), 0., 0.);
-            geom.translate((trgt.getX() - src.getX()) / 2, (trgt.getY() - src.getY()) / 2);
-        }
+        final mxGeometry geom = deriveIdentifierGeometry(cell);
 
         identifier = new XcosCell(new JavaController(), uid, Kind.ANNOTATION, null, geom, "noLabel=0;opacity=0;", cellId);
         identifier.setVertex(true);
         identifier.setConnectable(false);
 
         return identifier;
+    }
+
+    /**
+     * Derive the identifier geometry from its parent cell
+     */
+    private static mxGeometry deriveIdentifierGeometry(final XcosCell cell) {
+        final mxGeometry geom;
+
+        // the edge label position is absolute, its initial position should be computed
+        mxPoint src = cell.getGeometry().getSourcePoint();
+        mxPoint trgt = cell.getGeometry().getTargetPoint();
+
+        // second try, get the geometry of the source/target port
+        if (src == null && cell.getSource() != null && cell.getSource().getParent() != null) {
+            mxGeometry source = cell.getSource().getGeometry();
+            mxPoint parent = cell.getSource().getParent().getGeometry();
+            double x = parent.getX();
+            x += source.getCenterX();
+            double y = parent.getY();
+            y += source.getCenterY();
+            src = new mxPoint(x, y);
+        }
+        if (trgt == null && cell.getTarget() != null && cell.getTarget().getParent() != null) {
+            mxGeometry target = cell.getTarget().getGeometry();
+            mxPoint parent = cell.getTarget().getParent().getGeometry();
+            double x = parent.getX();
+            x += target.getCenterX();
+            double y = parent.getY();
+            y += target.getCenterY();
+            trgt = new mxPoint(x, y);
+        }
+
+        if (src == null || trgt == null) {
+            // add at the bottom of a block (relative)
+            geom = new mxGeometry(cell.getGeometry().getWidth() / 2, cell.getGeometry().getHeight() + 2*BasicPort.DEFAULT_PORTSIZE, 0., 0.);
+        } else {
+            // center over the link, absolute as link geometry is (0,0)
+            geom = new mxGeometry(src.getX(), src.getY() + BasicPort.DEFAULT_PORTSIZE, 0., 0.);
+            geom.translate((trgt.getX() - src.getX()) / 2, (trgt.getY() - src.getY()) / 2);
+        }
+
+        return geom;
     }
 
     /**
@@ -1836,7 +1917,7 @@ public class XcosDiagram extends ScilabGraph {
 
         info(XcosMessages.SAVING_DIAGRAM);
         if (fileName == null) {
-            final FileChooser fc = SaveAsAction.createFileChooser();                
+            final FileChooser fc = SaveAsAction.createFileChooser();
             SaveAsAction.configureFileFilters(fc);
             ConfigurationManager.configureCurrentDirectory(fc);
             if (getSavedFile() != null) {
@@ -1857,14 +1938,14 @@ public class XcosDiagram extends ScilabGraph {
                         escaped = escaped.replace(c, '-');
                     }
                     fc.setInitialFileName(escaped);
-                }             
+                }
             }
             fc.displayAndWait();
             String[] selection = fc.getSelection();
             if (selection.length==0 || selection[0] == "") {
-                return isSuccess;   
+                return isSuccess;
             }
-            writeFile = new File(selection[0]);             
+            writeFile = new File(selection[0]);
         }
 
         /* Extension/format update */
@@ -1885,19 +1966,6 @@ public class XcosDiagram extends ScilabGraph {
             format = userExtension;
         } else {
             writeFile = new File(writeFile.getParent(), filename + format.getDottedExtension());
-        }
-
-        /*
-         * If the file exists, ask for confirmation if this is not the previously saved file
-         */
-        if (writeFile.exists() && !writeFile.equals(getSavedFile())) {
-            final boolean overwrite = ScilabModalDialog.show(XcosTab.get(this), XcosMessages.OVERWRITE_EXISTING_FILE, XcosMessages.XCOS, IconType.QUESTION_ICON,
-                                      ButtonType.YES_NO) == AnswerOption.YES_OPTION;
-
-            if (!overwrite) {
-                info(XcosMessages.EMPTY_INFO);
-                return false;
-            }
         }
 
         /*
@@ -1965,13 +2033,7 @@ public class XcosDiagram extends ScilabGraph {
         JavaController controller = new JavaController();
         String[] property = {""};
 
-        if (getKind() == Kind.DIAGRAM) {
-            controller.getObjectProperty(getUID(), getKind(), ObjectProperties.TITLE, property);
-        } else { // Kind.BLOCK
-            // use the one-line description
-            controller.getObjectProperty(getUID(), getKind(), ObjectProperties.DESCRIPTION, property);
-        }
-
+        controller.getObjectProperty(getUID(), getKind(), ObjectProperties.NAME, property);
         if (property[0].isEmpty()) {
             return super.getTitle();
         } else {
@@ -1990,7 +2052,7 @@ public class XcosDiagram extends ScilabGraph {
         super.setTitle(title);
 
         JavaController controller = new JavaController();
-        controller.setObjectProperty(getUID(), getKind(), ObjectProperties.TITLE, title);
+        controller.setObjectProperty(getUID(), getKind(), ObjectProperties.NAME, title);
     }
 
     /**
@@ -2187,6 +2249,9 @@ public class XcosDiagram extends ScilabGraph {
             return getToolTipForCell((BasicPort) cell);
         } else if (cell instanceof BasicLink) {
             return getToolTipForCell((BasicLink) cell);
+        } else if (cell instanceof XcosCell) {
+            // raw value
+            return getToolTipForCell((XcosCell) cell);
         }
         return "";
     }
@@ -2194,11 +2259,26 @@ public class XcosDiagram extends ScilabGraph {
     private String getToolTipForCell(final BasicBlock o) {
         JavaController controller = new JavaController();
         String[] strValue = {""};
+        VectorOfString vecString = new VectorOfString();
         VectorOfDouble vecValue = new VectorOfDouble();
         VectorOfInt vecInteger = new VectorOfInt();
 
         StringBuilder result = new StringBuilder();
         result.append(ScilabGraphConstants.HTML_BEGIN);
+
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.NAME, strValue);
+        result.append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        appendReduced(result, strValue[0])
+        .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.DESCRIPTION, strValue);
+        if (!strValue[0].isEmpty())
+        {
+            result.append(ScilabGraphConstants.HTML_BEGIN_CODE);
+            appendReduced(result, strValue[0])
+            .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        }
+
+        result.append(ScilabGraphConstants.HTML_NEWLINE);
 
         controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.INTERFACE_FUNCTION, strValue);
         result.append(XcosMessages.TOOLTIP_BLOCK).append(ScilabGraphConstants.HTML_BEGIN_CODE)
@@ -2216,26 +2296,62 @@ public class XcosDiagram extends ScilabGraph {
         .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
 
         controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.STYLE, strValue);
-        result.append(XcosMessages.TOOLTIP_BLOCK_STYLE).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        result.append(XcosMessages.TOOLTIP_STYLE).append(ScilabGraphConstants.HTML_BEGIN_CODE);
         appendReduced(result, strValue[0])
         .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
 
         result.append(ScilabGraphConstants.HTML_NEWLINE);
 
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.EXPRS, vecString);
+        if (!vecString.isEmpty())
+        {
+            result.append(XcosMessages.TOOLTIP_BLOCK_EXPRS).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+            if (!vecString.isEmpty())
+            {
+                appendReduced(result, "\"" + vecString.get(0) + "\"");
+            }
+            for (int i = 1; i < vecString.size(); ++i)
+            {
+                appendReduced(result, " \"" + vecString.get(i) + "\"");
+            }
+            result.append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        }
+
         controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.RPAR, vecValue);
-        result.append(XcosMessages.TOOLTIP_BLOCK_RPAR).append(ScilabGraphConstants.HTML_BEGIN_CODE);
-        appendReduced(result, ScilabTypeCoder.toString(vecValue))
-        .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        if (!vecValue.isEmpty())
+        {
+            result.append(XcosMessages.TOOLTIP_BLOCK_RPAR).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+            appendReduced(result, ScilabTypeCoder.toString(vecValue))
+            .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        }
 
         controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.IPAR, vecInteger);
-        result.append(XcosMessages.TOOLTIP_BLOCK_IPAR).append(ScilabGraphConstants.HTML_BEGIN_CODE);
-        appendReduced(result, ScilabTypeCoder.toString(vecInteger))
-        .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        if (!vecInteger.isEmpty())
+        {
+            result.append(XcosMessages.TOOLTIP_BLOCK_IPAR).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+            appendReduced(result, ScilabTypeCoder.toString(vecInteger))
+            .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        }
 
         controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.OPAR, vecValue);
-        result.append(XcosMessages.TOOLTIP_BLOCK_OPAR).append(ScilabGraphConstants.HTML_BEGIN_CODE);
-        appendReduced(result, ScilabTypeCoder.toString(vecValue))
-        .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        if (vecValue.size() > 3 && vecValue.get(2) > 0)
+        {
+            result.append(XcosMessages.TOOLTIP_BLOCK_OPAR).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+            appendReduced(result, ScilabTypeCoder.toString(vecValue))
+            .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        }
+
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.GEOMETRY, vecValue);
+        result.append(XcosMessages.TOOLTIP_GEOMETRY).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        appendReduced(result, ScilabTypeCoder.toString(vecValue));
+        for (mxICell parent = o.getParent(); parent instanceof XcosCell; parent = parent.getParent())
+        {
+            XcosCell cellParent = (XcosCell) parent;
+            controller.getObjectProperty(cellParent.getUID(), cellParent.getKind(), ObjectProperties.GEOMETRY, vecValue);
+            result.append(ScilabGraphConstants.HTML_NEWLINE);
+            appendReduced(result, ScilabTypeCoder.toString(vecValue));
+        }
+        result.append(ScilabGraphConstants.HTML_END_CODE);
 
         result.append(ScilabGraphConstants.HTML_END);
         return result.toString();
@@ -2243,12 +2359,22 @@ public class XcosDiagram extends ScilabGraph {
 
     private String getToolTipForCell(final BasicPort o) {
         JavaController controller = new JavaController();
+        VectorOfDouble vecValue = new VectorOfDouble();
         boolean[] boolValue = {false};
         String[] strValue = {""};
         VectorOfInt intVecValue = new VectorOfInt();
 
         StringBuilder result = new StringBuilder();
         result.append(ScilabGraphConstants.HTML_BEGIN);
+
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.NAME, strValue);
+        result.append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        appendReduced(result, strValue[0])
+        .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.DESCRIPTION, strValue);
+        result.append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        appendReduced(result, strValue[0])
+        .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
 
         controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.DATATYPE, intVecValue);
         result.append(XcosMessages.TOOLTIP_PORT_DATATYPE).append(ScilabGraphConstants.HTML_BEGIN_CODE);
@@ -2261,9 +2387,21 @@ public class XcosDiagram extends ScilabGraph {
         .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
 
         controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.STYLE, strValue);
-        result.append(XcosMessages.TOOLTIP_PORT_STYLE).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        result.append(XcosMessages.TOOLTIP_STYLE).append(ScilabGraphConstants.HTML_BEGIN_CODE);
         appendReduced(result, strValue[0])
         .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.GEOMETRY, vecValue);
+        result.append(XcosMessages.TOOLTIP_GEOMETRY).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        appendReduced(result, ScilabTypeCoder.toString(vecValue));
+        for (mxICell parent = o.getParent(); parent instanceof XcosCell; parent = parent.getParent())
+        {
+            XcosCell cellParent = (XcosCell) parent;
+            controller.getObjectProperty(cellParent.getUID(), cellParent.getKind(), ObjectProperties.GEOMETRY, vecValue);
+            result.append(ScilabGraphConstants.HTML_NEWLINE);
+            appendReduced(result, ScilabTypeCoder.toString(vecValue));
+        }
+        result.append(ScilabGraphConstants.HTML_END_CODE);
 
         result.append(ScilabGraphConstants.HTML_END);
         return result.toString();
@@ -2273,10 +2411,20 @@ public class XcosDiagram extends ScilabGraph {
         JavaController controller = new JavaController();
         long[] longValue = {0l};
         String[] strValue = {""};
+        VectorOfDouble vecValue = new VectorOfDouble();
         VectorOfInt intVecValue = new VectorOfInt();
 
         StringBuilder result = new StringBuilder();
         result.append(ScilabGraphConstants.HTML_BEGIN);
+
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.NAME, strValue);
+        result.append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        appendReduced(result, strValue[0])
+        .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.DESCRIPTION, strValue);
+        result.append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        appendReduced(result, strValue[0])
+        .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
 
         controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.SOURCE_PORT, longValue);
         if (longValue[0] != 0l) {
@@ -2293,15 +2441,64 @@ public class XcosDiagram extends ScilabGraph {
             .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
         }
 
-        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.LABEL, strValue);
-        result.append(XcosMessages.TOOLTIP_LINK_LABEL).append(ScilabGraphConstants.HTML_BEGIN_CODE)
-        .append(strValue[0])
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.STYLE, strValue);
+        result.append(XcosMessages.TOOLTIP_STYLE).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        appendReduced(result, strValue[0])
+        .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.GEOMETRY, vecValue);
+        result.append(XcosMessages.TOOLTIP_GEOMETRY).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        appendReduced(result, ScilabTypeCoder.toString(vecValue));
+        for (mxICell parent = o.getParent(); parent instanceof XcosCell; parent = parent.getParent())
+        {
+            XcosCell cellParent = (XcosCell) parent;
+            controller.getObjectProperty(cellParent.getUID(), cellParent.getKind(), ObjectProperties.GEOMETRY, vecValue);
+            result.append(ScilabGraphConstants.HTML_NEWLINE);
+            appendReduced(result, ScilabTypeCoder.toString(vecValue));
+        }
+        result.append(ScilabGraphConstants.HTML_END_CODE);
+
+        result.append(ScilabGraphConstants.HTML_END);
+        return result.toString();
+    }
+
+    private String getToolTipForCell(final XcosCell o) {
+        JavaController controller = new JavaController();
+        String[] strValue = {""};
+        VectorOfDouble vecValue = new VectorOfDouble();
+
+        StringBuilder result = new StringBuilder();
+        result.append(ScilabGraphConstants.HTML_BEGIN);
+
+        result.append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        appendReduced(result, "[ " + o.getUID() + " , " + o.getKind().name() + " ]")
+        .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.NAME, strValue);
+        result.append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        result.append(strValue[0])
+        .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.DESCRIPTION, strValue);
+        result.append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        result.append(strValue[0])
         .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
 
         controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.STYLE, strValue);
-        result.append(XcosMessages.TOOLTIP_LINK_STYLE).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        result.append(XcosMessages.TOOLTIP_STYLE).append(ScilabGraphConstants.HTML_BEGIN_CODE);
         appendReduced(result, strValue[0])
         .append(ScilabGraphConstants.HTML_END_CODE).append(ScilabGraphConstants.HTML_NEWLINE);
+
+        controller.getObjectProperty(o.getUID(), o.getKind(), ObjectProperties.GEOMETRY, vecValue);
+        result.append(XcosMessages.TOOLTIP_GEOMETRY).append(ScilabGraphConstants.HTML_BEGIN_CODE);
+        appendReduced(result, ScilabTypeCoder.toString(vecValue));
+        for (mxICell parent = o.getParent(); parent instanceof XcosCell; parent = parent.getParent())
+        {
+            XcosCell cellParent = (XcosCell) parent;
+            controller.getObjectProperty(cellParent.getUID(), cellParent.getKind(), ObjectProperties.GEOMETRY, vecValue);
+            result.append(ScilabGraphConstants.HTML_NEWLINE);
+            appendReduced(result, ScilabTypeCoder.toString(vecValue));
+        }
+        result.append(ScilabGraphConstants.HTML_END_CODE);
 
         result.append(ScilabGraphConstants.HTML_END);
         return result.toString();

@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
+ * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+ * Copyright (C) 2023 - Dassault Systèmes S.E. - Adeline CARNIS
  *
- * This file is released under the 3-clause BSD license. See COPYING-BSD.
+ * For more information, see the COPYING file which you should have received
+ * along with this program.
  *
  -->
 <refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" 
@@ -16,7 +19,7 @@
         <title>Syntax</title>
         <synopsis>
             v = varfun(f, t)
-            v = varfun(f, t, Name, Value)
+            v = varfun(f, t, OptionName, Value, ...)
         </synopsis>
     </refsynopsisdiv>
     <refsection>
@@ -25,7 +28,8 @@
             <varlistentry>
                 <term>f</term>
                 <listitem>
-                    <para>function to apply with prototype: y = f(x)</para>
+                    <para>function to apply with prototype: <literal>y = f(x)</literal></para>
+                    <para><literal>f</literal> must take one input argument</para>
                     <para/>
                 </listitem>
             </varlistentry>
@@ -36,19 +40,24 @@
                     <para/>
                 </listitem>
             </varlistentry>
+            <para>
+                Optional pairs <emphasis role="bold">OptionName, Value</emphasis> are:
+            </para>
+            <para/>
             <varlistentry>
-                <term>Name, Value</term>
+                <term><emphasis role="bold">"GroupingVariables"</emphasis>, variable names or variable indices</term>
                 <listitem>
-                    <para>
-                        <emphasis role="bold">Name: 'GroupingVariables', Value: variable names or variable indices</emphasis>: 
+                    <para> 
                         variables values are used to create unique groups.
                     </para>
                     <para/>
                 </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term><emphasis role="bold">"InputVariables"</emphasis>, variable names or variable indices</term>
                 <listitem>
-                    <para>
-                        <emphasis role="bold">Name: 'InputVariables', Value: variable names or variable indices</emphasis>: the 
-                        function will be apply only on this specified variables.
+                    <para> 
+                        the function will be apply only on this specified variables.
                     </para>
                     <para/>
                 </listitem>
@@ -56,7 +65,8 @@
             <varlistentry>
                 <term>v</term>
                 <listitem>
-                    <para>table or timeseries object (same object as t).</para>
+                    <para>output argument - <link linkend="table">table</link>
+                     or <link linkend="timeseries">timeseries</link> object (same object as t).</para>
                     <para/>
                 </listitem>
             </varlistentry>
@@ -65,7 +75,8 @@
     <refsection>
         <title>Description</title>
         <para>
-            The <emphasis role="bold">varfun</emphasis> function returns a table or timeseries (same object as t) 
+            The <emphasis role="bold">varfun</emphasis> function returns a <link linkend="table">table</link> or 
+            <link linkend="timeseries">timeseries</link> (same object as t) 
             where each variable (columns) contains the result of the function applied to each variable of t.
         </para>
         <para>
@@ -149,6 +160,18 @@
 
             v = varfun(sum, ts(:, "x1"))
         ]]>
+        </programlisting>
+        <programlisting role="example"><![CDATA[
+            timestamp = hours([0.352500; 0.352700; 0.352900; 0.353100; 0.353300; 0.353500; 0.353700; 0.353900]);
+            x1 = [1:8]';
+            x2 = ["Rx"; "Rx"; "Rx"; "Rx"; "Rx"; "Rx"; "Rx"; "Rx"];
+            msg = ["A   0   0   0"; "A A   0   0   0"; "A A A  0   0   0"; "A A A A   0   0   0"; "A A A A A   0   0   0"; ...
+            "A A A A A A  0   0   0"; "A A A A A A A  0   0   0"; "A A A A A A A A  0   0   0"];
+            ts = timeseries(timestamp, x1, x2, msg, "VariableNames", ["timestamp", "x1", "x2", "message"]);
+
+            f = #(x) -> (strsubst(x, " ", ""));
+            v = varfun(f, ts, "InputVariables", "message");
+            ]]>
         </programlisting>
         </para>
         <para><emphasis role="bold">v = varfun(f, t, "GroupingVariables", ["Var1", ...])</emphasis></para>

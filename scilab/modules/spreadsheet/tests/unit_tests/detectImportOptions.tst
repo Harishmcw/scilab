@@ -1,6 +1,6 @@
 // =============================================================================
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2024 - 3DS - Adeline CARNIS adeline.carnis@3ds.com
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Adeline CARNIS
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -44,3 +44,6 @@ ts = readtimeseries(fullfile(path, "t1.csv"), opts);
 assert_checkequal(ts.Properties.VariableNames, ["time", "val", "a", "b"]);
 expected = [string(datetime(2021, 11, 12, 1:4, 0, 0)'), string([zeros(4,1), [20; 24; 21; 24]]), ["on"; "on"; "off"; "on"]];
 assert_checkequal(string(ts), expected);
+
+// Test case-sensitivity on options
+assert_checktrue(execstr("detectImportOptions(fullfile(path, ""K_3.csv""), ""deLiMiTeR"", "" "")", "errcatch") == 0);

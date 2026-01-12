@@ -51,7 +51,9 @@ for i = 1:n
         a(i,j) = 1/(i+j-1);
     end
 end
- ]]></programlisting>
+
+a(end, end)
+]]></programlisting>
     </refsection>
     <refsection role="see also">
         <title>Voir aussi</title>
@@ -110,6 +112,12 @@ end
                             <literal>end=1</literal> ne sont plus possibles.
                         </listitem>
                     </itemizedlist>
+                </revdescription>
+            </revision>
+            <revision>
+                <revnumber>2026.0.0</revnumber>
+                <revdescription>
+                    <para><literal>end</literal> peut aussi représenter le dernier élement (ligne ou colonne) d'un tableau.</para>
                 </revdescription>
             </revision>
         </revhistory>

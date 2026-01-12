@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -10,9 +10,8 @@
 // along with this program.
 
 function out = hours(x)
-    fname = "hours";
-    if nargin <> 1 then
-        error(msprintf(gettext("%s: Wrong number of input argument: %d expected.\n"), fname, 1));
+    arguments
+        x {mustBeA(x, ["double", "duration"]), mustBeReal}
     end
 
     if type(x) == 1 then
@@ -21,9 +20,8 @@ function out = hours(x)
         else
             out = duration(x, 0, 0);
         end
-    elseif typeof(x) == "duration" then
-        out = x.duration / (60 * 60 * 1000);
     else
-        error(msprintf(gettext("%s: Wrong type for input argument #%d: real or duration expected.\n"), fname, 1));
+        // x is a duration
+        out = x.duration / (60 * 60 * 1000);
     end
 endfunction

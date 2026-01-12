@@ -1,6 +1,6 @@
 /*
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
- * Copyright (C) 2023 - 3DS - Antoine ELIAS
+ * Copyright (C) 2023 - Dassault Systèmes S.E. - Antoine ELIAS
  *
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
  *
@@ -55,7 +55,7 @@ types::Function::ReturnValue sci_nansum(types::typed_list& in, int _iRetCount, t
             in2[0] = d;
             return Overload::call(L"sum", in2, _iRetCount, out);
         }
+        default:
+            return Overload::call(L"%_nansum", in, _iRetCount, out);
     }
-
-    return Overload::call(L"%_nansum", in, _iRetCount, out);
 }

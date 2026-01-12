@@ -151,7 +151,7 @@ am__aclocal_m4_deps = $(top_srcdir)/m4/ax_cxx_compile_stdcxx.m4 \
 	$(top_srcdir)/m4/ltoptions.m4 $(top_srcdir)/m4/ltsugar.m4 \
 	$(top_srcdir)/m4/ltversion.m4 $(top_srcdir)/m4/lt~obsolete.m4 \
 	$(top_srcdir)/m4/mpi.m4 $(top_srcdir)/m4/ocaml.m4 \
-	$(top_srcdir)/m4/pcre.m4 $(top_srcdir)/m4/pkg.m4 \
+	$(top_srcdir)/m4/pkg.m4 $(top_srcdir)/m4/rapidjson.m4 \
 	$(top_srcdir)/m4/relocatable.m4 $(top_srcdir)/m4/swig.m4 \
 	$(top_srcdir)/m4/symlinks.m4 $(top_srcdir)/m4/tcltk.m4 \
 	$(top_srcdir)/m4/umfpack.m4 $(top_srcdir)/configure.ac
@@ -212,7 +212,6 @@ am__objects_1 = src/c/libscicore_algo_la-csignal.lo \
 	src/c/libscicore_algo_la-freeArrayOfString.lo \
 	src/c/libscicore_algo_la-getstaticdebuginfo.lo \
 	src/c/libscicore_algo_la-getdynamicdebuginfo.lo \
-	src/c/libscicore_algo_la-dynamic_gateways.lo \
 	src/c/libscicore_algo_la-setPrecisionFPU.lo \
 	src/c/libscicore_algo_la-getos.lo \
 	src/c/libscicore_algo_la-transposeMatrix.lo \
@@ -223,8 +222,6 @@ am__objects_1 = src/c/libscicore_algo_la-csignal.lo \
 	src/c/libscicore_algo_la-saveCWDInPreferences.lo \
 	src/c/libscicore_algo_la-getmaxMALLOC.lo \
 	src/c/libscicore_algo_la-sci_mem_alloc.lo \
-	src/c/hashtable/libscicore_algo_la-hashtable.lo \
-	src/c/hashtable/libscicore_algo_la-hashtable_utility.lo \
 	src/c/libscicore_algo_la-InitializePreferences.lo \
 	src/c/libscicore_algo_la-hasHandleType.lo \
 	src/c/libscicore_algo_la-hasUIControlStyle.lo
@@ -273,9 +270,11 @@ am__libscicore_la_SOURCES_DIST = sci_gateway/c/sci_getdebuginfo.c \
 	sci_gateway/cpp/sci_checkNamedArguments.cpp \
 	sci_gateway/cpp/sci_clear.cpp sci_gateway/cpp/sci_clearfun.cpp \
 	sci_gateway/cpp/sci_clearglobal.cpp \
-	sci_gateway/cpp/sci_debug.cpp sci_gateway/cpp/sci_errclear.cpp \
-	sci_gateway/cpp/sci_error.cpp sci_gateway/cpp/sci_exists.cpp \
-	sci_gateway/cpp/sci_exit.cpp sci_gateway/cpp/sci_isatty.cpp \
+	sci_gateway/cpp/sci_debug.cpp \
+	sci_gateway/cpp/sci_enumeration.cpp \
+	sci_gateway/cpp/sci_errclear.cpp sci_gateway/cpp/sci_error.cpp \
+	sci_gateway/cpp/sci_exists.cpp sci_gateway/cpp/sci_exit.cpp \
+	sci_gateway/cpp/sci_isatty.cpp \
 	sci_gateway/cpp/sci_fieldnames.cpp \
 	sci_gateway/cpp/sci_format.cpp \
 	sci_gateway/cpp/sci_funcprot.cpp \
@@ -287,19 +286,22 @@ am__libscicore_la_SOURCES_DIST = sci_gateway/c/sci_getdebuginfo.c \
 	sci_gateway/cpp/sci_getversion.cpp \
 	sci_gateway/cpp/sci_global.cpp sci_gateway/cpp/sci_hash.cpp \
 	sci_gateway/cpp/sci_ieee.cpp sci_gateway/cpp/sci_insert.cpp \
-	sci_gateway/cpp/sci_intppty.cpp \
+	sci_gateway/cpp/sci_intppty.cpp sci_gateway/cpp/sci_isa.cpp \
 	sci_gateway/cpp/sci_isfield.cpp \
 	sci_gateway/cpp/sci_isglobal.cpp \
 	sci_gateway/cpp/sci_lasterror.cpp sci_gateway/cpp/sci_list.cpp \
 	sci_gateway/cpp/sci_macr2tree.cpp \
-	sci_gateway/cpp/sci_makecell.cpp sci_gateway/cpp/sci_mlist.cpp \
+	sci_gateway/cpp/sci_makecell.cpp \
+	sci_gateway/cpp/sci_methods.cpp sci_gateway/cpp/sci_mlist.cpp \
 	sci_gateway/cpp/sci_mode.cpp sci_gateway/cpp/sci_newfun.cpp \
 	sci_gateway/cpp/sci_null.cpp \
 	sci_gateway/cpp/sci_oldEmptyBehaviour.cpp \
 	sci_gateway/cpp/sci_pause.cpp sci_gateway/cpp/sci_predef.cpp \
+	sci_gateway/cpp/sci_properties.cpp \
 	sci_gateway/cpp/sci_quit.cpp \
 	sci_gateway/cpp/sci_recursionlimit.cpp \
 	sci_gateway/cpp/sci_sciargs.cpp \
+	sci_gateway/cpp/sci_show_vtable.cpp \
 	sci_gateway/cpp/sci_skipArguments.cpp \
 	sci_gateway/cpp/sci_struct.cpp sci_gateway/cpp/sci_tlist.cpp \
 	sci_gateway/cpp/sci_type.cpp sci_gateway/cpp/sci_typename.cpp \
@@ -334,6 +336,7 @@ am__objects_7 = sci_gateway/cpp/libscicore_la-core_gw.lo \
 	sci_gateway/cpp/libscicore_la-sci_clearfun.lo \
 	sci_gateway/cpp/libscicore_la-sci_clearglobal.lo \
 	sci_gateway/cpp/libscicore_la-sci_debug.lo \
+	sci_gateway/cpp/libscicore_la-sci_enumeration.lo \
 	sci_gateway/cpp/libscicore_la-sci_errclear.lo \
 	sci_gateway/cpp/libscicore_la-sci_error.lo \
 	sci_gateway/cpp/libscicore_la-sci_exists.lo \
@@ -354,12 +357,14 @@ am__objects_7 = sci_gateway/cpp/libscicore_la-core_gw.lo \
 	sci_gateway/cpp/libscicore_la-sci_ieee.lo \
 	sci_gateway/cpp/libscicore_la-sci_insert.lo \
 	sci_gateway/cpp/libscicore_la-sci_intppty.lo \
+	sci_gateway/cpp/libscicore_la-sci_isa.lo \
 	sci_gateway/cpp/libscicore_la-sci_isfield.lo \
 	sci_gateway/cpp/libscicore_la-sci_isglobal.lo \
 	sci_gateway/cpp/libscicore_la-sci_lasterror.lo \
 	sci_gateway/cpp/libscicore_la-sci_list.lo \
 	sci_gateway/cpp/libscicore_la-sci_macr2tree.lo \
 	sci_gateway/cpp/libscicore_la-sci_makecell.lo \
+	sci_gateway/cpp/libscicore_la-sci_methods.lo \
 	sci_gateway/cpp/libscicore_la-sci_mlist.lo \
 	sci_gateway/cpp/libscicore_la-sci_mode.lo \
 	sci_gateway/cpp/libscicore_la-sci_newfun.lo \
@@ -367,9 +372,11 @@ am__objects_7 = sci_gateway/cpp/libscicore_la-core_gw.lo \
 	sci_gateway/cpp/libscicore_la-sci_oldEmptyBehaviour.lo \
 	sci_gateway/cpp/libscicore_la-sci_pause.lo \
 	sci_gateway/cpp/libscicore_la-sci_predef.lo \
+	sci_gateway/cpp/libscicore_la-sci_properties.lo \
 	sci_gateway/cpp/libscicore_la-sci_quit.lo \
 	sci_gateway/cpp/libscicore_la-sci_recursionlimit.lo \
 	sci_gateway/cpp/libscicore_la-sci_sciargs.lo \
+	sci_gateway/cpp/libscicore_la-sci_show_vtable.lo \
 	sci_gateway/cpp/libscicore_la-sci_skipArguments.lo \
 	sci_gateway/cpp/libscicore_la-sci_struct.lo \
 	sci_gateway/cpp/libscicore_la-sci_tlist.lo \
@@ -419,6 +426,7 @@ am__depfiles_remade =  \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_clearfun.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_clearglobal.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_debug.Plo \
+	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_enumeration.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_errclear.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_error.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_exists.Plo \
@@ -446,6 +454,7 @@ am__depfiles_remade =  \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_inspectorShowItem.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_inspectorShowUnreferencedItem.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_intppty.Plo \
+	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isa.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isatty.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isfield.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isglobal.Plo \
@@ -453,6 +462,7 @@ am__depfiles_remade =  \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_list.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_macr2tree.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_makecell.Plo \
+	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_methods.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_mlist.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_mode.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_newfun.Plo \
@@ -460,9 +470,11 @@ am__depfiles_remade =  \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_oldEmptyBehaviour.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_pause.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_predef.Plo \
+	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_properties.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_quit.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_recursionlimit.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_sciargs.Plo \
+	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_show_vtable.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_skipArguments.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_struct.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_tlist.Plo \
@@ -479,7 +491,6 @@ am__depfiles_remade =  \
 	src/c/$(DEPDIR)/libscicore_algo_la-backtrace.Plo \
 	src/c/$(DEPDIR)/libscicore_algo_la-commandwords.Plo \
 	src/c/$(DEPDIR)/libscicore_algo_la-csignal.Plo \
-	src/c/$(DEPDIR)/libscicore_algo_la-dynamic_gateways.Plo \
 	src/c/$(DEPDIR)/libscicore_algo_la-freeArrayOfString.Plo \
 	src/c/$(DEPDIR)/libscicore_algo_la-getcommandlineargs.Plo \
 	src/c/$(DEPDIR)/libscicore_algo_la-getdynamicdebuginfo.Plo \
@@ -502,8 +513,6 @@ am__depfiles_remade =  \
 	src/c/$(DEPDIR)/libscicore_algo_la-signal_mgmt.Plo \
 	src/c/$(DEPDIR)/libscicore_algo_la-suspendProcess.Plo \
 	src/c/$(DEPDIR)/libscicore_algo_la-transposeMatrix.Plo \
-	src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable.Plo \
-	src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable_utility.Plo \
 	src/cpp/$(DEPDIR)/libscicore_algo_la-InitScilab.Plo \
 	src/cpp/$(DEPDIR)/libscicore_algo_la-backtrace_print.Plo \
 	src/cpp/$(DEPDIR)/libscicore_algo_la-banner.Plo \
@@ -792,6 +801,7 @@ OBJEXT = @OBJEXT@
 OCAMLC = @OCAMLC@
 OCAMLCFLAGS = @OCAMLCFLAGS@
 OCAMLDEP = @OCAMLDEP@
+OCAMLFIND = @OCAMLFIND@
 OCAMLLEX = @OCAMLLEX@
 OCAMLOPT = @OCAMLOPT@
 OCAMLOPTFLAGS = @OCAMLOPTFLAGS@
@@ -815,15 +825,15 @@ PACKAGE_TARNAME = @PACKAGE_TARNAME@
 PACKAGE_URL = @PACKAGE_URL@
 PACKAGE_VERSION = @PACKAGE_VERSION@
 PATH_SEPARATOR = @PATH_SEPARATOR@
-PCRE_CFLAGS = @PCRE_CFLAGS@
-PCRE_CONFIG = @PCRE_CONFIG@
-PCRE_LIBS = @PCRE_LIBS@
-PCRE_VERSION = @PCRE_VERSION@
+PCRE2_CFLAGS = @PCRE2_CFLAGS@
+PCRE2_LDFLAGS = @PCRE2_LDFLAGS@
+PCRE2_LIBS = @PCRE2_LIBS@
 PKG_CONFIG = @PKG_CONFIG@
 POSUB = @POSUB@
 POW_LIB = @POW_LIB@
 PYTHON = @PYTHON@
 RANLIB = @RANLIB@
+RAPIDJSON_CPPFLAGS = @RAPIDJSON_CPPFLAGS@
 RELOCATABLE = @RELOCATABLE@
 RT_LIB = @RT_LIB@
 SAXON = @SAXON@
@@ -949,7 +959,6 @@ CORE_C_SOURCES = \
     src/c/freeArrayOfString.c \
     src/c/getstaticdebuginfo.c \
     src/c/getdynamicdebuginfo.c \
-    src/c/dynamic_gateways.c \
     src/c/setPrecisionFPU.c \
     src/c/getos.c \
     src/c/transposeMatrix.c \
@@ -960,8 +969,6 @@ CORE_C_SOURCES = \
     src/c/saveCWDInPreferences.c \
     src/c/getmaxMALLOC.c \
     src/c/sci_mem_alloc.c \
-    src/c/hashtable/hashtable.c \
-    src/c/hashtable/hashtable_utility.c \
     src/c/InitializePreferences.c \
     src/c/hasHandleType.c \
     src/c/hasUIControlStyle.c
@@ -1012,9 +1019,11 @@ GATEWAY_CPP_SOURCES = sci_gateway/cpp/core_gw.cpp \
 	sci_gateway/cpp/sci_checkNamedArguments.cpp \
 	sci_gateway/cpp/sci_clear.cpp sci_gateway/cpp/sci_clearfun.cpp \
 	sci_gateway/cpp/sci_clearglobal.cpp \
-	sci_gateway/cpp/sci_debug.cpp sci_gateway/cpp/sci_errclear.cpp \
-	sci_gateway/cpp/sci_error.cpp sci_gateway/cpp/sci_exists.cpp \
-	sci_gateway/cpp/sci_exit.cpp sci_gateway/cpp/sci_isatty.cpp \
+	sci_gateway/cpp/sci_debug.cpp \
+	sci_gateway/cpp/sci_enumeration.cpp \
+	sci_gateway/cpp/sci_errclear.cpp sci_gateway/cpp/sci_error.cpp \
+	sci_gateway/cpp/sci_exists.cpp sci_gateway/cpp/sci_exit.cpp \
+	sci_gateway/cpp/sci_isatty.cpp \
 	sci_gateway/cpp/sci_fieldnames.cpp \
 	sci_gateway/cpp/sci_format.cpp \
 	sci_gateway/cpp/sci_funcprot.cpp \
@@ -1026,19 +1035,22 @@ GATEWAY_CPP_SOURCES = sci_gateway/cpp/core_gw.cpp \
 	sci_gateway/cpp/sci_getversion.cpp \
 	sci_gateway/cpp/sci_global.cpp sci_gateway/cpp/sci_hash.cpp \
 	sci_gateway/cpp/sci_ieee.cpp sci_gateway/cpp/sci_insert.cpp \
-	sci_gateway/cpp/sci_intppty.cpp \
+	sci_gateway/cpp/sci_intppty.cpp sci_gateway/cpp/sci_isa.cpp \
 	sci_gateway/cpp/sci_isfield.cpp \
 	sci_gateway/cpp/sci_isglobal.cpp \
 	sci_gateway/cpp/sci_lasterror.cpp sci_gateway/cpp/sci_list.cpp \
 	sci_gateway/cpp/sci_macr2tree.cpp \
-	sci_gateway/cpp/sci_makecell.cpp sci_gateway/cpp/sci_mlist.cpp \
+	sci_gateway/cpp/sci_makecell.cpp \
+	sci_gateway/cpp/sci_methods.cpp sci_gateway/cpp/sci_mlist.cpp \
 	sci_gateway/cpp/sci_mode.cpp sci_gateway/cpp/sci_newfun.cpp \
 	sci_gateway/cpp/sci_null.cpp \
 	sci_gateway/cpp/sci_oldEmptyBehaviour.cpp \
 	sci_gateway/cpp/sci_pause.cpp sci_gateway/cpp/sci_predef.cpp \
+	sci_gateway/cpp/sci_properties.cpp \
 	sci_gateway/cpp/sci_quit.cpp \
 	sci_gateway/cpp/sci_recursionlimit.cpp \
 	sci_gateway/cpp/sci_sciargs.cpp \
+	sci_gateway/cpp/sci_show_vtable.cpp \
 	sci_gateway/cpp/sci_skipArguments.cpp \
 	sci_gateway/cpp/sci_struct.cpp sci_gateway/cpp/sci_tlist.cpp \
 	sci_gateway/cpp/sci_type.cpp sci_gateway/cpp/sci_typename.cpp \
@@ -1127,8 +1139,6 @@ includes/getcommandlineargs.h \
 includes/getmemory.h \
 includes/getos.h \
 includes/getversion.h \
-includes/hashtable.h \
-includes/hashtable_utility.h \
 includes/machine.h \
 includes/PATH_MAX.h \
 includes/scilabDefaults.h \
@@ -1334,8 +1344,6 @@ src/c/libscicore_algo_la-getstaticdebuginfo.lo: src/c/$(am__dirstamp) \
 	src/c/$(DEPDIR)/$(am__dirstamp)
 src/c/libscicore_algo_la-getdynamicdebuginfo.lo:  \
 	src/c/$(am__dirstamp) src/c/$(DEPDIR)/$(am__dirstamp)
-src/c/libscicore_algo_la-dynamic_gateways.lo: src/c/$(am__dirstamp) \
-	src/c/$(DEPDIR)/$(am__dirstamp)
 src/c/libscicore_algo_la-setPrecisionFPU.lo: src/c/$(am__dirstamp) \
 	src/c/$(DEPDIR)/$(am__dirstamp)
 src/c/libscicore_algo_la-getos.lo: src/c/$(am__dirstamp) \
@@ -1356,18 +1364,6 @@ src/c/libscicore_algo_la-getmaxMALLOC.lo: src/c/$(am__dirstamp) \
 	src/c/$(DEPDIR)/$(am__dirstamp)
 src/c/libscicore_algo_la-sci_mem_alloc.lo: src/c/$(am__dirstamp) \
 	src/c/$(DEPDIR)/$(am__dirstamp)
-src/c/hashtable/$(am__dirstamp):
-	@$(MKDIR_P) src/c/hashtable
-	@: > src/c/hashtable/$(am__dirstamp)
-src/c/hashtable/$(DEPDIR)/$(am__dirstamp):
-	@$(MKDIR_P) src/c/hashtable/$(DEPDIR)
-	@: > src/c/hashtable/$(DEPDIR)/$(am__dirstamp)
-src/c/hashtable/libscicore_algo_la-hashtable.lo:  \
-	src/c/hashtable/$(am__dirstamp) \
-	src/c/hashtable/$(DEPDIR)/$(am__dirstamp)
-src/c/hashtable/libscicore_algo_la-hashtable_utility.lo:  \
-	src/c/hashtable/$(am__dirstamp) \
-	src/c/hashtable/$(DEPDIR)/$(am__dirstamp)
 src/c/libscicore_algo_la-InitializePreferences.lo:  \
 	src/c/$(am__dirstamp) src/c/$(DEPDIR)/$(am__dirstamp)
 src/c/libscicore_algo_la-hasHandleType.lo: src/c/$(am__dirstamp) \
@@ -1503,6 +1499,9 @@ sci_gateway/cpp/libscicore_la-sci_clearglobal.lo:  \
 sci_gateway/cpp/libscicore_la-sci_debug.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
+sci_gateway/cpp/libscicore_la-sci_enumeration.lo:  \
+	sci_gateway/cpp/$(am__dirstamp) \
+	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/cpp/libscicore_la-sci_errclear.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
@@ -1563,6 +1562,9 @@ sci_gateway/cpp/libscicore_la-sci_insert.lo:  \
 sci_gateway/cpp/libscicore_la-sci_intppty.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
+sci_gateway/cpp/libscicore_la-sci_isa.lo:  \
+	sci_gateway/cpp/$(am__dirstamp) \
+	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/cpp/libscicore_la-sci_isfield.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
@@ -1579,6 +1581,9 @@ sci_gateway/cpp/libscicore_la-sci_macr2tree.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/cpp/libscicore_la-sci_makecell.lo:  \
+	sci_gateway/cpp/$(am__dirstamp) \
+	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
+sci_gateway/cpp/libscicore_la-sci_methods.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/cpp/libscicore_la-sci_mlist.lo:  \
@@ -1602,6 +1607,9 @@ sci_gateway/cpp/libscicore_la-sci_pause.lo:  \
 sci_gateway/cpp/libscicore_la-sci_predef.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
+sci_gateway/cpp/libscicore_la-sci_properties.lo:  \
+	sci_gateway/cpp/$(am__dirstamp) \
+	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/cpp/libscicore_la-sci_quit.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
@@ -1609,6 +1617,9 @@ sci_gateway/cpp/libscicore_la-sci_recursionlimit.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/cpp/libscicore_la-sci_sciargs.lo:  \
+	sci_gateway/cpp/$(am__dirstamp) \
+	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
+sci_gateway/cpp/libscicore_la-sci_show_vtable.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/cpp/libscicore_la-sci_skipArguments.lo:  \
@@ -1680,8 +1691,6 @@ mostlyclean-compile:
 	-rm -f sci_gateway/cpp/*.lo
 	-rm -f src/c/*.$(OBJEXT)
 	-rm -f src/c/*.lo
-	-rm -f src/c/hashtable/*.$(OBJEXT)
-	-rm -f src/c/hashtable/*.lo
 	-rm -f src/cpp/*.$(OBJEXT)
 	-rm -f src/cpp/*.lo
 	-rm -f src/cpp/hash/*.$(OBJEXT)
@@ -1704,6 +1713,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_clearfun.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_clearglobal.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_debug.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_enumeration.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_errclear.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_error.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_exists.Plo@am__quote@ # am--include-marker
@@ -1731,6 +1741,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_inspectorShowItem.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_inspectorShowUnreferencedItem.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_intppty.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isa.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isatty.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isfield.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isglobal.Plo@am__quote@ # am--include-marker
@@ -1738,6 +1749,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_list.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_macr2tree.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_makecell.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_methods.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_mlist.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_mode.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_newfun.Plo@am__quote@ # am--include-marker
@@ -1745,9 +1757,11 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_oldEmptyBehaviour.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_pause.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_predef.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_properties.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_quit.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_recursionlimit.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_sciargs.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_show_vtable.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_skipArguments.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_struct.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_tlist.Plo@am__quote@ # am--include-marker
@@ -1764,7 +1778,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libscicore_algo_la-backtrace.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libscicore_algo_la-commandwords.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libscicore_algo_la-csignal.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libscicore_algo_la-dynamic_gateways.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libscicore_algo_la-freeArrayOfString.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libscicore_algo_la-getcommandlineargs.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libscicore_algo_la-getdynamicdebuginfo.Plo@am__quote@ # am--include-marker
@@ -1787,8 +1800,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libscicore_algo_la-signal_mgmt.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libscicore_algo_la-suspendProcess.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libscicore_algo_la-transposeMatrix.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable_utility.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscicore_algo_la-InitScilab.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscicore_algo_la-backtrace_print.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libscicore_algo_la-banner.Plo@am__quote@ # am--include-marker
@@ -1938,13 +1949,6 @@ src/c/libscicore_algo_la-getdynamicdebuginfo.lo: src/c/getdynamicdebuginfo.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/c/libscicore_algo_la-getdynamicdebuginfo.lo `test -f 'src/c/getdynamicdebuginfo.c' || echo '$(srcdir)/'`src/c/getdynamicdebuginfo.c
 
-src/c/libscicore_algo_la-dynamic_gateways.lo: src/c/dynamic_gateways.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/c/libscicore_algo_la-dynamic_gateways.lo -MD -MP -MF src/c/$(DEPDIR)/libscicore_algo_la-dynamic_gateways.Tpo -c -o src/c/libscicore_algo_la-dynamic_gateways.lo `test -f 'src/c/dynamic_gateways.c' || echo '$(srcdir)/'`src/c/dynamic_gateways.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) src/c/$(DEPDIR)/libscicore_algo_la-dynamic_gateways.Tpo src/c/$(DEPDIR)/libscicore_algo_la-dynamic_gateways.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='src/c/dynamic_gateways.c' object='src/c/libscicore_algo_la-dynamic_gateways.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/c/libscicore_algo_la-dynamic_gateways.lo `test -f 'src/c/dynamic_gateways.c' || echo '$(srcdir)/'`src/c/dynamic_gateways.c
-
 src/c/libscicore_algo_la-setPrecisionFPU.lo: src/c/setPrecisionFPU.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/c/libscicore_algo_la-setPrecisionFPU.lo -MD -MP -MF src/c/$(DEPDIR)/libscicore_algo_la-setPrecisionFPU.Tpo -c -o src/c/libscicore_algo_la-setPrecisionFPU.lo `test -f 'src/c/setPrecisionFPU.c' || echo '$(srcdir)/'`src/c/setPrecisionFPU.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) src/c/$(DEPDIR)/libscicore_algo_la-setPrecisionFPU.Tpo src/c/$(DEPDIR)/libscicore_algo_la-setPrecisionFPU.Plo
@@ -2014,20 +2018,6 @@ src/c/libscicore_algo_la-sci_mem_alloc.lo: src/c/sci_mem_alloc.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='src/c/sci_mem_alloc.c' object='src/c/libscicore_algo_la-sci_mem_alloc.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/c/libscicore_algo_la-sci_mem_alloc.lo `test -f 'src/c/sci_mem_alloc.c' || echo '$(srcdir)/'`src/c/sci_mem_alloc.c
-
-src/c/hashtable/libscicore_algo_la-hashtable.lo: src/c/hashtable/hashtable.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/c/hashtable/libscicore_algo_la-hashtable.lo -MD -MP -MF src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable.Tpo -c -o src/c/hashtable/libscicore_algo_la-hashtable.lo `test -f 'src/c/hashtable/hashtable.c' || echo '$(srcdir)/'`src/c/hashtable/hashtable.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable.Tpo src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='src/c/hashtable/hashtable.c' object='src/c/hashtable/libscicore_algo_la-hashtable.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/c/hashtable/libscicore_algo_la-hashtable.lo `test -f 'src/c/hashtable/hashtable.c' || echo '$(srcdir)/'`src/c/hashtable/hashtable.c
-
-src/c/hashtable/libscicore_algo_la-hashtable_utility.lo: src/c/hashtable/hashtable_utility.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/c/hashtable/libscicore_algo_la-hashtable_utility.lo -MD -MP -MF src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable_utility.Tpo -c -o src/c/hashtable/libscicore_algo_la-hashtable_utility.lo `test -f 'src/c/hashtable/hashtable_utility.c' || echo '$(srcdir)/'`src/c/hashtable/hashtable_utility.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable_utility.Tpo src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable_utility.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='src/c/hashtable/hashtable_utility.c' object='src/c/hashtable/libscicore_algo_la-hashtable_utility.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/c/hashtable/libscicore_algo_la-hashtable_utility.lo `test -f 'src/c/hashtable/hashtable_utility.c' || echo '$(srcdir)/'`src/c/hashtable/hashtable_utility.c
 
 src/c/libscicore_algo_la-InitializePreferences.lo: src/c/InitializePreferences.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/c/libscicore_algo_la-InitializePreferences.lo -MD -MP -MF src/c/$(DEPDIR)/libscicore_algo_la-InitializePreferences.Tpo -c -o src/c/libscicore_algo_la-InitializePreferences.lo `test -f 'src/c/InitializePreferences.c' || echo '$(srcdir)/'`src/c/InitializePreferences.c
@@ -2298,6 +2288,13 @@ sci_gateway/cpp/libscicore_la-sci_debug.lo: sci_gateway/cpp/sci_debug.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscicore_la-sci_debug.lo `test -f 'sci_gateway/cpp/sci_debug.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_debug.cpp
 
+sci_gateway/cpp/libscicore_la-sci_enumeration.lo: sci_gateway/cpp/sci_enumeration.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscicore_la-sci_enumeration.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_enumeration.Tpo -c -o sci_gateway/cpp/libscicore_la-sci_enumeration.lo `test -f 'sci_gateway/cpp/sci_enumeration.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_enumeration.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_enumeration.Tpo sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_enumeration.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='sci_gateway/cpp/sci_enumeration.cpp' object='sci_gateway/cpp/libscicore_la-sci_enumeration.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscicore_la-sci_enumeration.lo `test -f 'sci_gateway/cpp/sci_enumeration.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_enumeration.cpp
+
 sci_gateway/cpp/libscicore_la-sci_errclear.lo: sci_gateway/cpp/sci_errclear.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscicore_la-sci_errclear.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_errclear.Tpo -c -o sci_gateway/cpp/libscicore_la-sci_errclear.lo `test -f 'sci_gateway/cpp/sci_errclear.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_errclear.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_errclear.Tpo sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_errclear.Plo
@@ -2438,6 +2435,13 @@ sci_gateway/cpp/libscicore_la-sci_intppty.lo: sci_gateway/cpp/sci_intppty.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscicore_la-sci_intppty.lo `test -f 'sci_gateway/cpp/sci_intppty.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_intppty.cpp
 
+sci_gateway/cpp/libscicore_la-sci_isa.lo: sci_gateway/cpp/sci_isa.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscicore_la-sci_isa.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isa.Tpo -c -o sci_gateway/cpp/libscicore_la-sci_isa.lo `test -f 'sci_gateway/cpp/sci_isa.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_isa.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isa.Tpo sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isa.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='sci_gateway/cpp/sci_isa.cpp' object='sci_gateway/cpp/libscicore_la-sci_isa.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscicore_la-sci_isa.lo `test -f 'sci_gateway/cpp/sci_isa.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_isa.cpp
+
 sci_gateway/cpp/libscicore_la-sci_isfield.lo: sci_gateway/cpp/sci_isfield.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscicore_la-sci_isfield.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isfield.Tpo -c -o sci_gateway/cpp/libscicore_la-sci_isfield.lo `test -f 'sci_gateway/cpp/sci_isfield.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_isfield.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isfield.Tpo sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isfield.Plo
@@ -2479,6 +2483,13 @@ sci_gateway/cpp/libscicore_la-sci_makecell.lo: sci_gateway/cpp/sci_makecell.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='sci_gateway/cpp/sci_makecell.cpp' object='sci_gateway/cpp/libscicore_la-sci_makecell.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscicore_la-sci_makecell.lo `test -f 'sci_gateway/cpp/sci_makecell.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_makecell.cpp
+
+sci_gateway/cpp/libscicore_la-sci_methods.lo: sci_gateway/cpp/sci_methods.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscicore_la-sci_methods.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_methods.Tpo -c -o sci_gateway/cpp/libscicore_la-sci_methods.lo `test -f 'sci_gateway/cpp/sci_methods.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_methods.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_methods.Tpo sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_methods.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='sci_gateway/cpp/sci_methods.cpp' object='sci_gateway/cpp/libscicore_la-sci_methods.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscicore_la-sci_methods.lo `test -f 'sci_gateway/cpp/sci_methods.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_methods.cpp
 
 sci_gateway/cpp/libscicore_la-sci_mlist.lo: sci_gateway/cpp/sci_mlist.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscicore_la-sci_mlist.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_mlist.Tpo -c -o sci_gateway/cpp/libscicore_la-sci_mlist.lo `test -f 'sci_gateway/cpp/sci_mlist.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_mlist.cpp
@@ -2529,6 +2540,13 @@ sci_gateway/cpp/libscicore_la-sci_predef.lo: sci_gateway/cpp/sci_predef.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscicore_la-sci_predef.lo `test -f 'sci_gateway/cpp/sci_predef.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_predef.cpp
 
+sci_gateway/cpp/libscicore_la-sci_properties.lo: sci_gateway/cpp/sci_properties.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscicore_la-sci_properties.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_properties.Tpo -c -o sci_gateway/cpp/libscicore_la-sci_properties.lo `test -f 'sci_gateway/cpp/sci_properties.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_properties.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_properties.Tpo sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_properties.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='sci_gateway/cpp/sci_properties.cpp' object='sci_gateway/cpp/libscicore_la-sci_properties.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscicore_la-sci_properties.lo `test -f 'sci_gateway/cpp/sci_properties.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_properties.cpp
+
 sci_gateway/cpp/libscicore_la-sci_quit.lo: sci_gateway/cpp/sci_quit.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscicore_la-sci_quit.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_quit.Tpo -c -o sci_gateway/cpp/libscicore_la-sci_quit.lo `test -f 'sci_gateway/cpp/sci_quit.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_quit.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_quit.Tpo sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_quit.Plo
@@ -2549,6 +2567,13 @@ sci_gateway/cpp/libscicore_la-sci_sciargs.lo: sci_gateway/cpp/sci_sciargs.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='sci_gateway/cpp/sci_sciargs.cpp' object='sci_gateway/cpp/libscicore_la-sci_sciargs.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscicore_la-sci_sciargs.lo `test -f 'sci_gateway/cpp/sci_sciargs.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_sciargs.cpp
+
+sci_gateway/cpp/libscicore_la-sci_show_vtable.lo: sci_gateway/cpp/sci_show_vtable.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscicore_la-sci_show_vtable.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_show_vtable.Tpo -c -o sci_gateway/cpp/libscicore_la-sci_show_vtable.lo `test -f 'sci_gateway/cpp/sci_show_vtable.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_show_vtable.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_show_vtable.Tpo sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_show_vtable.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='sci_gateway/cpp/sci_show_vtable.cpp' object='sci_gateway/cpp/libscicore_la-sci_show_vtable.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libscicore_la-sci_show_vtable.lo `test -f 'sci_gateway/cpp/sci_show_vtable.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_show_vtable.cpp
 
 sci_gateway/cpp/libscicore_la-sci_skipArguments.lo: sci_gateway/cpp/sci_skipArguments.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libscicore_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libscicore_la-sci_skipArguments.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_skipArguments.Tpo -c -o sci_gateway/cpp/libscicore_la-sci_skipArguments.lo `test -f 'sci_gateway/cpp/sci_skipArguments.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_skipArguments.cpp
@@ -2700,7 +2725,6 @@ clean-libtool:
 	-rm -rf sci_gateway/c/.libs sci_gateway/c/_libs
 	-rm -rf sci_gateway/cpp/.libs sci_gateway/cpp/_libs
 	-rm -rf src/c/.libs src/c/_libs
-	-rm -rf src/c/hashtable/.libs src/c/hashtable/_libs
 	-rm -rf src/cpp/.libs src/cpp/_libs
 	-rm -rf src/cpp/hash/.libs src/cpp/hash/_libs
 	-rm -rf src/fortran/.libs src/fortran/_libs
@@ -2913,8 +2937,6 @@ distclean-generic:
 	-rm -f sci_gateway/cpp/$(am__dirstamp)
 	-rm -f src/c/$(DEPDIR)/$(am__dirstamp)
 	-rm -f src/c/$(am__dirstamp)
-	-rm -f src/c/hashtable/$(DEPDIR)/$(am__dirstamp)
-	-rm -f src/c/hashtable/$(am__dirstamp)
 	-rm -f src/cpp/$(DEPDIR)/$(am__dirstamp)
 	-rm -f src/cpp/$(am__dirstamp)
 	-rm -f src/cpp/hash/$(DEPDIR)/$(am__dirstamp)
@@ -2943,6 +2965,7 @@ distclean: distclean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_clearfun.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_clearglobal.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_debug.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_enumeration.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_errclear.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_error.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_exists.Plo
@@ -2970,6 +2993,7 @@ distclean: distclean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_inspectorShowItem.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_inspectorShowUnreferencedItem.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_intppty.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isa.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isatty.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isfield.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isglobal.Plo
@@ -2977,6 +3001,7 @@ distclean: distclean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_list.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_macr2tree.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_makecell.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_methods.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_mlist.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_mode.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_newfun.Plo
@@ -2984,9 +3009,11 @@ distclean: distclean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_oldEmptyBehaviour.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_pause.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_predef.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_properties.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_quit.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_recursionlimit.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_sciargs.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_show_vtable.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_skipArguments.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_struct.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_tlist.Plo
@@ -3003,7 +3030,6 @@ distclean: distclean-am
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-backtrace.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-commandwords.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-csignal.Plo
-	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-dynamic_gateways.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-freeArrayOfString.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-getcommandlineargs.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-getdynamicdebuginfo.Plo
@@ -3026,8 +3052,6 @@ distclean: distclean-am
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-signal_mgmt.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-suspendProcess.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-transposeMatrix.Plo
-	-rm -f src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable.Plo
-	-rm -f src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable_utility.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscicore_algo_la-InitScilab.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscicore_algo_la-backtrace_print.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscicore_algo_la-banner.Plo
@@ -3107,6 +3131,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_clearfun.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_clearglobal.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_debug.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_enumeration.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_errclear.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_error.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_exists.Plo
@@ -3134,6 +3159,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_inspectorShowItem.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_inspectorShowUnreferencedItem.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_intppty.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isa.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isatty.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isfield.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_isglobal.Plo
@@ -3141,6 +3167,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_list.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_macr2tree.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_makecell.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_methods.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_mlist.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_mode.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_newfun.Plo
@@ -3148,9 +3175,11 @@ maintainer-clean: maintainer-clean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_oldEmptyBehaviour.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_pause.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_predef.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_properties.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_quit.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_recursionlimit.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_sciargs.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_show_vtable.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_skipArguments.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_struct.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libscicore_la-sci_tlist.Plo
@@ -3167,7 +3196,6 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-backtrace.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-commandwords.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-csignal.Plo
-	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-dynamic_gateways.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-freeArrayOfString.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-getcommandlineargs.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-getdynamicdebuginfo.Plo
@@ -3190,8 +3218,6 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-signal_mgmt.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-suspendProcess.Plo
 	-rm -f src/c/$(DEPDIR)/libscicore_algo_la-transposeMatrix.Plo
-	-rm -f src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable.Plo
-	-rm -f src/c/hashtable/$(DEPDIR)/libscicore_algo_la-hashtable_utility.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscicore_algo_la-InitScilab.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscicore_algo_la-backtrace_print.Plo
 	-rm -f src/cpp/$(DEPDIR)/libscicore_algo_la-banner.Plo
@@ -3403,13 +3429,14 @@ install-data-local:
 	for dir in $(TESTS_DIR) $(TESTS_DIREXT) ; do \
 	  if test -d $(srcdir)/$$dir/; then \
 	    $(mkinstalldirs) $(DESTDIR)$(pkgmacrosdir)/$$dir && \
-		  for file in `find $(srcdir)/$$dir | sed "s|^$(srcdir)/$$dir||" 2>/dev/null`; do \
+		  find $(srcdir)/$$dir -print0 | sed -z "s|^$(srcdir)/$$dir||" 2>/dev/null | \
+		  while IFS= read -r -d '' file; do \
 		    if test -d "$(srcdir)/$$dir/$$file"; then \
 			  echo $(mkinstalldirs) $(DESTDIR)$(pkgmacrosdir)/$$dir/$$file; \
 			  $(mkinstalldirs) "$(DESTDIR)$(pkgmacrosdir)/$$dir/$$file"; \
 		    else \
-		      echo "$(INSTALL_DATA) $(srcdir)/$$dir/$$file $(DESTDIR)$(pkgmacrosdir)/`dirname $$dir/$$file`" ; \
-	    	  $(INSTALL_DATA) "$(srcdir)/$$dir/$$file" "$(DESTDIR)$(pkgmacrosdir)/`dirname $$dir/$$file`" ; \
+		      echo "$(INSTALL_DATA) $(srcdir)/$$dir/$$file $(DESTDIR)$(pkgmacrosdir)/$$(dirname "$$dir/$$file")" ; \
+	    	  $(INSTALL_DATA) "$(srcdir)/$$dir/$$file" "$(DESTDIR)$(pkgmacrosdir)/$$(dirname "$$dir/$$file")" ; \
 		    fi \
 		  done; \
 	  fi; \

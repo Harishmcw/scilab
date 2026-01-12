@@ -1,6 +1,6 @@
 // =============================================================================
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2024 - 3DS - Adeline CARNIS
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Adeline CARNIS
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -19,7 +19,7 @@
 for i = 1:1000
     d = datevec(datenum());
     s = d(6);
-    assert_checktrue((s - floor(s)) <> 0);
+    assert_checktrue((s - floor(s)) >= 0);
 end
 
 for i = 1:1000

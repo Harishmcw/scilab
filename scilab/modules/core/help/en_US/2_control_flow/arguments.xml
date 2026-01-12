@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
- * Copyright (C) 2023 - 3DS - Antoine ELIAS
+ * Copyright (C) 2023 - Dassault Systèmes S.E. - Antoine ELIAS
  -->
 <refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="arguments">
     <refnamediv>
         <refname>arguments</refname>
-        <refpurpose>keyword to check function arguments</refpurpose>
-        <refpurpose>Arguments block must be the expression in the function.</refpurpose>
+        <refpurpose>keyword to check function arguments. Arguments block must be the expression in the function.</refpurpose>
     </refnamediv>
     <refsynopsisdiv>
         <title>Syntax</title>
@@ -71,7 +70,7 @@
                         Each validator must be validate to accept the input.
                     </para>
                     <para>
-                        <link linkend="arguments_validators">List of validators</link> 
+                        <link linkend="arguments_validators">List of validators</link>
                     </para>
                 </listitem>
             </varlistentry>

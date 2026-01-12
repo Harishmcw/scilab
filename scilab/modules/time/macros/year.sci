@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -10,12 +10,8 @@
 // along with this program.
 
 function y = year(dt)
-    if nargin <> 1 then
-        error(msprintf(_("%s: Wrong number of input argument(s): %d expected.\n"), "year", 1));
-    end
-    
-    if ~isdatetime(dt) then
-        error(msprintf(_("%s: Wrong type for input argument #%d: datetime expected.\n"), "year", 1));
+    arguments
+        dt {mustBeA(dt, ["datetime"])}
     end
 
     y = dt.Year;

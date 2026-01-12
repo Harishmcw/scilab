@@ -18,6 +18,7 @@
 #include "tlist.hxx"
 #include "overload.hxx"
 #include "user.hxx"
+#include "object.hxx"
 
 extern "C"
 {
@@ -44,9 +45,7 @@ static int cmpNames(const void *a, const void *b)
 /*--------------------------------------------------------------------------*/
 char **getfieldsdictionary(char *lineBeforeCaret, char *pattern, int *size)
 {
-    int rc = 0;
     wchar_t **pstData = NULL;
-    char **fields = NULL;
     char *pstVar = NULL;
     wchar_t* pwstVar = NULL;
     int iXlist = 0;
@@ -162,7 +161,24 @@ char **getfieldsdictionary(char *lineBeforeCaret, char *pattern, int *size)
                 return NULL;
             }
 
-            pFields = pIT->getAs<types::UserType>()->getFields();
+            pFields = pUT->getFields();
+            if (pFields == NULL)
+            {
+                return NULL;
+            }
+
+            iSize = pFields->getSize();
+            break;
+        }
+        case types::InternalType::ScilabObject:
+        {
+            types::Object* obj = pIT->getAs<types::Object>();
+            if (obj->hasGetFields() == false)
+            {
+                return NULL;
+            }
+
+            pFields = obj->getFields();
             if (pFields == NULL)
             {
                 return NULL;
@@ -180,14 +196,26 @@ char **getfieldsdictionary(char *lineBeforeCaret, char *pattern, int *size)
     int iLast = 0;
     char** _fields = (char**)MALLOC(sizeof(char*) * (iSize + 1));
     wchar_t* wpattern = to_wide_string(pattern);
+    int iPatternLength = std::wcslen(wpattern);
     for (int i = iXlist; i < (iSize + iXlist); ++i)
     {
         // fieldnames can be empty strings or only spaces (used for splitting sets of
         // properties when displaying containers). They are just ignored when composing
         // the completion set.
-        if (!std::isspace(pstData[i][0]) && wcsstr(pstData[i], wpattern) == pstData[i])
+        if (!std::isspace(pstData[i][0]) && iPatternLength <= std::wcslen(pstData[i]))
         {
-            _fields[iLast++] = wide_string_to_UTF8(pstData[i]);
+            bool bMatch = TRUE;
+            for (int k = 0; k < iPatternLength; k++) {
+                if (std::tolower(wpattern[k]) != std::tolower(pstData[i][k]))
+                {
+                    bMatch = FALSE;
+                    break;
+                }
+            }
+            if (bMatch)
+            {
+                 _fields[iLast++] = wide_string_to_UTF8(pstData[i]);   
+            }            
         }
 
     }

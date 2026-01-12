@@ -2,7 +2,7 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 // Copyright (C) 2020-2022 - UTC - Stéphane MOTTELET
 //
-// This file is hereby licensed under the terms of the GNU GPL v3.0,
+// This file is hereby licensed under the terms of the GNU GPL v2.0,
 // For more information, see the COPYING file which you should have received
 //
 //--------------------------------------------------------------------------
@@ -115,8 +115,7 @@ bool spCompGeneric::setComputeParameters(types::typed_list& in, types::optional_
         }
         // Check if pattern is symmetric
         int iValueIndex = 0;
-        int iNonZerosInRow = 0;
-
+        
         std::vector<int> index;
         index.reserve(m_iNonZeros);
         for (int i = 0; i < m_iNbRows; i++)

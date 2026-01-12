@@ -35,7 +35,7 @@ struct CommandRec
     int       m_isInterruptible;      /* 1 if the command execution can be interrupted */
     command_origin_t     m_iCommandOrigin;       /* Indicate who have stored the command (ie: console, tcl) */
     CommandRec(char* command, ast::Exp* tree, int isPrioritary, int isInterruptible, command_origin_t iCmdOrigin) :
-        m_command(command), m_tree(tree), m_isInterruptible(isInterruptible), m_isPrioritary(isPrioritary), m_iCommandOrigin(iCmdOrigin) {}
+        m_command(command), m_tree(tree), m_isPrioritary(isPrioritary), m_isInterruptible(isInterruptible), m_iCommandOrigin(iCmdOrigin) {}
 };
 
 static std::list<CommandRec> commandQueue;
@@ -243,9 +243,9 @@ int isEmptyCommandQueue(void)
 
 int isEmptyCommandQueuePrioritary(void)
 {
-    ThreadManagement::LockStoreCommand();
+    //ThreadManagement::LockStoreCommand();
     bool isEmpty = commandQueuePrioritary.empty();
-    ThreadManagement::UnlockStoreCommand();
+    //ThreadManagement::UnlockStoreCommand();
     return isEmpty;
 }
 

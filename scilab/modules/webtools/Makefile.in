@@ -130,7 +130,7 @@ am__aclocal_m4_deps = $(top_srcdir)/m4/ax_cxx_compile_stdcxx.m4 \
 	$(top_srcdir)/m4/ltoptions.m4 $(top_srcdir)/m4/ltsugar.m4 \
 	$(top_srcdir)/m4/ltversion.m4 $(top_srcdir)/m4/lt~obsolete.m4 \
 	$(top_srcdir)/m4/mpi.m4 $(top_srcdir)/m4/ocaml.m4 \
-	$(top_srcdir)/m4/pcre.m4 $(top_srcdir)/m4/pkg.m4 \
+	$(top_srcdir)/m4/pkg.m4 $(top_srcdir)/m4/rapidjson.m4 \
 	$(top_srcdir)/m4/relocatable.m4 $(top_srcdir)/m4/swig.m4 \
 	$(top_srcdir)/m4/symlinks.m4 $(top_srcdir)/m4/tcltk.m4 \
 	$(top_srcdir)/m4/umfpack.m4 $(top_srcdir)/configure.ac
@@ -176,11 +176,13 @@ am__installdirs = "$(DESTDIR)$(pkglibdir)" \
 LTLIBRARIES = $(noinst_LTLIBRARIES) $(pkglib_LTLIBRARIES)
 libsciwebtools_algo_la_LIBADD =
 am__dirstamp = $(am__leading_dot)dirstamp
-am__objects_1 = src/cpp/libsciwebtools_algo_la-sciCurl.lo \
-	src/cpp/libsciwebtools_algo_la-webtools.lo \
-	src/cpp/libsciwebtools_algo_la-json.lo
-am__objects_2 = src/c/libsciwebtools_algo_la-DllmainWebtools.lo \
-	src/c/libsciwebtools_algo_la-jsmn.lo
+am__objects_1 = src/cpp/libsciwebtools_algo_la-webtools.lo \
+	src/cpp/libsciwebtools_algo_la-json.lo \
+	src/cpp/libsciwebtools_algo_la-fromJSON.lo \
+	src/cpp/libsciwebtools_algo_la-toJSON.lo \
+	src/cpp/libsciwebtools_algo_la-url_tools.lo \
+	src/cpp/libsciwebtools_algo_la-sciCurl.lo
+am__objects_2 = src/c/libsciwebtools_algo_la-DllmainWebtools.lo
 am_libsciwebtools_algo_la_OBJECTS = $(am__objects_1) $(am__objects_2)
 libsciwebtools_algo_la_OBJECTS = $(am_libsciwebtools_algo_la_OBJECTS)
 AM_V_lt = $(am__v_lt_@AM_V@)
@@ -201,12 +203,12 @@ am__objects_3 = sci_gateway/cpp/libsciwebtools_la-sci_http_get.lo \
 	sci_gateway/cpp/libsciwebtools_la-sci_http_upload.lo \
 	sci_gateway/cpp/libsciwebtools_la-sci_url_encode.lo \
 	sci_gateway/cpp/libsciwebtools_la-sci_url_decode.lo \
+	sci_gateway/cpp/libsciwebtools_la-sci_url_split.lo \
 	sci_gateway/cpp/libsciwebtools_la-sci_toJSON.lo \
 	sci_gateway/cpp/libsciwebtools_la-sci_fromJSON.lo \
 	sci_gateway/cpp/libsciwebtools_la-gateway_tools.lo \
 	sci_gateway/cpp/libsciwebtools_la-webtools_gw.lo
-am__objects_4 = sci_gateway/c/libsciwebtools_la-sci_url_split.lo
-am_libsciwebtools_la_OBJECTS = $(am__objects_3) $(am__objects_4)
+am_libsciwebtools_la_OBJECTS = $(am__objects_3)
 libsciwebtools_la_OBJECTS = $(am_libsciwebtools_la_OBJECTS)
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
@@ -224,7 +226,6 @@ DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/modules/core/includes
 depcomp = $(SHELL) $(top_srcdir)/config/depcomp
 am__maybe_remake_depfiles = depfiles
 am__depfiles_remade =  \
-	sci_gateway/c/$(DEPDIR)/libsciwebtools_la-sci_url_split.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-gateway_tools.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_fromJSON.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_http_delete.Plo \
@@ -237,11 +238,14 @@ am__depfiles_remade =  \
 	sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_toJSON.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_decode.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_encode.Plo \
+	sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_split.Plo \
 	sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-webtools_gw.Plo \
 	src/c/$(DEPDIR)/libsciwebtools_algo_la-DllmainWebtools.Plo \
-	src/c/$(DEPDIR)/libsciwebtools_algo_la-jsmn.Plo \
+	src/cpp/$(DEPDIR)/libsciwebtools_algo_la-fromJSON.Plo \
 	src/cpp/$(DEPDIR)/libsciwebtools_algo_la-json.Plo \
 	src/cpp/$(DEPDIR)/libsciwebtools_algo_la-sciCurl.Plo \
+	src/cpp/$(DEPDIR)/libsciwebtools_algo_la-toJSON.Plo \
+	src/cpp/$(DEPDIR)/libsciwebtools_algo_la-url_tools.Plo \
 	src/cpp/$(DEPDIR)/libsciwebtools_algo_la-webtools.Plo
 am__mv = mv -f
 COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
@@ -496,6 +500,7 @@ OBJEXT = @OBJEXT@
 OCAMLC = @OCAMLC@
 OCAMLCFLAGS = @OCAMLCFLAGS@
 OCAMLDEP = @OCAMLDEP@
+OCAMLFIND = @OCAMLFIND@
 OCAMLLEX = @OCAMLLEX@
 OCAMLOPT = @OCAMLOPT@
 OCAMLOPTFLAGS = @OCAMLOPTFLAGS@
@@ -519,15 +524,15 @@ PACKAGE_TARNAME = @PACKAGE_TARNAME@
 PACKAGE_URL = @PACKAGE_URL@
 PACKAGE_VERSION = @PACKAGE_VERSION@
 PATH_SEPARATOR = @PATH_SEPARATOR@
-PCRE_CFLAGS = @PCRE_CFLAGS@
-PCRE_CONFIG = @PCRE_CONFIG@
-PCRE_LIBS = @PCRE_LIBS@
-PCRE_VERSION = @PCRE_VERSION@
+PCRE2_CFLAGS = @PCRE2_CFLAGS@
+PCRE2_LDFLAGS = @PCRE2_LDFLAGS@
+PCRE2_LIBS = @PCRE2_LIBS@
 PKG_CONFIG = @PKG_CONFIG@
 POSUB = @POSUB@
 POW_LIB = @POW_LIB@
 PYTHON = @PYTHON@
 RANLIB = @RANLIB@
+RAPIDJSON_CPPFLAGS = @RAPIDJSON_CPPFLAGS@
 RELOCATABLE = @RELOCATABLE@
 RT_LIB = @RT_LIB@
 SAXON = @SAXON@
@@ -639,16 +644,15 @@ top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 yacc_present = @yacc_present@
 WEBTOOLS_C_SOURCES = \
-    src/c/DllmainWebtools.c \
-    src/c/jsmn.c
+    src/c/DllmainWebtools.c
 
 WEBTOOLS_CPP_SOURCES = \
-    src/cpp/sciCurl.cpp \
     src/cpp/webtools.cpp \
-    src/cpp/json.cpp
-
-GATEWAY_C_SOURCES = \
-    sci_gateway/c/sci_url_split.c
+    src/cpp/json.cpp \
+    src/cpp/fromJSON.cpp \
+    src/cpp/toJSON.cpp \
+    src/cpp/url_tools.cpp \
+    src/cpp/sciCurl.cpp
 
 GATEWAY_CPP_SOURCES = \
     sci_gateway/cpp/sci_http_get.cpp \
@@ -660,6 +664,7 @@ GATEWAY_CPP_SOURCES = \
     sci_gateway/cpp/sci_http_upload.cpp \
     sci_gateway/cpp/sci_url_encode.cpp \
     sci_gateway/cpp/sci_url_decode.cpp \
+    sci_gateway/cpp/sci_url_split.cpp \
     sci_gateway/cpp/sci_toJSON.cpp \
     sci_gateway/cpp/sci_fromJSON.cpp \
     sci_gateway/cpp/gateway_tools.cpp \
@@ -684,10 +689,6 @@ libsciwebtools_la_CPPFLAGS = \
     -I$(top_srcdir)/modules/dynamic_link/includes \
     -I$(top_srcdir)/modules/api_scilab/includes \
     -I$(top_srcdir)/modules/preferences/includes \
-    -I$(top_srcdir)/usr/include/cppserver/cppserver \
-    -I$(top_srcdir)/usr/include/cppserver/cppcommon \
-    -I$(top_srcdir)/usr/include/cppserver/asio \
-    -I$(top_srcdir)/usr/include/cppserver/fmt \
     $(CURL_CFLAGS) \
     $(XML_FLAGS) \
     $(AM_CPPFLAGS)
@@ -697,8 +698,8 @@ pkglib_LTLIBRARIES = libsciwebtools.la
 noinst_LTLIBRARIES = libsciwebtools-algo.la
 libsciwebtools_algo_la_LDFLAGS = $(CURL_LIBS)
 libsciwebtools_algo_la_SOURCES = $(WEBTOOLS_CPP_SOURCES) $(WEBTOOLS_C_SOURCES)
-libsciwebtools_la_SOURCES = $(GATEWAY_CPP_SOURCES) $(GATEWAY_C_SOURCES)
-libsciwebtools_la_LIBADD = libsciwebtools-algo.la -lasio -lfmt -lcppcommon -lcppserver
+libsciwebtools_la_SOURCES = $(GATEWAY_CPP_SOURCES)
+libsciwebtools_la_LIBADD = libsciwebtools-algo.la
 
 # For the code check (splint)
 CHECK_SRC = $(libsciwebtools_la_SOURCES)
@@ -718,11 +719,9 @@ libsciwebtools_la_etc_DATA = etc/webtools.quit etc/webtools.start
 #### webtools : include files ####
 libsciwebtools_la_includedir = $(pkgincludedir)
 libsciwebtools_la_include_HEADERS = \
-includes/tcpServer.hxx \
-includes/tcpSession.hxx \
-includes/tcpClient.hxx \
 includes/json.hxx \
-includes/dynlib_webtools.h
+includes/dynlib_webtools.h \
+includes/dynlib_webtools_gw.h
 
 
 # Where all the Scilab stuff is installed (macros, help, ...)
@@ -883,11 +882,17 @@ src/cpp/$(am__dirstamp):
 src/cpp/$(DEPDIR)/$(am__dirstamp):
 	@$(MKDIR_P) src/cpp/$(DEPDIR)
 	@: > src/cpp/$(DEPDIR)/$(am__dirstamp)
-src/cpp/libsciwebtools_algo_la-sciCurl.lo: src/cpp/$(am__dirstamp) \
-	src/cpp/$(DEPDIR)/$(am__dirstamp)
 src/cpp/libsciwebtools_algo_la-webtools.lo: src/cpp/$(am__dirstamp) \
 	src/cpp/$(DEPDIR)/$(am__dirstamp)
 src/cpp/libsciwebtools_algo_la-json.lo: src/cpp/$(am__dirstamp) \
+	src/cpp/$(DEPDIR)/$(am__dirstamp)
+src/cpp/libsciwebtools_algo_la-fromJSON.lo: src/cpp/$(am__dirstamp) \
+	src/cpp/$(DEPDIR)/$(am__dirstamp)
+src/cpp/libsciwebtools_algo_la-toJSON.lo: src/cpp/$(am__dirstamp) \
+	src/cpp/$(DEPDIR)/$(am__dirstamp)
+src/cpp/libsciwebtools_algo_la-url_tools.lo: src/cpp/$(am__dirstamp) \
+	src/cpp/$(DEPDIR)/$(am__dirstamp)
+src/cpp/libsciwebtools_algo_la-sciCurl.lo: src/cpp/$(am__dirstamp) \
 	src/cpp/$(DEPDIR)/$(am__dirstamp)
 src/c/$(am__dirstamp):
 	@$(MKDIR_P) src/c
@@ -897,8 +902,6 @@ src/c/$(DEPDIR)/$(am__dirstamp):
 	@: > src/c/$(DEPDIR)/$(am__dirstamp)
 src/c/libsciwebtools_algo_la-DllmainWebtools.lo:  \
 	src/c/$(am__dirstamp) src/c/$(DEPDIR)/$(am__dirstamp)
-src/c/libsciwebtools_algo_la-jsmn.lo: src/c/$(am__dirstamp) \
-	src/c/$(DEPDIR)/$(am__dirstamp)
 
 libsciwebtools-algo.la: $(libsciwebtools_algo_la_OBJECTS) $(libsciwebtools_algo_la_DEPENDENCIES) $(EXTRA_libsciwebtools_algo_la_DEPENDENCIES) 
 	$(AM_V_CXXLD)$(libsciwebtools_algo_la_LINK)  $(libsciwebtools_algo_la_OBJECTS) $(libsciwebtools_algo_la_LIBADD) $(LIBS)
@@ -935,6 +938,9 @@ sci_gateway/cpp/libsciwebtools_la-sci_url_encode.lo:  \
 sci_gateway/cpp/libsciwebtools_la-sci_url_decode.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
+sci_gateway/cpp/libsciwebtools_la-sci_url_split.lo:  \
+	sci_gateway/cpp/$(am__dirstamp) \
+	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
 sci_gateway/cpp/libsciwebtools_la-sci_toJSON.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
@@ -947,23 +953,12 @@ sci_gateway/cpp/libsciwebtools_la-gateway_tools.lo:  \
 sci_gateway/cpp/libsciwebtools_la-webtools_gw.lo:  \
 	sci_gateway/cpp/$(am__dirstamp) \
 	sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
-sci_gateway/c/$(am__dirstamp):
-	@$(MKDIR_P) sci_gateway/c
-	@: > sci_gateway/c/$(am__dirstamp)
-sci_gateway/c/$(DEPDIR)/$(am__dirstamp):
-	@$(MKDIR_P) sci_gateway/c/$(DEPDIR)
-	@: > sci_gateway/c/$(DEPDIR)/$(am__dirstamp)
-sci_gateway/c/libsciwebtools_la-sci_url_split.lo:  \
-	sci_gateway/c/$(am__dirstamp) \
-	sci_gateway/c/$(DEPDIR)/$(am__dirstamp)
 
 libsciwebtools.la: $(libsciwebtools_la_OBJECTS) $(libsciwebtools_la_DEPENDENCIES) $(EXTRA_libsciwebtools_la_DEPENDENCIES) 
 	$(AM_V_CXXLD)$(CXXLINK) -rpath $(pkglibdir) $(libsciwebtools_la_OBJECTS) $(libsciwebtools_la_LIBADD) $(LIBS)
 
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)
-	-rm -f sci_gateway/c/*.$(OBJEXT)
-	-rm -f sci_gateway/c/*.lo
 	-rm -f sci_gateway/cpp/*.$(OBJEXT)
 	-rm -f sci_gateway/cpp/*.lo
 	-rm -f src/c/*.$(OBJEXT)
@@ -974,7 +969,6 @@ mostlyclean-compile:
 distclean-compile:
 	-rm -f *.tab.c
 
-@AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/c/$(DEPDIR)/libsciwebtools_la-sci_url_split.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-gateway_tools.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_fromJSON.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_http_delete.Plo@am__quote@ # am--include-marker
@@ -987,11 +981,14 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_toJSON.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_decode.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_encode.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_split.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-webtools_gw.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libsciwebtools_algo_la-DllmainWebtools.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@src/c/$(DEPDIR)/libsciwebtools_algo_la-jsmn.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libsciwebtools_algo_la-fromJSON.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libsciwebtools_algo_la-json.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libsciwebtools_algo_la-sciCurl.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libsciwebtools_algo_la-toJSON.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libsciwebtools_algo_la-url_tools.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/cpp/$(DEPDIR)/libsciwebtools_algo_la-webtools.Plo@am__quote@ # am--include-marker
 
 $(am__depfiles_remade):
@@ -1031,20 +1028,6 @@ src/c/libsciwebtools_algo_la-DllmainWebtools.lo: src/c/DllmainWebtools.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/c/libsciwebtools_algo_la-DllmainWebtools.lo `test -f 'src/c/DllmainWebtools.c' || echo '$(srcdir)/'`src/c/DllmainWebtools.c
 
-src/c/libsciwebtools_algo_la-jsmn.lo: src/c/jsmn.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT src/c/libsciwebtools_algo_la-jsmn.lo -MD -MP -MF src/c/$(DEPDIR)/libsciwebtools_algo_la-jsmn.Tpo -c -o src/c/libsciwebtools_algo_la-jsmn.lo `test -f 'src/c/jsmn.c' || echo '$(srcdir)/'`src/c/jsmn.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) src/c/$(DEPDIR)/libsciwebtools_algo_la-jsmn.Tpo src/c/$(DEPDIR)/libsciwebtools_algo_la-jsmn.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='src/c/jsmn.c' object='src/c/libsciwebtools_algo_la-jsmn.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o src/c/libsciwebtools_algo_la-jsmn.lo `test -f 'src/c/jsmn.c' || echo '$(srcdir)/'`src/c/jsmn.c
-
-sci_gateway/c/libsciwebtools_la-sci_url_split.lo: sci_gateway/c/sci_url_split.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT sci_gateway/c/libsciwebtools_la-sci_url_split.lo -MD -MP -MF sci_gateway/c/$(DEPDIR)/libsciwebtools_la-sci_url_split.Tpo -c -o sci_gateway/c/libsciwebtools_la-sci_url_split.lo `test -f 'sci_gateway/c/sci_url_split.c' || echo '$(srcdir)/'`sci_gateway/c/sci_url_split.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/c/$(DEPDIR)/libsciwebtools_la-sci_url_split.Tpo sci_gateway/c/$(DEPDIR)/libsciwebtools_la-sci_url_split.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='sci_gateway/c/sci_url_split.c' object='sci_gateway/c/libsciwebtools_la-sci_url_split.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o sci_gateway/c/libsciwebtools_la-sci_url_split.lo `test -f 'sci_gateway/c/sci_url_split.c' || echo '$(srcdir)/'`sci_gateway/c/sci_url_split.c
-
 .cpp.o:
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)depbase=`echo $@ | sed 's|[^/]*$$|$(DEPDIR)/&|;s|\.o$$||'`;\
 @am__fastdepCXX_TRUE@	$(CXXCOMPILE) -MT $@ -MD -MP -MF $$depbase.Tpo -c -o $@ $< &&\
@@ -1069,13 +1052,6 @@ sci_gateway/c/libsciwebtools_la-sci_url_split.lo: sci_gateway/c/sci_url_split.c
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LTCXXCOMPILE) -c -o $@ $<
 
-src/cpp/libsciwebtools_algo_la-sciCurl.lo: src/cpp/sciCurl.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/cpp/libsciwebtools_algo_la-sciCurl.lo -MD -MP -MF src/cpp/$(DEPDIR)/libsciwebtools_algo_la-sciCurl.Tpo -c -o src/cpp/libsciwebtools_algo_la-sciCurl.lo `test -f 'src/cpp/sciCurl.cpp' || echo '$(srcdir)/'`src/cpp/sciCurl.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/cpp/$(DEPDIR)/libsciwebtools_algo_la-sciCurl.Tpo src/cpp/$(DEPDIR)/libsciwebtools_algo_la-sciCurl.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/cpp/sciCurl.cpp' object='src/cpp/libsciwebtools_algo_la-sciCurl.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/cpp/libsciwebtools_algo_la-sciCurl.lo `test -f 'src/cpp/sciCurl.cpp' || echo '$(srcdir)/'`src/cpp/sciCurl.cpp
-
 src/cpp/libsciwebtools_algo_la-webtools.lo: src/cpp/webtools.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/cpp/libsciwebtools_algo_la-webtools.lo -MD -MP -MF src/cpp/$(DEPDIR)/libsciwebtools_algo_la-webtools.Tpo -c -o src/cpp/libsciwebtools_algo_la-webtools.lo `test -f 'src/cpp/webtools.cpp' || echo '$(srcdir)/'`src/cpp/webtools.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/cpp/$(DEPDIR)/libsciwebtools_algo_la-webtools.Tpo src/cpp/$(DEPDIR)/libsciwebtools_algo_la-webtools.Plo
@@ -1089,6 +1065,34 @@ src/cpp/libsciwebtools_algo_la-json.lo: src/cpp/json.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/cpp/json.cpp' object='src/cpp/libsciwebtools_algo_la-json.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/cpp/libsciwebtools_algo_la-json.lo `test -f 'src/cpp/json.cpp' || echo '$(srcdir)/'`src/cpp/json.cpp
+
+src/cpp/libsciwebtools_algo_la-fromJSON.lo: src/cpp/fromJSON.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/cpp/libsciwebtools_algo_la-fromJSON.lo -MD -MP -MF src/cpp/$(DEPDIR)/libsciwebtools_algo_la-fromJSON.Tpo -c -o src/cpp/libsciwebtools_algo_la-fromJSON.lo `test -f 'src/cpp/fromJSON.cpp' || echo '$(srcdir)/'`src/cpp/fromJSON.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/cpp/$(DEPDIR)/libsciwebtools_algo_la-fromJSON.Tpo src/cpp/$(DEPDIR)/libsciwebtools_algo_la-fromJSON.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/cpp/fromJSON.cpp' object='src/cpp/libsciwebtools_algo_la-fromJSON.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/cpp/libsciwebtools_algo_la-fromJSON.lo `test -f 'src/cpp/fromJSON.cpp' || echo '$(srcdir)/'`src/cpp/fromJSON.cpp
+
+src/cpp/libsciwebtools_algo_la-toJSON.lo: src/cpp/toJSON.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/cpp/libsciwebtools_algo_la-toJSON.lo -MD -MP -MF src/cpp/$(DEPDIR)/libsciwebtools_algo_la-toJSON.Tpo -c -o src/cpp/libsciwebtools_algo_la-toJSON.lo `test -f 'src/cpp/toJSON.cpp' || echo '$(srcdir)/'`src/cpp/toJSON.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/cpp/$(DEPDIR)/libsciwebtools_algo_la-toJSON.Tpo src/cpp/$(DEPDIR)/libsciwebtools_algo_la-toJSON.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/cpp/toJSON.cpp' object='src/cpp/libsciwebtools_algo_la-toJSON.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/cpp/libsciwebtools_algo_la-toJSON.lo `test -f 'src/cpp/toJSON.cpp' || echo '$(srcdir)/'`src/cpp/toJSON.cpp
+
+src/cpp/libsciwebtools_algo_la-url_tools.lo: src/cpp/url_tools.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/cpp/libsciwebtools_algo_la-url_tools.lo -MD -MP -MF src/cpp/$(DEPDIR)/libsciwebtools_algo_la-url_tools.Tpo -c -o src/cpp/libsciwebtools_algo_la-url_tools.lo `test -f 'src/cpp/url_tools.cpp' || echo '$(srcdir)/'`src/cpp/url_tools.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/cpp/$(DEPDIR)/libsciwebtools_algo_la-url_tools.Tpo src/cpp/$(DEPDIR)/libsciwebtools_algo_la-url_tools.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/cpp/url_tools.cpp' object='src/cpp/libsciwebtools_algo_la-url_tools.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/cpp/libsciwebtools_algo_la-url_tools.lo `test -f 'src/cpp/url_tools.cpp' || echo '$(srcdir)/'`src/cpp/url_tools.cpp
+
+src/cpp/libsciwebtools_algo_la-sciCurl.lo: src/cpp/sciCurl.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT src/cpp/libsciwebtools_algo_la-sciCurl.lo -MD -MP -MF src/cpp/$(DEPDIR)/libsciwebtools_algo_la-sciCurl.Tpo -c -o src/cpp/libsciwebtools_algo_la-sciCurl.lo `test -f 'src/cpp/sciCurl.cpp' || echo '$(srcdir)/'`src/cpp/sciCurl.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/cpp/$(DEPDIR)/libsciwebtools_algo_la-sciCurl.Tpo src/cpp/$(DEPDIR)/libsciwebtools_algo_la-sciCurl.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/cpp/sciCurl.cpp' object='src/cpp/libsciwebtools_algo_la-sciCurl.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_algo_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o src/cpp/libsciwebtools_algo_la-sciCurl.lo `test -f 'src/cpp/sciCurl.cpp' || echo '$(srcdir)/'`src/cpp/sciCurl.cpp
 
 sci_gateway/cpp/libsciwebtools_la-sci_http_get.lo: sci_gateway/cpp/sci_http_get.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libsciwebtools_la-sci_http_get.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_http_get.Tpo -c -o sci_gateway/cpp/libsciwebtools_la-sci_http_get.lo `test -f 'sci_gateway/cpp/sci_http_get.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_http_get.cpp
@@ -1153,6 +1157,13 @@ sci_gateway/cpp/libsciwebtools_la-sci_url_decode.lo: sci_gateway/cpp/sci_url_dec
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libsciwebtools_la-sci_url_decode.lo `test -f 'sci_gateway/cpp/sci_url_decode.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_url_decode.cpp
 
+sci_gateway/cpp/libsciwebtools_la-sci_url_split.lo: sci_gateway/cpp/sci_url_split.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libsciwebtools_la-sci_url_split.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_split.Tpo -c -o sci_gateway/cpp/libsciwebtools_la-sci_url_split.lo `test -f 'sci_gateway/cpp/sci_url_split.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_url_split.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_split.Tpo sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_split.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='sci_gateway/cpp/sci_url_split.cpp' object='sci_gateway/cpp/libsciwebtools_la-sci_url_split.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o sci_gateway/cpp/libsciwebtools_la-sci_url_split.lo `test -f 'sci_gateway/cpp/sci_url_split.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_url_split.cpp
+
 sci_gateway/cpp/libsciwebtools_la-sci_toJSON.lo: sci_gateway/cpp/sci_toJSON.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsciwebtools_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT sci_gateway/cpp/libsciwebtools_la-sci_toJSON.lo -MD -MP -MF sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_toJSON.Tpo -c -o sci_gateway/cpp/libsciwebtools_la-sci_toJSON.lo `test -f 'sci_gateway/cpp/sci_toJSON.cpp' || echo '$(srcdir)/'`sci_gateway/cpp/sci_toJSON.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_toJSON.Tpo sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_toJSON.Plo
@@ -1186,7 +1197,6 @@ mostlyclean-libtool:
 
 clean-libtool:
 	-rm -rf .libs _libs
-	-rm -rf sci_gateway/c/.libs sci_gateway/c/_libs
 	-rm -rf sci_gateway/cpp/.libs sci_gateway/cpp/_libs
 	-rm -rf src/c/.libs src/c/_libs
 	-rm -rf src/cpp/.libs src/cpp/_libs
@@ -1372,8 +1382,6 @@ clean-generic:
 distclean-generic:
 	-test -z "$(CONFIG_CLEAN_FILES)" || rm -f $(CONFIG_CLEAN_FILES)
 	-test . = "$(srcdir)" || test -z "$(CONFIG_CLEAN_VPATH_FILES)" || rm -f $(CONFIG_CLEAN_VPATH_FILES)
-	-rm -f sci_gateway/c/$(DEPDIR)/$(am__dirstamp)
-	-rm -f sci_gateway/c/$(am__dirstamp)
 	-rm -f sci_gateway/cpp/$(DEPDIR)/$(am__dirstamp)
 	-rm -f sci_gateway/cpp/$(am__dirstamp)
 	-rm -f src/c/$(DEPDIR)/$(am__dirstamp)
@@ -1390,8 +1398,7 @@ clean-am: clean-generic clean-libtool clean-local \
 	clean-noinstLTLIBRARIES clean-pkglibLTLIBRARIES mostlyclean-am
 
 distclean: distclean-am
-		-rm -f sci_gateway/c/$(DEPDIR)/libsciwebtools_la-sci_url_split.Plo
-	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-gateway_tools.Plo
+		-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-gateway_tools.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_fromJSON.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_http_delete.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_http_get.Plo
@@ -1403,11 +1410,14 @@ distclean: distclean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_toJSON.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_decode.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_encode.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_split.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-webtools_gw.Plo
 	-rm -f src/c/$(DEPDIR)/libsciwebtools_algo_la-DllmainWebtools.Plo
-	-rm -f src/c/$(DEPDIR)/libsciwebtools_algo_la-jsmn.Plo
+	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-fromJSON.Plo
 	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-json.Plo
 	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-sciCurl.Plo
+	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-toJSON.Plo
+	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-url_tools.Plo
 	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-webtools.Plo
 	-rm -f Makefile
 distclean-am: clean-am distclean-compile distclean-generic \
@@ -1456,8 +1466,7 @@ install-ps-am:
 installcheck-am:
 
 maintainer-clean: maintainer-clean-am
-		-rm -f sci_gateway/c/$(DEPDIR)/libsciwebtools_la-sci_url_split.Plo
-	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-gateway_tools.Plo
+		-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-gateway_tools.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_fromJSON.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_http_delete.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_http_get.Plo
@@ -1469,11 +1478,14 @@ maintainer-clean: maintainer-clean-am
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_toJSON.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_decode.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_encode.Plo
+	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-sci_url_split.Plo
 	-rm -f sci_gateway/cpp/$(DEPDIR)/libsciwebtools_la-webtools_gw.Plo
 	-rm -f src/c/$(DEPDIR)/libsciwebtools_algo_la-DllmainWebtools.Plo
-	-rm -f src/c/$(DEPDIR)/libsciwebtools_algo_la-jsmn.Plo
+	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-fromJSON.Plo
 	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-json.Plo
 	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-sciCurl.Plo
+	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-toJSON.Plo
+	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-url_tools.Plo
 	-rm -f src/cpp/$(DEPDIR)/libsciwebtools_algo_la-webtools.Plo
 	-rm -f Makefile
 maintainer-clean-am: distclean-am maintainer-clean-generic
@@ -1665,13 +1677,14 @@ install-data-local:
 	for dir in $(TESTS_DIR) $(TESTS_DIREXT) ; do \
 	  if test -d $(srcdir)/$$dir/; then \
 	    $(mkinstalldirs) $(DESTDIR)$(pkgmacrosdir)/$$dir && \
-		  for file in `find $(srcdir)/$$dir | sed "s|^$(srcdir)/$$dir||" 2>/dev/null`; do \
+		  find $(srcdir)/$$dir -print0 | sed -z "s|^$(srcdir)/$$dir||" 2>/dev/null | \
+		  while IFS= read -r -d '' file; do \
 		    if test -d "$(srcdir)/$$dir/$$file"; then \
 			  echo $(mkinstalldirs) $(DESTDIR)$(pkgmacrosdir)/$$dir/$$file; \
 			  $(mkinstalldirs) "$(DESTDIR)$(pkgmacrosdir)/$$dir/$$file"; \
 		    else \
-		      echo "$(INSTALL_DATA) $(srcdir)/$$dir/$$file $(DESTDIR)$(pkgmacrosdir)/`dirname $$dir/$$file`" ; \
-	    	  $(INSTALL_DATA) "$(srcdir)/$$dir/$$file" "$(DESTDIR)$(pkgmacrosdir)/`dirname $$dir/$$file`" ; \
+		      echo "$(INSTALL_DATA) $(srcdir)/$$dir/$$file $(DESTDIR)$(pkgmacrosdir)/$$(dirname "$$dir/$$file")" ; \
+	    	  $(INSTALL_DATA) "$(srcdir)/$$dir/$$file" "$(DESTDIR)$(pkgmacrosdir)/$$(dirname "$$dir/$$file")" ; \
 		    fi \
 		  done; \
 	  fi; \

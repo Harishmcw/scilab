@@ -134,7 +134,9 @@ types::Double *OdeManager::parseInitialCondition(types::typed_list &in, bool bIs
             types::Double *pDbl =  in[iPos]->getAs<types::Double>();
             if (pDbl->isVector() && pDbl->getRows() == 1)
             {
-                pDbl->transpose((types::InternalType *&)pDblY);
+                types::InternalType* pIT = pDblY;
+                pDbl->transpose(pIT);
+                pDblY = static_cast<decltype(pDblY)>(pIT);
             }
             else
             {
@@ -152,8 +154,7 @@ types::Double *OdeManager::parseInitialCondition(types::typed_list &in, bool bIs
     {
         OdeManager *prevManager = getPreviousManager();
         // by default, extend solution with Y0 resp. Yp0 = final value of previous Y resp. Yp
-        int iNbEq = prevManager->m_iNbEq;
-     
+        
         pdblPrevYFinal = bIsDerivative ? N_VGetArrayPointer(prevManager->m_N_VectorYp) : N_VGetArrayPointer(prevManager->m_N_VectorY);
 
         pDblY = prevManager->m_pDblY0->clone(); // Just for the size and dimensions

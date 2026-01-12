@@ -56,14 +56,8 @@ int sci_set(char *fname, void *pvApiCtx)
 
     int isMatrixOfString = 0;
 
-    char* pstNewProperty = NULL;
-
-    unsigned long hdl;
+    long long hdl;
     int iObjUID = 0;
-    int iType = 0;
-    int* piType = &iType;
-
-    int iSetProperty = 0;
 
     int iRhs = nbInputArgument(pvApiCtx);
     sciErr = getVarAddressFromPosition(pvApiCtx, 1, &piAddr1);
@@ -91,7 +85,7 @@ int sci_set(char *fname, void *pvApiCtx)
 
     if (iRhs == 2)
     {
-#define NB_PROPERTIES_SUPPORTED 7
+#define NB_PROPERTIES_SUPPORTED 6
         /* No object specified */
         /* ONLY supported properties are */
         /* 'current_entity' */
@@ -107,7 +101,6 @@ int sci_set(char *fname, void *pvApiCtx)
             "hdl",
             "current_figure",
             "current_axes",
-            "figure_style",
             "default_values",
             "auto_clear"
         };
@@ -294,13 +287,13 @@ int sci_set(char *fname, void *pvApiCtx)
             return 0;
         }
 
-        if (getScalarHandle(pvApiCtx, piAddr1, (long long*)&hdl))
+        if (getScalarHandle(pvApiCtx, piAddr1, &hdl))
         {
             Scierror(999, _("%s: Wrong size for input argument #%d: A single handle expected.\n"), fname, 1);
             return 1;
         }
 
-        iObjUID = getObjectFromHandle(hdl);
+        iObjUID = getObjectFromHandle((long) hdl);
     }
 
     if (iObjUID == 0)
@@ -311,12 +304,10 @@ int sci_set(char *fname, void *pvApiCtx)
 
     for (i = 1 ; i < iRhs ; i = i + 2)
     {
-        int setStatus = 0;
         int* piAddr2 = NULL;
         int* piAddr3 = NULL;
 
         int iPos = i + 1;
-        int isData = 0;
 
         int iRows3 = 0;
         int iCols3 = 0;
@@ -351,12 +342,6 @@ int sci_set(char *fname, void *pvApiCtx)
             return 1;
         }
 
-        if ((pstProperty[0] == 'd' || pstProperty[0] == 'D') && stricmp("data", pstProperty) == 0)
-        {
-            //send to datamodel
-            isData = 1;
-        }
-
         if (stricmp(pstProperty, "user_data") == 0 ||
                 stricmp(pstProperty, "userdata") == 0 ||
                 stricmp(pstProperty, "display_function_data") == 0 ||
@@ -370,6 +355,12 @@ int sci_set(char *fname, void *pvApiCtx)
             iRows3 = -1;   /*unused */
             iCols3 = -1;   /*unused */
             iType3 = -1;
+        }
+        else if (stricmp(pstProperty, "debug") == 0)
+        {
+            Scierror(999, _("%s: Unable to set \'%s\' property after initialization.\n"), fname, pstProperty);
+            freeAllocatedSingleString(pstProperty);
+            return 1;
         }
         else
         {
@@ -396,6 +387,7 @@ int sci_set(char *fname, void *pvApiCtx)
                     if (stricmp(pstProperty, "tics_labels") != 0 && stricmp(pstProperty, "auto_ticks") != 0 && stricmp(pstProperty, "tight_limits") != 0 &&
                             stricmp(pstProperty, "axes_visible") != 0 && stricmp(pstProperty, "axes_reverse") != 0 &&
                             stricmp(pstProperty, "text") != 0 && stricmp(pstProperty, "string") != 0 &&
+                            stricmp(pstProperty, "interpreter") != 0 && stricmp(pstProperty, "tics_interpreters") != 0 &&
                             stricmp(pstProperty, "tooltipstring") != 0 && stricmp(pstProperty, "ticks_format") != 0) /* Added for uicontrols */
                     {
                         if (isScalar(pvApiCtx, piAddr3) == 0)
@@ -452,7 +444,7 @@ int sci_set(char *fname, void *pvApiCtx)
             }
         }
 
-        setStatus = callSetProperty(pvApiCtx, iObjUID, pvData, iType3, iRows3, iCols3, pstProperty);
+        callSetProperty(pvApiCtx, iObjUID, pvData, iType3, iRows3, iCols3, pstProperty);
         if (iType3 == sci_strings)
         {
             //free allacted data

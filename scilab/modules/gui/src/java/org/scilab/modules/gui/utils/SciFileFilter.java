@@ -60,6 +60,12 @@ public class SciFileFilter extends FileFilter {
             } else if (fileMask.equals("*.sc*")) {
                 extensions = new String[]{"sci","sce"};
                 description = Messages.gettext("All Scilab files") + "(*.sc*)";
+            } else if (fileMask.equals("*.ssp")) {
+                extensions = new String[]{"ssp"};
+                description = Messages.gettext("Xcos files") + "(*.ssp)";
+            } else if (fileMask.equals("*.zcos")) {
+                extensions = new String[]{"zcos"};
+                description = Messages.gettext("Xcos files") + "(*.zcos)";
             } else if (fileMask.equals("*.xcos")) {
                 extensions = new String[]{"xcos"};
                 description = Messages.gettext("Xcos files") + "(*.xcos)";
@@ -111,6 +117,11 @@ public class SciFileFilter extends FileFilter {
             //If the mask description is filled
             //we use those descriptions given by the user
             this.description = maskdescription;
+            // generate a valid extension in case of a simple mask
+            if (fileMask.matches("\\*\\.[a-z]+"))
+            {
+                this.extensions = new String[]{ fileMask.substring(2) };
+            }
         }
 
         // Create a regexp
@@ -174,11 +185,11 @@ public class SciFileFilter extends FileFilter {
             /* bug 4224 */
             /* On Windows, files are not case sensitive */
             if (isWindows()) {
-                Pattern patternExt = Pattern.compile(mask, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+                Pattern patternExt = Pattern.compile(mask + "$", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
                 Matcher matchExt = patternExt.matcher(pathname.getName());
                 return matchExt.find();
             } else {
-                return pathname.getName().matches(mask);
+                return pathname.getName().matches(mask + "$");
             }
         }
     }

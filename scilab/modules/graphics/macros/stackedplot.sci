@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -168,7 +168,7 @@ function varargout = stackedplot(varargin)
                     end
                     
                     [a,b] = members(varnames, names);
-                    if a == 0 then
+                    if or(a == 0) then
                         err = %t;
                     end
                 end
@@ -404,22 +404,22 @@ function varargout = stackedplot(varargin)
         if var.type == "duration" then
             d = duration(0, 0, zeros(loc), "OutputFormat", fmt);
             d.duration = loc;
-            yticks(3) = string(d);
+            labels = string(d);
         elseif var.type == "datetime" then //datatime
             d = datetime(zeros(loc), 1, 1, "OutputFormat", fmt);
             d.date = floor(loc / (24*60*60));
-            yticks(3) = string(d);
+            labels = string(d);
         else
-            yticks(3) = string(loc)
+            labels = string(loc)
         end
-        yticks(2) = loc;
-        a.y_ticks = yticks;
+
+        a.y_ticks = tlist(["ticks", "locations", "labels"], loc, labels);
 
         if yLabels <> [] then
             if combineMatchingNames then
                 ytext = yLabels(i);
-            else
-                ytext = yLabels(info(1).var - 1);
+            else                
+                ytext = yLabels(modulo(i-1, size(yLabels, "*")) + 1);
             end
         else
             ytext = list2vec(info.ylabel);
@@ -430,18 +430,20 @@ function varargout = stackedplot(varargin)
         m = max(m, max(length(yy)))
 
         clear yy;
+        t = "";
+        if legendLabels <> "" then
+            t = legendLabels(list2vec(info.ts))';
+        end
 
-        if size(info, "*") > 1 | legendLabels <> "" then
-            t = "";
-            if size(ytext, "*") > 1 then
-                if legendLabels <> "" then
-                    t = legendLabels(list2vec(info.ts))' + " - ";
-                end
-                hl = legend(t + ytext)
-            else
-                t = list2vec(info.ylabel);
-                hl = legend(t)
+        if size(info, "*") > 1 then
+            if t <> "" then
+                t = t + " - ";
             end
+            t = t + list2vec(info.ylabel);
+        end
+
+        if t <> "" then
+            hl = legend(t)
             hl.line_width = 0.03;
             hl.font_size = 2
         end
@@ -451,26 +453,24 @@ function varargout = stackedplot(varargin)
 
     a = f.children(1);
     a.x_label.text = xLabel;
-    xticks = a.x_ticks;
-    l = length(xticks(2))
+
+    l = length(a.x_ticks.locations)
     if l < 10 then
         l = l + 1;
     end
     loc = round(linspace(a.data_bounds(1), a.data_bounds(2), l))'
 
-    xticks(2) = loc;
-
     if isDuration then
         d = duration(0, 0, zeros(loc), "OutputFormat", datatime.format);
         d.duration = loc;
-        xticks(3) = string(d);
+        labels = string(d);
     else
         d = datetime(zeros(loc), 1, 1, "OutputFormat", datatime.format);
         d.date = floor(loc / (24*60*60));
         d.time = modulo(loc, 24*60*60);
-        xticks(3) = string(d);
+        labels = string(d);
     end
-    a.x_ticks = xticks;
+    a.x_ticks = tlist(["ticks", "locations", "labels"], loc, labels);
 
     if titleFigure <> [] then
         title(f.children($), titleFigure)

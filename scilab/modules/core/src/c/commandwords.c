@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  * Copyright (C) 2007 - INRIA - Allan CORNET
  *
@@ -18,14 +18,14 @@
 #include "BOOL.h"
 #include "os_string.h"
 
-static const int nbrCommands = 30;
+static const int nbrCommands = 34;
 static char *CommandWords[] =
 {
     "if", "else",
     "for", "while",
     "end", "select",
     "case", "quit",
-    "return", "help",
+    "return", "doc",
     "what", "who",
     "pause", "clear",
     "resume", "then",
@@ -35,10 +35,12 @@ static char *CommandWords[] =
     "function", "endfunction",
     "clc", "continue",
     "try", "catch",
-    "exit", "arguments"
+    "exit", "arguments",
+    "classdef", "properties",
+    "methods","enumeration"
 };
 
-static const int nbrMustBe = 30;
+static const int nbrMustBe = 35;
 static char* MustBe[] = {
     "mustBePositive", "mustBeNonpositive", "mustBeNonnegative",
     "mustBeNegative", "mustBeFinite", "mustBeNonNan",
@@ -49,7 +51,9 @@ static char* MustBe[] = {
     "mustBeNonempty", "mustBeScalarOrEmpty", "mustBeVector",
     "mustBeMember", "mustBeInRange", "mustBeFile",
     "mustBeFolder", "mustBeNonzeroLengthText", "mustBeValidVariableName",
-    "mustBeEqualDims", "mustBeSameType", "mustBeSquare"
+    "mustBeEqualDims", "mustBeSameType", "mustBeSquare", 
+    "mustBeScalar", "mustBeEqualDimsOrEmpty", "mustBeEqualDimsOrScalar", 
+    "mustBeRow", "mustBeColumn"
 };
 
 

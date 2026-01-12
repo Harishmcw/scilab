@@ -1,7 +1,7 @@
 // =============================================================================
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2023 - 3DS - Adeline CARNIS adeline.carnis@3ds.com
-// Copyright (C) 2023 - 3DS - Antoine ELIAS antoine.elias@3ds.com
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -252,7 +252,13 @@ for i = 1:3
 end
 assert_checkequal(table2struct(T), expected);
 
+// cell2table
+c = cell2table({1,[1;2]});
+assert_checkequal(c, table(1, {[1;2]}));
+
 // timeseries2table
+refMsg = msprintf(_("%s: Wrong type for input argument #%d: A timeseries expected.\n"), "timeseries2table", 1);
+assert_checkerror("timeseries2table(T)", refMsg);
 Time = datetime(2023, 6, 1:3)';
 A = [1; 2; 3];
 B = [10; 20; 30];
@@ -269,6 +275,9 @@ assert_checkequal(T.Row, ["l1", "l2", "l3"]');
 T(:, [2:3]) = [];
 assert_checkequal(T, table(Time, C, "VariableNames", ["Time", "C"], "RowNames", ["l1", "l2", "l3"]));
 
+refMsg = msprintf(_("%s: Wrong type for input argument #%d: A table expected.\n"), "table2timeseries", 1);
+assert_checkerror("table2timeseries(ts)", refMsg);
+
 // complex data
 T = table(1+%i, 2, %t, "toto");
 assert_checkequal(string(T), ["1+%i" "2" "T" "toto"]);
@@ -278,3 +287,51 @@ assert_checkequal(string(T), ["1" "3" "%i*2"; "2" "%i" "4"]);
 
 msg = msprintf(_("%s: Wrong number of input argument: At least %d expected.\n"), "table", 1);
 assert_checkerror("table()", msg);
+
+t = table(["A"; "B"; "C"], [1; 2; 3], "VariableNames", ["Key", "Value"]);
+assert_checkequal(t(t.Key == "A"), table("A", 1, "VariableNames", ["Key", "Value"]));
+
+// insertion in table
+t = table([], [], "VariableNames", ["A", "B"]);
+t("a", :) = [0, 1];
+assert_checkequal(t, table(0, 1, "VariableNames", ["A", "B"], "RowNames", "a"));
+
+t("b", :) = [1, 2];
+assert_checkequal(t, table([0 1; 1 2], "VariableNames", ["A", "B"], "RowNames", ["a"; "b"]));
+
+t("c", :) = [2, 3];
+assert_checkequal(t, table([0 1; 1 2; 2 3], "VariableNames", ["A", "B"], "RowNames", ["a"; "b"; "c"]));
+
+t("", :) = [3, 4];
+assert_checkequal(t, table([0 1; 1 2; 2 3; 3 4], "VariableNames", ["A", "B"], "RowNames", ["a"; "b"; "c"; ""]));
+t.Row($) = "d";
+assert_checkequal(t.Row, ["a"; "b"; "c"; "d"]);
+
+// table with integers
+inttyp = ["int8", "int16", "int32", "int64", "uint8", "uint16", "uint32", "uint64"];
+mat = [1 2;3 4];
+for i = inttyp
+    execstr("m = " + i + "(mat)");
+    t = table(m);
+    assert_checkequal(typeof(t("Var1")), i);
+    assert_checkequal(typeof(t.Var2), i);
+
+    execstr("b = t(""Var1"") == " + i + "([1; 3])");
+    assert_checktrue(b);
+    execstr("b = t.Var2 == " + i + "([2; 4])");
+    assert_checktrue(b);
+end
+
+// Test case-sensitivity on options
+assert_checktrue(execstr("table([1;2;3], [4;5;6], [7;8;9], ""rowNames"", [""R1"";""R2"";""R3""], ""variableNames"", [""a"", ""b"", ""c""])", "errcatch") == 0);
+assert_checktrue(execstr("table([1;2], [4;5], ""variablenames"", [""a1"", ""a2""], ""roWnameS"", [""b1"";""b2""])", "errcatch") == 0);
+
+// RowNames 
+a = ["A" "B" "C" "0101"; "" "" "" ""];
+t = matrix2table(a, "RowNames", ["values" "non-values"]);
+assert_checkequal(t.Row, ["values"; "non-values"]);
+t = matrix2table(a, "RowNames", ["values" "non-values"]');
+assert_checkequal(t.Row, ["values"; "non-values"]);
+
+msg = msprintf(_("%s: Wrong size for ""%s"" argument: Must be a vector containing %d elements.\n"), "table", "RowNames", 2);
+assert_checkerror("matrix2table(a, ""RowNames"", ""values"")", msg);

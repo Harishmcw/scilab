@@ -1,6 +1,6 @@
 /*
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
- * Copyright (C) 2024 - 3DS - Cedric DELAMARRE
+ * Copyright (C) 2024 - Dassault Systèmes S.E. - Cédric DELAMARRE
  *
  * For more information, see the COPYING file which you should have received
  * along with this program.
@@ -10,10 +10,6 @@
 #include "context.hxx"
 
 #define MODULE_NAME L"webtools"
-extern "C"
-{
-#include "gw_webtools.h"
-}
 
 int WebtoolsModule::Load()
 {

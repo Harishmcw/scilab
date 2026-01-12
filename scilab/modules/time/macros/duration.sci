@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -45,29 +45,34 @@ function out = duration(varargin)
 
     if rhs > 2 then
         while rhs > 2
-            select varargin(rhs - 1)
-            case "InputFormat"
-                inputFormat = varargin(rhs);
-                if type(inputFormat) <> 10 then
-                    error(msprintf(gettext("%s: Wrong type for input argument #%d: string expected.\n"), fname, rhs));
-                end
-                infmt = strsubst(inputFormat, "/\.S+$/", "", "r")
-                if find(infmt == authorizedFormat) == [] then
-                    error(msprintf(gettext("%s: Wrong value for ""%s"" argument: {%s, %s, %s, %s} expected.\n"), fname, varargin(rhs-1), "dd:hh:mm:ss", "hh:mm:ss", "hh:mm", "mm:ss"));
-                end
-            case "OutputFormat"
-                outputFormat = varargin(rhs);
-                if ~isempty(outputFormat) then
-                    if type(outputFormat) <> 10 then
+            v = varargin(rhs - 1);
+            if typeof(v) == "string" then
+                select convstr(v, "l")
+                case "inputformat"
+                    inputFormat = varargin(rhs);
+                    if type(inputFormat) <> 10 then
                         error(msprintf(gettext("%s: Wrong type for input argument #%d: string expected.\n"), fname, rhs));
                     end
-                    outfmt = strsubst(outputFormat, "/\.S+$/", "", "r")
-                    if find(outfmt == authorizedFormat) == [] then
+                    infmt = strsubst(inputFormat, "/\.S+$/", "", "r")
+                    if find(infmt == authorizedFormat) == [] then
                         error(msprintf(gettext("%s: Wrong value for ""%s"" argument: {%s, %s, %s, %s} expected.\n"), fname, varargin(rhs-1), "dd:hh:mm:ss", "hh:mm:ss", "hh:mm", "mm:ss"));
                     end
+                case "outputformat"
+                    outputFormat = varargin(rhs);
+                    if ~isempty(outputFormat) then
+                        if type(outputFormat) <> 10 then
+                            error(msprintf(gettext("%s: Wrong type for input argument #%d: string expected.\n"), fname, rhs));
+                        end
+                        outfmt = strsubst(outputFormat, "/\.S+$/", "", "r")
+                        if find(outfmt == authorizedFormat) == [] then
+                            error(msprintf(gettext("%s: Wrong value for ""%s"" argument: {%s, %s, %s, %s} expected.\n"), fname, varargin(rhs-1), "dd:hh:mm:ss", "hh:mm:ss", "hh:mm", "mm:ss"));
+                        end
+                    end
+                else
+                    error(msprintf(_("%s: Unknown option ""%s"".\n"), fname, v));
                 end
             else
-                if type(varargin(rhs - 1)) <> 1 then
+                if type(v) <> 1 then
                     error(msprintf(gettext("%s: Wrong value for input argument #%d: ""%s"" or ""%s"" expected.\n"), fname, rhs-1, "InputFormat", "OutputFormat"));
                 end
                 if rhs > 4 then
@@ -130,6 +135,8 @@ function out = duration(varargin)
         else
             error(msprintf(gettext("%s: Wrong type for input arguments #%d, #%d, #%d and #%d: reals expected.\n"), fname, 1, 2, 3, 4));
         end
+    else
+        error(msprintf(gettext("%s: Wrong number of input arguments.\n"), fname));
     end
 
     if type(input1) == 1 then
@@ -174,51 +181,56 @@ function out = duration(varargin)
                 dura(i) = vals * cumTime;
             end
         else
-            data = input1;
+            data = input1(:);
             infmt = inputFormat;
             hasMS = grep(infmt, "/\.S+$/", "r");
-            d = emptystr(size(data, "*"), 5);
-            for i = 1:size(data, "*")
-                [_a, _b, _c, d(i,:)] = regexp(data(i), "/([0-9]+:)?([0-9]+:)?([0-9]{1,2}):([0-9]{2})(\.[0-9]+)?/");
-                if length(strindex(data(i), ":")) <> length(strindex(infmt, ":")) then
-                    error(msprintf(gettext("%s: Wrong format for input argument #%d: Not use ""%s"".\n"), fname, 1, infmt));
-                end
+
+            if hasMS then
+                data = strsubst(data, ".", ":");
             end
+
+            d = csvTextScan(data, ":");
 
             if d == [] then
                 error(msprintf(gettext("%s: Wrong value for input argument #%d.\n"), fname, 1));
             end
 
-            vals = strtod(d);
+            if size(d, 2) <> size(csvTextScan(strsubst(infmt, ".", ":"), ":"), 2) then
+                error(msprintf(gettext("%s: Wrong format for input argument #%d: Not use ""%s"".\n"), fname, 1, infmt));
+            end            
+
+            vals = zeros(size(d, 1), 5);
 
             if hasMS then
-                %isNaN = isnan(vals(:,5))
+                %isNaN = isnan(d(:,$))
                 if or(%isNaN) then
                     vals(%isNaN, 5) = 0;
                 end
-                vals(:, 5) = vals(:, 5) * 1000;
-            else
-                vals(:, 5) = 0;
+                vals(:, 5) = d(:, $);
+                d(:, $) = [];
             end
 
             select strsubst(infmt, "/\.S+$/", "", "r")
             case "dd:hh:mm:ss"
+                if size(d, 2) <> 4 then
+                    error(msprintf(gettext("%s: Wrong format for input argument #%d: Not use ""%s"".\n"), fname, 1, infmt));
+                end
+                vals(:, 1:4) = d;
             case "hh:mm:ss"
-                %isNaN = isnan(vals(:, 2))
-                if or(%isNaN) then
-                    vals(%isNaN, 2) = vals(%isNaN, 1);
+                if size(d, 2) <> 3 then
+                    error(msprintf(gettext("%s: Wrong format for input argument #%d: Not use ""%s"".\n"), fname, 1, infmt));
                 end
-
-                vals(:, 1) = 0;
+                vals(:, 2:4) = d;
             case "hh:mm"
-                %isNaN = isnan(vals(:, 2))
-                if or(%isNaN) then
-                    vals(%isNaN, :) = [zeros(%isNaN) vals(%isNaN, 3) vals(%isNaN, 4) zeros(%isNaN) zeros(%isNaN)];
+                if size(d, 2) <> 2 then
+                    error(msprintf(gettext("%s: Wrong format for input argument #%d: Not use ""%s"".\n"), fname, 1, infmt));
                 end
-                vals(~%isNaN, :) = [zeros(~%isNaN) vals(~%isNaN, 2) vals(~%isNaN, 3) zeros(~%isNaN) zeros(~%isNaN)];
-            case "mm:ss"
-                vals(:, 1) = 0;
-                vals(:, 2) = 0;
+                vals(:, 2:3) = d;
+            case "mm:ss" 
+                if size(d, 2) <> 2 then
+                    error(msprintf(gettext("%s: Wrong format for input argument #%d: Not use ""%s"".\n"), fname, 1, infmt));
+                end
+                vals(:, 3:4) = d;
             end
 
             dura = vals * cumTime;

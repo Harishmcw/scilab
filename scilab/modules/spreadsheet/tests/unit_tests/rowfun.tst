@@ -1,7 +1,7 @@
 // =============================================================================
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2023 - 3DS - Adeline CARNIS adeline.carnis@3ds.com
-// Copyright (C) 2023 - 3DS - Antoine ELIAS antoine.elias@3ds.com
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
@@ -122,3 +122,20 @@ T = readtable(fullfile(SCI, "modules", "spreadsheet", "tests", "unit_tests","met
 R = rowfun(f, T, "InputVariables", ["MAX_TEMPERATURE_C", "MIN_TEMPERATURE_C"], "OutputVariableNames", "res");
 assert_checkequal(R.Properties.VariableNames, "res");
 assert_checkequal(R.res, T.MAX_TEMPERATURE_C - T.MIN_TEMPERATURE_C);
+
+M = rand(6,1);
+d = hours(M);
+t = table([0;1;2] .*. [1;1], d, M, "VariableNames", ["id", "execTimeDuration", "execTimeDouble"]);
+
+r = rowfun(mean, t, "InputVariables", "execTimeDouble", "GroupingVariables", "id");
+expected = table([0;1;2], [2;2;2], [mean(M(1:2)); mean(M(3:4)); mean(M(5:6))], "VariableNames", ["id", "GroupCount", "Var1"]);
+assert_checkequal(r, expected);
+
+r = rowfun(mean, t, "InputVariables", "execTimeDuration", "GroupingVariables", "id")
+expected = table([0;1;2], [2;2;2], [mean(d(1:2)); mean(d(3:4)); mean(d(5:6))], "VariableNames", ["id", "GroupCount", "Var1"]);
+assert_checkequal(r, expected);
+
+// Test case-sensitivity on options
+assert_checktrue(execstr("rowfun(mean, t, ""inPUtvariABles"", ""execTimeDuration"", ""grouPINGvarIAbles"", ""id"")", "errcatch") == 0);
+assert_checktrue(execstr("rowfun(f, A, ""gROUpINGvariableS"", ""x4"", ""inputvariables"", [""x1"", ""x3""], ""OUTputVARiablenames"", ""z"")", "errcatch") == 0);
+assert_checktrue(execstr("rowfun(f3, A, ""InputVariables"", [""x1"", ""x3""], ""numOUTputs"", 3)", "errcatch") == 0);

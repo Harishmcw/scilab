@@ -8,8 +8,8 @@ USER root
 # install cmake
 ENV CMAKE_VERSION=3.28.3
 WORKDIR /cmake-${CMAKE_VERSION}
-RUN curl -o cmake.tar.gz https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cmake-${CMAKE_VERSION}.tar.gz && \
-    tar -xzf cmake.tar.gz --strip-components=1 && \
+RUN curl -L https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cmake-${CMAKE_VERSION}.tar.gz | \
+    tar -xzf - --strip-components=1 && \
     ./bootstrap -- -DCMAKE_USE_OPENSSL=OFF && \
     make -j$(nproc) && \
     make install && \
@@ -17,7 +17,7 @@ RUN curl -o cmake.tar.gz https://oos.eu-west-2.outscale.com/scilab-releases-dev/
 
 # Install JoGL dependencies
 ARG DEBIAN_FRONTEND=noninteractive
-RUN apt-get install -y libgbm-dev libxrender-dev libxi-dev libxrandr-dev libxcursor-dev libdrm-dev libxxf86vm-dev
+RUN apt-get install -y libgbm-dev libxrender-dev libxi-dev libxrandr-dev libxcursor-dev libdrm-dev libxxf86vm-dev libxkbcommon-x11-0
 
 # Install common build-time dependencies
 RUN apt-get install -y autotools-dev automake libtool uuid-dev python

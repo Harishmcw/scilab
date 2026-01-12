@@ -90,7 +90,8 @@
     <refsection>
         <title>Description</title>
         <para>
-
+            <literal>atomsRepositoryAdd</literal> adds one or multiple URLs to the list of repositories and returns 
+            the number of repositories successfully added.
         </para>
     </refsection>
     <!-- ===================================================================== -->
@@ -99,10 +100,19 @@
     <refsection>
         <title>Examples</title>
         <programlisting role="example"><![CDATA[
+// Create the test repository
+exec("SCI/modules/atoms/tests/unit_tests/atomsTestUtils.sce", -1);
+repository = atomsCreateTestRepository("scene10", %F);
+
 atomsRepositoryList()
-atomsRepositoryAdd(["https://scene1.test.atoms.scilab.org"])
+
+atomsRepositoryAdd(repository)
+
 atomsRepositoryList()
- ]]></programlisting>
+
+// Cleaning
+atomsRepositoryDel(repository);
+        ]]></programlisting>
     </refsection>
     <!-- ===================================================================== -->
     <!-- See also -->

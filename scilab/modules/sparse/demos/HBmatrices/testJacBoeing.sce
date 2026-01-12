@@ -2,7 +2,7 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 // Copyright (C) 2022 - UTC - Stéphane MOTTELET
 //
-// This file is hereby licensed under the terms of the GNU GPL v3.0,
+// This file is hereby licensed under the terms of the GNU GPL v2.0,
 // For more information, see the COPYING file which you should have received
 //
 //--------------------------------------------------------------------------
@@ -24,7 +24,7 @@ function testJacBoeing(filename)
         end
         extract_cmd = """" + gzip_path + """" + " -f -d """ + localfile + """";
     end
-    [rep, stat ,err] = unix_g(extract_cmd);
+    [stat, _ ,err] = host(extract_cmd);
     if stat ~= 0 then
         disp(err);
         error(msprintf(gettext("%s: Extraction of (''%s'') has failed.\n"),"testJacBoeing",localfile));

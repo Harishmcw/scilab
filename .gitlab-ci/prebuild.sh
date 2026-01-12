@@ -2,7 +2,7 @@
 
 ARCH=$(cc -print-multiarch)
 
-if test $# -eq 0; then
+function usage() {
     echo "This script compiles dependencies of Scilab for Linux $ARCH."
     echo
     echo "Syntax : $0 <dependency> with dependency equal to:"
@@ -11,10 +11,35 @@ if test $# -eq 0; then
     echo " - 'all': compile all dependencies,"
     echo " - 'binary': configure dev-tools for binary version of Scilab,"
     echo " - 'jar': configure JARs for binary version of Scilab,"
-    echo " - 'fromscratch': 'init' + 'download' + 'all' + 'binary',"
+    echo " - 'fromscratch': 'download' + 'all' + 'binary',"
     echo " - 'archive': Create prerequirements archive."
     echo
+}
+
+if test $# -eq 0; then
+    usage
     exit 42
+fi
+
+# Generate needed variables
+if [ -z "$BRANCH" ]; then
+    BRANCH=$(git rev-parse --abbrev-ref HEAD)
+    echo "BRANCH was not set, set to $BRANCH via git" >&2
+fi
+if [ -z "$CI_DEFAULT_BRANCH" ]; then
+    CI_DEFAULT_BRANCH="main"
+    echo "CI_DEFAULT_BRANCH was not set, set to $CI_DEFAULT_BRANCH" >&2
+fi
+if [ -z "$CI_COMMIT_SHORT_SHA" ]; then
+    CI_COMMIT_SHORT_SHA=$(git rev-parse --short HEAD)
+    echo "CI_COMMIT_SHORT_SHA was not set, set to $CI_COMMIT_SHORT_SHA via git" >&2
+fi
+if [ -z "$ARCH" ]; then
+    ARCH=$(cc -print-multiarch)
+    echo "ARCH was not set, set to $ARCH vi cc." >&2
+fi
+if [ -z "$SCI_VERSION_STRING" ]; then
+    echo "SCI_VERSION_STRING was not set, set to scilab-branch-${BRANCH}-${CI_COMMIT_SHORT_SHA}" >&2
 fi
 
 echo "Scilab prerequirements for $ARCH in branch $BRANCH"
@@ -61,15 +86,15 @@ JRE_VERSION=17.0.7_7
 ANT_VERSION=1.10.5
 OPENBLAS_VERSION=0.3.28
 ARPACK_VERSION=3.9.1
-CURL_VERSION=7.64.1
+CURL_VERSION=8.10.1
 EIGEN_VERSION=3.3.2
 FFTW_VERSION=3.3.3
 HDF5_VERSION=1.14.4
 NCURSES_VERSION=6.4
 LIBXML2_VERSION=2.9.9
-MATIO_VERSION=1.5.27
+MATIO_VERSION=1.5.28
 OPENSSL_VERSION=1.1.1c
-PCRE_VERSION=8.38
+PCRE2_VERSION=10.43
 SUITESPARSE_VERSION=4.4.5
 TCL_VERSION=8.5.15
 TK_VERSION=8.5.15
@@ -77,17 +102,18 @@ BWIDGET_VERSION=1.9.16
 ZLIB_VERSION=1.2.11
 XZ_VERSION=5.4.4
 JOGL_VERSION=2.5.0
-JCEF_VERSION=99c2f7a9c74b
+JCEF_VERSION=ca49ada5c7e3 # jcef-ca49ada5c7e3+cef-135.0.20+ge7de5c3+chromium-135.0.7049.85
+CEF_VERSION=135.0.20+ge7de5c3+chromium-135.0.7049.85	
 OPENXLSX_VERSION=0.3.2
 LIBARCHIVE_VERSION=3.7.1
-NLOHMANN_JSON_VERSION=3.11.3
+RAPIDJSON_VERSION=24b5e7a
 
-# CppServer and its deps
-CPPSERVER_VERSION=1.0.4.1
-ASIO_VERSION=1.29.0
-CPPCOMMON_VERSION=1.0.4.0
-CPPSERVER_FMT_VERSION=10.2.1
-CPPSERVER_CMAKE_VERSION=1.0.0.0
+# # CppServer and its deps
+# CPPSERVER_VERSION=1.0.4.1
+# ASIO_VERSION=1.29.0
+# CPPCOMMON_VERSION=1.0.4.0
+# CPPSERVER_FMT_VERSION=10.2.1
+# CPPSERVER_CMAKE_VERSION=1.0.0.0
 
 # Variables used by ant to build Java deps in Java 8
 export JAVA_HOME="$BUILDDIR/java/jdk-$JDK_VERSION/"
@@ -110,7 +136,7 @@ make_versions() {
     echo "LIBXML2_VERSION       = $LIBXML2_VERSION"
     echo "MATIO_VERSION         = $MATIO_VERSION"
     echo "OPENSSL_VERSION       = $OPENSSL_VERSION"
-    echo "PCRE_VERSION          = $PCRE_VERSION"
+    echo "PCRE2_VERSION         = $PCRE2_VERSION"
     echo "SUITESPARSE_VERSION   = $SUITESPARSE_VERSION"
     echo "TCL_VERSION           = $TCL_VERSION"
     echo "TK_VERSION            = $TK_VERSION"
@@ -119,13 +145,14 @@ make_versions() {
     echo "XZ_VERSION            = $XZ_VERSION"
     echo "JOGL_VERSION          = $JOGL_VERSION"
     echo "JCEF_VERSION          = $JCEF_VERSION"
+    echo "CEF_VERSION           = $CEF_VERSION"
     echo "OPENXLSX_VERSION      = $OPENXLSX_VERSION"
     echo "LIBARCHIVE_VERSION    = $LIBARCHIVE_VERSION"
-    echo "NLOHMANN_JSON_VERSION = $NLOHMANN_JSON_VERSION"
-    echo "CPPSERVER_VERSION     = $CPPSERVER_VERSION"
-    echo "ASIO_VERSION          = $ASIO_VERSION"
-    echo "CPPCOMMON_VERSION     = $CPPCOMMON_VERSION"
-    echo "CPPSERVER_FMT_VERSION = $CPPSERVER_FMT_VERSION"
+    echo "RAPIDJSON_VERSION     = $RAPIDJSON_VERSION"
+    # echo "CPPSERVER_VERSION     = $CPPSERVER_VERSION"
+    # echo "ASIO_VERSION          = $ASIO_VERSION"
+    # echo "CPPCOMMON_VERSION     = $CPPCOMMON_VERSION"
+    # echo "CPPSERVER_FMT_VERSION = $CPPSERVER_FMT_VERSION"
 }
 
 ####################
@@ -148,7 +175,7 @@ download_dependencies() {
     [ ! -f matio-$MATIO_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/matio-$MATIO_VERSION.tar.gz
     [ ! -f openssl-$OPENSSL_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/openssl-$OPENSSL_VERSION.tar.gz
     [ ! -f SuiteSparse-$SUITESPARSE_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/SuiteSparse-$SUITESPARSE_VERSION.tar.gz
-    [ ! -f pcre-$PCRE_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/pcre-$PCRE_VERSION.tar.gz
+    [ ! -f pcre2-$PCRE2_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/pcre2-$PCRE2_VERSION.tar.gz
     [ ! -f ncurses-$NCURSES_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/ncurses-$NCURSES_VERSION.tar.gz
     [ ! -f tcl$TCL_VERSION-src.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/tcl$TCL_VERSION-src.tar.gz
     [ ! -f tk$TK_VERSION-src.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/tk$TK_VERSION-src.tar.gz
@@ -160,7 +187,8 @@ download_dependencies() {
     [ ! -f jcpp-v$JOGL_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/jcpp-v$JOGL_VERSION.tar.xz
     [ ! -f jogl-v$JOGL_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/jogl-v$JOGL_VERSION.tar.xz
 
-    [ ! -f jcef-$JCEF_VERSION.zip ] && curl -L -o jcef-$JCEF_VERSION.zip https://bitbucket.org/chromiumembedded/java-cef/get/$JCEF_VERSION.zip
+    [ ! -f chromiumembedded-java-cef-$JCEF_VERSION.zip ] && curl -L -o chromiumembedded-java-cef-$JCEF_VERSION.zip https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/chromiumembedded-java-cef-$JCEF_VERSION.zip
+    [ ! -f cef_binary_${CEF_VERSION}_linux64.tar.bz2 ] && curl -L -o cef_binary_${CEF_VERSION}_linux64.tar.bz2 https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cef_binary_${CEF_VERSION//\+/%2B}_linux64.tar.bz2
 
     [ ! -f OpenXLSX-$OPENXLSX_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/OpenXLSX-$OPENXLSX_VERSION.tar.gz
 
@@ -173,7 +201,7 @@ download_dependencies() {
         curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${BRANCH}.zip"
         unzip -qt "thirdparty.zip";
     fi
-    if [ "$?" -ne 0 ]; then
+    if ! unzip -qt "thirdparty.zip"; then
         # fallback to the default branch
         curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-${CI_DEFAULT_BRANCH}.zip"
         unzip -qt "thirdparty.zip";
@@ -183,18 +211,23 @@ download_dependencies() {
         curl -L -o thirdparty.zip "https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/thirdparty-scilab-branch-main.zip"
         unzip -qt "thirdparty.zip";
     fi
+    if ! unzip -qt "thirdparty.zip"; then
+        echo "Unable to retrieve thirdparty.zip"
+        exit 1
+    fi
 
     [ ! -f libarchive-$LIBARCHIVE_VERSION.tar.xz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/libarchive-$LIBARCHIVE_VERSION.tar.xz
 
-    # Path in source: single_include/nlohmann/json.hpp
-    [ ! -f nlohmann_json-$NLOHMANN_JSON_VERSION.hpp ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/nlohmann_json-$NLOHMANN_JSON_VERSION.hpp
+    # $RAPIDJSON_VERSION=24b5e7a
+    # curl -o rapidjson-$RAPIDJSON_VERSION.tar.gz https://github.com/Tencent/rapidjson/archive/$RAPIDJSON_VERSION.tar.gz
+    [ ! -f rapidjson-$RAPIDJSON_VERSION.tar.gz ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/rapidjson-$RAPIDJSON_VERSION.tar.gz
 
-    # CppServer and its deps
-    [ ! -f cppserver-$CPPSERVER_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppserver-$CPPSERVER_VERSION.zip
-    [ ! -f asio-$ASIO_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/asio-$ASIO_VERSION.zip
-    [ ! -f cppcommon-$CPPCOMMON_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppcommon-$CPPCOMMON_VERSION.zip
-    [ ! -f cppserverfmt-$CPPSERVER_FMT_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppserverfmt-$CPPSERVER_FMT_VERSION.zip
-    [ ! -f cppservercmake-$CPPSERVER_FMT_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppservercmake-$CPPSERVER_CMAKE_VERSION.zip
+    # # CppServer and its deps
+    # [ ! -f cppserver-$CPPSERVER_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppserver-$CPPSERVER_VERSION.zip
+    # [ ! -f asio-$ASIO_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/asio-$ASIO_VERSION.zip
+    # [ ! -f cppcommon-$CPPCOMMON_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppcommon-$CPPCOMMON_VERSION.zip
+    # [ ! -f cppserverfmt-$CPPSERVER_FMT_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppserverfmt-$CPPSERVER_FMT_VERSION.zip
+    # [ ! -f cppservercmake-$CPPSERVER_FMT_VERSION.zip ] && curl -LO https://oos.eu-west-2.outscale.com/scilab-releases-dev/prerequirements-sources/cppservercmake-$CPPSERVER_CMAKE_VERSION.zip
 
     true;
 }
@@ -210,7 +243,7 @@ make_all() {
     build_zlib
     build_lzma
     build_hdf5
-    build_pcre
+    build_pcre2
     build_fftw
     build_libxml2
     build_arpack
@@ -223,8 +256,8 @@ make_all() {
     build_ncurses
     build_openxlsx
     build_libarchive
-    build_nlohmann_json
-    build_cppserver
+    build_rapidjson
+    # build_cppserver
 }
 
 make_binary_directory() {
@@ -242,16 +275,17 @@ make_binary_directory() {
         --exclude=demo \
         bwidget-$BWIDGET_VERSION/images bwidget-$BWIDGET_VERSION/lang --wildcards bwidget-$BWIDGET_VERSION/*.tcl
     # fix permissions to fix issue #17231
-    chmod 644 "$(find "$TCL_DIR/BWidget" -type f)"
-    chmod 755 "$(find "$TCL_DIR/BWidget" -type d)"
+    find "$TCL_DIR" -type d -print0 | xargs -0 chmod 755
+    find "$TCL_DIR" -type f -not -name '*.tcl' -print0 | xargs -0 chmod 644
+    find "$TCL_DIR" -type f -name '*.tcl' -print0 | xargs -0 chmod 755
 
     ####################
     ##### INCLUDES #####
     ####################
     cp -R "$INSTALLUSRDIR/include/Eigen/" "$INSTALLROOTDIR/include/"
-    cp -R "$INSTALLUSRDIR/include/nlohmann/" "$INSTALLROOTDIR/include/"
+    cp -R "$INSTALLUSRDIR/include/rapidjson/" "$INSTALLROOTDIR/include/"
     cp -R "$INSTALLUSRDIR/include/libxml2/" "$INSTALLROOTDIR/include/"
-    cp -R "$INSTALLUSRDIR/include/pcre.h" "$INSTALLROOTDIR/include/"
+    cp -R "$INSTALLUSRDIR/include/pcre2.h" "$INSTALLROOTDIR/include/"
 
     #####################################
     ##### lib/thirdparty/ directory #####
@@ -299,11 +333,8 @@ make_binary_directory() {
     rm -f "$LIBTHIRDPARTYDIR"/libmatio.*
     cp -d "$INSTALLUSRDIR"/lib/libmatio.* "$LIBTHIRDPARTYDIR/"
 
-    rm -f "$LIBTHIRDPARTYDIR"/libpcreposix.*
-    cp -d "$INSTALLUSRDIR"/lib/libpcreposix.* "$LIBTHIRDPARTYDIR/"
-
-    rm -f "$LIBTHIRDPARTYDIR"/libpcre.*
-    cp -d "$INSTALLUSRDIR"/lib/libpcre.* "$LIBTHIRDPARTYDIR/"
+    rm -f "$LIBTHIRDPARTYDIR"/libpcre*.*
+    cp -d "$INSTALLUSRDIR"/lib/libpcre2*.* "$LIBTHIRDPARTYDIR/"
 
     rm -f "$LIBTHIRDPARTYDIR"/libssl.*
     cp -d "$INSTALLUSRDIR"/lib/libssl.* "$LIBTHIRDPARTYDIR/"
@@ -357,17 +388,17 @@ make_binary_directory() {
     rm -f "$LIBTHIRDPARTYDIR"/redist/libncurses.* "$LIBTHIRDPARTYDIR"/redist/libscincurses.*
     cp -d "$INSTALLUSRDIR"/lib/libscincurses.so* "$LIBTHIRDPARTYDIR/redist/"
 
-    # cppserver lib and its deps
-    rm -f "$LIBTHIRDPARTYDIR"/libasio.so*
-    cp -d "$INSTALLUSRDIR"/lib/libasio.so "$LIBTHIRDPARTYDIR/"
-    rm -f "$LIBTHIRDPARTYDIR"/libfmt.so*
-    cp -d "$INSTALLUSRDIR"/lib/libfmt.so "$LIBTHIRDPARTYDIR/"
-    rm -f "$LIBTHIRDPARTYDIR"/libcppserver.so*
-    cp -d "$INSTALLUSRDIR"/lib/libcppserver.so "$LIBTHIRDPARTYDIR/"
-    rm -f "$LIBTHIRDPARTYDIR"/libcppcommon.so*
-    cp -d "$INSTALLUSRDIR"/lib/libcppcommon.so "$LIBTHIRDPARTYDIR/"
-    # cppserver include
-    cp -R "$INSTALLUSRDIR/include/cppserver/" "$INSTALLROOTDIR/include/"
+    # # cppserver lib and its deps
+    # rm -f "$LIBTHIRDPARTYDIR"/libasio.so*
+    # cp -d "$INSTALLUSRDIR"/lib/libasio.so "$LIBTHIRDPARTYDIR/"
+    # rm -f "$LIBTHIRDPARTYDIR"/libfmt.so*
+    # cp -d "$INSTALLUSRDIR"/lib/libfmt.so "$LIBTHIRDPARTYDIR/"
+    # rm -f "$LIBTHIRDPARTYDIR"/libcppserver.so*
+    # cp -d "$INSTALLUSRDIR"/lib/libcppserver.so "$LIBTHIRDPARTYDIR/"
+    # rm -f "$LIBTHIRDPARTYDIR"/libcppcommon.so*
+    # cp -d "$INSTALLUSRDIR"/lib/libcppcommon.so "$LIBTHIRDPARTYDIR/"
+    # # cppserver include
+    # cp -R "$INSTALLUSRDIR/include/cppserver/" "$INSTALLROOTDIR/include/"
 
     # GCC libs could be there but are prefixed with "sci" to avoid clashing
     # system libraries static linked into scilab libraries instead.  This
@@ -393,7 +424,11 @@ make_binary_directory() {
     # The mandatory libraries are the ones documented in the Linux Standard
     # Base 5.0 .
 
-    # 1. Strip libraries (exporting the debuginfo to another file) to
+    #
+    # use patchelf to cleanup and setup easy way to link against Scilab
+    # 
+
+    # 1. strip libraries (exporting the debuginfo to another file) to
     # reduce file size and thus startup time
     # 2. remove rpath as LD_LIBRARY_PATH is set on the startup script
     find "$LIBTHIRDPARTYDIR" -name '*.so*' -type f -not -name '*.debug'| while read -r file ;
@@ -404,6 +439,21 @@ make_binary_directory() {
 
         patchelf --remove-rpath "$file"
     done
+    # 3. add runpath dependency for thirdparty libs
+    # shellcheck disable=SC2016
+    find lib/thirdparty/*.so* -type f -exec patchelf \
+        --set-rpath '$ORIGIN:$ORIGIN/redist' \
+        {} \;
+    # 3. add runpath dependency for thirdparty/redist libs
+    # shellcheck disable=SC2016
+    find lib/thirdparty/redist/*.so* -type f -exec patchelf \
+        --set-rpath '$ORIGIN' \
+        {} \;
+    # 4. patchelf the JVM libs
+    # shellcheck disable=SC2016
+    patchelf --set-rpath '$ORIGIN:$ORIGIN/server' java/jre/lib/libjava.so
+    # shellcheck disable=SC2016
+    patchelf --set-rpath '$ORIGIN' java/jre/lib/server/libjvm.so
 }
 
 make_jar() {
@@ -419,7 +469,7 @@ make_jar() {
     rm -rf thirdparty
     mkdir thirdparty
     cd thirdparty || exit 1
-    unzip "$DOWNLOADDIR/thirdparty.zip"
+    unzip -o "$DOWNLOADDIR/thirdparty.zip"
     # remove .jar already managed
     rm gluegen*.jar jogl*.jar jcef*.jar
     # Copy all JARs from thirdparty.zip
@@ -454,7 +504,7 @@ make_jar() {
         freehep-graphicsio-2.4.jar          \
         freehep-graphicsio-emf-2.4.jar      \
         freehep-io-2.2.2.jar                \
-        gson-2.10.jar                       \
+        gson-2.10.1.jar                     \
         guava-33.2.0-jre.jar                \
         httpclient5-5.1.3.jar               \
         httpcore5-5.1.3.jar                 \
@@ -782,23 +832,24 @@ build_ncurses() {
     patchelf --set-soname libscincurses.so.6 "$INSTALLUSRDIR/lib/libscincurses.so.$NCURSES_VERSION"
 }
 
-build_pcre() {
+build_pcre2() {
     cd "$BUILDDIR" || exit 1
 
-    INSTALL_DIR=$BUILDDIR/pcre-$PCRE_VERSION/install_dir
+    INSTALL_DIR=$BUILDDIR/pcre2-$PCRE2_VERSION/install_dir
 
-    tar -xzf "$DOWNLOADDIR/pcre-$PCRE_VERSION.tar.gz"
-    cd pcre-$PCRE_VERSION || exit 1
-    ./configure --enable-utf8 --enable-unicode-properties --prefix=
-    make "-j$(nproc)"
-    make install DESTDIR="$INSTALL_DIR"
+    tar -xzf "$DOWNLOADDIR/pcre2-$PCRE2_VERSION.tar.gz"
+    cd pcre2-$PCRE2_VERSION || exit 1
+    cmake -B build . \
+        -DBUILD_SHARED_LIBS=ON \
+        -DBUILD_STATIC_LIBS=OFF \
+        -DPCRE2_BUILD_PCRE2_8=OFF \
+        -DPCRE2_BUILD_PCRE2_16=OFF \
+        -DPCRE2_BUILD_PCRE2_32=ON
 
-    # shellcheck disable=SC2016
-    sed -i -e 's|^prefix=.*|prefix=$( cd -- "$(dirname "$0")" >/dev/null 2>\&1 ; pwd -P )/..|' "$INSTALL_DIR/bin/pcre-config"
-    cp "$INSTALL_DIR/bin/pcre-config" "$INSTALLUSRDIR/bin/"
+    cmake --build build/
 
-    cp -a "$INSTALL_DIR"/lib/*.so* "$INSTALLUSRDIR/lib/"
-    cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
+    cp -a build/*.so* "$INSTALLUSRDIR/lib/"
+    cp -a build/pcre2.h "$INSTALLUSRDIR/include/"
 }
 
 build_libxml2() {
@@ -840,6 +891,7 @@ build_curl() {
         --with-ssl="$INSTALLUSRDIR" --without-nss \
         --with-zlib="$INSTALLUSRDIR" \
 	    --disable-ldap \
+        --without-libpsl \
         --prefix= \
         CFLAGS="-O2 -g"
     make "-j$(nproc)"
@@ -853,12 +905,12 @@ build_curl() {
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
 
     # Rename libcurl to libscicurl
-    cp "$INSTALL_DIR/lib/libcurl.so.4.5.0" "$INSTALLUSRDIR/lib/libscicurl.so.4.5.0"
+    cp "$INSTALL_DIR/lib/libcurl.so.4.8.0" "$INSTALLUSRDIR/lib/libscicurl.so.4.8.0"
     cd "$INSTALLUSRDIR/lib" || exit 1
-    ln -sf "libscicurl.so.4.5.0" libcurl.so
-    ln -sf "libscicurl.so.4.5.0" libscicurl.so.4
+    ln -sf "libscicurl.so.4.8.0" libcurl.so
+    ln -sf "libscicurl.so.4.8.0" libscicurl.so.4
     ln -sf libscicurl.so.4 libscicurl.so
-    patchelf --set-soname libscicurl.so.4 "libscicurl.so.4.5.0"
+    patchelf --set-soname libscicurl.so.4 "libscicurl.so.4.8.0"
 }
 
 build_libarchive() {
@@ -876,7 +928,7 @@ build_libarchive() {
     LDFLAGS="$LDFLAGS -L$INSTALLUSRDIR/lib"
 
     ./configure --prefix= \
-        --enable-posix-regex-lib=libpcreposix
+        --disable-posix-regex-lib
     make "-j$(nproc)"
     make install DESTDIR="$INSTALL_DIR"
 
@@ -887,10 +939,9 @@ build_libarchive() {
     cp -a "$INSTALL_DIR"/include/* "$INSTALLUSRDIR/include/"
 }
 
-build_nlohmann_json() {
-    rm -rf "$INSTALLUSRDIR/include/nlohmann/"
-    mkdir -p "$INSTALLUSRDIR/include/nlohmann/"
-    cp -a "$DOWNLOADDIR"/nlohmann_json-$NLOHMANN_JSON_VERSION.hpp "$INSTALLUSRDIR/include/nlohmann/json.hpp"
+build_rapidjson() {
+    rm -rf "$INSTALLUSRDIR/include/rapidjson/"
+    tar -xzf "$DOWNLOADDIR"/rapidjson-$RAPIDJSON_VERSION.tar.gz -C "$INSTALLUSRDIR/include/" --strip-components=2 --wildcards rapidjson-$RAPIDJSON_VERSION*/include
 }
 
 build_suitesparse() {
@@ -920,7 +971,11 @@ build_suitesparse() {
     AMD_MAJOR_VERSION=$(echo "$AMD_VERSION" | awk -F \. '{ print $1}')
     cd AMD/Lib/ || exit 1
     # shellcheck disable=SC2046
-    gcc -shared "-Wl,-soname,libamd.so.${AMD_MAJOR_VERSION}" -o "libamd.so.${AMD_VERSION}" $(ls ./*.o)
+    gcc -shared \
+        "-Wl,-soname,libamd.so.${AMD_MAJOR_VERSION}" \
+        -Wl,-rpath='$ORIGIN' \
+        -o "libamd.so.${AMD_VERSION}" \
+        $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libamd.so*
     cp "libamd.so.${AMD_VERSION}" "$INSTALLUSRDIR/lib/"
     cd ../..
@@ -930,7 +985,11 @@ build_suitesparse() {
     CAMD_MAJOR_VERSION=$(echo "$CAMD_VERSION" | awk -F \. '{print $1}')
     cd CAMD/Lib/ || exit 1
     # shellcheck disable=SC2046
-    gcc -shared "-Wl,-soname,libcamd.so.${CAMD_MAJOR_VERSION}" -o "libcamd.so.${CAMD_VERSION}" $(ls ./*.o)
+    gcc -shared \
+        "-Wl,-soname,libcamd.so.${CAMD_MAJOR_VERSION}" \
+        -Wl,-rpath='$ORIGIN' \
+        -o "libcamd.so.${CAMD_VERSION}" \
+        $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libcamd.so*
     cp "libcamd.so.${CAMD_VERSION}" "$INSTALLUSRDIR/lib/"
     cd ../..
@@ -940,7 +999,11 @@ build_suitesparse() {
     COLAMD_MAJOR_VERSION=$(echo "$COLAMD_VERSION" | awk -F \. '{print $1}')
     cd COLAMD/Lib/ || exit 1
     # shellcheck disable=SC2046
-    gcc -shared "-Wl,-soname,libcolamd.so.${COLAMD_MAJOR_VERSION}" -o "libcolamd.so.${COLAMD_VERSION}" $(ls ./*.o)
+    gcc -shared \
+        "-Wl,-soname,libcolamd.so.${COLAMD_MAJOR_VERSION}" \
+        -Wl,-rpath='$ORIGIN' \
+        -o "libcolamd.so.${COLAMD_VERSION}" \
+        $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libcolamd.so*
     cp "libcolamd.so.${COLAMD_VERSION}" "$INSTALLUSRDIR/lib/"
     cd ../..
@@ -950,7 +1013,11 @@ build_suitesparse() {
     CCOLAMD_MAJOR_VERSION=$(echo "$CCOLAMD_VERSION" | awk -F \. '{print $1}')
     cd CCOLAMD/Lib/ || exit 1
     # shellcheck disable=SC2046
-    gcc -shared "-Wl,-soname,libccolamd.so.${CCOLAMD_MAJOR_VERSION}" -o "libccolamd.so.${CCOLAMD_VERSION}" $(ls ./*.o)
+    gcc -shared \
+        "-Wl,-soname,libccolamd.so.${CCOLAMD_MAJOR_VERSION}" \
+        -Wl,-rpath='$ORIGIN' \
+        -o "libccolamd.so.${CCOLAMD_VERSION}" \
+        $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libccolamd.so*
     cp "libccolamd.so.${CCOLAMD_VERSION}" "$INSTALLUSRDIR/lib/"
     cd ../..
@@ -960,7 +1027,11 @@ build_suitesparse() {
     CHOLMOD_MAJOR_VERSION=$(echo "$CHOLMOD_VERSION" | awk -F \. '{print $1}')
     cd CHOLMOD/Lib/ || exit 1
     # shellcheck disable=SC2046
-    gcc -shared "-Wl,-soname,libcholmod.so.${CHOLMOD_MAJOR_VERSION}" -o "libcholmod.so.${CHOLMOD_VERSION}" $(ls ./*.o)
+    gcc -shared \
+        "-Wl,-soname,libcholmod.so.${CHOLMOD_MAJOR_VERSION}" \
+        -Wl,-rpath='$ORIGIN' \
+        -o "libcholmod.so.${CHOLMOD_VERSION}" \
+        $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libcholmod.so*
     cp "libcholmod.so.${CHOLMOD_VERSION}" "$INSTALLUSRDIR/lib/"
     cd ../..
@@ -970,7 +1041,11 @@ build_suitesparse() {
     BTF_MAJOR_VERSION=$(echo "$BTF_VERSION" | awk -F \. '{print $1}')
     cd BTF/Lib/ || exit 1
     # shellcheck disable=SC2046
-    gcc -shared "-Wl,-soname,libbtf.so.${BTF_MAJOR_VERSION}" -o "libbtf.so.${BTF_VERSION}" $(ls ./*.o)
+    gcc -shared \
+        "-Wl,-soname,libbtf.so.${BTF_MAJOR_VERSION}" \
+        -Wl,-rpath='$ORIGIN' \
+        -o "libbtf.so.${BTF_VERSION}" \
+        $(ls ./*.o)
     rm -f "$INSTALLUSRDIR"/lib/libbtf.so*
     cp "libbtf.so.${BTF_VERSION}" "$INSTALLUSRDIR/lib/"
     cd ../..
@@ -980,7 +1055,11 @@ build_suitesparse() {
     KLU_MAJOR_VERSION=$(echo "$KLU_VERSION" | awk -F \. '{print $1}')
     cd KLU/Lib/ || exit 1
     # shellcheck disable=SC2046
-    gcc -shared "-Wl,-soname,libklu.so.${KLU_MAJOR_VERSION}" -o "libklu.so.${KLU_VERSION}" $(ls ./*.o) \
+    gcc -shared \
+        "-Wl,-soname,libklu.so.${KLU_MAJOR_VERSION}" \
+        -Wl,-rpath='$ORIGIN' \
+        -o "libklu.so.${KLU_VERSION}" \
+        $(ls ./*.o) \
         "$INSTALLUSRDIR/lib/libamd.so.${AMD_VERSION}" "$INSTALLUSRDIR/lib/libcolamd.so.${COLAMD_VERSION}" \
         "$INSTALLUSRDIR/lib/libbtf.so.${BTF_VERSION}"
     rm -f "$INSTALLUSRDIR"/lib/libklu.so*
@@ -992,14 +1071,18 @@ build_suitesparse() {
     UMFPACK_MAJOR_VERSION=$(echo "$UMFPACK_VERSION" | awk -F \. '{print $1}')
     cd UMFPACK/Lib || exit 1
     # shellcheck disable=SC2046
-    gcc -shared "-Wl,-soname,libumfpack.so.${UMFPACK_MAJOR_VERSION}" -o "libumfpack.so.${UMFPACK_VERSION}" $(ls ./*.o) \
-      "$INSTALL_DIR/lib/libsuitesparseconfig.a" \
-      /usr/local/lib/libscigfortran.so.5 /usr/local/lib/libsciquadmath.so.0 \
-      "$INSTALLUSRDIR/lib/libblas.so.3" "$INSTALLUSRDIR/lib/liblapack.so.3" -lm -lrt \
-      "$INSTALLUSRDIR/lib/libcholmod.so.${CHOLMOD_VERSION}" "$INSTALLUSRDIR/lib/libcolamd.so.${COLAMD_VERSION}" \
-      "$INSTALLUSRDIR/lib/libccolamd.so.${CCOLAMD_VERSION}" "$INSTALLUSRDIR/lib/libcamd.so.${CAMD_VERSION}" \
-      "$INSTALLUSRDIR/lib/libbtf.so.${BTF_VERSION}" "$INSTALLUSRDIR/lib/libklu.so.${KLU_VERSION}" \
-      "$INSTALLUSRDIR/lib/libamd.so.${AMD_VERSION}"
+    gcc -shared \
+        "-Wl,-soname,libumfpack.so.${UMFPACK_MAJOR_VERSION}" \
+        -Wl,-rpath='$ORIGIN' \
+        -o "libumfpack.so.${UMFPACK_VERSION}" \
+        $(ls ./*.o) \
+        "$INSTALL_DIR/lib/libsuitesparseconfig.a" \
+        /usr/local/lib/libscigfortran.so.5 /usr/local/lib/libsciquadmath.so.0 \
+        "$INSTALLUSRDIR/lib/libblas.so.3" "$INSTALLUSRDIR/lib/liblapack.so.3" -lm -lrt \
+        "$INSTALLUSRDIR/lib/libcholmod.so.${CHOLMOD_VERSION}" "$INSTALLUSRDIR/lib/libcolamd.so.${COLAMD_VERSION}" \
+        "$INSTALLUSRDIR/lib/libccolamd.so.${CCOLAMD_VERSION}" "$INSTALLUSRDIR/lib/libcamd.so.${CAMD_VERSION}" \
+        "$INSTALLUSRDIR/lib/libbtf.so.${BTF_VERSION}" "$INSTALLUSRDIR/lib/libklu.so.${KLU_VERSION}" \
+        "$INSTALLUSRDIR/lib/libamd.so.${AMD_VERSION}"
     rm -f "$INSTALLUSRDIR"/lib/libumfpack.so*
     cp "libumfpack.so.${UMFPACK_VERSION}" "$INSTALLUSRDIR/lib/"
     cd ../..
@@ -1056,12 +1139,13 @@ build_jogl() {
 
 build_jcef() {
     # Java Chromium Embedded Framework
-    #  - ship prebuild CEF libraries   
+    #  - ship prebuild CEF libraries
     #  - build its Java JNI lib and JARs
 
     cd "$BUILDDIR" || exit 1
 
-    unzip "$DOWNLOADDIR/jcef-$JCEF_VERSION.zip"
+    unzip -o "$DOWNLOADDIR/chromiumembedded-java-cef-$JCEF_VERSION.zip"
+    tar -xjf "$DOWNLOADDIR/cef_binary_${CEF_VERSION}_linux64.tar.bz2" -C "chromiumembedded-java-cef-$JCEF_VERSION/third_party/cef/"
     cd chromiumembedded-java-cef-$JCEF_VERSION || exit 1
 
     # compile C JNI
@@ -1072,12 +1156,13 @@ build_jcef() {
         -G "Unix Makefiles"
     cmake --build . --parallel --config Release
     cd .. || exit 1
-    
+
     # compile Java
-    tools/compile.sh linux64
-    tools/make_jar.sh linux64
+    sh tools/compile.sh linux64
+    sh tools/make_jar.sh linux64
 
     # package to prerequirements
+    mkdir -p "$INSTALLROOTDIR/lib/thirdparty/jcef/"
     cp -a build/native/Release/* "$INSTALLROOTDIR/lib/thirdparty/jcef/"
     cp -a out/linux64/jcef.jar "$INSTALLROOTDIR/thirdparty/jcef-$JCEF_VERSION.jar"
 }
@@ -1109,73 +1194,73 @@ build_openxlsx() {
     cp -a libOpenXLSX.so "$INSTALLUSRDIR/lib/"
 }
 
-build_cppserver() {
-    cd "$BUILDDIR" || exit 1
+# build_cppserver() {
+#     cd "$BUILDDIR" || exit 1
 
-    INSTALL_DIR=$BUILDDIR/cppserver-$CPPSERVER_VERSION/install_dir
+#     INSTALL_DIR=$BUILDDIR/cppserver-$CPPSERVER_VERSION/install_dir
 
-    rm -rf cppserver
-    unzip -q "$DOWNLOADDIR/cppserver-$CPPSERVER_VERSION.zip"
-    mv CppServer-$CPPSERVER_VERSION cppserver
-    cd cppserver || exit 1
-    # add cmake files
-    unzip -q "$DOWNLOADDIR/cppservercmake-$CPPSERVER_CMAKE_VERSION.zip"
-    mv CppCMakeScripts-$CPPSERVER_CMAKE_VERSION cmake
+#     rm -rf cppserver
+#     unzip -q "$DOWNLOADDIR/cppserver-$CPPSERVER_VERSION.zip"
+#     mv CppServer-$CPPSERVER_VERSION cppserver
+#     cd cppserver || exit 1
+#     # add cmake files
+#     unzip -q "$DOWNLOADDIR/cppservercmake-$CPPSERVER_CMAKE_VERSION.zip"
+#     mv CppCMakeScripts-$CPPSERVER_CMAKE_VERSION cmake
 
-    # add cppserver needed modules
-    cd modules || exit 1
-    unzip -q "$DOWNLOADDIR/asio-$ASIO_VERSION.zip"
-    mv asio-asio-"$(echo $ASIO_VERSION | tr "." "-")" asio
-    unzip -q "$DOWNLOADDIR/cppcommon-$CPPCOMMON_VERSION.zip"
-    mv CppCommon-$CPPCOMMON_VERSION CppCommon
-    cd CppCommon/modules || exit 1
-    unzip -q "$DOWNLOADDIR/cppserverfmt-$CPPSERVER_FMT_VERSION.zip"
-    mv fmt-$CPPSERVER_FMT_VERSION fmt
-    cd ../../../
+#     # add cppserver needed modules
+#     cd modules || exit 1
+#     unzip -q "$DOWNLOADDIR/asio-$ASIO_VERSION.zip"
+#     mv asio-asio-"$(echo $ASIO_VERSION | tr "." "-")" asio
+#     unzip -q "$DOWNLOADDIR/cppcommon-$CPPCOMMON_VERSION.zip"
+#     mv CppCommon-$CPPCOMMON_VERSION CppCommon
+#     cd CppCommon/modules || exit 1
+#     unzip -q "$DOWNLOADDIR/cppserverfmt-$CPPSERVER_FMT_VERSION.zip"
+#     mv fmt-$CPPSERVER_FMT_VERSION fmt
+#     cd ../../../
 
-    # link against our openssl
-    export OPENSSL_ROOT_DIR="$INSTALLUSRDIR"
+#     # link against our openssl
+#     export OPENSSL_ROOT_DIR="$INSTALLUSRDIR"
 
-    ln -s "$BUILDDIR/cppserver/cmake" modules/CppCommon/cmake
+#     ln -s "$BUILDDIR/cppserver/cmake" modules/CppCommon/cmake
 
-    # update cmake files to include only needed sources
-    sed -i '/Catch2/s/^/#/' modules/CMakeLists.txt
-    sed -i '/CppBenchmark/s/^/#/' modules/CMakeLists.txt
-    sed -i '/cpp-optparse/s/^/#/' modules/CMakeLists.txt
-    sed -i '/Catch2/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
-    sed -i '/CppBenchmark/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
-    sed -i '/vld/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
+#     # update cmake files to include only needed sources
+#     sed -i '/Catch2/s/^/#/' modules/CMakeLists.txt
+#     sed -i '/CppBenchmark/s/^/#/' modules/CMakeLists.txt
+#     sed -i '/cpp-optparse/s/^/#/' modules/CMakeLists.txt
+#     sed -i '/Catch2/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
+#     sed -i '/CppBenchmark/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
+#     sed -i '/vld/s/^/#/' modules/CppCommon/modules/CMakeLists.txt
 
-    # generate makefile
-    mkdir -p build
-    cd build || exit 1
-    # DCPPSERVER_MODULE: remove execution of benchmarks and tests from build
-    cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
-        -DBUILD_SHARED_LIBS=ON \
-        -DCPPSERVER_MODULE=true \
-        -G "Unix Makefiles"
-    # build cppserver
-    cmake --build . --parallel --config Release
+#     # generate makefile
+#     mkdir -p build
+#     cd build || exit 1
+#     # DCPPSERVER_MODULE: remove execution of benchmarks and tests from build
+#     cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
+#         -DBUILD_SHARED_LIBS=ON \
+#         -DCPPSERVER_MODULE=true \
+#         -G "Unix Makefiles"
+#     # build cppserver
+#     cmake --build . --parallel --config Release
 
-    # copy libs
-    cd ../
-    cp -- $(find . -name *.so) "$INSTALLUSRDIR/lib/"
+#     # copy libs
+#     cd ../
+#     cp -- $(find . -name *.so) "$INSTALLUSRDIR/lib/"
 
-    # copy includes
-    rm -rf "$INSTALLUSRDIR/include/cppserver/"
-    mkdir -p "$INSTALLUSRDIR/include/cppserver/cppserver"
-    mkdir -p "$INSTALLUSRDIR/include/cppserver/cppcommon"
-    mkdir -p "$INSTALLUSRDIR/include/cppserver/asio"
-    mkdir -p "$INSTALLUSRDIR/include/cppserver/fmt"
+#     # copy includes
+#     rm -rf "$INSTALLUSRDIR/include/cppserver/"
+#     mkdir -p "$INSTALLUSRDIR/include/cppserver/cppserver"
+#     mkdir -p "$INSTALLUSRDIR/include/cppserver/cppcommon"
+#     mkdir -p "$INSTALLUSRDIR/include/cppserver/asio"
+#     mkdir -p "$INSTALLUSRDIR/include/cppserver/fmt"
 
-    cp -r include/server "$INSTALLUSRDIR/include/cppserver/cppserver"
+#     cp -r include/server "$INSTALLUSRDIR/include/cppserver/cppserver"
 
-    rm modules/asio/asio/include/Makefile.am
-    cp -r modules/asio/asio/include/* "$INSTALLUSRDIR/include/cppserver/asio/"
+#     rm modules/asio/asio/include/Makefile.am
+#     cp -r modules/asio/asio/include/* "$INSTALLUSRDIR/include/cppserver/asio/"
 
-    cp -r modules/CppCommon/include/* "$INSTALLUSRDIR/include/cppserver/cppcommon/"
-    cp -r modules/CppCommon/modules/fmt/include/* "$INSTALLUSRDIR/include/cppserver/fmt/"
-}
+#     cp -r modules/CppCommon/include/* "$INSTALLUSRDIR/include/cppserver/cppcommon/"
+#     cp -r modules/CppCommon/modules/fmt/include/* "$INSTALLUSRDIR/include/cppserver/fmt/"
+# }
 
 #########################
 ##### DEFAULT FLAGS #####
@@ -1243,6 +1328,13 @@ do
         shift
         ;;
     *)
+        if declare -F "build_$1" > /dev/null; then
+            echo "Building $1"
+        else
+            echo "Unknown function: build_$1"
+            usage
+            exit 1
+        fi
         create_folders
         eval "build_$1"
         shift

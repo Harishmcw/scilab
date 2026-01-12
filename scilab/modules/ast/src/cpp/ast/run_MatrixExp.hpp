@@ -140,7 +140,44 @@ void RunVisitorT<T>::visitprivate(const MatrixExp &e)
                     {
                         try
                         {
-                            poRow = callOverloadMatrixExp(L"c", poRow, pIT, e.getLocation());
+                            if ((poRow->isObject() && poRow->getAs<types::Object>()->hasMethod(L"horzcat")) ||
+                                (pIT->isObject() && pIT->getAs<types::Object>()->hasMethod(L"horzcat")))
+                            {
+                                types::Object* obj = nullptr;
+                                if (poRow->isObject())
+                                {
+                                    obj = poRow->getAs<types::Object>();
+                                }
+                                else
+                                {
+                                    obj = pIT->getAs<types::Object>();
+                                }
+
+                                types::typed_list in;
+                                types::optional_list opt;
+                                types::typed_list out;
+
+                                in.push_back(poRow);
+                                in.push_back(pIT);
+
+                                poRow->IncreaseRef();
+                                pIT->IncreaseRef();
+
+                                if (obj->callMethod(L"horzcat", in, opt, 1, out, e) == types::Function::OK && out.size() == 1)
+                                {
+                                    poRow = out[0];
+                                }
+                                else
+                                {
+                                    poRow = callOverloadMatrixExp(L"c", poRow, pIT, e.getLocation());
+                                }
+
+                                cleanIn(in, out);
+                            }
+                            else
+                            {
+                                poRow = callOverloadMatrixExp(L"c", poRow, pIT, e.getLocation());
+                            }
                         }
                         catch (const InternalError& error)
                         {
@@ -212,10 +249,10 @@ void RunVisitorT<T>::visitprivate(const MatrixExp &e)
                     continue;
                 }
 
-                types::GenericType* pGTResult = poRow->getAs<types::GenericType>();
+                types::GenericType* pGTRow = poRow->getAs<types::GenericType>();
 
                 //check dimension
-                if (pGT->getDims() != 2 || ( (pGT->getRows() != pGTResult->getRows()) && pGT->getRows() != 0 && pGTResult->getRows() != 0) )
+                if (pGT->getDims() != 2 || ( (pGT->getRows() != pGTRow->getRows()) && pGT->getRows() != 0 && pGTRow->getRows() != 0) )
                 {
                     poRow->killMe();
                     if (poRow != pGT)
@@ -229,28 +266,28 @@ void RunVisitorT<T>::visitprivate(const MatrixExp &e)
 
                 // if we concatenate [Double Sparse], transform the Double to Sparse and perform [Sparse Sparse]
                 // this avoids to allocate a Double result of size of Double+Sparse and initialize all elements.
-                if (pGT->isSparse() && pGTResult->isDouble())
+                if (pGT->isSparse() && pGTRow->isDouble())
                 {
-                    poRow = new types::Sparse(*pGTResult->getAs<types::Double>());
-                    pGTResult->killMe();
-                    pGTResult = poRow->getAs<types::GenericType>();
+                    poRow = new types::Sparse(*pGTRow->getAs<types::Double>());
+                    pGTRow->killMe();
+                    pGTRow = poRow->getAs<types::GenericType>();
                 }
-                else if (pGT->isSparseBool() && pGTResult->isBool()) // [Bool SparseBool] => [SparseBool SparseBool]
+                else if (pGT->isSparseBool() && pGTRow->isBool()) // [Bool SparseBool] => [SparseBool SparseBool]
                 {
-                    poRow = new types::SparseBool(*pGTResult->getAs<types::Bool>());
-                    pGTResult->killMe();
-                    pGTResult = poRow->getAs<types::GenericType>();
+                    poRow = new types::SparseBool(*pGTRow->getAs<types::Bool>());
+                    pGTRow->killMe();
+                    pGTRow = poRow->getAs<types::GenericType>();
                 }
-                else if (pGT->isDollar() && pGTResult->isDouble())
+                else if (pGT->isDollar() && pGTRow->isDouble())
                 {
-                    int _iRows = pGTResult->getRows();
-                    int _iCols = pGTResult->getCols();
+                    int _iRows = pGTRow->getRows();
+                    int _iCols = pGTRow->getCols();
                     int* piRank = new int[_iRows * _iCols];
                     memset(piRank, 0x00, _iRows * _iCols * sizeof(int));
                     poRow = new types::Polynom(pGT->getAs<types::Polynom>()->getVariableName(), _iRows, _iCols, piRank);
                     types::Polynom* pP = poRow->getAs<types::Polynom>();
                     types::SinglePoly** pSS = pP->get();
-                    types::Double* pDb = pGTResult->getAs<types::Double>();
+                    types::Double* pDb = pGTRow->getAs<types::Double>();
                     double* pdblR = pDb->get();
                     if (pDb->isComplex())
                     {
@@ -270,18 +307,22 @@ void RunVisitorT<T>::visitprivate(const MatrixExp &e)
                             pSS[i]->setCoef(pdblR + i, NULL);
                         }
                     }
-
+                    pGTRow->killMe();
+                    pGTRow = poRow->getAs<types::GenericType>();
                     delete[] piRank;
                 }
 
                 types::InternalType* p = NULL;
                 if (!pGT->isSparse() && !pGT->isSparseBool())
                 {
-                    types::InternalType *pNewSize = AddElementToVariable(NULL, poRow, std::max(pGTResult->getRows(),pGT->getRows()), pGTResult->getCols() + pGT->getCols());
-                    p = AddElementToVariable(pNewSize, pGT, 0, pGTResult->getCols());
-                    if (p != pNewSize)
+                    types::InternalType *pNewSize = AddElementToVariable(NULL, poRow, std::max(pGTRow->getRows(),pGT->getRows()), pGTRow->getCols() + pGT->getCols());
+                    if(pNewSize)
                     {
-                        pNewSize->killMe();
+                        p = AddElementToVariable(pNewSize, pGT, 0, pGTRow->getCols());
+                        if (p != pNewSize)
+                        {
+                            pNewSize->killMe();
+                        }
                     }
                 }
             
@@ -290,7 +331,7 @@ void RunVisitorT<T>::visitprivate(const MatrixExp &e)
                 {
                     try
                     {
-                        poRow = callOverloadMatrixExp(L"c", pGTResult, pGT, e.getLocation());
+                        poRow = callOverloadMatrixExp(L"c", pGTRow, pGT, e.getLocation());
                     }
                     catch (const InternalError& error)
                     {
@@ -411,7 +452,34 @@ void RunVisitorT<T>::visitprivate(const MatrixExp &e)
             {
                 try
                 {
-                    poResult = callOverloadMatrixExp(L"f", pGTResult, pGT, e.getLocation());
+                    if (poRow->isObject() && poRow->getAs<types::Object>()->hasMethod(L"vertcat"))
+                    {
+                        types::Object* obj = poRow->getAs<types::Object>();
+                        types::typed_list in;
+                        types::optional_list opt;
+                        types::typed_list out;
+
+                        in.push_back(pGTResult);
+                        in.push_back(pGT);
+
+                        pGTResult->IncreaseRef();
+                        pGT->IncreaseRef();
+
+                        if (obj->callMethod(L"vertcat", in, opt, 1, out, e) == types::Function::OK && out.size() == 1)
+                        {
+                            poResult = out[0];
+                        }
+                        else
+                        {
+                            poResult = callOverloadMatrixExp(L"f", pGTResult, pGT, e.getLocation());
+                        }
+
+                        cleanIn(in, out);
+                    }
+                    else
+                    {
+                        poResult = callOverloadMatrixExp(L"f", pGTResult, pGT, e.getLocation());
+                    }
                 }
                 catch (const InternalError& error)
                 {

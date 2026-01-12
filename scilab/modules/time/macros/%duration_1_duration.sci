@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -10,8 +10,9 @@
 // along with this program.
 
 function out = %duration_1_duration(dura1, dura2)
-    if size(dura1, "*") <> 1 && size(dura2, "*") <> 1 && or(size(dura1) <> size(dura2)) then
-        error(msprintf(gettext("%s: Wrong size for input arguments #%d and #%d: scalar or matrix of same size expected.\n"), "%duration_1_duration", 1, 2))
+    arguments
+        dura1
+        dura2 {mustBeEqualDimsOrScalar(dura2, dura1)}
     end
 
     out = dura1.duration < dura2.duration;

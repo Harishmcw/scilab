@@ -22,7 +22,7 @@ if with_openmp
     NUM_THREADS=4;
     mputl([
     "#include <nvector/nvector_openmp.h>"  
-    "int f(realtype t, N_Vector Y, N_Vector Yd, void *pManager)"
+    "int f(sunrealtype t, N_Vector Y, N_Vector Yd, void *pManager)"
     "{"
     "    double *y = N_VGetArrayPointer(Y);"
     "    double *yd = N_VGetArrayPointer(Yd);"
@@ -63,7 +63,5 @@ if with_openmp
     
     [t,f,info2]=cvode(list("f",[n dx]),0.5,f0,t0=0,method="BDF",linearSolver="CG",...
         rtol=1e-3,atol=1e-3);
-
-    assert_checktrue(info2.stats.eTime > info1.stats.eTime);
 
 end

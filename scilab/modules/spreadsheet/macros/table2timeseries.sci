@@ -1,6 +1,6 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2022 - 3DS - Adeline CARNIS
-// Copyright (C) 2022 - 3DS - Antoine ELIAS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Adeline CARNIS
+// Copyright (C) 2022 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -11,12 +11,18 @@
 
 function ts = table2timeseries(varargin)
     data = varargin(1)
+    fname = "table2timeseries";
+
+    if ~istable(data) then
+        error(msprintf(_("%s: Wrong type for input argument #%d: A table expected.\n"), fname, 1));
+    end
+    
     names = data.Properties.VariableNames;
     hasrowtimes = %f;
     timeindex = [];
     rhs = nargin;
     opts = list();
-    fname = "table2timeseries";
+    
 
     if rhs > 1 then
         for i = nargin-1:-2:2

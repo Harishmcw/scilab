@@ -1,6 +1,6 @@
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 //
-// Copyright (C) 2024 - 3DS - Antoine ELIAS
+// Copyright (C) 2024 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -112,9 +112,9 @@ function varargout = scilab(code, file, mode, quit, args, background)
     end
 
     if background then
-        unix_g(cmd);
+        host(cmd);
         varargout = list();
     else
-        [varargout(2), varargout(1), varargout(3)] = unix_g(cmd);
+        [varargout(1), varargout(2), varargout(3)] = host(cmd);
     end
 endfunction

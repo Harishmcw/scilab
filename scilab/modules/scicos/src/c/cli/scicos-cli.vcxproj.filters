@@ -95,9 +95,6 @@
     <ClCompile Include="..\..\..\sci_gateway\cpp\sci_ctree2.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\sci_gateway\cpp\sci_ctree3.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\..\sci_gateway\cpp\sci_ctree4.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -231,6 +228,15 @@
       <Filter>Source Files\MVC</Filter>
     </ClCompile>
     <ClCompile Include="..\..\cpp\Model_setObjectProperties.cpp">
+      <Filter>Source Files\MVC</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\cpp\SSPResource.cpp">
+      <Filter>Source Files\MVC</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\cpp\SSPResource_load.cpp">
+      <Filter>Source Files\MVC</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\cpp\SSPResource_save.cpp">
       <Filter>Source Files\MVC</Filter>
     </ClCompile>
     <ClCompile Include="..\..\cpp\XMIResource.cpp">
@@ -414,6 +420,9 @@
     </ClInclude>
     <ClInclude Include="..\..\..\includes\view_scilab\Adapters.hxx">
       <Filter>Header Files\MVC\view_scilab</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\includes\SSPResource.hxx">
+      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\includes\XMIResource.hxx">
       <Filter>Header Files</Filter>

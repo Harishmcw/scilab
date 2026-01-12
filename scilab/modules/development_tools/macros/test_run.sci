@@ -203,7 +203,11 @@ function test_run_result = test_run(varargin)
         test_count = size(module_mat,"*");
         for i = 1:test_count
             if params.reference <> "list" then
-                printf(" Module  %03d/%03d - [%s] : \n\n", i, test_count, module_mat(i));
+                if part(module_mat(i),1:length(TMPDIR)) == TMPDIR then // when called from example_run()
+                    printf(" Module  %03d/%03d - [%s] : \n\n", i, test_count, "TMPDIR" + part(module_mat(i),length(TMPDIR)+1:length(module_mat(i))));
+                else
+                    printf(" Module  %03d/%03d - [%s] : \n\n", i, test_count, module_mat(i));
+                end
             end
 
             params.tests_mat    = [];
@@ -296,34 +300,34 @@ function test_run_result = test_run(varargin)
 
     if params.full_summary then
         printf("\n");
-        printf("   --------------------------------------------------------------------------\n");
+        printf("   -----------------------------------------------------------------------------\n");
         printf("   Summary\n\n");
         printf("   tests           %4d - 100 %%\n", status.test_count);
         printf("   passed          %4d - %3d %%\n", status.test_passed_count, test_passed_percent);
         printf("   failed          %4d - %3d %%\n", status.test_failed_count, test_failed_percent);
         printf("   skipped         %4d\n", status.test_skipped_count);
         printf("   length             %4.2f sec\n", status.totalTime);
-        printf("   --------------------------------------------------------------------------\n");
+        printf("   -----------------------------------------------------------------------------\n");
 
         if isfield(params, "exportFile") then
             printf("   Export to          %s\n", params.exportFile);
-            printf("   --------------------------------------------------------------------------\n");
+            printf("   -----------------------------------------------------------------------------\n");
         end
 
         if status.test_failed_count > 0 then
             printf("   Details\n\n");
             printf("%s\n",status.detailled_failures);
             printf("\n");
-            printf("   --------------------------------------------------------------------------\n");
+            printf("   -----------------------------------------------------------------------------\n");
         end
     else
         printf("\n");
-        printf("   --------------------------------------------------------------------------\n");
+        printf("   -----------------------------------------------------------------------------\n");
         printf("   Tests: %4d, ", status.test_count);
         printf("   Passed: %4d, ", status.test_passed_count);
         printf("   Failed: %4d, ", status.test_failed_count);
         printf("   Skipped: %4d\n", status.test_skipped_count);
-        printf("   --------------------------------------------------------------------------\n");
+        printf("   -----------------------------------------------------------------------------\n");
     end
 
     //   Returns %t if no error has been detected
@@ -337,6 +341,7 @@ endfunction
 function status = test_module(_params)
     name = splitModule(_params.moduleName);
 
+    _params.copySCIHOME = %f;
     if with_module(name(1)) then
         // It's a scilab internal module
         module.path = pathconvert(SCI + "/modules/" + name(1), %F);
@@ -345,7 +350,10 @@ function status = test_module(_params)
         tmp = atomsGetInstalled();
         tmp = tmp(tmp(:,1)==name(1),:)($,4)
         module.path = pathconvert(tmp, %F, %T);
+        // set flags to load it properly
         Autoloaded = or(name(1)==atomsAutoloadList())
+        // will copy toolbox, its dependency and the auto loaded list 
+        _params.copySCIHOME = strindex(tmp, "SCIHOME") == 1;
     elseif isdir(name(1)) then
         // It's an external module
         module.path = pathconvert(name(1), %F);
@@ -429,6 +437,8 @@ function status = test_module(_params)
             moduleName = "SCI" + part(moduleName,length(SCI)+1:length(moduleName));
         elseif part(moduleName,1:length(SCIHOME)) == SCIHOME then
             moduleName = "SCIHOME" + part(moduleName,length(SCIHOME)+1:length(moduleName));
+        elseif part(moduleName,1:length(TMPDIR)) == TMPDIR then // when called from example_run()
+            moduleName = "TMPDIR" + part(moduleName,length(TMPDIR)+1:length(moduleName));
         end
     end
 
@@ -451,6 +461,7 @@ function status = test_module(_params)
     else
         // named after the module
         [_, d] = fileparts(fullpath(_params.moduleName));
+        d = strsubst(d, "|", filesep()); // Manage case of subdirectory such as "development_tools|assert"
         result_path = params.output_dir + filesep() + d + filesep();
     end
     _params.output_dir = result_path;
@@ -476,25 +487,33 @@ function status = test_module(_params)
     end
 
     if isdef("Autoloaded", "l") & ~Autoloaded
-        atomsAutoloadAdd(name(1))
+        atomsAutoloadAdd(name(1), "user")
     end
     tic();
     for i = 1:test_count
         printf("   %03d/%03d - ",i, test_count);
 
         if size(name, "*") > 1 then
-            displayModuleName = sprintf("[%s", name(1));
+            if part(name(1),1:length(TMPDIR)) == TMPDIR then // when called from example_run()
+                displayModuleName = sprintf("[%s", "TMPDIR" + part(name(1),length(TMPDIR)+1:length(name(1))));
+            else
+                displayModuleName = sprintf("[%s", name(1));
+            end
             for j=2:size(name, "*")
                 displayModuleName = displayModuleName + sprintf("|%s", name(j));
             end
             displayModuleName = displayModuleName + sprintf("] %s", tests(i,2));
         else
-            displayModuleName = sprintf("[%s] %s", name(1), tests(i,2));
+            if part(name(1),1:length(TMPDIR)) == TMPDIR then // when called from example_run()
+                displayModuleName = sprintf("[%s] %s", "TMPDIR" + part(name(1),length(TMPDIR)+1:length(name(1))), tests(i,2));
+            else
+                displayModuleName = sprintf("[%s] %s", name(1), tests(i,2));
+            end
         end
 
         printf("%s ", displayModuleName);
-        if length(displayModuleName) < 49 then
-            for j = length(displayModuleName):48
+        if length(displayModuleName) < 59 then
+            for j = length(displayModuleName):58
                 printf(".");
             end
             printf(" ");
@@ -559,7 +578,7 @@ function status = test_module(_params)
     testsuite.time=status.totalTime;
 
     if isdef("Autoloaded", "l") & ~Autoloaded
-        atomsAutoloadDel(name(1))
+        atomsAutoloadDel(name(1), "user")
     end
 
     clearglobal TICTOC;
@@ -597,6 +616,7 @@ function status = test_single(_module, _testPath, _testName)
     error_output  = "check";
     reference     = "check";
     xcosNeeded    = %F;
+    atomsNeeded   = %F;
 
     //some paths
     if isfield(_module, "output_dir") then
@@ -723,6 +743,11 @@ function status = test_single(_module, _testPath, _testName)
         status.message = "skipped: Long time duration";
         return;
     end
+    if ~_module.longtime then
+        timeout = "15m"
+    else
+        timeout = "0"
+    end
 
     if ~isempty(grep(sciFile, "<-- TEST WITH GRAPHIC -->")) then
         if or(_module.wanted_mode == "NWNI") | without_gui_build then
@@ -770,6 +795,10 @@ function status = test_single(_module, _testPath, _testName)
         jvm = %T;
     end
 
+    if ~isempty(grep(sciFile, "<-- TEST WITH ATOMS -->")) then
+        atomsNeeded = %T;
+    end
+
     // Language
     if ~isempty(grep(sciFile, "<-- FRENCH IMPOSED -->")) then
         language = "fr_FR";
@@ -799,6 +828,25 @@ function status = test_single(_module, _testPath, _testName)
         reference = "skip";
     end
 
+    if ~isempty(grep(sciFile, "<-- SHARED SCIHOME -->")) then
+        scihome = SCIHOME;
+    else
+        scihome = TMPDIR + filesep() + "scihome_" + _testName;
+        while isdir(scihome) do
+            scihome = sprintf("%s%s%s_%s_%d", TMPDIR, filesep(), "scihome", _testName, getdate("s"));
+        end
+
+        if _module.copySCIHOME then
+            [st, err] = copyfile("SCIHOME", scihome);
+            if st <> 1 then
+                status.id = 9;
+                status.message = "Error copying SCIHOME directory";
+                status.details = err;
+                return;
+            end
+        end
+    end
+
     //build real test file
 
     // Do some modification in tst file
@@ -814,20 +862,14 @@ function status = test_single(_module, _testPath, _testName)
     sciFile = strsubst(sciFile, "halt();", "");
 
     // Build test header
-    bugmes_def = "function []=bugmes(), printf(''error on test'');endfunction";
+    bugmes_def = "function []=bugmes(), printf(''error on test'');exit(200);endfunction";
     head = [
     "// <-- HEADER START -->";
-    "mode(3);" ;
+    "mode(3);";
     "lines(28,72);";
-    "lines(0);" ;
-    bugmes_def;
-    "function %onprompt" ;
-    "   [msg, num] = lasterror();" ;
-    "   if (num <> 0) then" ;
-    "       bugmes()" ;
-    "   end" ;
-    "   quit;" ;
-    "endfunction"];
+    "lines(0);";
+    bugmes_def]
+
     if ~interactive then
         head = [ head ;
         "prot=funcprot(0);";
@@ -851,7 +893,23 @@ function status = test_single(_module, _testPath, _testName)
         ];
     end
 
-    assert_generror_def = "function assert_generror(errmsg, errnb), printf(''%s\nassert failed on test\n'',errmsg);quit; endfunction";
+    if atomsNeeded then
+        head = [ head
+        "exec(""SCI/modules/atoms/tests/unit_tests/atomsTestUtils.sce"")"
+        ""
+        "// remove previously installed toolboxes"
+        "for tbx=atomsGetInstalled()(:,1)'', atomsRemove(tbx); end"
+        ""
+        "// If previous test did not end properly, restore, else backup config file"
+        "atomsRestoreConfig(%T);"
+        "atomsSaveConfig();"
+        ""
+        "atomsSetConfig(""autoloadAddAfterInstall"",""False"");"
+        "atomsSetConfig(""Verbose"" ,""False"");"
+        ""];
+    end
+
+    assert_generror_def = "function assert_generror(errmsg, errnb), printf(''%s\nassert failed on test\n'',errmsg);exit(201); endfunction";
     if assert then
         head = [ head ;
         "prot=funcprot(0);";
@@ -870,6 +928,7 @@ function status = test_single(_module, _testPath, _testName)
     "diary(''" + tmp_dia + "'');";
     "printf(''%s\n'',TMPDIR1);";
     "printf(''%s\n'',TMPDIR2);";
+    "printf(''%s\n'',SCIHOME);";
     "// <-- HEADER END -->"
     ];
 
@@ -895,6 +954,15 @@ function status = test_single(_module, _testPath, _testName)
         tail = [ tail; "close(winsid());sleep(1000);" ];
     end
 
+    if atomsNeeded then
+        tail = [ tail
+        "if ~isempty( atomsGetInstalled() ) then printf(""atoms test failed, there is installed toolboxes\n""), end;"
+        ""
+        "atomsRestoreConfig(%T);"
+        "atomsRepositorySetOfl(mgetl(SCI+""/modules/atoms/tests/unit_tests/repositories.orig""), %f);"
+        ""]
+    end
+
     tail = [ tail; "exit(0);" ; "// <-- FOOTER END -->" ];
 
     //Build final test
@@ -910,7 +978,7 @@ function status = test_single(_module, _testPath, _testName)
         mode_arg = "-nwni";
     elseif _module.wanted_mode == ["NWNI" "PROFILING"] && getos() == "Linux" then
         mode_arg = "-nwni -profiling";
-        valgrind_opt = "SCILAB_VALGRIND_OPT=""--log-file=" + tmp_prof + " """;
+        valgrind_opt = "SCILAB_VALGRIND_OPT=""--log-file=" + tmp_prof + """";
     else
         if execMode == "NWNI" then
             mode_arg = "-nwni";
@@ -922,11 +990,10 @@ function status = test_single(_module, _testPath, _testName)
     end
 
     if mpi == %t then
-        prefix_bin="mpirun -c " + string(mpi_node) + "  -bynode"
+        prefix_bin="mpirun -c " + string(mpi_node) + " -bynode"
     else
         prefix_bin=""
     end
-
 
     //language
     if language == "any" then
@@ -937,25 +1004,16 @@ function status = test_single(_module, _testPath, _testName)
 
     loader_path = pathconvert(fullfile(_module.moduleName, "loader.sce"), %f);
 
-    SCI_ARGS = " -nb -quit "
-    if ~_module.longtime then
-        SCI_ARGS = SCI_ARGS + "--timeout 15m "
-    end
+    SCI_ARGS = msprintf("-nb -quit -scihome ""%s"" --timeout %s", scihome, timeout);
 
     // Build final command
-    if getos() == "Windows" then
-        if (isdir(_module.moduleName) & isfile(loader_path)) // external module not in Scilab
-            test_cmd = "( """ + SCI_BIN + "\bin\scilab"" " + mode_arg + " " + language_arg + SCI_ARGS + "-e ""exec(""""" + loader_path + """"");exec(""""" + tmp_tst + """"", -1);"" > """ + tmp_res + """ ) 2> """ + tmp_err + """";
-        else // standard module
-            test_cmd = "( """ + SCI_BIN + "\bin\scilab"" " + mode_arg + " " + language_arg + SCI_ARGS + "-e ""exec(""""" + tmp_tst + """"", -1);"" > """ + tmp_res + """ ) 2> """ + tmp_err + """";
-        end
-    else
-        if (isdir(_module.moduleName) & isfile(loader_path))
-            test_cmd = "( " + valgrind_opt + " " + SCI_BIN + "/bin/scilab " + mode_arg + " " + language_arg + SCI_ARGS + "-e ""exec(''" + loader_path + "'');exec(''" + tmp_tst +"'');""" + " > " + tmp_res + " ) 2> " + tmp_err;
-        else
-            test_cmd = "( " + valgrind_opt + " " + prefix_bin + " " + SCI_BIN + "/bin/scilab " + mode_arg + " " + language_arg + SCI_ARGS + " -f " + tmp_tst + " > " + tmp_res + " ) 2> " + tmp_err;
-        end
+    SCI_BIN_STR = """" + fullfile(SCI_BIN, "bin", "scilab")+ """";
+    EXEC_CMD = "exec(''" + tmp_tst + "'', -1);";
+    if (isdir(_module.moduleName) & isfile(loader_path)) // external module not in Scilab
+        EXEC_CMD = "exec(''" + loader_path + "'', -1);" + EXEC_CMD;
     end
+    EXEC_CMD = """" + EXEC_CMD +""""
+    CMD_ARRAY = [valgrind_opt, prefix_bin, SCI_BIN_STR, mode_arg, language_arg, SCI_ARGS, "-e", EXEC_CMD];
 
     // cleanup previously generated files
     deletetmpfiles(tmp_tst, tmp_dia, tmp_res, tmp_err, path_dia);
@@ -964,17 +1022,22 @@ function status = test_single(_module, _testPath, _testName)
     mputl(sciFile, tmp_tst);
 
     //execute test
-    returnStatus = host(test_cmd);
+    [returnStatus, res, err] = host(strcat(CMD_ARRAY, " "));
+
     //Check return status
     if (returnStatus <> 0)
+        // In case of failure, save res & err to file
+        mputl(res, tmp_res);
+        mputl(err, tmp_err);
+
         details = [ launchthecommand(testFile); ..
         checkthefile(tmp_dia)];
         status.id = 5;
         status.message = "failed: tested Scilab exited with error code " + string(returnStatus);
         status.details = details;
         if params.show_error == %T then
-            res = mgetl(tmp_res)
             res(res=="") = []
+            res = strsubst(res, "/[^[:print:]]/", "", "regexp");
             if res <> [] then
                 res = [""
                        "----- " + tmp_res + " -----"
@@ -982,8 +1045,8 @@ function status = test_single(_module, _testPath, _testName)
             else
                 res = ""
             end
-            err = mgetl(tmp_err)
             err(err=="") = []
+            err = strsubst(err, "/[^[:print:]]/", "", "regexp");
             if err <> [] then
                 err = [""
                        "----- " + tmp_err + " -----"
@@ -1058,6 +1121,14 @@ function status = test_single(_module, _testPath, _testName)
                     // Remove SELinux context change warnings
                     toRemove = grep(txt, "/usr/bin/chcon:");
                     txt(toRemove) = [];
+                end
+
+                if ~isempty(txt) then
+                    // Unsupported look & feel
+                    toRemove = grep(txt, "Cannot find this look and feel:");
+                    if ~isempty(toRemove) then
+                        txt(toRemove:(toRemove+1)) = [];
+                    end
                 end
             end
 
@@ -1160,6 +1231,9 @@ function status = test_single(_module, _testPath, _testName)
     // The try/catch is desactived ~line 513 by "try_catch     = %f;"
     // and the following line remove empty lines to reproduce the old operation.
     dia(find(dia == "")) = [];
+    
+    // Ignore some warnings (when run in VMware environment)
+    dia(grep(dia, "vm3dgl: ")) = []; 
 
     //Check for execution errors
     dia_tmp = dia;
@@ -1286,9 +1360,6 @@ function status = test_single(_module, _testPath, _testName)
         // strsubst(dia, "-.", "-0.")
         // strsubst(dia, "E+", "D+");
         // strsubst(dia, "E-", "D-");
-
-        //not to change the ref files
-        dia = strsubst(dia ,"bugmes();return", "bugmes();quit");
 
         if _module.reference=="create" then
             // Delete previous .dia.ref file
@@ -1440,10 +1511,8 @@ function msg = comparethefiles ( filename1 , filename2 )
             diffTool = "diff";
         end
         targetFile=TMPDIR + filesep() + "tempdiff.diff";
-        unix(diffTool + " -u " + filename1 + " " + filename2 + " > " + targetFile);
-        // unix_g is failing to return the output into a variable
-        msg=[msg; mgetl(targetFile)]
-        deletefile(targetFile);
+        [_,out]=host(diffTool + " -u " + filename1 + " " + filename2);
+        msg=[msg; out]
     end
 endfunction
 
@@ -1460,6 +1529,7 @@ endfunction
 
 function name = splitModule(name)
     if ~isempty( regexp(stripblanks(name),"/\|/") ) then
+
         name = stripblanks( strsubst( strsplit(name,regexp(stripblanks(name),"/\|/")) , "/\|$/","","r" ) );
     end
 endfunction
@@ -1557,24 +1627,24 @@ function exportToXUnitFormat(exportToFile, testsuites)
                     testsuite.children(j).children(1) = xmlElement(doc,"error");
                     testsuite.children(j).children(1).attributes.type = unitTest.error.type;
                     content = unitTest.error.content;
-                    // escaping XML as described in https://www.w3.org/TR/REC-xml/#syntax
-                    // the extra spaces might not be needed but the spec is unclear on that point.
-                    content = strsubst(content, "&", "&amp;");
-                    content = strsubst(content, "<", "&lt;");
-                    content = strsubst(content, "]]>", "]]&gt;");
 
-                    testsuite.children(j).children(1).content = content;
+                    // escape ]]> as ]] > to break the CEND
+                    escaped_cend = strsubst(content, "]]>", "]] >");
+                    // embed lines into a CDATA section - https://www.w3.org/TR/REC-xml/#sec-cdata-sect
+                    escaped_content = ["<![CDATA[" ; escaped_cend ; "]]>"];
+
+                    testsuite.children(j).children(1).content = escaped_content
                 elseif isfield(unitTest,"failure") & size(unitTest.failure,"*") >= 1 then
                     testsuite.children(j).children(1) = xmlElement(doc,"failure");
                     testsuite.children(j).children(1).attributes.type = unitTest.failure.type;
                     content = unitTest.failure.content;
-                    // escaping XML as described in https://www.w3.org/TR/REC-xml/#syntax
-                    // the extra spaces might not be needed but the spec is unclear on that point.
-                    content = strsubst(content, "&", "&amp;");
-                    content = strsubst(content, "<", "&lt;");
-                    content = strsubst(content, "]]>", "]]&gt;");
 
-                    testsuite.children(j).children(1).content = content;
+                    // escape ]]> as ]] > to break the CEND
+                    escaped_cend = strsubst(content, "]]>", "]] >");
+                    // embed lines into a CDATA section - https://www.w3.org/TR/REC-xml/#sec-cdata-sect
+                    escaped_content = ["<![CDATA[" ; escaped_cend ; "]]>"];
+
+                    testsuite.children(j).children(1).content = escaped_content
                 elseif unitTest.skipped then
                     testsuite.children(j).children(1) = xmlElement(doc,"skipped");
                 end

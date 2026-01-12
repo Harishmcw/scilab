@@ -1,5 +1,5 @@
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 3DS - 2023 - Antoine ELIAS
+// Copyright (C) 2023 - Dassault Systèmes S.E. - Antoine ELIAS
 //
 // This file is hereby licensed under the terms of the GNU GPL v2.0,
 // pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -20,7 +20,7 @@ function vs = getVsWhereInformation()
     //-requires     MSBuild, version be able to build C++
 
     cmd = sprintf("""%s"" -products * -requires Microsoft.Component.MSBuild -prerelease -format json -utf8", fullfile(SCI, "tools", "vswhere", "vswhere"));
-    x = unix_g(cmd);
+    [_, x] = host(cmd);
     vs = [];
     vers = [];
     if isempty(x) == %f then

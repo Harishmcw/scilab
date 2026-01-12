@@ -2,7 +2,7 @@
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
  * Copyright (C) 2013 - Pedro Arthur dos S. Souza
  * Copyright (C) 2012 - 2016 - Scilab Enterprises
- * Copyright (C) 2021 - Stéphane MOTTELET
+ * Copyright (C) 2021 - UTC - Stéphane MOTTELET
  *
  * This file is hereby licensed under the terms of the GNU GPL v2.0,
  * pursuant to article 5.3.4 of the CeCILL v.2.1.
@@ -39,7 +39,6 @@ int sci_datatip_manager_mode(char *fname, void* pvApiCtx)
     char* pstData       = NULL;
     int iRows           = 0;
     int iCols           = 0;
-    int stkAdr          = 0;
     int iType           = 0;
     int iLen            = 0;
     int iErr            = 0;

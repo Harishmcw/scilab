@@ -173,7 +173,7 @@ int OLE_dir_init(struct OLE_directory_entry *dir)
     dir->stream_size = 0;
 
     return 0;
-};
+}
 
 /*-----------------------------------------------------------------\
 Function Name	: OLE_set_verbose
@@ -606,7 +606,7 @@ int OLE_get_header(struct OLE_object *ole)
         return OLEER_NOT_OLE_FILE;
     }
 
-    return OLE_OK;
+    return result;
 }
 
 /*-----------------------------------------------------------------\

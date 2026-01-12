@@ -61,11 +61,11 @@
 /* Define to 1 if you have the `bzero' function. */
 #undef HAVE_BZERO
 
-/* Define to 1 if you have the Mac OS X function
-   CFLocaleCopyPreferredLanguages in the CoreFoundation framework. */
-#undef HAVE_CFLOCALECOPYPREFERREDLANGUAGES
+/* Define to 1 if you have the MacOS X function CFLocaleCopyCurrent in the
+   CoreFoundation framework. */
+#undef HAVE_CFLOCALECOPYCURRENT
 
-/* Define to 1 if you have the Mac OS X function CFPreferencesCopyAppValue in
+/* Define to 1 if you have the MacOS X function CFPreferencesCopyAppValue in
    the CoreFoundation framework. */
 #undef HAVE_CFPREFERENCESCOPYAPPVALUE
 
@@ -75,8 +75,8 @@
 /* HAVE_CPLUS_DEMANGLE */
 #undef HAVE_CPLUS_DEMANGLE
 
-/* Define to 1 if you have the <curl.h> header file. */
-#undef HAVE_CURL_H
+/* Define to 1 if you have the <curl/curl.h> header file. */
+#undef HAVE_CURL_CURL_H
 
 /* Define to 1 if you have the <curses.h> header file. */
 #undef HAVE_CURSES_H
@@ -188,12 +188,6 @@
 /* Define to 1 if you have the `matio' library (-lmatio). */
 #undef HAVE_LIBMATIO
 
-/* Define to 1 if you have the `pcre' library (-lpcre). */
-#undef HAVE_LIBPCRE
-
-/* Define to 1 if you have the `pcreposix' library (-lpcreposix). */
-#undef HAVE_LIBPCREPOSIX
-
 /* Define to 1 if you have the `scincurses' library (-lscincurses). */
 #undef HAVE_LIBSCINCURSES
 
@@ -250,9 +244,6 @@
 
 /* Define to 1 if you have the <omp.h> header file. */
 #undef HAVE_OMP_H
-
-/* Define to 1 if you have the <pcre.h> header file. */
-#undef HAVE_PCRE_H
 
 /* Define to 1 if you have the `pow' function. */
 #undef HAVE_POW
@@ -481,14 +472,8 @@
 /* The default path separator character. */
 #undef PATH_SEPARATOR
 
-/* PCRE flags */
-#undef PCRE_CFLAGS
-
-/* PCRE library */
-#undef PCRE_LIBS
-
-/* PCRE version */
-#undef PCRE_VERSION
+/* Using rapidjson master branch */
+#undef RAPIDJSON_MASTER
 
 /* Extension of a shared library */
 #undef SHARED_LIB_EXT
@@ -565,7 +550,13 @@
 /* Define for large files, on AIX-style hosts. */
 #undef _LARGE_FILES
 
-/* Define to empty if `const' does not conform to ANSI C. */
+/* Number of bits in time_t, on hosts where this is settable. */
+#undef _TIME_BITS
+
+/* Define to 1 on platforms where this makes time_t a 64-bit type. */
+#undef __MINGW_USE_VC2005_COMPAT
+
+/* Define to empty if 'const' does not conform to ANSI C. */
 #undef const
 
 /* Define to `__inline__' or `__inline' if that's what the C compiler

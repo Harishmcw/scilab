@@ -35,13 +35,16 @@
     <ClCompile Include="setenvc.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="systemc.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="v2cuniterror.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\cpp\loadlib.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\cpp\spawncommand_tools.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\cpp\spawncommand.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -61,27 +64,30 @@
     <ClInclude Include="..\..\includes\setenvc.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\includes\systemc.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="v2cuniterror.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\includes\loadlib.hxx">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\includes\spawncommand.hxx">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\cpp\spawncommand_tools.hxx">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="core_import.def">
-      <Filter>Libraries Dependencies\Imports</Filter>
-    </None>
-    <None Include="Scilab_Windows_Import.def">
       <Filter>Libraries Dependencies\Imports</Filter>
     </None>
     <None Include="..\..\io.iss" />
     <None Include="..\..\Makefile.am" />
     <None Include="..\..\locales\io.pot">
       <Filter>localization</Filter>
+    </None>
+    <None Include="libjvm_import.def">
+      <Filter>Libraries Dependencies\Imports</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

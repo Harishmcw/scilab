@@ -76,8 +76,8 @@ void RestoreConsoleColors(void)
 /*--------------------------------------------------------------------------*/
 void UpdateConsoleFont(void)
 {
-    //change codepage to cp65001
-    SetConsoleOutputCP(65001);
+    //change codepage to cp 65001
+    SetConsoleOutputCP(CP_UTF8);
 }
 /*--------------------------------------------------------------------------*/
 void SaveConsoleFont(void)
@@ -136,8 +136,9 @@ void CreateScilabConsole(int ShowBanner)
     HWND hScilex = NULL;
     char *scilabVersionString = getScilabVersionAsString();
 
-    SetConsoleState(0);  /* Console DOS Cach�e par d�faut */
+    SetConsoleState(0);  /* Console DOS Cachée par défaut */
     AllocConsole();
+    UpdateConsoleFont();
 
     wsprintf(ScilexConsoleName, "%s %s (%d)", NameConsole, scilabVersionString, getCurrentScilabId());
     SetConsoleTitle(ScilexConsoleName);
@@ -156,7 +157,7 @@ void CreateScilabConsole(int ShowBanner)
         printf(line);
         strcpy(line, "                     Dassault Systèmes\n");
         printf(line);
-        strcpy(line, "         Copyright (c) 2022-2024 (Dassault Systèmes)\n");
+        strcpy(line, "         Copyright (c) 2022-2026 (Dassault Systèmes)\n");
         printf(line);
         strcpy(line, "             Copyright (c) 2017-2022 (ESI Group)\n");
         printf(line);

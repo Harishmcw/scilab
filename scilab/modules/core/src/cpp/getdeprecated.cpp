@@ -1,6 +1,10 @@
 /*
  * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
- * Copyright (C) 2024 - Dassault Systemes S.E. - Cedric DELAMARRE
+ * Copyright (C) 2024 - Dassault Systèmes S.E. - Cédric DELAMARRE
+ *
+ * For more information, see the COPYING file which you should have received
+ * along with this program.
+ *
  */
 
 #include "context.hxx"
@@ -15,8 +19,33 @@ extern "C" {
 std::unordered_map<std::wstring, std::wstring> getDeprecated()
 {
     return {
+        // Scilab 2026.0.0 => 2027.0.0
+        {L"dos", L"host"},
+        {L"unix", L"host"},
+        {L"unix_g", L"host"},
+        {L"unix_s", L"host"},
+        {L"unix_w", L"host"},
+        {L"unix_x", L"host"},
+
+        // Scilab 2026.0.0 => 2026.1.0
+        {L"demo_begin", L"exec"},
+        {L"demo_run", L"exec"},
+        {L"demo_end", L"exec"},
+        {L"demo_compiler", L"haveacompiler"},
+        {L"demo_file_choice", L"x_choose"},
+        {L"demo_function_choice", L"x_choose"},
+        {L"demo_choose", L"x_choose"}
+    };
+}
+
+std::unordered_map<std::wstring, std::wstring> getDeleted()
+{
+    return {
         // Scilab 2025.0.0 => 2026.0.0
+        {L"captions", L"legend"},
         {L"impl", L"dae"},
+        {L"princomp", L"pca"},
+        {L"testmatrix", L"magic, invhilb, frank"},
 
         // Scilab 2024.1.0 => 2026.0.0
         {L"dassl", L"dae"},
@@ -37,16 +66,9 @@ std::unordered_map<std::wstring, std::wstring> getDeprecated()
         {L"springcolormap", L"spring"},
         {L"summercolormap", L"summer"},
         {L"whitecolormap", L"white"},
-        {L"wintercolormap", L"winter"}
-    };
-}
+        {L"wintercolormap", L"winter"},
 
-std::unordered_map<std::wstring, std::wstring> getDeleted()
-{
-    return {
         // Scilab 2024.0.0 => 2025.0.0
-
-        // Scilab 2023.1.0 => 2025.0.0
         {L"getURL", L"http_get"},
         {L"splitURL", L"url_split"},
         {L"sound", L"playsnd"},
