@@ -55,7 +55,11 @@ create_linux_runner:
     - docker push ${SCI_REGISTRY_IMAGE}/linux-runner:${DOCKER_TAG}
     - docker push ${SCI_REGISTRY_IMAGE}/linux-runner:latest
     - docker logout "${CI_REGISTRY}"
-  when: manual
+  rules:
+    # Run by default, only skip if MR has an os:: label other than os::linux
+    - if: '$CI_PIPELINE_SOURCE != "merge_request_event" || $CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/'
+      when: manual
+      allow_failure: true
 
 # generate an archive of all tests files and logs
 archive_test_results:

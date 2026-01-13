@@ -28,6 +28,7 @@ build_javadoc:
     paths:
       - public
   when: manual
+  allow_failure: true
 
 # build Doxygen
 build_doxygen:
@@ -45,6 +46,7 @@ build_doxygen:
     paths:
       - public
   when: manual
+  allow_failure: true
 
 # build preview of help.scilab.org
 build_help_web:
@@ -61,6 +63,7 @@ build_help_web:
     paths:
       - public
   when: manual
+  allow_failure: true
 
 # extract jar content to web
 publish_help_jar:
@@ -88,7 +91,9 @@ publish_help_jar:
   rules: &MR_RULES
     - if: $CI_COMMIT_TAG
       when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+    # Run the job, but skip if MR has an os:: label other than os::linux
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
   artifacts:
     paths:
       - public

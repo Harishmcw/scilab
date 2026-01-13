@@ -19,6 +19,7 @@ linux_set_env:
     - echo CI_COMMIT_BRANCH=$CI_COMMIT_BRANCH
     - echo CI_MERGE_REQUEST_TARGET_BRANCH_NAME=$CI_MERGE_REQUEST_TARGET_BRANCH_NAME
     - echo CI_COMMIT_TAG=$CI_COMMIT_TAG
+    - echo CI_MERGE_REQUEST_LABELS=$CI_MERGE_REQUEST_LABELS
     # get current build machine architecture
     - ARCH=$(cc -print-multiarch)
     # define NOW as Gitlab display ISO 8601 timestamp
@@ -34,6 +35,9 @@ linux_set_env:
     - gcc --version
     - echo JAVA_HOME=$JAVA_HOME
     - javac -version
+  rules:
+    # Run by default, only skip if MR has an os:: label other than os::linux
+    - if: '$CI_PIPELINE_SOURCE != "merge_request_event" || $CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/'
   artifacts:
     reports:
       dotenv: build.env
@@ -50,6 +54,7 @@ windows_set_env:
     - echo CI_COMMIT_BRANCH=$env:CI_COMMIT_BRANCH
     - echo CI_MERGE_REQUEST_TARGET_BRANCH_NAME=$env:CI_MERGE_REQUEST_TARGET_BRANCH_NAME
     - echo CI_COMMIT_TAG=$env:CI_COMMIT_TAG
+    - echo CI_MERGE_REQUEST_LABELS=$env:CI_MERGE_REQUEST_LABELS
     # define NOW as Gitlab display ISO 8601 timestamp
     - $env:NOW=(Get-Date(Get-Date).ToUniversalTime() -uformat '%s')
     # export useful variables
@@ -64,6 +69,9 @@ windows_set_env:
     - if ($env:SCILAB_JDK64) { &"$env:SCILAB_JDK64\bin\javac" -version }
     - echo JAVA_HOME=$env:JAVA_HOME
     - javac -version
+  rules:
+    # Run by default, only skip if MR has an os:: label other than os::windows
+    - if: '$CI_PIPELINE_SOURCE != "merge_request_event" || $CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/'
   artifacts:
     reports:
       dotenv: build.env
@@ -89,14 +97,15 @@ linux_build_prereq:
     # do not rebuild on tag
     - if: $CI_COMMIT_TAG
       when: never
-    # rebuild on demand
-    - changes: &PREBUILD_LINUX_CHANGED
+    # rebuild on demand, but skip if MR has an os:: label other than os::linux
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::linux/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+      changes: &PREBUILD_LINUX_CHANGED
         - .gitlab-ci/prebuild.yml
         - .gitlab-ci/prebuild.sh
         - .gitlab-ci/Dockerfile.linux
         - .gitlab-ci/Dockerfile.linux.prebuild
     # rebuild on a dedicated branch without MR
-    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: '$CI_PIPELINE_SOURCE == "push"'
       changes:
         paths: *PREBUILD_LINUX_CHANGED
         compare_to: ${CI_DEFAULT_BRANCH}
@@ -121,12 +130,13 @@ windows_build_prereq:
     # do not rebuild on tag
     - if: $CI_COMMIT_TAG
       when: never
-    # rebuild on demand
-    - changes: &PREBUILD_WINDOWS_CHANGED
+    # rebuild on demand, but skip if MR has an os:: label other than os::windows
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
+      changes: &PREBUILD_WINDOWS_CHANGED
         - .gitlab-ci/prebuild.yml
         - .gitlab-ci/prebuild.bat
     # rebuild on a dedicated branch without MR
-    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: '$CI_PIPELINE_SOURCE == "push" && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
       changes:
         paths: *PREBUILD_WINDOWS_CHANGED
         compare_to: ${CI_DEFAULT_BRANCH}
@@ -141,5 +151,23 @@ windows_cleanup:
     - powershell -NoProfile -ExecutionPolicy Bypass -File ".gitlab-ci\cleanup_windows.ps1"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/)'
   allow_failure: true
+
+# on problem, the user can kill all running Scilab manually
+# /!\ This will also kill other pipeline jobs, use with care.
+windows_cleanup_kill_all:
+  stage: prebuild
+  tags: [x64_windows, shell, scilab]
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - echo "/!\ This will also kill other pipeline jobs, use with care."
+    - taskkill.exe /f /im Scilex.exe; taskkill.exe /f /im WScilex-cli.exe; taskkill.exe /f /im WScilex.exe; echo done
+    - taskkill.exe /f /im cl.exe; echo done
+    - taskkill.exe /f /im javac.exe; echo done
+  rules:
+    # Run by default, only skip if MR has an os:: label other than os::windows
+    - if: '$CI_PIPELINE_SOURCE != "merge_request_event" || $CI_MERGE_REQUEST_LABELS =~ /os::windows/ || $CI_MERGE_REQUEST_LABELS !~ /os::/'
+      when: manual
+      allow_failure: true
