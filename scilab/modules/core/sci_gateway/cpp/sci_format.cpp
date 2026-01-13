@@ -64,9 +64,9 @@ types::Function::ReturnValue sci_format(types::typed_list &in, int _iRetCount, t
         out.push_back(pD);
         return types::Function::OK;
     }
-    else if (in.size() <= 2 && in[0]->isString())
+    else if (in.size() == 1 && in[0]->isString())
     {
-        //'e' or 'v'
+        //'e', 'eng' or 'v' 
         types::String *pS = in[0]->getAs<types::String>();
         if (pS->isScalar() == false)
         {
@@ -170,7 +170,7 @@ types::Function::ReturnValue sci_format(types::typed_list &in, int _iRetCount, t
             }
             else if (wcscmp(pwst, eng_type_format) == 0)
             {
-                iType = 1;
+                iType = 2;
             }
             else
             {
@@ -205,7 +205,7 @@ types::Function::ReturnValue sci_format(types::typed_list &in, int _iRetCount, t
 
             if (iLen < 0)
             {
-                Scierror(999, _("%s: Wrong value for input argument #%d: A positive value expected.\n"), "format", 1);
+                Scierror(999, _("%s: Wrong value for input argument #%d: A positive value expected.\n"), "format", 2);
                 return types::Function::Error;
             }
         }
@@ -239,7 +239,7 @@ types::Function::ReturnValue sci_format(types::typed_list &in, int _iRetCount, t
                 types::String *pS = in[1]->getAs<types::String>();
                 if (pS->isScalar() == false)
                 {
-                    Scierror(999, _("%s: Wrong value for input argument #%d: '%s', '%s' or '%s' expected.\n"), "format", 1, _e_type_format, _v_type_format, _eng_type_format);
+                    Scierror(999, _("%s: Wrong value for input argument #%d: '%s', '%s' or '%s' expected.\n"), "format", 2, _e_type_format, _v_type_format, _eng_type_format);
                     return types::Function::Error;
                 }
 
@@ -258,7 +258,7 @@ types::Function::ReturnValue sci_format(types::typed_list &in, int _iRetCount, t
                 }
                 else
                 {
-                    Scierror(999, _("%s: Wrong value for input argument #%d: '%s', '%s' or '%s' expected.\n"), "format", 1, _e_type_format, _v_type_format, _eng_type_format);
+                    Scierror(999, _("%s: Wrong value for input argument #%d: '%s', '%s' or '%s' expected.\n"), "format", 2, _e_type_format, _v_type_format, _eng_type_format);
                     return types::Function::Error;
                 }
             }
