@@ -199,13 +199,13 @@ types::Function::ReturnValue sci_format(types::typed_list &in, int _iRetCount, t
 
             if (dLen != (double)iLen)
             {
-                Scierror(999, _("%s: Wrong value for input argument #%d: An integer value expected.\n"), "format", 2);
+                Scierror(999, _("%s: Wrong value for input argument #%d: An integer value expected.\n"), "format", 1);
                 return types::Function::Error;
             }
 
             if (iLen < 0)
             {
-                Scierror(999, _("%s: Wrong value for input argument #%d: A positive value expected.\n"), "format", 2);
+                Scierror(999, _("%s: Wrong value for input argument #%d: A positive value expected.\n"), "format", 1);
                 return types::Function::Error;
             }
         }
