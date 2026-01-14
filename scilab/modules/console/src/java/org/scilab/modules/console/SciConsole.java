@@ -155,7 +155,7 @@ public abstract class SciConsole extends JPanel {
     private static CefApp cefApp_;
     private CefClient client_;
     private CefBrowser browser_;
-    private JFrame devToolsDialog;
+    private boolean devToolsOpened = false;
     public boolean ready;
 
     private FakeBrowser fakeBrowser = new FakeBrowser();
@@ -901,10 +901,9 @@ public abstract class SciConsole extends JPanel {
     }
 
     public void closeConsole() {
-        if (devToolsDialog != null) {
-            browser_.getDevTools().close(true);
-            devToolsDialog.dispose();
-            devToolsDialog = null;
+        if (devToolsOpened) {
+            browser_.closeDevTools();
+            devToolsOpened = false;
         }
 
         browser_.close(true);
@@ -1131,15 +1130,14 @@ public abstract class SciConsole extends JPanel {
     }
 
     public void openDevTools() {
-        if (devToolsDialog == null) {
-            devToolsDialog = new JFrame();
-            devToolsDialog.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
-            devToolsDialog.setSize(800, 600);
-            devToolsDialog.add(browser_.getDevTools().getUIComponent());
-            devToolsDialog.setVisible(true);
-        } else {
-            //just toogle visibility
-            devToolsDialog.setVisible(!devToolsDialog.isVisible());
+        if (devToolsOpened == false) {
+            System.out.println("create devtools");
+            browser_.openDevTools();
+            devToolsOpened = true;
+        }
+        else {
+            browser_.closeDevTools();
+            devToolsOpened = true;
         }
     }
 

@@ -61,7 +61,7 @@ import org.scilab.modules.gui.utils.Size;
 import org.scilab.modules.gui.widget.Widget;
 import org.scilab.modules.gui.SwingViewWidget;
 import org.scilab.modules.gui.utils.PositionConverter;
-import org.scilab.modules.gui.utils.ScilabBrowser;
+import org.scilab.modules.commons.ScilabBrowser;
 import org.scilab.modules.graphic_objects.graphicModel.GraphicModel;
 import org.scilab.modules.graphic_objects.graphicObject.CallBack;
 

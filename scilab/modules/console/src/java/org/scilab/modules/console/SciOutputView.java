@@ -41,30 +41,17 @@ import javax.swing.text.PlainView;
 import javax.swing.WindowConstants;
 import javax.swing.JTextPane;
 
-/*
-import javax.swing.SwingUtilities;
-import javax.swing.text.BadLocationException;
-import javax.swing.text.ElementIterator;
-import javax.swing.text.JTextComponent;
-import javax.swing.text.StyleConstants;
-import javax.swing.text.StyledDocument;
-import javax.swing.text.html.HTML;
-import javax.swing.text.html.HTMLDocument;
-import javax.swing.text.html.HTMLEditorKit;
-*/
-
 import javax.swing.text.ViewFactory;
 
 import org.scilab.modules.commons.ScilabConstants;
+import org.scilab.modules.commons.ScilabBrowser;
 
 import com.artenum.rosetta.interfaces.ui.OutputView;
 import com.artenum.rosetta.util.BufferedWriter;
 
 import java.awt.BorderLayout;
 
-import org.cef.CefApp;
 import org.cef.CefClient;
-import org.cef.CefSettings;
 import org.cef.browser.CefBrowser;
 import org.cef.browser.CefFrame;
 import org.cef.browser.CefMessageRouter;
@@ -112,10 +99,9 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
     private boolean lastEOL;
 
 // JCEF
-    private static CefApp cefApp_;
     private CefClient client_;
     private CefBrowser browser_;
-    private JFrame devToolsDialog;
+    private boolean devToolsOpened = false;
 
 
     /**
@@ -126,14 +112,8 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
 
         System.out.println("SciOutputView cstor");
         boolean useOSR = false;
-        if (cefApp_ == null) {
-            CefSettings settings = new CefSettings();
-            settings.windowless_rendering_enabled = useOSR;
-            settings.log_severity = CefSettings.LogSeverity.LOGSEVERITY_DISABLE;
-            cefApp_ = CefApp.getInstance(settings);
-        }
 
-        client_ = cefApp_.createClient();
+        client_ = ScilabBrowser.get();
         String url = "file://" + ScilabConstants.SCI.getPath() + "/modules/console/src/web/console.html";
         System.out.println("url: " + url);
         browser_ = client_.createBrowser(url, useOSR, false);
@@ -188,18 +168,15 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
         setLayout(new BorderLayout());
         //setHasLayout(true);
         add(BorderLayout.CENTER, browser_.getUIComponent());
-
-        //openDevTools();
     }
 
     public void close() {
-        if (devToolsDialog != null) {
-            browser_.getDevTools().close(true);
-            devToolsDialog.dispose();
-            devToolsDialog = null;
+        if (devToolsOpened) {
+            browser_.closeDevTools();
+            devToolsOpened = false;
         }
 
-        client_.dispose();
+        ScilabBrowser.release(client_);
     }
 
     private void sendQueue() {
@@ -509,17 +486,14 @@ public class SciOutputView extends JPanel implements OutputView, ViewFactory {
     }
 
     public void openDevTools() {
-        if (devToolsDialog == null) {
+        if (devToolsOpened == false) {
             System.out.println("create devtools");
-            devToolsDialog = new JFrame();
-            devToolsDialog.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
-            devToolsDialog.setSize(800, 600);
-            devToolsDialog.add(browser_.getDevTools().getUIComponent());
-            devToolsDialog.setVisible(true);
-        } else {
-            //just toogle visibility
-            devToolsDialog.setVisible(!devToolsDialog.isVisible());
-            System.out.println("show/hide devtools");
+            browser_.openDevTools();
+            devToolsOpened = true;
+        }
+        else {
+            browser_.closeDevTools();
+            devToolsOpened = true;
         }
     }
 }
