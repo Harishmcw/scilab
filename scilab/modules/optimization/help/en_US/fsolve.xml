@@ -167,10 +167,68 @@ a*xres+b
 [xres]=fsolve([100;100],'fsol1','fsolj1',1.e-7);
 a*xres+b
  ]]></programlisting>
-        <para>For some starting points and some equations system, the fsolve method can fail. The fsolve method is a local search method.
-            So, to have a good chance to find a solution to your equations system, you must ship, a good starting point to fsolve.
+
+        <para>The fsolve method is a local search method. So, to have a good chance to find a solution to your equations system, starting values of unknowns are particularly important. Here an example with a system of 2 equations of 2 unknowns and 4 solutions, which can be found by giving adequate starting values:
         </para>
-        <para> Here is an example on which fsolve can fail:</para>
+<para/>
+
+ <programlisting role="example"><![CDATA[
+// System of equations
+
+function eq = fsol2(X)
+  x = X(1); y = X(2);
+  eq = [ y-x^2+2*x
+         1/9*x^2+1/4*(y-3/2)^2-1 ];
+endfunction
+
+function jac = fsolj2(X)
+  x = X(1); y = X(2);
+  jac = [ -2*x+2, 1
+          2/9*x, 1/2*(y-3/2)]; 
+endfunction
+
+clf
+x = linspace(-2,3,100);
+plot(x,x^2-2*x);
+t = linspace(0,2*%pi,100);
+plot(3*cos(t),3/2+2*sin(t))
+xlabel x
+ylabel y
+gca().data_bounds=[-3 3 -1 5]
+isoview
+
+X0 = [0 0;-1 3;2 0;3 2]';
+for i = 1:4
+  X = fsolve(X0(:,i),fsol2, fsolj2);
+  plot(X(1),X(2),'xr')
+end
+]]></programlisting>
+<scilab:image>
+  function eq = fsol2(X)
+    x = X(1); y = X(2);
+    eq = [ y-x^2+2*x; 1/9*x^2+1/4*(y-3/2)^2-1 ];
+  endfunction
+  function jac = fsolj2(X)
+    x = X(1); y = X(2);
+    jac = [ -2*x+2, 1; 2/9*x, 1/2*(y-3/2)]; 
+  endfunction
+  clf
+  x = linspace(-2,3,100);
+  plot(x,x^2-2*x);
+  t = linspace(0,2*%pi,100);
+  plot(3*cos(t),3/2+2*sin(t))
+  xlabel x
+  ylabel y
+  gca().data_bounds=[-3 3 -1 5]
+  isoview
+  X0 = [0 0;-1 3;2 0;3 2]';
+  for i = 1:4
+    X = fsolve(X0(:,i),fsol2, fsolj2);
+    plot(X(1),X(2),'xr')
+  end
+</scilab:image> 
+        <para>For some starting points and some equations system, the fsolve method can fail. Here is an example of such failure:</para>
+<para/>
         <programlisting role="example"><![CDATA[
 // Another example with fsolve
 function F=feuler(x,r)
@@ -194,8 +252,7 @@ disp(info); // The termination indicator
 clf();
 x=linspace(0,1,1000);
 plot(x,feuler(x))
-a=gca();
-a.grid=[5 5];
+gca().x_location="origin"
  ]]></programlisting>
         <scilab:image>
             function F=feuler(x,r)
@@ -212,8 +269,7 @@ a.grid=[5 5];
             [x,v,info]=fsolve(1,list(feuler,r),dFdx);
             x=linspace(0,1,1000);
             plot(x,feuler(x))
-            a=gca();
-            a.grid=[5 5];
+            gca().x_location="origin"
         </scilab:image>
         <para>So, each time you use fsolve, be sure to check the termination indicator and the residual value to see if fsolve has converged.</para>
     </refsection>
