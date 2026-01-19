@@ -98,6 +98,8 @@ $(document).ready(async () => {
     })
 
     $(".console").on("keydown", function(e) {
+        console.log("console on keydown", e);
+
         switch (e.key) {
             case "ArrowUp":
                 if (isCompletion()) {
@@ -768,6 +770,7 @@ function helpBrowserAction() {
 }
 
 function clearAction() {
+    console.log("clearAction");    
     Scilab({request: `clear`});
 }
 
@@ -812,12 +815,10 @@ function updateLatexML() {
     if (idx != -1) { //latex
         start = idx + 2;
         let end = c.value.indexOf(`$`, start);
-        console.log("end", c.value.indexOf(`$`, start));
         if (end == -1) {
             end = c.value.length;
         }
 
-        console.log("bound", $(".input")[0].selectionStart, start, end);
         if (c.selectionStart >= start && c.selectionStart <= end) {
             let latex = c.value.substring(start, end);
             comp.empty();
@@ -884,7 +885,7 @@ function updateLatexML() {
 
 async function updateFont(name, family, size, weight) {
     //remove current scilab-console font
-    console.log("pdateFont" ,family, size, weight);
+    console.log("updateFont" ,family, size, weight);
     if (scilabFont) {
         document.fonts.delete(scilabFont);
         scilabfont = null;
