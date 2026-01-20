@@ -35,6 +35,7 @@ import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -188,8 +189,24 @@ public abstract class SciConsole extends JPanel {
             CefSettings settings = new CefSettings();
             settings.windowless_rendering_enabled = useOSR;
             settings.log_severity = CefSettings.LogSeverity.LOGSEVERITY_DISABLE;
-            CefApp.startup(new String[0]);
-            cefApp_ = CefApp.getInstance(settings);
+            List<String> cefArgs = new ArrayList<>();
+            if (OS.get() == OS.MAC) {
+                // Development version: JCEF is in SCI/lib/thirdparty/jcef/
+                // Packaged version:  JCEF is in SCI/../../lib/thirdparty/jcef/
+                String pathPrefix = ""; // Development version
+                if (new File(ScilabConstants.SCI.getPath() + "/lib/thirdparty/jcef/Chromium Embedded Framework.framework").exists() == false) {
+                    pathPrefix = "/../.."; // Packaged version
+                }
+                cefArgs.add(0, "--framework-dir-path=" + ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/Chromium Embedded Framework.framework");
+                cefArgs.add(0, "--main-bundle-path=" + ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/jcef Helper.app");
+                cefArgs.add(0, "--browser-subprocess-path=" + ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/jcef Helper.app/Contents/MacOS/jcef Helper");
+                // The following settings are mandatory for packaged version
+                settings.resources_dir_path = ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/Chromium Embedded Framework.framework/Resources/";
+                settings.locales_dir_path = ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/Chromium Embedded Framework.framework/Resources/";
+                settings.browser_subprocess_path = ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/jcef Helper.app";
+            }
+            CefApp.startup(cefArgs.toArray(new String[0]));
+            cefApp_ = CefApp.getInstance(cefArgs.toArray(new String[0]), settings);
         }
 
         client_ = cefApp_.createClient();

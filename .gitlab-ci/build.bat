@@ -67,7 +67,6 @@ IF EXIST thirdparty.zip (
     mkdir scilab\thirdparty\
     unzip.exe -o thirdparty.zip -d scilab\thirdparty\
 )
-)
 
 REM Define environment variables if not defined
 IF "%SCILAB_JDK64%"=="" set SCILAB_JDK64=%JAVA_HOME%

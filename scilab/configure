@@ -13816,11 +13816,7 @@ printf "%s\n" "$ac_java_classpath" >&6; }
 printf %s "checking to see if the java compiler works... " >&6; }
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 13672 "configure"
-=======
 // #line 13819 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 
@@ -13907,11 +13903,7 @@ printf %s "checking type of jvm... " >&6; }
     if test "x$ac_java_jvm_name" = "x" ; then
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 13759 "configure"
-=======
 // #line 13906 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import gnu.java.io.EncodingManager;
@@ -13995,11 +13987,7 @@ printf %s "checking java API version... " >&6; }
     # The class java.nio.charset.Charset is new in Java 1.4
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 13843 "configure"
-=======
 // #line 13990 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import java.nio.charset.Charset;
@@ -14064,11 +14052,7 @@ EOF
     # The class java.lang.StringBuilder is new in Java 1.5
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 13908 "configure"
-=======
 // #line 14055 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import java.lang.StringBuilder;
@@ -14133,11 +14117,7 @@ EOF
     # The class java.util.ArrayDeque is new in Java 1.6
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 13973 "configure"
-=======
 // #line 14120 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import java.util.ArrayDeque;
@@ -14202,11 +14182,7 @@ EOF
     # The class java.nio.file.Path is new in Java 1.7
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 14038 "configure"
-=======
 // #line 14185 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import java.nio.file.Path;
@@ -14271,11 +14247,7 @@ EOF
     # The class java.util.stream.DoubleStream is new in Java 1.8
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 14103 "configure"
-=======
 // #line 14250 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import java.util.stream.DoubleStream;
@@ -14340,11 +14312,7 @@ EOF
     # The class java.lang.ProcessHandle is new in Java 1.9
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 14168 "configure"
-=======
 // #line 14315 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import java.lang.ProcessHandle;
@@ -14409,11 +14377,7 @@ EOF
     # The class jdk.jfr.events.FileForceEvent is new in Java 10
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 14233 "configure"
-=======
 // #line 14380 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import jdk.jfr.events.FileForceEvent;
@@ -14478,11 +14442,7 @@ EOF
     # The class java.net.http.HttpClient is new in Java 11
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 14298 "configure"
-=======
 // #line 14445 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import java.net.http.HttpClient;
@@ -14547,11 +14507,7 @@ EOF
     # The class java.lang.constant.ClassDesc is new in Java 12
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 14363 "configure"
-=======
 // #line 14510 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import java.lang.constant.ClassDesc;
@@ -14616,11 +14572,7 @@ EOF
     # Method newFileSystem(Path) was added to java.nio.file.FileSystems in Java 13
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 14428 "configure"
-=======
 // #line 14575 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 
@@ -14692,11 +14644,7 @@ EOF
     # Switch expressions are a standard feature of Java 14 (were a preview feature in 12 & 13)
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 14500 "configure"
-=======
 // #line 14647 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 
@@ -14773,11 +14721,7 @@ EOF
     # Text blocks are a standard feature of Java 15 (were a preview feature in 13 & 14)
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 14577 "configure"
-=======
 // #line 14724 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 
@@ -14847,11 +14791,7 @@ EOF
     # The class java.net.UnixDomainSocketAddress is new in Java 16
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 14647 "configure"
-=======
 // #line 14794 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import java.net.UnixDomainSocketAddress;
@@ -14916,11 +14856,7 @@ EOF
     # The class java.util.random.RandomGenerator is new in Java 17
 
     cat << \EOF > conftest.java
-<<<<<<< HEAD
-// #line 14712 "configure"
-=======
 // #line 14859 "configure"
->>>>>>> minor
 import java.util.regex.Pattern;
 
 import java.util.random.RandomGenerator;
@@ -16402,11 +16338,7 @@ fi
                 # GSON (from https://github.com/google/gson)
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 16194 "configure"
-=======
-// #line 16342 "configure"
->>>>>>> minor
+// #line 16341 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -16612,20 +16544,16 @@ printf %s "checking gson... " >&6; }
 
     DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
 
-<<<<<<< HEAD
     jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -type f -name 'gson.jar' -or -name 'libgson.jar' -or -name 'libgson-java.jar' -or -name 'gson*.jar' \) 2>/dev/null |tr '\n' ':')."
-=======
     jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'gson.jar' -or -name 'libgson.jar' -or -name 'libgson-java.jar' -or -name 'gson*.jar' \) 2>/dev/null |tr '\n' ':')."
->>>>>>> minor
+    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'gson.jar' -or -name 'libgson.jar' -or -name 'libgson-java.jar' -or -name 'gson*.jar' \) 2>/dev/null |tr '\n' ':')."
 
 
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 16406 "configure"
-=======
-// #line 16544 "configure"
+// #line 16555 "configure"
+// #line 16556 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -16861,7 +16789,7 @@ printf %s "checking jcef... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 16780 "configure"
+// #line 16792 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -17099,8 +17027,8 @@ printf %s "checking jakarta.activation... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 17018 "configure"
->>>>>>> minor
+// #line 17030 "configure"
+// #line 17031 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -17340,13 +17268,13 @@ printf %s "checking jcef... " >&6; }
 
     DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
 
-    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -type f -name 'jcef.jar' -or -name 'libjcef.jar' -or -name 'libjcef-java.jar' -or -name 'jcef*.jar' \) 2>/dev/null |tr '\n' ':')."
+    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'jcef.jar' -or -name 'libjcef.jar' -or -name 'libjcef-java.jar' -or -name 'jcef*.jar' \) 2>/dev/null |tr '\n' ':')."
 
 
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 16652 "configure"
+// #line 17277 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -17588,13 +17516,13 @@ printf %s "checking jakarta.activation... " >&6; }
 
     DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
 
-    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -type f -name 'jakarta.activation.jar' -or -name 'libjakarta.activation.jar' -or -name 'libjakarta.activation-java.jar' -or -name 'jakarta.activation*.jar' \) 2>/dev/null |tr '\n' ':')."
+    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'jakarta.activation.jar' -or -name 'libjakarta.activation.jar' -or -name 'libjakarta.activation-java.jar' -or -name 'jakarta.activation*.jar' \) 2>/dev/null |tr '\n' ':')."
 
 
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 16900 "configure"
+// #line 17525 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -17841,11 +17769,7 @@ printf %s "checking jgraphx... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 17147 "configure"
-=======
-// #line 17255 "configure"
->>>>>>> minor
+// #line 17772 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -18091,11 +18015,7 @@ printf %s "checking jaxb-api... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 17393 "configure"
-=======
-// #line 17491 "configure"
->>>>>>> minor
+// #line 18018 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -18341,11 +18261,7 @@ printf %s "checking jaxb-runtime... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 17639 "configure"
-=======
-// #line 17727 "configure"
->>>>>>> minor
+// #line 18264 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -18591,11 +18507,7 @@ printf %s "checking jaxb-impl... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 17885 "configure"
-=======
-// #line 17963 "configure"
->>>>>>> minor
+// #line 18510 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -18841,11 +18753,7 @@ printf %s "checking activation... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 18131 "configure"
-=======
-// #line 18199 "configure"
->>>>>>> minor
+// #line 18756 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -19091,11 +18999,7 @@ printf %s "checking istack-commons-runtime... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 18377 "configure"
-=======
-// #line 18435 "configure"
->>>>>>> minor
+// #line 19002 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -19343,11 +19247,7 @@ printf %s "checking scirenderer... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 18625 "configure"
-=======
-// #line 18673 "configure"
->>>>>>> minor
+// #line 19250 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -19601,11 +19501,7 @@ printf %s "checking flexdock... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 18879 "configure"
-=======
-// #line 18917 "configure"
->>>>>>> minor
+// #line 19504 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -19851,11 +19747,7 @@ printf %s "checking looks... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 19125 "configure"
-=======
-// #line 19153 "configure"
->>>>>>> minor
+// #line 19750 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -20101,11 +19993,7 @@ printf %s "checking jgoodies-looks... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 19371 "configure"
-=======
-// #line 19389 "configure"
->>>>>>> minor
+// #line 19996 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -20352,11 +20240,7 @@ printf %s "checking skinlf... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 19618 "configure"
-=======
-// #line 19626 "configure"
->>>>>>> minor
+// #line 20243 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -20602,11 +20486,7 @@ printf %s "checking javax.annotation-api... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 19864 "configure"
-=======
-// #line 19862 "configure"
->>>>>>> minor
+// #line 20489 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -20852,11 +20732,7 @@ printf %s "checking jakarta.activation-api... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 20110 "configure"
-=======
-// #line 20098 "configure"
->>>>>>> minor
+// #line 20735 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -21102,11 +20978,7 @@ printf %s "checking jogl... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 20356 "configure"
-=======
-// #line 20334 "configure"
->>>>>>> minor
+// #line 20981 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -21458,11 +21330,7 @@ printf %s "checking gluegen... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 20708 "configure"
-=======
-// #line 20676 "configure"
->>>>>>> minor
+// #line 21333 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -21765,11 +21633,7 @@ printf %s "checking jhall... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 21011 "configure"
-=======
-// #line 20969 "configure"
->>>>>>> minor
+// #line 21636 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -22013,11 +21877,7 @@ printf %s "checking javahelp2... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 21255 "configure"
-=======
-// #line 21203 "configure"
->>>>>>> minor
+// #line 21880 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -22264,11 +22124,7 @@ printf %s "checking lucene-core... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 21502 "configure"
-=======
-// #line 21440 "configure"
->>>>>>> minor
+// #line 22127 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -22514,11 +22370,7 @@ printf %s "checking lucene-analyzers-common... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 21748 "configure"
-=======
-// #line 21676 "configure"
->>>>>>> minor
+// #line 22373 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -22764,11 +22616,7 @@ printf %s "checking lucene-queryparser... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 21994 "configure"
-=======
-// #line 21912 "configure"
->>>>>>> minor
+// #line 22619 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -23014,11 +22862,7 @@ printf %s "checking jrosetta-API... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 22240 "configure"
-=======
-// #line 22148 "configure"
->>>>>>> minor
+// #line 22865 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -23261,11 +23105,7 @@ printf %s "checking jrosetta-api... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 22483 "configure"
-=======
-// #line 22381 "configure"
->>>>>>> minor
+// #line 23108 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -23512,11 +23352,7 @@ printf %s "checking jrosetta-engine... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 22730 "configure"
-=======
-// #line 22618 "configure"
->>>>>>> minor
+// #line 23355 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -23764,11 +23600,7 @@ printf %s "checking jeuclid-core... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 22978 "configure"
-=======
-// #line 22856 "configure"
->>>>>>> minor
+// #line 23603 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -24015,11 +23847,7 @@ printf %s "checking javafx.base... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 23225 "configure"
-=======
-// #line 23093 "configure"
->>>>>>> minor
+// #line 23850 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -24266,11 +24094,7 @@ printf %s "checking javafx.swing... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 23472 "configure"
-=======
-// #line 23330 "configure"
->>>>>>> minor
+// #line 24097 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -24517,11 +24341,7 @@ printf %s "checking javafx.graphics... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 23719 "configure"
-=======
-// #line 23567 "configure"
->>>>>>> minor
+// #line 24344 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -24768,11 +24588,7 @@ printf %s "checking fop-core... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 23966 "configure"
-=======
-// #line 23804 "configure"
->>>>>>> minor
+// #line 24591 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -25016,11 +24832,7 @@ printf %s "checking fop-event... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 24210 "configure"
-=======
-// #line 24038 "configure"
->>>>>>> minor
+// #line 24835 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -25264,11 +25076,7 @@ printf %s "checking fop-util... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 24454 "configure"
-=======
-// #line 24272 "configure"
->>>>>>> minor
+// #line 25079 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -25522,11 +25330,7 @@ printf %s "checking freehep-graphics2d... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 24708 "configure"
-=======
-// #line 24516 "configure"
->>>>>>> minor
+// #line 25333 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -25772,11 +25576,7 @@ printf %s "checking freehep-graphicsio... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 24954 "configure"
-=======
-// #line 24752 "configure"
->>>>>>> minor
+// #line 25579 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -26022,11 +25822,7 @@ printf %s "checking freehep-graphicsbase... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 25200 "configure"
-=======
-// #line 24988 "configure"
->>>>>>> minor
+// #line 25825 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -26272,11 +26068,7 @@ printf %s "checking freehep-graphicsio-emf... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 25446 "configure"
-=======
-// #line 25224 "configure"
->>>>>>> minor
+// #line 26071 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -26522,11 +26314,7 @@ printf %s "checking freehep-io... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 25692 "configure"
-=======
-// #line 25460 "configure"
->>>>>>> minor
+// #line 26317 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -26773,11 +26561,7 @@ printf %s "checking batik-all... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 25939 "configure"
-=======
-// #line 25697 "configure"
->>>>>>> minor
+// #line 26564 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -27023,11 +26807,7 @@ printf %s "checking batik... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 26185 "configure"
-=======
-// #line 25933 "configure"
->>>>>>> minor
+// #line 26810 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -27274,11 +27054,7 @@ printf %s "checking commons-io... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 26432 "configure"
-=======
-// #line 26170 "configure"
->>>>>>> minor
+// #line 27057 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -27524,11 +27300,7 @@ printf %s "checking xmlgraphics-commons... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 26678 "configure"
-=======
-// #line 26406 "configure"
->>>>>>> minor
+// #line 27303 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -27774,11 +27546,7 @@ printf %s "checking avalon-framework... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 26924 "configure"
-=======
-// #line 26642 "configure"
->>>>>>> minor
+// #line 27549 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -28024,11 +27792,7 @@ printf %s "checking xml-apis-ext... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 27170 "configure"
-=======
-// #line 26878 "configure"
->>>>>>> minor
+// #line 27795 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -28274,11 +28038,7 @@ printf %s "checking xml-commons-apis-ext... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 27416 "configure"
-=======
-// #line 27114 "configure"
->>>>>>> minor
+// #line 28041 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -28528,11 +28288,7 @@ printf %s "checking commons-logging... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 27666 "configure"
-=======
-// #line 27354 "configure"
->>>>>>> minor
+// #line 28291 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -28778,11 +28534,7 @@ printf %s "checking jlatexmath... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 27912 "configure"
-=======
-// #line 27590 "configure"
->>>>>>> minor
+// #line 28537 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -29028,11 +28780,7 @@ printf %s "checking jlatexmath-fop... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 28158 "configure"
-=======
-// #line 27826 "configure"
->>>>>>> minor
+// #line 28783 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -29340,11 +29088,7 @@ printf %s "checking Saxon-HE... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 28466 "configure"
-=======
-// #line 28124 "configure"
->>>>>>> minor
+// #line 29091 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -29588,11 +29332,7 @@ printf %s "checking httpcore5... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 28710 "configure"
-=======
-// #line 28358 "configure"
->>>>>>> minor
+// #line 29335 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -29836,11 +29576,7 @@ printf %s "checking httpclient5... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 28954 "configure"
-=======
-// #line 28592 "configure"
->>>>>>> minor
+// #line 29579 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -30084,11 +29820,7 @@ printf %s "checking xmlresolver... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 29198 "configure"
-=======
-// #line 28826 "configure"
->>>>>>> minor
+// #line 29823 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -30340,11 +30072,7 @@ printf %s "checking checkstyle... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 29450 "configure"
-=======
-// #line 29068 "configure"
->>>>>>> minor
+// #line 30075 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -30590,11 +30318,7 @@ printf %s "checking commons-beanutils... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 29696 "configure"
-=======
-// #line 29304 "configure"
->>>>>>> minor
+// #line 30321 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -30840,11 +30564,7 @@ printf %s "checking commons-collections... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 29942 "configure"
-=======
-// #line 29540 "configure"
->>>>>>> minor
+// #line 30567 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -31090,11 +30810,7 @@ printf %s "checking guava... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 30188 "configure"
-=======
-// #line 29776 "configure"
->>>>>>> minor
+// #line 30813 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -31340,11 +31056,7 @@ printf %s "checking antlr4-runtime... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 30434 "configure"
-=======
-// #line 30012 "configure"
->>>>>>> minor
+// #line 31059 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -31590,11 +31302,7 @@ printf %s "checking junit4... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 30680 "configure"
-=======
-// #line 30248 "configure"
->>>>>>> minor
+// #line 31305 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -31837,11 +31545,7 @@ printf %s "checking junit... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 30923 "configure"
-=======
-// #line 30481 "configure"
->>>>>>> minor
+// #line 31548 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -32088,11 +31792,7 @@ printf %s "checking cobertura... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 31170 "configure"
-=======
-// #line 30718 "configure"
->>>>>>> minor
+// #line 31795 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -32338,11 +32038,7 @@ printf %s "checking asm3... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 31416 "configure"
-=======
-// #line 30954 "configure"
->>>>>>> minor
+// #line 32041 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -32585,11 +32281,7 @@ printf %s "checking asm... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 31659 "configure"
-=======
-// #line 31187 "configure"
->>>>>>> minor
+// #line 32284 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -32835,11 +32527,7 @@ printf %s "checking ecj... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-<<<<<<< HEAD
-// #line 31905 "configure"
-=======
-// #line 31423 "configure"
->>>>>>> minor
+// #line 32530 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
