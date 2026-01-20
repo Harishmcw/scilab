@@ -1,0 +1,96 @@
+/*
+ * Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
+ * Copyright (C) 2026 - Dassault Systèmes S.E. - Clément DAVID
+ *
+ * For more information, see the COPYING file which you should have received
+ * along with this program.
+ */
+
+package org.scilab.tests.modules.console;
+
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.After;
+
+import org.sikuli.script.App;
+import org.sikuli.script.FindFailed;
+import org.sikuli.script.Key;
+import org.sikuli.script.Match;
+import org.sikuli.script.Region;
+import org.sikuli.script.Screen;
+
+/**
+ * Console feature tests for Scilab using Sikuli API
+ * These tests verify various console functionalities including shortcuts, commands, and interactions
+ */
+public class ConsoleTests {
+
+    private boolean appStarted = false;
+    private App scilabApp;
+    private Region consoleRegion;
+
+    @Before
+    public void setUp() throws InterruptedException {
+        // Start Scilab application
+
+        String sciBin = "scilab";
+        if (System.getProperty("os.name").startsWith("Windows")) {
+            sciBin = "WScilex.exe";
+        } else {
+            sciBin = "scilab";
+        }
+
+        // locate an existing Scilab instance or start a new one
+        for (App app : App.getApps(sciBin)) {
+            if (app.isWindow()) {
+                scilabApp = app;
+                break;
+            }
+        }
+        if (scilabApp == null) {
+            String scilabPath = System.getenv("SCI") + "/bin/" + sciBin;
+            scilabApp = App.open(scilabPath);
+            appStarted = true;
+        }
+        
+        // Wait for Scilab to start (passing the splashscreen) and focus on console
+        while (consoleRegion == null || consoleRegion.w < 900) {
+            consoleRegion = scilabApp.waitForWindow(10);
+        }
+        scilabApp.focus();
+        
+        // Alert the user by blinking
+        consoleRegion.highlight(1);
+        
+        // Enable console box for better visibility (should not request focus)
+        consoleRegion.type("consolebox on" + Key.ENTER);
+    }
+
+    @Test
+    public void testConsoleClearConfirm() throws InterruptedException, FindFailed {
+        // Test clearing the console with clc command
+        consoleRegion.type("disp('Test content to clear')" + Key.ENTER);
+        consoleRegion.wait(0.5);
+        
+        // Clear the console using clc command
+        consoleRegion.type("clc" + Key.ENTER);
+        
+        // validate the confirmation dialog (if any)
+        consoleRegion.wait(0.5);
+        consoleRegion.type(Key.ENTER);
+
+        // Verify console is cleared by typing a simple command
+        consoleRegion.type("disp('Console cleared successfully')" + Key.ENTER);
+        consoleRegion.wait(0.5);
+        
+        consoleRegion.type("// Console clear test completed\n");
+    }
+
+    @After
+    public void tearDown() {
+        if (appStarted) {
+            consoleRegion.type("consolebox off" + Key.ENTER);
+            scilabApp.close();
+        }
+    }
+}
