@@ -152,7 +152,10 @@ The main idea is to build at once all the var files
             </fileset>
         </delete>
 
-        <!-- copy JCEF natives JARs to the lib -->
+        <!-- JCEF specific setup:
+                * extract native libs from JARs
+                * rename jar to jcef version
+         -->
         <unzip dest="${thirdparty-main.dir}/../lib/thirdparty/jcef/">
             <fileset dir="${thirdparty.dir}" >
                 <include name="jcef-natives-*.jar"/>
@@ -172,6 +175,10 @@ The main idea is to build at once all the var files
                 <include name="jcef-natives-*.tar.gz"/>
             </fileset>
         </delete>
+        <move todir="${thirdparty.dir}" verbose="true">
+            <fileset dir="${thirdparty.dir}" includes="jcef-api-*.jar" />
+            <mapper type="regexp" from ="^.*\+cef-([0-9]+\.[0-9]+\.[0-9]+)\+.*\.jar$" to="jcef-\1.jar"/>
+        </move>
 
         <zip destfile="thirdparty-scilab-branch-main-new.zip" basedir="${thirdparty.dir}"/>
     </target>
