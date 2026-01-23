@@ -829,6 +829,10 @@ JAVA_HOME
 JAVA_JNI_LIBS
 JAVA_JNI_INCLUDE
 ECJ
+OPENCV
+JNA_PLATFORM
+JNA
+SIKULI
 ASM3
 COBERTURA
 JUNIT4
@@ -13816,7 +13820,7 @@ printf "%s\n" "$ac_java_classpath" >&6; }
 printf %s "checking to see if the java compiler works... " >&6; }
 
     cat << \EOF > conftest.java
-// #line 13819 "configure"
+// #line 13823 "configure"
 import java.util.regex.Pattern;
 
 
@@ -13903,7 +13907,7 @@ printf %s "checking type of jvm... " >&6; }
     if test "x$ac_java_jvm_name" = "x" ; then
 
     cat << \EOF > conftest.java
-// #line 13906 "configure"
+// #line 13910 "configure"
 import java.util.regex.Pattern;
 
 import gnu.java.io.EncodingManager;
@@ -13987,7 +13991,7 @@ printf %s "checking java API version... " >&6; }
     # The class java.nio.charset.Charset is new in Java 1.4
 
     cat << \EOF > conftest.java
-// #line 13990 "configure"
+// #line 13994 "configure"
 import java.util.regex.Pattern;
 
 import java.nio.charset.Charset;
@@ -14052,7 +14056,7 @@ EOF
     # The class java.lang.StringBuilder is new in Java 1.5
 
     cat << \EOF > conftest.java
-// #line 14055 "configure"
+// #line 14059 "configure"
 import java.util.regex.Pattern;
 
 import java.lang.StringBuilder;
@@ -14117,7 +14121,7 @@ EOF
     # The class java.util.ArrayDeque is new in Java 1.6
 
     cat << \EOF > conftest.java
-// #line 14120 "configure"
+// #line 14124 "configure"
 import java.util.regex.Pattern;
 
 import java.util.ArrayDeque;
@@ -14182,7 +14186,7 @@ EOF
     # The class java.nio.file.Path is new in Java 1.7
 
     cat << \EOF > conftest.java
-// #line 14185 "configure"
+// #line 14189 "configure"
 import java.util.regex.Pattern;
 
 import java.nio.file.Path;
@@ -14247,7 +14251,7 @@ EOF
     # The class java.util.stream.DoubleStream is new in Java 1.8
 
     cat << \EOF > conftest.java
-// #line 14250 "configure"
+// #line 14254 "configure"
 import java.util.regex.Pattern;
 
 import java.util.stream.DoubleStream;
@@ -14312,7 +14316,7 @@ EOF
     # The class java.lang.ProcessHandle is new in Java 1.9
 
     cat << \EOF > conftest.java
-// #line 14315 "configure"
+// #line 14319 "configure"
 import java.util.regex.Pattern;
 
 import java.lang.ProcessHandle;
@@ -14377,7 +14381,7 @@ EOF
     # The class jdk.jfr.events.FileForceEvent is new in Java 10
 
     cat << \EOF > conftest.java
-// #line 14380 "configure"
+// #line 14384 "configure"
 import java.util.regex.Pattern;
 
 import jdk.jfr.events.FileForceEvent;
@@ -14442,7 +14446,7 @@ EOF
     # The class java.net.http.HttpClient is new in Java 11
 
     cat << \EOF > conftest.java
-// #line 14445 "configure"
+// #line 14449 "configure"
 import java.util.regex.Pattern;
 
 import java.net.http.HttpClient;
@@ -14507,7 +14511,7 @@ EOF
     # The class java.lang.constant.ClassDesc is new in Java 12
 
     cat << \EOF > conftest.java
-// #line 14510 "configure"
+// #line 14514 "configure"
 import java.util.regex.Pattern;
 
 import java.lang.constant.ClassDesc;
@@ -14572,7 +14576,7 @@ EOF
     # Method newFileSystem(Path) was added to java.nio.file.FileSystems in Java 13
 
     cat << \EOF > conftest.java
-// #line 14575 "configure"
+// #line 14579 "configure"
 import java.util.regex.Pattern;
 
 
@@ -14644,7 +14648,7 @@ EOF
     # Switch expressions are a standard feature of Java 14 (were a preview feature in 12 & 13)
 
     cat << \EOF > conftest.java
-// #line 14647 "configure"
+// #line 14651 "configure"
 import java.util.regex.Pattern;
 
 
@@ -14721,7 +14725,7 @@ EOF
     # Text blocks are a standard feature of Java 15 (were a preview feature in 13 & 14)
 
     cat << \EOF > conftest.java
-// #line 14724 "configure"
+// #line 14728 "configure"
 import java.util.regex.Pattern;
 
 
@@ -14791,7 +14795,7 @@ EOF
     # The class java.net.UnixDomainSocketAddress is new in Java 16
 
     cat << \EOF > conftest.java
-// #line 14794 "configure"
+// #line 14798 "configure"
 import java.util.regex.Pattern;
 
 import java.net.UnixDomainSocketAddress;
@@ -14856,7 +14860,7 @@ EOF
     # The class java.util.random.RandomGenerator is new in Java 17
 
     cat << \EOF > conftest.java
-// #line 14859 "configure"
+// #line 14863 "configure"
 import java.util.regex.Pattern;
 
 import java.util.random.RandomGenerator;
@@ -16338,7 +16342,7 @@ fi
                 # GSON (from https://github.com/google/gson)
 
     cat << \EOF > conftestSharedChecker.java
-// #line 16341 "configure"
+// #line 16345 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -16550,7 +16554,7 @@ printf %s "checking gson... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 16553 "configure"
+// #line 16557 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -16796,7 +16800,7 @@ printf %s "checking jcef... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 16799 "configure"
+// #line 16803 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -17044,7 +17048,7 @@ printf %s "checking jakarta.activation... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 17047 "configure"
+// #line 17051 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -17291,7 +17295,7 @@ printf %s "checking jgraphx... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 17294 "configure"
+// #line 17298 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -17537,7 +17541,7 @@ printf %s "checking jaxb-api... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 17540 "configure"
+// #line 17544 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -17783,7 +17787,7 @@ printf %s "checking jaxb-runtime... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 17786 "configure"
+// #line 17790 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -18029,7 +18033,7 @@ printf %s "checking jaxb-impl... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 18032 "configure"
+// #line 18036 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -18275,7 +18279,7 @@ printf %s "checking activation... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 18278 "configure"
+// #line 18282 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -18521,7 +18525,7 @@ printf %s "checking istack-commons-runtime... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 18524 "configure"
+// #line 18528 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -18769,7 +18773,7 @@ printf %s "checking scirenderer... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 18772 "configure"
+// #line 18776 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -19023,7 +19027,7 @@ printf %s "checking flexdock... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 19026 "configure"
+// #line 19030 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -19269,7 +19273,7 @@ printf %s "checking looks... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 19272 "configure"
+// #line 19276 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -19515,7 +19519,7 @@ printf %s "checking jgoodies-looks... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 19518 "configure"
+// #line 19522 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -19762,7 +19766,7 @@ printf %s "checking skinlf... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 19765 "configure"
+// #line 19769 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -20008,7 +20012,7 @@ printf %s "checking javax.annotation-api... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 20011 "configure"
+// #line 20015 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -20254,7 +20258,7 @@ printf %s "checking jakarta.activation-api... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 20257 "configure"
+// #line 20261 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -20500,7 +20504,7 @@ printf %s "checking jogl... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 20503 "configure"
+// #line 20507 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -20852,7 +20856,7 @@ printf %s "checking gluegen... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 20855 "configure"
+// #line 20859 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -21155,7 +21159,7 @@ printf %s "checking jhall... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 21158 "configure"
+// #line 21162 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -21399,7 +21403,7 @@ printf %s "checking javahelp2... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 21402 "configure"
+// #line 21406 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -21646,7 +21650,7 @@ printf %s "checking lucene-core... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 21649 "configure"
+// #line 21653 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -21892,7 +21896,7 @@ printf %s "checking lucene-analyzers-common... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 21895 "configure"
+// #line 21899 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -22138,7 +22142,7 @@ printf %s "checking lucene-queryparser... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 22141 "configure"
+// #line 22145 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -22384,7 +22388,7 @@ printf %s "checking jrosetta-API... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 22387 "configure"
+// #line 22391 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -22627,7 +22631,7 @@ printf %s "checking jrosetta-api... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 22630 "configure"
+// #line 22634 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -22874,7 +22878,7 @@ printf %s "checking jrosetta-engine... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 22877 "configure"
+// #line 22881 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -23122,7 +23126,7 @@ printf %s "checking jeuclid-core... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 23125 "configure"
+// #line 23129 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -23369,7 +23373,7 @@ printf %s "checking javafx.base... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 23372 "configure"
+// #line 23376 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -23616,7 +23620,7 @@ printf %s "checking javafx.swing... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 23619 "configure"
+// #line 23623 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -23863,7 +23867,7 @@ printf %s "checking javafx.graphics... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 23866 "configure"
+// #line 23870 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -24110,7 +24114,7 @@ printf %s "checking fop-core... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 24113 "configure"
+// #line 24117 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -24354,7 +24358,7 @@ printf %s "checking fop-event... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 24357 "configure"
+// #line 24361 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -24598,7 +24602,7 @@ printf %s "checking fop-util... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 24601 "configure"
+// #line 24605 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -24852,7 +24856,7 @@ printf %s "checking freehep-graphics2d... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 24855 "configure"
+// #line 24859 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -25098,7 +25102,7 @@ printf %s "checking freehep-graphicsio... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 25101 "configure"
+// #line 25105 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -25344,7 +25348,7 @@ printf %s "checking freehep-graphicsbase... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 25347 "configure"
+// #line 25351 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -25590,7 +25594,7 @@ printf %s "checking freehep-graphicsio-emf... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 25593 "configure"
+// #line 25597 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -25836,7 +25840,7 @@ printf %s "checking freehep-io... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 25839 "configure"
+// #line 25843 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -26083,7 +26087,7 @@ printf %s "checking batik-all... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 26086 "configure"
+// #line 26090 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -26329,7 +26333,7 @@ printf %s "checking batik... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 26332 "configure"
+// #line 26336 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -26576,7 +26580,7 @@ printf %s "checking commons-io... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 26579 "configure"
+// #line 26583 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -26822,7 +26826,7 @@ printf %s "checking xmlgraphics-commons... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 26825 "configure"
+// #line 26829 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -27068,7 +27072,7 @@ printf %s "checking avalon-framework... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 27071 "configure"
+// #line 27075 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -27314,7 +27318,7 @@ printf %s "checking xml-apis-ext... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 27317 "configure"
+// #line 27321 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -27560,7 +27564,7 @@ printf %s "checking xml-commons-apis-ext... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 27563 "configure"
+// #line 27567 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -27810,7 +27814,7 @@ printf %s "checking commons-logging... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 27813 "configure"
+// #line 27817 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -28056,7 +28060,7 @@ printf %s "checking jlatexmath... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 28059 "configure"
+// #line 28063 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -28302,7 +28306,7 @@ printf %s "checking jlatexmath-fop... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 28305 "configure"
+// #line 28309 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -28610,7 +28614,7 @@ printf %s "checking Saxon-HE... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 28613 "configure"
+// #line 28617 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -28854,7 +28858,7 @@ printf %s "checking httpcore5... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 28857 "configure"
+// #line 28861 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -29098,7 +29102,7 @@ printf %s "checking httpclient5... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 29101 "configure"
+// #line 29105 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -29342,7 +29346,7 @@ printf %s "checking xmlresolver... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 29345 "configure"
+// #line 29349 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -29594,7 +29598,7 @@ printf %s "checking checkstyle... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 29597 "configure"
+// #line 29601 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -29840,7 +29844,7 @@ printf %s "checking commons-beanutils... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 29843 "configure"
+// #line 29847 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -30086,7 +30090,7 @@ printf %s "checking commons-collections... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 30089 "configure"
+// #line 30093 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -30332,7 +30336,7 @@ printf %s "checking guava... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 30335 "configure"
+// #line 30339 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -30578,7 +30582,7 @@ printf %s "checking antlr4-runtime... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 30581 "configure"
+// #line 30585 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -30824,7 +30828,7 @@ printf %s "checking junit4... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 30827 "configure"
+// #line 30831 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -31067,7 +31071,7 @@ printf %s "checking junit... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 31070 "configure"
+// #line 31074 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -31314,7 +31318,7 @@ printf %s "checking cobertura... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 31317 "configure"
+// #line 31321 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -31560,7 +31564,7 @@ printf %s "checking asm3... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 31563 "configure"
+// #line 31567 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -31803,7 +31807,7 @@ printf %s "checking asm... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 31806 "configure"
+// #line 31810 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
@@ -32034,6 +32038,984 @@ printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar asm u
         ASM3=$PACKAGE_JAR_FILE
 
 
+        # SikuliX (optional: for GUI tests and its dependencies)
+
+
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking sikuli" >&5
+printf %s "checking sikuli... " >&6; }
+    PACKAGE_JAR_FILE=
+
+    DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
+
+    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'sikuli.jar' -or -name 'libsikuli.jar' -or -name 'libsikuli-java.jar' -or -name 'sikuli*.jar' \) 2>/dev/null |tr '\n' ':')."
+
+
+        if test ! -f conftestSharedChecker.class ; then
+
+    cat << \EOF > conftestSharedChecker.java
+// #line 32057 "configure"
+import java.util.regex.Pattern;
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.ArrayList;
+
+public class conftestSharedChecker {
+
+    /**
+     * Required arguments :
+     *  argv[0]: name of the jar package
+     *  argv[1]: name of the class (with the package prefix)
+     *  argv[2]: possible paths of the jar package (separated by ':')
+     *
+     * Optional arguments:
+     *  argv[3]: field or method used to retrieve the version
+     *  argv[4]: expected version
+     *  argv[5]: String comparator :
+     *      "="  for exact version
+     */
+    public static void main(String[] argv) {
+        final String packageName = argv[0];
+        final String className = argv[1];
+        final String[] jarList = argv[2].split(":");
+
+        ArrayList<URL> found = new ArrayList<>();
+        for(String jar : jarList)
+        {
+            try {
+                File f = new File(jar);
+                if (f.exists()) {
+                    found.add(f.toURI().toURL());
+                }
+            } catch (IOException ex) {
+                System.err.println(ex.toString());
+            }
+        }
+
+        try(URLClassLoader localClassLoader = new URLClassLoader(found.toArray(new URL[found.size()])))
+        {
+            URL klassURL = null;
+            Class<?> klass = null;
+            try {
+                String resourceName = className.replace(".", "/") + ".class";
+                klassURL = localClassLoader.getResource(resourceName);
+                klass = localClassLoader.loadClass(className);
+            } catch (ClassNotFoundException ex) {
+                System.err.println(className + " not found");
+                System.exit(-1);
+            }
+
+            String pathURL = klassURL.getPath().substring(0, klassURL.getPath().indexOf('!'));
+            String path = pathURL.substring(pathURL.indexOf(':') + 1);
+            System.err.println("found: " + path);
+
+            String version;
+            if (!"".equals(argv[3])) {
+                version = checkVersion(klass, argv);
+            } else {
+                version = klass.getPackage().getSpecificationVersion();
+            }
+
+            System.out.println(path + " " + version);
+        } catch (IOException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        }
+    }
+
+    private static String checkVersion(Class<?> klass, String[] argv) throws SecurityException, IllegalArgumentException {
+        final String versionMethod = argv[3];
+        final String expected = argv[4];
+        final String atLeastOrEqual;
+        if (!"".equals(argv[5])) {
+            atLeastOrEqual = argv[5];
+        } else {
+            atLeastOrEqual = "<=";
+        }
+
+        String value = "";
+        if (versionMethod.isEmpty()) {
+            value = klass.getPackage().getSpecificationVersion();
+            compareAndDisplay(atLeastOrEqual, expected, value);
+            return value;
+        }
+
+        try {
+            try {
+                Field field = klass.getField(versionMethod);
+                value = String.valueOf(field.get(null));
+                compareAndDisplay(atLeastOrEqual, expected, value);
+            } catch (NoSuchFieldException fe) {
+                Method method = null;
+                try {
+                    method = klass.getMethod(versionMethod);
+                } catch (NoSuchMethodException ex) {
+                    System.err.println(ex.toString());
+                    System.exit(-3);
+                }
+
+                try {
+                    value = String.valueOf(method.invoke(null));
+                    compareAndDisplay(atLeastOrEqual, expected, value);
+                } catch (NullPointerException ex) {
+                    Constructor cstr = klass.getConstructor();
+                    value = String.valueOf(method.invoke(cstr.newInstance()));
+                    compareAndDisplay(atLeastOrEqual, expected, value);
+                }
+            }
+        } catch (NoSuchMethodException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (IllegalAccessException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (InvocationTargetException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (InstantiationException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        }
+        return value;
+    }
+
+    private static void compareAndDisplay(String atLeastOrEqual, String expected, String value) {
+        int cmp = compare(expected, value);
+
+        switch(atLeastOrEqual) {
+            case ">":
+                if (cmp > 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            case "==":
+                if (cmp == 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            case "<=":
+                if (cmp <= 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            default:
+                System.err.println("unable to compare with "+atLeastOrEqual);
+                System.exit(-4);
+        }
+    }
+
+    private static int compare(String v1, String v2) {
+        String s1 = normalisedVersion(v1);
+        String s2 = normalisedVersion(v2);
+
+        System.err.println("compare: " + v1 + " normalised to " + s1);
+        System.err.println("compare: " + v2 + " normalised to " + s2);
+        return s1.compareTo(s2);
+    }
+
+    private static String normalisedVersion(String version) {
+        return normalisedVersion(version, ".", 4);
+    }
+
+    private static String normalisedVersion(String version, String sep, int maxWidth) {
+        String[] split = Pattern.compile(sep, Pattern.LITERAL).split(version);
+        StringBuilder sb = new StringBuilder();
+        for (String s : split) {
+            sb.append(String.format("%" + maxWidth + 's', s));
+        }
+        return sb.toString();
+    }
+}
+EOF
+
+    CLASSPATH=$ac_java_classpath
+    export CLASSPATH
+    cmd="$JAVAC ${JAVAC_FLAGS} conftestSharedChecker.java"
+    if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5) ; then
+        echo "configure: conftestSharedChecker.class available" >&5
+    else
+        echo "configure: failed program was:" >&5
+        cat conftestSharedChecker.java >&5
+        echo "configure: CLASSPATH was $CLASSPATH" >&5
+    fi
+
+        fi
+
+        CLASSPATH=$ac_java_classpath
+        export CLASSPATH
+        echo "CLASSPATH="$CLASSPATH >&5
+        cmd="$JAVA conftestSharedChecker \"sikuli\" \"org.sikuli.script.App\" \"$jar_resolved\" \"\" \"\" \"\""
+        if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5); then
+            read PACKAGE_JAR_FILE PACKAGE_JAR_VERSION << EOF
+$(tail -n 1 conftestSharedChecker.java.output)
+EOF
+            { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result:  $PACKAGE_JAR_FILE $PACKAGE_JAR_VERSION " >&5
+printf "%s\n" " $PACKAGE_JAR_FILE $PACKAGE_JAR_VERSION " >&6; }
+            echo "yes" >&5
+            # append the found file to the classpath to manage jar dependency
+            ac_java_classpath="$ac_java_classpath:$PACKAGE_JAR_FILE"
+        else
+            { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+printf "%s\n" "no" >&6; }
+            if test ""yes"" = "yes"; then
+                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar sikuli used by SikuliX - Visual Automation and Testing (looking for package org.sikuli.script.App)" >&5
+printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar sikuli used by SikuliX - Visual Automation and Testing (looking for package org.sikuli.script.App)" >&2;}
+            else
+                as_fn_error $? "Could not find or use the Java package/jar sikuli used by SikuliX - Visual Automation and Testing (looking for package org.sikuli.script.App)" "$LINENO" 5
+            fi
+        fi
+        if test -f conftestSharedChecker.java.output; then
+            rm conftestSharedChecker.java.output
+        fi
+
+
+        SIKULI=$PACKAGE_JAR_FILE
+
+
+
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking jna" >&5
+printf %s "checking jna... " >&6; }
+    PACKAGE_JAR_FILE=
+
+    DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
+
+    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'jna.jar' -or -name 'libjna.jar' -or -name 'libjna-java.jar' -or -name 'jna*.jar' \) 2>/dev/null |tr '\n' ':')."
+
+
+        if test ! -f conftestSharedChecker.class ; then
+
+    cat << \EOF > conftestSharedChecker.java
+// #line 32301 "configure"
+import java.util.regex.Pattern;
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.ArrayList;
+
+public class conftestSharedChecker {
+
+    /**
+     * Required arguments :
+     *  argv[0]: name of the jar package
+     *  argv[1]: name of the class (with the package prefix)
+     *  argv[2]: possible paths of the jar package (separated by ':')
+     *
+     * Optional arguments:
+     *  argv[3]: field or method used to retrieve the version
+     *  argv[4]: expected version
+     *  argv[5]: String comparator :
+     *      "="  for exact version
+     */
+    public static void main(String[] argv) {
+        final String packageName = argv[0];
+        final String className = argv[1];
+        final String[] jarList = argv[2].split(":");
+
+        ArrayList<URL> found = new ArrayList<>();
+        for(String jar : jarList)
+        {
+            try {
+                File f = new File(jar);
+                if (f.exists()) {
+                    found.add(f.toURI().toURL());
+                }
+            } catch (IOException ex) {
+                System.err.println(ex.toString());
+            }
+        }
+
+        try(URLClassLoader localClassLoader = new URLClassLoader(found.toArray(new URL[found.size()])))
+        {
+            URL klassURL = null;
+            Class<?> klass = null;
+            try {
+                String resourceName = className.replace(".", "/") + ".class";
+                klassURL = localClassLoader.getResource(resourceName);
+                klass = localClassLoader.loadClass(className);
+            } catch (ClassNotFoundException ex) {
+                System.err.println(className + " not found");
+                System.exit(-1);
+            }
+
+            String pathURL = klassURL.getPath().substring(0, klassURL.getPath().indexOf('!'));
+            String path = pathURL.substring(pathURL.indexOf(':') + 1);
+            System.err.println("found: " + path);
+
+            String version;
+            if (!"".equals(argv[3])) {
+                version = checkVersion(klass, argv);
+            } else {
+                version = klass.getPackage().getSpecificationVersion();
+            }
+
+            System.out.println(path + " " + version);
+        } catch (IOException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        }
+    }
+
+    private static String checkVersion(Class<?> klass, String[] argv) throws SecurityException, IllegalArgumentException {
+        final String versionMethod = argv[3];
+        final String expected = argv[4];
+        final String atLeastOrEqual;
+        if (!"".equals(argv[5])) {
+            atLeastOrEqual = argv[5];
+        } else {
+            atLeastOrEqual = "<=";
+        }
+
+        String value = "";
+        if (versionMethod.isEmpty()) {
+            value = klass.getPackage().getSpecificationVersion();
+            compareAndDisplay(atLeastOrEqual, expected, value);
+            return value;
+        }
+
+        try {
+            try {
+                Field field = klass.getField(versionMethod);
+                value = String.valueOf(field.get(null));
+                compareAndDisplay(atLeastOrEqual, expected, value);
+            } catch (NoSuchFieldException fe) {
+                Method method = null;
+                try {
+                    method = klass.getMethod(versionMethod);
+                } catch (NoSuchMethodException ex) {
+                    System.err.println(ex.toString());
+                    System.exit(-3);
+                }
+
+                try {
+                    value = String.valueOf(method.invoke(null));
+                    compareAndDisplay(atLeastOrEqual, expected, value);
+                } catch (NullPointerException ex) {
+                    Constructor cstr = klass.getConstructor();
+                    value = String.valueOf(method.invoke(cstr.newInstance()));
+                    compareAndDisplay(atLeastOrEqual, expected, value);
+                }
+            }
+        } catch (NoSuchMethodException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (IllegalAccessException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (InvocationTargetException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (InstantiationException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        }
+        return value;
+    }
+
+    private static void compareAndDisplay(String atLeastOrEqual, String expected, String value) {
+        int cmp = compare(expected, value);
+
+        switch(atLeastOrEqual) {
+            case ">":
+                if (cmp > 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            case "==":
+                if (cmp == 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            case "<=":
+                if (cmp <= 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            default:
+                System.err.println("unable to compare with "+atLeastOrEqual);
+                System.exit(-4);
+        }
+    }
+
+    private static int compare(String v1, String v2) {
+        String s1 = normalisedVersion(v1);
+        String s2 = normalisedVersion(v2);
+
+        System.err.println("compare: " + v1 + " normalised to " + s1);
+        System.err.println("compare: " + v2 + " normalised to " + s2);
+        return s1.compareTo(s2);
+    }
+
+    private static String normalisedVersion(String version) {
+        return normalisedVersion(version, ".", 4);
+    }
+
+    private static String normalisedVersion(String version, String sep, int maxWidth) {
+        String[] split = Pattern.compile(sep, Pattern.LITERAL).split(version);
+        StringBuilder sb = new StringBuilder();
+        for (String s : split) {
+            sb.append(String.format("%" + maxWidth + 's', s));
+        }
+        return sb.toString();
+    }
+}
+EOF
+
+    CLASSPATH=$ac_java_classpath
+    export CLASSPATH
+    cmd="$JAVAC ${JAVAC_FLAGS} conftestSharedChecker.java"
+    if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5) ; then
+        echo "configure: conftestSharedChecker.class available" >&5
+    else
+        echo "configure: failed program was:" >&5
+        cat conftestSharedChecker.java >&5
+        echo "configure: CLASSPATH was $CLASSPATH" >&5
+    fi
+
+        fi
+
+        CLASSPATH=$ac_java_classpath
+        export CLASSPATH
+        echo "CLASSPATH="$CLASSPATH >&5
+        cmd="$JAVA conftestSharedChecker \"jna\" \"com.sun.jna.Native\" \"$jar_resolved\" \"\" \"\" \"\""
+        if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5); then
+            read PACKAGE_JAR_FILE PACKAGE_JAR_VERSION << EOF
+$(tail -n 1 conftestSharedChecker.java.output)
+EOF
+            { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result:  $PACKAGE_JAR_FILE $PACKAGE_JAR_VERSION " >&5
+printf "%s\n" " $PACKAGE_JAR_FILE $PACKAGE_JAR_VERSION " >&6; }
+            echo "yes" >&5
+            # append the found file to the classpath to manage jar dependency
+            ac_java_classpath="$ac_java_classpath:$PACKAGE_JAR_FILE"
+        else
+            { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+printf "%s\n" "no" >&6; }
+            if test ""yes"" = "yes"; then
+                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar jna used by SikuliX dependency - Java Native Access (looking for package com.sun.jna.Native)" >&5
+printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar jna used by SikuliX dependency - Java Native Access (looking for package com.sun.jna.Native)" >&2;}
+            else
+                as_fn_error $? "Could not find or use the Java package/jar jna used by SikuliX dependency - Java Native Access (looking for package com.sun.jna.Native)" "$LINENO" 5
+            fi
+        fi
+        if test -f conftestSharedChecker.java.output; then
+            rm conftestSharedChecker.java.output
+        fi
+
+
+        JNA=$PACKAGE_JAR_FILE
+
+
+
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking jna-platform" >&5
+printf %s "checking jna-platform... " >&6; }
+    PACKAGE_JAR_FILE=
+
+    DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
+
+    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'jna-platform.jar' -or -name 'libjna-platform.jar' -or -name 'libjna-platform-java.jar' -or -name 'jna-platform*.jar' \) 2>/dev/null |tr '\n' ':')."
+
+
+        if test ! -f conftestSharedChecker.class ; then
+
+    cat << \EOF > conftestSharedChecker.java
+// #line 32545 "configure"
+import java.util.regex.Pattern;
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.ArrayList;
+
+public class conftestSharedChecker {
+
+    /**
+     * Required arguments :
+     *  argv[0]: name of the jar package
+     *  argv[1]: name of the class (with the package prefix)
+     *  argv[2]: possible paths of the jar package (separated by ':')
+     *
+     * Optional arguments:
+     *  argv[3]: field or method used to retrieve the version
+     *  argv[4]: expected version
+     *  argv[5]: String comparator :
+     *      "="  for exact version
+     */
+    public static void main(String[] argv) {
+        final String packageName = argv[0];
+        final String className = argv[1];
+        final String[] jarList = argv[2].split(":");
+
+        ArrayList<URL> found = new ArrayList<>();
+        for(String jar : jarList)
+        {
+            try {
+                File f = new File(jar);
+                if (f.exists()) {
+                    found.add(f.toURI().toURL());
+                }
+            } catch (IOException ex) {
+                System.err.println(ex.toString());
+            }
+        }
+
+        try(URLClassLoader localClassLoader = new URLClassLoader(found.toArray(new URL[found.size()])))
+        {
+            URL klassURL = null;
+            Class<?> klass = null;
+            try {
+                String resourceName = className.replace(".", "/") + ".class";
+                klassURL = localClassLoader.getResource(resourceName);
+                klass = localClassLoader.loadClass(className);
+            } catch (ClassNotFoundException ex) {
+                System.err.println(className + " not found");
+                System.exit(-1);
+            }
+
+            String pathURL = klassURL.getPath().substring(0, klassURL.getPath().indexOf('!'));
+            String path = pathURL.substring(pathURL.indexOf(':') + 1);
+            System.err.println("found: " + path);
+
+            String version;
+            if (!"".equals(argv[3])) {
+                version = checkVersion(klass, argv);
+            } else {
+                version = klass.getPackage().getSpecificationVersion();
+            }
+
+            System.out.println(path + " " + version);
+        } catch (IOException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        }
+    }
+
+    private static String checkVersion(Class<?> klass, String[] argv) throws SecurityException, IllegalArgumentException {
+        final String versionMethod = argv[3];
+        final String expected = argv[4];
+        final String atLeastOrEqual;
+        if (!"".equals(argv[5])) {
+            atLeastOrEqual = argv[5];
+        } else {
+            atLeastOrEqual = "<=";
+        }
+
+        String value = "";
+        if (versionMethod.isEmpty()) {
+            value = klass.getPackage().getSpecificationVersion();
+            compareAndDisplay(atLeastOrEqual, expected, value);
+            return value;
+        }
+
+        try {
+            try {
+                Field field = klass.getField(versionMethod);
+                value = String.valueOf(field.get(null));
+                compareAndDisplay(atLeastOrEqual, expected, value);
+            } catch (NoSuchFieldException fe) {
+                Method method = null;
+                try {
+                    method = klass.getMethod(versionMethod);
+                } catch (NoSuchMethodException ex) {
+                    System.err.println(ex.toString());
+                    System.exit(-3);
+                }
+
+                try {
+                    value = String.valueOf(method.invoke(null));
+                    compareAndDisplay(atLeastOrEqual, expected, value);
+                } catch (NullPointerException ex) {
+                    Constructor cstr = klass.getConstructor();
+                    value = String.valueOf(method.invoke(cstr.newInstance()));
+                    compareAndDisplay(atLeastOrEqual, expected, value);
+                }
+            }
+        } catch (NoSuchMethodException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (IllegalAccessException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (InvocationTargetException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (InstantiationException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        }
+        return value;
+    }
+
+    private static void compareAndDisplay(String atLeastOrEqual, String expected, String value) {
+        int cmp = compare(expected, value);
+
+        switch(atLeastOrEqual) {
+            case ">":
+                if (cmp > 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            case "==":
+                if (cmp == 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            case "<=":
+                if (cmp <= 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            default:
+                System.err.println("unable to compare with "+atLeastOrEqual);
+                System.exit(-4);
+        }
+    }
+
+    private static int compare(String v1, String v2) {
+        String s1 = normalisedVersion(v1);
+        String s2 = normalisedVersion(v2);
+
+        System.err.println("compare: " + v1 + " normalised to " + s1);
+        System.err.println("compare: " + v2 + " normalised to " + s2);
+        return s1.compareTo(s2);
+    }
+
+    private static String normalisedVersion(String version) {
+        return normalisedVersion(version, ".", 4);
+    }
+
+    private static String normalisedVersion(String version, String sep, int maxWidth) {
+        String[] split = Pattern.compile(sep, Pattern.LITERAL).split(version);
+        StringBuilder sb = new StringBuilder();
+        for (String s : split) {
+            sb.append(String.format("%" + maxWidth + 's', s));
+        }
+        return sb.toString();
+    }
+}
+EOF
+
+    CLASSPATH=$ac_java_classpath
+    export CLASSPATH
+    cmd="$JAVAC ${JAVAC_FLAGS} conftestSharedChecker.java"
+    if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5) ; then
+        echo "configure: conftestSharedChecker.class available" >&5
+    else
+        echo "configure: failed program was:" >&5
+        cat conftestSharedChecker.java >&5
+        echo "configure: CLASSPATH was $CLASSPATH" >&5
+    fi
+
+        fi
+
+        CLASSPATH=$ac_java_classpath
+        export CLASSPATH
+        echo "CLASSPATH="$CLASSPATH >&5
+        cmd="$JAVA conftestSharedChecker \"jna-platform\" \"com.sun.jna.platform.unix.LibC\" \"$jar_resolved\" \"\" \"\" \"\""
+        if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5); then
+            read PACKAGE_JAR_FILE PACKAGE_JAR_VERSION << EOF
+$(tail -n 1 conftestSharedChecker.java.output)
+EOF
+            { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result:  $PACKAGE_JAR_FILE $PACKAGE_JAR_VERSION " >&5
+printf "%s\n" " $PACKAGE_JAR_FILE $PACKAGE_JAR_VERSION " >&6; }
+            echo "yes" >&5
+            # append the found file to the classpath to manage jar dependency
+            ac_java_classpath="$ac_java_classpath:$PACKAGE_JAR_FILE"
+        else
+            { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+printf "%s\n" "no" >&6; }
+            if test ""yes"" = "yes"; then
+                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar jna-platform used by SikuliX dependency - Java Native Access Platform (looking for package com.sun.jna.platform.unix.LibC)" >&5
+printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar jna-platform used by SikuliX dependency - Java Native Access Platform (looking for package com.sun.jna.platform.unix.LibC)" >&2;}
+            else
+                as_fn_error $? "Could not find or use the Java package/jar jna-platform used by SikuliX dependency - Java Native Access Platform (looking for package com.sun.jna.platform.unix.LibC)" "$LINENO" 5
+            fi
+        fi
+        if test -f conftestSharedChecker.java.output; then
+            rm conftestSharedChecker.java.output
+        fi
+
+
+        JNA_PLATFORM=$PACKAGE_JAR_FILE
+
+
+
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking opencv" >&5
+printf %s "checking opencv... " >&6; }
+    PACKAGE_JAR_FILE=
+
+    DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
+
+    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'opencv.jar' -or -name 'libopencv.jar' -or -name 'libopencv-java.jar' -or -name 'opencv*.jar' \) 2>/dev/null |tr '\n' ':')."
+
+
+        if test ! -f conftestSharedChecker.class ; then
+
+    cat << \EOF > conftestSharedChecker.java
+// #line 32789 "configure"
+import java.util.regex.Pattern;
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.ArrayList;
+
+public class conftestSharedChecker {
+
+    /**
+     * Required arguments :
+     *  argv[0]: name of the jar package
+     *  argv[1]: name of the class (with the package prefix)
+     *  argv[2]: possible paths of the jar package (separated by ':')
+     *
+     * Optional arguments:
+     *  argv[3]: field or method used to retrieve the version
+     *  argv[4]: expected version
+     *  argv[5]: String comparator :
+     *      "="  for exact version
+     */
+    public static void main(String[] argv) {
+        final String packageName = argv[0];
+        final String className = argv[1];
+        final String[] jarList = argv[2].split(":");
+
+        ArrayList<URL> found = new ArrayList<>();
+        for(String jar : jarList)
+        {
+            try {
+                File f = new File(jar);
+                if (f.exists()) {
+                    found.add(f.toURI().toURL());
+                }
+            } catch (IOException ex) {
+                System.err.println(ex.toString());
+            }
+        }
+
+        try(URLClassLoader localClassLoader = new URLClassLoader(found.toArray(new URL[found.size()])))
+        {
+            URL klassURL = null;
+            Class<?> klass = null;
+            try {
+                String resourceName = className.replace(".", "/") + ".class";
+                klassURL = localClassLoader.getResource(resourceName);
+                klass = localClassLoader.loadClass(className);
+            } catch (ClassNotFoundException ex) {
+                System.err.println(className + " not found");
+                System.exit(-1);
+            }
+
+            String pathURL = klassURL.getPath().substring(0, klassURL.getPath().indexOf('!'));
+            String path = pathURL.substring(pathURL.indexOf(':') + 1);
+            System.err.println("found: " + path);
+
+            String version;
+            if (!"".equals(argv[3])) {
+                version = checkVersion(klass, argv);
+            } else {
+                version = klass.getPackage().getSpecificationVersion();
+            }
+
+            System.out.println(path + " " + version);
+        } catch (IOException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        }
+    }
+
+    private static String checkVersion(Class<?> klass, String[] argv) throws SecurityException, IllegalArgumentException {
+        final String versionMethod = argv[3];
+        final String expected = argv[4];
+        final String atLeastOrEqual;
+        if (!"".equals(argv[5])) {
+            atLeastOrEqual = argv[5];
+        } else {
+            atLeastOrEqual = "<=";
+        }
+
+        String value = "";
+        if (versionMethod.isEmpty()) {
+            value = klass.getPackage().getSpecificationVersion();
+            compareAndDisplay(atLeastOrEqual, expected, value);
+            return value;
+        }
+
+        try {
+            try {
+                Field field = klass.getField(versionMethod);
+                value = String.valueOf(field.get(null));
+                compareAndDisplay(atLeastOrEqual, expected, value);
+            } catch (NoSuchFieldException fe) {
+                Method method = null;
+                try {
+                    method = klass.getMethod(versionMethod);
+                } catch (NoSuchMethodException ex) {
+                    System.err.println(ex.toString());
+                    System.exit(-3);
+                }
+
+                try {
+                    value = String.valueOf(method.invoke(null));
+                    compareAndDisplay(atLeastOrEqual, expected, value);
+                } catch (NullPointerException ex) {
+                    Constructor cstr = klass.getConstructor();
+                    value = String.valueOf(method.invoke(cstr.newInstance()));
+                    compareAndDisplay(atLeastOrEqual, expected, value);
+                }
+            }
+        } catch (NoSuchMethodException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (IllegalAccessException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (InvocationTargetException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        } catch (InstantiationException ex) {
+            System.err.println(ex);
+            System.exit(-2);
+        }
+        return value;
+    }
+
+    private static void compareAndDisplay(String atLeastOrEqual, String expected, String value) {
+        int cmp = compare(expected, value);
+
+        switch(atLeastOrEqual) {
+            case ">":
+                if (cmp > 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            case "==":
+                if (cmp == 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            case "<=":
+                if (cmp <= 0) {
+                    return;
+                } else {
+                    System.err.println("expected "+atLeastOrEqual+""+expected+" but got "+value);
+                    System.exit(-4);
+                }
+            default:
+                System.err.println("unable to compare with "+atLeastOrEqual);
+                System.exit(-4);
+        }
+    }
+
+    private static int compare(String v1, String v2) {
+        String s1 = normalisedVersion(v1);
+        String s2 = normalisedVersion(v2);
+
+        System.err.println("compare: " + v1 + " normalised to " + s1);
+        System.err.println("compare: " + v2 + " normalised to " + s2);
+        return s1.compareTo(s2);
+    }
+
+    private static String normalisedVersion(String version) {
+        return normalisedVersion(version, ".", 4);
+    }
+
+    private static String normalisedVersion(String version, String sep, int maxWidth) {
+        String[] split = Pattern.compile(sep, Pattern.LITERAL).split(version);
+        StringBuilder sb = new StringBuilder();
+        for (String s : split) {
+            sb.append(String.format("%" + maxWidth + 's', s));
+        }
+        return sb.toString();
+    }
+}
+EOF
+
+    CLASSPATH=$ac_java_classpath
+    export CLASSPATH
+    cmd="$JAVAC ${JAVAC_FLAGS} conftestSharedChecker.java"
+    if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5) ; then
+        echo "configure: conftestSharedChecker.class available" >&5
+    else
+        echo "configure: failed program was:" >&5
+        cat conftestSharedChecker.java >&5
+        echo "configure: CLASSPATH was $CLASSPATH" >&5
+    fi
+
+        fi
+
+        CLASSPATH=$ac_java_classpath
+        export CLASSPATH
+        echo "CLASSPATH="$CLASSPATH >&5
+        cmd="$JAVA conftestSharedChecker \"opencv\" \"org.opencv.core.Core\" \"$jar_resolved\" \"\" \"\" \"\""
+        if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5); then
+            read PACKAGE_JAR_FILE PACKAGE_JAR_VERSION << EOF
+$(tail -n 1 conftestSharedChecker.java.output)
+EOF
+            { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result:  $PACKAGE_JAR_FILE $PACKAGE_JAR_VERSION " >&5
+printf "%s\n" " $PACKAGE_JAR_FILE $PACKAGE_JAR_VERSION " >&6; }
+            echo "yes" >&5
+            # append the found file to the classpath to manage jar dependency
+            ac_java_classpath="$ac_java_classpath:$PACKAGE_JAR_FILE"
+        else
+            { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+printf "%s\n" "no" >&6; }
+            if test ""yes"" = "yes"; then
+                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar opencv used by SikuliX dependency - OpenCV for Java (looking for package org.opencv.core.Core)" >&5
+printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar opencv used by SikuliX dependency - OpenCV for Java (looking for package org.opencv.core.Core)" >&2;}
+            else
+                as_fn_error $? "Could not find or use the Java package/jar opencv used by SikuliX dependency - OpenCV for Java (looking for package org.opencv.core.Core)" "$LINENO" 5
+            fi
+        fi
+        if test -f conftestSharedChecker.java.output; then
+            rm conftestSharedChecker.java.output
+        fi
+
+
+        OPENCV=$PACKAGE_JAR_FILE
+
+
 
 
 
@@ -32049,7 +33031,7 @@ printf %s "checking ecj... " >&6; }
         if test ! -f conftestSharedChecker.class ; then
 
     cat << \EOF > conftestSharedChecker.java
-// #line 32052 "configure"
+// #line 33034 "configure"
 import java.util.regex.Pattern;
 import java.io.File;
 import java.io.IOException;
