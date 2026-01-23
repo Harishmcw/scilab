@@ -2002,15 +2002,12 @@ src/patched_sundials/src/sundials/$(am__dirstamp):
 src/patched_sundials/src/sundials/$(DEPDIR)/$(am__dirstamp):
 	@$(MKDIR_P) src/patched_sundials/src/sundials/$(DEPDIR)
 	@: > src/patched_sundials/src/sundials/$(DEPDIR)/$(am__dirstamp)
-<<<<<<< HEAD
-=======
 src/patched_sundials/src/sundials/libscisundials_la-sundials_adaptcontroller.lo:  \
 	src/patched_sundials/src/sundials/$(am__dirstamp) \
 	src/patched_sundials/src/sundials/$(DEPDIR)/$(am__dirstamp)
 src/patched_sundials/src/sundials/libscisundials_la-sundials_adjointcheckpointscheme.lo:  \
 	src/patched_sundials/src/sundials/$(am__dirstamp) \
 	src/patched_sundials/src/sundials/$(DEPDIR)/$(am__dirstamp)
->>>>>>> minor
 src/patched_sundials/src/sundials/libscisundials_la-sundials_band.lo:  \
 	src/patched_sundials/src/sundials/$(am__dirstamp) \
 	src/patched_sundials/src/sundials/$(DEPDIR)/$(am__dirstamp)
@@ -3853,24 +3850,18 @@ distclean-generic:
 	-rm -f src/patched_sundials/src/idas/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/kinsol/$(DEPDIR)/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/kinsol/$(am__dirstamp)
-<<<<<<< HEAD
-=======
 	-rm -f src/patched_sundials/src/nvector/manyvector/$(DEPDIR)/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/nvector/manyvector/$(am__dirstamp)
->>>>>>> minor
 	-rm -f src/patched_sundials/src/nvector/openmp/$(DEPDIR)/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/nvector/openmp/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/nvector/serial/$(DEPDIR)/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/nvector/serial/$(am__dirstamp)
-<<<<<<< HEAD
-=======
 	-rm -f src/patched_sundials/src/sunadaptcontroller/imexgus/$(DEPDIR)/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/sunadaptcontroller/imexgus/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/sunadaptcontroller/mrihtol/$(DEPDIR)/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/sunadaptcontroller/mrihtol/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/sunadaptcontroller/soderlind/$(DEPDIR)/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/sunadaptcontroller/soderlind/$(am__dirstamp)
->>>>>>> minor
 	-rm -f src/patched_sundials/src/sundials/$(DEPDIR)/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/sundials/$(am__dirstamp)
 	-rm -f src/patched_sundials/src/sunlinsol/band/$(DEPDIR)/$(am__dirstamp)
