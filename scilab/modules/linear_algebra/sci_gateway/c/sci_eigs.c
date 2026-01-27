@@ -73,9 +73,6 @@ int sci_eigs(char *fname, void* pvApiCtx)
     doublecomplex SIGMA;
 
     int *piAddressVarWhich	= NULL;
-    int iTypeVarWhich		= 0;
-    int iRowsWhich			= 0;
-    int iColsWhich			= 0;
 
     int *piAddressVarFive	= NULL;
     double dblMAXITER		= 0;
