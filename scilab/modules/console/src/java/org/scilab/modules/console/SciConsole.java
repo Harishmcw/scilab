@@ -227,6 +227,10 @@ public abstract class SciConsole extends JPanel {
             }
 
             public void focusLost(FocusEvent e) {
+                if (e.isTemporary())
+                {
+                    return;
+                }
                 browser_.setFocus(false);
                 getComponentPopupMenu().setVisible(false);
             }
