@@ -1,6 +1,7 @@
 // Scilab ( https://www.scilab.org/ ) - This file is part of Scilab
 // Copyright (C) 2008 - INRIA - Pierre MARECHAL <pierre.marechal@scilab.org>
 // Copyright (C) 2024 - Dassault Systèmes S.E. - Vincent COUVERT
+// Copyright (C) 2026 - UTC - Stéphane MOTTELET
 //
 // Copyright (C) 2012 - 2016 - Scilab Enterprises
 //
@@ -18,22 +19,9 @@ function cmap = ocean(n)
         n (1,1) {mustBeA(n, "double"), mustBeReal, mustBeInteger, mustBeNonnegative} = %_GetDefaultColormapSize()
     end
 
-    if n==0 then
-        cmap = [];
-        return
-    end
+    red =   [0 0 0 1];
+    green = [0 0 1/2 1];
+    blue =  [0 1/3 2/3 1];
 
-    r = [ 0/3  1/3  2/3  3/3 ; 0    0    0    1 ];
-    g = [ 0/3  1/3  2/3  3/3 ; 0    0   1/2   1 ];
-    b = [ 0/3  1/3  2/3  3/3 ; 0   1/3  2/3   1 ];
-
-    d = 0.5/max(n,1);
-
-    x = linspace(d,1-d,n)
-    cmap = [interpln(r, x)   ;...
-    interpln(g, x)   ;...
-    interpln(b, x)   ]'   ;
-
-    cmap = min(1, max(0 , cmap))  // normaly not necessary
-
+    cmap =  %_InterpolatedColormap([red; green; blue]', n, "linear");;
 endfunction
