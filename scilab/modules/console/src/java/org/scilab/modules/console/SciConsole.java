@@ -33,9 +33,7 @@ import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -46,15 +44,11 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.Semaphore;
 
 import javax.swing.BorderFactory;
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
-import javax.swing.WindowConstants;
 
-import org.cef.CefApp;
 import org.cef.CefClient;
-import org.cef.CefSettings;
 import org.cef.browser.CefBrowser;
 import org.cef.browser.CefFrame;
 import org.cef.browser.CefMessageRouter;
@@ -70,6 +64,7 @@ import org.cef.handler.CefMessageRouterHandlerAdapter;
 import org.cef.misc.EventFlags;
 import org.scilab.modules.action_binding.InterpreterManagement;
 import org.scilab.modules.commons.OS;
+import org.scilab.modules.commons.ScilabBrowser;
 import org.scilab.modules.commons.ScilabConstants;
 import org.scilab.modules.commons.xml.ScilabXMLUtilities;
 import org.scilab.modules.commons.xml.XConfiguration;
@@ -154,7 +149,6 @@ public abstract class SciConsole extends JPanel {
     private boolean lastEOL;
 
     // JCEF
-    private static CefApp cefApp_;
     private CefClient client_;
     private CefBrowser browser_;
     private boolean devToolsOpened = false;
@@ -185,31 +179,8 @@ public abstract class SciConsole extends JPanel {
 
         ready = false;
         boolean useOSR = false;
-        if (cefApp_ == null) {
-            CefSettings settings = new CefSettings();
-            settings.windowless_rendering_enabled = useOSR;
-            settings.log_severity = CefSettings.LogSeverity.LOGSEVERITY_DISABLE;
-            List<String> cefArgs = new ArrayList<>();
-            if (OS.get() == OS.MAC) {
-                // Development version: JCEF is in SCI/lib/thirdparty/jcef/
-                // Packaged version:  JCEF is in SCI/../../lib/thirdparty/jcef/
-                String pathPrefix = ""; // Development version
-                if (new File(ScilabConstants.SCI.getPath() + "/lib/thirdparty/jcef/Chromium Embedded Framework.framework").exists() == false) {
-                    pathPrefix = "/../.."; // Packaged version
-                }
-                cefArgs.add(0, "--framework-dir-path=" + ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/Chromium Embedded Framework.framework");
-                cefArgs.add(0, "--main-bundle-path=" + ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/jcef Helper.app");
-                cefArgs.add(0, "--browser-subprocess-path=" + ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/jcef Helper.app/Contents/MacOS/jcef Helper");
-                // The following settings are mandatory for packaged version
-                settings.resources_dir_path = ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/Chromium Embedded Framework.framework/Resources/";
-                settings.locales_dir_path = ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/Chromium Embedded Framework.framework/Resources/";
-                settings.browser_subprocess_path = ScilabConstants.SCI.getPath() + pathPrefix + "/lib/thirdparty/jcef/jcef Helper.app";
-            }
-            CefApp.startup(cefArgs.toArray(new String[0]));
-            cefApp_ = CefApp.getInstance(cefArgs.toArray(new String[0]), settings);
-        }
 
-        client_ = cefApp_.createClient();
+        client_ = ScilabBrowser.get();
         String url = "file://" + ScilabConstants.SCI.getPath() + "/modules/console/src/web/console.html";
         browser_ = client_.createBrowser(url, useOSR, false);
 
@@ -408,7 +379,7 @@ public abstract class SciConsole extends JPanel {
                         return false;
                     }
                     case "version": {
-                        String version = String.format("chrome: %s\njcef  : %s\ncef   : %s", cefApp_.getVersion().getChromeVersion(), cefApp_.getVersion().getJcefVersion(), cefApp_.getVersion().getCefVersion());
+                        String version = String.format("chrome: %s\njcef  : %s\ncef   : %s", ScilabBrowser.getChromeVersion(), ScilabBrowser.getJcefVersion(), ScilabBrowser.getCefVersion());
                         callback.success(version);
                         return true;
                     }
@@ -929,8 +900,7 @@ public abstract class SciConsole extends JPanel {
         }
 
         browser_.close(true);
-        client_.dispose();
-        cefApp_.dispose();
+        ScilabBrowser.release(client_);
         interruptAndDisable();
     }
 
