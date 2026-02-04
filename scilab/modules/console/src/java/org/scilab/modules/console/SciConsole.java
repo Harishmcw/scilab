@@ -18,6 +18,7 @@ package org.scilab.modules.console;
 
 import java.awt.AWTException;
 import java.awt.BorderLayout;
+import java.util.logging.Logger;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -193,6 +194,8 @@ public abstract class SciConsole extends JPanel {
 
         addFocusListener(new FocusListener() {
             public void focusGained(FocusEvent e) {
+                Logger.getLogger("org.scilab.modules.console").info("SciConsole focusGained");
+
                 browser_.setFocus(true);
                 sendToHTML("focus");
             }
@@ -202,8 +205,17 @@ public abstract class SciConsole extends JPanel {
                 {
                     return;
                 }
+                Logger.getLogger("org.scilab.modules.console").info("SciConsole focusLost");
+                
                 browser_.setFocus(false);
                 getComponentPopupMenu().setVisible(false);
+
+                if (e.getOppositeComponent() != null)
+                {
+                    KeyboardFocusManager kfm = KeyboardFocusManager.getCurrentKeyboardFocusManager();
+                    kfm.clearGlobalFocusOwner();
+                    e.getOppositeComponent().requestFocus();
+                }
             }
         });
 
@@ -211,6 +223,7 @@ public abstract class SciConsole extends JPanel {
 
             @Override
             public boolean onDragEnter(CefBrowser browser, CefDragData data, int mask) {
+                Logger.getLogger("org.scilab.modules.console").info("SciConsole onDragEnter " + data);
                 if (data.isFile()) {
                     Vector<String> names = new Vector<String>();
                     if (data.getFileNames(names)) {
@@ -227,7 +240,9 @@ public abstract class SciConsole extends JPanel {
                 boolean isMac = OS.get() == OS.MAC;
                 boolean isCTRL = isMac == false && event.modifiers == EventFlags.EVENTFLAG_CONTROL_DOWN;
                 boolean isCOMMAND = isMac && event.modifiers == EventFlags.EVENTFLAG_COMMAND_DOWN;
-
+                
+                Logger.getLogger("org.scilab.modules.console").info("CefKeyboardHandlerAdapter " + event);
+                
                 if (event.type == CefKeyEvent.EventType.KEYEVENT_RAWKEYDOWN && (isCTRL || isCOMMAND))
                 {
                     switch (event.windows_key_code) {
