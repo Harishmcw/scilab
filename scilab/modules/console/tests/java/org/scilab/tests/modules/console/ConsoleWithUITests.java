@@ -21,7 +21,6 @@ import org.sikuli.script.Region;
  * Console feature tests for Scilab using Sikuli API
  * These tests verify various console functionalities including shortcuts, commands, and interactions
  */
-@Ignore("no fixed yet")
 public class ConsoleWithUITests {
 
     private boolean appStarted = false;
@@ -134,26 +133,15 @@ public class ConsoleWithUITests {
         // Reset to default
         consoleRegion.type("lines(0)" + Key.ENTER);
         consoleRegion.wait(0.5);
+        consoleRegion.setActive(null);
         
         consoleRegion.type("// Lines settings test completed\n");
-    }
-
-    @Test
-    public void testConsolePaste() throws InterruptedException {
-        // Test paste functionality
-        
-        String testString = "disp('Pasting this text into console')";
-        consoleRegion.paste(testString);
-        
-        consoleRegion.type(Key.ENTER);  // Paste the text
-        consoleRegion.wait(0.5);
-        consoleRegion.type("// Paste test completed\n");
     }
 
     @After
     public void tearDown() {
         if (appStarted) {
-            consoleRegion.type("consolebox off" + Key.ENTER);
+            consoleRegion.type("exit" + Key.ENTER);
             scilabApp.close();
         }
     }

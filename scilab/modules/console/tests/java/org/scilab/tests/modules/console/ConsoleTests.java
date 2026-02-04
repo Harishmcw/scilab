@@ -179,7 +179,7 @@ public class ConsoleTests {
     @After
     public void tearDown() {
         if (appStarted) {
-            consoleRegion.type("consolebox off" + Key.ENTER);
+            consoleRegion.type("exit" + Key.ENTER);
             scilabApp.close();
         }
     }
