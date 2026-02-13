@@ -21,14 +21,17 @@ import java.awt.BorderLayout;
 import java.util.logging.Logger;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.FocusTraversalPolicy;
 import java.awt.Font;
 import java.awt.Graphics;
+import java.awt.KeyEventDispatcher;
 import java.awt.KeyboardFocusManager;
 import java.awt.MouseInfo;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Robot;
 import java.awt.Toolkit;
+import java.awt.Window;
 import java.awt.datatransfer.StringSelection;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
@@ -60,6 +63,7 @@ import org.cef.callback.CefMenuModel;
 import org.cef.callback.CefQueryCallback;
 import org.cef.handler.CefContextMenuHandlerAdapter;
 import org.cef.handler.CefDragHandler;
+import org.cef.handler.CefFocusHandler;
 import org.cef.handler.CefKeyboardHandlerAdapter;
 import org.cef.handler.CefMessageRouterHandlerAdapter;
 import org.cef.misc.EventFlags;
@@ -192,8 +196,30 @@ public abstract class SciConsole extends JPanel {
             }
         });
 
+        browser_.getClient().addFocusHandler(new CefFocusHandler() {
+            @Override
+            public void onTakeFocus(CefBrowser browser_, boolean next) {
+                Logger.getLogger("org.scilab.modules.console").info("SciConsole onTakeFocus");
+            }
+
+            @Override
+            public void onGotFocus(CefBrowser arg0) {
+                Logger.getLogger("org.scilab.modules.console").info("SciConsole onGotFocus");
+            }
+
+            @Override
+            public boolean onSetFocus(CefBrowser arg0, FocusSource arg1) {
+                Logger.getLogger("org.scilab.modules.console").info("SciConsole onSetFocus");
+                return true;
+            }
+        });
+
         addFocusListener(new FocusListener() {
             public void focusGained(FocusEvent e) {
+                if (e.isTemporary())
+                {
+                    return;
+                }
                 Logger.getLogger("org.scilab.modules.console").info("SciConsole focusGained");
 
                 browser_.setFocus(true);
@@ -214,7 +240,7 @@ public abstract class SciConsole extends JPanel {
                 {
                     KeyboardFocusManager kfm = KeyboardFocusManager.getCurrentKeyboardFocusManager();
                     kfm.clearGlobalFocusOwner();
-                    e.getOppositeComponent().requestFocus();
+                    kfm.clearFocusOwner();
                 }
             }
         });
@@ -236,7 +262,7 @@ public abstract class SciConsole extends JPanel {
 
         client_.addKeyboardHandler(new CefKeyboardHandlerAdapter() {
             @Override
-            public boolean onKeyEvent(CefBrowser browser, CefKeyEvent event) {
+            public boolean onKeyEvent(CefBrowser browser, final CefKeyEvent event) {
                 boolean isMac = OS.get() == OS.MAC;
                 boolean isCTRL = isMac == false && event.modifiers == EventFlags.EVENTFLAG_CONTROL_DOWN;
                 boolean isCOMMAND = isMac && event.modifiers == EventFlags.EVENTFLAG_COMMAND_DOWN;
@@ -246,14 +272,17 @@ public abstract class SciConsole extends JPanel {
                 if (event.type == CefKeyEvent.EventType.KEYEVENT_RAWKEYDOWN && (isCTRL || isCOMMAND))
                 {
                     switch (event.windows_key_code) {
+                        case KeyEvent.VK_C:
                         case KeyEvent.VK_E:
                         case KeyEvent.VK_O:
                         case KeyEvent.VK_L:
                         case KeyEvent.VK_S:
                         case KeyEvent.VK_P:
-                        case KeyEvent.VK_Q: {
-                            KeyEvent ke = new KeyEvent(getMe(), KeyEvent.KEY_PRESSED, System.currentTimeMillis(), isMac ? InputEvent.META_DOWN_MASK : InputEvent.CTRL_DOWN_MASK , event.windows_key_code, (char)event.windows_key_code);
-                            KeyboardFocusManager.getCurrentKeyboardFocusManager().dispatchKeyEvent(ke);
+                        case KeyEvent.VK_Q: {            
+                            SwingUtilities.invokeLater(() -> {
+                                KeyEvent ke = new KeyEvent(getMe(), KeyEvent.KEY_PRESSED, System.currentTimeMillis(), isMac ? InputEvent.META_DOWN_MASK : InputEvent.CTRL_DOWN_MASK , event.windows_key_code, (char)event.windows_key_code);
+                                KeyboardFocusManager.getCurrentKeyboardFocusManager().dispatchKeyEvent(ke);
+                            });
                             return true;
                         }
                         default: {
@@ -283,15 +312,17 @@ public abstract class SciConsole extends JPanel {
                         return true;
                     }
                     case "contextmenu":
-                        requestFocus();
-                        getComponentPopupMenu().setLocation(MouseInfo.getPointerInfo().getLocation());
-                        getComponentPopupMenu().setVisible(true);
+                        SwingUtilities.invokeLater(() -> {
+                            requestFocus();
+                            getComponentPopupMenu().setLocation(MouseInfo.getPointerInfo().getLocation());
+                            getComponentPopupMenu().setVisible(true);
+                        });
                         return true;
                     case "reload":
                         browser_.reloadIgnoreCache();
                         return true;
                     case "focus":
-                        requestFocus();
+                        SwingUtilities.invokeLater(() -> requestFocus());
                         return true;
                     case "copy":
                         Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(req[1]), null);
@@ -303,13 +334,14 @@ public abstract class SciConsole extends JPanel {
                         openDevTools();
                         return true;
                     case "size":
-                        //System.out.println("size: " + request);
-                        int w = Integer.parseInt(req[1]);
-                        int h = Integer.parseInt(req[2]);
-                        setPreferredSize(new Dimension(w, h));
-                        linesCol = Integer.parseInt(req[3]);
-                        linesRow = Integer.parseInt(req[4]);
-                        scilabLinesUpdate();
+                        SwingUtilities.invokeLater(() -> {
+                            int w = Integer.parseInt(req[1]);
+                            int h = Integer.parseInt(req[2]);
+                            setPreferredSize(new Dimension(w, h));
+                            linesCol = Integer.parseInt(req[3]);
+                            linesRow = Integer.parseInt(req[4]);
+                            scilabLinesUpdate();
+                        });
                         return true;
                     case "input": {
                         String command = null;
