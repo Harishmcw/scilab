@@ -65,10 +65,12 @@ import org.scilab.modules.gui.messagebox.ScilabModalDialog.ButtonType;
 import org.scilab.modules.gui.messagebox.ScilabModalDialog.IconType;
 import org.scilab.modules.gui.utils.ConfigManager;
 import org.scilab.modules.gui.utils.Position;
+import org.scilab.modules.gui.utils.ScilabSwingUtilities;
 import org.scilab.modules.gui.utils.Size;
 import org.scilab.modules.history_manager.HistoryManagement;
 import org.scilab.modules.localization.Messages;
 import org.scilab.modules.commons.xml.XConfiguration;
+import org.scilab.modules.commons.xml.XConfiguration.XConfAttribute;
 
 import static org.scilab.modules.commons.xml.XConfiguration.XConfAttribute;
 
@@ -370,38 +372,29 @@ public class SwingScilabConsole extends SciConsole implements SimpleConsole {
      * Clears the Console
      */
     public void clear() {
-        CheckClearConfirmation ccc = XConfiguration.get(CheckClearConfirmation.class, XConfiguration.getXConfigurationDocument(), CONFIRMATION_PATH)[0];
-        if (ccc.checked) {
-            final Component focused = KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
-            final boolean[] checked = new boolean[1];
-            final Action action = new AbstractAction() {
-                public void actionPerformed(ActionEvent e) {
-                    checked[0] = ((JCheckBox) e.getSource()).isSelected();
-                }
-            };
-
-            boolean isNo = ScilabModalDialog.show(this, new String[] { CLEAR_CONFIRM }, CLEAR, IconType.WARNING_ICON, ButtonType.YES_NO, DONT_SHOW, action) == AnswerOption.NO_OPTION;
-            if (focused != null) {
-                SwingUtilities.invokeLater(new Runnable() {
-                    public void run() {
-                        focused.requestFocus();
+        SwingUtilities.invokeLater(() -> {
+            CheckClearConfirmation ccc = XConfiguration.get(CheckClearConfirmation.class, XConfiguration.getXConfigurationDocument(), CONFIRMATION_PATH)[0];
+            if (ccc.checked) {
+                final boolean[] checked = new boolean[1];
+                final Action action = new AbstractAction() {
+                    public void actionPerformed(ActionEvent e) {
+                        checked[0] = ((JCheckBox) e.getSource()).isSelected();
                     }
-                });
-            }
+                };
 
-            if (isNo) {
+                AnswerOption ans = ScilabModalDialog.show(SwingScilabConsole.this, new String[] { CLEAR_CONFIRM }, CLEAR, IconType.WARNING_ICON, ButtonType.YES_NO, DONT_SHOW, action);
                 if (checked[0]) {
                     XConfiguration.set(XConfiguration.getXConfigurationDocument(), CONFIRMATION_PATH + "/@state", "unchecked");
                 }
-                return;
-            }
 
-            if (checked[0]) {
-                XConfiguration.set(XConfiguration.getXConfigurationDocument(), CONFIRMATION_PATH + "/@state", "unchecked");
+                if (ans == AnswerOption.YES_OPTION)
+                {
+                    SwingScilabConsole.super.clear();
+                }
+            } else {
+                SwingScilabConsole.super.clear();
             }
-        }
-
-        super.clear();
+        });
     }
 
     /**
