@@ -30,7 +30,7 @@ public class G2DStroke extends BasicStroke {
     private static short prevPattern = -1;
 
     public G2DStroke(float lineWidth, float[] dash, float phase) {
-        super(lineWidth, CAP_BUTT, JOIN_MITER, 10.0f, dash, phase);
+        super(lineWidth, CAP_BUTT, JOIN_ROUND, 10.0f, dash, phase);
     }
 
     public static G2DStroke getStroke(Appearance appearance, double dashPhase) {
