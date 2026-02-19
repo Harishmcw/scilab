@@ -48,7 +48,7 @@ checkUpdatedPropertyValue(my_figure, "figure_size", gdf().figure_size)
 my_default_figure_size = my_figure.figure_size;
 my_default_axes_size   = my_figure.axes_size;
 
-// auto_resize = "on"
+// auto_resize = "off"
 my_figure.auto_resize = "off";
 my_figure.axes_size = my_default_axes_size + 200;
 
