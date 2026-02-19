@@ -12,14 +12,19 @@ function checkUpdatedPropertyValue(handle, property, expectedValue, absTol)
         expectedValue
         absTol = %nan
     end
-    currentValue = get(handle, property);
-    [flag, errmsg] = assert_checkequal(currentValue, expectedValue);
+
+    flag = %F;
     iTime = 0;
+
     while (flag == %F & iTime < 20)
+        currentValue = get(handle, property);
+        if isnan(absTol)
+            [flag, errmsg] = assert_checkequal(currentValue, expectedValue);
+        else
+            [flag, errmsg] = assert_checkalmostequal(currentValue, expectedValue, [], absTol);
+        end
         sleep(100);
         iTime = iTime + 1;
-        currentValue = get(handle, property);
-        [flag, errmsg] = assert_checkequal(currentValue, expectedValue);
     end
     if isnan(absTol)
         assert_checkequal(currentValue, expectedValue);
