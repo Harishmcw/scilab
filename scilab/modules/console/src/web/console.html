@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <link href="css/style.css" rel="stylesheet">
+    </head>
+    <body spellcheck="false" onresize="updateSize()">
+        <div tabindex="0" class="console">
+            <div class="output">
+            </div>
+            <div class="input-group">
+              <pre class="prompt"></pre>
+              <textarea class="input" tabindex="0" cols="1" oninput="adjustInputSize()" onpaste="return false;"></textarea>
+            </div>
+            <div class="completion">
+                <div class="window">
+                    <ul class="listbox"></ul>
+                </div>
+            </div>
+            <div class="formula"><div class="formula-img"></div></div>
+            <div class="empty"></div>
+        </div>
+        <div class="ghost"></div>
+        <!--div class="controls">
+            <button class="reload">Reload</button>
+            <button class="remove">Clear</button>
+            <button class="test">Test</button>
+        </div-->
+
+        <script src="js/external/jquery-3.6.1.min.js"></script>
+        <script src="js/external/tex-mml-svg.js"></script>
+
+        <script src="js/renderer.js"></script>
+    </body>
+</html>

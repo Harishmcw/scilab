@@ -25,6 +25,7 @@ import org.scilab.modules.commons.ScilabCommonsUtils;
 import org.scilab.modules.commons.ScilabConstants;
 import org.scilab.modules.gui.ScilabTermination;
 import org.scilab.modules.gui.bridge.CallScilabBridge;
+import org.scilab.modules.gui.bridge.console.SwingScilabConsole;
 import org.scilab.modules.gui.bridge.tab.SwingScilabDockablePanel;
 import org.scilab.modules.gui.console.ScilabConsole;
 import org.scilab.modules.gui.menubar.MenuBar;
@@ -107,12 +108,16 @@ public class ConsoleTab {
             ClosingOperationsManager.registerClosingOperation(consoleTab, new ClosingOperationsManager.ClosingOperation() {
 
                 public int canClose() {
+                    System.out.println("ConsoleTab canClose");
                     CallScilabBridge.unblockConsole();
-
                     return 1;
                 }
 
                 public void destroy() {
+                    System.out.println("ConsoleTab destroy");
+                    SwingScilabConsole sciConsole = ((SwingScilabConsole) ScilabConsole.getConsole().getAsSimpleConsole());
+                    sciConsole.close();
+
                     if (!Scilab.getExitCalled()) {
                         ScilabTermination.ScilabExit();
                     }

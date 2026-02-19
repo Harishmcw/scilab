@@ -7,17 +7,13 @@
  *
  */
 
-package org.scilab.modules.gui.utils;
+package org.scilab.modules.commons;
 
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
-
-import org.scilab.modules.commons.OS;
-import org.scilab.modules.commons.ScilabCommons;
-import org.scilab.modules.commons.ScilabConstants;
 
 import org.cef.CefApp;
 import org.cef.CefClient;

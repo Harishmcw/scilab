@@ -16,43 +16,52 @@
 
 package org.scilab.modules.console;
 
+import java.awt.Dimension;
 import java.awt.Container;
-import java.awt.Toolkit;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.DataFlavor;
-import java.awt.datatransfer.Transferable;
-import java.awt.datatransfer.UnsupportedFlavorException;
 import java.awt.dnd.DnDConstants;
 import java.awt.dnd.DropTarget;
 import java.awt.event.FocusAdapter;
+import java.awt.event.MouseWheelListener;
 import java.awt.event.FocusEvent;
-import java.awt.event.MouseEvent;
-import java.io.IOException;
+import java.awt.event.MouseWheelEvent;
 import java.io.Writer;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.LinkedList;
-import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 
 import javax.swing.BorderFactory;
-import javax.swing.JEditorPane;
-import javax.swing.JTextPane;
-import javax.swing.SwingUtilities;
-import javax.swing.text.BadLocationException;
-import javax.swing.text.DefaultEditorKit;
-import javax.swing.text.Element;
-import javax.swing.text.JTextComponent;
-import javax.swing.text.PlainDocument;
-import javax.swing.text.StyleContext;
+import javax.swing.JPanel;
+import javax.swing.JFrame;
 import javax.swing.text.StyledDocument;
-import javax.swing.text.PlainView;
+import javax.swing.text.Element;
 import javax.swing.text.View;
+import javax.swing.text.StyleContext;
+import javax.swing.text.PlainView;
+import javax.swing.WindowConstants;
+import javax.swing.JTextPane;
+
 import javax.swing.text.ViewFactory;
 
-import org.scilab.modules.commons.gui.ScilabCaret;
+import org.scilab.modules.commons.ScilabConstants;
+import org.scilab.modules.commons.ScilabBrowser;
 
 import com.artenum.rosetta.interfaces.ui.OutputView;
 import com.artenum.rosetta.util.BufferedWriter;
-import com.artenum.rosetta.util.StringConstants;
+
+import java.awt.BorderLayout;
+
+import org.cef.CefClient;
+import org.cef.browser.CefBrowser;
+import org.cef.browser.CefFrame;
+import org.cef.browser.CefMessageRouter;
+import org.cef.browser.CefMessageRouter.CefMessageRouterConfig;
+import org.cef.handler.CefMessageRouterHandlerAdapter;
+import org.cef.handler.CefContextMenuHandlerAdapter;
+import org.cef.callback.CefQueryCallback;
+import org.cef.callback.CefContextMenuParams;
+import org.cef.callback.CefMenuModel;
+
 
 /**
  * Scilab Console UI which contains the previous commands and their outputs
@@ -60,22 +69,18 @@ import com.artenum.rosetta.util.StringConstants;
  * @author Vincent COUVERT
  */
 @SuppressWarnings(value = { "serial" })
-public class SciOutputView extends JEditorPane implements OutputView, ViewFactory {
+public class SciOutputView extends JPanel implements OutputView, ViewFactory {
     private static final long serialVersionUID = 1L;
 
-    private static final int TOP_BORDER = 0;
-
-    private static final int BOTTOM_BORDER = 0;
-
-    private static final int LEFT_BORDER = 0;
-
-    private static final int RIGHT_BORDER = 0;
-
     private static final int BUFFER_SIZE = 10;
+
+    private Boolean ready = false;
 
     private String activeStyle;
 
     private String lastAppendedStyle;
+
+    private List<String> queue = new ArrayList<String>();
 
     private BlockingQueue<StringBuffer> bufferQueue;
 
@@ -93,112 +98,100 @@ public class SciOutputView extends JEditorPane implements OutputView, ViewFactor
 
     private boolean lastEOL;
 
+// JCEF
+    private CefClient client_;
+    private CefBrowser browser_;
+    private boolean devToolsOpened = false;
+
+
     /**
      * Constructor
      */
     public SciOutputView() {
         super();
 
-        setEditorKit(new DefaultEditorKit() {
-            public ViewFactory getViewFactory() {
-                return SciOutputView.this;
+        System.out.println("SciOutputView cstor");
+        boolean useOSR = false;
+
+        client_ = ScilabBrowser.get();
+        String url = "file://" + ScilabConstants.SCI.getPath() + "/modules/console/src/web/console.html";
+        System.out.println("url: " + url);
+        browser_ = client_.createBrowser(url, useOSR, false);
+
+        client_.addContextMenuHandler(new CefContextMenuHandlerAdapter() {
+            @Override
+            public void onBeforeContextMenu(CefBrowser browser_, CefFrame frame, CefContextMenuParams params, CefMenuModel model){
+                model.clear();
             }
         });
 
-        /*
-         * A PlainDocument contains only "box" for lines not for all characters (as in a
-         * StyledDocument) so there are less boxes to explore in a PlainDocument...
-         */
-        setDocument(new PlainDocument());
-        setMaxSize(10000);
-        setBorder(BorderFactory.createEmptyBorder(TOP_BORDER, LEFT_BORDER, BOTTOM_BORDER, RIGHT_BORDER));
-
-        // Enabled Drag&Drop with this component
-        this.setDragEnabled(true);
-        this.setDoubleBuffered(true);
-
-        activeStyle = StyleContext.DEFAULT_STYLE;
-        bufferQueue = new ArrayBlockingQueue<StringBuffer>(BUFFER_SIZE);
-        styleQueue = new LinkedList<String>();
-
-        /**
-         * Default caret for output view (to handle paste actions using middle button)
-         *
-         * @author Vincent COUVERT
-         */
-        final class FixedCaret extends ScilabCaret {
-
-            private static final long serialVersionUID = 8230195712653828841L;
-
-            /**
-             * Constructor
-             */
-            private FixedCaret() {
-                super(SciOutputView.this);
-            }
-
-            /**
-             * Manages mouse clicks
-             *
-             * @param e the event
-             * @see javax.swing.text.DefaultCaret#mouseClicked(java.awt.event.MouseEvent)
-             */
-            public void mouseClicked(MouseEvent e) {
-                if (SwingUtilities.isMiddleMouseButton(e) && e.getClickCount() == 1) {
-                    /*** PASTE USING MIDDLE BUTTON ***/
-                    JTextComponent c = (JTextComponent) e.getSource();
-                    if (c != null) {
-                        Toolkit tk = c.getToolkit();
-                        Clipboard buffer = tk.getSystemSelection();
-                        if (buffer != null) {
-                            Transferable trans = buffer.getContents(null);
-                            if (trans.isDataFlavorSupported(DataFlavor.stringFlavor)) {
-                                try {
-                                    String pastedText = (String) trans.getTransferData(DataFlavor.stringFlavor);
-                                    ((JTextPane) getConsole().getConfiguration().getInputCommandView())
-                                            .replaceSelection(pastedText);
-                                } catch (UnsupportedFlavorException e1) {
-                                    e1.printStackTrace();
-                                } catch (IOException e1) {
-                                    e1.printStackTrace();
-                                }
+        // add listener from javascript
+        client_.addMessageRouter(CefMessageRouter.create(new CefMessageRouterConfig("Scilab", "ScilabAbort"), new CefMessageRouterHandlerAdapter() {
+            @Override
+            public boolean onQuery(CefBrowser browser_, CefFrame frame, long queryId, String request, boolean persistent, CefQueryCallback callback) {
+                String[] req = request.split(":", -1);
+                System.out.println("onQuery: " + req[0]);
+                switch(req[0]) {
+                    case "ready":
+                        ready = true;
+                        /*
+                        ((SwingScilabDockablePanel)((SwingScilabConsole)getConsole()).getParent()).getParentWindow().addWindowListener(new WindowAdapter() {
+                            public void windowClosing(WindowEvent e) {
+                                close();
                             }
-                        }
-                    }
-                } else if (SwingUtilities.isLeftMouseButton(e) && e.getClickCount() == 1) {
-                    /*** SEND THE FOCUS TO THE INPUT COMMAND VIEW ***/
-                    ((JTextPane) getConsole().getConfiguration().getInputCommandView()).requestFocus();
-                    ((JTextPane) getConsole().getConfiguration().getInputCommandView()).getCaret().setVisible(true);
-                } else {
-                    /*** DELEGATE TO THE SYSTEM ***/
-                    super.mouseClicked(e);
+                        });
+                        */
+                        sendQueue();
+                        return true;
+                    case "devtools":
+                        openDevTools();
+                        return true;
+                    case "size":
+                        int w = Integer.parseInt(req[1]);
+                        int h = Integer.parseInt(req[2]);
+                        System.out.println("Size: " + w + " " + h);
+                        setPreferredSize(new Dimension(w, h));
+                        return true;
+                    default:
+                        return false;
                 }
             }
+        }));
 
-            public void mousePressed(MouseEvent e) {
-                ((SciInputCommandView) console.getConfiguration().getInputCommandView()).removeSelection();
-                super.mousePressed(e);
-            }
+        setMaxSize(10000);
+        setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        setPreferredSize(new Dimension(100, 10));
+        // Enabled Drag&Drop with this component
+        //this.setDragEnabled(true);
+        //this.setDoubleBuffered(true);
+
+        setLayout(new BorderLayout());
+        //setHasLayout(true);
+        add(BorderLayout.CENTER, browser_.getUIComponent());
+    }
+
+    public void close() {
+        if (devToolsOpened) {
+            browser_.closeDevTools();
+            devToolsOpened = false;
         }
-        // Set the caret
-        setCaret(new FixedCaret());
-        // Selection is forced to be visible because the component is not editable
-        getCaret().setSelectionVisible(true);
 
-        addFocusListener(new FocusAdapter() {
-            public void focusGained(FocusEvent e) {
-                ((JTextPane) getConsole().getConfiguration().getInputCommandView()).requestFocus();
-            }
-        });
+        ScilabBrowser.release(client_);
+    }
+
+    private void sendQueue() {
+        for (int i = 0; i < queue.size(); ++i) {
+            displayLineBufferHtml(queue.get(i), "");
+        }
+    }
+
+    private void clearContent() {
     }
 
     /**
      * Unselect text if selected one exists
      */
     public void removeSelection() {
-        if (getSelectionStart() != getSelectionEnd()) {
-            setSelectionEnd(getSelectionStart());
-        }
     }
 
     /**
@@ -212,107 +205,115 @@ public class SciOutputView extends JEditorPane implements OutputView, ViewFactor
     }
 
     /**
-     * Display a buffer entry in the console
+     * Display a buffer entry in the console using HTML
      *
      * @param buff  the string to write
      * @param style the style to use to format the string
      */
-    private void displayLineBuffer(String buff, String style) {
-        int sDocLength = getDocument().getLength();
-        boolean bEndsWithCR  = false;
+    private void displayLineBufferHtml(String buff, String style) {
+        System.out.println("!" + buff + "!");
+        if (ready == false) {
+            queue.add(buff);
+            return;
+        }
 
         // replace all CR+LF occurences by a LF
         buff = buff.replaceAll("\r\n","\n");
-        bEndsWithCR  = buff.endsWith("\r");
 
-        // special case of leading \r but nothing printed yet
-        if (buff.startsWith("\r") & lastEOL == false) {
-          try {
-              String outputTxt = getDocument().getText(0,  getDocument().getLength());
-              insertPosition = outputTxt.lastIndexOf(StringConstants.NEW_LINE) + 1;
-          } catch (BadLocationException e) {
-              e.printStackTrace();
-          }
+        System.out.printf("<%s>\n", buff);
+        boolean bWithCR = buff.contains("\r");
+        if (bWithCR) {
+            System.out.println("CR");
         }
 
-        // successively apply carriage returns to the buffer by splitting it with '\r' as a separator
-        // the case buff == "\r" is considered at the end of the method
-        if (buff.contains("\r") & buff.length() > 1) {
-          String tokens[] = buff.split("\r");
-          buff = tokens[0];
-          for (int i=1; i<tokens.length;i++)
-          {
-            buff = tokens[i] + (buff.length() >= tokens[i].length() ? buff.substring(tokens[i].length()) : "");
-          }
+        if (lastEOL == false && buff.equals("\n")) {
+            System.out.println("LF1");
+            lastEOL = true;
+            return;
+        }
+
+        String[] lines = buff.split("\n");
+        for (int i = 0; i < lines.length; ++i) {
+            if (lastEOL == false) {
+                System.out.printf("NOCR [%s]", lines[i]);
+                String code = String.format("fromJava({data: \"%s\"});", lines[i]);
+                browser_.executeJavaScript(code, "localhost", 1);
+            } else {
+                System.out.printf("[%s]\n", lines[i]);
+                String code = String.format("fromJava({data: \"%s\"});", lines[i]);
+                browser_.executeJavaScript(code, "localhost", 1);
+            }
+
+            lastEOL = true;
+        }
+
+        lastEOL = buff.endsWith("\n");
+        if (lines.length == 0 && lastEOL) {
+            System.out.println("LF2");
+            String code = String.format("fromJava({data: \"\"});");
+            browser_.executeJavaScript(code, "localhost", 1);
+            lastEOL = false;
+        }
+        /*
+        if (buff.isEmpty()) {
+            return;
         }
 
         boolean slastEOL = lastEOL;
-        lastEOL = !buff.isEmpty() && buff.charAt(buff.length() - 1) == '\n';
-        String str = buff;
-        if (lastEOL) {
-            str = buff.substring(0, buff.length() - 1);
+        lastEOL = buff.equals("\n");
+        if (slastEOL == false && lastEOL) {
+            System.out.println("LF1");
+            lastEOL = true;
+            return;
         }
 
-        if (slastEOL) {
-            str = "\n" + str;
-        }
-
-        /* Change position for insertion if a previous \r still influence display */
-        if ((insertPosition != 0) && (insertPosition < sDocLength)) {
-            sDocLength = insertPosition;
+        String[] lines = buff.split("\n");
+        for (int i = 0; i < lines.length; ++i) {
             try {
-                /* Remove chars to be replaced */
-                if (!str.equals("\n")) {
-                    if ((insertPosition + str.length() <= getDocument().getLength())) {
-                        getDocument().remove(insertPosition, str.length());
-                    } else {
-                        getDocument().remove(insertPosition, getDocument().getLength() - insertPosition);
-                    }
+                if (i == 0 && lastEOL == false) {
+                    System.out.printf("NOCR [%s]", lines[i]);
+                    ((HTMLDocument) getDocument()).insertBeforeEnd(body, "<pre>" + "NOCR " + lines[i] + "</pre>" );
+                } else {
+                    System.out.printf("[%s]", lines[i]);
+                    ((HTMLDocument) getDocument()).insertBeforeEnd(body, "<pre>" + lines[i] + "</pre>" );
                 }
-            } catch (BadLocationException e) {
-                e.printStackTrace();
+            } catch (BadLocationException e1) {
+                // TODO Auto-generated catch block
+                e1.printStackTrace();
+            } catch (IOException e1) {
+                // TODO Auto-generated catch block
+                e1.printStackTrace();
             }
-        } else {
-            /* Reinit insertPosition: 0 is equivalent to insertPosition value ignored */
-            insertPosition = 0;
         }
 
-        try {
-            getDocument().insertString(sDocLength, str, null);
-
-            /* Move insertPosition to the end of last inserted data */
-            if (insertPosition != 0) {
-
-                insertPosition += str.length();
-            }
-        } catch (BadLocationException e) {
-            e.printStackTrace();
-        }
-
-        int count = getDocument().getDefaultRootElement().getElementCount();
-        if (count > 1.5 * maxNumberOfLines) {
-            /*
-             * A removal is costly: array copy and with a gap buffer that leads to two array
-             * copies (when remove is followed by an insert). So the idea is to minimize the
-             * number of removal: a removal only when 0.5*maxNumberOfLines useless lines are
-             * entered.
-             */
+        if (lines.length == 0 && lastEOL) {
+            System.out.println("[]LF2");
             try {
-                getDocument().remove(0,
-                        getDocument().getDefaultRootElement().getElement(count - maxNumberOfLines - 1).getEndOffset());
-            } catch (BadLocationException e) {
-                e.printStackTrace();
+                ((HTMLDocument) getDocument()).insertBeforeEnd(body, "<pre></pre>" );
+                lastEOL = false;
+            } catch (BadLocationException e1) {
+                // TODO Auto-generated catch block
+                e1.printStackTrace();
+            } catch (IOException e1) {
+                // TODO Auto-generated catch block
+                e1.printStackTrace();
             }
         }
-
-        if (bEndsWithCR) {
-          try {
-              String outputTxt = getDocument().getText(0,  getDocument().getLength());
-              insertPosition = outputTxt.lastIndexOf(StringConstants.NEW_LINE) + 1;
-          } catch (BadLocationException e) {
-              e.printStackTrace();
-          }
+        */
+        /*
+        // DEBUG: display HTML contents in console
+        StringWriter writer = new StringWriter();
+        try {
+            getEditorKit().write(writer, ((HTMLDocument) getDocument()), 0, ((HTMLDocument) getDocument()).getLength());
+        } catch (IOException e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+        } catch (BadLocationException e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
         }
+        System.out.println(writer.toString());
+        */
     }
 
     /**
@@ -323,7 +324,7 @@ public class SciOutputView extends JEditorPane implements OutputView, ViewFactor
      */
     public void append(String content) {
         // append(content, activeStyle);
-        displayLineBuffer(content, activeStyle);
+        displayLineBufferHtml(content, activeStyle);
     }
 
     /**
@@ -334,7 +335,7 @@ public class SciOutputView extends JEditorPane implements OutputView, ViewFactor
      * @param styleName style to set for content
      */
     public void append(String content, String styleName) {
-        if (styleName.equals(lastAppendedStyle) && bufferQueue.size() > 1) {
+        /*if (styleName.equals(lastAppendedStyle) && bufferQueue.size() > 1) {
             currentWorkingBuffer.append(content);
         } else {
             lastAppendedStyle = styleName;
@@ -348,7 +349,7 @@ public class SciOutputView extends JEditorPane implements OutputView, ViewFactor
         }
         if (!thread.isAlive()) {
             thread.run();
-        }
+        }*/
     }
 
     /**
@@ -377,9 +378,9 @@ public class SciOutputView extends JEditorPane implements OutputView, ViewFactor
      * @see com.artenum.rosetta.interfaces.ui.OutputView#reset()
      */
     public void reset() {
-        setText("");
+        /*setText("");
         setCaretPosition(0);
-        lastEOL = false;
+        lastEOL = false;*/
     }
 
     /**
@@ -389,7 +390,7 @@ public class SciOutputView extends JEditorPane implements OutputView, ViewFactor
      */
     public void setCaretPositionToBeginning() {
         insertPosition = 0;
-        setCaretPosition(0);
+        //setCaretPosition(0);
     }
 
     /**
@@ -399,7 +400,7 @@ public class SciOutputView extends JEditorPane implements OutputView, ViewFactor
      */
     public void setCaretPositionToEnd() {
         insertPosition = 0;
-        setCaretPosition(getDocument().getLength());
+        //setCaretPosition(getDocument().getLength());
     }
 
     /**
@@ -456,10 +457,43 @@ public class SciOutputView extends JEditorPane implements OutputView, ViewFactor
     }
 
     public View create(Element e) {
+        System.out.println("SciOutputView::create");
         return new PlainView(e) {
             public Container getContainer() {
                 return SciOutputView.this;
             }
         };
+    }
+
+    public void setText(String text) {
+
+    }
+
+    public String getText() {
+        return "";
+    }
+
+    public void setEditable(boolean edit) {
+
+    }
+
+    public String getSelectedText() {
+        return null;
+    }
+
+    public void setSelection(int start, int end) {
+
+    }
+
+    public void openDevTools() {
+        if (devToolsOpened == false) {
+            System.out.println("create devtools");
+            browser_.openDevTools();
+            devToolsOpened = true;
+        }
+        else {
+            browser_.closeDevTools();
+            devToolsOpened = true;
+        }
     }
 }

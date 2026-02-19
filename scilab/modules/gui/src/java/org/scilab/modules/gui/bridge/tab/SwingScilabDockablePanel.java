@@ -1129,6 +1129,7 @@ public class SwingScilabDockablePanel extends View implements SimpleTab, FocusLi
     }
 
     public void keyTyped(KeyEvent e) {
+        /*
         if (ScilabConstants.isGUI() && (eventHandler == null || !eventEnabled) && !GlobalEventWatcher.isActivated() && !editorEventHandler.isDatatipEnable()
                 && Character.isLetterOrDigit(e.getKeyChar())) {
             SwingScilabConsole console = (SwingScilabConsole) ScilabConsole.getConsole().getAsSimpleConsole();
@@ -1138,6 +1139,7 @@ public class SwingScilabDockablePanel extends View implements SimpleTab, FocusLi
             win.toFront();
             input.dispatchEvent(new KeyEvent(input, KeyEvent.KEY_TYPED, System.currentTimeMillis(), e.getModifiers(), e.getKeyCode(), e.getKeyChar(), e.getKeyLocation()));
         }
+        */
     }
 
     public JLayeredPane getWidgetPane() {

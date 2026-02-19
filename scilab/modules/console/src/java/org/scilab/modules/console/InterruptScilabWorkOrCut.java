@@ -68,6 +68,7 @@ public class InterruptScilabWorkOrCut extends AbstractConsoleAction {
             /* Interrupt Scilab */
             InterpreterManagement.interruptScilab();
 
+            /*
             // If Scilab is on prompt, then emulate a user entry
             if (((JPanel) configuration.getPromptView()).isVisible()) {
                 configuration.getOutputView().append(StringConstants.NEW_LINE);
@@ -77,7 +78,7 @@ public class InterruptScilabWorkOrCut extends AbstractConsoleAction {
                 ((SciOutputView) configuration.getOutputView()).getConsole().sendCommandsToScilab("", false, false);
                 configuration.getInputParsingManager().reset();
             }
+            */
         }
     }
-
 }

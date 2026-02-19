@@ -19,6 +19,7 @@ package org.scilab.modules.console;
 import java.awt.Component;
 import java.awt.Point;
 import java.util.List;
+import java.util.ArrayList;
 
 import javax.swing.JScrollPane;
 import javax.swing.text.JTextComponent;
@@ -46,14 +47,16 @@ public class SciCompletionWindow extends AbstractSciCompletionWindow {
      * @return the JTextComponent where the CompletionWindow will be drawn
      */
     public JTextComponent getTextComponent() {
-        return (JTextComponent) sciConsole.getConfiguration().getInputCommandView();
+        return null;
+        //return (JTextComponent) sciConsole.getConfiguration().getInputCommandView();
     }
 
     /**
      * @return the list of the possibilities to complete
      */
     public List<CompletionItem> getCompletionItems() {
-        return sciConsole.getConfiguration().getCompletionManager().getCompletionItems();
+        return new ArrayList<CompletionItem>();
+        //return sciConsole.getConfiguration().getCompletionManager().getCompletionItems();
     }
 
     /**
@@ -93,6 +96,7 @@ public class SciCompletionWindow extends AbstractSciCompletionWindow {
 
             /* If completion window size bigger than input command view size */
             /* Change the size of the input command view */
+            /*
             JScrollPane jSP = sciConsole.getJScrollPane();
             if (window.getHeight() > getTextComponent().getHeight()) {
 
@@ -107,7 +111,7 @@ public class SciCompletionWindow extends AbstractSciCompletionWindow {
 
                 getTextComponent().validate();
             }
-
+            */
             model.updateData(list);
 
             /* Display completion window */
@@ -123,9 +127,8 @@ public class SciCompletionWindow extends AbstractSciCompletionWindow {
 
             /* Scrollbar update after displaying completion window */
             if (window.getHeight() > getTextComponent().getHeight()) {
-                sciConsole.updateScrollPosition();
+                //sciConsole.updateScrollPosition();
             }
-
         }
     }
 

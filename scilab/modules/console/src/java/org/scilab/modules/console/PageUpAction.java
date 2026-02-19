@@ -44,8 +44,10 @@ public class PageUpAction extends AbstractConsoleAction {
      * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
      */
     public void actionPerformed(ActionEvent e) {
+        /*
         JScrollPane jSP = ((SciOutputView) configuration.getOutputView()).getConsole().getJScrollPane();
         BoundedRangeModel brm = jSP.getVerticalScrollBar().getModel();
         brm.setValue(brm.getValue() - jSP.getVerticalScrollBar().getBlockIncrement(-1));
+        */
     }
 }
