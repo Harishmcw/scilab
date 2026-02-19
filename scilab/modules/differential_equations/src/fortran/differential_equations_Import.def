@@ -3,7 +3,6 @@ LIBRARY    differential_equations.dll
 
 EXPORTS
 ;
-ierdassl_
 iercol_
 colloc_
 fevaltyp_
