@@ -5,12 +5,13 @@
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
 
-function checkUpdatedPropertyValue(handle, property, expectedValue, absTol)
+function checkUpdatedPropertyValue(handle, property, expectedValue, absTol, verbose)
     arguments
         handle
         property
         expectedValue
         absTol = %nan
+        verbose = %F
     end
 
     flag = %F;
@@ -22,6 +23,9 @@ function checkUpdatedPropertyValue(handle, property, expectedValue, absTol)
             [flag, errmsg] = assert_checkequal(currentValue, expectedValue);
         else
             [flag, errmsg] = assert_checkalmostequal(currentValue, expectedValue, [], absTol);
+        end
+        if verbose then
+            disp(currentValue)
         end
         sleep(100);
         iTime = iTime + 1;

@@ -28,7 +28,7 @@ my_figure.auto_resize = "on";
 my_figure.axes_size = my_default_axes_size + 200;
 
 checkUpdatedPropertyValue(my_figure, "figure_size", my_default_figure_size + 200);
-checkUpdatedPropertyValue(my_figure, "axes_size", my_default_axes_size + 200);
+checkUpdatedPropertyValue(my_figure, "axes_size", my_default_axes_size + 200, 0, %T);
 
 // Delete
 delete(my_figure);
