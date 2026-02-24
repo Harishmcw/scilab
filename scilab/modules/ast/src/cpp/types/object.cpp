@@ -540,9 +540,12 @@ bool Object::getMemory(long long* _piSize, long long* _piSizePlusType)
     {
         long long s1;
         long long s2;
-        p.second->getMemory(&s1, &s2);
-        *_piSize += s1;
-        *_piSizePlusType += s2;
+        if (p.second)
+        {
+            p.second->getMemory(&s1, &s2);
+            *_piSize += s1;
+            *_piSizePlusType += s2;
+        }
     }
 
     return true;
