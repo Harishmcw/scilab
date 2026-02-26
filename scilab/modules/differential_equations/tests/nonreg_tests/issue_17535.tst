@@ -30,23 +30,25 @@ z0 = exp(2*%pi*%i*(0:n-1)/n);
 // this value can slightly differ vs. platform, we use the below code to compare
 // only the second part of error message.
 
+MESSAGE = "mxstep steps taken before reaching tout.";
+
 try
   [t,y,info] = cvode(f,[0 1],z0);
   error("Should not be reached, anytime !")
 catch
-  assert_checkequal(strsplit(lasterror(),", ")(2),"mxstep steps taken before reaching tout.");
+  assert_checkequal(strsplit(lasterror(),", ")(2), MESSAGE);
 end
   
 try
   [t,y,info] = arkode(f,[0 1],z0);
   error("Should not be reached, anytime !")
 catch
-  assert_checkequal(strsplit(lasterror(),", ")(2),"mxstep steps taken before reaching tout.");
+  assert_checkequal(strsplit(lasterror(),", ")(2), MESSAGE);
 end
 
 try
   [t,y,info] = ida(#(t,y,yp)->(yp-f(t,y)),[0 1],z0,zeros(z0));
   error("Should not be reached, anytime !")
 catch
-  assert_checkequal(strsplit(lasterror(),", ")(2),"mxstep steps taken before reaching tout.");
+  assert_checkequal(strsplit(lasterror(),", ")(2), MESSAGE);
 end
