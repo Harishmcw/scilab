@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+* Add some comments about XML file
+-->
+<refentry xmlns:scilab="http://www.scilab.org" xml:id="mat2bmp" version="5.0-subset Scilab" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns4="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+    <refnamediv>
+        <refname>mat2bmp</refname>
+        <refpurpose>saves a (:,:,3) hypermatrix to a RGB bitmap file </refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>[err] = mat2bmp(filePath, mat)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Parameters</title>
+        <variablelist>
+            <varlistentry>
+                <term>filePath</term>
+                <listitem>
+                    <para>The absolute file path to the bitmap file.</para>
+					<para>The saved image is a 24 bit RGB image.</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>mat</term>
+                <listitem>
+                    <para>a (:,:,3) hypermatrix</para>
+					<para>to get correct colors, the entries must be integers in the range [0 255]</para>
+                </listitem>
+            </varlistentry>
+			<varlistentry>
+                <term>err</term>
+                <listitem>
+                    <para>Error flag</para>
+                </listitem>
+				<listitem>
+                    <para>if 0 than success, else an error occured (see: print to console)</para>
+                </listitem>
+            </varlistentry>
+		</variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>This function saves a (:,:,3) hypermatrix to a bitmap file.</para>
+		<para>The function is based on Scilab core functions and needs no external toolboxes.</para>
+    </refsection>
+	<refsection role="see also">
+        <title>See Also</title>
+        <simplelist>		
+			<member>
+                <link linkend="bmp2mat">bmp2mat</link>
+            </member>	
+        </simplelist>
+    </refsection>
+</refentry>

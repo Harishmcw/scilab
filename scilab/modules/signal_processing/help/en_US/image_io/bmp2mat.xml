@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+* Add some comments about XML file
+-->
+<refentry xmlns:scilab="http://www.scilab.org" xml:id="bmp2mat" version="5.0-subset Scilab" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns4="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+    <refnamediv>
+        <refname>bmp2mat</refname>
+        <refpurpose>converts an RGB input bitmap to a scilab hypermatrix </refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>[imgInfo, imgData] = bmp2mat(filePath, [flag] )</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Parameters</title>
+        <variablelist>
+            <varlistentry>
+                <term>filePath</term>
+                <listitem>
+                    <para>The absolute file path to the bitmap file.</para>
+					<para>The input image must be a 24 bit RGB '.bmp' (3 channel bitmap).</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>flag</term>
+                <listitem>
+                    <para>real number, optional</para>
+					<para>if flag is ommited or [ ], the function does not print to console</para>
+					<para>if flag is a negative number, the function does not print to console</para>
+					<para>if flag is zero, the function does not print to console</para>
+					<para>if flag greater than 0 the function prints imgInfo directly to the console</para>
+                </listitem>
+            </varlistentry>
+			<varlistentry>
+                <term>imgInfo</term>
+                <listitem>
+                    <para>header info from the bitmap file</para>
+                </listitem>
+            </varlistentry>
+			<varlistentry>
+                <term>imgData</term>
+                <listitem>
+                    <para>pixel values of the bitmap file, stored as a (:,:,3) hypermatrix</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>This function can be used to load a bitmap file into Scilab.</para>
+		<para>The function is based on Scilab core functions and needs no external toolboxes.</para>
+    </refsection>
+	<refsection role="see also">
+        <title>See Also</title>
+        <simplelist>		
+			<member>
+                <link linkend="mat2bmp">mat2bmp</link>
+            </member>	
+        </simplelist>
+    </refsection>
+</refentry>
