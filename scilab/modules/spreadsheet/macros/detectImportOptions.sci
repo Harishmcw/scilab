@@ -112,31 +112,23 @@ function opts = detectImportOptions(filename, varargin)
     // detect variable names and type
     test = csvTextScan(f(1), delim, decimal);
     variableNames = [];
-    hasheader = %f;
-    index = [];
 
     if size(f, "*") > 1 then
         if and(isnan(test)) then
             h = csvTextScan(f(1), delim, decimal, "string");
             variableNames = h;
             index = find(variableNames == "");
+            if index <> [] then
+                variableNames(index) = "Var" + string(index);
+            end
             datalines(1) = [];
             headlines(1) = [];
-            hasheader = %t;
         end
         f(1) = [];
     end
 
     // csvTextScan on all the file
     h = csvTextScan(f, delim, decimal, "string");
-
-    if ~hasheader & index <> [] & variableNames <> [] then
-        for i = index
-            if and(h(:, i) == "") then
-                variableNames(index) = [];
-            end
-        end
-    end
 
     variableTypes = emptystr(variableNames);
     inputFormat = [];
@@ -152,11 +144,6 @@ function opts = detectImportOptions(filename, varargin)
                 [infmt, _typ] = detectFormatDatetime(mat(idx)(1))
                 variableTypes(1,i) = _typ;
                 inputFormat(1,i) = infmt;
-            else
-                // empty column
-                if index <> i then
-                    index = [index, i];
-                end
             end
         else
             [infmt, _typ] = detectFormatDatetime(h(:, i))
@@ -165,10 +152,6 @@ function opts = detectImportOptions(filename, varargin)
         end
     end
 
-    variableNames(index) = [];
-    variableTypes(index) = [];
-    inputFormat(index) = [];
-
     opts.variableNames = variableNames;
     opts.variableTypes = variableTypes;
     opts.delimiter = delim;
@@ -176,6 +159,5 @@ function opts = detectImportOptions(filename, varargin)
     opts.datalines = datalines;
     opts.header = header;
     opts.inputFormat = inputFormat;
-    opts.emptyCol = index;
     
 endfunction

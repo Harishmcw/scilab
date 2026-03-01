@@ -129,14 +129,6 @@
                                 </para>
                             </listitem>
                         </varlistentry>
-                        <varlistentry>
-                            <term>emptyCol</term>
-                            <listitem>
-                                <para>
-                                    contains the number of empty columns.
-                                </para>
-                            </listitem>
-                        </varlistentry>
                     </variablelist>
                 </listitem>
             </varlistentry>
@@ -192,6 +184,12 @@
                 <revnumber>2024.0.0</revnumber>
                 <revdescription>
                     Introduction in Scilab.
+                </revdescription>
+            </revision>
+            <revision>
+                <revnumber>2026.1.0</revnumber>
+                <revdescription>
+                    <literal>emptyCol</literal> field is no longer managed.
                 </revdescription>
             </revision>
         </revhistory>
