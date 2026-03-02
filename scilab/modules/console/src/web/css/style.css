@@ -191,7 +191,6 @@ pre.monospace {
     min-width: 150px;
     width: fit-content;
     overflow: auto;
-    display: none;
 }
 
 .listbox {
