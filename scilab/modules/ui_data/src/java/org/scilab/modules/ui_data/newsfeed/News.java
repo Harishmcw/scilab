@@ -37,23 +37,7 @@ public class News {
         this.title = "Discover Scilab community";
         this.date = new Date();
         
-        URI uri = new File(ScilabConstants.SCI, "modules/graphics/demos/matplot/puffin.png").toURI();
-        String icon = "<IMG src=\"file://"+uri.getRawPath()+"\" height=\"80\" width=\"80\" />";
-        this.description = "<HTML>"
-                        + "<TABLE>"
-                        + "<TR valign=baseline>"
-                        + "<TD>"
-                        + icon
-                        + "<TD>"
-                        + "<P>Scilab is open source.<P>"
-                        + "<P>Giving back support or use cases is appreciated.<P>"
-                        + "</TABLE>"
-                        + "<UL>"
-                        + "<LI>Add and improve functions on <A href=\"https://gitlab.com/scilab/scilab\">GitLab</a>.</LI>"
-                        + "<LI>View and edit <A href=\"https://help.scilab.org\">help pages</a>.</LI>"
-                        + "<LI>Publish toolboxes on <A href=\"https://atoms.scilab.org\">ATOMS</a>.</LI>"
-                        + "<LI>Post questions on <A href=\"https://scilab.discourse.group/\">Discourse</a>.</LI>"
-                        + "</UL>";
+        this.description = null;
         this.content = null;
         this.mediaContent = null;
         this.link = null;
