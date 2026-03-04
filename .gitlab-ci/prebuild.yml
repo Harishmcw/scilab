@@ -50,7 +50,7 @@ macos_set_env:
     - echo CI_MERGE_REQUEST_TARGET_BRANCH_NAME=$CI_MERGE_REQUEST_TARGET_BRANCH_NAME
     - echo CI_COMMIT_TAG=$CI_COMMIT_TAG
     # get current build machine architecture
-    - ARCH=$(cc -print-multiarch)
+    - ARCH=$(uname -m)
     # define NOW as Gitlab display ISO 8601 timestamp
     - date +"%s" >timestamp
     - NOW=$(cat timestamp)
