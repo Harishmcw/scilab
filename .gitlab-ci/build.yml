@@ -145,7 +145,7 @@ linux:
 # build scilab using a macos runner
 .macos_build:
   stage: build
-  tags: [arm64-macos, docker, scilab, build]
+  tags: [arm64-macos, scilab, shell, build]
   before_script:
     - echo -e "\e[0Ksection_start:$(date +%s):cleanup\r\e[0KCleaning $CI_PROJECT_DIR"
     # Remove logs older than 3 days
