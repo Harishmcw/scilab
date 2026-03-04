@@ -141,3 +141,44 @@ linux:
       allow_failure: true
     - when: manual
       allow_failure: true
+
+# build scilab using a macos runner
+.macos_build:
+  stage: build
+  tags: [arm64-macos, docker, scilab, build]
+  before_script:
+    - echo -e "\e[0Ksection_start:$(date +%s):cleanup\r\e[0KCleaning $CI_PROJECT_DIR"
+    # Remove logs older than 3 days
+    - find logs_*  -mtime +3 -delete || true
+    # Remove installer older than 3 days
+    - find ../../scilab-* -mtime +3 -delete || true
+    - echo -e "\e[0Ksection_end:$(date +%s):cleanup\r\e[0K"
+  script: bash -x -e .gitlab-ci/build-macos.sh
+  artifacts:
+    paths:
+      - $SCI_VERSION_STRING
+      - $SCI_VERSION_STRING.bin.$ARCH.tar.xz
+    when: always
+# build an MR version
+macos_build_mr:
+  extends: .macos_build
+  needs:
+    - macos_set_env
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"
+# build a nightly
+macos_build_nightly:
+  extends: .macos_build
+  needs:
+    - macos_set_env
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+# build a release
+macos_build_release:
+  extends: .macos_build
+  needs:
+    - macos_set_env
+  rules:
+    - if: $CI_COMMIT_TAG
