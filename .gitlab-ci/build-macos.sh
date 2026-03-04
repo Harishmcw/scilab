@@ -7,5 +7,6 @@
 # Builder script for building macOS version.
 #
 
+cd scilab || exit 1
 git clone --branch minor https://gitlab.com/mottelet/mac-os-scilab-packaging.git
 sh mac-os-scilab-packaging/scripts/build.sh
