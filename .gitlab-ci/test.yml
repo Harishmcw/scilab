@@ -45,6 +45,7 @@ windows_install:
     when: runner_system_failure
   script:
     - cmd /C "call .gitlab-ci\test.bat"
+    - .gitlab-ci\test_kill_zombies.ps1
   artifacts:
     when: always
     paths:
