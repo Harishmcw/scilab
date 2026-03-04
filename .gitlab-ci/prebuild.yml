@@ -41,7 +41,7 @@ linux_set_env:
 # define arm64-macos env variables
 macos_set_env:
   stage: prebuild
-  tags: [arm64-macos, scilab]
+  tags: [arm64-macos, shell, scilab]
   variables:
     GIT_STRATEGY: none
   script:
