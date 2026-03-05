@@ -7,7 +7,6 @@
 # Builder script for building macOS version.
 #
 
-cd scilab || exit 1
 rm -rf mac-os-scilab-packaging # Remove tools if already present to be sure to use latest version
 git clone --branch minor https://gitlab.com/mottelet/mac-os-scilab-packaging.git # Clone latest version
 sh mac-os-scilab-packaging/scripts/build.sh
