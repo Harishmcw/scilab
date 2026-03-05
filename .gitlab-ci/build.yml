@@ -157,7 +157,7 @@ linux:
   artifacts:
     paths:
       - $SCI_VERSION_STRING
-      - $SCI_VERSION_STRING.bin.$ARCH.tar.xz
+      - $SCI_VERSION_STRING-unsigned-$ARCH.dmg
     when: always
 # build an MR version
 macos_build_mr:
