@@ -75,12 +75,15 @@ class BlockHandler implements ScilabHandler {
         if (validCIdentifier == null) {
             validCIdentifier = Pattern.compile("[a-zA-Z_][a-zA-Z0-9_]*");
         }
-        if (value != null && validCIdentifier.matcher(value).matches()) {
+        if (value != null && kind == Kind.BLOCK && validCIdentifier.matcher(value).matches()) {
             saxHandler.controller.setObjectProperty(uid, kind, ObjectProperties.NAME, value);
         }
         if (value != null) {
             // escape any html style / head
             value = mxUtils.getBodyMarkup(value, false);
+        }
+        if (value != null && kind == Kind.ANNOTATION) {
+            saxHandler.controller.setObjectProperty(uid, kind, ObjectProperties.DESCRIPTION, value);
         }
         String description = atts.getValue("description");
         if (description != null) {

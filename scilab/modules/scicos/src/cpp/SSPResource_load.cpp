@@ -2998,7 +2998,7 @@ int SSPResource::assignIOBlockChildren(model::BaseObject* parent, bool alwaysAss
         if (0 < r.index && r.index <= _vecIDShared.size())
         {
             _vecIDShared.insert(_vecIDShared.begin() + r.index - 1, r.block->id());
-        }   
+        }
         else
         {
             _vecIDShared.push_back(r.block->id());
@@ -3514,7 +3514,7 @@ int SSPResource::processEndElement(xmlTextReaderPtr reader)
 {
     const xmlChar* xmlns = xmlTextReaderConstNamespaceUri(reader);
     const xmlChar* name = xmlTextReaderConstLocalName(reader);
-    
+
     model::BaseObject* o = processed.back();
 
     // verbose for debugging
@@ -3580,7 +3580,7 @@ int SSPResource::processEndElement(xmlTextReaderPtr reader)
         portKind innerKind = opposite_port(r_layer.back().kind);
         std::vector<ScicosID> ports = {innerPort->id()};
         controller.setObjectProperty(innerBlock, property_from_port(innerKind), ports);
-        
+
         copy_property(outterPort, innerBlock, NAME, _strShared);
         copy_property(outterPort, innerBlock, DESCRIPTION, _strShared);
 

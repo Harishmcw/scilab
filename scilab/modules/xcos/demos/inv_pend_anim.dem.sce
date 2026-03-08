@@ -7,7 +7,7 @@
 function demo_xcospendul()
     exec("SCI/modules/xcos/demos/PENDULUM_ANIM.sci",-1);
     exec("SCI/modules/xcos/demos/anim_pen.sci",-1);
-    xcos("SCI/modules/xcos/demos/pendulum_anim5.zcos");
+    xcos("SCI/modules/xcos/demos/pendulum_anim5.ssp");
 endfunction
 
 demo_xcospendul();

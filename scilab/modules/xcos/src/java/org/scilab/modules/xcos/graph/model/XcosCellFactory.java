@@ -421,7 +421,11 @@ public final class XcosCellFactory {
 
         String value;
         String[] name = { "" };
-        controller.getObjectProperty(uid, kind, ObjectProperties.NAME, name);
+        if (kind == Kind.ANNOTATION) {
+            controller.getObjectProperty(uid, kind, ObjectProperties.DESCRIPTION, name);
+        } else {
+            controller.getObjectProperty(uid, kind, ObjectProperties.NAME, name);
+        }
         value = name[0];
 
         VectorOfDouble geom = new VectorOfDouble(4);
