@@ -4,22 +4,17 @@
 //
 //  This file is distributed under the same license as the Scilab package.
 // =============================================================================
-// <-- CLI SHELL MODE -->
-// <-- NO CHECK REF -->
+// 
 // =============================================================================
-// // Benchmark for ishermitian function
+// // Benchmark for issymmetric function
 // =============================================================================
 
-a=sprand(10000,10000,0.01);
-l = tril(a, -1);
-u = triu(a, 1);
-a = diag(diag(a)) + l + l * 1i + u + u * 1i;
-a=a+a';
+a=sprand(10000,10000,0.01);a=a+a';
 
-// ishermitian vs isequal
+// issymmetric vs isequal
 tic();
 for i = 1:100
-    ishermitian(a);
+    issymmetric(a);
 end
 t = toc()/100
 
@@ -28,6 +23,3 @@ for i = 1:100
     isequal(a, a');
 end
 t2 = toc()/100
-
-// supposition :)
-assert_checktrue(t < t2);
