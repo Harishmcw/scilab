@@ -96,14 +96,14 @@ int sci_csvTextScan(char* fname, void* pvApiCtx)
         if (sciErr.iErr)
         {
             printError(&sciErr, 0);
-            return NULL;
+            return 0;
         }
 
         sciErr = getVarType(pvApiCtx, piAddressVar, &iType);
         if (sciErr.iErr)
         {
             printError(&sciErr, 0);
-            return NULL;
+            return 0;
         }
 
         switch (iType)
