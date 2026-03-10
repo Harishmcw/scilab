@@ -32,7 +32,7 @@ import javax.swing.JFrame;
 import javax.swing.filechooser.FileFilter;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-import org.cef.OS;
+import org.scilab.modules.commons.OS;
 import org.scilab.modules.gui.filechooser.FileChooserInfos;
 import org.scilab.modules.gui.filechooser.SimpleFileChooser;
 import org.scilab.modules.gui.utils.SciFileFilter;
@@ -74,7 +74,7 @@ public class JFXScilabFileChooser implements SimpleFileChooser {
             // This method is invoked on the JavaFX thread
             ArrayList<File> theResult = new ArrayList<File>();
             
-            if (OS.isMacintosh()) {
+            if (OS.get() == OS.MAC) {
                 if (!(stage instanceof Stage)) {
                     stage = new Stage();
                     stage.setMaxHeight(0);
@@ -148,7 +148,7 @@ public class JFXScilabFileChooser implements SimpleFileChooser {
                     theResult.add(aFile);
                 }
             }
-            if (OS.isMacintosh()) {
+            if (OS.get() == OS.MAC) {
                 xPos = stage.getX();
                 yPos = stage.getY();
                 stage.close();
