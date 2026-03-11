@@ -16,8 +16,8 @@ fi
 mkdir -p "$SCIHOME"
 
 # check if scilab exists
-if [ ! -f "$INSTALL_DIR/bin/scilab" ]; then
-  echo "$INSTALL_DIR/bin/scilab does not exist."
+if [ ! -f "${INSTALL_DIR}/${SCI_VERSION_STRING}.app/Contents/bin/scilab" ]; then
+  echo "${INSTALL_DIR}/${SCI_VERSION_STRING}.app/Contents/bin/scilab does not exist."
   exit 1
 fi
 
