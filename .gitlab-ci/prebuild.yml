@@ -39,9 +39,9 @@ linux_set_env:
       dotenv: build.env
 
 # define macos env variables
-macos_set_env_arm64:
+.macos_set_env:
   stage: prebuild
-  tags: [arm64-macos, shell, scilab]
+  tags: [shell, scilab]
   needs: []
   variables:
     GIT_STRATEGY: none
@@ -64,12 +64,12 @@ macos_set_env_arm64:
   artifacts:
     reports:
       dotenv: build.env
-#macos_set_env_arm64:
-#  extends: .macos_set_env
-#  tags: [arm64-macos]
-#macos_set_env_amd64:
-#  extends: .macos_set_env
-#  tags: [amd64-macos]
+macos_set_env_arm64:
+  extends: .macos_set_env
+  tags: [arm64-macos]
+macos_set_env_amd64:
+  extends: .macos_set_env
+  tags: [amd64-macos]
 
 # define x64 windows env
 windows_set_env:

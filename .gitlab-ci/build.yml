@@ -186,28 +186,28 @@ macos_build_release_arm64:
   rules:
     - if: $CI_COMMIT_TAG
 # build an MR version (AMD64)
-#macos_build_mr_amd64:
-#  extends: .macos_build
-#  tags: [amd64-macos]
-#  needs:
-#    - macos_set_env_amd64
-#  rules:
-#    - if: $CI_COMMIT_TAG
-#      when: never
-#    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"
+macos_build_mr_amd64:
+  extends: .macos_build
+  tags: [amd64-macos]
+  needs:
+    - macos_set_env_amd64
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"
 # build a nightly (AMD64)
-#macos_build_nightly_amd64:
-#  extends: .macos_build
-#  tags: [amd64-macos]
-#  needs:
-#    - macos_set_env_amd64
-#  rules:
-#    - if: $CI_PIPELINE_SOURCE == "schedule"
+macos_build_nightly_amd64:
+  extends: .macos_build
+  tags: [amd64-macos]
+  needs:
+    - macos_set_env_amd64
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
 # build a release (AMD64)
-#macos_build_release_amd64:
-#  extends: .macos_build
-#  tags: [amd64-macos]
-#  needs:
-#    - macos_set_env_amd64
-#  rules:
-#    - if: $CI_COMMIT_TAG
+macos_build_release_amd64:
+  extends: .macos_build
+  tags: [amd64-macos]
+  needs:
+    - macos_set_env_amd64
+  rules:
+    - if: $CI_COMMIT_TAG
