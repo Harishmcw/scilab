@@ -363,13 +363,10 @@ macos_install_arm64:
       optional: true
     - macos_set_env_arm64
   script:
+    - mkdir -p $SCILAB_COMMON_PATH/${SCI_VERSION_STRING}/install
     - hdiutil attach $SCI_VERSION_STRING-unsigned-$ARCH.dmg
     - cp -R /Volumes/$SCI_VERSION_STRING/$SCI_VERSION_STRING.app $SCILAB_COMMON_PATH/${SCI_VERSION_STRING}/install
     - hdiutil unmount /Volumes/$SCI_VERSION_STRING/
-  artifacts:
-    paths:
-      - "${SCI_VERSION_STRING}/"
-    when: always
 
 .macos_test:
   stage: test
