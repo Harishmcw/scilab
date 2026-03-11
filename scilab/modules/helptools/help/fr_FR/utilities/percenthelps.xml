@@ -27,12 +27,10 @@
             La variable globale <literal>%helps</literal> est une matrice texte à 2 colonnes.
             Chaque ligne référence le chapitre d'aide d'un module externe chargé en session :
             <itemizedlist>
-               <listitem>
-                   <literal>%helps(k,1)</literal> est le chemin absolu du répertoire d'aide du module.
-               </listitem>
-               <listitem>
-                   <literal>%helps(k,2)</literal> est le titre du chapitre d'aide.
-               </listitem>
+               <listitem><para><literal>%helps(k,1)</literal> est le chemin absolu du répertoire d'aide du module.
+               </para></listitem>
+               <listitem><para><literal>%helps(k,2)</literal> est le titre du chapitre d'aide.
+               </para></listitem>
             </itemizedlist>
         </para>
         <warning>

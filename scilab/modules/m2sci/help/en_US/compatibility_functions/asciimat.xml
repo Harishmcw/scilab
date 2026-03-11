@@ -13,9 +13,7 @@
  * along with this program.
  *
 -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="asciimat">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="asciimat">
     <refnamediv>
         <refname>asciimat</refname>
         <refpurpose>
@@ -34,22 +32,19 @@
         <variablelist>
             <varlistentry>
                 <term>text</term>
-                <listitem>
+                <listitem><para>
                     single text, or vector, matrix or hypermatrix of texts.
                     Text elements may have various lengths, and may include UTF-8 extended characters.
-                    <para/>
                     <literal>asciimat(…)</literal> always concatenates the columns of
                     <varname>text</varname> along rows, as input or output argument.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>unicodes</term>
-                <listitem>
+                <listitem><para>
                     single integer ASCII code, or vector, matrix or hypermatrix of ASCII or unicode
                     1-byte numbers.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -130,7 +125,7 @@ asciimat(['ab';'cd']) - asciimat(['ef';'gh'])
             <para>
                 <emphasis role="bold">For an hypermatrix</emphasis> of <varname>text</varname>,
                 the processing is basically the same, as if all <varname>text</varname>
-                rows over all dimensions > 2 were beforehand stacked into a 2D matrix.
+                rows over all dimensions &gt; 2 were beforehand stacked into a 2D matrix.
                 The resulting 2D <varname>unicodes</varname> matrix is finally reshaped into
                 an hypermatrix..
             </para>
@@ -347,17 +342,17 @@ asciimat(r)
                 <revnumber>6.1.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Text components with various lengths or/and including UTF-8 characters
                             are accepted. Padding with the ascii(" ")==32 code implemented.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             asciimat(unicodes) trims all trailing spaces.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             For any unicodes hypermatrix, r = asciimat(unicodes) no longer squeezes
                             size(r,2).
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

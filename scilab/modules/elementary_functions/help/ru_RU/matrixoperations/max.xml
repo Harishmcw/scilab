@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-        xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-        xmlns:scilab="http://www.scilab.org" xml:id="max" xml:lang="ru">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="max" xml:lang="ru">
     <refnamediv>
         <refname>max</refname>
         <refpurpose>максимум</refpurpose>
@@ -101,13 +98,13 @@
                         Указывает в <varname>A</varname> (первый) найденный максимум.
                         Когда используется <literal>[m,K]=max(A)</literal>, то
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 Если <literal>A</literal> вектор, то <varname>K</varname> - скаляр.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 В противном случае <varname>K</varname> является вектор-строкой
                                 <literal>[i,j,..]</literal> индексов.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
@@ -160,13 +157,11 @@
         </para>
         <note>
             <itemizedlist>
-                <listitem>
-                    <literal>max()</literal> игнорирует значения <literal>NaN</literal> (если есть не
+                <listitem><para><literal>max()</literal> игнорирует значения <literal>NaN</literal> (если есть не
                     только значения <literal>NaN</literal>).
-                </listitem>
-                <listitem>
-                    <literal>max([])</literal> возвращает <literal>[]</literal> для значений и индексов.
-                </listitem>
+                </para></listitem>
+                <listitem><para><literal>max([])</literal> возвращает <literal>[]</literal> для значений и индексов.
+                </para></listitem>
             </itemizedlist>
         </note>
         <warning>

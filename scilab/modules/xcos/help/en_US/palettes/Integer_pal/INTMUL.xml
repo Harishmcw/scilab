@@ -23,10 +23,7 @@
  * See the file ./license.txt
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-        xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-        xml:id="INTMUL" xmln.mml="http://www.w3.org/1998/Math/MathML" xml:lang="en_US">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="INTMUL" xmln.mml="http://www.w3.org/1998/Math/MathML" xml:lang="en_US">
     <refnamediv>
         <refname>INTMUL</refname>
         <refpurpose>Integer matrix multiplication</refpurpose>
@@ -275,60 +272,60 @@
     <refsection id="Computationalfunction_INTMUL">
         <title>Computational function</title>
         <itemizedlist>
-            <listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_i32n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_i16n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_i8n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_ui32n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_ui16n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_ui8n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_i32s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_i16s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_i8s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_ui32s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_ui16s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_ui8s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_i32e.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_i16e.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_i8e.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_ui32e.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_ui16e.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/matmul_ui8e.c
-            </listitem>
+            </para></listitem>
         </itemizedlist>
     </refsection>
 

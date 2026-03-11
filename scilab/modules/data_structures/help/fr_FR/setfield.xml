@@ -13,9 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="setfield">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="setfield">
     <refnamediv>
         <refname>setfield</refname>
         <refpurpose>modifie la valeur d'un élément d'une mlist, tlist ou list</refpurpose>
@@ -29,35 +27,31 @@
         <variablelist>
             <varlistentry>
                 <term>L</term>
-                <listitem>
+                <listitem><para>
                     liste de type <literal>list</literal>, <literal>tlist</literal> ou
                     <literal>mlist</literal>, dont un élement doit être modifié.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>a</term>
-                <listitem>
+                <listitem><para>
                     Adresse de l'élément de liste à modifier. Elle peut être soit un mot texte
                     spécifiant un nom de champ, soit un entier positif indiquant le n°
                     de l'élément dans la liste.
                     Voir <link linkend="insertion">insertion</link> pour plus de détails.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>v</term>
-                <listitem>
+                <listitem><para>
                     Tout objet Scilab : la valeur à affecter à l'élément.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>uL</term>
-                <listitem>
+                <listitem><para>
                     Liste modifiée.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -164,13 +158,13 @@ Fonction non définie pour les types fournis.
                 <revdescription>
 
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             La liste modifiée est désormais donnée en réponse, au lieu d'être
                             modifiée "sur place".
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             setfield() ne peut plus être utilisée pour des tableaux de cellules.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

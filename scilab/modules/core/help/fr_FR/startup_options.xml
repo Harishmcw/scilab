@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml"
-        xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-        xmlns:scilab="http://www.scilab.org" xml:id="startup_options" xml:lang="fr">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="startup_options" xml:lang="fr">
     <refnamediv>
         <refname>scilab</refname>
         <refpurpose>lance Scilab en mode interactif ou batch avec options
@@ -87,21 +84,21 @@ Developer Debug arguments:
                     <para>
                         Cette option permet de transmettre des données à la session Scilab à ouvrir :
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                               Des données consécutives sont séparées par un ou plusieurs espaces.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                               Une expression entre guillemets <literal>"</literal> constitue une
                               donnée unique.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                               Pour inclure un guillemet dans une donnée, écrire <literal>\"</literal>
                               au lieu de <literal>"</literal>.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                               L'apostrophe <literal>'</literal> est un caractère normal. Il n'a pas
                               de signification particulière.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
@@ -119,8 +116,8 @@ i = find(a=="-args")
 a(i+1)
 evstr(a(i+2))*2
 "Cette session a été lancée depuis " + a(i+3)
-                        ]]>
-                        </programlisting>
+                        
+                        ]]></programlisting>
                         <screen><![CDATA[
 --> // Dans la session ouverte :
 --> a = sciargs()
@@ -151,7 +148,7 @@ evstr(a(i+2))*2
 ]]></screen>
                      </para>
                     <para>
-                      Noter ici que <literal>>scilab -nw</literal> a été traduit en
+                      Noter ici que <literal>&gt;scilab -nw</literal> a été traduit en
                       <literal>Wscilex-cli.exe</literal> par le script batch de lancement
                       <literal>scilab</literal>, de sorte que l'option "-nw" ne figure pas dans le
                       résultat de <literal>sciargs()</literal> (voir plus loin).
@@ -335,13 +332,13 @@ evstr(a(i+2))*2
                         Le fichier Scilab executable réellement lancé lorsque l'option
                         "-nw" est utilisée est
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 Sous Windows : <literal>WScilex-cli.exe</literal>.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Sous Linux ou MacOS : <literal>scilab-adv-cli</literal>
                                 (Scilab Advanced Command Line Interpreter).
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -368,13 +365,13 @@ evstr(a(i+2))*2
                         Le fichier Scilab executable réellement lancé lorsque l'option
                         "-nwni" est utilisée est
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 Sous Windows : <literal>Scilex.exe</literal>.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Sous Linux ou MacOS : <literal>scilab-cli</literal>
                                 (Scilab Command Line Interpreter).
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -585,7 +582,7 @@ echo "handle SIGSEGV nostop" > debug.txt
 export SCILAB_GDB_OPT="--command=debug.txt"
 # Lançons Scilab en mode debug
 scilab -debug ]]></screen>
-        <para></para>
+        <para/>
         <screen><![CDATA[
 # Sous GNU/Linux, Mac OS X or Unix:
 $ echo "disp(%pi)" | scilab-cli
@@ -663,33 +660,24 @@ echo $? ]]></screen>
                 <revnumber>6.0.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Options pour l'utilisateur :
                             <itemizedlist>
-                                <listitem>
-                                    Ajoutées : <literal>--help</literal>, <literal>-quit</literal>
-                                </listitem>
-                                <listitem>
-                                    Supprimée : <literal>-mem</literal>
-                                </listitem>
-                            </itemizedlist>
-                        </listitem>
-                        <listitem>
+                                <listitem><para>
+                                    Ajoutées : <literal>--help</literal>, <literal>-quit</literal></para></listitem>
+                                <listitem><para>
+                                    Supprimée : <literal>-mem</literal></para></listitem>
+                            </itemizedlist></para></listitem>
+                        <listitem><para>
                             Options ajoutées pour les développeurs :
                             <itemizedlist>
-                                <listitem>
-                                    <literal>--parse-trace</literal>, <literal>--AST-trace</literal>,
-                                    <literal>--pretty-print</literal>
-                                </listitem>
-                                <listitem>
-                                    <literal>--AST-timed</literal>, <literal>--timed</literal>
-                                </listitem>
-                                <listitem>
-                                    <literal>--no-exec</literal>, <literal>--exec-verbose</literal>,
+                                <listitem><para><literal>--parse-trace</literal>, <literal>--AST-trace</literal>,
+                                    <literal>--pretty-print</literal></para></listitem>
+                                <listitem><para><literal>--AST-timed</literal>, <literal>--timed</literal></para></listitem>
+                                <listitem><para><literal>--no-exec</literal>, <literal>--exec-verbose</literal>,
                                     <literal>--timeout delay</literal>, <literal>--context-dump</literal>.
-                                </listitem>
-                            </itemizedlist>
-                        </listitem>
+                                </para></listitem>
+                            </itemizedlist></para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>
@@ -707,9 +695,9 @@ echo $? ]]></screen>
         </revhistory>
     </refsection>
     <!--add some kewywords -->
-    <refnamediv xml:id="wscilex"></refnamediv>
-    <refnamediv xml:id="wscilex-cli"></refnamediv>
-    <refnamediv xml:id="scilex"></refnamediv>
-    <refnamediv xml:id="scilab-cli"></refnamediv>
-    <refnamediv xml:id="scilab-adv-cli"></refnamediv>
+    <refnamediv xml:id="wscilex"/>
+    <refnamediv xml:id="wscilex-cli"/>
+    <refnamediv xml:id="scilex"/>
+    <refnamediv xml:id="scilab-cli"/>
+    <refnamediv xml:id="scilab-adv-cli"/>
 </refentry>

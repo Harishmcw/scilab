@@ -71,15 +71,15 @@
         </para>
         <para>
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     Consider the case where an excellent algorithm is able to make accurate computations,
                     even for an ill-conditioned problem.
                     In this case, we may require more accuracy (positive offset).
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     Consider the case where there is a trade-off between performance and accuracy, where performance wins.
                     In this case, we may require less accuracy (negative offset).
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>

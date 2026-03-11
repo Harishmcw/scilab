@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="replot">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="replot">
     <refnamediv>
         <refname>replot</refname>
         <refpurpose>reframes with new boundaries the current or a given set of axes
@@ -47,15 +44,13 @@
                         to be reframed.
                         <note>
                             <itemizedlist>
-                                <listitem>
-                                    <literal>%nan</literal> can be used to keep a bound as is.
-                                </listitem>
-                                <listitem>
-                                    <literal>%inf</literal> can be used to set
+                                <listitem><para><literal>%nan</literal> can be used to keep a bound as is.
+                                </para></listitem>
+                                <listitem><para><literal>%inf</literal> can be used to set
                                     a bound to the position of the most marginal
                                     graphical component existing in the axes,
                                     for the considered direction.
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
                         </note>
                         The default area is [%inf %inf %inf %inf]
@@ -139,11 +134,11 @@
       plot2d(x,sin(x))
       replot([-1,-1,10,2])
       ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x=[0:0.1:2*%pi]';
             plot2d(x,sin(x))
             replot([-1,-1,10,2])
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
       close(winsid());
       plot() // plot demo
@@ -151,13 +146,13 @@
       replot([-1,-1,10,2],f.children(1)) // specify axes handle's value
       replot([-3,-2,8,4],f.children(2))
       ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             close(winsid());
             plot()
             f2=gcf();
             replot([-1,-1,10,2],f2.children(1))
             replot([-3,-2,8,4],f2.children(2))
-        </scilab:image>
+        ]]></scilab:image>
         <programlisting role="example"><![CDATA[
 // Leaving some bounds as is with %nan:
 x = linspace(0,360,200).';
@@ -168,7 +163,7 @@ ax.data_bounds              // initial bounds
 replot([%nan,-10,%nan,10])  // only Ymin and Ymax are changed
 ax.data_bounds              // updated bounds
      ]]></programlisting>
-        <para></para>
+        <para/>
         <programlisting role="example"><![CDATA[
 // Resizing Z bounds as well as X and Y ones in 3D view:
 clf
@@ -185,7 +180,7 @@ sleep(3000)
 replot([-5 0 -0.4 0 5 0.5])
 ax.data_bounds
      ]]></programlisting>
-        <para></para>
+        <para/>
         <programlisting role="example"><![CDATA[
 // Resizing several chosen axes together:
 clf
@@ -224,13 +219,12 @@ replot([-1 %nan 1.5 %nan], [ax1 ax2])
                 <revnumber>5.5.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>Extension to 3D
-                        </listitem>
-                        <listitem>axesHandles vectorized
-                        </listitem>
-                        <listitem>
-                            <literal>%nan</literal> can be used to keep a bound as is.
-                        </listitem>
+                        <listitem><para>Extension to 3D
+                        </para></listitem>
+                        <listitem><para>axesHandles vectorized
+                        </para></listitem>
+                        <listitem><para><literal>%nan</literal> can be used to keep a bound as is.
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>
@@ -238,20 +232,20 @@ replot([-1 %nan 1.5 %nan], [ax1 ax2])
                 <revnumber>6.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Handles of frame uicontrols having Axes children are
                             now accepted.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             %inf can now be used to set a bound to the position
                             of most marginal contents.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             replot() as replot([%inf %inf %inf %inf]) is added.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Option tight_limits added.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

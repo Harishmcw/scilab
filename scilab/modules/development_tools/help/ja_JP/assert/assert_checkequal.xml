@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="assert_checkequal" xml:lang="ja">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="assert_checkequal" xml:lang="ja">
     <refnamediv>
         <refname>assert_checkequal</refname>
         <refpurpose>計算値と予測値が等しいことを確認する.</refpurpose>
@@ -190,22 +187,22 @@ assert_checkequal: Assertion failed: expected= lib@SCI\modules\core\macros\  whi
                 <revnumber>6.1.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                      <listitem>
+                      <listitem><para>
                           The comparison of two implicit lists, Scilab functions, Scilab libraries,
                           built-in functions or graphic handles is now always possible and properly
                           done.
-                      </listitem>
-                      <listitem>
+                      </para></listitem>
+                      <listitem><para>
                           In two lists, void and Nan elements are now supported, and matching ones
                           are considered as equal.
-                      </listitem>
-                      <listitem>
+                      </para></listitem>
+                      <listitem><para>
                           Nan are now supported in input sparse matrices and are considered as equal.
-                      </listitem>
-                      <listitem>
+                      </para></listitem>
+                      <listitem><para>
                           When the test fails while inputs are arrays, the message now indicates
                           the index of the first mismatching element.
-                      </listitem>
+                      </para></listitem>
                    </itemizedlist>
                 </revdescription>
             </revision>

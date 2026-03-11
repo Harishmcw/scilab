@@ -11,10 +11,7 @@
  * https://www.cecill.info/licences/Licence_CeCILL_V2.1-en.txt
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-    xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-    xmlns:scilab="http://www.scilab.org" xml:id="slint" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="slint" xml:lang="en">
     <refnamediv>
         <refname>slint</refname>
         <refpurpose>Checks the Scilab code of given macros against a set of criteria</refpurpose>
@@ -37,41 +34,41 @@
         <variablelist>
             <varlistentry>
                 <term>files</term>
-                <listitem>
+                <listitem><para>
                     matrix of strings: the <literal>.sci</literal> files or the directories to analyze.
                     <literal>.sce</literal> or other types of input files are ignored.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>conf</term>
-                <listitem>
+                <listitem><para>
                     a string: the name of the configuration file (by default it's <literal>SCIHOME/slint.xml</literal>).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>resFilename</term>
-                <listitem>
+                <listitem><para>
                     a string: the path + name of the file of XML-formated results.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>print</term>
-                <listitem>
+                <listitem><para>
                     a boolean: if true the result is printed else the result is a struct.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>out</term>
-                <listitem>
+                <listitem><para>
                     a struct (if print is false).
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
     <refsection>
         <title>Description</title>
         <para>
-            slint has been written to check the &quot;quality&quot; of the Scilab's code according to configurable rules.
+            slint has been written to check the "quality" of the Scilab's code according to configurable rules.
        </para>
         <para>
             Scripts that list Scilab instructions out of any function can be analyzed,

@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-    xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-    xmlns:scilab="http://www.scilab.org" xml:id="ieee" xml:lang="pt">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="ieee" xml:lang="pt">
     <refnamediv>
         <refname>ieee</refname>
         <refpurpose>ajusta o modo de exceção de ponto flutuante</refpurpose>
@@ -59,16 +56,16 @@
             </varlistentry>
             <varlistentry>
                 <term>1</term>
-                <listitem>
-                    >exceção de ponto flutuante produz um aviso.
-                </listitem>
+                <listitem><para>
+                    &gt;exceção de ponto flutuante produz um aviso.
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>2</term>
-                <listitem>
+                <listitem><para>
                     exceção de ponto flutuante produz um Inf ou NaN ("infinito" ou
                         "não é número").
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
         </para>
@@ -79,19 +76,16 @@
         <note>
             The default initial mode is 2. This default value may be set in any of the following ways:
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                   Through the Preferences GUI: <code>preferences</code>, in the section
-                  <emphasis role="italic">General => Environment => ieee</emphasis>.
-                </listitem>
-                <listitem>
+                  <emphasis role="italic">General =&gt; Environment =&gt; ieee</emphasis>.
+                </para></listitem>
+                <listitem><para>
                   Equivalently, using <code>xmlSetValues</code> as follows (to set the mode to 1) :
-                  <para>
-                  <literal>xmlSetValues("//general/body/environment", ["fpe";"1"])</literal>
-                  </para>
-                </listitem>
-                <listitem>
+                  </para></listitem>
+                <listitem><para>
                     Or by using <literal>ieee(mod)</literal> in your startup file.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </note>
         <warning>

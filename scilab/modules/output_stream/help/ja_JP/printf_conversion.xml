@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="printf_conversion" xml:lang="ja">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="printf_conversion" xml:lang="ja">
     <refnamediv>
         <refname>printf_conversion</refname>
         <refpurpose>mprintf, msprintf, mfprintf 変換仕様</refpurpose>
@@ -126,24 +123,20 @@
         </para>
         <para>
         <itemizedlist>
-            <listitem>
-                <literal>d</literal>,
+            <listitem><para><literal>d</literal>,
                 <literal>u</literal>, <literal>o</literal>, <literal>x</literal>, または
                 <literal>X</literal>変換に関する最小表示桁数
-            </listitem>
-            <listitem>
-                <literal>e</literal>, <literal>E</literal>, および <literal>f</literal>
+            </para></listitem>
+            <listitem><para><literal>e</literal>, <literal>E</literal>, および <literal>f</literal>
                 における小数点の後に表示する桁数
-            </listitem>
-            <listitem>
-                <literal>g</literal> および<literal>G</literal>変換における
+            </para></listitem>
+            <listitem><para><literal>g</literal> および<literal>G</literal>変換における
                 有効桁の最大値
-            </listitem>
-            <listitem>
-                <literal>s</literal>変換において文字列から出力される
+            </para></listitem>
+            <listitem><para><literal>s</literal>変換において文字列から出力される
                 最大文字数
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 適用される変換の種類を示す文字:
                 <table>
                     <tr>
@@ -252,17 +245,17 @@
                             the format %[\-]<literal>ddd.ddd</literal>.
                             小数点以下の桁数は,精度指定子に等しくなります.
                             <itemizedlist>
-                                <listitem>
+                                <listitem><para>
                                     精度が指定されない場合, 6桁が出力されます.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     精度がゼロの場合, 小数点は表示されず,
                                     システムは<literal>value</literal>に最も近い整数に丸めた数を
                                     出力します.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     小数点が出力される場合,最低でも1桁がその前に出力されます.
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
                         </td>
                     </tr>
@@ -273,18 +266,17 @@
                             form %[\-]<literal>d.ddde</literal>+/\-<literal>dd</literal>.
                             小数点の前に1桁があり,小数点の後の桁数は精度指定子に等しくなります.
                             <itemizedlist>
-                                <listitem>
+                                <listitem><para>
                                     精度が指定されない場合, 6桁が出力されます.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     精度がゼロの場合, 小数点は表示されません.
-                                </listitem>
-                                <listitem>
-                                    <literal>E</literal> 変換文字の場合,
+                                </para></listitem>
+                                <listitem><para><literal>E</literal> 変換文字の場合,
                                     指数の前の e の代わりに E を付けた数値を出力します.
                                     指数には常に2桁以上が含まれます.
                                     値が 0 の場合, 指数は 0 となります.
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
                         </td>
                     </tr>
@@ -305,8 +297,7 @@
                             <literal>E</literal>)形式が使用されます.
                         </td>
                     </tr>
-                </table>
-            </listitem>
+                </table></para></listitem>
         </itemizedlist>
         </para>
         <para>

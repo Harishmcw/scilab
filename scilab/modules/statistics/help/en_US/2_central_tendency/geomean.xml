@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-    xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-    xml:lang="en" xml:id="geomean">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="geomean">
     <refnamediv>
         <refname>geomean</refname>
         <refpurpose>geometric mean</refpurpose>
@@ -67,10 +64,10 @@
                         If <varname>X</varname> is a matrix, we have:
                         <itemizedlist>
                             <listitem>
-                                <literal>GM = geomean(X,1)  =>  GM(1,j) = geomean(X(:,j))</literal>
+                                <literal>GM = geomean(X,1)  =&gt;  GM(1,j) = geomean(X(:,j))</literal>
                             </listitem>
                             <listitem>
-                                <literal>GM = geomean(X,2)  =>  GM(i,1) = geomean(X(i,:))</literal>
+                                <literal>GM = geomean(X,2)  =&gt;  GM(i,1) = geomean(X(i,:))</literal>
                             </listitem>
                         </itemizedlist>
                     </para>
@@ -89,13 +86,11 @@
         <note>
             If <varname>X</varname> is sparse-encoded, then
             <itemizedlist>
-                <listitem>it is reencoded in full format before being processed.</listitem>
-                <listitem>
-                    <varname>gm</varname> is always full-encoded.
-                </listitem>
-                <listitem>
-                    <varname>GM</varname> is sparse-encoded as well.
-                </listitem>
+                <listitem><para>it is reencoded in full format before being processed.</para></listitem>
+                <listitem><para><varname>gm</varname> is always full-encoded.
+                </para></listitem>
+                <listitem><para><varname>GM</varname> is sparse-encoded as well.
+                </para></listitem>
             </itemizedlist>
         </note>
     </refsection>
@@ -150,7 +145,7 @@ geomean(h,3)
    14.142136   13.747727   64.311741   34.85685    35.79106
    12.247449   30.983867   59.329588   16.093477   84.
 ]]></screen>
-        <para></para>
+        <para/>
         <programlisting role="example"><![CDATA[
 // APPLICATION: Average growing rate
 // ---------------------------------

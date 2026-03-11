@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-    xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-    xml:lang="en" xml:id="pixel_drawing_mode">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="pixel_drawing_mode">
     <refnamediv>
         <refname>pixel_drawing_mode</refname>
         <refpurpose>Figure's property setting the RGBwise pixels update mode when drawing</refpurpose>
@@ -32,27 +29,17 @@
         </para>
         <para>
             <itemizedlist>
-                <listitem>
-                    <literal>src</literal> is the incoming color of the pixel.
-                </listitem>
-                <listitem>
-                    <literal>cur</literal> is the current color of the pixel (which is already drawn).
-                </listitem>
+                <listitem><para><literal>src</literal> is the incoming color of the pixel.
+                </para></listitem>
+                <listitem><para><literal>cur</literal> is the current color of the pixel (which is already drawn).
+                </para></listitem>
             </itemizedlist>
             Possible case-sensitive values for <literal>pixel_drawing_mode</literal> are listed herebelow.
             <itemizedlist>
-                <listitem>
-                    <literal>NOT v</literal> means <literal>255 - v</literal>
-                </listitem>
-                <listitem>
-                    <literal>a AND b</literal> means <literal>a &amp; b</literal>
-                </listitem>
-                <listitem>
-                    <literal>a OR b</literal> means <literal>a | b</literal>
-                </listitem>
-                <listitem>
-                    <literal>a XOR b</literal> means <literal>(a OR b) AND NOT (a AND b)</literal>
-                </listitem>
+                <listitem><para><literal>NOT v</literal> means <literal>255 - v</literal></para></listitem>
+                <listitem><para><literal>a AND b</literal> means <literal>a &amp; b</literal></para></listitem>
+                <listitem><para><literal>a OR b</literal> means <literal>a | b</literal></para></listitem>
+                <listitem><para><literal>a XOR b</literal> means <literal>(a OR b) AND NOT (a AND b)</literal></para></listitem>
             </itemizedlist>
         </para>
         <informaltable border="1" cellpadding="3px">
@@ -189,7 +176,7 @@ close(w($-15:$));
         <para>
             <inlinemediaobject>
                 <imageobject>
-                    <imagedata fileref="../../images/pixel_drawing_mode_70.png" />
+                    <imagedata fileref="../../images/pixel_drawing_mode_70.png"/>
                 </imageobject>
             </inlinemediaobject>
         </para>

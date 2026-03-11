@@ -51,11 +51,11 @@
                 <listitem>
                     <para>the orientation of the computation. Valid values are
                         <itemizedlist>
-                            <listitem>1 or "r": result is a row, after a column-wise computation.</listitem>
-                            <listitem>2 or "c": result is a column, after a row-wise computation.</listitem>
-                            <listitem>
+                            <listitem><para>1 or "r": result is a row, after a column-wise computation.</para></listitem>
+                            <listitem><para>2 or "c": result is a column, after a row-wise computation.</para></listitem>
+                            <listitem><para>
                                 "*": full undirectional computation (default); explicitly required when <varname>m</varname> is used.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -66,15 +66,15 @@
                     <para>
                         The known mean of the underlying statistical distribution law (assuming that it is known).
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 "*" mode (default): <varname>m</varname> must be scalar
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 "r" or 1 mode: <varname>m</varname> is a row of length <literal>size(x,2)</literal>. The variance along the column #j is computed using <literal>m(j)</literal> as the mean for the considered column. If <literal>m(j)</literal> is the same for all columns, it can be provided as a scalar <varname>m</varname>.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 "c" or 2 mode: <varname>m</varname> is a column of length <literal>size(x,1)</literal>. The variance along the row #i is computed using <literal>m(i)</literal> as the mean for the considered row. If <literal>m(i)</literal> is the same for all rows, it can be provided as a scalar <varname>m</varname>.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                     <para>
@@ -94,15 +94,15 @@
             </varlistentry>
             <varlistentry>
                 <term>s</term>
-                <listitem>
+                <listitem><para>
                     The variance of unweighted values of <varname>x</varname> elements. It is a scalar or a column vector or a row vector according to <varname>orien</varname>.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>mc</term>
-                <listitem>
+                <listitem><para>
                     Scalar or <varname>orien</varname>-wise mean of <varname>x</varname> elements (unweighted) (<literal>= mean(x,..)</literal>), as computed before and used as reference in the variance.
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

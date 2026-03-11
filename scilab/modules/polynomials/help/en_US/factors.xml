@@ -33,38 +33,33 @@
         <variablelist>
             <varlistentry>
                 <term>pol</term>
-                <listitem>
+                <listitem><para>
                     real polynomial.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>rat</term>
-                <listitem>
+                <listitem><para>
                     real rational (<literal>rat=pol1/pol2</literal>).
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>lnum, lden</term>
-                <listitem>
+                <listitem><para>
                     lists of polynomials (of degrees 1 or 2).
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>gain</term>
-                <listitem>
+                <listitem><para>
                     real number.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>flag</term>
-                <listitem>
+                <listitem><para>
                     character string: <literal>'c'</literal>, or <literal>'d'</literal>.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

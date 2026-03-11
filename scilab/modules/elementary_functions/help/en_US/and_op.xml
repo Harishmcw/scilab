@@ -15,10 +15,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-    xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-    xmlns:scilab="http://www.scilab.org" xml:id="and_op" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="and_op" xml:lang="en">
 
     <refnamediv>
         <refname>&amp;, &amp;&amp;</refname>
@@ -167,19 +164,17 @@
                         <varname>V</varname>, <code>G = U &amp;&amp; V</code> is equivalent to
                         <literal>if ~and(U), G = %F, else G = and(V), end</literal>.
                         <itemizedlist>
-                            <listitem>
-                              <varname>U</varname> and <varname>V</varname> may have distinct sizes
+                            <listitem><para><varname>U</varname> and <varname>V</varname> may have distinct sizes
                               or numbers of dimensions.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 The result is always a single boolean.
-                            </listitem>
-                            <listitem>
-                                <code>and(V)</code>  is evaluated only if <code>and(U)</code> is true.
+                            </para></listitem>
+                            <listitem><para><code>and(V)</code>  is evaluated only if <code>and(U)</code> is true.
                                 This mainly avoids yielding errors when further operations with
                                 <varname>V</varname> are meaningless or prone to error when
                                 <varname>U</varname> is false. See examples.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>
@@ -195,17 +190,17 @@
                     </para>
                     <para>Otherwise, <literal>&amp;</literal> has two different actions:
                         <orderedlist>
-                            <listitem>
+                            <listitem><para>
                                 When both operands are encoded integers,
                                 <literal>intA &amp; intB</literal> is processed element-wise and
                                 yields an array of integers resulting from the bitwise
                                 <literal>AND</literal> between corresponding components.
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Otherwise, when operands are arrays of numbers or/and booleans,
                                 they are still processed element-wise. Provided that null numbers
                                 are equivalent to false booleans, the result is an array of booleans.
-                            </listitem>
+                            </para></listitem>
                         </orderedlist>
                     </para>
                 </listitem>
@@ -217,16 +212,14 @@
             <literal>and()</literal>
             </emphasis> :
             <itemizedlist>
-                <listitem>
-                    <literal>and(A)</literal> is equivalent to <literal>A &amp;&amp; %T</literal>,
+                <listitem><para><literal>and(A)</literal> is equivalent to <literal>A &amp;&amp; %T</literal>,
                     whereas  <literal>and(A, side)</literal> has no equivalence with
                     <literal>&amp;&amp;</literal>.
-                </listitem>
-                <listitem>
-                    <literal>intA &amp; intB</literal> accepts negative integers, while
+                </para></listitem>
+                <listitem><para><literal>intA &amp; intB</literal> accepts negative integers, while
                     <code>bitand(intA, intB)</code> does not. <code>bitand(A,B)</code> works bitwise
                     with decimal-encoded integers.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <note>
@@ -235,13 +228,12 @@
         </note>
         <warning>
             <itemizedlist>
-                <listitem>
-                    <constant>%nan</constant> is <literal>true</literal>.
-                </listitem>
-                <listitem>
+                <listitem><para><constant>%nan</constant> is <literal>true</literal>.
+                </para></listitem>
+                <listitem><para>
                     A constant polynomial or rational is not considered as a number and is not an
                     acceptable operand for <literal>&amp;</literal> or <literal>&amp;&amp;</literal>.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </warning>
     </refsection>

@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="ru" xml:id="matrix">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="matrix">
     <refnamediv>
         <refname>matrix</refname>
         <refpurpose>изменение вектора или матрицы в матрицу иных размеров</refpurpose>
@@ -81,14 +78,11 @@
         </para>
         <note>
             <itemizedlist>
-                <listitem>
-                    <literal>y = v(:)</literal> эквивалентно <literal>matrix(v,-1, 1)</literal>
-                </listitem>
-                <listitem>
-                    <literal>matrix()</literal> может быть перегружена для любого типа <literal>mlist()</literal>
-                    с функцией, названной <literal>%&lt;type>_matrix(v,s,..)</literal>, с, по крайней мере,
+                <listitem><para><literal>y = v(:)</literal> эквивалентно <literal>matrix(v,-1, 1)</literal></para></listitem>
+                <listitem><para><literal>matrix()</literal> может быть перегружена для любого типа <literal>mlist()</literal>
+                    с функцией, названной <literal>%&lt;type&gt;_matrix(v,s,..)</literal>, с, по крайней мере,
                     двумя входными аргументами.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </note>
     </refsection>

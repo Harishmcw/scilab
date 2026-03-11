@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="fr" xml:id="matrix">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="matrix">
     <refnamediv>
         <refname>matrix</refname>
         <refpurpose>redimensionne un tableau, à nombre et ordre inchangés des éléments</refpurpose>
@@ -100,14 +97,11 @@
         </para>
         <note>
             <itemizedlist>
-                <listitem>
-                    <literal>y = v(:)</literal> est équivalent à <literal>matrix(v,-1, 1)</literal>
-                </listitem>
-                <listitem>
-                    <literal>L'usage de matrix()</literal> peut être étendu à tout type de mlist(),
-                    en définissant une function <literal>%&lt;type>_matrix(v,s,..)</literal>
+                <listitem><para><literal>y = v(:)</literal> est équivalent à <literal>matrix(v,-1, 1)</literal></para></listitem>
+                <listitem><para><literal>L'usage de matrix()</literal> peut être étendu à tout type de mlist(),
+                    en définissant une function <literal>%&lt;type&gt;_matrix(v,s,..)</literal>
                     prenant au moins 2 paramètres d'entrée.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </note>
     </refsection>

@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="bar" xml:lang="pt">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="bar" xml:lang="pt">
     <refnamediv>
         <refname>bar</refname>
         <refpurpose>Histograma de barras</refpurpose>
@@ -47,12 +44,12 @@
                         scalar, vector of size N, or matrix N*M of real numbers or encoded integers,
                       with
                       <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                           N : number of groups (each group of bars gathered on/around an x position)
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                           M : number of categories in each group
-                        </listitem>
+                        </para></listitem>
                       </itemizedlist>
                     </para>
                 </listitem>
@@ -201,16 +198,16 @@ bar(x,y,0.2,'green');
                 <revnumber>6.0.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                      <listitem>
+                      <listitem><para>
                         A vector of M colors can now be provided, one for each category.
-                      </listitem>
-                      <listitem>
+                      </para></listitem>
+                      <listitem><para>
                         Available colors are no longer restricted to the 10 major colors. All the
                         predefined colors names can now be used.
-                      </listitem>
-                      <listitem>
+                      </para></listitem>
+                      <listitem><para>
                         Colors can now be specified also by their "#RRGGBB" hexadecimal codes.
-                      </listitem>
+                      </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

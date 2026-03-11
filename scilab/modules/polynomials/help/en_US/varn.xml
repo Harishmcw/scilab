@@ -13,10 +13,7 @@
 * along with this program.
 *
 -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-        xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-        xml:lang="en" xml:id="varn">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="varn">
     <refnamediv>
         <refname>varn</refname>
         <refpurpose>symbolic variable of a polynomial or a rational</refpurpose>
@@ -167,13 +164,13 @@ fx == f
                 <revnumber>6.0.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             The name of the symbolic variable is no longer limited to 4 characters.
                             It can now include extended UTF-8 characters.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             varn([]) now returns [] instead of routing to %s_varn().
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

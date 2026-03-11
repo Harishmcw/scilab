@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <!--
  * Add some comments about XML file
 -->
-
 <refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ja_JP" xml:id="conv2">
 
     <refnamediv>
@@ -112,31 +110,25 @@
 
                     <itemizedlist>
 
-                        <listitem>
-
-                            <literal>"full"</literal>, <literal>conv2</literal>
+                        <listitem><para><literal>"full"</literal>, <literal>conv2</literal>
 
                             は完全な2次元畳み込みを計算します. これがデフォルト値です.
 
-                        </listitem>
+                        </para></listitem>
 
-                        <listitem>
-
-                            <literal>"same"</literal>, <literal>conv2</literal>
+                        <listitem><para><literal>"same"</literal>, <literal>conv2</literal>
 
                             は<literal>A</literal>と同じ大きさの畳み込みの
 
                             中央部を計算します.
 
-                        </listitem>
+                        </para></listitem>
 
-                        <listitem>
-
-                            <literal>"valid"</literal>, <literal>conv2</literal>
+                        <listitem><para><literal>"valid"</literal>, <literal>conv2</literal>
 
                             は<literal>A</literal>のゼロパディングなしの畳み込み部分を計算します.
 
-                        </listitem>
+                        </para></listitem>
 
                     </itemizedlist>
 
@@ -190,9 +182,7 @@
 
         <itemizedlist>
 
-            <listitem>
-
-                <literal>shape=="full"</literal>
+            <listitem><para><literal>shape=="full"</literal>
 
                 を指定した場合、結果<literal>C</literal>の次元は
 
@@ -202,11 +192,9 @@
 
                 <literal>floor((size(B)+1)/2)</literal>となります.
 
-            </listitem>
+            </para></listitem>
 
-            <listitem>
-
-                <literal>shape=="same"</literal> を指定した場合、
+            <listitem><para><literal>shape=="same"</literal> を指定した場合、
 
                 結果<literal>C</literal>の次元は <literal>size(A)</literal>となります.
 
@@ -214,11 +202,9 @@
 
                 <literal>floor((size(B)+1)/2)</literal>となります.
 
-            </listitem>
+            </para></listitem>
 
-            <listitem>
-
-                <literal>shape=="valid"</literal>を指定した場合、
+            <listitem><para><literal>shape=="valid"</literal>を指定した場合、
 
                 結果<literal>C</literal>の次元は,
 
@@ -232,7 +218,7 @@
 
                 <literal>[1 1]</literal>となります.
 
-            </listitem>
+            </para></listitem>
 
         </itemizedlist>
 
@@ -314,4 +300,3 @@
     </refsection>
 
 </refentry>
-

@@ -27,12 +27,10 @@
             The global variable <literal>%helps</literal> is an N x 2 matrix of strings.
             Each row refers to the help chapter of a loaded external module:
             <itemizedlist>
-               <listitem>
-                   <literal>%helps(k,1)</literal> is the absolute pathname to its help directory.
-               </listitem>
-               <listitem>
-                   <literal>%helps(k,2)</literal> is the title of its help chapter.
-               </listitem>
+               <listitem><para><literal>%helps(k,1)</literal> is the absolute pathname to its help directory.
+               </para></listitem>
+               <listitem><para><literal>%helps(k,2)</literal> is the title of its help chapter.
+               </para></listitem>
             </itemizedlist>
         </para>
         <warning>

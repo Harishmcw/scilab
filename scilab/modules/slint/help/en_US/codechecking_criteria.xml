@@ -11,10 +11,7 @@
  * https://www.cecill.info/licences/Licence_CeCILL_V2.1-en.txt
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-        xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-        xmlns:scilab="http://www.scilab.org" xml:id="codechecking_criteria" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="codechecking_criteria" xml:lang="en">
     <refnamediv>
         <refname>Scilab code-checking criteria</refname>
         <refpurpose>This page lists information about Scilab code linting.</refpurpose>
@@ -227,14 +224,14 @@
                             <td>NOT EQUAL consistency</td>
                         </tr>
                         <tr valign="top">
-                            <td></td>
-                            <td></td>
+                            <td/>
+                            <td/>
                         </tr>
                     </table>
                 </td>
                 </tr>
             </table>
-            <para></para>
+            <para/>
         </refsect2>
         <!-- ==============================================================-->
         <refsect2 id="slint_function">
@@ -246,8 +243,8 @@
                         <para>
                             Checks the name of functions:
                             <itemizedlist>
-                                <listitem>option: names  may be tested against a given regexp pattern</listitem>
-                                <listitem>option: some minimal and maximal lengths of names may be defined.</listitem>
+                                <listitem><para>option: names  may be tested against a given regexp pattern</para></listitem>
+                                <listitem><para>option: some minimal and maximal lengths of names may be defined.</para></listitem>
                             </itemizedlist>
                         </para>
                     </listitem>
@@ -365,7 +362,7 @@
                     </listitem>
                 </varlistentry>
             </variablelist>
-            <para></para>
+            <para/>
         </refsect2>
         <!-- ============================================================== -->
         <refsect2 id="slint_opsymbkey">
@@ -477,7 +474,7 @@
                     </listitem>
                 </varlistentry>
             </variablelist>
-            <para></para>
+            <para/>
         </refsect2>
         <!-- ============================================================== -->
         <refsect2 id="slint_codestyle">
@@ -512,7 +509,7 @@
                     <term>Binary operators between spaces (00028)</term>
                     <listitem>
                         <para>
-                            Checks that each binary operator (<literal>+  -  *  /  >  >= &lt;
+                            Checks that each binary operator (<literal>+  -  *  /  &gt;  &gt;= &lt;
                             &lt;=  =  == ..</literal> is surrounded by spaces.
                         </para>
                     </listitem>
@@ -554,7 +551,7 @@
                     </listitem>
                 </varlistentry>
             </variablelist>
-            <para></para>
+            <para/>
         </refsect2>
         <!-- ==============================================================-->
         <refsect2 id="slint_loops_blocks">
@@ -591,22 +588,22 @@
                         <para>
                             Checks <code>select</code> against various tests:
                             <itemizedlist>
-                                <listitem>
+                                <listitem><para>
                                     A default <literal>else</literal> case is expected.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     When there is only one <literal>case</literal>,
                                     <literal>select</literal> shall be replaced with a simpler
                                     <literal>if</literal> statement.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     Empty <literal>case</literal> or <literal>else</literal> blocks
                                     are detected.
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     The homogeneity of tested values is checked: all case values must
                                     have the same type.
-                                </listitem>
+                                </para></listitem>
                             </itemizedlist>
                         </para>
                     </listitem>
@@ -631,7 +628,7 @@
                     </listitem>
                 </varlistentry>
             </variablelist>
-            <para></para>
+            <para/>
         </refsect2>
         <!-- ==============================================================-->
         <refsect2 id="slint_miscellaneous">
@@ -671,9 +668,9 @@
                         <para>
                             Checks the <function>struct()</function> definition:
                             <itemizedlist>
-                                <listitem>The numbers of fields names and values must match.</listitem>
-                                <listitem>option: field names may be tested against a given regexp pattern</listitem>
-                                <listitem>option: some minimal and maximal lengths of fields names may be defined.</listitem>
+                                <listitem><para>The numbers of fields names and values must match.</para></listitem>
+                                <listitem><para>option: field names may be tested against a given regexp pattern</para></listitem>
+                                <listitem><para>option: some minimal and maximal lengths of fields names may be defined.</para></listitem>
                             </itemizedlist>; .
                         </para>
                     </listitem>

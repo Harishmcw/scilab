@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="error_table" xml:lang="ru">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="error_table" xml:lang="ru">
     <refnamediv>
         <refname>Таблица ошибок</refname>
         <refpurpose>список сообщений главных стандартных ошибок</refpurpose>
@@ -25,7 +22,7 @@
         <title>Содержание</title>
         <para>
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     Сообщения
                     <itemizedlist>
                         <listitem>
@@ -58,8 +55,7 @@
                         <listitem>
                             <link linkend="error_table_miscellaneous">Разное</link>
                         </listitem>
-                    </itemizedlist>
-                </listitem>
+                    </itemizedlist></para></listitem>
                 <listitem>
                     <link linkend="error_table_examples">Примеры</link>
                 </listitem>
@@ -177,13 +173,13 @@
             <para>
                 <emphasis role="bold">Размерности / размеры / форма контейнера:</emphasis>
                 <itemizedlist>
-                    <listitem>
+                    <listitem><para>
                         "Массив" применяется к селл-массивам и структурам
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         "Скаляр", "Строка", "Столбец" применяются к матрицам и некоторым другим
                         массивам (селл-массивам и структурам)
-                    </listitem>
+                    </para></listitem>
                 </itemizedlist>
             </para>
             <screen><![CDATA[

@@ -13,9 +13,7 @@
  * along with this program.
  *
 -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="asciimat">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="asciimat">
     <refnamediv>
         <refname>asciimat</refname>
         <refpurpose>
@@ -34,23 +32,20 @@
         <variablelist>
             <varlistentry>
                 <term>text</term>
-                <listitem>
+                <listitem><para>
                     отдельный текст, или вектор, матрица или гиперматрица текстов.
                     Элементы текста могут иметь разную длину и могут включать в
                     себя расширенные символы UTF-8.
-                    <para/>
                     <literal>asciimat(…)</literal> всегда конкатенирует столбцы текста
                     <varname>text</varname> вдоль строк, как входной или выходной аргумент.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>unicodes</term>
-                <listitem>
+                <listitem><para>
                     отдельный целочисленный ASCII-код, вектор, матрица или гиперматрица
                     1-байтных чисел ASCII или юникода.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -355,18 +350,18 @@ asciimat(r)
                 <revnumber>6.1.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Принимаются текстовые компоненты различной длины или/и
                             включая символы UTF-8. Реализовано дополнение кодами
                             ascii(" ")==32.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             asciimat(unicodes) отсекает все завершающие пробелы.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Для любых гиперматрицы unicodes, r = asciimat(unicodes)
                             больше не сжимает size(r,2).
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

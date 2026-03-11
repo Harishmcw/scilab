@@ -146,13 +146,12 @@ e,k
                 <revnumber>6.0.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                      <listitem>
+                      <listitem><para>
                         The <literal>[,else instructions]</literal> syntax is no longer supported.
-                      </listitem>
-                      <listitem>
-                        <literal>while</literal> is now protected:
+                      </para></listitem>
+                      <listitem><para><literal>while</literal> is now protected:
                         Assignments like <literal>while=1</literal> are no longer possible.
-                      </listitem>
+                      </para></listitem>
                   </itemizedlist>
                 </revremark>
             </revision>

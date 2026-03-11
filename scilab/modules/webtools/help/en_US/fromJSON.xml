@@ -11,8 +11,7 @@
  * along with this program.
  *
  -->
-
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"  xml:lang="en" xml:id="fromJSON">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="fromJSON">
     <refnamediv>
         <refname>fromJSON</refname>
         <refpurpose>
@@ -31,24 +30,21 @@
         <variablelist>
             <varlistentry>
                 <term>jsonData</term>
-                <listitem>
+                <listitem><para>
                     A string containing JSON data.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>jsonFilename</term>
-                <listitem>
+                <listitem><para>
                     A JSON file path.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>result</term>
-                <listitem>
+                <listitem><para>
                     If the string is a correct JSON, the result contains the Scilab variable.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

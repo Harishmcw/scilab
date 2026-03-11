@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="edit_curv">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="edit_curv">
     <refnamediv>
         <refname>edit_curv</refname>
         <refpurpose>interactive modal (blocking) graphic curve editor</refpurpose>
@@ -43,34 +40,34 @@
         <variablelist>
             <varlistentry>
                 <term>x</term>
-                <listitem>
+                <listitem><para>
                     vector of initial or final x coordinates of the curve.
                     Default value: <literal>1:length(y)</literal>.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
-                <listitem>
+                <listitem><para>
                     vector of initial or final y coordinates of the curve. Default value:
                     <literal>[]</literal>.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>hCurve</term>
-                <listitem>
+                <listitem><para>
                     Graphic handle of Polyline type: the existing curve to be edited.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Axes</term>
-                <listitem>
+                <listitem><para>
                     Graphic handle of the axes in which the given curve must be displayed and
                     edited. The axes may be in a figure or in a uicontrol frame.
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>job</term>
-                <listitem>
+                <listitem><para>
                     a character string made of one to four characters in any order among
                     <literal>'a','d','x','y'</literal>, setting authorizations:
                     <table>
@@ -88,23 +85,20 @@
                         </tr>
                     </table>
                     Default value: <literal>"adxy"</literal>.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>titles</term>
-                <listitem>
+                <listitem><para>
                     a vector of three character strings:
                     <literal>[axes_title, x_axis_legend, y_axis_legend]</literal>.
                     By default, the current or default legends and title are unchanged.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>gc</term>
-                <listitem>
-                    a list of graphic parameters: <literal>gc=list(dataBounds, xyTicks, lineStyles)</literal>
-                    <table>
+                <listitem><para>
+                    a list of graphic parameters: <literal>gc=list(dataBounds, xyTicks, lineStyles)</literal><table>
                         <tr><td>dataBounds:</td>
                             <td><literal>[xmin, ymin, xmax, ymax]</literal> values to assign to
                             <literal>gca().data_bounds</literal> as new axes bounds.
@@ -125,19 +119,16 @@
                                 (solid black 2-thick line with "+" marks).
                             </td>
                         </tr>
-                    </table>
-                    <literal>list(,, lineStyles)</literal> will use default values for
+                    </table><literal>list(,, lineStyles)</literal> will use default values for
                     <literal>dataBounds</literal> and <literal>xyTicks</literal>.
-                    <para/>
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>ok</term>
-                <listitem>
+                <listitem><para>
                     Boolean: %t when <literal>edit_curv()</literal> is quit through the 'ok' menu.
                     %F otherwise ('Abort' menu, Figure closed through its X cross..).
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -187,9 +178,9 @@
                             follow the mouse ; click to set and stop moving the point at its final
                             position.
                         </td></tr>
-                    <tr><td></td></tr>
+                    <tr><td/></tr>
                     <tr><td><emphasis role="bold">Delete a point</emphasis>: Click on it. Then press
-                            the &lt;suppr> key.</td></tr>
+                            the &lt;suppr&gt; key.</td></tr>
                     <tr><td><emphasis role="bold">Cancel the previous action (Undo)</emphasis>:
                             Press <literal>CTRL Z</literal> keys (or use the Control → Undo menu)</td></tr>
                     <tr><td><emphasis role="bold">Cancel the previous cancelation (Redo)</emphasis>:
@@ -278,25 +269,20 @@
                 An existing curve may be edited in a non-blocking mode, but without constrain on
                 x or y:
                 <itemizedlist>
-                    <listitem>
+                    <listitem><para>
                         Activate the asynchronous editor for the targeted figure, either by running
                         <literal>useeditor(gcf().figure_id)</literal>, or by clicking on the edit
                         button
-                        <inlinemediaobject>
-                            <imageobject>
-                                <imagedata fileref="../../../../gui/images/icons/16x16/actions/data_modify.png"/>
-                            </imageobject>
-                        </inlinemediaobject>
+                        
                         in the graphics toolbar.
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         Click or double-click on the curve to edit. Double-click shows its points.
                         Then change its position or shape.
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         Finally, disable the editor:
-                        <literal>useeditor(gcf().figure_id)</literal>
-                    </listitem>
+                        <literal>useeditor(gcf().figure_id)</literal></para></listitem>
                 </itemizedlist>
                 Please see the <link linkend="ieditor">ieditor</link> page for more information.
             </para>
@@ -364,16 +350,13 @@ ylabel("Y axis")
                 <revnumber>2023.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>hCurve</literal> and <literal>Axes</literal> optional inputs added.
-                        </listitem>
-                        <listitem>
-                            <literal>"d"</literal> job: deletion of points now allowed.
-                        </listitem>
-                        <listitem>
-                            <literal>Undo</literal> action actually implemented. CTRL-Z implemented.
+                        <listitem><para><literal>hCurve</literal> and <literal>Axes</literal> optional inputs added.
+                        </para></listitem>
+                        <listitem><para><literal>"d"</literal> job: deletion of points now allowed.
+                        </para></listitem>
+                        <listitem><para><literal>Undo</literal> action actually implemented. CTRL-Z implemented.
                             <literal>Redo</literal> and CTRL-Y action added.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

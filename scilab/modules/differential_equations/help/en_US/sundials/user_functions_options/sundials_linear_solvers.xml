@@ -8,7 +8,7 @@
 * along with this program.
 *
 -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="sundials_linear_solvers" xml:lang="en" xmlns:m="http://www.w3.org/1998/Math/MathML">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xmlns:m="http://www.w3.org/1998/Math/MathML" xml:id="sundials_linear_solvers" xml:lang="en">
     <refnamediv>
         <refname>SUNDIALS Linear Solvers</refname>
         <refpurpose>SUNDIALS direct and iterative, preconditionned linear solvers</refpurpose>
@@ -36,18 +36,18 @@
         </para>
 
         <para>
-            <informaltable border='1'>
+            <informaltable border="1">
                 <tbody>
                     <tr>
                         <td>linearSolver</td>
                         <td>    
                             <para>The linear solver given as a string:
                                 <itemizedlist>
-                                    <listitem>"CG" : Conjugate Gradient (system matrix must be symmetric)</listitem>
-                                    <listitem>"BCGS" : Stabilized Bi-Conjugate Gradient</listitem>
-                                    <listitem>"FGMR" : Flexible Generalized Minimum Residual</listitem>
-                                    <listitem>"GMR" : Generalized Minimum Residual</listitem>
-                                    <listitem>"TFQMR" : Transpose-Free Qusi-Minimum Residual</listitem>
+                                    <listitem><para>"CG" : Conjugate Gradient (system matrix must be symmetric)</para></listitem>
+                                    <listitem><para>"BCGS" : Stabilized Bi-Conjugate Gradient</para></listitem>
+                                    <listitem><para>"FGMR" : Flexible Generalized Minimum Residual</para></listitem>
+                                    <listitem><para>"GMR" : Generalized Minimum Residual</para></listitem>
+                                    <listitem><para>"TFQMR" : Transpose-Free Qusi-Minimum Residual</para></listitem>
                                 </itemizedlist>
                             </para>
                         </td>
@@ -178,8 +178,8 @@
                 [t,C,info] = cvode(list("cvDiurnal_kry_bp_rhs",user_data), tspan, C0, t0=0, rtol=RTOL, atol=ATOL,...
                     method="BDF", linearSolver="GMR", precBand=[2 2], callback=cbFn);
 
-                ]]>
-            </programlisting>
+                
+            ]]></programlisting>
         </para>
     </refsection>
 

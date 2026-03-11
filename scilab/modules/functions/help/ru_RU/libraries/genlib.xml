@@ -13,9 +13,7 @@
  * along with this program.
  *
 -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="genlib">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="genlib">
     <refnamediv>
         <refname>genlib</refname>
         <refpurpose>
@@ -37,15 +35,14 @@
         <variablelist>
             <varlistentry>
                 <term>lib_name</term>
-                <listitem>
+                <listitem><para>
                     Scilab-строка: идентифицирующее имя присваиваемое библиотеку,
                     которую нужно построить.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>dir_name</term>
-                <listitem>
+                <listitem><para>
                     Scilab-строка: путь к директории, содержащей файлы
                     <literal>.sci</literal>-функций, и где генерируется файл
                     <literal>lib</literal> и определяющая, где будет храниться
@@ -53,26 +50,22 @@
                     <warning>
                         Директория <varname>dir_name</varname> directory и её <literal>lib</literal>-
                         и <literal>.bin</literal>-файлы должны иметь право на запись.
-                    </warning>
-                    <para/>
-                </listitem>
+                    </warning></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>Force</term>
-                <listitem>
+                <listitem><para>
                     логическое значение (значение по умолчанию <literal>%f</literal>). Установите
                     его в <literal>%t</literal>, чтобы принудить к рекомпиляции sci-файлов.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>verb</term>
-                <listitem>
+                <listitem><para>
                     логическое значение (значение по умолчанию <literal>%f</literal>).
                     Установите его в <literal>%t</literal>, чтобы отобразить больше
                     информации во время сборки.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -92,103 +85,23 @@
         <para>
             Далее, для каждого <literal>.sci</literal>-файла:
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     Если
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             нет связанного <literal>.bin</literal>-файла в <varname>dir_name</varname>
                             с тем же базовым именем (что и для исходной сборки библиотеки), либо
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             содержимое <literal>.sci</literal>-файла было изменено
                             со времени предыдущей сборки,
-                        </listitem>
-                    </itemizedlist>
-                    <para/>
-                    <para>
-                        <literal>.sci</literal>-файл скомпилирован (<emphasis>почти</emphasis>
-                        как если бы это было с <literal>exec(..)</literal>):
-                        <itemizedlist>
-                            <listitem>
-                                <para>
-                                    если он содержит по крайней мере один блок
-                                    <literal>function .. endfunction</literal>, то
-                                    двоичный <literal>.bin</literal>-файл с тем же базовым именем
-                                    генерируется и хранится в <varname>dir_name</varname>.
-                                    Он содержит бинарный код ВСЕХ функций, определённых в
-                                    <literal>.sci</literal>-файле исходного кода.
-                                    <itemizedlist>
-                                        <listitem>
-                                            Если имя одной из функций, определённой в файле,
-                                            является базовым именем <literal>.sci</literal>-файла,
-                                            то эта функция записывается в <literal>lib</literal>-файл.
-                                            <para/>
-                                        </listitem>
-                                        <listitem>
-                                            В противном случае, ни одна функция из <literal>.sci</literal>-файла не записывается: всё
-                                            её содержимое рассматривается как мёртвый код.
-                                        </listitem>
-                                    </itemizedlist>
-                                </para>
-                                <para>
-                                    <warning>
-                                        Если файл <literal>test.sci</literal> определяет функцию
-                                        <literal>test()</literal> И другие функции, такие как
-                                        sub(), то функции sub() тогда рассматриваются как приватные для test(). Например,
-                                        <table>
-                                            <tr>
-                                                <td>
-                                                    <screen>
-function r = sub(a)
-    r = 2*a
-endfunction
-
-function test()
-    disp("A test")
-endfunction
-
-function r = other(b)
-    r = 2^b
-endfunction
-</screen>
-                                                </td>
-                                                <td>
-                                                    эквивалентно
-                                                </td>
-                                                <td>
-                                                    <screen>
-function test()
-    function r = sub(a)
-        r = 2*a
-    endfunction
-    function r = other(b)
-        r = 2^b
-    endfunction
-
-    disp("A test")
-endfunction
-</screen>
-                                                </td>
-                                            </tr>
-                                        </table>
-                                        Следовательно, sub() и other() не существуют вне test() и
-                                        не будут записаны в библиотеку.
-                                    </warning>
-                                </para>
-                            </listitem>
-                            <listitem>
-                                В противном случае, <literal>.bin</literal>-файл не будет
-                                генерироваться: всё содержимое <literal>.sci</literal>-файла
-                                рассматривается как мёртвый код.
-                            </listitem>
-                        </itemizedlist>
-                    </para>
-                </listitem>
-                <listitem>
+                        </para></listitem>
+                    </itemizedlist></para></listitem>
+                <listitem><para>
                     В противном случае: если содержимое файла не изменилось и уже имеет
                     содержимое функции в <literal>lib</literal>-файле, то это содержимое
                     сохраняется.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>
@@ -231,38 +144,38 @@ endfunction
                 <revnumber>6.0.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Больше не требуется файл <literal>names</literal>.
                             Опция <literal>Names</literal> удалена.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Если .sci-файл содержит функции, названные не в соответствии с именем
                             файла, то они теперь не являются публичными: их можно увидеть и
                             вызвать только из главной функции.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Если библиотека с именем <varname>lib_name</varname> уже загружена,
                             то директорией по умолчанию <varname>dir_name</varname> теперь
                             является не её директория (режим обновления), а текущая рабочая
                             директория.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Сгенерированный <literal>lib</literal>-файл теперь является
                             XML-файлом, который может прочитать человек, а не двоичный файл.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             genlib() теперь не может записать какую-либо переменную в
                             качестве полноправного члена библиотеки.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             По умолчанию любой .sci-файл теперь перекомпилируется,
                             если его содержимое было изменено, а не, если дата его изменения
                             новее, чем дата .bin-файла.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Генерируемые <literal>.bin</literal>-файлы более не могут
                             быть загружены независимо с помощью load().
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-    xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-    xml:lang="fr" xml:id="geomean">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="fr" xml:id="geomean">
     <refnamediv>
         <refname>geomean</refname>
         <refpurpose>moyenne géométrique</refpurpose>
@@ -66,10 +63,10 @@
                         Si <varname>X</varname> est une matrice, on a :
                         <itemizedlist>
                             <listitem>
-                                <literal>GM = geomean(X,1)  =>  GM(1,j) = geomean(X(:,j))</literal>
+                                <literal>GM = geomean(X,1)  =&gt;  GM(1,j) = geomean(X(:,j))</literal>
                             </listitem>
                             <listitem>
-                                <literal>GM = geomean(X,2)  =>  GM(i,1) = geomean(X(i,:))</literal>
+                                <literal>GM = geomean(X,2)  =&gt;  GM(i,1) = geomean(X(i,:))</literal>
                             </listitem>
                         </itemizedlist>
                     </para>
@@ -88,13 +85,11 @@
         <note>
             Si <varname>X</varname> est une matrice creuse (sparse), alors
             <itemizedlist>
-                <listitem>elle est convertie en matrice pleine avant d'être traitée.</listitem>
-                <listitem>
-                    <varname>gm</varname> est toujours pleine.
-                </listitem>
-                <listitem>
-                    <varname>GM</varname> est creuse.
-                </listitem>
+                <listitem><para>elle est convertie en matrice pleine avant d'être traitée.</para></listitem>
+                <listitem><para><varname>gm</varname> est toujours pleine.
+                </para></listitem>
+                <listitem><para><varname>GM</varname> est creuse.
+                </para></listitem>
             </itemizedlist>
         </note>
     </refsection>
@@ -149,7 +144,7 @@ geomean(h,3)
    23.2379     36.91883    72.         31.638584   12.328828
    64.311741   34.85685    35.79106    21.447611   9.
 ]]></screen>
-        <para></para>
+        <para/>
         <programlisting role="example"><![CDATA[
 // APPLICATION : Taux de croissance moyen
 // --------------------------------------

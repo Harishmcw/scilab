@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="ja" xml:id="unix_w">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ja" xml:id="unix_w">
     <refnamediv>
         <refname>unix_w</refname>
         <refpurpose>いくつかのWindows、LinuxまたはMacOS命令を実行し、結果をScilabコンソールに表示する</refpurpose>
@@ -55,15 +52,13 @@
         <para>
             <varname>commands</varname>の命令がエラーを生成した場合、,
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     OSからのエラーメッセージがScilabコンソールに表示されます
-                </listitem>
-                <listitem>
-                    <literal>unix_w</literal>が停止し、独自のエラーメッセージが表示されます。
-                </listitem>
-                <listitem>
-                    <varname>commands</varname>の残りの命令は無視されます。
-                </listitem>
+                </para></listitem>
+                <listitem><para><literal>unix_w</literal>が停止し、独自のエラーメッセージが表示されます。
+                </para></listitem>
+                <listitem><para><varname>commands</varname>の残りの命令は無視されます。
+                </para></listitem>
             </itemizedlist>
             <warning>
               誤った命令の前に処理された有効な命令の効果は、実際に残っている（例えば、ファイルを削除する）。

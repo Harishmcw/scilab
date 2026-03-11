@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="mean">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="mean">
     <refnamediv>
         <refname>mean</refname>
         <refpurpose>mean of all values, or means along a given dimension
@@ -34,11 +31,10 @@
         <variablelist>
             <varlistentry>
                 <term>x</term>
-                <listitem>
+                <listitem><para>
                     Vector, matrix, or hypermatrix of real or complex numbers.
                     Sparse matrices accepted.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>orientation</term>
@@ -48,26 +44,26 @@
                     It can be either
                     </para>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             a character <literal>"*"</literal> (default), <literal>"r"</literal>,
                           <literal>"c"</literal> or <literal>"m"</literal>. "m" is equivalent
-                          to <literal>find(size(x)>1,1)</literal>.
-                        </listitem>
-                        <listitem>
+                          to <literal>find(size(x)&gt;1,1)</literal>.
+                        </para></listitem>
+                        <listitem><para>
                             a positive integer. 1 is equivalent to "r" and 2 is equivalent to "c".
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
                 </listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
-                <listitem>
+                <listitem><para>
                     dense scalar if <varname>orientation</varname> is not used or if
                     <varname>x</varname> is a scalar. Otherwise, array such that
                     <literal>size(y,orientation)</literal> is 1 (sparse-encoded if
                     <varname>x</varname> is so).
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

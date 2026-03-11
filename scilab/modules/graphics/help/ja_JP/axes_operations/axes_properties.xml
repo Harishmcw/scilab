@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="ja" xml:id="axes_properties">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ja" xml:id="axes_properties">
     <refnamediv>
         <refname>axes_properties</refname>
         <refpurpose>axesエンティティプロパティの説明</refpurpose>
@@ -275,7 +272,7 @@
                                     <variablelist>
                                         <varlistentry>
                                             <term>Locations</term>
-                                            <listitem>
+                                            <listitem><para>
                                                 は実数ベクトルで,指定したxまたはyまたはz軸のデータスケールに基づく
                                                 目盛の位置を有します.
                                                 目盛の数を変更する必要がない場合,
@@ -287,61 +284,49 @@
                                                 更新された全目盛の位置のベクトルです.
                                                 i番目の位置のみを変更する場合,
                                                 <literal>Haxes.x_ticks.locations(i) = newLoc</literal>としてください.
-                                            </listitem>
+                                            </para></listitem>
                                         </varlistentry>
                                         <varlistentry>
                                             <term>Labels</term>
-                                            <listitem>
+                                            <listitem><para>
                                                 はテキストベクトルで,各目盛の前に表示されるラベルを有します.
                                                 目盛の位置と同様に,ラベルも
                                                 <literal>Haxes.y_ticks.labels = Labels</literal> または
                                                 <literal>Haxes.y_ticks.labels(j) = newLabelJ</literal>のように
                                                 (y軸に関して)変更できます.
-                                                <para>
-                                                Vertical or tilted ticks labels can be yielded using
-                                                LaTeX formating with
-                                                <literal>\rotatebox{angle}{text}</literal>. See the
-                                                <link linkend="axes_properties_vertical_xticks">example</link>
-                                                below.
-                                                </para>
-                                            </listitem>
+                                                </para></listitem>
                                         </varlistentry>
                                         <varlistentry>
                                             <term>Interpreters</term>
-                                            <listitem>
+                                            <listitem><para>
                                                 is a text vector containing the interpreters to be used to render the strings.
                                                  As for Locations of ticks, Interperters can be addressed with (e.g. along y)
                                                 <literal>Haxes.y_ticks.interpreters = Interpreters</literal> or
                                                 <literal>Haxes.y_ticks.interpreters(j) = newInterpretersJ</literal>.
-                                                <para>
-                                                Allowed values: <literal>"auto"</literal> (the default), <literal>"latex"</literal>, 
-                                                <literal>"mathml"</literal>, <literal>"none"</literal>. 
-                                                See <link linkend="math_rendering_features_in_graphic">LaTeX expressions</link>.
-                                                </para>
-                                            </listitem>
+                                                </para></listitem>
                                         </varlistentry>
                                     </variablelist>
                                     <warning>
                                         <itemizedlist>
-                                        <listitem>
+                                        <listitem><para>
                                             For an axis, <literal>Locations</literal>,
                                             <literal>Labels</literal> and <literal>Interpreters</literal> 
                                             vectors must have the same number of components.
-                                        </listitem>
-                                        <listitem>
+                                        </para></listitem>
+                                        <listitem><para>
                                             When the number of ticks must be changed, their positions, labels and interpreters 
                                             must be changed at once, in order to avoid
                                             any mismatch: The syntax (e.g. along x)
                                             <literal>Haxes.x_ticks = tlist(["ticks" "locations", "labels", "interpreters"], newLocations, newLabels, newInterpreters)</literal>
                                             must then be used. If "interpreters" is not specified in the tlist, the "interpreters" field is automatically set to "auto".
-                                        </listitem>
-                                        <listitem>
+                                        </para></listitem>
+                                        <listitem><para>
                                             Changing by hand the <literal>Locations</literal> or/and
                                             <literal>Labels</literal> of an axis automatically sets
                                             its <literal>.auto_ticks</literal> status to
                                             <literal>"off"</literal>. This cancels its
                                             auto-regraduation under resizing of the figure.
-                                        </listitem>
+                                        </para></listitem>
                                       </itemizedlist>
                                     </warning>
                                 </para>
@@ -569,8 +554,7 @@
                                     <literal>[polAngle, azimuth]</literal> of the observation point,
                                     in degrees:
                                     <itemizedlist>
-                                        <listitem>
-                                            <emphasis role="bold">theta</emphasis>: azimuth angle
+                                        <listitem><para><emphasis role="bold">theta</emphasis>: azimuth angle
                                             in the (x,y) plane. Particular angles, for (x,y) seen
                                             from (O,z):
                                             <table>
@@ -578,8 +562,7 @@
                                                 <tr><td>0 </td><td>: (O,x) to bottom</td></tr>
                                                 <tr><td>90 </td><td>: (O,x) to left</td></tr>
                                                 <tr><td>180 </td><td>: (O,x) to top</td></tr>
-                                            </table>
-                                            <scilab:image><![CDATA[
+                                            </table><scilab:image><![CDATA[
                                             // gca().rotation_angles:
                                             // Azimuth:
                                             // --------
@@ -599,17 +582,14 @@
                                                 i = i + 1;
                                             end
                                             gcf().axes_size = [810 200];
-                                            ]]></scilab:image>
-                                        </listitem>
-                                        <listitem>
-                                            <emphasis role="bold">alpha</emphasis>: polar angle from
+                                            ]]></scilab:image></para></listitem>
+                                        <listitem><para><emphasis role="bold">alpha</emphasis>: polar angle from
                                             (Oz), in planes orthogonal to (x,y). Particular values:
                                             <table>
                                                 <tr><td>0</td><td>= North pole (O,z)</td><td> view from above</td></tr>
                                                 <tr><td>90</td><td>= Equator (x,y)</td><td> view from side</td></tr>
                                                 <tr><td>180</td><td>= South pole (O,-z)</td><td> view from below</td></tr>
-                                            </table>
-                                            <scilab:image><![CDATA[
+                                            </table><scilab:image><![CDATA[
                                             // gca().rotation_angles:
                                             // polar angle
                                             // -----------
@@ -628,8 +608,7 @@
                                                 i = i + 1;
                                             end
                                             gcf().axes_size = [810 220];
-                                            ]]></scilab:image>
-                                        </listitem>
+                                            ]]></scilab:image></para></listitem>
                                     </itemizedlist>
                                 </para>
                             </listitem>
@@ -732,17 +711,15 @@
                                     four decimal numbers in [0, 1] specifying the portion of figure
                                     or frame used by this axes:
                                     <itemizedlist>
-                                        <listitem>
-                                            <literal>x_left</literal> and <literal>y_top</literal>
+                                        <listitem><para><literal>x_left</literal> and <literal>y_top</literal>
                                             set the position of the top-left corner of the axes area,
                                             with respect to the top-left corner of the embedding
                                             figure or frame.
-                                        </listitem>
-                                        <listitem>
-                                            <literal>width</literal> and <literal>height</literal>
+                                        </para></listitem>
+                                        <listitem><para><literal>width</literal> and <literal>height</literal>
                                             set the dimensions of the axes area. 1 stands for the
                                             full width or height of the embedding figure or frame.
-                                        </listitem>
+                                        </para></listitem>
                                     </itemizedlist>
                                 </para>
                                 <para>
@@ -791,16 +768,16 @@
                                     <literal>"on"</literal>: calling any high level graphic function
                                     targeting the axes
                                     <itemizedlist>
-                                        <listitem>
+                                        <listitem><para>
                                             erases all children of the axes,
-                                        </listitem>
-                                        <listitem>
+                                        </para></listitem>
+                                        <listitem><para>
                                             resets its <literal>.log_flags</literal> and
                                             <literal>.data_bounds</literal> properties to their default value
-                                        </listitem>
-                                        <listitem>
+                                        </para></listitem>
+                                        <listitem><para>
                                             keeps its other properties
-                                        </listitem>
+                                        </para></listitem>
                                     </itemizedlist>
                                     before performing the drawing.
                                 </para>
@@ -1203,18 +1180,18 @@ mathml = "<mrow><mfrac><mrow><mi>d</mi>  <mi>y</mi></mrow><mrow>  <mi>d</mi>  <m
 a.x_ticks = tlist(["ticks", "locations", "labels"], (0:6)', [mathml;"1";"$\sin(x)$";"3";"$\cos(a) - test$";"5";"6"]);
 // 式の混用: MathML と LaTex
 a.y_ticks = tlist(["ticks", "locations", "labels"], (-2:0.5:2)', ["0";"1";"2";"3";"$\cos(a)$";"5";"6";mathml;"8"]);
- ]]>
-        </programlisting>
+ 
+        ]]></programlisting>
         <para/>
-        <programlisting role="example">
-            <![CDATA[
+        <programlisting role="example"><![CDATA[
+            
 m=[66.425514; 66.425513];
 plot([69;70], m);
 a=gca();
 a.ticks_format=["" sprintf("%.2f", m(2))+"%+.1e"];
 a.ticks_st=[1 1;0 m(2)];
- ]]>
-        </programlisting>
+ 
+        ]]></programlisting>
         <para>
             Example with vertical x_ticks labels:
         </para>
@@ -1229,7 +1206,7 @@ ylabel("[mm]")
 gca().x_ticks.labels = "$\rotatebox{90}{\mathsf{"+months'+"}}$";
 set(gca(), "tight_limits", "on", "font_size", 2);
 ]]></programlisting>
-    <scilab:image localized="true">
+    <scilab:image localized="true"><![CDATA[
 rain_Nice  = [51  45  39 69 45 34 12 18 73 133 104 93 ];
 months = _(["January" "February" "March" "April" "May" "June" "July" ..
             "August" "September" "October" "November" "December"]);
@@ -1240,7 +1217,7 @@ ylabel("[mm]");
 gca().x_ticks.labels = "$\rotatebox{90}{\mathsf{"+months'+"}}$";
 set(gca(), "tight_limits", "on", "font_size", 2);
 gcf().axes_size = [420 320];
-    </scilab:image>
+    ]]></scilab:image>
     </refsection>
     <refsection role="see also">
         <title>参照</title>
@@ -1288,20 +1265,20 @@ gcf().axes_size = [420 320];
                 <revnumber>5.5.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>.grid_style and .grid_thickness properties added.</listitem>
-                        <listitem>.line_style の値 9 と 10 を使用でき,
+                        <listitem><para>.grid_style and .grid_thickness properties added.</para></listitem>
+                        <listitem><para>.line_style の値 9 と 10 を使用でき,
                             それぞれlongblank dot および bigblank dot 形式を意味します.
-                        </listitem>
-                        <listitem>.auto_margins プロパティが追加され,
+                        </para></listitem>
+                        <listitem><para>.auto_margins プロパティが追加され,
                             マージンの自動計算が可能になりました.
-                        </listitem>
-                        <listitem>.ticks_format と .ticks_st プロパティが追加され,
+                        </para></listitem>
+                        <listitem><para>.ticks_format と .ticks_st プロパティが追加され,
                             目盛ラベルの表示が改善されました.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             For an axes drawn in a uicontrol frame, .axes_bounds now refers to
                             the frame area instead of the figure area.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

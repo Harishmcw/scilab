@@ -61,23 +61,23 @@
         <para>
             <warning>
                 <itemizedlist>
-                    <listitem>
+                    <listitem><para>
                         no threshold is given, i.e. <literal>simp</literal> cannot forces a
                         simplification.
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         For linear dynamic systems which include integrator(s) simplification
                         changes the static gain. (<literal>H(0)</literal> for continuous systems or
                         <literal>H(1)</literal> for discrete systems).
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         For complex data, <literal>simp</literal> returns its input(s).
-                    </listitem>
-                    <listitem>
+                    </para></listitem>
+                    <listitem><para>
                         Rational simplification is called after nearly each operations on
                         rationals. It is possible to toggle simplification on or off using
                         <literal>simp_mode</literal> function.
-                    </listitem>
+                    </para></listitem>
                 </itemizedlist>
             </warning>
         </para>

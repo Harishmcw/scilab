@@ -62,8 +62,7 @@
                         booléenne, rationnelle)
                     </para>
                     <itemizedlist>
-                        <listitem>
-                            <literal>sz = size(x)</literal>
+                        <listitem><para><literal>sz = size(x)</literal>
 
                             retourne un vecteur
 
@@ -74,39 +73,35 @@
                             <literal>ndims(x)</literal>
 
                             . Chaque élément donne la valeur de la dimension correspondante.
-                        </listitem>
-                        <listitem>
-                            <literal>[n1, n2, ...] = size(x)</literal>
+                        </para></listitem>
+                        <listitem><para><literal>[n1, n2, ...] = size(x)</literal>
 
                             , la fonction retourne dans chaque argument la valeur de la dimension correspondante.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             La syntaxe
 
                             <literal>n = size(x, sel)</literal>
 
                             peut-être utilisée pour préciser quelle est la dimension demandée
 
-                            <itemizedlist mark="dash"><listitem>
+                            <itemizedlist mark="dash"><listitem><para>
                                     Assigner 1 ou 'r' à <literal>sel</literal> pour
                                     obtenir le nombre de lignes
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     Assigner 2 ou 'c' à <literal>sel</literal> pour
                                     obtenir le nombre de colonnes
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     Assigner m à <literal>sel</literal> pour obtenir la
                                     valeur de la m ième dimension
-                                </listitem>
-                                <listitem>
+                                </para></listitem>
+                                <listitem><para>
                                     Assigner '*' à <literal>sel</literal> pour obtenir
                                     le produit des dimensions
-                                </listitem>
-                            </itemizedlist>
-
-
-                        </listitem>
+                                </para></listitem>
+                            </itemizedlist></para></listitem>
                     </itemizedlist>
                 </listitem>
             </varlistentry>
@@ -145,7 +140,7 @@
     </refsection>
     <refsection>
         <title>Exemples</title>
-        <programlisting role="example">[n, m] = size(rand(3, 2))
+        <programlisting role="example"><![CDATA[[n, m] = size(rand(3, 2))
             [n, m] = size(['a', 'b'; 'c', 'd'])
 
             x = ssrand(3,2,4);
@@ -159,7 +154,7 @@
             m = size(rand(3, 2), "c")
             // Renvoie le produit des dimensions
             nm = size(rand(3, 2), "*")
-        </programlisting>
+        ]]></programlisting>
     </refsection>
     <refsection role="see also">
         <title>Voir aussi</title>

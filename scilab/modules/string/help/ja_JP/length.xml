@@ -124,18 +124,18 @@ length(a)
                 <revnumber>6.0.0</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             The <literal>length()</literal> of any array C of cells was formerly
                             always 3, whatever are the number of dimensions and the sizes of the
                             array. It is now the number of elements of the array at null depth
                             (without recursive counting), equal to <literal>size(C, "*")</literal>.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             The <literal>length()</literal> of any array S of structures was formerly
                             equal to its number of fields +2, whatever are the number of dimensions
                             and the sizes of the array. It is now the number of elements of the
                             array at null depth, equal to <literal>size(S, "*")</literal>.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

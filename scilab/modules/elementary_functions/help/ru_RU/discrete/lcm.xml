@@ -15,10 +15,7 @@
  *
  -->
 <!--  module: polynomials  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-         xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-         xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-         xml:lang="ru" xml:id="lcm">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="lcm">
    <refnamediv>
        <refname>lcm</refname>
        <refpurpose>наименьшее общее кратное (положительное) целых чисел или полиномов</refpurpose>
@@ -74,18 +71,18 @@
        <para>
          Если <literal>p</literal> является массивом целых числел, то
            <itemizedlist>
-               <listitem>
+               <listitem><para>
                    если они являются кодированными целыми числами, то тогда они преобразуются
                    в десятичные целые числи перед обработкой.
-               </listitem>
-               <listitem>
+               </para></listitem>
+               <listitem><para>
                    Любые входные целые числа типа int64 или uint64 по модулю больше 2^53
                    будут усечены и <literal>lcm()</literal> вернёт неверный результат.
-               </listitem>
-               <listitem>
+               </para></listitem>
+               <listitem><para>
                    Если некоторые из них отрицательные, то возвращаемое значение <literal>pp</literal>
                    (их НОК) будет всегда положительным.
-               </listitem>
+               </para></listitem>
            </itemizedlist>
        </para>
        <para>
@@ -213,19 +210,19 @@ V = [3*2^52 , 3*5]
                <revnumber>6.0.2</revnumber>
                <revdescription>
                    <itemizedlist>
-                       <listitem>
+                       <listitem><para>
                            Теперь поддерживаются входные кодированные целые числа типа int64 и uint64.
-                       </listitem>
-                       <listitem>
+                       </para></listitem>
+                       <listitem><para>
                            Теперь <varname>p</varname> может быть матрицей любой формы, необязательно строка.
-                       </listitem>
-                       <listitem>
+                       </para></listitem>
+                       <listitem><para>
                            Когда <varname>p</varname> является матрицей кодированных или десятичных целых
                            чисел, то вычисления теперь выполняются в числах с плавающей запятой вместо
                            формата int32.
                            <varname>pp</varname> и <varname>fact</varname> теперь десятичные целые числа
                            (вместо целых чисел типа int32).
-                       </listitem>
+                       </para></listitem>
                    </itemizedlist>
                </revdescription>
            </revision>

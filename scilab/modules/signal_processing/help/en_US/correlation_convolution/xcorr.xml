@@ -11,10 +11,7 @@ and continues to be available under such terms.
 For more information, see the COPYING file which you should have received
 along with this program.
 -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml"
-          xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:id="xcorr" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="xcorr" xml:lang="en">
     <refnamediv>
         <refname>xcorr</refname>
         <refpurpose>Computes discrete auto or cross correlation</refpurpose>
@@ -86,35 +83,22 @@ along with this program.
     <refsection>
         <title>Description</title>
         <itemizedlist>
-            <listitem>
-                <literal>c=xcorr(x)</literal>
+            <listitem><para><literal>c=xcorr(x)</literal>
 
                 computes the un-normalized discrete auto correlation:
-                <para>
-                  <latex>{\begin{matrix}C_k = \sum_{i=1}^{n-k}
-                      {x_{i+k}*x^{*}_i}, k \geq 0 \\ C_k = C^{*}_{-k}, k \leq
-                      -1\end{matrix}.$
-                  </latex>
-                </para>
+                
                 and return in <literal>c</literal> the sequence of auto correlation lags
                 C<subscript>k=-n:n</subscript>
-                where <literal>n</literal> is the length of <literal>x</literal>
-            </listitem>
-            <listitem>
-                <literal>xcorr(x,y)</literal>
+                where <literal>n</literal> is the length of <literal>x</literal></para></listitem>
+            <listitem><para><literal>xcorr(x,y)</literal>
 
                 computes the un-normalized discrete cross correlation:
-                <para>
-                  <latex>{\begin{matrix}C_k = \sum_{i=1}^{n-k}
-                      {x_{i+k}*y^{*}_i}, k \geq 0 \\ C_k = C^{*}_{-k}, k \leq
-                      -1\end{matrix}}.$
-                  </latex>
-                </para>
+                
                 and return in  <literal>c</literal> the sequence of auto correlation lags
                 C<subscript>k=-n:n</subscript>
                 where <literal>n</literal> is the maximum of <literal>x</literal> and
                 <literal>y</literal> lengths.
-            </listitem>
+            </para></listitem>
         </itemizedlist>
         <para>
             If the <literal>maxlags</literal> argument is given
@@ -128,15 +112,12 @@ along with this program.
             <emphasis>C(k)</emphasis> is normalized before being returned in
             <literal>c</literal>:
             <itemizedlist>
-                <listitem>
-                    <term>"biased"</term>: <literal>c=</literal><emphasis>C</emphasis><literal>/n</literal>.
-                </listitem>
-                <listitem>
-                    <term>"unbiased"</term>: <literal>c=</literal><emphasis>C</emphasis><literal>./(n-(-maxlags:maxlags))</literal>.
-                </listitem>
-                <listitem>
-                    <term>"coeff"</term>: <literal>c=</literal><emphasis>C</emphasis><literal>/(norm(x)*norm(y))</literal>.
-                </listitem>
+                <listitem><para><term>"biased"</term>: <literal>c=</literal><emphasis>C</emphasis><literal>/n</literal>.
+                </para></listitem>
+                <listitem><para><term>"unbiased"</term>: <literal>c=</literal><emphasis>C</emphasis><literal>./(n-(-maxlags:maxlags))</literal>.
+                </para></listitem>
+                <listitem><para><term>"coeff"</term>: <literal>c=</literal><emphasis>C</emphasis><literal>/(norm(x)*norm(y))</literal>.
+                </para></listitem>
             </itemizedlist>
         </para>
       <para>
@@ -160,12 +141,12 @@ along with this program.
             [c, ind] = xcorr(y, "biased");
             plot(ind, c)
             ]]></programlisting>
-          <scilab:image>
+          <scilab:image><![CDATA[
             t = linspace(0, 100, 2000);
             y = 0.8 * sin(t) + 0.8 * sin(2 * t);
             [c, ind] = xcorr(y, "biased");
             plot(ind, c)
-          </scilab:image>
+          ]]></scilab:image>
       </refsection>
       <refsection role="see also">
           <title>See also</title>

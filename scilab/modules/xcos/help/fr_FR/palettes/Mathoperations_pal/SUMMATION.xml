@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" 
-		  xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml" 
-		  xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" 
-		  xmlns:scilab="http://www.scilab.org" xml:id="SUMMATION" xml:lang="fr_FR">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns4="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="SUMMATION" xml:lang="fr_FR">
     <refnamediv>
         <refname>SUMMATION</refname>
         <refpurpose>Addition/Soustraction de matrices</refpurpose>
@@ -258,66 +255,66 @@
     <refsection id="Computationalfunction_SUMMATION">
         <title>Fonctions de calcul</title>
         <itemizedlist>
-            <listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_z.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_i32n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_i16n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_i8n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_ui32n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_ui16n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_ui8n.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_i32s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_i16s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_i8s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_ui32s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_ui16s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_ui8s.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_i32e.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_i16e.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_i8e.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_ui32e.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_ui16e.c
-            </listitem>
-            <listitem>
+            </para></listitem>
+            <listitem><para>
                 SCI/modules/scicos_blocks/src/c/summation_ui8e.c
-            </listitem>
+            </para></listitem>
         </itemizedlist>
     </refsection>
     <refsection id="Seealso_SUMMATION" role="see also">

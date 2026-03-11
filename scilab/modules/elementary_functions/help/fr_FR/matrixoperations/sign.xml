@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-        xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-        xmlns:scilab="http://www.scilab.org" xml:id="sign" xml:lang="fr">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="sign" xml:lang="fr">
     <refnamediv>
         <refname>sign</refname>
         <refpurpose>fonction signe</refpurpose>
@@ -54,18 +51,11 @@
         <para>
             Si <varname>X</varname> sont des entiers encodés ou des nombres décimaux,
             <itemizedlist>
-                <listitem>
-                    <literal>X(i) = -1</literal> lorsque <literal>A(i)&lt;0</literal>
-                </listitem>
-                <listitem>
-                    <literal>X(i) = 0</literal> lorsque <literal>A(i)==0</literal>
-                </listitem>
-                <listitem>
-                    <literal>X(i) = 1</literal> lorsque <literal>A(i)>0</literal>
-                </listitem>
-                <listitem>
-                    <literal>X(i)= %nan</literal> lorsque <literal>A(i)</literal> est NaN.
-                </listitem>
+                <listitem><para><literal>X(i) = -1</literal> lorsque <literal>A(i)&lt;0</literal></para></listitem>
+                <listitem><para><literal>X(i) = 0</literal> lorsque <literal>A(i)==0</literal></para></listitem>
+                <listitem><para><literal>X(i) = 1</literal> lorsque <literal>A(i)&gt;0</literal></para></listitem>
+                <listitem><para><literal>X(i)= %nan</literal> lorsque <literal>A(i)</literal> est NaN.
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>

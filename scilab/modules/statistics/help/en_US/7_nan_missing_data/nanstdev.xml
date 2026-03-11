@@ -41,13 +41,12 @@
                         index of the dimension along which the nanstdev is computed. It can be either
                     </para>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             a character <literal>"*"</literal> (default), <literal>"r"</literal> or
-                          <literal>"c"</literal>
-                        </listitem>
-                        <listitem>
+                          <literal>"c"</literal></para></listitem>
+                        <listitem><para>
                             a positive integer: 1 or 2. 1 is equivalent to "r" and 2 is equivalent to "c".
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </listitem>
             </varlistentry>

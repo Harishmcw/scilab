@@ -11,10 +11,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-        xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-        xml:lang="en" xml:id="airy">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="airy">
     <refnamediv>
         <refname>airy</refname>
         <refpurpose>
@@ -34,14 +31,14 @@
         <variablelist>
             <varlistentry>
                 <term>z</term>
-                <listitem>
+                <listitem><para>
                     array of decimal or complex numbers of any size, from scalr to hypermatrix.
-                </listitem>
+                </para></listitem>
                 <para/>
             </varlistentry>
             <varlistentry>
                 <term>fun</term>
-                <listitem>
+                <listitem><para>
                     Selected Airy function to evaluate. It can be either a string among
                     "Ai" "dAi" "Bi" "dBi", or an equivalent integer in [0, 3] (for compatibility
                     with Octave and Julia)
@@ -66,13 +63,11 @@
                         <tr>
                             <td>3</td><td>"dBi"</td><td>Derivative Bi' of Bi</td>
                         </tr>
-                    </table>
-                    <para/>
-                </listitem>
+                    </table></para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>scaled</term>
-                <listitem>
+                <listitem><para>
                     Single boolean or integer 0|1. Default %F. When <varname>scaled</varname> is
                     %T or set to 1, the raw result is scaled by the following factors before
                     being returned:
@@ -90,8 +85,7 @@
                                 </latex>
                             </td>
                         </tr>
-                    </table>
-                </listitem>
+                    </table></para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -338,7 +332,7 @@ drawnow
       ]]></programlisting>
         <inlinemediaobject>
             <imageobject>
-                <imagedata fileref="../images/airy_z_numbers.png"  valign="middle"/>
+                <imagedata fileref="../images/airy_z_numbers.png" valign="middle"/>
             </imageobject>
         </inlinemediaobject>
         <!-- The same automated image is poorer and 2.5x bigger (150kB instead of 61kB) -->

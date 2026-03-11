@@ -11,10 +11,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-      xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml"
-      xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-      xmlns:scilab="http://www.scilab.org" xml:id="bitcmp" xml:lang="ru">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns3="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="bitcmp" xml:lang="ru">
     <refnamediv>
         <refname>bitcmp</refname>
         <refpurpose>побитовое дополнение целых чисел</refpurpose>
@@ -31,17 +28,16 @@
         <variablelist>
             <varlistentry>
                 <term>x, y</term>
-                <listitem>
+                <listitem><para>
                     массивы знаковых и беззнаковых целых чисел (int8, .., uint64)
                     или положительных десятичных целых чисел. Поддерживаются гиперматрицы.
                     <varname>x</varname> и <varname>y</varname> одного типа целого
                     числа и одинакового размера.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>bitnum</term>
-                <listitem>
+                <listitem><para>
                     положительное кодированное иди десятичное целое число или массив
                     положительных кодированных или десятичных целых чисел размером,
                     равным size(x): учитываются и инвертируются биты от №1 до №bitnum
@@ -72,24 +68,17 @@
                             <td>1024</td>
                         </tr>
                     </table>
-                    <para/>
                     Значение по умолчанию <varname>bitnum</varname> зависит от
                     типа входного целого числа:
                     <itemizedlist>
-                        <listitem>
-                            <literal>bitnum = bitmax</literal> для кодированных целых чисел
-                        </listitem>
-                        <listitem>
-                            <literal>bitnum = 53</literal> для десятичных целых чисел
-                            <literal>x ≤ 1/%eps</literal>
-                        </listitem>
-                        <listitem>
-                            <literal>bitnum = int(log2(x))+1</literal> для десятичных целых чисел
-                            <literal>x > 1/%eps</literal>.
-                        </listitem>
-                    </itemizedlist>
-                    <para/>
-                </listitem>
+                        <listitem><para><literal>bitnum = bitmax</literal> для кодированных целых чисел
+                        </para></listitem>
+                        <listitem><para><literal>bitnum = 53</literal> для десятичных целых чисел
+                            <literal>x ≤ 1/%eps</literal></para></listitem>
+                        <listitem><para><literal>bitnum = int(log2(x))+1</literal> для десятичных целых чисел
+                            <literal>x &gt; 1/%eps</literal>.
+                        </para></listitem>
+                    </itemizedlist></para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>
@@ -112,7 +101,7 @@
         </para>
         <para>
             Пример:
-            <screen>
+            <screen><![CDATA[
 --> bitget(180, 1:8)
  ans  =
    0.   0.   1.   0.   1.   1.   0.   1.
@@ -122,7 +111,7 @@
 --> bitget(11, 1:8)
  ans  =
    1.   1.   0.   1.   0.   0.   0.   0.
-</screen>
+]]></screen>
         </para>
         <para>
             Для <varname>x</varname> такого, что <literal>abs(x) &lt; 2^bitnum</literal>,
@@ -132,7 +121,7 @@
         </para>
         <para>
             Пример:
-            <screen>
+            <screen><![CDATA[
 --> x = 30; int(log2(30))+2
  ans  =
    6.
@@ -145,7 +134,7 @@
 --> bitget(97, 1:10)
  ans  =
    1.   0.   0.   0.   0.   1.   1.   0.   0.   0.
-</screen>
+]]></screen>
         </para>
     </refsection>
     <refsection>
@@ -251,7 +240,7 @@ bitcmp([0 0 0 0 0], 3:7)
 ]]></screen>
         <para/>
         <para>
-            bitnum может быть > 52:
+            bitnum может быть &gt; 52:
         </para>
         <programlisting role="example"><![CDATA[
 format(22)
@@ -317,21 +306,21 @@ bitcmp(r, 333)
                 <revnumber>6.1.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Расширение до 64-битных целых чисел.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Расширение до всех знаковых целых чисел.
-                        </listitem>
-                        <listitem>
-                            Десятичные положительные целые числа > 2^52 вплоть до
+                        </para></listitem>
+                        <listitem><para>
+                            Десятичные положительные целые числа &gt; 2^52 вплоть до
                             2^1024 = number_properties("huge")
                             теперь могут быть обработаны с bitnum вплоть до 1024 вместо 52.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             bitnum теперь необязательно как и входные десятичные целые числа.
                             Оно на самом деле может быть массивом.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

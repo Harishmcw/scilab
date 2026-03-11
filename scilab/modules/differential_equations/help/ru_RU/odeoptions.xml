@@ -47,78 +47,49 @@
         </para>
         <para>
             <itemizedlist>
-                <listitem>
-                    <literal>itask</literal> устанавливает режим интегрирования:
+                <listitem><para><literal>itask</literal> устанавливает режим интегрирования:
                     <itemizedlist>
-                        <listitem>1: нормальное вычисление в определённые моменты времени</listitem><listitem>
+                        <listitem><para>1: нормальное вычисление в определённые моменты времени</para></listitem><listitem><para>
                             2 : вычисления в точках сетки (указанных в первой строке вывода функции <literal>ode</literal>)
-                        </listitem>
-                        <listitem>3 : один шаг на одной внутренней точке сетки и возврат</listitem><listitem>
-                            4 : нормальное вычисление без превышения <literal>tcrit</literal>
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>3 : один шаг на одной внутренней точке сетки и возврат</para></listitem><listitem><para>
+                            4 : нормальное вычисление без превышения <literal>tcrit</literal></para></listitem>
+                        <listitem><para>
                             5 : один шаг без превышения <literal>tcrit</literal> и возврат
-                        </listitem>
-                    </itemizedlist>
-                </listitem>
-                <listitem>
-                    <literal>tcrit</literal> критическое время, используемое только если
+                        </para></listitem>
+                    </itemizedlist></para></listitem>
+                <listitem><para><literal>tcrit</literal> критическое время, используемое только если
                     <literal>itask</literal> равняется 4 или 5, как описано выше
-                </listitem>
-                <listitem>
-                    <literal>h0</literal> первый подбираемый шаг
-                </listitem>
-                <listitem>
-                    <literal>hmax</literal> максимальный размер шага
-                </listitem>
-                <listitem>
-                    <literal>hmin</literal> минимальный размер шага
-                </listitem>
-                <listitem>
-                    <literal>jactype</literal> устанавливает свойства матрицы Якоби:
+                </para></listitem>
+                <listitem><para><literal>h0</literal> первый подбираемый шаг
+                </para></listitem>
+                <listitem><para><literal>hmax</literal> максимальный размер шага
+                </para></listitem>
+                <listitem><para><literal>hmin</literal> минимальный размер шага
+                </para></listitem>
+                <listitem><para><literal>jactype</literal> устанавливает свойства матрицы Якоби:
                     <itemizedlist>
-                        <listitem>0: функциональные итерации, матрица Якоби не используется
+                        <listitem><para>0: функциональные итерации, матрица Якоби не используется
                             (только для методов <literal>"adams"</literal> или <literal>"stiff"</literal>)
-                        </listitem>
-                        <listitem>1: заданная пользователем полная матрица Якоби</listitem><listitem>2: внутренне рассчитанная полная матрица Якоби</listitem><listitem>3: внутренне рассчитанная диагональная матрица Якоби
+                        </para></listitem>
+                        <listitem><para>1: заданная пользователем полная матрица Якоби</para></listitem><listitem><para>2: внутренне рассчитанная полная матрица Якоби</para></listitem><listitem><para>3: внутренне рассчитанная диагональная матрица Якоби
                             (только для методов <literal>"adams"</literal> или <literal>"stiff"</literal>)
-                        </listitem>
-                        <listitem>4: заданная пользователем ленточная матрица Якоби (см.
+                        </para></listitem>
+                        <listitem><para>4: заданная пользователем ленточная матрица Якоби (см.
                             <literal>ml</literal> и <literal>mu</literal> ниже)
-                        </listitem>
-                        <listitem>5: внутренне рассчитанная ленточная матрица Якоби
+                        </para></listitem>
+                        <listitem><para>5: внутренне рассчитанная ленточная матрица Якоби
                             (см <literal>ml</literal> и <literal>mu</literal> ниже)
-                        </listitem>
-                    </itemizedlist>
-                </listitem>
-                <listitem>
-                    <literal>maxordn</literal> максимально разрешённый нежёсткий порядок, не больше
+                        </para></listitem>
+                    </itemizedlist></para></listitem>
+                <listitem><para><literal>maxordn</literal> максимально разрешённый нежёсткий порядок, не больше
                     12
-                </listitem>
-                <listitem>
-                    <literal>maxords</literal> максимально разрешённый жёсткий порядок, не больше 5
-                </listitem>
-                <listitem>
-                    <literal>ixpr</literal> уровень печати, 0 или 1
-                </listitem>
-                <listitem>
-                    <literal>ml</literal>, <literal>mu</literal><para>
-                        Если <literal>jactype</literal> равен 4 или 5, то <literal>ml</literal>
-                        и <literal>mu</literal> являются нижней и верхней половинными полосами
-                        ленточной матрицы Якоби, где лентой являются <literal>i,j</literal> с
-                        <literal>i-ml</literal> &lt;= <literal>j</literal> &lt;= <literal>ny-1</literal>.
-                    </para>
-                    <para>
-                        Если <literal>jactype</literal> равен 4, тогда функция Якоби должна возвращать
-                        матрицу <literal>J</literal>, которая имеет размерность <literal>ml+mu+1 x ny</literal>
-                        (где <literal>ny=dim</literal> вектора <literal>y</literal> в
-                        <literal>ydot=f(t,y))</literal> так что первый столбец <literal>J</literal> составлен из
-                        <literal>mu</literal> нулей, за которыми следуют <literal>df1/dy1</literal>,
-                        <literal>df2/dy1</literal>, <literal>df3/dy1</literal>, ... (<literal>1+ml</literal>
-                        возможно ненулевых элементов), второй столбец составлен из <literal>mu-1</literal>
-                        нулей, за которыми следуют <literal>df1/dx2</literal>, <literal>df2/dx2</literal> и т. д.
-                    </para>
-                </listitem>
+                </para></listitem>
+                <listitem><para><literal>maxords</literal> максимально разрешённый жёсткий порядок, не больше 5
+                </para></listitem>
+                <listitem><para><literal>ixpr</literal> уровень печати, 0 или 1
+                </para></listitem>
+                <listitem><para><literal>ml</literal>, <literal>mu</literal></para></listitem>
             </itemizedlist>
         </para>
     </refsection>

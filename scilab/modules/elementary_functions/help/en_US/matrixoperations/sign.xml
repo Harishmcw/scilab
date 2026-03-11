@@ -14,10 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-        xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-        xmlns:scilab="http://www.scilab.org" xml:id="sign" xml:lang="en">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="sign" xml:lang="en">
     <refnamediv>
         <refname>sign</refname>
         <refpurpose>signum function</refpurpose>
@@ -53,18 +50,11 @@
         <para>
             If <varname>X</varname> are integers or real numbers,
             <itemizedlist>
-                <listitem>
-                    <literal>X(i) = -1</literal> where <literal>A(i)&lt;0</literal>
-                </listitem>
-                <listitem>
-                    <literal>X(i) = 0</literal> where <literal>A(i)==0</literal>
-                </listitem>
-                <listitem>
-                    <literal>X(i) = 1</literal> where <literal>A(i)>0</literal>
-                </listitem>
-                <listitem>
-                    <literal>X(i)= %nan</literal> where <literal>A(i)</literal> is NaN.
-                </listitem>
+                <listitem><para><literal>X(i) = -1</literal> where <literal>A(i)&lt;0</literal></para></listitem>
+                <listitem><para><literal>X(i) = 0</literal> where <literal>A(i)==0</literal></para></listitem>
+                <listitem><para><literal>X(i) = 1</literal> where <literal>A(i)&gt;0</literal></para></listitem>
+                <listitem><para><literal>X(i)= %nan</literal> where <literal>A(i)</literal> is NaN.
+                </para></listitem>
             </itemizedlist>
         </para>
         <para>

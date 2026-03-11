@@ -258,24 +258,23 @@ b = chol(a);
                 <revnumber>6.0</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
-                            <literal>bench_run()</literal> can now return its results through the new
+                        <listitem><para><literal>bench_run()</literal> can now return its results through the new
                             <literal>modutests_names</literal>, <literal>elapsed_time</literal>
                             and <literal>nb_iterations</literal> output parameters.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Exportation of results in XML is now possible
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Global configuration settings mode(),
                             format(), ieee(), warning() and funcprot()
                             are now protected against tests.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Partial/generic test names are now allowed to run a
                             subset
                             of benchmarks dedicated to the same function/feature.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

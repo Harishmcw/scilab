@@ -44,18 +44,15 @@
                     <para>
                         The shape of samples:
                         <itemizedlist>
-                            <listitem>
-                                <literal>'*'</literal> (default): elements of <varname>X</varname>
+                            <listitem><para><literal>'*'</literal> (default): elements of <varname>X</varname>
                                 are sampled.
-                            </listitem>
-                            <listitem>
-                                <literal>1</literal> or <literal>'r'</literal>: rows of
+                            </para></listitem>
+                            <listitem><para><literal>1</literal> or <literal>'r'</literal>: rows of
                                 <varname>X</varname> are sampled.
-                            </listitem>
-                            <listitem>
-                                <literal>2</literal> or <literal>'c'</literal>: rolumns of
+                            </para></listitem>
+                            <listitem><para><literal>2</literal> or <literal>'c'</literal>: rolumns of
                                 <varname>X</varname> are sampled.
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                     </para>
                 </listitem>

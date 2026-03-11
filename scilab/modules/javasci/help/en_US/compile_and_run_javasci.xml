@@ -35,12 +35,10 @@
         </itemizedlist>
         <para>To compile a Java application using Javasci v2, the path to the following libraries may have to be added in the classpath:</para>
         <itemizedlist>
-            <listitem>
-                <literal>org.scilab.modules.javasci.jar</literal> (required for all Javasci applications)
-            </listitem>
-            <listitem>
-                <literal>org.scilab.modules.types.jar</literal> (if the application uses Javasci types)
-            </listitem>
+            <listitem><para><literal>org.scilab.modules.javasci.jar</literal> (required for all Javasci applications)
+            </para></listitem>
+            <listitem><para><literal>org.scilab.modules.types.jar</literal> (if the application uses Javasci types)
+            </para></listitem>
         </itemizedlist>
         <para>To compile the example code (the code is further in this page), the command line is:</para>
         <para>
@@ -81,12 +79,10 @@
         <para>On windows, no specific environment variable needs to be defined.</para>
         <para>To compile a Java application using Javasci v2, the path to the following libraries may have to be added in the classpath:</para>
         <itemizedlist>
-            <listitem>
-                <literal>org.scilab.modules.javasci.jar</literal> (required for all Javasci applications)
-            </listitem>
-            <listitem>
-                <literal>org.scilab.modules.types.jar</literal> (if the application uses Javasci types)
-            </listitem>
+            <listitem><para><literal>org.scilab.modules.javasci.jar</literal> (required for all Javasci applications)
+            </para></listitem>
+            <listitem><para><literal>org.scilab.modules.types.jar</literal> (if the application uses Javasci types)
+            </para></listitem>
         </itemizedlist>
         <para>To compile the example code, the command line is:</para>
         <para>

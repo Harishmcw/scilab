@@ -14,9 +14,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-        xmlns:db="http://docbook.org/ns/docbook" xml:lang="en" xml:id="sci2exp">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xml:lang="en" xml:id="sci2exp">
     <refnamediv>
         <refname>sci2exp</refname>
         <refpurpose>returns a string able to generate a given Scilab object</refpurpose>
@@ -39,20 +37,18 @@
                     <para>a scilab object. The supported types are:
                     </para>
                     <itemizedlist>
-                        <listitem>booleans</listitem>
-                        <listitem>
-                            encoded integers of any <link linkend="inttype">inttype</link>
-                        </listitem>
-                        <listitem>real or complex numbers</listitem>
-                        <listitem>sparse matrices</listitem>
-                        <listitem>polynomials</listitem>
-                        <listitem>strings, that may include some NewLine (ascii(10)) sequences</listitem>
-                        <listitem>a structures array or cells array with any number of dimensions</listitem>
-                        <listitem>a simple list whose components types are supported by
-                            <literal>sci2exp</literal>
-                        </listitem>
-                        <listitem>a typed list tlist() and mlist()</listitem>
-                        <listitem>a single graphic handle (only of figure or uicontrol).</listitem>
+                        <listitem><para>booleans</para></listitem>
+                        <listitem><para>
+                            encoded integers of any <link linkend="inttype">inttype</link></para></listitem>
+                        <listitem><para>real or complex numbers</para></listitem>
+                        <listitem><para>sparse matrices</para></listitem>
+                        <listitem><para>polynomials</para></listitem>
+                        <listitem><para>strings, that may include some NewLine (ascii(10)) sequences</para></listitem>
+                        <listitem><para>a structures array or cells array with any number of dimensions</para></listitem>
+                        <listitem><para>a simple list whose components types are supported by
+                            <literal>sci2exp</literal></para></listitem>
+                        <listitem><para>a typed list tlist() and mlist()</para></listitem>
+                        <listitem><para>a single graphic handle (only of figure or uicontrol).</para></listitem>
                     </itemizedlist>
                     <para>
                         For booleans, encoded integers, real or complex numbers, polynomials and

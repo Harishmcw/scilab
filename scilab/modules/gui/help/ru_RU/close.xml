@@ -12,9 +12,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook"
-          xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="close">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="close">
     <refnamediv>
         <refname>close</refname>
         <refpurpose>
@@ -158,14 +156,13 @@ close editvar
                 <revnumber>6.1.1</revnumber>
                 <revdescription>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Теперь принимаются идентификаторы нескольких окон.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Расширение до <literal>close help</literal>, <literal>close xcos</literal>,
                             <literal>close xcos!</literal>, <literal>close browsevar</literal>
-                            и <literal>close editvar</literal>
-                        </listitem>
+                            и <literal>close editvar</literal></para></listitem>
                     </itemizedlist>
                 </revdescription>
             </revision>

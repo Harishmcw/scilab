@@ -27,15 +27,15 @@
         <variablelist>
             <varlistentry>
                 <term>H</term>
-                <listitem>
+                <listitem><para>
                     matrice de polynômes ou de quotients polynomiaux (fractions rationelles).
-                </listitem>
+                </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>F  </term>
-                <listitem>
+                <listitem><para>
                     matrice de fractions rationelles
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

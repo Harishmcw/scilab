@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml"
-    xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook"
-    xmlns:scilab="http://www.scilab.org" xml:id="mget" xml:lang="ru">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns5="http://www.w3.org/1999/xhtml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="mget" xml:lang="ru">
     <refnamediv>
         <refname>mget</refname>
         <refpurpose>
@@ -213,15 +210,15 @@
             (<literal>N==1,2,4,8</literal> в соответствии с выбранным форматом
             <varname>binFormat</varname>),
             <itemizedlist>
-                <listitem>
+                <listitem><para>
                     файловый указатель увеличивается на <literal>N</literal>
                     байтов и устанавливается в начало следующего блока;
-                </listitem>
-                <listitem>
+                </para></listitem>
+                <listitem><para>
                     блоки чтения идут в порядке, соответствующем выбранному или
                     установленному по умолчанию режиму порядка байтов.
                     Проверяемый блок затем сохраняется для возврата.
-                </listitem>
+                </para></listitem>
             </itemizedlist>
             Эти действия повторяются <varname>nNumb</varname> раз до тех пор,
             пока не будет достигнут конец файла: в этом случае проверка файла

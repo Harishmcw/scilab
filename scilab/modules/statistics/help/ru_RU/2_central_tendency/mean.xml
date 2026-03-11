@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="ru" xml:id="mean">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="ru" xml:id="mean">
     <refnamediv>
         <refname>mean</refname>
         <refpurpose>
@@ -35,11 +32,10 @@
         <variablelist>
             <varlistentry>
                 <term>x</term>
-                <listitem>
+                <listitem><para>
                     вектор, матрица или гиперматрица вещественных или комплексных чисел.
                     Допускаются разрежённые матрицы.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>orientation</term>
@@ -49,27 +45,27 @@
                     It can be either
                     </para>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             a character <literal>"*"</literal> (default), <literal>"r"</literal>,
                           <literal>"c"</literal> or <literal>"m"</literal>. "m" is equivalent
-                          to <literal>find(size(x)>1,1)</literal>.
-                        </listitem>
-                        <listitem>
+                          to <literal>find(size(x)&gt;1,1)</literal>.
+                        </para></listitem>
+                        <listitem><para>
                             a positive integer. 1 is equivalent to "r" and 2 is equivalent to "c".
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                     <para/>
                 </listitem>
             </varlistentry>
             <varlistentry>
                 <term>y</term>
-                <listitem>
+                <listitem><para>
                     плотный скаляр, если <varname>orientation</varname> не используется
                     либо если <varname>x</varname> скаляр. В противном случае
                     массив, такой, что <literal>size(y,orientation)</literal>
                     равен 1 (разрежённо-кодированный, если <varname>x</varname>
                     является таким).
-                </listitem>
+                </para></listitem>
             </varlistentry>
         </variablelist>
     </refsection>

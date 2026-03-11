@@ -13,10 +13,7 @@
  * along with this program.
  *
  -->
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org"
-          xml:lang="en" xml:id="scatter">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:lang="en" xml:id="scatter">
     <refnamediv>
         <refname>scatter</refname>
         <refpurpose>2D scatter plot</refpurpose>
@@ -31,7 +28,7 @@
             scatter(.., "fill")
             scatter(.., "smallOnTop")
             scatter(.., marker)
-            scatter(..., &lt;marker_property, value>)
+            scatter(..., &lt;marker_property, value&gt;)
             scatter(axes, ..)
             polyline = scatter(..)
         </synopsis>
@@ -50,18 +47,16 @@
             </varlistentry>
             <varlistentry>
                 <term>axes</term>
-                <listitem>
+                <listitem><para>
                     Handle of the graphical axes in which the scatter plot must be drawn.
                     By default, the current axes is targeted.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>polyline</term>
-                <listitem>
+                <listitem><para>
                     Handle of the created polyline.
-                    <para/>
-                </listitem>
+                    </para></listitem>
             </varlistentry>
             <varlistentry>
                 <term>msizes</term>
@@ -92,20 +87,20 @@
                     <para>
                         A color can be specified by one of the following:
                         <itemizedlist>
-                            <listitem>
+                            <listitem><para>
                                 Its name, among the predefined names colors
                                 (see the <link linkend="color_list">color_list</link>).
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Its standard hexadecimal RGB code as a string, like "#A532FB".
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 A matrix of RGB values with 3 columns and n rows, with Red Green and
                                 Blue intensities in [0,1].
-                            </listitem>
-                            <listitem>
+                            </para></listitem>
+                            <listitem><para>
                                 Its index in the current color map
-                            </listitem>
+                            </para></listitem>
                         </itemizedlist>
                         The default color is "blue".
                     </para>
@@ -219,7 +214,7 @@
                             </tr>
                             <tr>
                                 <td>12</td>
-                                <td><literal>">"</literal></td>
+                                <td><literal>"&gt;"</literal></td>
                                 <td>Right-pointing centered triangle</td>
                             </tr>
                             <tr>
@@ -244,7 +239,7 @@
                             </tr>
                             <tr>
                                 <td>17</td>
-                                <td><literal>">."</literal></td>
+                                <td><literal>"&gt;."</literal></td>
                                 <td>Right-pointing triangle</td>
                             </tr>
                             <tr>
@@ -270,7 +265,7 @@
         <refsect3>
             <title>Property Name, Value pairs</title>
             <para>
-                A series of property &lt;Name,Value> pairs can be used to specify
+                A series of property &lt;Name,Value&gt; pairs can be used to specify
                 the filling color of markers body, the color and thickness of the markers edges,
                 or the points on which a datatip must be created.
             </para>
@@ -424,7 +419,7 @@ scatter(x, y, mAreas, "markerBackground", "yellow")
 tit = "scatter(x, y, mAreas,""markerBackground"", ""yellow"")";
 title(tit, "fontsize",1)
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             n = 130;
             x = rand(1,n);
             y = rand(1,n);
@@ -459,7 +454,7 @@ title(tit, "fontsize",1)
             title(tit, "fontsize",1)
 
             gcf().axes_size = [750 500];
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             <emphasis role="bold">Option "smallOnTop"</emphasis>, avoiding intermasking effects:
         </para>
@@ -478,7 +473,7 @@ subplot(1,2,2)
 scatter(x, y, mAreas, "wheat", "fill", "smallOnTop", "markerEdgeColor", "red")
 title("""SmallOnTop"" option", "fontsize",3)
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             n = 170;
             x = rand(1,n);
             y = rand(1,n);
@@ -494,7 +489,7 @@ title("""SmallOnTop"" option", "fontsize",3)
             title("""SmallOnTop"" option", "fontsize",3)
 
             gcf().axes_size = [600 270];
-        </scilab:image>
+        ]]></scilab:image>
 
         <para>
             Vary marker size and color
@@ -513,7 +508,7 @@ scatter(x, y, s, c);    // create 2D scatter plot
 subplot(1,2,2)
 scatter(x, y, s, c, "fill");
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x = linspace(0, 2, 200);
             y = exp(-x).*cos(10*x) + 0.2*rand(1,length(x));
 
@@ -527,7 +522,7 @@ scatter(x, y, s, c, "fill");
             subplot(1,2,2)
             scatter(x, y, s, c, "fill");
             gcf().axes_size = [700 350];
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             Specify the marker
         </para>
@@ -549,7 +544,7 @@ scatter(x, y, 60, "red", "+");  // Marker's symbol
 subplot(2,2,4)
 scatter(x, y, 60, "green", 14); // Marker's index
  ]]></programlisting>
-        <scilab:image>
+        <scilab:image><![CDATA[
             x = rand(1, 200);
             y = rand(1, 200);
 
@@ -568,7 +563,7 @@ scatter(x, y, 60, "green", 14); // Marker's index
             scatter(x, y, 60, "green", 14); // Marker's index
 
             gcf().axes_size = [600 500];
-        </scilab:image>
+        ]]></scilab:image>
         <para>
             Post-processing a scatter plot:
         </para>
@@ -641,14 +636,14 @@ p.mark_background = bg;
                 <revnumber>6.1.1</revnumber>
                 <revremark>
                     <itemizedlist>
-                        <listitem>
+                        <listitem><para>
                             Colors can be specified as well with their "#RRGGBB" hexadecimal
                             standard code, or their index in the color map.
-                        </listitem>
-                        <listitem>
+                        </para></listitem>
+                        <listitem><para>
                             Options <emphasis>SmallOnTop</emphasis> and
                             <emphasis>"datatips"</emphasis> added.
-                        </listitem>
+                        </para></listitem>
                     </itemizedlist>
                 </revremark>
             </revision>

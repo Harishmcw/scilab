@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
-          xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML"
-          xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab"
-          xml:lang="pt" xml:id="ieditor">
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="pt" xml:id="ieditor">
     <refnamediv>
         <refname>Editor Interativo</refname>
         <refpurpose>Interactive plot editor</refpurpose>
@@ -28,117 +25,34 @@
         </para>
         <itemizedlist>
             <listitem><para>
-                    Seleção grafica de uma entidade:
-                </para>
                 O usuírio pode selecionar curvas, superfícies e legendas na janela de plot.
-                <para>
-                    Para selecionar uma entidade, click sobre ela.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_selected.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </listitem>
+                </para></listitem>
             <listitem><para>
-                    Copiar, recortar, colar
-                </para>
                 Entidades selecionadas podem ser copiadas ou recortadas e coladas
                 em outras figuras (exceto legendas).
-                <para>
-                    Para copiar ou recortar: selecione-a, click com o botão direito
-                    do mouse copiar/recortar.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_paste.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </listitem>
+                </para></listitem>
 
             <listitem><para>
-                    Copiar o estilo dos eixos
-                </para>
                 As propriedades dos eixos podem ser copiadas e coladas de uma figura para outra
                 para facilitar a formatação.
-                <para>
-                    Para copiar o estilo do eixo: click com o botao direito do mouse sobre
-                    qualquer parte da figura e "copiar estilo".
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy_style.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_paste_style.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </listitem>
+                </para></listitem>
 
             <listitem><para>
-                    Copiar para a área de transferência
-                </para>
                 A figura pode ser copiada par a área de transferência do sistema, e colada em
                 outros programas (como editores de texto e imagens que suportem).
-                <para>
-                    Para copiar a figura para a área de transferência: click com o botao direito
-                    do mouse, "Copiar para a área de transferência".
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_copy_clipboard.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </listitem>
+                </para></listitem>
 
             <listitem><para>
-                    Deletar
-                </para>
                 Deleta a entidade selecionada.
-                <para>
-                    Para deletar uma entidade: selecione-a, click com o botão direito do mouse, "deletar".
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_delete.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_deleted.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </listitem>
+                </para></listitem>
 
             <listitem><para>
-                    Ocultar, Reexibir Todos
-                </para>
                 Permite ao usuários ocultar a entidade selecionada e reexibir todas as entidades ocultas.
-                <para>
-                    Para ocultar uma entidade: selecione-a, click com o botao direito do mouse, "ocultar".
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_hide.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_hidden.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </listitem>
+                </para></listitem>
 
             <listitem><para>
-                    Undo / Redo
-                </para>
                 Quase todas as ações feitas com o editor podem ser desfeitas/refeitas.
-                <para>
-                    Para desfazer ou refazer uma ação, click com o botão direito, "desfaze" ou "refazer"
-                </para>
-                <para>
-                    Observação: O editor armazana um número limitado de ações
-                </para>
-            </listitem>
+                </para></listitem>
 
             <listitem><para>
                     Rotulos
@@ -178,31 +92,13 @@
             </listitem>
 
             <listitem><para>
-                    Limpar
-                </para>
                 Limpa o eixo.
-                <para>
-                    A ação limpar remove todos as entidades presentes no eixo.
-                </para>
-                <para>
-                    Observação: Não é possivel desfazer/refazer a ação limpar.
-                </para>
-                <inlinemediaobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_clear.png"/>
-                    </imageobject>
-                    <imageobject>
-                        <imagedata fileref="../images/editor_clean.png"/>
-                    </imageobject>
-                </inlinemediaobject>
-            </listitem>
+                </para></listitem>
 
             <listitem><para>
-                    Abrir GED(Janela de Propriedades)
-                </para>
                 Com o simples click do botão direito o usuario pode abrir a ged com as
                 propriedades da entidade selecionada.
-            </listitem>
+            </para></listitem>
 
         </itemizedlist>
 
