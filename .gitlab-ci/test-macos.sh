@@ -8,7 +8,7 @@ echo "$PWD"
 
 # Create log folder
 if [ ! -d "$LOG_PATH" ]; then
-  mkdir "$LOG_PATH"
+  mkdir -p "$LOG_PATH"
 fi
 
 # can happen in case of retrying a job
