@@ -378,12 +378,11 @@ macos_install_arm64:
     ARTIFACT_DOWNLOAD_ATTEMPTS: 3
     GET_SOURCES_ATTEMPTS: 3
     GIT_STRATEGY: "fetch"
-    ARCH: "x64"
   retry:
     max: 2
     when: runner_system_failure
   script:
-    - cmd /C "call .gitlab-ci\test-macos.sh"
+    - bash -e -x .gitlab-ci/test-macos.sh
   artifacts:
     when: always
     paths:
