@@ -131,6 +131,27 @@ types::Function::ReturnValue sci_decompress(types::typed_list &in, types::option
             return types::Function::Error;
         }
 
+#ifdef _M_ARM64
+        const void* buff;
+        size_t size;
+        la_int64_t offset;
+
+        while ((res = archive_read_data_block(ar, &buff, &size, &offset)) == ARCHIVE_OK)
+        {
+            int resw = archive_write_data_block(disk, buff, size, offset);
+            if (check_error(resw, disk, fname))
+            {
+                cleanup(ar, disk, entry);
+                return types::Function::Error;
+            }
+        }
+
+        if (res != ARCHIVE_EOF && check_error(res, ar, fname))
+        {
+            cleanup(ar, disk, entry);
+            return types::Function::Error;
+        }
+#else
         la_int64_t s = archive_entry_size(entry);
         if(s > 0)
         {
@@ -154,6 +175,7 @@ types::Function::ReturnValue sci_decompress(types::typed_list &in, types::option
                 }
             }
         }
+#endif
 
         res = archive_write_finish_entry(disk);
         if(check_error(res, disk, fname))
