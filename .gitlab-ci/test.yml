@@ -375,6 +375,7 @@ macos_install_arm64:
     ARTIFACT_DOWNLOAD_ATTEMPTS: 3
     GET_SOURCES_ATTEMPTS: 3
     GIT_STRATEGY: "fetch"
+    ARCH: "arm64"
   retry:
     max: 2
     when: runner_system_failure
