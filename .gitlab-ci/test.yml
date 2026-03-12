@@ -343,3 +343,98 @@ linux_atoms:
   parallel:
     matrix:
       - TEST: [atoms]
+
+.macos_install:
+  stage: test
+  tags: [shell, scilab]
+  variables:
+    ARTIFACT_DOWNLOAD_ATTEMPTS: 3
+    GET_SOURCES_ATTEMPTS: 3
+    GIT_STRATEGY: "fetch"
+  retry:
+    max: 2
+    when: runner_system_failure
+  script:
+    - rm -rf ${CI_PROJECT_DIR}/../../../../scilab-${ARCH}/${SCI_VERSION_STRING}/install # Remove previous install if exists
+    - mkdir -p ${CI_PROJECT_DIR}/../../../../scilab-${ARCH}/${SCI_VERSION_STRING}/install
+    - hdiutil attach $SCI_VERSION_STRING-unsigned-$ARCH.dmg
+    - cp -R /Volumes/$SCI_VERSION_STRING/$SCI_VERSION_STRING.app ${CI_PROJECT_DIR}/../../../../scilab-${ARCH}/${SCI_VERSION_STRING}/install
+    - hdiutil unmount /Volumes/$SCI_VERSION_STRING/
+
+macos_install_arm64:
+  extends: .macos_install
+  tags: [arm64-macos]
+  needs:
+    - job: macos_build_release_arm64
+      optional: true
+    - job: macos_build_nightly_arm64
+      optional: true
+    - job: macos_build_mr_arm64
+      optional: true
+    - macos_set_env_arm64
+
+macos_install_x86_64:
+  extends: .macos_install
+  tags: [x86_64-macos]
+  needs:
+    - job: macos_build_release_x86_64
+      optional: true
+    - job: macos_build_nightly_x86_64
+      optional: true
+    - job: macos_build_mr_x86_64
+      optional: true
+    - macos_set_env_x86_64
+
+.macos_test:
+  stage: test
+  tags: [shell, scilab]
+  variables:
+    ARTIFACT_DOWNLOAD_ATTEMPTS: 3
+    GET_SOURCES_ATTEMPTS: 3
+    GIT_STRATEGY: "fetch"
+  retry:
+    max: 2
+    when: runner_system_failure
+  script:
+    - bash -e -x .gitlab-ci/test-macos.sh
+  artifacts:
+    when: always
+    paths:
+      - "${SCI_VERSION_STRING}/${ARCH}-macos/${TEST}.xml"
+      - "${SCI_VERSION_STRING}/${ARCH}-macos/${TEST}/"
+    reports:
+      junit: "${SCI_VERSION_STRING}/${ARCH}-macos/${TEST}.xml"
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all$/
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /test::all_macos/
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
+      changes:
+        paths:
+          - scilab/modules/$TEST/**/*
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS !~ /.*test::.*/
+      changes:
+        - .gitlab-ci.yml
+        - .gitlab-ci/*
+  parallel:
+    matrix:
+      - TEST:
+          - ast
+          - core
+
+macos_basic_arm64:
+  extends: .macos_test
+  needs:
+    - macos_install_arm64
+  tags: [arm64-macos]
+  variables:
+    ARCH: "arm64"
+
+macos_basic_x86_64:
+  extends: .macos_test
+  needs:
+    - macos_install_x86_64
+  tags: [x86_64-macos]
+  variables:
+    ARCH: "x86_64"

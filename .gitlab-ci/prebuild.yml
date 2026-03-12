@@ -38,6 +38,39 @@ linux_set_env:
     reports:
       dotenv: build.env
 
+# define macos env variables
+.macos_set_env:
+  stage: prebuild
+  tags: [shell, scilab]
+  needs: []
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - echo BRANCH=$BRANCH
+    - echo CI_COMMIT_BRANCH=$CI_COMMIT_BRANCH
+    - echo CI_MERGE_REQUEST_TARGET_BRANCH_NAME=$CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+    - echo CI_COMMIT_TAG=$CI_COMMIT_TAG
+    # get current build machine architecture
+    - ARCH=$(uname -m)
+    # define NOW as Gitlab display ISO 8601 timestamp
+    - date +"%s" >timestamp
+    - NOW=$(cat timestamp)
+    # export useful variables
+    - |
+      echo ARCH=$ARCH                             >build.env
+      echo SCI_VERSION_TIMESTAMP=$NOW             >>build.env
+      cat build.env
+    - echo SCI_VERSION_STRING=$SCI_VERSION_STRING
+  artifacts:
+    reports:
+      dotenv: build.env
+macos_set_env_arm64:
+  extends: .macos_set_env
+  tags: [arm64-macos]
+macos_set_env_x86_64:
+  extends: .macos_set_env
+  tags: [x86_64-macos]
+
 # define x64 windows env
 windows_set_env:
   stage: prebuild
