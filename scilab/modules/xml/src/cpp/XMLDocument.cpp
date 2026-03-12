@@ -358,7 +358,17 @@ xmlDoc *XMLDocument::readDocument(const char *filename, const char * encoding, b
         return 0;
     }
 
+#ifdef _M_ARM64
+    // Convert Windows file path to URI format for libxml2 on ARM64
+    std::string fileUri = "file:///";
+    for (const char *p = filename; *p; ++p)
+    {
+        fileUri += (*p == '\\') ? '/' : *p;
+    }
+    doc = xmlCtxtReadFile(ctxt, fileUri.c_str(), encoding, options);
+#else
     doc = xmlCtxtReadFile(ctxt, filename, encoding, options);
+#endif
     if (!doc || !ctxt->valid)
     {
         *error = errorBuffer;

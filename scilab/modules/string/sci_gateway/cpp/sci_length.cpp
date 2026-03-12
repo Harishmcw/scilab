@@ -37,6 +37,9 @@
 #include "string_gw.hxx"
 #include "context.hxx"
 #include "overload.hxx"
+#ifdef _M_ARM64
+#include <omp.h>
+#endif
 
 extern "C"
 {
@@ -112,8 +115,11 @@ static types::Double* lengthStrings(types::String* _pS)
     types::Double* pD = new types::Double(_pS->getDims(), _pS->getDimsArray());
     wchar_t** pwst  = _pS->get();
     double* pdbl    = pD->get();
-
-    for (int i = 0 ; i < _pS->getSize() ; i++)
+    const int size = _pS->getSize();
+#ifdef _M_ARM64
+#pragma omp parallel for if(size >= 200)
+#endif
+    for (int i = 0; i < size; i++)
     {
         pdbl[i] = static_cast<double>(wcslen(pwst[i]));
     }
