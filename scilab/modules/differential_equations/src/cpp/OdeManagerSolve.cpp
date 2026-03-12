@@ -180,7 +180,7 @@ void OdeManager::solve()
 
     if (iStep == iMaxSteps && dblTime != dblFinalTime)
     {
-      sprintf(errorMsg,"At t = %17.16f, mxstep steps taken before reaching tout.", dblTime);
+      sprintf(errorMsg,"At t = %.15g, mxstep steps taken before reaching tout.", dblTime);
       solverErrHandler(fromODEReturn[ODE_TOO_MUCH_WORK], errorMsg);
     }
 
