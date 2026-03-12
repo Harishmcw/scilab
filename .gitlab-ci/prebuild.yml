@@ -67,9 +67,9 @@ linux_set_env:
 macos_set_env_arm64:
   extends: .macos_set_env
   tags: [arm64-macos]
-macos_set_env_amd64:
+macos_set_env_x86_64:
   extends: .macos_set_env
-  tags: [amd64-macos]
+  tags: [x86_64-macos]
 
 # define x64 windows env
 windows_set_env:

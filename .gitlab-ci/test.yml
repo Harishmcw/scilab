@@ -355,10 +355,10 @@ linux_atoms:
     max: 2
     when: runner_system_failure
   script:
-    - rm -rf ${CI_PROJECT_DIR}/../../../../scilab/${SCI_VERSION_STRING}/install # Remove previous install if exists
-    - mkdir -p ${CI_PROJECT_DIR}/../../../../scilab/${SCI_VERSION_STRING}/install
+    - rm -rf ${CI_PROJECT_DIR}/../../../../scilab-${ARCH}/${SCI_VERSION_STRING}/install # Remove previous install if exists
+    - mkdir -p ${CI_PROJECT_DIR}/../../../../scilab-${ARCH}/${SCI_VERSION_STRING}/install
     - hdiutil attach $SCI_VERSION_STRING-unsigned-$ARCH.dmg
-    - cp -R /Volumes/$SCI_VERSION_STRING/$SCI_VERSION_STRING.app ${CI_PROJECT_DIR}/../../../../scilab/${SCI_VERSION_STRING}/install
+    - cp -R /Volumes/$SCI_VERSION_STRING/$SCI_VERSION_STRING.app ${CI_PROJECT_DIR}/../../../../scilab-${ARCH}/${SCI_VERSION_STRING}/install
     - hdiutil unmount /Volumes/$SCI_VERSION_STRING/
 
 macos_install_arm64:
@@ -373,17 +373,17 @@ macos_install_arm64:
       optional: true
     - macos_set_env_arm64
 
-macos_install_amd64:
+macos_install_x86_64:
   extends: .macos_install
-  tags: [amd64-macos]
+  tags: [x86_64-macos]
   needs:
-    - job: macos_build_release_amd64
+    - job: macos_build_release_x86_64
       optional: true
-    - job: macos_build_nightly_amd64
+    - job: macos_build_nightly_x86_64
       optional: true
-    - job: macos_build_mr_amd64
+    - job: macos_build_mr_x86_64
       optional: true
-    - macos_set_env_amd64
+    - macos_set_env_x86_64
 
 .macos_test:
   stage: test
@@ -431,10 +431,10 @@ macos_basic_arm64:
   variables:
     ARCH: "arm64"
 
-macos_basic_amd64:
+macos_basic_x86_64:
   extends: .macos_test
   needs:
-    - macos_install_amd64
-  tags: [amd64-macos]
+    - macos_install_x86_64
+  tags: [x86_64-macos]
   variables:
-    ARCH: "amd64"
+    ARCH: "x86_64"

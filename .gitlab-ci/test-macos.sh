@@ -1,7 +1,7 @@
 # Execute module test for a module named %TEST%
 
-export INSTALL_DIR=${CI_PROJECT_DIR}/../../../../scilab/${SCI_VERSION_STRING}/install
-export SCIHOME=${CI_PROJECT_DIR}/../../../../scilab/${SCI_VERSION_STRING}/scihome/${SCI_VERSION_STRING}-${TEST}-${CI_CONCURRENT_ID}
+export INSTALL_DIR=${CI_PROJECT_DIR}/../../../../scilab-${ARCH}/${SCI_VERSION_STRING}/install
+export SCIHOME=${CI_PROJECT_DIR}/../../../../scilab-${ARCH}/${SCI_VERSION_STRING}/scihome/${SCI_VERSION_STRING}-${TEST}-${CI_CONCURRENT_ID}
 export LOG_PATH=${SCI_VERSION_STRING}/${ARCH}-macos
 
 # Create log folder
